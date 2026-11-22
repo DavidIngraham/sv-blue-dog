@@ -151,5 +151,11 @@
     "build/test-results/results.json",
     "build/opensysml-ab-final-8b/summary.json",
     "build/upgrade-mcp-final.json"
-  ]
+  ],
+  "documentationFollowup": {
+    "currentForkLinks": "Updated to tested native pin",
+    "documentationTestsPassed": 3,
+    "pagesRebuilt": 38,
+    "historicalRuntimeExamples": "Preserved with their recorded original pin"
+  }
 }
