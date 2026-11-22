@@ -1,4 +1,6 @@
 """Check native coverage semantics and a real missing-objective failure."""
+from tests.native_diagnostics import assert_model_diagnostics
+
 import hashlib
 import json
 
@@ -16,7 +18,7 @@ def report():
 
 def test_current_coverage_distinguishes_plans_studies_and_future_scope(report):
     assert not report['errors']
-    assert not report['diagnostics']
+    assert_model_diagnostics(report['diagnostics'])
     assert report['summary']['requirements'] == 257
     assert report['summary']['currentWithObjectives'] == report['summary']['current'] == 245
     assert report['summary']['currentRequirements'] == 243

@@ -98,7 +98,8 @@ The context view places the boat among the people and conditions it must respond
 package Page_architecture_0 {
     private import StandardViewDefinitions::*;
     private import DiagramLayout::*;
-    view context : OOSEM::SystemContextView {
+    view context : InterconnectionView {
+        attribute depth = 1;
         expose BlueDog::Architecture::MissionContext;
     }
 }

@@ -89,7 +89,7 @@ def test_semantic_diagrams_are_small_connected_native_views(slug, kinds, rendere
     text = next(diagram for diagram in re.findall(r'```mermaid\n(.*?)```', rendered, re.S)
                 if f'%% {target} ' in diagram)
     nodes = set(re.findall(r'^  (n\d+)[(\[]', text, re.M))
-    edges = re.findall(r'(n\d+) -\.->\|"(\w+)"\| (n\d+)', text)
+    edges = re.findall(r'(n\d+) (?:-\.->|-->)\|"«?(\w+)»?"\| (n\d+)', text)
     assert 3 <= len(nodes) <= 5
     assert {kind for _, kind, _ in edges} == kinds
     assert {node for a, _, b in edges for node in [a, b]} == nodes
@@ -152,10 +152,22 @@ def test_construction_views_show_model_basis_and_qualification(rendered_site):
     assert construction.count('|"dependency"|')==2
     envelope=next(d for d in diagrams if '%% Page_practicality_printEnvelope::thread ' in d)
     assert len(re.findall(r'^  n\d+[(\[]',envelope,re.M))==2
-    assert envelope.count('|"refine"|')==1
+    assert envelope.count('|"«refine»"|')==1
     assert len(re.findall(r'^  n\d+[(\[]',materials,re.M))==17
-    assert materials.count('|"derive"|')>=9
+    assert materials.count('|"«derive»"|')>=9
     assert materials.count('|"dependency"|')>=3
     assert 'Each print job shall fit within a 250 mm by 250 mm by 250 mm build volume.' in text
     assert 'wet-layup glass/epoxy reinforcement' in text
     assert 'Stiffness credited in structural qualification' in text
+
+
+def test_typed_native_nodes_disambiguate_identical_display_suffixes():
+    from tools.publishing.relationships import include_basis
+    diagram='```mermaid\nflowchart BT\n n0("`*«requirement»*\n**transGorgeChallenge : TransGorgeChallenge**`")\n```'
+    output=include_basis(diagram,[],{'GorgeChallenge::transGorgeChallenge':'C-000'},
+        {'GorgeChallenge::transGorgeChallenge','Other::transGorgeChallenge'},
+        native_nodes={'n0':'GorgeChallenge::transGorgeChallenge'})
+    assert '%% source-node n0 GorgeChallenge::transGorgeChallenge' in output
+    import pytest
+    with pytest.raises(ValueError,match='omitted diagram node identities'):
+        include_basis(diagram,[],native_nodes={})

@@ -1,4 +1,5 @@
 """Native decision context, criterion applicability and current disposition audit."""
+from .runtime import analysis_outputs
 from dataclasses import asdict
 from collections import Counter
 import hashlib,json
@@ -76,7 +77,7 @@ def native_decision_audit(sources=None):
     for req in ('launchEnergyAdmission','recoveryEnergy'):
         if ('BlueDog::Decisions::Design::holdingDrive','BlueDog::Requirements::'+req) not in design_basis:
             errors.append('D02 Holding-drive finite mission basis missing: '+req)
-    assessments={name:m.run_analysis('BlueDog::Analyses::SailTrade::'+name).outputs for name in ('tailAssessment','camberAssessment','softAssessment')}
+    assessments={name:analysis_outputs(m, 'BlueDog::Analyses::SailTrade::'+name) for name in ('tailAssessment','camberAssessment','softAssessment')}
     return dict(runtimeRevision=REVISION,modelHash=m.hash,
         sourceHashes={str(Path(p).relative_to(ROOT)):hashlib.sha256(t.encode()).hexdigest() for p,t in sources},
         auditSources={str(p.relative_to(ROOT)):hashlib.sha256(p.read_text().encode()).hexdigest() for p in (q,Path(__file__))},

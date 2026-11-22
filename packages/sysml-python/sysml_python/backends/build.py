@@ -85,7 +85,7 @@ def build_libraries(sources, *, dependencies=()):
             raise ValueError('Unsupported native source filename')
         recipe.append(f"shared_library('kernel_{i}', '{source.name}', dependencies: math, vs_module_defs: 'exports.def', install: false)")
     recipe = '\n'.join(recipe)+'\n'
-    exports = 'EXPORTS\nsysml_run\nsysml_error\nsysml_python_batch\n'
+    exports = 'EXPORTS\nsysml_run\nsysml_error\nsysml_python_batch\nsysml_python_run\nsysml_python_error\n'
     key = hashlib.sha256(json.dumps(identity, sort_keys=True).encode()+recipe.encode()+exports.encode())
     for name, data in sorted(contents.items()):
         key.update(name.encode()+b'\0'+data)

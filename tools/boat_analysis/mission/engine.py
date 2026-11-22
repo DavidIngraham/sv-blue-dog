@@ -15,7 +15,7 @@ from shapely.geometry import Point, LineString
 
 from tools.boat_analysis.environment.course import crossing_direction
 from tools.boat_analysis.environment.trajectories import WeatherHistory
-from tools.boat_analysis.model.runtime import analysis_values, load_model
+from tools.boat_analysis.model.runtime import analysis_values, load_model, scalar_calculation
 
 
 def mission_inputs():
@@ -67,7 +67,7 @@ def evaluate_outcome(*facts):
         raise ValueError('MissionOutcome requires eight Boolean facts (legacy calls imply no safety abort)')
     if any(not isinstance(fact, (bool, np.bool_)) for fact in facts):
         raise TypeError('MissionOutcome facts must be Boolean')
-    return load_model().calc('BlueDog::Analyses::MissionSimulation::MissionOutcome', arguments=[bool(fact) for fact in facts]).value
+    return scalar_calculation(load_model(), 'BlueDog::Analyses::MissionSimulation::MissionOutcome', arguments=[bool(fact) for fact in facts])
 
 
 def direction(route, distance):

@@ -1,4 +1,6 @@
 """Independent convex-hull oracle and analytic buoyancy/torque checks."""
+from tests.native_diagnostics import assert_model_diagnostics
+
 import itertools,sys
 import numpy as np
 import pytest
@@ -91,7 +93,8 @@ def test_native_actuator_accounting_keeps_idle_and_movement_losses():
     import json
     from tests.native_cases import native,MODELS,ROOT
     result=json.loads(native('-analysis','BlueDog::Analyses::WingActuator::accountingExample','-json',models=MODELS+(ROOT/'models/blue-dog.sysml',ROOT/'models/blue-dog.sysml')))
-    assert result['status']=='holds' and not result.get('diagnostics')
+    assert result['status']=='holds'
+    assert_model_diagnostics(result.get('diagnostics'))
     values={v['name']:json.loads(v['value']) for v in result['checks'][0]['values']}
     assert values['lockedWhPerDay']==pytest.approx(24*(.1+.02*(1+1*.2/(.8*.4))))
     assert values['poweredHoldWhPerDay']-values['lockedWhPerDay']==pytest.approx(24*.98*2)

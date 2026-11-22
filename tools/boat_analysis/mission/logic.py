@@ -1,5 +1,5 @@
 """Execute the model-owned mission supervisor through the pinned OpenSysML API."""
-from tools.boat_analysis.model.runtime import load_model
+from tools.boat_analysis.model.runtime import load_model, action_outputs
 
 
 class MissionLogic:
@@ -20,7 +20,7 @@ class MissionLogic:
     def _execute(self, action, inputs):
         key = (action, tuple(inputs.items()))
         if key not in self._cache:
-            self._cache[key] = dict(self.model.execute_action(action, inputs=inputs))
+            self._cache[key] = action_outputs(self.model, action, inputs=inputs)
         return self._cache[key].copy()
 
     def restore_qualification(self, seconds, *, record_valid, persisted_qualification_lost):

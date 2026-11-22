@@ -50,14 +50,14 @@ def test_native_analysis_records_reload_with_case_and_output(tmp_path):
     source = tmp_path / 'record.sysml'
     dependency = tmp_path / 'values.sysml'
     dependency.write_text('package Values { attribute answer : ScalarValues::Real = 42; }')
-    text = 'package Recorded { analysis sample { out result : ScalarValues::Real = Values::answer; } }'
+    text = 'package Recorded { analysis sample { out reading : ScalarValues::Real = Values::answer; } }'
     source.write_text(text)
     output = record_analyses(['Recorded::sample'], tmp_path/'evidence.sysml', (source, dependency))
     assert source.read_text() == text
     model = load_model((output,))
     record = model.instantiate('BlueDogRecordedEvidence::sample_run1')
     assert record.caseName == 'Recorded::sample'
-    assert record.result == 42
+    assert record.reading == [42]
     import json, hashlib
     from tools.boat_analysis.model.install import REVISION, binary_path
     provenance = json.loads(output.with_suffix('.sysml.provenance.json').read_text())
@@ -86,13 +86,13 @@ def test_native_records_distinguish_runs_from_nested_verdicts_and_unrelated_part
         part vessel { attribute capacity : ScalarValues::Real = 42; }
         analysis passing {
             subject candidate = vessel;
-            out result : ScalarValues::Real = candidate.capacity;
-            assert constraint positive { result > 0 }
+            out reading : ScalarValues::Real = candidate.capacity;
+            assert constraint positive { reading > 0 }
         }
         analysis failing {
             subject candidate = vessel;
-            out result : ScalarValues::Real = candidate.capacity;
-            assert constraint insufficient { result < 0 }
+            out reading : ScalarValues::Real = candidate.capacity;
+            assert constraint insufficient { reading < 0 }
         }
     }
     package BlueDogRecordedEvidence {

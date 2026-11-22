@@ -1,5 +1,8 @@
 """Native recovery trade analysis regressions; synthetic inputs, not boat evidence."""
+from tests.native_diagnostics import assert_model_diagnostics
+
 import json
+import re
 import pytest
 from tests.native_cases import native_recovery_trade
 
@@ -24,7 +27,9 @@ def test_example_outputs_and_unproven_gates():
     for check, power, reserve in zip(report['checks'], [20.251485657, 97.59826589], [130143.209019, 297212.254322]):
         values = check_values(check)
         assert float(values['electricalPower'].split()[0]) == pytest.approx(power, rel=0, abs=5e-06)
-        assert float(values['requiredReserve'].split()[0]) == pytest.approx(reserve, rel=0, abs=5e-05)
+        native_reserve = re.fullmatch(r'\[([^ ]+) \[SI::J\]\]', values['requiredReserve'])
+        assert native_reserve, values['requiredReserve']
+        assert float(native_reserve[1]) == pytest.approx(reserve, rel=0, abs=5e-05)
         assert values['energyFits'] == 'true'
         assert values['modeledGatesMet'] == 'false'
 
@@ -39,7 +44,7 @@ def test_insufficient_reserve_fails_objective(variant):
 ], ids=['zero-diameter', 'invalid-efficiency', 'negative-inflow', 'negative-density'])
 def test_invalid_inputs_are_not_accepted(variant, bindings):
     code, report = variant('waterExample', bindings)
-    assert not report['diagnostics'], 'Invalid-input test must reach execution, not fail parsing'
+    assert_model_diagnostics(report['diagnostics'])
     assert code != 0
     assert report['status'] != 'holds'
 

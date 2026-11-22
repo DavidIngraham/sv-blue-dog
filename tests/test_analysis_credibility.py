@@ -1,4 +1,6 @@
 """Prevent stale-input substitution and unsupported interpretation of native analyses."""
+from tests.native_diagnostics import assert_model_diagnostics
+
 import hashlib,json
 from pathlib import Path
 import pytest
@@ -59,7 +61,8 @@ def test_current_valid_record_and_path_agree(inputs):
 
 def test_native_use_inventory_covers_definitions_and_configured_usages():
     r=native_credibility_audit()
-    assert not r['errors'] and not r['diagnostics']
+    assert not r['errors']
+    assert_model_diagnostics(r['diagnostics'])
     assert r['summary']['analysisCases']==r['summary']['registeredCases']==110
     assert set(r['summary']['nativeTypes'])=={'AnalysisCaseDefinition','AnalysisCaseUsage'}
     assert r['summary']['useCategories']['HistoricalReview']==13
@@ -95,7 +98,8 @@ def test_new_nested_typed_analysis_is_registered_without_a_package_list_edit():
                 'excludedUses':'"No engineering capability evidence."',
                 'evidenceNeeded':'"Software regression only."'})
     result=native_credibility_audit(edit_sources(sources,extend))
-    assert not result['errors'] and not result['diagnostics']
+    assert not result['errors']
+    assert_model_diagnostics(result['diagnostics'])
     assert result['summary']['analysisCases']==result['summary']['registeredCases']==111
     assert result['summary']['useCategories']['Synthetic']==1
     assert any(row['element']['id']==owner+'::sample' for row in result['table']['rows'])
@@ -108,11 +112,11 @@ FLAGS=('intendedUseReviewed','configurationApplicable','domainApplicable','input
 @pytest.mark.parametrize('missing',FLAGS)
 def test_each_proposed_use_precondition_is_required(missing):
     arguments=[name!=missing for name in FLAGS]
-    assert load_model().calc('BlueDog::Analyses::AnalysisCredibility::UsePreconditions',arguments=arguments).value is False
+    assert load_model().calc('BlueDog::Analyses::AnalysisCredibility::UsePreconditions',arguments=arguments).value == [False]
 
 
 def test_review_preconditions_dont_require_a_passing_design_result():
-    assert load_model().calc('BlueDog::Analyses::AnalysisCredibility::UsePreconditions',arguments=[True]*len(FLAGS)).value is True
+    assert load_model().calc('BlueDog::Analyses::AnalysisCredibility::UsePreconditions',arguments=[True]*len(FLAGS)).value == [True]
     with pytest.raises(Exception):load_model().calc('BlueDog::Analyses::AnalysisCredibility::UsePreconditions',arguments=[True]*9)
 
 

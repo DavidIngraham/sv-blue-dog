@@ -1,4 +1,5 @@
 """Paired observation/energy and casualty hypotheses, not hardware selection."""
+from tools.boat_analysis.model.runtime import scalar_calculation
 import argparse
 from collections import Counter
 from copy import deepcopy
@@ -56,12 +57,12 @@ def run():
     for target,speed,separation in zip(p['targets'],p['speeds'],p['separations']):
         for maneuver in p['maneuverSweep']:
             for processing in p['processingSweep']:
-                value=model.calc('BlueDog::Analyses::EncounterFeasibility::RequiredRange',arguments=[speed+p['ownSpeed'],p['acquisition'],processing,p['command'],maneuver,p['contingency'],separation,p['error']]).value
+                value=scalar_calculation(model, 'BlueDog::Analyses::EncounterFeasibility::RequiredRange', arguments=[speed+p['ownSpeed'],p['acquisition'],processing,p['command'],maneuver,p['contingency'],separation,p['error']])
                 ranges.append(dict(target=target,maneuverS=maneuver,processingS=processing,requiredM=float(value),withinAllocation=float(value)<=p['rangeAllocation']))
     stacks=[]; records=[]
     for i,name in enumerate(p['stacks']):
         extra=p['additionalBusW'][i]
-        remaining=float(model.calc('BlueDog::Analyses::EncounterFeasibility::EnergyScreen',arguments=[extra]).value)
+        remaining=float(scalar_calculation(model, 'BlueDog::Analyses::EncounterFeasibility::EnergyScreen', arguments=[extra]))
         envelope=SensorEnvelope(p['craftRange'][i],p['lowRange'][i],p['weedRange'][i],p['cooperativeRange'],p['samplePeriodS'],p['latency'][i],p['missProbability'],p['positionErrorM'],p['trackExpiryS'],p['nightFactor'][i])
         stacks.append(dict(name=name,envelope=asdict(envelope),additionalBusW=extra,remainingHeadroomWh=remaining,energyScreenPass=remaining>=0,hardwareSelected=False))
         for night in (False,True):

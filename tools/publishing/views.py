@@ -105,4 +105,11 @@ def render_blocks(blocks, directory):
     identities = {row.id for row in native_model.query(select=[], where={
         '@type':'PrimitiveConstraint', 'operator':'=', 'property':'@type',
         'value':['Package','RequirementDefinition','RequirementUsage']})}
-    return [include_basis(text, basis, labels, identities) for text in documents]
+    rendered=[]
+    for block,text in zip(blocks,documents):
+        nodes=None
+        if not block.report:
+            view=native_model.render_view(block.target,show=('qualifiers','typings'),direction=block.direction)
+            nodes={node.id:node.name for node in view.nodes}
+        rendered.append(include_basis(text,basis,labels,identities,native_nodes=nodes))
+    return rendered

@@ -1,21 +1,24 @@
 """Native energy accounting regressions; no Python implementation of the model."""
+from tests.native_diagnostics import assert_model_diagnostics
+
 import json
 import re
 import pytest
-from tests.native_cases import native_energy_case
+from tests.native_cases import native_energy_case, scalar_display
 
 
 def check_values(check):
-    return {v['name']: v['value'] for v in check['values']}
+    return {v['name']: scalar_display(v['value']) for v in check['values']}
 
 @pytest.fixture
 def run_case(run_model):
     def run_case(body='', base='BlueDog::Configurations::Examples::Energy::campaign', extra='', analysis='SustainedOperation'):
+        typing=':' if base=='BlueDog::Analyses::Energy::Scenario' else ':>'
         source = ('package EnergyTest { private import SI::*; ' + extra +
-                  f'part candidate :> {base} {{ {body} }} }}')
+                  f'part candidate {typing} {base} {{ {body} }} }}')
         code, report = run_model(source, '-instantiate', 'EnergyTest::candidate', '-analysis',
                                  f'BlueDog::Analyses::Energy::{analysis} EnergyTest::candidate')
-        assert not [d for d in report['diagnostics'] or [] if d['pass'] != 'runtime'], 'Test must reach execution, not fail parsing or resolution'
+        assert_model_diagnostics(report['diagnostics'], runtime=True)
         return code, report, check_values(report['checks'][0]) if report['checks'] else {}
 
     return run_case

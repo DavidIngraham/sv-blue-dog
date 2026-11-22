@@ -58,7 +58,7 @@ def test_native_observation_acceptance(model,valid,context,clock,observed,now,ag
     # Synthetic bounds exercise the contract; they do not select a vessel limit.
     result=model.calc('BlueDog::Architecture::Interfaces::ObservationUsable',
         [valid,context,clock]+[quantity(model,x) for x in (observed,now,age)])
-    assert result.value is expected
+    assert len(result.value)==1 and result.value[0] is expected
 
 
 @pytest.mark.parametrize('authority,context,clock,ordered,issued,expiry,now,expected',[
@@ -75,7 +75,7 @@ def test_native_observation_acceptance(model,valid,context,clock,observed,now,ag
 def test_native_command_applicability(model,authority,context,clock,ordered,issued,expiry,now,expected):
     result=model.calc('BlueDog::Architecture::Interfaces::CommandApplicable',
         [authority,context,clock,ordered]+[quantity(model,f'{x} [s]') for x in (issued,expiry,now)])
-    assert result.value is expected
+    assert len(result.value)==1 and result.value[0] is expected
 
 
 def test_missing_freshness_criterion_is_not_success(model):
@@ -90,5 +90,5 @@ def test_future_time_guard_is_observable_in_native_negative_control():
         'producerValid and contextApplicable and clockEstablished and maximumAge >= 0 [s] and now - observedAt <= maximumAge'})
     mutant=connection().parse_sources(edited,strict=True)
     assert mutant.calc('BlueDog::Architecture::Interfaces::ObservationUsable',[True,True,True,
-        quantity(mutant,'11 [s]'),quantity(mutant,'10 [s]'),quantity(mutant,'1 [s]')]).value is True
+        quantity(mutant,'11 [s]'),quantity(mutant,'10 [s]'),quantity(mutant,'1 [s]')]).value == [True]
 

@@ -92,11 +92,63 @@ def numerical_value(value):
     raise TypeError(f"Unsupported numerical boundary value: {type(value).__name__}")
 
 
+@lru_cache(maxsize=256)
+def analysis_input_types(model, name):
+    """Read ordinary inputs; the native RPC binds the analysis subject separately."""
+    definition=model.find(name)
+    subject=definition.property('subjectParameter')
+    if not subject.supported:
+        raise ValueError('Native analysis subject parameter is unavailable')
+    subjects={element.qualified_name for element in subject.elements}
+    return {member.name:member.type_facts for member in definition.children()
+            if member.metadata.get('direction')=='in' and member.id not in subjects}
+
+
+@lru_cache(maxsize=256)
+def _parameter_shapes(model, name):
+    return tuple((member.name, 'multiplicity' not in member.metadata)
+                 for member in model[name].members(inherited=True)
+                 if member.metadata.get('direction') in ('in', 'out', 'inout'))
+
+
+def scalar_outputs(model, name, values):
+    """Preserve this application's scalar interface; explicit native ranges stay sequences."""
+    outputs = dict(values)
+    for field, implicit in _parameter_shapes(model, name):
+        if field not in values:
+            continue
+        value = values[field]
+        if implicit and isinstance(value, (list, tuple)):
+            if len(value) != 1:
+                raise ValueError(f'{name} requires one value for {field}; native returned {len(value)}')
+            value = value[0]
+        outputs[field] = value
+    return outputs
+
+
+def scalar_calculation(model, name, **arguments):
+    value = model.calc(name, **arguments).value
+    if isinstance(value, (list, tuple)):
+        if len(value) != 1:
+            raise ValueError(f'{name} requires one result; native returned {len(value)}')
+        return value[0]
+    return value
+
+
+def action_outputs(model, name, **arguments):
+    return scalar_outputs(model, name, model.execute_action(name, **arguments))
+
+
+def analysis_outputs(model, name, **arguments):
+    return scalar_outputs(model, name, model.run_analysis(name, **arguments).outputs)
+
+
 def analysis_values(name, models=None):
-    result = load_model(models).run_analysis(name)
+    model = load_model(models)
+    result = model.run_analysis(name)
     if not result:
         raise ValueError(f"Model analysis did not satisfy its objectives: {name}: {result}")
-    return numerical_value(result.outputs)
+    return numerical_value(scalar_outputs(model, name, result.outputs))
 
 
 def record_analyses(names, output, models=None):

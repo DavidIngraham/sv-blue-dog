@@ -1,4 +1,6 @@
 """Native V&V planning, evidence applicability and meaningful negative controls."""
+from tests.native_diagnostics import assert_model_diagnostics
+
 import pytest
 from opensysml.errors import ExecutionError
 from tools.boat_analysis.model.runtime import ROOT,load_model,model_files,connection
@@ -15,7 +17,8 @@ def report(sources):return native_verification_audit(sources)
 
 
 def test_all_project_definitions_have_methods_and_objectives_without_execution(report):
-    assert not report['errors'] and not report['diagnostics']
+    assert not report['errors']
+    assert_model_diagnostics(report['diagnostics'])
     assert report['summary']==dict(verificationDefinitions=100,withPlannedMethods=100,
         declaredPlanResults=97,integrationPlans=2)
     assert report['executedByAudit'] is False and report['evidenceAcceptanceAssessed'] is False

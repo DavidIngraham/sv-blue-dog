@@ -1,4 +1,6 @@
 """The sail trade separates missing evidence, failed requirements and preference."""
+from tests.native_diagnostics import assert_model_diagnostics
+
 import json
 import re
 from pathlib import Path
@@ -37,11 +39,15 @@ def test_published_assessments_do_not_reject_unknown_candidates():
 def test_soft_sail_can_qualify_or_fail_from_actual_gates(tmp_path,gates,qualified,failed,decision):
     source=MODEL.read_text(encoding='utf-8')
     replacement='attribute gates : Evidence [7] ordered nonunique default = ('+', '.join('Evidence::'+g for g in gates)+');'
-    source,n=re.subn(r'attribute gates : Evidence \[7\] ordered nonunique default =.*?;',replacement,source,count=1,flags=re.S)
+    pattern=r'attribute gates : Evidence \[7\] ordered nonunique default =.*?;'
+    original=re.search(pattern,source,re.S).group()
+    line_offset=replacement.count('\n')-original.count('\n')
+    source,n=re.subn(pattern,replacement,source,count=1,flags=re.S)
     assert n==1
     fixture=tmp_path/'sail-trade.sysml';fixture.write_text(source,encoding='utf-8')
     result=json.loads(native('-analysis','BlueDog::Analyses::SailTrade::softAssessment','-json',models=MODELS_TRADE[:-1]+(fixture,)))
-    assert result['status']=='holds' and not result.get('diagnostics')
+    assert result['status']=='holds'
+    assert_model_diagnostics(result.get('diagnostics'),model_path=fixture,line_offset=line_offset)
     v=values(result['checks'][0]);assert v['qualified']==qualified;assert v['knownFailure']==failed
     assert decision in v['developmentDecision']
     if qualified=='true':assert 'no hardware decision' in v['developmentDecision']

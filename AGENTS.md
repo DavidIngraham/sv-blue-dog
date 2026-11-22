@@ -9,10 +9,10 @@ the checkout being changed. If they differ, use the matching pinned CLI/client
 and report the mismatch.
 
 The dependency revision is pinned in `pyproject.toml`, `uv.lock`, and
-`tools/boat_analysis/model/install.py`. Keep the CLI, Python service, MCP server
+`tools/boat_analysis/model/opensysml.json` (consumed by the installer). Keep the CLI, Python service, MCP server
 and Python client aligned. Bootstrap the pinned fork candidate with
 `python tools/boat_analysis/model/install.py`
-before `uv sync --locked`; Go 1.25+ is required for the development source build.
+before `uv sync --locked`; Go 1.27.4 is required for the development source build.
 An optional `--source /path/to/OpenSysML` uses a local checkout containing the
 exact pinned commit. See README.md.
 

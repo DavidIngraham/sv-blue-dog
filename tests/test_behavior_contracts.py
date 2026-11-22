@@ -2,7 +2,7 @@
 import itertools
 import pytest
 from opensysml.errors import ExecutionError
-from tools.boat_analysis.model.runtime import load_model,connection,model_files
+from tools.boat_analysis.model.runtime import load_model,connection,model_files,action_outputs,scalar_calculation
 from tools.boat_analysis.mission.logic import MissionLogic
 from tests.native_edits import replace_unique
 
@@ -39,8 +39,8 @@ def test_each_recovery_barrier_independently_inhibits_motor(model,field):
 def test_recovery_authority_does_not_imply_motor_permission(model):
     # A primary-loss recovery authorization must still respect unknown qualification
     # and durable recording, even when the independent path is explicitly supplied.
-    authority=dict(model.execute_action('BlueDog::Behavior::MissionLogic::RecoveryAuthority',inputs=dict(
-        eventKind='power_loss',ordinaryPermission=False,independentPath=True)))['permitted']
+    authority=action_outputs(model,'BlueDog::Behavior::MissionLogic::RecoveryAuthority',inputs=dict(
+        eventKind='power_loss',ordinaryPermission=False,independentPath=True))['permitted']
     assert authority is True
     assert execute(model,'RecoveryActuationGate',RECOVERY|dict(
         recoveryAuthorized=authority,qualificationStateKnown=False))['motorEnable'] is False
@@ -86,8 +86,8 @@ def test_unknown_restoration_is_not_coerced_to_valid():
 @pytest.mark.parametrize('field',('commandApplicable','permissionApplicable'))
 def test_native_expired_context_blocks_otherwise_nominal_sailing(model,field):
     q=lambda x:model.eval(x,context_symbol_id='BlueDog::Architecture::Interfaces')
-    expired=model.calc('BlueDog::Architecture::Interfaces::CommandApplicable',
-        [True,True,True,True,q('9 [s]'),q('10 [s]'),q('11 [s]')]).value
+    expired=scalar_calculation(model,'BlueDog::Architecture::Interfaces::CommandApplicable',
+        arguments=[True,True,True,True,q('9 [s]'),q('10 [s]'),q('11 [s]')])
     assert expired is False
     assert execute(model,'SailingActuationGate',SAILING|{field:expired})['actuate'] is False
 

@@ -1,4 +1,6 @@
 """Native architecture coverage, configuration and meaningful missing-link controls."""
+from tests.native_diagnostics import assert_model_diagnostics
+
 import pytest
 
 from tools.boat_analysis.model.architecture_audit import native_architecture_audit
@@ -18,7 +20,7 @@ def altered(sources, old, new):
 
 def test_scenarios_responsibilities_and_exchanges_have_native_correspondences(sources):
     report = native_architecture_audit(sources)
-    assert not report['diagnostics']
+    assert_model_diagnostics(report['diagnostics'])
     assert not report['errors']
     assert report['summary']['scenarios'] == 9
     assert report['summary']['scenarioSteps'] == 41

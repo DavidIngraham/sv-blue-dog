@@ -123,13 +123,14 @@ def test_structural_stiffness_and_strength_respond_to_material_evidence(native_c
         assert weak[name]==pytest.approx(nominal[name])
 
 
-def test_generated_interfaces_are_homogeneous_real_sequences(native_case):
+def test_generated_interfaces_use_native_numeric_sequences(native_case):
     import re
     for name in ['mass','operation','structure','route']:
         path = ROOT/'tools/boat_analysis/generated'/f'{name}.c'
         text=path.read_text()
         signature=re.search(r'int sysml_run\((.*?)\) \{',text,re.S)
-        assert signature[1].endswith('sysml_seq_real *result')
+        expected='sysml_seq_real' if name=='route' else 'sysml_seq_num'
+        assert signature[1].endswith(expected+' *result')
 
 
 def test_native_hull_resistance_is_in_force_balance_and_domain_outputs(native_case):

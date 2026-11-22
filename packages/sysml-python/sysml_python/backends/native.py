@@ -18,7 +18,6 @@ from filelock import FileLock
 import numpy as np
 from numpy.typing import ArrayLike, NDArray
 
-from .abi import Sequence
 from .build import build_libraries
 
 
@@ -63,14 +62,6 @@ def load_library(source: Path, *, dependencies=(), built=None):
         return _libraries[library]
 
 
-class Number(ct.Structure):
-    _fields_ = [('real', ct.c_bool), ('integer', ct.c_int64), ('value', ct.c_double)]
-
-
-class NumberSequence(ct.Structure):
-    _fields_ = [('shape', ct.c_int8), ('length', ct.c_int64), ('data', ct.POINTER(Number))]
-
-
 class NativeKernel:
     def __init__(self, spec: KernelSpec, *, _defer=False):
         self.spec = spec
@@ -80,16 +71,15 @@ class NativeKernel:
             raise ValueError('Missing sysml_run ABI')
         fields = signature[1].split(',')
         types = [field.strip().rsplit(' ', 1)[0] for field in fields[:-1]]
-        self.vector = tuple(t == 'sysml_seq_real' for t in types)
-        if len(types) != len(spec.arguments) or any(t not in ('sysml_seq_real', 'sysml_real') for t in types):
+        self.input_types = tuple(types)
+        self.vector = tuple(t in ('sysml_seq_real', 'sysml_seq_num') for t in types)
+        if len(types) != len(spec.arguments) or any(t not in ('sysml_seq_real', 'sysml_real', 'sysml_seq_num', 'sysml_num') for t in types):
             raise ValueError('Unsupported native input ABI: ' + signature[1])
         output = fields[-1].strip()
-        outputs = {'sysml_seq_real *result': Sequence, 'sysml_seq_num *result': NumberSequence,
-                   'sysml_real *result': ct.c_double, 'sysml_num *result': Number}
-        if output not in outputs:
+        if output not in ('sysml_seq_real *result', 'sysml_seq_num *result', 'sysml_real *result', 'sysml_num *result'):
             raise ValueError('Unsupported native output ABI: ' + output)
-        self.result_type = outputs[output]
-        if self.result_type in (ct.c_double, Number) and spec.output_size not in (None, 1):
+        self.scalar_output = output in ('sysml_real *result', 'sysml_num *result')
+        if self.scalar_output and spec.output_size not in (None, 1):
             raise ValueError('Scalar output requires size 1')
         shim = self._shim(output.split(' *')[0])
         wrapper = spec.source.parent / ('batch-' + hashlib.sha256(shim.encode()).hexdigest()[:24] + '.c')
@@ -107,40 +97,77 @@ class NativeKernel:
 
     def _load(self, built=None):
         self.lib, self.lock = load_library(self.wrapper, dependencies=(self.spec.source,), built=built)
-        self.lib.sysml_run.argtypes = [Sequence if v else ct.c_double for v in self.vector] + [ct.POINTER(self.result_type)]
-        self.lib.sysml_run.restype = ct.c_int
         pointer = ct.POINTER(ct.c_double)
+        self.lib.sysml_python_run.argtypes = [ct.POINTER(pointer), ct.POINTER(ct.c_int64), ct.POINTER(pointer), ct.POINTER(ct.c_int64)]
+        self.lib.sysml_python_run.restype = ct.c_int
+        self.lib.sysml_python_error.restype = ct.c_char_p
         self.lib.sysml_python_batch.argtypes = [ct.c_int64, ct.POINTER(pointer), ct.POINTER(ct.c_int64),
             ct.POINTER(ct.c_int64), ct.c_int64, pointer, ct.POINTER(ct.c_int), ct.c_void_p]
         self.lib.sysml_python_batch.restype = None
 
     def _shim(self, output):
-        args = []
-        for i, vector in enumerate(self.vector):
-            args.append(f'(sysml_seq_real){{2, widths[{i}], inputs[{i}] + row * strides[{i}]}}' if vector
-                        else f'inputs[{i}][row * strides[{i}]]')
-        check = '' if output in ('sysml_real', 'sysml_num') else 'if (out.shape != 2 || out.len != width || !out.data) message = "Output ABI mismatch";'
-        value = {'sysml_real': 'out', 'sysml_num': '(out.real ? out.r : out.i)',
-                 'sysml_seq_real': 'out.data[j]',
-                 'sysml_seq_num': '(out.data[j].real ? out.data[j].r : out.data[j].i)'}[output]
+        args, declarations, preparation, cleanup = [], [], [], []
+        for i, kind in enumerate(self.input_types):
+            if kind == 'sysml_seq_num':
+                declarations.append(f'sysml_num *argument_{i} = NULL;')
+                preparation.append(f'''if (widths[{i}] < 0 || (uint64_t)widths[{i}] > SIZE_MAX / sizeof(sysml_num)) {{ message = "Invalid native vector width"; goto done; }}
+    if (widths[{i}]) {{ argument_{i} = malloc((size_t)widths[{i}] * sizeof(sysml_num)); if (!argument_{i}) {{ message = "Out of memory"; goto done; }} }}
+    for (int64_t j = 0; j < widths[{i}]; j++) argument_{i}[j] = sysml_nr(inputs[{i}][j]);''')
+                args.append(f'(sysml_seq_num){{2, widths[{i}], argument_{i}}}')
+                cleanup.append(f'free(argument_{i});')
+            elif kind == 'sysml_seq_real':
+                args.append(f'(sysml_seq_real){{2, widths[{i}], inputs[{i}]}}')
+            elif kind == 'sysml_num':
+                args.append(f'sysml_nr(inputs[{i}][0])')
+            else:
+                args.append(f'inputs[{i}][0]')
+        count = '1' if self.scalar_output else 'out.len'
+        check = '' if self.scalar_output else 'if (out.shape != 2 || out.len < 0 || (out.len && !out.data)) { message = "Output ABI mismatch"; goto done; }'
+        value = {'sysml_real': 'out', 'sysml_num': 'sysml_num_real(out)',
+                 'sysml_seq_real': 'out.data[j]', 'sysml_seq_num': 'sysml_num_real(out.data[j])'}[output]
         return f'''#include "{self.spec.source.name}"
+#include <stdlib.h>
+static const char *sysml_python_message;
+static double *sysml_python_values;
+static int64_t sysml_python_capacity;
+const char *sysml_python_error(void) {{ return sysml_python_message; }}
+int sysml_python_run(double **inputs, int64_t *widths, double **values, int64_t *length) {{
+    const char *message = NULL;
+    {' '.join(declarations)}
+    {' '.join(preparation)}
+    {output} out;
+    if (sysml_run({', '.join([*args, '&out'])})) {{ message = sysml_error(); if (!message) message = "Native calculation failed"; goto done; }}
+    {check}
+    int64_t count = {count};
+    if ((uint64_t)count > SIZE_MAX / sizeof(double)) {{ message = "Invalid output width"; goto done; }}
+    if (count > sysml_python_capacity) {{
+        double *next = realloc(sysml_python_values, (size_t)count * sizeof(double));
+        if (!next) {{ message = "Out of memory"; goto done; }}
+        sysml_python_values = next; sysml_python_capacity = count;
+    }}
+    for (int64_t j = 0; j < count; j++) {{
+        double value = {value};
+        if (!isfinite(value)) {{ message = "Nonfinite native output"; goto done; }}
+        sysml_python_values[j] = value;
+    }}
+    *values = sysml_python_values; *length = count;
+done:
+    {' '.join(cleanup)}
+    sysml_python_message = message;
+    return message ? 1 : 0;
+}}
 void sysml_python_batch(int64_t count, double **inputs, int64_t *widths, int64_t *strides,
                 int64_t width, double *values, int *status, char *errors) {{
     for (int64_t row = 0; row < count; row++) {{
-        {output} out;
+        double *row_inputs[{max(1,len(args))}];
+        for (int64_t i = 0; i < {len(args)}; i++) row_inputs[i] = inputs[i] + row * strides[i];
+        double *out = NULL; int64_t length = 0;
         const char *message = NULL;
-        if (sysml_run({', '.join([*args, '&out'])})) {{ message = sysml_error(); if (!message) message = "Native calculation failed"; }}
-        else {{ {check} }}
-        if (!message) for (int64_t j = 0; j < width; j++) {{
-            double value = {value};
-            if (!isfinite(value)) {{ message = "Nonfinite native output"; break; }}
-            values[row * width + j] = value;
-        }}
+        if (sysml_python_run(row_inputs, widths, &out, &length)) message = sysml_python_error();
+        else if (length != width) message = "Output ABI mismatch";
         status[row] = message ? 1 : 0;
-        if (message) {{
-            snprintf(errors + row * 512, 512, "%s", message);
-            for (int64_t j = 0; j < width; j++) values[row * width + j] = NAN;
-        }}
+        if (message) snprintf(errors + row * 512, 512, "%s", message);
+        for (int64_t j = 0; j < width; j++) values[row * width + j] = message ? NAN : out[j];
     }}
 }}
 '''
@@ -152,25 +179,17 @@ void sysml_python_batch(int64_t count, double **inputs, int64_t *widths, int64_t
                   for v, vector in zip(values, self.vector)]
         if any(a.ndim != int(v) or not np.isfinite(a).all() for a, v in zip(arrays, self.vector)):
             raise ValueError('Finite vectors/scalars required by native ABI')
-        args = [Sequence(2, a.size, a.ctypes.data_as(ct.POINTER(ct.c_double))) if v else float(a)
-                for a, v in zip(arrays, self.vector)]
+        pointer = ct.POINTER(ct.c_double)
+        pointers = (pointer * len(arrays))(*(a.ctypes.data_as(pointer) for a in arrays))
+        widths = (ct.c_int64 * len(arrays))(*(a.size for a in arrays))
         with self.lock:
-            out = self.result_type()
-            if self.lib.sysml_run(*args, ct.byref(out)):
-                raise ValueError(self.lib.sysml_error().decode())
-            if self.result_type is ct.c_double:
-                result = np.array([out.value])
-            elif self.result_type is Number:
-                result = np.array([out.value if out.real else out.integer], dtype=float)
-            else:
-                if out.shape != 2 or out.length < 0 or (out.length and not out.data):
-                    raise ValueError('Output ABI mismatch')
-                if self.spec.output_size is not None and out.length != self.spec.output_size:
-                    raise ValueError('Output ABI mismatch')
-                if self.result_type is NumberSequence:
-                    result = np.array([out.data[i].value if out.data[i].real else out.data[i].integer for i in range(out.length)])
-                else:
-                    result = np.ctypeslib.as_array(out.data, shape=(out.length,)).copy() if out.length else np.empty(0)
+            out = pointer()
+            length = ct.c_int64()
+            if self.lib.sysml_python_run(pointers, widths, ct.byref(out), ct.byref(length)):
+                raise ValueError(self.lib.sysml_python_error().decode())
+            if self.spec.output_size is not None and length.value != self.spec.output_size:
+                raise ValueError('Output ABI mismatch')
+            result = np.ctypeslib.as_array(out, shape=(length.value,)).copy() if length.value else np.empty(0)
         if not np.isfinite(result).all():
             raise ValueError('Nonfinite native output')
         return result
@@ -187,7 +206,7 @@ void sysml_python_batch(int64_t count, double **inputs, int64_t *widths, int64_t
         if set(shared) & set(cases) or set(shared) | set(cases) != set(self.spec.arguments) or not cases:
             raise ValueError('Supply each argument exactly once in shared or cases')
         width = self.spec.output_size
-        if width is None or width < 1 or (self.result_type in (ct.c_double, Number) and width != 1):
+        if width is None or width < 1 or (self.scalar_output and width != 1):
             raise ValueError('Batch requires a fixed positive output size')
         arrays = []; strides = []; widths = []; count = None
         for name, vector in zip(self.spec.arguments, self.vector):

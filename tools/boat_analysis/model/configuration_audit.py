@@ -1,4 +1,5 @@
 """Native configuration identity and resource-accounting scope audit."""
+from .runtime import analysis_outputs
 from dataclasses import asdict
 import hashlib,json
 from pathlib import Path
@@ -61,7 +62,7 @@ def native_configuration_audit(sources=None):
     for feature,owner in owner_bindings.items():
         if m.eval('BlueDog::Configurations::Management::'+feature+' == '+owner,context_symbol_id='BlueDog::Configurations::Management') is not True:
             errors.append('C10 Accounting binding differs from its declared owner: '+feature)
-    review=m.run_analysis('BlueDog::Configurations::Management::AccountingReview',subject='BlueDog::Configurations::Management::ic01').outputs
+    review=analysis_outputs(m, 'BlueDog::Configurations::Management::AccountingReview',subject='BlueDog::Configurations::Management::ic01')
     open_installation=[name for name,cell in zip(tables['Installation'].columns[2:7],tables['Installation'].rows[0].cells[2:7]) if not cell]
     open_quantities=[dict(scope=r.element.id,missingPeak=not bool(r.cells[3])) for r in tables['Allocations'] if r.cells[2]]
     return dict(runtimeRevision=REVISION,modelHash=m.hash,

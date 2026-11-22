@@ -53,7 +53,7 @@ parameters = "BlueDog::Analyses::Sizing::Inputs.parameterValues"
 materials = "BlueDog::Analyses::Sizing::Inputs.materialValues"
 
 [tool.uv.sources]
-opensysml = { path = ".tools/develop-23ca2e2f0/source/client/python" }
+opensysml = { path = ".tools/develop-8b67ddd3f/source/client/python" }
 sysml-python-runtime = { path = "packages/sysml-python", editable = true }
 
 [tool.sysml_python.exports.structure]

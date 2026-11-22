@@ -1,4 +1,5 @@
 """Ingest recorded bus and target-observation measurements; never invent hardware data."""
+from tools.boat_analysis.model.runtime import scalar_calculation
 import argparse,csv,hashlib,json,math
 from pathlib import Path
 import numpy as np
@@ -35,9 +36,9 @@ def ingest(power_path, observation_path, metadata_path):
     if not math.isfinite(replaced) or not 0<=replaced<=base:raise ValueError('Replacement exceeds the existing base electronics allocation')
     if replaced and not metadata.get('replacementScope'):raise ValueError('Identify exactly which base functions the measured stack replaces')
     m=load_model()
-    increment=float(m.calc('BlueDog::Analyses::EncounterFeasibility::InstalledIncrement',arguments=[average,replaced]).value)
-    headroom=float(m.calc('BlueDog::Analyses::EncounterFeasibility::EnergyScreen',arguments=[increment]).value)
-    capacity=float(m.calc('BlueDog::Analyses::EncounterFeasibility::CapacityLowerBound',arguments=[increment]).value)
+    increment=float(scalar_calculation(m, 'BlueDog::Analyses::EncounterFeasibility::InstalledIncrement', arguments=[average,replaced]))
+    headroom=float(scalar_calculation(m, 'BlueDog::Analyses::EncounterFeasibility::EnergyScreen', arguments=[increment]))
+    capacity=float(scalar_calculation(m, 'BlueDog::Analyses::EncounterFeasibility::CapacityLowerBound', arguments=[increment]))
     return dict(metadata=metadata,sourceFiles={str(p.resolve()):hashlib.sha256(p.read_bytes()).hexdigest() for p in paths},
         averageBusW=average,observedPeakBusW=float(max(watts)),maximumPowerSampleGapS=float(max(np.diff(times))),
         maximumObservedLatencyS=max(latency) if latency else None,latencyP95S=float(np.quantile(latency,.95)) if latency else None,

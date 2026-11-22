@@ -1,6 +1,8 @@
 """Exercise native cruise/reliability calculations and DFMEA traceability."""
+from tests.native_diagnostics import assert_model_diagnostics
+
 import pytest
-from tests.native_cases import native
+from tests.native_cases import native, scalar_display
 
 
 @pytest.fixture
@@ -10,8 +12,8 @@ def cruise(run_model):
                   'part candidate :> BlueDog::Configurations::Examples::Reliability::gorgeIllustration {' + body + '} }')
         code, report = run_model(source, '-instantiate', 'ReliabilityTest::candidate', '-analysis',
                                  f'BlueDog::Analyses::Reliability::{analysis} ReliabilityTest::candidate')
-        assert not [d for d in report['diagnostics'] or [] if d['pass'] != 'runtime']
-        values = {v['name']: v['value'] for v in report['checks'][0]['values']} if report['checks'] else {}
+        assert_model_diagnostics(report['diagnostics'], runtime=True)
+        values = {v['name']: scalar_display(v['value']) for v in report['checks'][0]['values']} if report['checks'] else {}
         return code, values
     return run
 

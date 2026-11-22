@@ -1,4 +1,6 @@
 """Integration checks for the native publishing outputs, not a second SysML parser."""
+from tests.native_diagnostics import assert_model_diagnostics
+
 from types import SimpleNamespace
 import json
 from pathlib import Path
@@ -20,16 +22,16 @@ def published_model():
     model.markdown = native_register()
     model.nodes = dict(re.findall(r'"(n[0-9]+)" \[.*?<b>([A-Za-z0-9_:]+) :', model.dot))
     model.nodes = {key: name.rsplit("::", 1)[-1] for key, name in model.nodes.items()}
-    links = re.findall(r'"(n[0-9]+)" -> "(n[0-9]+)" \[label="derive"', model.dot)
+    links = re.findall(r'"(n[0-9]+)" -> "(n[0-9]+)" \[label="«derive»"', model.dot)
     model.edges = [(model.nodes[b], model.nodes[a]) for a, b in links]
-    links = re.findall(r'"(n[0-9]+)" -> "(n[0-9]+)" \[label="refine"', model.dot)
+    links = re.findall(r'"(n[0-9]+)" -> "(n[0-9]+)" \[label="«refine»"', model.dot)
     model.refinements = {(model.nodes[a], model.nodes[b]) for a, b in links
                          if a in model.nodes and b in model.nodes}
     return model
 
 
 def test_native_validation():
-    assert not json.loads(native("-validate", "-json"))["diagnostics"]
+    assert_model_diagnostics(json.loads(native("-validate", "-json"))["diagnostics"])
 
 def test_challenge_is_standalone():
     from tools.boat_analysis.model.runtime import ROOT, connection, load_model
@@ -153,9 +155,9 @@ def test_focused_views_cover_all_derivations(published_model, rendered_site):
             nodes = {key: name.rsplit('::', 1)[-1] for key, name in nodes.items()}
             assert 1 <= len(nodes) <= 40, page
             assert 'flowchart BT' in diagram
-            for child, parent in re.findall(r'(n[0-9]+) -\.->\|"derive"\| (n[0-9]+)', diagram):
+            for child, parent in re.findall(r'(n[0-9]+) -\.->\|"«derive»"\| (n[0-9]+)', diagram):
                 edges.add((nodes[parent], nodes[child]))
-            for detail, abstract in re.findall(r'(n[0-9]+) -\.->\|"refine"\| (n[0-9]+)', diagram):
+            for detail, abstract in re.findall(r'(n[0-9]+) -\.->\|"«refine»"\| (n[0-9]+)', diagram):
                 refinements.add((nodes[detail], nodes[abstract]))
     assert edges == set(published_model.edges)
     assert refinements == published_model.refinements
@@ -189,9 +191,9 @@ def test_planned_verification_cannot_report_a_pass(run_model, case):
     code, report = run_model('package VerificationProbe {}', '-analysis',
                             case)
     assert code != 0
-    assert not [d for d in report['diagnostics'] or [] if d['pass'] != 'runtime']
+    assert_model_diagnostics(report['diagnostics'], runtime=True)
     values = {v['name']: v['value'] for v in report['checks'][0]['values']}
-    assert values['verdict'] == 'VerdictKind::inconclusive'
+    assert values['verdict'] == '[VerdictKind::inconclusive]'
 
 
 @pytest.mark.parametrize("view,actions", [
@@ -204,7 +206,12 @@ def test_oosem_scenarios_render_declared_behavior(view, actions):
     assert "declares no nodes" not in diagram
     for action in actions:
         assert action in diagram
-    assert diagram.count(" --> ") == len(actions) - 1
+    # Native action views distinguish declared control order from parameter flows.
+    nodes = dict((definition, node) for node, definition in re.findall(
+        r'subgraph (n\d+) \["`\*«action»\* \*\*\w+ : (\w+)\*\*', diagram))
+    assert set(nodes) == set(actions)
+    control = set(re.findall(r'(n\d+)_anchor -\.-> (n\d+)_anchor', diagram))
+    assert control == {(nodes[a], nodes[b]) for a, b in zip(actions, actions[1:])}
 
 
 def test_oosem_context_exposes_mission_participants():

@@ -1,4 +1,6 @@
 """Native configuration applicability, accounting boundaries and meaningful negative controls."""
+from tests.native_diagnostics import assert_model_diagnostics
+
 import pytest
 from tools.boat_analysis.model.runtime import ROOT,connection,load_model,model_files
 from tools.boat_analysis.model.configuration_audit import native_configuration_audit
@@ -12,7 +14,8 @@ def report(sources):return native_configuration_audit(sources)
 
 
 def test_all_top_level_design_parameter_parts_have_context_and_no_acceptance(report):
-    assert not report['errors'] and not report['diagnostics']
+    assert not report['errors']
+    assert_model_diagnostics(report['diagnostics'])
     assert report['summary']==dict(configurationContexts=12,accountingScopes=7,topLevelDesignParameterParts=9)
     assert report['review']==dict(scopeCount=7,allScopesSameConfiguration=True,installationReconciled=False,
         resourceEvidenceReady=False,ready=False)

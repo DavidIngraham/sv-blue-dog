@@ -50,3 +50,12 @@ def native_sailing_case():
         subject = f"BlueDog::Configurations::Examples::Sailing::{example}"
         arguments.extend(("-instantiate", subject, "-analysis", f"BlueDog::Analyses::Sailing::{analysis} {subject}"))
     return native(*arguments, "-json")
+
+
+def scalar_display(text):
+    """Read a singleton CLI display at a scalar assertion boundary."""
+    if text.startswith('[') and text.endswith(']'):
+        inner=text[1:-1]
+        if inner and ',' not in inner and not inner.startswith('['):
+            return inner
+    return text

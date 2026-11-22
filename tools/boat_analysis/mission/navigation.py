@@ -8,7 +8,7 @@ from functools import lru_cache
 import math
 import numpy as np
 from opensysml import EnumLiteral
-from ..model.runtime import load_model
+from ..model.runtime import load_model, analysis_outputs, analysis_input_types
 
 @lru_cache(maxsize=1)
 def rule_model():
@@ -17,8 +17,7 @@ def rule_model():
 
 @lru_cache(maxsize=8)
 def interface(name):
-    return {s.name:s.type_facts for s in rule_model().find(name).children()
-            if s.metadata.get('direction') == 'in'}
+    return analysis_input_types(rule_model(),name)
 
 @lru_cache(maxsize=8192)
 def _evaluate(name, items):
@@ -27,7 +26,7 @@ def _evaluate(name, items):
         raise ValueError('Native navigation assessment requires every input')
     args={k:EnumLiteral(kinds[k].resolved_id+'::'+v,kinds[k].resolved_id)
           if kinds[k].resolved_kind=='enumDef' else v for k,v in items}
-    outputs=rule_model().run_analysis(name, subject=name.rsplit('::',1)[0]+'::context', named_arguments=args).outputs
+    outputs=analysis_outputs(rule_model(), name, subject=name.rsplit('::',1)[0]+'::context', named_arguments=args)
     return {k:v.literal_id.rsplit('::',1)[-1] if isinstance(v,EnumLiteral) else v for k,v in outputs.items()}
 
 def evaluate(name, **inputs):

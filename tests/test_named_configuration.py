@@ -3,7 +3,7 @@ import json
 import pytest
 
 from tools.boat_analysis.evidence.records import run_record, validate
-from tools.boat_analysis.model.runtime import ROOT, analysis_values, load_model, model_files, numerical_value
+from tools.boat_analysis.model.runtime import ROOT, analysis_values, load_model, model_files, numerical_value, scalar_outputs
 from tools.boat_analysis.mission.integrated_sizing import named_configuration
 
 
@@ -49,13 +49,15 @@ def test_configuration_mutation_changes_native_inputs_and_recovery_result(tmp_pa
     source = source.replace('attribute :>> battery_Wh = 1300;', 'attribute :>> battery_Wh = 900;')
     altered.write_text(source)
     model = load_model(tuple(p for p in model_files() if p != original)+(altered,))
-    inputs = numerical_value(model.run_analysis('BlueDog::Analyses::IntegratedCandidate::Inputs').outputs)
+    inputs = numerical_value(scalar_outputs(model,'BlueDog::Analyses::IntegratedCandidate::Inputs',
+        model.run_analysis('BlueDog::Analyses::IntegratedCandidate::Inputs').outputs))
     design = dict(zip(inputs['designNames'],inputs['designValues'],strict=True))
     result = model.run_analysis('BlueDog::Analyses::IntegratedCandidate::IC01RecoveryIllustration')
     assert design['battery_Wh'] == 900
-    assert result.outputs['mainNameplateWh'] == 900
-    assert float(result.outputs['remainingWh']) == pytest.approx(7)
-    assert result.outputs['reserveFits'] is False
+    outputs=scalar_outputs(model,'BlueDog::Analyses::IntegratedCandidate::IC01RecoveryIllustration',result.outputs)
+    assert outputs['mainNameplateWh'] == 900
+    assert float(outputs['remainingWh']) == pytest.approx(7)
+    assert outputs['reserveFits'] is False
 
 
 def test_recovery_screen_rejects_negative_exposure():
@@ -70,8 +72,8 @@ def test_ic01_recovery_screen_rejects_an_alternate_configuration():
         subject='BlueDog::Configurations::reference', named_arguments=dict(exposureHours=4,
         distanceM=600, alongCurrentMps=-.4, crossCurrentMps=0, inverted=False))
     assert not result
-    assert result.outputs['configurationApplicable'] is False
-    assert result.outputs['reserveFits'] is False
+    assert scalar_outputs(load_model(),'BlueDog::Analyses::IntegratedCandidate::RecoveryScreen',result.outputs)['configurationApplicable'] is False
+    assert scalar_outputs(load_model(),'BlueDog::Analyses::IntegratedCandidate::RecoveryScreen',result.outputs)['reserveFits'] is False
 
 
 def test_named_demonstration_links_native_arithmetic_to_recovery_policy(tmp_path):
@@ -82,7 +84,8 @@ def test_named_demonstration_links_native_arithmetic_to_recovery_policy(tmp_path
     validate(report['sourceHashes'])
     assert report['configuration'] == 'BlueDog::Configurations::IC01::design'
     assert report['physicalQualification'] is False
-    assert report['runtimeRevision'].startswith('23ca2e2f0')
+    from tools.boat_analysis.model.install import REVISION
+    assert report['runtimeRevision']==REVISION
     assert set(report['nativeAnalyses']) == set(CASES)
     traces = report['behaviorTraces']
     safe = traces['safeUnassistedRighting']

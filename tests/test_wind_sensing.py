@@ -42,7 +42,7 @@ def test_wind_thread_reaches_current_mission_root(rendered_site):
                  'windObservation', 'windSpeedAccuracy', 'windDirectionAccuracy',
                  'windSampleCadence', 'windStaleInvalidation', 'windSensingEndurance']:
         assert node in diagram
-    assert '|"dependency"|' in diagram and '|"derive"|' in diagram
+    assert '|"dependency"|' in diagram and '|"«derive»"|' in diagram
     assert 'E-147 WindSpeedAccuracy' in text
 
 
@@ -52,7 +52,7 @@ def test_all_requirement_views_include_their_upstream_context(rendered_site):
     nodes=dict(re.findall(r'"(n\d+)" \[.*?<b>((?:GorgeChallenge|BlueDog::Goals|BlueDog::Requirements)::\w+) :',dot))
     names={q.rsplit('::',1)[-1] for q in nodes.values()}
     edges={(nodes[a].rsplit('::',1)[-1],nodes[b].rsplit('::',1)[-1])
-           for a,b in re.findall(r'"(n\d+)" -> "(n\d+)" \[label="(?:derive|refine)"',dot)
+           for a,b in re.findall(r'"(n\d+)" -> "(n\d+)" \[label="«(?:derive|refine)»"',dot)
            if a in nodes and b in nodes}
     dependencies={(a,b) for a,b in basis_links(native('-render-document','BlueDogDocuments::RelationshipRegister')) if a in names and b in names}
     deferred_report=native('-render-document','BlueDogDocuments::FutureMissionRequirements')

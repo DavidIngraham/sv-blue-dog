@@ -3,6 +3,7 @@ from __future__ import annotations
 
 from dataclasses import asdict, is_dataclass
 from fractions import Fraction
+from tools.boat_analysis.model.runtime import scalar_outputs
 import hashlib
 import json
 from pathlib import Path
@@ -270,7 +271,7 @@ def run_study(config_or_path: StudyConfig | str | Path | dict[str, Any], *, mode
             error_message = f'{path} ({case_id}): native execution failed: {type(error).__name__}: {error}'
         if result is not None:
             try:
-                report['nativeOutputs'][key] = _native_json(result.outputs)
+                report['nativeOutputs'][key] = _native_json(scalar_outputs(model, case_id, result.outputs))
                 report['nativeAnalyses'][key] = _native_report(result)
             except Exception as error:
                 failures.append(f'{path} ({case_id}): native result export failed: {type(error).__name__}: {error}')

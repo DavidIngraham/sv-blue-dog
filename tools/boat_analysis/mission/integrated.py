@@ -1,4 +1,5 @@
 """Replay one allocated candidate through sensing, guidance, energy and recovery."""
+from tools.boat_analysis.model.runtime import scalar_calculation
 import argparse
 from copy import deepcopy
 from dataclasses import asdict
@@ -46,7 +47,7 @@ def scenarios(record):
         rows.append(run('clear',weather=[270,wind,.4]));rows[-1]['windMps']=wind
     casualties=[run(kind,events=[Event(30,kind)]) for kind in ('sensing_loss','steering_loss','power_loss','capsize')]
     exposure=record['replay']['concept']['passageHours']
-    bank=load_model().calc('BlueDog::Analyses::IntegratedCandidate::RecoveryBankAfterExposure',arguments=[exposure]).value
+    bank=scalar_calculation(load_model(), 'BlueDog::Analyses::IntegratedCandidate::RecoveryBankAfterExposure', arguments=[exposure])
     coverage=[]
     for inverted in (False,True):
         for x in (40,-300,-640):

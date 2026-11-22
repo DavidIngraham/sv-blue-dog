@@ -1,4 +1,5 @@
 """Native hazard/control/disposition audit; no risk acceptance or probability inference."""
+from .runtime import analysis_outputs
 from dataclasses import asdict
 import hashlib,json
 from pathlib import Path
@@ -35,8 +36,8 @@ def native_safety_audit(sources=None):
         if row.cells[1]==(True,) and name not in mapped:errors.append('S02 Unmapped critical failure: '+name)
     open_records=[dict(hazard=r.element.id,missing=[name for name,cell in zip(tables['Dispositions'].columns[5:8],r.cells[5:8]) if not cell],
         closed=r.cells[8][0]) for r in tables['Dispositions']]
-    safety=m.run_analysis('BlueDog::Analyses::Safety::SafetyReview',subject='BlueDog::Analyses::Safety::gorge').outputs
-    fmea=m.run_analysis('FailureAnalysis::DesignFailureReview',subject='BlueDog::Analyses::Safety::DFMEA::starter').outputs
+    safety=analysis_outputs(m, 'BlueDog::Analyses::Safety::SafetyReview',subject='BlueDog::Analyses::Safety::gorge')
+    fmea=analysis_outputs(m, 'FailureAnalysis::DesignFailureReview',subject='BlueDog::Analyses::Safety::DFMEA::starter')
     return dict(runtimeRevision=REVISION,modelHash=m.hash,
         sourceHashes={str(Path(p).relative_to(ROOT)):hashlib.sha256(t.encode()).hexdigest() for p,t in sources},
         auditSources={str(p.relative_to(ROOT)):hashlib.sha256(p.read_text().encode()).hexdigest() for p in (q,Path(__file__))},

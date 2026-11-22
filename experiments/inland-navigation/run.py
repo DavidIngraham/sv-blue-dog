@@ -10,7 +10,7 @@ ROOT = Path(__file__).resolve().parents[2]
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 from opensysml import EnumLiteral
-from tools.boat_analysis.model.runtime import connection
+from tools.boat_analysis.model.runtime import connection, analysis_input_types, scalar_outputs
 from tools.boat_analysis.model.install import RELEASE
 
 HERE = Path(__file__).resolve().parent
@@ -18,8 +18,7 @@ RULES = ROOT/'models/libraries/navigation'
 SOURCES = [RULES/'inland-pair.sysml', RULES/'inland-obligations.sysml']
 @lru_cache(maxsize=16)
 def input_types(model, analysis="InlandNavigationExperiment::Assess"):
-    return {s.name: s.type_facts for s in model.find(analysis).children()
-            if s.metadata.get('direction') == 'in'}
+    return analysis_input_types(model,analysis)
 
 def load():
     return connection().parse_sources(tuple((str(p), p.read_text()) for p in SOURCES), strict=True)
@@ -50,7 +49,7 @@ def assess(model, inputs, analysis="InlandNavigationExperiment::Assess"):
         subject=analysis.rsplit('::', 1)[0]+'::context', named_arguments=args)
     if not result:
         raise RuntimeError(str(result))
-    return decode(result.outputs)
+    return decode(scalar_outputs(model,analysis,result.outputs))
 
 def execute_case(model, fixture, case):
     memory = fixture['base'].get('previousMemory')

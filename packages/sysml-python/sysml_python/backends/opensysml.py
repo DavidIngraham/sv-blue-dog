@@ -4,6 +4,7 @@ import json
 import math
 import os
 import subprocess
+import tempfile
 from pathlib import Path
 
 
@@ -24,7 +25,11 @@ class OpenSysML:
         return result.stdout
 
     def elements(self):
-        return json.loads(self.run('-convert', 'api-json'))
+        with tempfile.TemporaryDirectory(prefix='sysml-library-references-') as directory:
+            references = Path(directory) / 'references.json'
+            elements = json.loads(self.run('-convert', 'api-json', '-library-references', references))
+            self._library_references = {entry['@id']: entry for entry in json.loads(references.read_text())}
+            return elements
 
     def record_source(self, definitions):
         """Generate standalone model records through the matching upstream service."""
@@ -43,7 +48,7 @@ class OpenSysML:
         with connection:
             require_type_facts(connection)
             model = connection.parse_sources(self.sources, strict=True)
-            return generate_source(model, json.dumps([p.read_text(encoding='utf-8') for p in self.sources]),
+            return generate_source(model, [p.read_text(encoding='utf-8') for p in self.sources],
                                    format='dataclass', selected=sorted(definitions))
 
     def index(self):
@@ -64,10 +69,16 @@ class OpenSysML:
     def real_shape(self, feature):
         resolve = lambda r: self.index()[r['@id']]
         types = feature.get('type', [])
-        if len(types) != 1 or resolve(types[0]).get('qualifiedName') != 'ScalarValues::Real':
+        type_info = (self.index().get(types[0]['@id']) or self._library_references.get(types[0]['@id'], {})) if len(types) == 1 else {}
+        if type_info.get('qualifiedName') != 'ScalarValues::Real':
             raise ValueError(f"Unsupported numerical type: {feature.get('qualifiedName')}")
         if 'multiplicity' not in feature:
             return []
+        if 'upperBound' not in feature:
+            multiplicity = resolve(feature['multiplicity'])
+            if multiplicity.get('@type') == 'Multiplicity' and 'upperBound' not in multiplicity:
+                return []
+            raise ValueError('Numerical multiplicity has no native upper bound')
         upper = resolve(feature['upperBound'])
         if upper['@type'] == 'LiteralInfinity':
             return [None]

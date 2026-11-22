@@ -1,4 +1,6 @@
 """Decision evidence must distinguish mandatory criteria, studies, ties and authority."""
+from tests.native_diagnostics import assert_model_diagnostics
+
 from pathlib import Path
 import pytest
 from tools.boat_analysis.model.runtime import ROOT,connection,model_files
@@ -9,7 +11,8 @@ EXAMPLE=ROOT/'reviews/se-skills-2026-10-23/07-trade-decisions/skill/references/n
 
 def test_native_decision_scope_and_current_evidence_are_explicit():
     r=native_decision_audit()
-    assert not r['errors'] and not r['diagnostics']
+    assert not r['errors']
+    assert_model_diagnostics(r['diagnostics'])
     assert r['summary']==dict(workingDecisions=8,openQuestions=6,designBasisRecords=6,
         totalDecisionRecords=20,allocationReviews=80,declaredCriteria=7,
         criterionClasses=dict(mandatory=6,comparativeStudy=1))
@@ -93,8 +96,8 @@ def mechanism(text):
 def test_native_tie_is_reported_and_first_selection_is_order_dependent():
     source=EXAMPLE.read_text()
     first=mechanism(source);reversed_order=mechanism(source.replace('(a,b)','(b,a)'))
-    assert first.outputs['selectedAlternative'].type_symbol_id=='DecisionMechanismExample::a'
-    assert reversed_order.outputs['selectedAlternative'].type_symbol_id=='DecisionMechanismExample::b'
+    assert first.outputs['selectedAlternative'][0].type_symbol_id=='DecisionMechanismExample::a'
+    assert reversed_order.outputs['selectedAlternative'][0].type_symbol_id=='DecisionMechanismExample::b'
     assert [x.result for x in first.evaluations]==[10,10]
     assert sum(x.selected for x in first.evaluations)==sum(x.tied for x in first.evaluations)==1
 
@@ -103,7 +106,7 @@ def test_native_tie_is_reported_and_first_selection_is_order_dependent():
 def test_native_preference_reverses_with_supplied_metric(metric,selected):
     text=EXAMPLE.read_text().replace('part b : Option { attribute :>> metric = 10; }',f'part b : Option {{ attribute :>> metric = {metric}; }}')
     result=mechanism(text)
-    assert result.outputs['selectedAlternative'].type_symbol_id=='DecisionMechanismExample::'+selected
+    assert result.outputs['selectedAlternative'][0].type_symbol_id=='DecisionMechanismExample::'+selected
     assert not any(x.error for x in result.evaluations)
 
 
@@ -117,7 +120,7 @@ def test_native_missing_metric_is_visible_not_zero():
 def test_native_supplied_admitted_subset_is_the_only_selection_pool():
     result=mechanism(EXAMPLE.read_text().replace('(a,b)','(a)'))
     assert len(result.evaluations)==1
-    assert result.outputs['selectedAlternative'].type_symbol_id=='DecisionMechanismExample::a'
+    assert result.outputs['selectedAlternative'][0].type_symbol_id=='DecisionMechanismExample::a'
 
 
 def test_decision_and_criterion_registers_are_published(rendered_site):

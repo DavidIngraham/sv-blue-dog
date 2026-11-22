@@ -1,4 +1,7 @@
 """Native inverse-polar, hull-screening and cruise-coupling regressions."""
+from tests.native_diagnostics import assert_model_diagnostics
+from tests.native_cases import scalar_display
+
 import math
 
 import pytest
@@ -11,8 +14,8 @@ def sailing(run_model):
                   f'part candidate : {base} {{ {body} }} }}')
         code, report = run_model(source, '-instantiate', 'SailingTest::candidate',
                                  '-analysis', f'BlueDog::Analyses::Sailing::{analysis} SailingTest::candidate')
-        assert not [d for d in report['diagnostics'] or [] if d['pass'] != 'runtime']
-        values = {v['name']: v['value'] for c in report['checks'] or [] for v in c['values']}
+        assert_model_diagnostics(report['diagnostics'], runtime=True)
+        values = {v['name']: scalar_display(v['value']) for c in report['checks'] or [] for v in c['values']}
         return code, values
     return run
 
@@ -125,7 +128,7 @@ def test_coupled_polar_legs_change_cruise_exposure(run_model):
         code, report = run_model('package SailingTest {}', '-instantiate', f'BlueDog::Configurations::Examples::Sailing::{scenario}',
                                 '-analysis', f'BlueDog::Analyses::Sailing::PolarVoyageAssessment BlueDog::Configurations::Examples::Sailing::{scenario}')
         assert code == 0
-        v = {x['name']: x['value'] for x in report['checks'][0]['values']}
+        v = {x['name']: scalar_display(x['value']) for x in report['checks'][0]['values']}
         assert number(v, 'voyageHours') == pytest.approx(expected)
         assert number(v, 'allocatedHours') == 72
         assert v['voyageSupported'] == 'false'
@@ -142,7 +145,7 @@ def test_time_allocations_cannot_overbook_the_mission(run_model):
     code, report = run_model(source, '-instantiate', 'SailingTest::candidate',
                              '-analysis', 'BlueDog::Analyses::Sailing::PolarVoyageAssessment SailingTest::candidate')
     assert code != 0
-    v = {x['name']: x['value'] for x in report['checks'][0]['values']}
+    v = {x['name']: scalar_display(x['value']) for x in report['checks'][0]['values']}
     assert v['allocationValid'] == 'false'
     assert number(v, 'voyageHours') < 72  # Actual sample speed cannot waive an overbooked allocation.
 
@@ -151,7 +154,7 @@ def test_offshore_probe_is_duration_driven_and_unaccepted(run_model):
     code, report = run_model('package SailingTest {}', '-instantiate', 'BlueDog::Configurations::Examples::Sailing::oceanIllustration',
                              '-analysis', 'BlueDog::Analyses::Sailing::PolarDemandAndHullScreen BlueDog::Configurations::Examples::Sailing::oceanIllustration')
     assert code == 0
-    v = {x['name']: x['value'] for x in report['checks'][0]['values']}
+    v = {x['name']: scalar_display(x['value']) for x in report['checks'][0]['values']}
     assert number(v, 'requiredGroundVMG') == pytest.approx(4000000 / 2419200)
     assert v['performanceSupported'] == 'false'
 

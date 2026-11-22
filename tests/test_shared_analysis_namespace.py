@@ -23,7 +23,7 @@ def test_only_calculation_libraries_share_analysis_and_mixed_roots_stay_separate
 def test_shared_analysis_document_is_standalone_and_executes_native_calculations():
     path=ROOT/'models/libraries/analysis.sysml'
     model=connection().parse_sources(((str(path),path.read_text()),),strict=True)
-    assert model.calc('Analysis::Reliability::ConstantHazardSurvival',arguments=[0.1,2.0]).value==pytest.approx(math.exp(-0.2),rel=1e-14,abs=1e-15)
+    assert model.calc('Analysis::Reliability::ConstantHazardSurvival',arguments=[0.1,2.0]).value==pytest.approx([math.exp(-0.2)],rel=1e-14,abs=1e-15)
     rows=model.query(scope=['Analysis'],select=[],where={
         '@type':'PrimitiveConstraint','operator':'=','property':'@type','value':['CalculationDefinition']})
     assert len(rows)==44
@@ -45,4 +45,4 @@ def test_new_domain_calculation_is_discovered_and_runs_without_python_dispatch_e
     rows=model.query(scope=['Analysis::Mechanics'],select=[],where={
         '@type':'PrimitiveConstraint','operator':'=','property':'@type','value':['CalculationDefinition']})
     assert owner in {row.id for row in rows}
-    assert model.calc(owner,arguments=[5.0,2.0]).value==10.0
+    assert model.calc(owner,arguments=[5.0,2.0]).value==[10.0]

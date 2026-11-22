@@ -1,4 +1,5 @@
 """Render the current SRR candidate record into traceable native model evidence."""
+from tools.boat_analysis.model.runtime import analysis_outputs
 import argparse
 import json
 import io
@@ -50,8 +51,8 @@ def energy_snapshot(record):
         sources = [(m.name, tree.extractfile(m).read().decode('utf-8'))
                    for m in tree.getmembers() if m.isfile() and m.name.endswith('.sysml')]
     historical = connection().parse_sources(sources, strict=True)
-    environment = numerical_value(historical.run_analysis('BlueDogOperatingEnvironment::Inputs').outputs)
-    policy = numerical_value(historical.run_analysis('BlueDogConceptCredibility::Inputs').outputs)['values']
+    environment = numerical_value(analysis_outputs(historical, 'BlueDogOperatingEnvironment::Inputs'))
+    policy = numerical_value(analysis_outputs(historical, 'BlueDogConceptCredibility::Inputs'))['values']
     wind = numerical_value(historical.eval('BlueDogWindEquipment::challenge.busPowerW'))
     values = dict(record['refinedReplay']['parameters'])
     values.update(windBusW=wind, durationMultiplier=policy[0], delayHours=policy[1],

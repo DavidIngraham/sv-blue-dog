@@ -1,6 +1,7 @@
 """Bounded full-course encounter and casualty continuations; virtual evidence only."""
 from collections import Counter
 from dataclasses import asdict
+from tools.boat_analysis.model.runtime import scalar_calculation
 import json
 import numpy as np
 from .encounter_study import scenario,targets,compact
@@ -49,7 +50,7 @@ def run():
     timing=[]
     for control in p['controllerSweepS']:
         for latency in p['latency'][:2]:
-            distance=m.calc('BlueDog::Analyses::EncounterFeasibility::RequiredRange',arguments=[18,p['acquisition'],control+latency,p['commandLatencyS'],15,p['contingency'],30,p['error']]).value
+            distance=scalar_calculation(m, 'BlueDog::Analyses::EncounterFeasibility::RequiredRange', arguments=[18,p['acquisition'],control+latency,p['commandLatencyS'],15,p['contingency'],30,p['error']])
             verdict=m.verify_requirement('BlueDog::Analyses::EncounterFeasibility::TimingCriterion',named_arguments={'assessmentPeriodS':control,'commandLatencyS':p['commandLatencyS']})
             timing.append(dict(assessmentPeriodS=control,sensorLatencyS=latency,requiredFastCraftM=float(distance),declaredScheduleCriterionHolds=verdict.holds))
     paths=[x.relative_to(ROOT).as_posix() for folder in ['tools/boat_analysis/mission','tools/boat_analysis/environment'] for x in (ROOT/folder).glob('*.py')]

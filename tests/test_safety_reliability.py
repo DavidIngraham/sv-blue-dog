@@ -1,4 +1,6 @@
 """Hazard linkage, honest closure and reliability dependence assumptions."""
+from tests.native_diagnostics import assert_model_diagnostics
+
 import pytest
 from tools.boat_analysis.model.runtime import load_model,connection,model_files
 from tools.boat_analysis.model.safety_audit import native_safety_audit
@@ -12,7 +14,8 @@ def report(sources):return native_safety_audit(sources)
 
 
 def test_initial_hazards_have_controls_plans_and_critical_contributors(report):
-    assert not report['errors'] and not report['diagnostics']
+    assert not report['errors']
+    assert_model_diagnostics(report['diagnostics'])
     assert report['safetyReview']==dict(hazardCount=6,unresolvedHazardCount=6,hazardRecordsClosed=False,
         fmeaReady=False,reviewReady=False,ready=False)
     assert report['fmeaReview']==dict(modeCount=15,safetyCriticalCount=13,unresolvedCriticalCount=13,
@@ -69,7 +72,7 @@ def test_unreviewed_rate_model_cannot_become_supported(sources,missing):
     m=connection().parse_sources((*sources,('reliability-negative.sysml',
         'package RateTest { part example :> BlueDog::Configurations::Examples::Reliability::gorgeIllustration {'+body+'} }')),strict=True)
     r=m.run_analysis('BlueDog::Analyses::Reliability::CruiseReliability',subject='RateTest::example').outputs
-    assert r['modeledFeasible'] is True
+    assert r['modeledFeasible'] == [True]
     assert r['reliabilitySupported'] is False
 
 
