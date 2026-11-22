@@ -1,0 +1,155 @@
+{
+  "schemaVersion": 1,
+  "applicationBaseCommit": "680a36b2ca452260cb5e01c32534d0a9ec715d30",
+  "testedImplementationCommit": "0bb3aa5882395c4b275b4152f6b4d50dbca7c43d",
+  "nativeSource": {
+    "repository": "DavidIngraham/OpenSysML",
+    "commit": "8b67ddd3fe46a60eee9ad4284f147bbbc48c9c27",
+    "tree": "5f809c3e9665ec40dd5f26a6f3e633afd5496739",
+    "sourceSha256": "d57a4805d981a6f55ee0c33f449c33353550a6826e8de0b5bb5dba1f7439dc59",
+    "upstreamCommit": "318c3e02b059fe67f869cfc2dc7a9624e5a39536",
+    "goVersion": "1.27.4"
+  },
+  "extensionCommit": "38097bbc0198767590c58f89796a436678319924",
+  "fullInventory": {
+    "modules": 82,
+    "tests": 1177,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "resultsSha256": "ce59fa6e5b979d386831120ef43e9c4e4b402ef182f28f3f11b6d866430c783e"
+  },
+  "runtimeTests": {
+    "passed": 33,
+    "skipped": 0,
+    "compilerExplicitlyEnabled": true
+  },
+  "thermalExampleTests": {
+    "passed": 4
+  },
+  "numerics": {
+    "studyRuns": 9,
+    "constraints": 297,
+    "exactReports": true,
+    "maximumAbsoluteErrors": {
+      "lo": 0.0,
+      "hi": 0.0,
+      "span": 0.0,
+      "initial": 0.0,
+      "eq": 0.0,
+      "ineq": 0.0,
+      "design": 0.0,
+      "states": 0.0,
+      "route": 0.0,
+      "westerlyRoute": 0.0,
+      "righting": 0.0
+    },
+    "rtol": 1e-13,
+    "atol": 1e-12
+  },
+  "publishing": {
+    "pagesBuilt": 38
+  },
+  "mcp": {
+    "tools": 85,
+    "baselineToolsRetained": 27,
+    "sources": 8,
+    "warnings": 7,
+    "failureReview": {
+      "modeCount": 15,
+      "safetyCriticalCount": 13,
+      "unresolvedCriticalCount": 13,
+      "openActionCount": 15,
+      "reviewReady": false
+    }
+  },
+  "validation": {
+    "inputHashes": {
+      "models/blue-dog.sysml": "9b4edf033775f6548658dc10fe263fcdc3e80f9c6e66cc36b16ebf6e98d4ba47",
+      "models/gorge-challenge.sysml": "abd0ad9d39cb5b334170c7239862d1e770b521831e56b9f4fa3453c584c54fe9",
+      "models/libraries/analysis.sysml": "98065dc7f0298faffb538558fc960f030787a611632b0650b3706d1e748a37ff",
+      "models/libraries/decision-records.sysml": "93102a19a7e9c69cd35544bf7f4815657164803fd1bbe9af6d6689ad613f52f3",
+      "models/libraries/energy/budget.sysml": "6b2f8c827db736130e1f343652d7d45695a4c4b18d5b4e7ac07f3d7a444ca365",
+      "models/libraries/marine/design.sysml": "e39ba68e330e539167b298338b5bb20a98c3edb049d9a405a06df307640ef057",
+      "models/libraries/navigation/inland-obligations.sysml": "8954be8c0904583cb977609428ed23734c59cd05aacf57ee82a8669c8e39da16",
+      "models/libraries/navigation/inland-pair.sysml": "e0bb4518cbc1063a31ae63b5f8d3dbca4c06eb864c7a745199c45e47231de326"
+    },
+    "inputsUnchanged": true,
+    "successfulValidation": true,
+    "diagnosticAndExitParity": false,
+    "warnings": {
+      "pinned": 0,
+      "candidate": 7
+    },
+    "repeatableByBinary": {
+      "pinned": true,
+      "candidate": true
+    },
+    "runsPerBinary": 3,
+    "mediansSeconds": {
+      "pinned": 2.114975641001365,
+      "candidate": 2.8204989080004452
+    },
+    "performanceScope": "Whole compiler startup and validation under concurrent task load; different Go versions; no isolated lookup speedup claim",
+    "stockV0121": {
+      "compatible": false,
+      "runs": [
+        {
+          "label": "upstream",
+          "exitCode": 2,
+          "diagnostics": 971
+        },
+        {
+          "label": "upstream",
+          "exitCode": 2,
+          "diagnostics": 971
+        },
+        {
+          "label": "upstream",
+          "exitCode": 2,
+          "diagnostics": 971
+        }
+      ]
+    }
+  },
+  "publicSourceBootstrap": {
+    "inputs": 8,
+    "exitCode": 0,
+    "warnings": 7,
+    "binaries": {
+      "sysml": {
+        "publishedBuildSha256": "c09795e84a6c4a1f4355bf552faef398ab5b8b5e6771f2f3afecac0026144080",
+        "localBuildSha256": "c09795e84a6c4a1f4355bf552faef398ab5b8b5e6771f2f3afecac0026144080",
+        "identical": true
+      },
+      "sysml-grpc": {
+        "publishedBuildSha256": "c174fa006f351776f04a46cb7454632f8d1b8db95d07a1daf754e55befc90487",
+        "localBuildSha256": "c174fa006f351776f04a46cb7454632f8d1b8db95d07a1daf754e55befc90487",
+        "identical": true
+      },
+      "sysml-mcp": {
+        "publishedBuildSha256": "72990f409e59a2d2d538c1b9532d0a439b9310c8adf2300ae677f5069c61895a",
+        "localBuildSha256": "72990f409e59a2d2d538c1b9532d0a439b9310c8adf2300ae677f5069c61895a",
+        "identical": true
+      }
+    },
+    "archive": {
+      "commit": "8b67ddd3fe46a60eee9ad4284f147bbbc48c9c27",
+      "tree": "5f809c3e9665ec40dd5f26a6f3e633afd5496739",
+      "canonicalArchiveSha256": "d57a4805d981a6f55ee0c33f449c33353550a6826e8de0b5bb5dba1f7439dc59",
+      "files": 17461,
+      "identicalSourceFiles": true
+    }
+  },
+  "authoritativeModelsUnchanged": true,
+  "scipyAndSLSQPUnchanged": true,
+  "unrun": [
+    "race and cross-platform OpenSysML matrix",
+    "physical engineering acceptance"
+  ],
+  "localArtifacts": [
+    "build/test-results/results.json",
+    "build/opensysml-ab-final-8b/summary.json",
+    "build/upgrade-mcp-final.json"
+  ]
+}

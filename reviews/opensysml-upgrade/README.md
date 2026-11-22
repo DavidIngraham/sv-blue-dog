@@ -27,7 +27,24 @@ The exact eight authoritative inputs are unchanged. Old pin `23ca2e2f0f1fae4da6b
 
 Native omitted parameter multiplicities now arrive as collections. The application checks cardinality at scalar boundaries, preserves all native input/output fields and leaves explicit ranges as sequences. Generated C uses native numeric sequences through a normalized ABI adapter. SciPy/SLSQP and authoritative equations are unchanged.
 
-The earlier numerical comparison matched all nine study reports and the 297-constraint optimizer contract exactly, including every saved numeric array. Final regression results and published source bootstrap receipts are recorded in the task evidence.
+The final numerical comparison matches all nine study reports and the 297-constraint optimizer contract exactly, including every saved numeric array (maximum absolute difference zero). The complete inventory passes all 1,177 tests across 82 modules, with no failures, errors or skips. The explicitly enabled reusable runtime adds 33 passing tests; the thermal example adds four. Publishing builds all 38 pages. MCP retains all 27 baseline tools in its 85-tool catalog and executes the unchanged failure review.
+
+A fresh checkout installed the publicly reachable pinned source archive, verified its checksum and all 17,461 source files, synchronized the locked Python dependencies, validated the exact eight inputs and rebuilt all three binaries byte-for-byte identically. Compact receipts are in [validation-summary.json](validation-summary.json). Raw local traces remain under `build/`.
+
+## Fork replay
+
+The five commits unique to the original Blue Dog fork were replayed deliberately:
+`4fd6fe7f4` → `5b2e30cd2` (standalone dataclasses), `e002f1668` → `f61e52205`
+(field order and numeric scalars), `1a44d05cd` → `bba91721e` (FailureAnalysis and
+fault-tree rendering), `d29627945` → `bd646ae64` (causal traversal), and the old
+library pin `23ca2e2f0` → `16ffd396b` plus `40774d857` (current library port and
+explicit scalar review result). Obsolete self-model counts were regenerated and
+adjudicated against the current upstream; failure behavior was retained.
+
+The current upstream already provides MCP. The candidate handshake retains all
+27 baseline tools within its 85-tool catalog and executes the actual Blue Dog
+failure review. SysPresent's identity, declaration export and exact release
+contracts are a separate descendant layer, with native/WASM differential checks.
 
 ## Rollback
 
