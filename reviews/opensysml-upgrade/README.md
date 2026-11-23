@@ -27,15 +27,32 @@ The exact eight authoritative inputs are unchanged. Old pin `23ca2e2f0f1fae4da6b
 
 Native omitted parameter multiplicities now arrive as collections. The application checks cardinality at scalar boundaries, preserves all native input/output fields and leaves explicit ranges as sequences. Generated C uses native numeric sequences through a normalized ABI adapter. SciPy/SLSQP and authoritative equations are unchanged.
 
-The earlier candidate's full 1,177-test, numerical and public-bootstrap receipts
-are preserved in [validation-8b67ddd3.json](validation-8b67ddd3.json). The current
-shared source adds the repaired execution/export boundary and default protobuf JSON
-contract. Its full application rerun passes all 1,177 tests across 82 modules,
-with no failures, errors or skips. The explicitly enabled runtime adds 33 passing
-tests, all nine study reports and 297 constraints match exactly, and publishing
-builds 38 pages. The new source archive and 17,469 committed files match; MCP
-retains all baseline tools and failure-review results. The fresh public-source
-bootstrap is checked separately before the final receipt is recorded.
+The current shared source passes all 1,177 tests across 82 modules with no
+failures, errors or skips. The explicitly enabled reusable runtime adds 33
+passing tests and the thermal example adds four. All nine study reports and
+297 constraints match exactly, with maximum absolute difference zero in every
+saved numeric array. Publishing builds 38 pages. MCP retains all 27 baseline
+tools within its 85-tool catalog and executes the unchanged failure review;
+existing input schemas are preserved, with optional additions and three relaxed
+required sets.
+
+A fresh checkout installs the public pinned source archive, verifies its checksum
+and all 17,469 source files, synchronizes the locked Python client, validates the
+exact eight inputs and rebuilds all three executables byte-for-byte identically.
+Current compact receipts and build/test commands are in
+[validation-summary.json](validation-summary.json). The earlier candidate's
+receipts remain in [validation-8b67ddd3.json](validation-8b67ddd3.json).
+
+The exact source pin also passes its complete native Go module gate: 141 tested
+packages and 27 packages without tests. The tools module, lint, build, vet,
+extension-vendor/engine-contract and documentation gates pass. Complementary JS
+and WASI batches cover every WASM test function and target branch, including
+wire/default-protobuf compatibility, command budgets, rendering and runtime
+behavior. Generated architecture caches were rotated to fit the task's 32 GiB
+disk; the receipt records both commands. The nine-root, 951-case Java API referee
+passed at `6975609`; the exporter, libraries and referee paths are unchanged in
+the final source. That external comparison was not repeated at the final SHA.
+The final source's native export and model integration suites do pass.
 
 ## Fork replay
 

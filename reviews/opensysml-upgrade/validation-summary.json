@@ -1,12 +1,12 @@
 {
   "schemaVersion": 1,
   "applicationBaseCommit": "680a36b2ca452260cb5e01c32534d0a9ec715d30",
-  "testedImplementationCommit": "0bb3aa5882395c4b275b4152f6b4d50dbca7c43d",
+  "testedImplementationCommit": "6933e2c6eb11d14a180f46b73ad8b8f66304b6f0",
   "nativeSource": {
     "repository": "DavidIngraham/OpenSysML",
-    "commit": "8b67ddd3fe46a60eee9ad4284f147bbbc48c9c27",
-    "tree": "5f809c3e9665ec40dd5f26a6f3e633afd5496739",
-    "sourceSha256": "d57a4805d981a6f55ee0c33f449c33353550a6826e8de0b5bb5dba1f7439dc59",
+    "commit": "5578dbc8b56b4f892d9cbf3fd137a1a0cb52cf9c",
+    "tree": "06dd5999d5d4b817fd4c88493a23f797923ab633",
+    "sourceSha256": "9556f36afd391ef15baaf3dd2319b7db5008cd4e84cc4921601cf0bd62e22332",
     "upstreamCommit": "318c3e02b059fe67f869cfc2dc7a9624e5a39536",
     "goVersion": "1.27.4"
   },
@@ -17,7 +17,7 @@
     "failures": 0,
     "errors": 0,
     "skipped": 0,
-    "resultsSha256": "ce59fa6e5b979d386831120ef43e9c4e4b402ef182f28f3f11b6d866430c783e"
+    "resultsSha256": "5b3ce97f681a157821333310d97ba7fb0c9208edf921a75b3556d35f8059ecb4"
   },
   "runtimeTests": {
     "passed": 33,
@@ -61,6 +61,323 @@
       "unresolvedCriticalCount": 13,
       "openActionCount": 15,
       "reviewReady": false
+    },
+    "inputSchemaComparison": {
+      "baselineTools": 27,
+      "candidateTools": 85,
+      "allBaselineNamesRetained": true,
+      "schemaChanges": [
+        {
+          "name": "apply_edits",
+          "removedRequired": [
+            "operations"
+          ]
+        },
+        {
+          "name": "run_document_query",
+          "removedRequired": [
+            "queryId"
+          ]
+        },
+        {
+          "name": "run_sweep",
+          "removedRequired": [
+            "ranges"
+          ]
+        }
+      ],
+      "recursiveStructuralDifferencesExcludingDescriptionsAndTitles": [
+        {
+          "path": "apply_edits/required",
+          "removed": [
+            "operations"
+          ],
+          "added": []
+        },
+        {
+          "path": "convert/properties/includeLibraryStubs",
+          "change": "added",
+          "value": {
+            "type": "boolean"
+          }
+        },
+        {
+          "path": "convert/properties/includeCheckDiagnostics",
+          "change": "added",
+          "value": {
+            "type": "boolean"
+          }
+        },
+        {
+          "path": "convert/properties/inheritedMembers",
+          "change": "added",
+          "value": {
+            "type": "boolean"
+          }
+        },
+        {
+          "path": "execute_action/properties/advance",
+          "change": "added",
+          "value": {
+            "type": [
+              "null",
+              "number"
+            ]
+          }
+        },
+        {
+          "path": "execute_action/properties/draws",
+          "change": "added",
+          "value": {
+            "type": "string"
+          }
+        },
+        {
+          "path": "execute_action/properties/trace",
+          "change": "added",
+          "value": {
+            "type": "boolean"
+          }
+        },
+        {
+          "path": "execute_action/properties/seed",
+          "change": "added",
+          "value": {
+            "type": [
+              "null",
+              "integer"
+            ],
+            "minimum": 0
+          }
+        },
+        {
+          "path": "execute_action/properties/events",
+          "change": "added",
+          "value": {
+            "type": [
+              "null",
+              "array"
+            ],
+            "items": {
+              "type": "string"
+            }
+          }
+        },
+        {
+          "path": "execute_action/properties/clockStep",
+          "change": "added",
+          "value": {
+            "type": "number"
+          }
+        },
+        {
+          "path": "execute_state/properties/draws",
+          "change": "added",
+          "value": {
+            "type": "string"
+          }
+        },
+        {
+          "path": "execute_state/properties/seed",
+          "change": "added",
+          "value": {
+            "type": [
+              "null",
+              "integer"
+            ],
+            "minimum": 0
+          }
+        },
+        {
+          "path": "execute_state/properties/clockStep",
+          "change": "added",
+          "value": {
+            "type": "number"
+          }
+        },
+        {
+          "path": "execute_state/properties/advance",
+          "change": "added",
+          "value": {
+            "type": [
+              "null",
+              "number"
+            ]
+          }
+        },
+        {
+          "path": "list_engines/properties",
+          "change": "added",
+          "value": {
+            "probe": {
+              "type": "boolean"
+            }
+          }
+        },
+        {
+          "path": "query/properties/asView",
+          "change": "added",
+          "value": {
+            "type": "boolean"
+          }
+        },
+        {
+          "path": "render_model_view/properties/link",
+          "change": "added",
+          "value": {
+            "type": "string"
+          }
+        },
+        {
+          "path": "render_model_view/properties/compartments",
+          "change": "added",
+          "value": {
+            "type": "string"
+          }
+        },
+        {
+          "path": "render_model_view/properties/depth",
+          "change": "added",
+          "value": {
+            "type": "integer",
+            "minimum": -2147483648,
+            "maximum": 2147483647
+          }
+        },
+        {
+          "path": "render_model_view/properties/unplaced",
+          "change": "added",
+          "value": {
+            "type": "string"
+          }
+        },
+        {
+          "path": "render_model_view/properties/lines",
+          "change": "added",
+          "value": {
+            "type": "string"
+          }
+        },
+        {
+          "path": "render_model_view/properties/palette",
+          "change": "added",
+          "value": {
+            "type": "string"
+          }
+        },
+        {
+          "path": "render_model_view/properties/direction",
+          "change": "added",
+          "value": {
+            "type": "string"
+          }
+        },
+        {
+          "path": "render_model_view/properties/form",
+          "change": "added",
+          "value": {
+            "type": "string"
+          }
+        },
+        {
+          "path": "render_model_view/properties/style",
+          "change": "added",
+          "value": {
+            "type": "string"
+          }
+        },
+        {
+          "path": "render_model_view/properties/show",
+          "change": "added",
+          "value": {
+            "type": [
+              "null",
+              "array"
+            ],
+            "items": {
+              "type": "string"
+            }
+          }
+        },
+        {
+          "path": "run_analysis/properties/toolDryRun",
+          "change": "added",
+          "value": {
+            "type": "boolean"
+          }
+        },
+        {
+          "path": "run_document_query/required",
+          "removed": [
+            "queryId"
+          ],
+          "added": []
+        },
+        {
+          "path": "run_document_query/properties/inlineQuery",
+          "change": "added",
+          "value": {
+            "type": "string"
+          }
+        },
+        {
+          "path": "run_document_query/properties/asView",
+          "change": "added",
+          "value": {
+            "type": "boolean"
+          }
+        },
+        {
+          "path": "run_sweep/required",
+          "removed": [
+            "ranges"
+          ],
+          "added": []
+        },
+        {
+          "path": "session_close/properties/owner",
+          "change": "added",
+          "value": {
+            "type": "string"
+          }
+        },
+        {
+          "path": "session_open/properties/root",
+          "change": "added",
+          "value": {
+            "type": "string"
+          }
+        },
+        {
+          "path": "symbol/properties/includeLibraryMembers",
+          "change": "added",
+          "value": {
+            "type": "boolean"
+          }
+        },
+        {
+          "path": "symbol/properties/memberOf",
+          "change": "added",
+          "value": {
+            "type": "string"
+          }
+        },
+        {
+          "path": "symbol/properties/resolveName",
+          "change": "added",
+          "value": {
+            "type": "boolean"
+          }
+        },
+        {
+          "path": "symbol/properties/lookup",
+          "change": "added",
+          "value": {
+            "type": "string"
+          }
+        }
+      ],
+      "existingInputSchemasStructurallyPreserved": true
     }
   },
   "validation": {
@@ -87,8 +404,8 @@
     },
     "runsPerBinary": 3,
     "mediansSeconds": {
-      "pinned": 2.114975641001365,
-      "candidate": 2.8204989080004452
+      "pinned": 1.4496667569983401,
+      "candidate": 1.4514252939989092
     },
     "performanceScope": "Whole compiler startup and validation under concurrent task load; different Go versions; no isolated lookup speedup claim",
     "stockV0121": {
@@ -110,34 +427,43 @@
           "diagnostics": 971
         }
       ]
+    },
+    "mediansRssKiB": {
+      "pinned": 284996,
+      "candidate": 319232
     }
   },
   "publicSourceBootstrap": {
+    "status": "passed",
+    "applicationCommit": "6933e2c6eb11d14a180f46b73ad8b8f66304b6f0",
+    "sourceCommit": "5578dbc8b56b4f892d9cbf3fd137a1a0cb52cf9c",
+    "initialSourceDirectoryAbsent": true,
     "inputs": 8,
     "exitCode": 0,
     "warnings": 7,
+    "pythonClientFromPinnedSource": true,
     "binaries": {
       "sysml": {
-        "publishedBuildSha256": "c09795e84a6c4a1f4355bf552faef398ab5b8b5e6771f2f3afecac0026144080",
-        "localBuildSha256": "c09795e84a6c4a1f4355bf552faef398ab5b8b5e6771f2f3afecac0026144080",
+        "publishedBuildSha256": "84971caadf5cceb71fbaff41395bfd4f0a09790af49bfbbcdf58afc0e77a8123",
+        "localBuildSha256": "84971caadf5cceb71fbaff41395bfd4f0a09790af49bfbbcdf58afc0e77a8123",
         "identical": true
       },
       "sysml-grpc": {
-        "publishedBuildSha256": "c174fa006f351776f04a46cb7454632f8d1b8db95d07a1daf754e55befc90487",
-        "localBuildSha256": "c174fa006f351776f04a46cb7454632f8d1b8db95d07a1daf754e55befc90487",
+        "publishedBuildSha256": "789abab041c9c520e6573346291bb1d8378389d3b002bf96d2e76e424e51ca4f",
+        "localBuildSha256": "789abab041c9c520e6573346291bb1d8378389d3b002bf96d2e76e424e51ca4f",
         "identical": true
       },
       "sysml-mcp": {
-        "publishedBuildSha256": "72990f409e59a2d2d538c1b9532d0a439b9310c8adf2300ae677f5069c61895a",
-        "localBuildSha256": "72990f409e59a2d2d538c1b9532d0a439b9310c8adf2300ae677f5069c61895a",
+        "publishedBuildSha256": "db7090aac417b896fc1f6ca4191a25f9045bf1a23f6103d8c3e66cc0bb67f61c",
+        "localBuildSha256": "db7090aac417b896fc1f6ca4191a25f9045bf1a23f6103d8c3e66cc0bb67f61c",
         "identical": true
       }
     },
     "archive": {
-      "commit": "8b67ddd3fe46a60eee9ad4284f147bbbc48c9c27",
-      "tree": "5f809c3e9665ec40dd5f26a6f3e633afd5496739",
-      "canonicalArchiveSha256": "d57a4805d981a6f55ee0c33f449c33353550a6826e8de0b5bb5dba1f7439dc59",
-      "files": 17461,
+      "commit": "5578dbc8b56b4f892d9cbf3fd137a1a0cb52cf9c",
+      "tree": "06dd5999d5d4b817fd4c88493a23f797923ab633",
+      "canonicalArchiveSha256": "9556f36afd391ef15baaf3dd2319b7db5008cd4e84cc4921601cf0bd62e22332",
+      "files": 17469,
       "identicalSourceFiles": true
     }
   },
@@ -145,15 +471,136 @@
   "scipyAndSLSQPUnchanged": true,
   "unrun": [
     "race and cross-platform OpenSysML matrix",
-    "physical engineering acceptance"
+    "physical engineering acceptance",
+    "Exact-final nine-root Java API referee rerun; passed at 6975609 with exporter, library and referee paths unchanged"
   ],
   "localArtifacts": [
     "build/test-results/results.json",
-    "build/opensysml-ab-final-8b/summary.json",
-    "build/upgrade-mcp-final.json"
+    "build/opensysml-ab-final-5578/summary.json",
+    "build/upgrade-mcp-5578.json"
   ],
+  "compilerValidation": {
+    "sourceCommit": "5578dbc8b56b4f892d9cbf3fd137a1a0cb52cf9c",
+    "sourceTree": "06dd5999d5d4b817fd4c88493a23f797923ab633",
+    "goVersion": "1.27.4",
+    "status": "passed",
+    "nativePackages": {
+      "total": 168,
+      "tested": 141,
+      "withoutTests": 27,
+      "requiredTrainingPilotAndSpecCorpora": true
+    },
+    "wasm": {
+      "sourceCommit": "5578dbc8b56b4f892d9cbf3fd137a1a0cb52cf9c",
+      "status": "passed",
+      "allTestFunctions": [
+        "TestBrowserREPLWalkthroughs",
+        "TestCombinedDependencies",
+        "TestCombinedWireParity",
+        "TestCoreDependencies",
+        "TestCoreWireParity",
+        "TestEngineActionAdvance",
+        "TestEngineDependencies",
+        "TestEngineRenderDocumentFallsBackToMermaid",
+        "TestEngineRenderDocumentMatchesTheRendererGoldens",
+        "TestEngineRenderDocumentRefusals",
+        "TestEngineRenderView",
+        "TestEngineRenderViewExpandsUsagesThroughTheirTypes",
+        "TestEngineStateAdvance",
+        "TestEngineValueArmParity",
+        "TestEngineWireParity",
+        "TestJSONRPCPositionalChildIDs",
+        "TestLandingLunarMissionModel",
+        "TestLandingMassRollupModel",
+        "TestLandingMissionPhasesModel",
+        "TestLandingStackModel",
+        "TestRunnerDeadline",
+        "TestSyntaxCLIParity",
+        "TestSyntaxDependencies",
+        "TestWasmBuilds",
+        "TestWasmRuns"
+      ],
+      "wasiCounterparts": [
+        "TestCombinedDependencies",
+        "TestCoreDependencies",
+        "TestEngineDependencies",
+        "TestWasmBuilds",
+        "TestWasmRuns"
+      ],
+      "jsTopLevelTests": 25,
+      "secondBatchTopLevelTests": 6,
+      "additionalRepeatedJsOnlyTest": "TestSyntaxDependencies",
+      "explicitRuntimeRequired": true,
+      "filteredTargetsCoveredByComplementaryBatch": true,
+      "logs": {
+        "upgrade-5578-wasm-js.jsonl": "791ff570f90c7e05ad3683b7f219a0bc4bddc61f4d00fc56debbfd8787234435",
+        "upgrade-5578-wasm-wasi.jsonl": "e0afe71f1314cc54b9370d4188e5c58b51dcd241814cc58e8a8a6c9884ab3de7"
+      }
+    },
+    "toolsModule": "passed",
+    "buildVetLint": "passed",
+    "extensionVendorAndEngineContract": "passed",
+    "documentationAndChangelog": "passed",
+    "commands": {
+      "nativePackageInventory": "mapfile -t UPGRADE_PACKAGES < <(go list ./... | rg -v '/tests/wasm$')",
+      "native": "go test -p 2 -timeout 60m \"${UPGRADE_PACKAGES[@]}\"",
+      "js": "OPENSYSML_REQUIRE_WASM=1 go test -json -count=1 -p 1 -parallel 1 -timeout 45m ./tests/wasm -skip '.*/wasip1'",
+      "wasi": "OPENSYSML_REQUIRE_WASM=1 go test -json -count=1 -p 1 -parallel 1 -timeout 45m ./tests/wasm -run '^(TestWasmBuilds|TestWasmRuns|TestCoreDependencies|TestEngineDependencies|TestSyntaxDependencies|TestCombinedDependencies)$' -skip '.*/js'",
+      "tools": "go test -C tools -p 1 ./...",
+      "mechanical": [
+        "go build ./...",
+        "go vet ./...",
+        "make lint",
+        "make extension-libraries-pin-check",
+        "python3 scripts/check-doc-ids.py",
+        "python3 scripts/changelog.py check",
+        "go run -C tools ./cmd/doc-counts -check"
+      ]
+    },
+    "environment": {
+      "GOMAXPROCS": "1",
+      "GOMEMLIMIT": "2GiB",
+      "GOGC": "50",
+      "umask": "022",
+      "nativeRequiredCorpora": [
+        "OPENSYSML_REQUIRE_TRAINING_CORPUS=1",
+        "OPENSYSML_REQUIRE_PILOT_CORPORA=1",
+        "OPENSYSML_REQUIRE_SPEC_EXAMPLES=1"
+      ],
+      "buildVcs": "normal stamping; GOFLAGS unset",
+      "execution": "Targets serialized and generated architecture caches rotated to fit 32 GiB disk"
+    },
+    "pilotApiReferee": {
+      "status": "passed on unchanged converter/library/referee paths",
+      "testedCommit": "69756092d1a1361514775e99363ddc50aab5e041",
+      "roots": 9,
+      "cases": 951,
+      "pathsUnchangedAtFinal": [
+        "internal/translate/export",
+        "internal/workspace/libs",
+        "tools/referee/apijson",
+        "tools/referee/diff",
+        "tools/cmd/pilot-apijson-diff"
+      ],
+      "exactFinalRerun": false
+    },
+    "localLogSha256": {
+      "upgrade-5578-nonwasm-all.log": "2f839016ef87feff0dbb538a0795265afd1039feffbc56c1a98b4a5c63d73956",
+      "upgrade-5578-tools.log": "b87d70e4b37f73f8e5524b597348c928df50363e43bdb655559ddedd353f0485",
+      "upgrade-boundary-final-lint.log": "655121a28320d42c0dfa503e20887f60888729eddf37dbe71c33b1ea8818ca49",
+      "upgrade-boundary-final-build.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "upgrade-boundary-final-vet.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "upgrade-boundary-final-targeted.log": "4f203716ffb0154c678402d33a00cace599444091c0ba697167c8f692b2c0a1c",
+      "upgrade-5578-extension-sync-correct-env.log": "b5f2396a1b1e9aaf0f5604a347315ddc4947bd77195dda5e8d51d5ef14d12ff5",
+      "upgrade-5578-doc-ids.log": "8ca9b4e264ac7d0c08095fe03a1b2eb1fff6a17d4c8c91380e6172072cb99f02",
+      "upgrade-5578-changelog.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "upgrade-5578-doc-counts.log": "15edbe6a746f597d2b86c93ad57e490c886b9d6f7cdaa77e9217a4a9744f08bc"
+    },
+    "completedAt": "2026-11-23T00:37:10.895164+00:00"
+  },
+  "historicalCandidateReceipt": "validation-8b67ddd3.json",
   "documentationFollowup": {
-    "currentForkLinks": "Updated to tested native pin",
+    "currentForkLinks": "Updated to tested shared pin",
     "documentationTestsPassed": 3,
     "pagesRebuilt": 38,
     "historicalRuntimeExamples": "Preserved with their recorded original pin"
