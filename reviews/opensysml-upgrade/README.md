@@ -1,9 +1,9 @@
 # November OpenSysML baseline upgrade
 
-Native source: `8b67ddd3fe46a60eee9ad4284f147bbbc48c9c27` in DavidIngraham/OpenSysML.
+Native source: `5578dbc8b56b4f892d9cbf3fd137a1a0cb52cf9c` in DavidIngraham/OpenSysML.
 Official develop base: `318c3e02b059fe67f869cfc2dc7a9624e5a39536` (contains the verified November 22 `00a68e3a61` nightly).
 Extension source: `38097bbc0198767590c58f89796a436678319924` in DavidIngraham/OpenSysML-Extensions-Library.
-SysPresent uses a separately reviewable browser layer derived from the same upstream and library revisions.
+Blue Dog and SysPresent now share the same source commit, official upstream base and extension revision. The composed browser/export layer remains separate from the thin execution engine.
 
 ## Reproduce
 
@@ -12,7 +12,7 @@ python tools/boat_analysis/model/install.py
 uv sync --locked
 uv run python -m tools.boat_analysis.cli prepare
 uv run python -m tools.testing
-export OPENSYSML_BINARY="$PWD/.tools/develop-8b67ddd3f/sysml"
+export OPENSYSML_BINARY="$PWD/.tools/develop-5578dbc8b/sysml"
 uv run pytest packages/sysml-python/tests
 (cd examples/thermal && uv run --project ../.. pytest)
 PYTHONPATH=. uv run python reviews/standalone-gorge-challenge/validate_numerics.py
@@ -27,9 +27,15 @@ The exact eight authoritative inputs are unchanged. Old pin `23ca2e2f0f1fae4da6b
 
 Native omitted parameter multiplicities now arrive as collections. The application checks cardinality at scalar boundaries, preserves all native input/output fields and leaves explicit ranges as sequences. Generated C uses native numeric sequences through a normalized ABI adapter. SciPy/SLSQP and authoritative equations are unchanged.
 
-The final numerical comparison matches all nine study reports and the 297-constraint optimizer contract exactly, including every saved numeric array (maximum absolute difference zero). The complete inventory passes all 1,177 tests across 82 modules, with no failures, errors or skips. The explicitly enabled reusable runtime adds 33 passing tests; the thermal example adds four. Publishing builds all 38 pages. MCP retains all 27 baseline tools in its 85-tool catalog and executes the unchanged failure review.
-
-A fresh checkout installed the publicly reachable pinned source archive, verified its checksum and all 17,461 source files, synchronized the locked Python dependencies, validated the exact eight inputs and rebuilt all three binaries byte-for-byte identically. Compact receipts are in [validation-summary.json](validation-summary.json). Raw local traces remain under `build/`.
+The earlier candidate's full 1,177-test, numerical and public-bootstrap receipts
+are preserved in [validation-8b67ddd3.json](validation-8b67ddd3.json). The current
+shared source adds the repaired execution/export boundary and default protobuf JSON
+contract. Its full application rerun passes all 1,177 tests across 82 modules,
+with no failures, errors or skips. The explicitly enabled runtime adds 33 passing
+tests, all nine study reports and 297 constraints match exactly, and publishing
+builds 38 pages. The new source archive and 17,469 committed files match; MCP
+retains all baseline tools and failure-review results. The fresh public-source
+bootstrap is checked separately before the final receipt is recorded.
 
 ## Fork replay
 
@@ -44,7 +50,8 @@ adjudicated against the current upstream; failure behavior was retained.
 The current upstream already provides MCP. The candidate handshake retains all
 27 baseline tools within its 85-tool catalog and executes the actual Blue Dog
 failure review. SysPresent's identity, declaration export and exact release
-contracts are a separate descendant layer, with native/WASM differential checks.
+contracts remain separately reviewable commits in the shared source, with
+native/WASM differential checks.
 
 ## Rollback
 

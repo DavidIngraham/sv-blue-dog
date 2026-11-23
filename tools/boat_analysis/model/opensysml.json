@@ -1,8 +1,8 @@
 {
   "repository": "DavidIngraham/OpenSysML",
-  "commit": "8b67ddd3fe46a60eee9ad4284f147bbbc48c9c27",
-  "tree": "5f809c3e9665ec40dd5f26a6f3e633afd5496739",
-  "sourceSha256": "d57a4805d981a6f55ee0c33f449c33353550a6826e8de0b5bb5dba1f7439dc59",
+  "commit": "5578dbc8b56b4f892d9cbf3fd137a1a0cb52cf9c",
+  "tree": "06dd5999d5d4b817fd4c88493a23f797923ab633",
+  "sourceSha256": "9556f36afd391ef15baaf3dd2319b7db5008cd4e84cc4921601cf0bd62e22332",
   "upstreamCommit": "318c3e02b059fe67f869cfc2dc7a9624e5a39536",
   "goVersion": "1.27.4"
 }
