@@ -21,8 +21,11 @@ and the fork: modeCount 15, safetyCriticalCount 13, unresolvedCriticalCount 13,
 openActionCount 15, reviewReady false. The native objective is satisfied;
 reviewReady remains false. Execution success does not establish accepted safeguards.
 
-The Python client also returns identical cells and row identities for all 17
-rows of `BlueDogAvoidanceDocuments::functionalRows`. Stock browser WASM loads
+The isolated `review_rows.sysml` contains only `FailureAnalysisViews::ReviewRows`,
+without the adjacent fork-only `FaultTreeView` or `OpenSysMLRenderings` imports.
+The Python client returns identical cells and row identities for all 17
+rows of `BlueDogAvoidanceDocuments::functionalRows`. A second fixture verifies
+two local row subtypes and the referenced cause/effect descriptions. Stock browser WASM loads
 the external source documents and renders the existing functional review table.
 The stock WASM checks ran under Node 22.14.0 with its matching `wasm_exec.js`;
 they are module checks, not SysPresent's Chromium acceptance run.
@@ -122,3 +125,53 @@ python3 reviews/failure-analysis-stock-v0130/run.py \
 The output directory must be new. The harness retains commands, binary versions,
 checksums, model hashes, complete native reports and diagnostics. It checks the
 existing review's actual outputs; it changes no model or active pin.
+
+## Public causal facts and a companion diagram
+
+`probe_public_graph.py` tests the existing compiler fixture against stock public
+API JSON plus gRPC properties. It matches the fork's exact selected node identities
+and directed edge pairs for shared cause (6 nodes/6 edges), partial view (1/0),
+reordered explicit connector ends (2/1) and aliased event (2/1).
+
+The reordered fixture is decisive: exported generic `source`/`target` follow
+connector order and point from effect to cause. The probe follows declared end
+`ownedRedefinition.redefinedFeature` to the canonical `theCause`/`theEffect`
+roles, then `ownedReferenceSubsetting.referencedFeature` to the endpoint. Export
+alone omits the declared end redefinitions; public gRPC supplies them. Stock's
+special connector-end query navigation synthesizes ends, so successful query rows
+are not proof of direction parity. A stock DocumentQueries projection of the
+explicit declared ends can also return these role/attachment facts; this is a
+possible browser data boundary, not a demonstrated general selector yet.
+
+The probe reads native MembershipExpose/NamespaceExpose facts and preserves
+aliases and omitted outside endpoints for these fixtures. It is intentionally
+not a production renderer: recursive/filter/inherited selections, malformed ends,
+cycle and gate checks, and layout still need the renderer's broader contract.
+
+Blue Dog's native document library supports `DocumentQueries::Image.location`.
+Its publishing `page_link` validates repository-relative assets and rewrites image
+URLs to the exact Git revision on raw.githubusercontent.com. The builder copies
+its fixed publishing assets, not arbitrary newly generated figures. An external
+diagram therefore needs an explicit Image/Markdown asset with publication/staging
+support; switching the existing native Diagram rendering name would not install
+it. No active report or renderer was migrated.
+
+Reproduce the additional fixture checks with the installed Python dependencies
+and the exact stock and fork service executables:
+
+```sh
+python reviews/failure-analysis-stock-v0130/probe_review_rows.py \
+  --client-source /path/to/stock/client/python \
+  --stock-service /path/to/stock/sysml-grpc \
+  --fork-service /path/to/fork/sysml-grpc \
+  --extensions /path/to/opensysml-extensions --output build/portable-rows
+python reviews/failure-analysis-stock-v0130/probe_public_graph.py \
+  --client-source /path/to/stock/client/python --stock /path/to/stock/sysml \
+  --stock-service /path/to/stock/sysml-grpc \
+  --fork-service /path/to/fork/sysml-grpc \
+  --fixture /path/to/fork/internal/ir/view/testdata/fault-tree.sysml \
+  --extensions /path/to/opensysml-extensions --output build/public-graph
+```
+
+Each output directory must be new. These checks use native parser and property
+APIs; they introduce no SysML parser or second semantic engine.

@@ -167,5 +167,213 @@
         "value": "satisfied"
       }
     ]
-  }
+  },
+  "isolatedReviewQuery": {
+    "rows": 17,
+    "rowAndCellParity": true,
+    "loadedFaultTreeView": false,
+    "subtypeRows": 2,
+    "causeDescription": "Common power loss",
+    "effectDescription": "Both buses unavailable"
+  },
+  "publicGraphFixtures": {
+    "PowerSupply::tree": {
+      "nodes": [
+        "PowerSupply__a",
+        "PowerSupply__b",
+        "PowerSupply__common",
+        "PowerSupply__left",
+        "PowerSupply__loss",
+        "PowerSupply__right"
+      ],
+      "edges": [
+        [
+          "PowerSupply__a",
+          "PowerSupply__left"
+        ],
+        [
+          "PowerSupply__b",
+          "PowerSupply__right"
+        ],
+        [
+          "PowerSupply__common",
+          "PowerSupply__left"
+        ],
+        [
+          "PowerSupply__common",
+          "PowerSupply__right"
+        ],
+        [
+          "PowerSupply__left",
+          "PowerSupply__loss"
+        ],
+        [
+          "PowerSupply__right",
+          "PowerSupply__loss"
+        ]
+      ],
+      "omittedConnectors": [],
+      "facts": [
+        {
+          "connector": "PowerSupply__al",
+          "end": "PowerSupply__al_pend0",
+          "role": "theCause",
+          "endpoint": "PowerSupply__a"
+        },
+        {
+          "connector": "PowerSupply__al",
+          "end": "PowerSupply__al_pend1",
+          "role": "theEffect",
+          "endpoint": "PowerSupply__left"
+        },
+        {
+          "connector": "PowerSupply__cl",
+          "end": "PowerSupply__cl_pend0",
+          "role": "theCause",
+          "endpoint": "PowerSupply__common"
+        },
+        {
+          "connector": "PowerSupply__cl",
+          "end": "PowerSupply__cl_pend1",
+          "role": "theEffect",
+          "endpoint": "PowerSupply__left"
+        },
+        {
+          "connector": "PowerSupply__br",
+          "end": "PowerSupply__br_pend0",
+          "role": "theCause",
+          "endpoint": "PowerSupply__b"
+        },
+        {
+          "connector": "PowerSupply__br",
+          "end": "PowerSupply__br_pend1",
+          "role": "theEffect",
+          "endpoint": "PowerSupply__right"
+        },
+        {
+          "connector": "PowerSupply__cr",
+          "end": "PowerSupply__cr_pend0",
+          "role": "theCause",
+          "endpoint": "PowerSupply__common"
+        },
+        {
+          "connector": "PowerSupply__cr",
+          "end": "PowerSupply__cr_pend1",
+          "role": "theEffect",
+          "endpoint": "PowerSupply__right"
+        },
+        {
+          "connector": "PowerSupply__lt",
+          "end": "PowerSupply__lt_pend0",
+          "role": "theCause",
+          "endpoint": "PowerSupply__left"
+        },
+        {
+          "connector": "PowerSupply__lt",
+          "end": "PowerSupply__lt_pend1",
+          "role": "theEffect",
+          "endpoint": "PowerSupply__loss"
+        },
+        {
+          "connector": "PowerSupply__rt",
+          "end": "PowerSupply__rt_pend0",
+          "role": "theCause",
+          "endpoint": "PowerSupply__right"
+        },
+        {
+          "connector": "PowerSupply__rt",
+          "end": "PowerSupply__rt_pend1",
+          "role": "theEffect",
+          "endpoint": "PowerSupply__loss"
+        }
+      ],
+      "forkNodeAndEdgeParity": true
+    },
+    "PowerSupply::partial": {
+      "nodes": [
+        "PowerSupply__a"
+      ],
+      "edges": [],
+      "omittedConnectors": [
+        "PowerSupply__al"
+      ],
+      "facts": [
+        {
+          "connector": "PowerSupply__al",
+          "end": "PowerSupply__al_pend0",
+          "role": "theCause",
+          "endpoint": "PowerSupply__a"
+        },
+        {
+          "connector": "PowerSupply__al",
+          "end": "PowerSupply__al_pend1",
+          "role": "theEffect",
+          "endpoint": "PowerSupply__left"
+        }
+      ],
+      "forkNodeAndEdgeParity": true
+    },
+    "Reordered::tree": {
+      "nodes": [
+        "Reordered__a",
+        "Reordered__b"
+      ],
+      "edges": [
+        [
+          "Reordered__a",
+          "Reordered__b"
+        ]
+      ],
+      "omittedConnectors": [],
+      "facts": [
+        {
+          "connector": "Reordered__ab",
+          "end": "Reordered__ab_pend0",
+          "role": "theEffect",
+          "endpoint": "Reordered__b"
+        },
+        {
+          "connector": "Reordered__ab",
+          "end": "Reordered__ab_pend1",
+          "role": "theCause",
+          "endpoint": "Reordered__a"
+        }
+      ],
+      "forkNodeAndEdgeParity": true
+    },
+    "ReferenceCause::tree": {
+      "nodes": [
+        "ReferenceCause__a",
+        "ReferenceCause__loss"
+      ],
+      "edges": [
+        [
+          "ReferenceCause__a",
+          "ReferenceCause__loss"
+        ]
+      ],
+      "omittedConnectors": [],
+      "facts": [
+        {
+          "connector": "ReferenceCause__al",
+          "end": "ReferenceCause__al_pend0",
+          "role": "theCause",
+          "endpoint": "ReferenceCause__shared"
+        },
+        {
+          "connector": "ReferenceCause__al",
+          "end": "ReferenceCause__al_pend1",
+          "role": "theEffect",
+          "endpoint": "ReferenceCause__loss"
+        }
+      ],
+      "forkNodeAndEdgeParity": true
+    }
+  },
+  "publicGraphLimitations": [
+    "not a production renderer",
+    "no full recursive/filter/inherited scope proof",
+    "no cycle/gate/layout parity claim",
+    "public export alone omits declared end redefinitions"
+  ]
 }
