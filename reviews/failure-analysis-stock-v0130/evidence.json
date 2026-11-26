@@ -102,7 +102,8 @@
       "FailureAnalysis.sysml": "0de74977bb67b9493f900ce8a3e37235c46490425351052d4d3ef6dfe55dc6bb",
       "FailureAnalysisViews.sysml": "72f979db892dae9a72a638d901c7bf8ce23df8b356eb61e75316707cb090bd78",
       "OpenSysMLRenderings.sysml": "bcca3197303ac1da4341dcf2e58cb930fafb375b0b0ffd5cc32f84515a70ffcf"
-    }
+    },
+    "executionHost": "Node.js v22.14.0, matching Go wasm_exec.js"
   },
   "markdownBytes": 4920,
   "markdownByteParity": {
@@ -133,5 +134,38 @@
     "models/libraries/navigation/inland-obligations.sysml": "8954be8c0904583cb977609428ed23734c59cd05aacf57ee82a8669c8e39da16",
     "models/libraries/navigation/inland-pair.sysml": "e0bb4518cbc1063a31ae63b5f8d3dbca4c06eb864c7a745199c45e47231de326"
   },
-  "librarySha256": "0de74977bb67b9493f900ce8a3e37235c46490425351052d4d3ef6dfe55dc6bb"
+  "librarySha256": "0de74977bb67b9493f900ce8a3e37235c46490425351052d4d3ef6dfe55dc6bb",
+  "externalSelfCheck": {
+    "status": "fails",
+    "applications": 2,
+    "findings": [
+      {
+        "status": "fails",
+        "subject": "AuditRules::documentationRequired for RuleProbe::MissingDocumentation",
+        "location": "rules.sysml:9:5",
+        "constraint": "AuditRules::documentationRequired",
+        "element": "RuleProbe::MissingDocumentation",
+        "message": "",
+        "line": "rules.sysml:9:5: error[self-check-rule]: AuditRules::documentationRequired fails for RuleProbe::MissingDocumentation"
+      }
+    ]
+  },
+  "externalTool": {
+    "fixture": "Open-MBEE/OpenSysML/examples/external-tool-demo/thermal.sysml",
+    "status": "holds",
+    "values": [
+      {
+        "name": "tMax",
+        "value": "306.0 [SI::K]"
+      },
+      {
+        "name": "margin",
+        "value": "94.0 [SI::K]"
+      },
+      {
+        "name": "objective marginHeld",
+        "value": "satisfied"
+      }
+    ]
+  }
 }

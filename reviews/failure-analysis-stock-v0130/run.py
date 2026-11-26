@@ -48,6 +48,16 @@ def main():
                               values=values, diagnostics=report['diagnostics'])
     if records['stock']['values'] != records['fork']['values']:
         raise AssertionError('Failure-review output or verdict differs')
+    rule_check = subprocess.run([str(args.stock.resolve()),
+        str(Path(__file__).with_name('rules.sysml')), '-self-check-package', 'AuditRules', '-json'],
+        capture_output=True, text=True, timeout=180)
+    rule_report = json.loads(rule_check.stdout)
+    findings = [row for row in rule_report['checks'] if row['subject'].startswith('AuditRules::')]
+    if rule_check.returncode != 1 or len(findings) != 1 or findings[0]['status'] != 'fails':
+        raise AssertionError('The external validation rule did not reject the undocumented declaration')
+    if findings[0]['subject'] != 'AuditRules::documentationRequired for RuleProbe::MissingDocumentation':
+        raise AssertionError(findings)
+    (args.output/'self-check.json').write_text(rule_check.stdout)
     result = dict(stockCommit='df402e904b2d227aef4718b908adcf3630241706',
                   modelHashes={str(p.relative_to(ROOT)):hashlib.sha256(p.read_bytes()).hexdigest()
                                for p in models},

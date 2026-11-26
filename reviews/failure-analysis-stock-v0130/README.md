@@ -24,10 +24,17 @@ reviewReady remains false. Execution success does not establish accepted safegua
 The Python client also returns identical cells and row identities for all 17
 rows of `BlueDogAvoidanceDocuments::functionalRows`. Stock browser WASM loads
 the external source documents and renders the existing functional review table.
+The stock WASM checks ran under Node 22.14.0 with its matching `wasm_exec.js`;
+they are module checks, not SysPresent's Chromium acceptance run.
 
 Rendering parity fails: `BlueDogFailureViews::SystemTreeView` is a six-node,
 seven-edge `fault-tree` on the fork, but a 55-node, 42-edge generic `tree` on
 stock. Do not treat stock's successful rendering call as equivalent behavior.
+
+Stock also executes its existing external-tool thermal example through an
+installed manifest and Python process, returning 306 K and a 94 K margin.
+This verifies executable tool composition, independently of the FailureAnalysis
+library, which needs no external executable for its current calculations.
 
 ## Supported extension mechanisms at the pinned source
 
@@ -35,6 +42,7 @@ stock. Do not treat stock's successful rendering call as equivalent behavior.
 |---|---|---|
 | Model libraries | Explicit `.sysml`/`.kerml` inputs, `.kpar` project interchange and installed project dependencies | Native CLI supports project/library loading; Python/gRPC `ParseSources` and public Go `ParseDocuments` can supply files explicitly. Browser WASM accepts inline `documents`; the host must fetch and supply external libraries. No automatic browser Git/package installation is implied. |
 | Document queries | Compose existing `DocumentQueries` operators and ordinary cell expressions | `FailureAnalysisViews::ReviewRows` needs no new query operation. New native operators would require compiler support. |
+| Declarative validation rules | `-self-check-package` and gRPC `SelfCheck` apply external constraint definitions over reflective metaclasses | A stock CLI and Python-client probe applied an external documentation rule to two part definitions and reported exactly the undocumented declaration. This could host some domain checks; it does not establish that all fault-tree topology checks can be expressed. The combined browser dispatcher does not serve `SelfCheck`. |
 | Rendering | User views specialize supported views/renderings and configure native options | Native renderer kinds are static tables in `internal/ir/view/view.go`; no public renderer registration/loading API was found. A named rendering does not install executable renderer code. |
 | Public Go client | `client/opensysml.New`, remote clients, parsing, execution, queries and rendering | This is an operation API. `New` exposes cache configuration, not custom engine or renderer injection. The compiler's registries live under Go `internal/` and are not a supported external-module plugin API. |
 | External analysis engines | Executables registered by JSON manifests through `OPENSYSML_ENGINES`; JSON-RPC stdio protocol 1; `-engine`, `ListEngines` | Real plugin composition for analysis questions. gRPC must explicitly grant `-serve-external-engines`. It does not install native renderers or arbitrary builtins. |
@@ -48,6 +56,7 @@ Pinned primary sources:
 [environment/library/tool settings](https://github.com/Open-MBEE/OpenSysML/blob/df402e904b2d227aef4718b908adcf3630241706/docs/reference/environment.md),
 [public Go construction](https://github.com/Open-MBEE/OpenSysML/blob/df402e904b2d227aef4718b908adcf3630241706/client/opensysml/inprocess.go),
 [renderer dispatch](https://github.com/Open-MBEE/OpenSysML/blob/df402e904b2d227aef4718b908adcf3630241706/internal/ir/view/view.go),
+[declarative self-check rules](https://github.com/Open-MBEE/OpenSysML/blob/df402e904b2d227aef4718b908adcf3630241706/docs/reference/cli.md#writing-self-check-rules),
 [WASM contracts](https://github.com/Open-MBEE/OpenSysML/blob/df402e904b2d227aef4718b908adcf3630241706/docs/reference/wasm.md),
 [MCP composition](https://github.com/Open-MBEE/OpenSysML/blob/df402e904b2d227aef4718b908adcf3630241706/docs/reference/sysml-mcp.md).
 
