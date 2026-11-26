@@ -173,5 +173,10 @@ python reviews/failure-analysis-stock-v0130/probe_public_graph.py \
   --extensions /path/to/opensysml-extensions --output build/public-graph
 ```
 
+The execution, isolated-row/subtype and public-graph probes were rerun against
+final rebase compiler `12863d72ccbd54a585b405fd10f9c58cbf0f5585`; all pass.
+`evidence.json:finalRebaseControl` retains its versions and binary hashes. Earlier
+WASM/table-render receipts retain their original separately identified control.
+
 Each output directory must be new. These checks use native parser and property
 APIs; they introduce no SysML parser or second semantic engine.

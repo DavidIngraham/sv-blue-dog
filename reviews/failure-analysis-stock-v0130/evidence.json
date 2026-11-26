@@ -375,5 +375,94 @@
     "no full recursive/filter/inherited scope proof",
     "no cycle/gate/layout parity claim",
     "public export alone omits declared end redefinitions"
-  ]
+  ],
+  "finalRebaseControl": {
+    "compilerCommit": "12863d72ccbd54a585b405fd10f9c58cbf0f5585",
+    "binary": {
+      "stock": {
+        "binarySha256": "de6cca38015a2f6150223e757dd3eb562a7b1fa15c79d839f0d5ddc88ca4dab6",
+        "version": "sysml v0.13.0\n  Commit:     df402e904b2d227aef4718b908adcf3630241706\n  Build time: 2026-11-25_22:07:47\n  Go version: go1.27.4\n"
+      },
+      "fork": {
+        "binarySha256": "3dba7f260ec21b8e98abe7d44b961b1fdf448f55aeced3f237b16b177052a646",
+        "version": "sysml develop-12863d72c\n  Commit:     12863d72ccbd54a585b405fd10f9c58cbf0f5585\n  Build time: unknown\n  Go version: go1.27.4\n"
+      }
+    },
+    "failureReviewOutputParity": true,
+    "isolatedReviewRows": 17,
+    "rowAndCellParity": true,
+    "subtypeRows": 2,
+    "publicGraphFixtures": {
+      "PowerSupply::tree": {
+        "nodes": [
+          "PowerSupply__a",
+          "PowerSupply__b",
+          "PowerSupply__common",
+          "PowerSupply__left",
+          "PowerSupply__loss",
+          "PowerSupply__right"
+        ],
+        "edges": [
+          [
+            "PowerSupply__a",
+            "PowerSupply__left"
+          ],
+          [
+            "PowerSupply__b",
+            "PowerSupply__right"
+          ],
+          [
+            "PowerSupply__common",
+            "PowerSupply__left"
+          ],
+          [
+            "PowerSupply__common",
+            "PowerSupply__right"
+          ],
+          [
+            "PowerSupply__left",
+            "PowerSupply__loss"
+          ],
+          [
+            "PowerSupply__right",
+            "PowerSupply__loss"
+          ]
+        ],
+        "forkNodeAndEdgeParity": true
+      },
+      "PowerSupply::partial": {
+        "nodes": [
+          "PowerSupply__a"
+        ],
+        "edges": [],
+        "forkNodeAndEdgeParity": true
+      },
+      "Reordered::tree": {
+        "nodes": [
+          "Reordered__a",
+          "Reordered__b"
+        ],
+        "edges": [
+          [
+            "Reordered__a",
+            "Reordered__b"
+          ]
+        ],
+        "forkNodeAndEdgeParity": true
+      },
+      "ReferenceCause::tree": {
+        "nodes": [
+          "ReferenceCause__a",
+          "ReferenceCause__loss"
+        ],
+        "edges": [
+          [
+            "ReferenceCause__a",
+            "ReferenceCause__loss"
+          ]
+        ],
+        "forkNodeAndEdgeParity": true
+      }
+    }
+  }
 }
