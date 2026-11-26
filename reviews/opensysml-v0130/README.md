@@ -1,0 +1,40 @@
+# OpenSysML v0.13.0 compatibility review
+
+The compiler compatibility stack is rebased onto official v0.13.0
+`df402e904b2d227aef4718b908adcf3630241706`. The complete compiler pin, tree,
+source archive checksum and Go toolchain are in
+`tools/boat_analysis/model/opensysml.json`. The FailureAnalysis extension pin
+remains `38097bbc0198767590c58f89796a436678319924`.
+
+The eight authoritative model files, study equations and SciPy/SLSQP optimizer
+are unchanged. The previous tested compiler `5578dbc8b56b4f892d9cbf3fd137a1a0cb52cf9c`
+and its [acceptance receipt](../opensysml-upgrade/validation-summary.json) remain
+available for rollback. The original validation [A/B harness](../opensysml-ab/README.md)
+remains unchanged.
+
+From a clean checkout, install the pinned compiler before resolving its Python
+client, then use the ordinary application entry points:
+
+```sh
+python3 tools/boat_analysis/model/install.py
+uv sync --locked
+uv run python -m tools.boat_analysis.cli prepare
+uv run python -m tools.testing
+OPENSYSML_BINARY="$PWD/.tools/develop-12863d72c/sysml" uv run pytest packages/sysml-python/tests
+(cd examples/thermal && uv run --project ../.. pytest)
+uv run python reviews/standalone-gorge-challenge/validate_numerics.py
+uv run python -m tools.publishing.build
+```
+
+`--source /path/to/OpenSysML` is an optional installer override that archives the
+same verified Git tree. It does not substitute a different compiler revision.
+
+The retained compatibility layer includes FailureAnalysis execution and views,
+standalone Python dataclasses and the separately tested SysPresent browser
+contracts. The stock-library architecture experiment is a separate review:
+[portable FailureAnalysis design](https://github.com/DavidIngraham/sv-blue-dog/tree/review/failure-analysis-stock-v0130-20261126/reviews/failure-analysis-stock-v0130).
+It does not change active library or renderer architecture.
+
+See `validation-summary.json` for the final measured gates, command boundaries,
+artifact provenance and explicit exceptions. An initial run interrupted by disk
+exhaustion is not a completed full-suite pass.
