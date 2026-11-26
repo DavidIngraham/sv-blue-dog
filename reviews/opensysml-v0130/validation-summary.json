@@ -1,0 +1,220 @@
+{
+  "schemaVersion": "bluedog.v0130-review.v1",
+  "applicationBaseCommit": "dd20ce2f75ebe4223bf360410b9f38c44b0ade53",
+  "testedImplementationCommit": "d588bec2130c8b5354354b55a3af402d32557cb2",
+  "nativeSource": {
+    "repository": "DavidIngraham/OpenSysML",
+    "commit": "12863d72ccbd54a585b405fd10f9c58cbf0f5585",
+    "tree": "cb5716bd2a702651535ccee18803aa4f18ddd769",
+    "sourceSha256": "eeed836c06f244c976af7f0f6d754d780c4a0dcf81b321d96078f30933386a07",
+    "upstreamCommit": "df402e904b2d227aef4718b908adcf3630241706",
+    "goVersion": "1.27.4"
+  },
+  "extensionCommit": "38097bbc0198767590c58f89796a436678319924",
+  "fullInventory": {
+    "modules": 82,
+    "tests": 1177,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "failedModules": []
+  },
+  "runtimeTests": {
+    "passed": 33,
+    "skipped": 0,
+    "compilerExplicitlyEnabled": true
+  },
+  "thermalExampleTests": {
+    "passed": 4,
+    "skipped": 0,
+    "compilerExplicitlyEnabled": true
+  },
+  "numerics": {
+    "studyRuns": 9,
+    "constraints": 297,
+    "exactReports": true,
+    "maximumAbsoluteErrors": {
+      "lo": 0.0,
+      "hi": 0.0,
+      "span": 0.0,
+      "initial": 0.0,
+      "eq": 0.0,
+      "ineq": 0.0,
+      "design": 0.0,
+      "states": 0.0,
+      "route": 0.0,
+      "westerlyRoute": 0.0,
+      "righting": 0.0
+    },
+    "rtol": 1e-13,
+    "atol": 1e-12
+  },
+  "publishing": {
+    "pagesBuilt": 38
+  },
+  "mcp": {
+    "compilerCommit": "12863d72ccbd54a585b405fd10f9c58cbf0f5585",
+    "baselineTools": 85,
+    "candidateTools": 85,
+    "baselineNamesRetained": true,
+    "schemaChanges": {},
+    "warnings": 7,
+    "failureReviewPassed": true
+  },
+  "validation": {
+    "sourceHashes": {
+      "models/blue-dog.sysml": "9b4edf033775f6548658dc10fe263fcdc3e80f9c6e66cc36b16ebf6e98d4ba47",
+      "models/gorge-challenge.sysml": "abd0ad9d39cb5b334170c7239862d1e770b521831e56b9f4fa3453c584c54fe9",
+      "models/libraries/analysis.sysml": "98065dc7f0298faffb538558fc960f030787a611632b0650b3706d1e748a37ff",
+      "models/libraries/decision-records.sysml": "93102a19a7e9c69cd35544bf7f4815657164803fd1bbe9af6d6689ad613f52f3",
+      "models/libraries/energy/budget.sysml": "6b2f8c827db736130e1f343652d7d45695a4c4b18d5b4e7ac07f3d7a444ca365",
+      "models/libraries/marine/design.sysml": "e39ba68e330e539167b298338b5bb20a98c3edb049d9a405a06df307640ef057",
+      "models/libraries/navigation/inland-obligations.sysml": "8954be8c0904583cb977609428ed23734c59cd05aacf57ee82a8669c8e39da16",
+      "models/libraries/navigation/inland-pair.sysml": "e0bb4518cbc1063a31ae63b5f8d3dbca4c06eb864c7a745199c45e47231de326"
+    },
+    "inputsUnchanged": true,
+    "repeatableByBinary": {
+      "rollback": true,
+      "v0130": true
+    },
+    "diagnosticAndExitParity": true,
+    "mediansSeconds": {
+      "rollback": 0.7407201549999627,
+      "v0130": 1.2373668465002083
+    }
+  },
+  "validationWarnings": 7,
+  "validationPerformanceScope": "two alternating runs per compiler in a shared active cloud workload; no isolated lookup benchmark or speedup claim",
+  "publicSourceArchive": {
+    "sourceCommit": "12863d72ccbd54a585b405fd10f9c58cbf0f5585",
+    "sourceTree": "cb5716bd2a702651535ccee18803aa4f18ddd769",
+    "archiveSha256": "eeed836c06f244c976af7f0f6d754d780c4a0dcf81b321d96078f30933386a07",
+    "archiveBytes": 40032061,
+    "files": 17168,
+    "allFileBytesMatchGitArchive": true,
+    "url": "https://codeload.github.com/DavidIngraham/OpenSysML/zip/12863d72ccbd54a585b405fd10f9c58cbf0f5585"
+  },
+  "publicSourceBootstrap": {
+    "sourceCommit": "12863d72ccbd54a585b405fd10f9c58cbf0f5585",
+    "warnings": 7,
+    "failureReview": {
+      "modeCount": 15,
+      "safetyCriticalCount": 13,
+      "unresolvedCriticalCount": 13,
+      "openActionCount": 15,
+      "reviewReady": false
+    },
+    "binaries": {
+      "sysml": {
+        "sha256": "3dba7f260ec21b8e98abe7d44b961b1fdf448f55aeced3f237b16b177052a646",
+        "version": "sysml develop-12863d72c\n  Commit:     12863d72ccbd54a585b405fd10f9c58cbf0f5585\n  Build time: unknown\n  Go version: go1.27.4\n"
+      },
+      "sysml-grpc": {
+        "sha256": "41246f1c562f9b53c2902cd4ce596f81a8f32672775ea579a282a7a689d24c16",
+        "version": "sysml-grpc version develop-12863d72c\ncommit: 12863d72ccbd54a585b405fd10f9c58cbf0f5585\nbuilt: unknown\n"
+      },
+      "sysml-mcp": {
+        "sha256": "d909778f12640f04c9fa5cfefa04a3cc2a03f09aa0b0af5e6bf5cfeb3f339843",
+        "version": "sysml-mcp develop-12863d72c\n  Commit:     12863d72ccbd54a585b405fd10f9c58cbf0f5585\n  Build time: unknown\n  Go version: go1.27.4\n"
+      }
+    },
+    "sourceDirectoryInitiallyAbsent": true,
+    "bootstrap": "normal public codeload installer and uv sync --locked",
+    "applicationCommit": "d588bec2130c8b5354354b55a3af402d32557cb2"
+  },
+  "bootstrapBinaryBytesEqualToLocalBuild": true,
+  "compilerValidation": {
+    "sourceCommit": "12863d72ccbd54a585b405fd10f9c58cbf0f5585",
+    "sourceTree": "cb5716bd2a702651535ccee18803aa4f18ddd769",
+    "officialBase": "df402e904b2d227aef4718b908adcf3630241706",
+    "rollbackCommit": "5578dbc8b56b4f892d9cbf3fd137a1a0cb52cf9c",
+    "reviewRef": "review/v0130-compatibility-20261126",
+    "extensionCommit": "38097bbc0198767590c58f89796a436678319924",
+    "goVersion": "1.27.4",
+    "native": {
+      "status": "composite package checks passed; optional external backend cases skipped",
+      "packagesWithTests": 142,
+      "packagesWithoutTests": 27,
+      "scope": "169 packages excluding tests/wasm, including separately checked tests/kpar",
+      "initialRun": "interrupted by disk exhaustion; failed/incomplete packages rerun, not a successful single full command",
+      "codegen": "full package passed with GOFLAGS=-buildvcs=false for generated sandbox Go programs",
+      "corpora": "all required training, pilot and fresh v0.13.0 specification corpora present",
+      "optionalNotRun": [
+        "Z3/SMT-dependent cases",
+        "uninstalled PDF engines and document/markup converters",
+        "complete non-Go SDK language matrix"
+      ]
+    },
+    "wasm": {
+      "status": "failed compressed combined-artifact size threshold only",
+      "topLevelTests": 25,
+      "topLevelPassed": 24,
+      "failedLeaf": "TestWasmRuns/js/fits_the_combined_size_budget",
+      "actualGzipBytes": 12650679,
+      "limitGzipBytes": 12600000,
+      "overBudgetBytes": 50679,
+      "runtimeAndWireSubtestsPassed": true,
+      "sizeBudgetUnchanged": true,
+      "command": "OPENSYSML_REQUIRE_WASM=1 GOMAXPROCS=1 GOFLAGS=-p=1 go test -timeout 50m -count=1 -json ./tests/wasm"
+    },
+    "otherChecks": {
+      "build": "passed",
+      "vet": "passed",
+      "lintBothModules": "passed",
+      "toolsModule": "passed",
+      "extensionVendorSyncAndEngineContract": "passed",
+      "documentationCounts": "passed",
+      "documentationIds": "passed",
+      "changelog": "passed"
+    },
+    "baselineAdjudication": {
+      "implementationCommit": "89b21ce0bddc41908df0accce3a4501c8753ebb3",
+      "finalProductionParserAndExporterUnchanged": true,
+      "specCorpusFiles": 511,
+      "specCorpusSha256": "59f89a89c067c8231e86c8fab37798943ab5a5f12d9db1d48b30ef533e14fa26",
+      "apiFiles": 951,
+      "apiMatchedElements": 115131,
+      "diagnosticFiles": 940,
+      "diagnosticFilesFullyAgree": 542,
+      "agreedDiagnostics": 1119,
+      "oursOnlyDiagnostics": 127,
+      "pilotOnlyDiagnostics": 2455,
+      "newExistingDisagreementClassesAccepted": false
+    },
+    "environment": {
+      "strictCreationMask": "stock source-save bug fixed in separate 8add951c11 commit; affected tests pass at umask 0077",
+      "localHttp": "NO_PROXY includes localhost, loopback and [::]",
+      "disk": "32 GiB volume; regenerable Go cache pruned and verified pilot record cache archived; sources, evidence and rollback binaries preserved"
+    },
+    "logs": {
+      "v013-build-final.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "v013-vet-final.log": "a1862066df61cd9ba51de1329223d8f1b065bd89adeba614bb6c20317a54b6da",
+      "v013-lint-final.log": "655121a28320d42c0dfa503e20887f60888729eddf37dbe71c33b1ea8818ca49",
+      "v013-tools-final.log": "1b63fb3e53bca3e2cd4cf79fd148b3dad400f4b5b90395fedf202de08596ffdf",
+      "v013-extensions-final.log": "4ecb96b2112ca557b0b896307a4d3c2fd3163b0f9809827764f14b252512d913",
+      "v013-codegen-package-final.log": "a643ab7a490f648dcf1fa696e93e638e78c580a11c75338253492d6df443d5b7",
+      "v013-corpus-final.log": "d0cda50a16e33f4b26207aedefd3873529de05115ddd0cb57a4c1474a4f7613f",
+      "v013-hygiene-pass-final.log": "b52d8aa5afd3b73a1c45a9b9c09fea85366bc0e4846d1b60dc4dd0b675b7a776",
+      "v013-wasm-full.jsonl": "30afda4e86ade084c00cd320156c782ee536286edf86ad4cf4050f4241f2479d"
+    }
+  },
+  "authoritativeModelsUnchanged": true,
+  "scipyAndSLSQPUnchanged": true,
+  "architectureMigration": "separate review branch; this receipt only accepts the rebase",
+  "unrun": [
+    "physical/hardware validation",
+    "isolated lookup benchmark",
+    "full non-Go SDK language matrix"
+  ],
+  "commands": [
+    "python3 tools/boat_analysis/model/install.py",
+    "uv sync --locked",
+    "uv run python -m tools.boat_analysis.cli prepare",
+    "uv run python -m tools.testing",
+    "OPENSYSML_BINARY=<pinned CLI> uv run pytest packages/sysml-python/tests -q",
+    "OPENSYSML_BINARY=<pinned CLI> (cd examples/thermal && uv run --project ../.. pytest -q)",
+    "PYTHONPATH=. uv run python reviews/standalone-gorge-challenge/validate_numerics.py",
+    "uv run python -m tools.publishing.build",
+    "uv run python reviews/opensysml-v0130/check_mcp.py --baseline-binary <rollback MCP> --output <new directory>"
+  ]
+}

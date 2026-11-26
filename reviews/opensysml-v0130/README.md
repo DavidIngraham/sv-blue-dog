@@ -20,9 +20,10 @@ python3 tools/boat_analysis/model/install.py
 uv sync --locked
 uv run python -m tools.boat_analysis.cli prepare
 uv run python -m tools.testing
-OPENSYSML_BINARY="$PWD/.tools/develop-12863d72c/sysml" uv run pytest packages/sysml-python/tests
+export OPENSYSML_BINARY="$PWD/.tools/develop-12863d72c/sysml"
+uv run pytest packages/sysml-python/tests
 (cd examples/thermal && uv run --project ../.. pytest)
-uv run python reviews/standalone-gorge-challenge/validate_numerics.py
+PYTHONPATH=. uv run python reviews/standalone-gorge-challenge/validate_numerics.py
 uv run python -m tools.publishing.build
 ```
 
@@ -38,3 +39,16 @@ It does not change active library or renderer architecture.
 See `validation-summary.json` for the final measured gates, command boundaries,
 artifact provenance and explicit exceptions. An initial run interrupted by disk
 exhaustion is not a completed full-suite pass.
+
+The measured application gates pass: 1,177 tests in 82 modules, 33 reusable
+runtime tests, four thermal-example tests, nine numerical study runs and all
+297 constraints (zero saved-array differences), 38 published pages and the
+unchanged 85-tool MCP catalog/schema. The public-source bootstrap produces
+byte-identical binaries to the local build.
+
+One compiler gate remains red: its full JavaScript/WASI suite passes 24 of 25
+top-level tests, with the only failed leaf measuring the combined module at
+12,650,679 bytes gzipped against the unchanged 12,600,000-byte budget. Native
+package checks, runtime/wire cases, build, vet, lint and extension pin checks
+pass. Optional external-engine/document-backend cases remain skipped as recorded
+in the receipt. This size exception stays visible for review.
