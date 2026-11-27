@@ -129,6 +129,16 @@ Python owns SciPy search, numerical quadrature, geometry, tool integration and
 pytest orchestration. The compiled batch adapter serves repeated numerical
 evaluations; prefer native OpenSysML APIs for ordinary model operations.
 
+## Source and generated outputs
+
+Keep maintained scripts in `tools/`, tests in `tests/` or their package, and
+reproducible review-specific checks in `reviews/<topic>/`. Do not author scripts
+under ignored `build/` or `.tools/` directories. Generated browser assets may
+appear in build output when their maintained sources live elsewhere.
+Keep temporary analysis outputs in `build/analysis`; preserve accepted evidence
+with its provenance under `evidence/runs/`. Before cleanup, distinguish regenerated
+outputs from authored files and retained evidence; remove only inspected targets.
+
 ## Validation
 
 Run `uv run python -m tools.boat_analysis.cli prepare` after changing model,

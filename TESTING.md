@@ -46,3 +46,20 @@ model snapshots and temporary files.
 Read-only native ABI tests also share one immutable compiled fixture. The test
 that changes C source gets its own copy and compilation; concurrency, output-copy
 and stale-build checks remain intact. Numerical production caching is unchanged.
+
+## Generated output maintenance
+
+`build/` is ignored because it contains generated output, not maintained source.
+Put reusable scripts in `tools/`, package tests beside their package, and retained
+review checks in `reviews/<topic>/`. JavaScript copied into a generated site is
+output; its source belongs in the publishing assets or the owning website repo.
+Do not fix or extend a generated copy in place.
+
+Keep analysis work products in `build/analysis` while they are needed. Accepted
+engineering evidence belongs in `evidence/runs/` with its original provenance;
+a generated directory's age alone does not establish that its contents are safe
+to delete. Keep test/performance records needed to compare changes. Remove stale
+preview sites, superseded debug probes and abandoned staging output after checking
+references and active processes. Site output can be regenerated with
+`python -m tools.publishing.build` after the pinned environment is prepared.
+Do not use a blanket `git clean -fdx` for this checkout.

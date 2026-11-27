@@ -101,3 +101,33 @@ This transfers source and history, not Linux binaries or environments. The
 Windows stock compiler bootstrap, environment synchronization and model/solver
 preparation remain pending; Go was not available on the Windows PATH. Earlier
 stock model/solver evidence remains explicitly WSL evidence.
+
+## Windows build-folder cleanup
+
+The four handwritten scripts under `build/` were obsolete scratch work: a
+hard-coded Linux compiler stall probe, an old fork MCP probe, an external-blog
+preview proxy and a one-off screenshot command. They were removed along with
+11 superseded debug outputs. No reusable script needed promotion. Copied browser
+assets are generated output whose maintained sources remain in the blog repo.
+
+[`build-cleanup.json`](build-cleanup.json) records the removed files, remaining
+reviewed targets and hashes of retained files. Automatic approval review blocked
+recursive cleanup, so these directories are **still present, pending approval**:
+
+- `build/blog-preview`
+- `build/convergence-preview`
+- `build/course-preview`
+- `build/oosem-views`
+- `build/preview`
+- `build/prototype`
+- `build/risk-preview`
+- `build/site` (old revision `2aadc435`, 26-page manifest)
+- `build/srr-preview`
+- `build/srr-site` (old revision `023b224c`, 25-page manifest)
+
+Analysis data, performance records, geometry/export outputs, test evidence and
+two rendered Markdown snapshots were retained and their bytes checked unchanged.
+The Markdown snapshots were retained because their provenance was not fully
+established. No Windows toolchain build or long test suite was started.
+Maintained-script placement and output-retention rules are now in `AGENTS.md`
+and `TESTING.md`; the existing `build/` ignore rule remains appropriate.

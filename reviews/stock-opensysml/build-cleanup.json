@@ -1,0 +1,284 @@
+{
+  "date": "2026-11-27",
+  "checkout": "C:\\Users\\davin\\OneDrive\\Documentos\\Personal Projects\\SV Bluedog",
+  "baselineCommit": "e6e5573",
+  "status": "partial-recursive-deletion-blocked",
+  "removedScratchScripts": [
+    "build/diagnose_upstream.py",
+    "build/preview-explorer.py",
+    "build/probe_upstream_mcp.py",
+    "build/preview/development/preview.cjs"
+  ],
+  "scratchBytesRemoved": 4707,
+  "retained": [
+    "analysis",
+    "performance",
+    "concepts",
+    "design-explorer",
+    "vsp-figures",
+    "oosem-architecture.md",
+    "updated-practicality.md",
+    "srr-fixes-pytest.xml",
+    "srr-pytest.xml",
+    "windows-handoff-harness.xml"
+  ],
+  "retainedHashes": {
+    "build/analysis/concept-credibility.json": "b9e12549ea3fe6b706fa752c469d0d586b692e2f35281f528c71fe27954824a4",
+    "build/analysis/continuation-before-recovery.json": "fc3b1d83c178de67949278bc254b8101f2d47794d2725af7f661376f09dc2c49",
+    "build/analysis/continuation-retained-checkpoint.json": "5ff7a18f2fb69169b00f857b9a506deebb7adb9db72d30eee9ca950260e83695",
+    "build/analysis/coupled-mass-reference.json": "39c2da4de18353b7b1a12bbbc6a7f246793f9f86bd062cc128dd9afaa03f13ac",
+    "build/analysis/coupled-operation-audit.json": "9a31a2e8ff88c4b84019e399ffcca2b55b785289ecc7e76d3e985a9fbdcae20d",
+    "build/analysis/coupled-pitch-diagnostic.json": "dcb6c7db114705fbc84eab27f5424206b16ff9069bce2759ecb4a8952794c4f6",
+    "build/analysis/coupled-recovery.json": "baaf6c2c2adffbab5a1198d3749e2c50c3f6e9211778c3b68b234ec8de605ee7",
+    "build/analysis/coupled-sizing-replay.json": "50a5daa79436f5ef9a9dc905bcd644999096f4cd2f0757b6169432d43795441f",
+    "build/analysis/coupled-sizing-search.json": "cdb8e2991d3b78421667b9472497555e7f2d867daa3304b0577efb36cc8adffb",
+    "build/analysis/coupled-uncertainty-inputs.json": "8c4ab495517fa8f5d32371bcb7b50480372c51335a389bca90bc9037a31206c7",
+    "build/analysis/credibility-1p4.json": "b9e12549ea3fe6b706fa752c469d0d586b692e2f35281f528c71fe27954824a4",
+    "build/analysis/design-frontier.json": "52b341e98a9fa2cbbb1057c46ca1bfe96f35f24d6af1066017984ebc795916a2",
+    "build/analysis/executable-logic-campaign.json": "6d1aa5d5702e7ddb64a7b542799ca585ad649518fe1e3513fa9e1dfd68bc32fc",
+    "build/analysis/gorge-weather.json": "ad792edd585f4e6efbab18ebe4ecc5f976e0381c3721685b179b27490181bf3b",
+    "build/analysis/hull-resistance-audit.json": "30b3b997e8553102d90551c7cab5f71c6ae0e4b5ed4bac9639f3c0e694319954",
+    "build/analysis/hull-resistance-domain.json": "67a88c31a39c2f07b59df2b96d90c2dbabdda0e4a4531915d10e9debdc0a60ed",
+    "build/analysis/hydrostatics-audit.json": "cf9a01281fa70ef3d639ae714fbd9a4f7bc8c4069066587fb801cf991db68d2e",
+    "build/analysis/interrupted-refinement.json": "90cae54c3fba0a277e5e42c54509e1976f35fb468dc5e89839babb1b45b46be0",
+    "build/analysis/interrupted-sizing-trial.json": "158ac7e44f71126263001875d6e49e620967a888d66a9c50a787c4cc73f8302b",
+    "build/analysis/mission-campaign.json": "f9ba5eda9a4aac375dbfdabe7cc23b4d457ffc7803861b3251e18b3503923a1e",
+    "build/analysis/mission-candidate-1p4.json": "e6d1ebde889e942a98585db9331203cb79ddb1f07f786a6c57534b51a74247e5",
+    "build/analysis/mission-candidate-1p6.json": "c442a7d191e9dac91384419bbe89749ccbb9855d8414139632ef3ede4da4625a",
+    "build/analysis/mission-candidate.json": "e6d1ebde889e942a98585db9331203cb79ddb1f07f786a6c57534b51a74247e5",
+    "build/analysis/mission-clock-check.json": "94f70f8bd8d4df7e9b8a6e0d9f43cfb439f82a6ab4a5a1d4dceb843dffd096a4",
+    "build/analysis/mission-course.json": "76a861d96de230bb48831f75124ae6090ee6ef729b0dfb7230f7f73097c19e0f",
+    "build/analysis/mission-first-run.json": "ce688f6bda13cfbdb2402dc65a827f25beb84871bd4ab9325ed2741caef09c6a",
+    "build/analysis/native-srr-records.sysml": "1204eb0d467a01ee743815b84d8243281bb8f056f5ad867d5cffcc9d928b7fcb",
+    "build/analysis/optimizer-start.json": "1c4b1e161495b453ea20606b89b757827dff9c2f072d1e4dade081ad1ca46868",
+    "build/analysis/probe-records.sysml": "e21bd1955e7d02d9d7a3ca8845b37695e148d3820b19105ad8862dfd2b220577",
+    "build/analysis/sizing-candidate-1p4.json": "383bd362c59ef4467a0a81dc25ad34ef6ea09ac49a6d93a61b7e61bcf5fd4b88",
+    "build/analysis/sizing-candidate-1p6.json": "93f375d8cb42fba2424412f80d56f4894946cd6d2d1cc46e166a7b37393b6b1e",
+    "build/analysis/sizing-continuation.json": "3e6e9ab8b711d4685297d7dbc2e2a2e696c5294d3163c9f95db7e87275353d2c",
+    "build/analysis/sizing-seed-restoration.json": "b0c975464b7d29cb13f9be842cd4fb72cfc768b008e7bfa0baf0e44349246b90",
+    "build/analysis/srr-candidate-replay.json": "d8a38f64b5cfce9829458188ff119363cdc4196b58c90b320254ffd1a87a3cbc",
+    "build/analysis/srr-frontier.json": "4d1cae2e9c7364666a16dbd16ba2eaff383869ff40ee1d114acc24e69afb6cfe",
+    "build/analysis/srr-initial-frontier.json": "dbeaa40e214b6f1a58d93acb21ad36fcdc93c617e3c32a187c17659776c2a7e6",
+    "build/analysis/srr-mission-campaign.json": "83f032181f30fe69d76ea8ce19c81931d3e5869183c6f993c9ba3daa7b71c63a",
+    "build/analysis/srr-readiness.json": "107549a93890b79cd186d8cdda973233582e57f7e14a0b9f6aca4d9552fe0f9b",
+    "build/analysis/srr-tests.xml": "1ebc05f760d9956764fa61e9ef392efafb87e3cf219ad8ddc668dac0f8602586",
+    "build/analysis/weather-policy-tests.xml": "b8ca1e04da2a53cdf14361f9b701d3087c9645ab43cb3a7bd27140d7b842cca1",
+    "build/analysis/weather-sensitivity.json": "aa41fc6b9ef30ed8d350084242a944db26ed7482b587ac844e2dac8e7a01cdae",
+    "build/analysis/wing-actuator-audit.json": "e49e967c2d946800341056ead14aaf4fd3ce99dc02454a47b6a13477fd6ee103",
+    "build/analysis/wing-candidate-check.json": "33abc8b5beaa8ba520d4577265b6a9361ac972de6d1351e9d5b6acd894a96d27",
+    "build/analysis/wing-convergence.json": "b318262b656fd935012a55e10b5d62d9218d11dd7871ffb0a94cf6d7b48d9e9b",
+    "build/analysis/surface-campaign/operating-1.4.json": "23c86da80220f5ab38f59e66c454805b2af64146870e98900cf6850eb682f062",
+    "build/analysis/surface-campaign/operating-2.0.json": "6336f3c0d53f4d72028f96282e5169a7cf0b95f0a49d593c353c7980299aed87",
+    "build/analysis/surface-campaign/shear-calm.json": "18d8eb888b484656e47037c08f38fe1a44e42a37744b5b1e6231f524f0269977",
+    "build/analysis/surface-campaign/shear-waves.json": "f1b045ecf737c1aae16e5c7f009ab19343180fff9d940123cda25b46747e1cad",
+    "build/analysis/surface-campaign/summary.json": "c9408c04d76bffe9bc9317bdc4000746bfc71bddf8855f846db1aeea288675dd",
+    "build/analysis/surface-campaign/uniform-calm.json": "3627ffdab13ce46ef515c65852b2e6eda3982c1c343006858c9886185fa70783",
+    "build/analysis/wave-motion/missions.json": "289814b08b62fbff99b92bf8e98b46702d63d9738f3ec354925d0a2ee82fd2de",
+    "build/analysis/wave-motion/phase-loads.json": "7fe6619591d8ecb22cdfbe91d24e2c033a34129ddfc7f7ff6f04f3fe0b5966a8",
+    "build/analysis/wave-motion/summary.json": "ba793d89bbae5cff501201828b2d2326d1a155337b9b4135b82186a377280f3f",
+    "build/analysis/wave-performance/bem-coarse.json": "abc722893fd55462eee5d3300fac153f6ed3402e6745a096c4caebe31bca614b",
+    "build/analysis/wave-performance/bem-refined.json": "7c83a9925b68366050c2d276af710ba85ddbede868340be52cf6e326401eefa0",
+    "build/analysis/wave-performance/bem.json": "dd780511f2e9fdd9f133221a14ee94764d09b8eb41086c0fd358c64fb54abcb5",
+    "build/analysis/wave-performance/mesh-check.json": "afa9fbd3b01a6d7b7567eb88146b3fbe88a30b8de28ede147b0c6719b9a16543",
+    "build/analysis/wave-performance/missions.json": "2f70b1fbeebf58953c105cf3d0d3dace271f46956d235b6ae07df03a1dc51506",
+    "build/analysis/wave-performance/operating.json": "4f211f4fbe245098ed9b1c7e5ef81166d4a251b8224d462f178de51b8a2b32e7",
+    "build/analysis/wave-performance/performance.json": "6bf5a3873c715dd7b059b293e73b8181c1ac8329fb4d8d544d23dccd1415aa73",
+    "build/analysis/wave-performance/summary.json": "afa4e9a237c98e877d6bf90cab4f6da617aa5943584ece18007b52299145d831",
+    "build/performance/candidate-energy-tests.xml": "295f35e1756f721edd3ef9989da34472a824820ef5ad472f87d447d3734a709b",
+    "build/performance/encounter-tests.xml": "c0be30881e9aebfcab2ccf9b3481c93917984c5fdff476c34274ca90a37c93ec",
+    "build/performance/shared-loading-tests.xml": "40b4556bdf82db14c0c7b1464a3b675b1e61571df41def8694898edf77ced604",
+    "build/performance/2026-10-15-continuation/final-test-results.xml": "72e7541217f9866e550656cbf02f94fb27f7351acd5f95cba9bc9aabe2187bd8",
+    "build/performance/2026-10-15-continuation/final-test.log": "05c70397387395c13363cace1fbfffdf9fba3947fc330f03ee8949753e48036e",
+    "build/performance/2026-10-15-continuation/initial-test-results.xml": "7f93dd860a4a93b0a7746d57f37e8626b71f9496a728b85d9b518fe2bc3ca1aa",
+    "build/performance/2026-10-15-continuation/initial-test.log": "b80559d6755791c6448ae041bbb79ec8fe65fcd3d088e26f947e3ae3bae3e408",
+    "build/performance/2026-10-15-continuation/publishing-build.json": "cebdff451aea80d0071dbf3a9513147763cecf0eaf7e816b5573471580ca0262",
+    "build/performance/2026-10-15-continuation/publishing.log": "7e4cab7e6423e0d5c51baa070e49ed85b27d366b2f4dce6db8d6d0b035f115e9",
+    "build/performance/2026-10-15-integrated/integrated-collection.log": "8055cfb9107afa5418d1a7faf16d76f4e454ae48bfac89b102afd96a61318430",
+    "build/performance/2026-10-15-integrated/integrated-final-targeted.log": "6a941f912a1faea06f277e70a3d9d9eb740694a7562be2a269644881bc4e6a54",
+    "build/performance/2026-10-15-integrated/integrated-initial-sizing.json": "96314b465e9e5dc33dd3ca2668b93947709dc1177b29629cfca1c9457b0f5e19",
+    "build/performance/2026-10-15-integrated/integrated-mission-handoff.log": "91958a16b3dfeb2ba1ce4002757428986e187d8fc33caa30f1c86032b4b02f3b",
+    "build/performance/2026-10-15-integrated/integrated-obstructed-recovery.json": "f1d107cb4227fd9cc999dcfce83232963a243961de173eb6f537986a7d700681",
+    "build/performance/2026-10-15-integrated/integrated-prepare-final.log": "050213f9a4113f49a58e163c0867c52f4357d413e45e72528df53b019fa35577",
+    "build/performance/2026-10-15-integrated/integrated-provenance.log": "e75c331d1baa2f9ca831348bb4030a5d0c5a832c4a91b8d4dfc4f4f9e5ecbe14",
+    "build/performance/2026-10-15-integrated/integrated-publishing.log": "fe7a0248f29e63ccbf2fdc295952494c3617ef08825daa87d79e508051f15ae9",
+    "build/performance/2026-10-15-integrated/integrated-pytest.log": "d770c1a768aa8f5b0731839b4805601bc6f26e01d9fc1ca1907e8e5baa12fd66",
+    "build/performance/2026-10-15-integrated/integrated-pytest.xml": "093afa797174d049e92786fe95db209a629b0baae3a4c7eed1ba5e3b408062bc",
+    "build/performance/2026-10-15-integrated/integrated-risk-recheck.log": "bca745877e318fb0870a86b7e6eacf112b1b7dfa83bca383afab54eaeb508eab",
+    "build/performance/2026-10-15-integrated/integrated-risk-recheck.xml": "aa14fd92f1c2724e58347ab9ec3193599ad347168e150b11092c6d751b6dc14b",
+    "build/performance/2026-10-15-integrated/integrated-sizing-final.log": "220a054104df6d82520c818a24cdf66d02a4b0566c08b7de462056e138174154",
+    "build/performance/2026-10-15-integrated/publishing-build.json": "b3a9b371be427542990156d95ddf57b8b465f36a7fdcc61f405b56d4d1525405",
+    "build/performance/2026-10-15-integrated/README.txt": "400500d8a9747c265953c5f02abd18e28c87d040be24d5d0434e5f8e9f6eb06b",
+    "build/performance/2026-10-15-integrated/verification-summary.json": "199191b3824c681da90dc7947262ae7b97212c9472f1647c8fe4ac8fda90dca8",
+    "build/concepts/candidate-1p4.glb": "11db4d7f177ff7d9edd079f042a2e1983dfc18e7ae23f7d04e53136513f5ccb6",
+    "build/concepts/candidate-1p4.json": "b7ad83ed5c50b33e7c554bea3812623a7b9f2ce9a6763a81b791517ed9d67327",
+    "build/concepts/candidate-2p0.glb": "861f0b1b668d314dd63e1dac1222c2f8fe4ddb77b327b72eb3aba8fff31d34b1",
+    "build/concepts/candidate-2p0.json": "20f59c9620894b74ebd31c9b12cb43f9e2ab7cfff588392326fa98ea00ecaf97",
+    "build/concepts/candidates.json": "be600df0b7585957e2b6422cc598921693bc45eef9efbd08b2f1d21b07493732",
+    "build/concepts/index.html": "763d7602efb8b869d4aa4f411039468b1a30e7927967feddfc140f53520ecbaa",
+    "build/concepts/sizing-concepts.png": "f7c71c83d3a87620a9d4b8d99ff58ba924622ded18394922ee7abb58f33a8549",
+    "build/design-explorer/design.json": "a78f1469e05249c71001b65debdffaf052e283104b8b651e8b2c4feff89ce91a",
+    "build/vsp-figures/aspect-sweeps.png": "f89eb32fe7e8144410da57c8856332c3b6d6984edd09133d90171154b1d27a57",
+    "build/vsp-figures/aspect-sweeps.svg": "b16553330a8b20ad771e672666b367a0ae38173bafa5d4718ce7f6c6bab2469d",
+    "build/vsp-figures/camber-sweeps.png": "0e5a9a0887a497fb6f5e378e0ee6e71f28bb5ff328d988eaf02d992ba4089493",
+    "build/vsp-figures/camber-sweeps.svg": "f0f9c9096c1cdf660eaaf42629ad6a6840ea744a6d017ec5f8b176376b6a5904",
+    "build/vsp-figures/heel-awa-135.png": "0942909a8fb1965f8d75869023c20e99b52314b630f18f9eb963c289d11fdc2f",
+    "build/vsp-figures/heel-awa-135.svg": "94ebdb16c4b3681080de40c98799b87f6cdc5f05cb7e08ab56be60e4439cb9cc",
+    "build/vsp-figures/heel-awa-45.png": "73a29013bba7fcebe6c0093b28886f1fd8b51bbf3f1b24d92d5686d48744fadf",
+    "build/vsp-figures/heel-awa-45.svg": "f10a39581d7d549846642c6d97e30f6b42ac8b08fadac30e501fd2735f662ae5",
+    "build/vsp-figures/heel-awa-90.png": "b126002b0a12f6a10f796cbbc57a2023479ebd9dc0a6c210eaeda68922d4781e",
+    "build/vsp-figures/heel-awa-90.svg": "be20f240200dc9c47bac7d8e48c3a8be16bcb59d834b6135b1f02c0a7e8517c7",
+    "build/vsp-figures/heel-comparison.json": "ed8dbd2cd670329e91d2e72ea4652d7e451c58d1069793e730d78ea31e13ad1f",
+    "build/vsp-figures/heel-projection-comparison.png": "c7f82548a195fb6d086933847bfd4b2f09b516eef6fd2b6d27158f0ecd13dbe4",
+    "build/vsp-figures/heel-projection-comparison.svg": "4c08158d2660b62c8c681f9927b82f82bb7a2cb507c7cd8ebd257cf758d96539",
+    "build/vsp-figures/induced-polars.png": "3f28596ac54b302f0e1cb4c0202fd1261a663d3b8f435d12234210ee6384f79b",
+    "build/vsp-figures/induced-polars.svg": "37c82e2cae921c90f22fb64ffd561a48173c229100e7263f91831c7605967c10",
+    "build/vsp-figures/provenance.json": "75466277bb6525e3d90993e93089929ea8f9d12f4b2dedd85596b9ab87bd3d4c",
+    "build/vsp-figures/reference-64.vsp3": "71c5ccfe716cc9826591b3c653418fca5ee1a29e11f4fc137ab12f55b1a93b82",
+    "build/vsp-figures/reference-perspective.png": "b1c018bf747c4f4d1385368e5a389951a16c61e0ccb2c74e24f0369cbaac78e2",
+    "build/vsp-figures/reference-planform.png": "c99cbd7ccc7036b41d66665b636a3ed381dbf698178c77cc2baefb056a56fd58",
+    "build/vsp-figures/reference-sweeps.png": "f6ece5aa0ce95382e0f3b47b838eda27e7067dd8665ed5e2b95e1b41a0660927",
+    "build/vsp-figures/reference-sweeps.svg": "a4c747bc0b791e3b27c4a1a5547706d51289d8b1b26968b376a7a86fa4ff1fe4",
+    "build/vsp-figures/reverse-sweeps.png": "6212c38fd23cd213cb872e12d3fd0d39d78d352633ca69802dcb853b5cd79a29",
+    "build/vsp-figures/reverse-sweeps.svg": "695d9188e2ea71d80f695c53bd6b3de74c487483be6782cc4e5c2e8d38931738",
+    "build/vsp-figures/sections.png": "9e438177f70fecbdb48b106920925cbde2be68444f1c86428fa42f5a2d4ebc3a",
+    "build/vsp-figures/sections.svg": "2bce9cac36b224f90ffb435897f43efa86d7c163f774898de3cd8ad402990212",
+    "build/oosem-architecture.md": "8a7f1d72ac452656d142645cf85257c18fb3fb828cdf7dd8d498e4f3df231c90",
+    "build/updated-practicality.md": "123d5ec2395e6a6cec1d0f5caf20fdf9fcda4e5b59ef743b4934465192974e3a",
+    "build/srr-fixes-pytest.xml": "85ca0ba9fcc515e83a86487870c1c66d8b1c0d9bbddb404b9caa9b280d320697",
+    "build/srr-pytest.xml": "a65d3c4abe4bef3f5fbc1af40e9d63cce00ca51a335f2c2c91d67e58c52ebbe1",
+    "build/windows-handoff-harness.xml": "bfdb2eb9e7c2a90cc15894aac6b697612c06704e03b7580f753f460a95813d06"
+  },
+  "notes": [
+    "All four scratch scripts were obsolete and path-specific; no reusable script needed promotion.",
+    "Copied browser assets are maintained in the existing blog repository.",
+    "Rendered Markdown snapshots retained because their provenance is not fully established.",
+    "No tracked source or evidence is a deletion target.",
+    "Both computed and explicit-literal recursive cleanup attempts were blocked. Narrow individual-file deletions succeeded."
+  ],
+  "removedOutputs": [
+    {
+      "path": "build/candidate-validation.json",
+      "files": 1,
+      "bytes": 10748,
+      "contentManifestSha256": "a17677296b382dfb82a5ca91d058613141fb67eb89d712a4901363aa0ee75d84"
+    },
+    {
+      "path": "build/prior-validation.json",
+      "files": 1,
+      "bytes": 10748,
+      "contentManifestSha256": "0c282b25c579bb6989f67ded57e37b46b0ea6c1811896877f130f6b7615e4623"
+    },
+    {
+      "path": "build/collected-tests.txt",
+      "files": 1,
+      "bytes": 38216,
+      "contentManifestSha256": "fb2bf587152600fa2e34bdb728e4f5eecd4959192bd702ea9aa4fc6d9f52a6a7"
+    },
+    {
+      "path": "build/mcp-smoke.log",
+      "files": 1,
+      "bytes": 3428,
+      "contentManifestSha256": "6155c573d4a312a0cc19aa0e4e5c301c0732681daabe4521d368f38968f844af"
+    },
+    {
+      "path": "build/oosem-publication.log",
+      "files": 1,
+      "bytes": 97,
+      "contentManifestSha256": "c7e7af133cf85823c237a33fe2882ca23f810f0e30312884a98993f21f4c0b6b"
+    },
+    {
+      "path": "build/oosem-pytest.log",
+      "files": 1,
+      "bytes": 320,
+      "contentManifestSha256": "1140c11b5f847ca1de3f80fe7b1925f5ecb7f1ee4992e2f71cb9aaadb788683b"
+    },
+    {
+      "path": "build/oosem-validation.json",
+      "files": 1,
+      "bytes": 0,
+      "contentManifestSha256": "a7c640921f4ef85d4e1bf3c4a2f3b19fcd32bbfc7830265c7c723d1809766af9"
+    },
+    {
+      "path": "build/upstream-mcp-document.json",
+      "files": 1,
+      "bytes": 149428,
+      "contentManifestSha256": "50ebbd865985d6ee31bb0a573b8e3d30cc58c0fa499252e2d17105a58efd8eff"
+    },
+    {
+      "path": "build/upstream-mcp-parse.json",
+      "files": 1,
+      "bytes": 25055,
+      "contentManifestSha256": "abe422e6e1f7371d36da2000bf2cc8487ceab9cd0031e211d5943940fb417732"
+    },
+    {
+      "path": "build/upstream-mcp-requirements.json",
+      "files": 1,
+      "bytes": 329913,
+      "contentManifestSha256": "37dc7a1a753cf44dd556ccdb72d6f6741da884d8e9ab26fdcf26f1954647e396"
+    },
+    {
+      "path": "build/upstream-stack.txt",
+      "files": 1,
+      "bytes": 122184,
+      "contentManifestSha256": "91f341738909fbe5b95e993752b43b46efc9786968558971583769a3e2e610b0"
+    }
+  ],
+  "pendingDirectories": [
+    {
+      "path": "build/blog-preview",
+      "files": 10,
+      "bytes": 188682
+    },
+    {
+      "path": "build/convergence-preview",
+      "files": 4,
+      "bytes": 1029557
+    },
+    {
+      "path": "build/course-preview",
+      "files": 2,
+      "bytes": 4526593
+    },
+    {
+      "path": "build/oosem-views",
+      "files": 51,
+      "bytes": 208314
+    },
+    {
+      "path": "build/preview",
+      "files": 3,
+      "bytes": 150312
+    },
+    {
+      "path": "build/prototype",
+      "files": 1,
+      "bytes": 3870
+    },
+    {
+      "path": "build/risk-preview",
+      "files": 7,
+      "bytes": 298564
+    },
+    {
+      "path": "build/site",
+      "files": 360,
+      "bytes": 5554626
+    },
+    {
+      "path": "build/srr-preview",
+      "files": 27,
+      "bytes": 273334
+    },
+    {
+      "path": "build/srr-site",
+      "files": 351,
+      "bytes": 5088892
+    }
+  ],
+  "filesRemoved": 15,
+  "bytesRemoved": 694844,
+  "pendingFiles": 816,
+  "pendingBytes": 17322744,
+  "approvalBlock": "Automatic approval review rejected recursive deletion, including explicitly named directories; stated reason: blocked by policy. No directory deletion occurred.",
+  "retainedFileHashesVerified": 124
+}
