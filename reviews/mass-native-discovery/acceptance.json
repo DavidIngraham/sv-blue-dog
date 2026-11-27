@@ -1,0 +1,377 @@
+{
+  "schemaVersion": "bluedog.mass-native-discovery.v1",
+  "recordedAtUtc": "2026-11-27T16:58:24.675507+00:00",
+  "baselineCommit": "d54b6dfc30544ca29fc4d2b083243769f44559b7",
+  "compilerCommit": "ab22834a649c7341e9461ceecffc28b0efd01b21",
+  "stockCommit": "df402e904b2d227aef4718b908adcf3630241706",
+  "scope": "Preparation reader only; equations, model files, configured record bindings, compiled ABI and scalar/batch execution are unchanged.",
+  "implementationSha256": {
+    "packages/sysml-python/sysml_python/backends/opensysml.py": "c2c2d51a00eeb670fb4833f7b04c38e18d85f0421f3515558ce55f6042908f7c",
+    "packages/sysml-python/sysml_python/project.py": "8bb6a4e50ea9221efb1bbdd24e69914c5b9f281107c6482b66656c7531fcd611",
+    "packages/sysml-python/tests/test_discovery.py": "3a3c7457130ae32b6cedbe7e39fb57d3bb8d34bd5238666d36997e984697995e",
+    "reviews/mass-native-discovery/measure.py": "46c2d9850352c09ec6aeba5388a5e19216561010df57ee65383542111b214135"
+  },
+  "modelSourceHashes": {
+    "libraries/failure-analysis/FailureAnalysis.sysml": "0de74977bb67b9493f900ce8a3e37235c46490425351052d4d3ef6dfe55dc6bb",
+    "libraries/failure-analysis/FailureViews.sysml": "bf8d5272af74571782402cb33045efdc88ccbdc31b65d94c9001bc75d2820308",
+    "libraries/failure-analysis/ReviewRows.sysml": "0486366512ebd6c0e2395c876c7e36e4a235d7336ffbed8c9fcb46abf1809740",
+    "models/blue-dog.sysml": "9b4edf033775f6548658dc10fe263fcdc3e80f9c6e66cc36b16ebf6e98d4ba47",
+    "models/gorge-challenge.sysml": "abd0ad9d39cb5b334170c7239862d1e770b521831e56b9f4fa3453c584c54fe9",
+    "models/libraries/analysis.sysml": "98065dc7f0298faffb538558fc960f030787a611632b0650b3706d1e748a37ff",
+    "models/libraries/decision-records.sysml": "93102a19a7e9c69cd35544bf7f4815657164803fd1bbe9af6d6689ad613f52f3",
+    "models/libraries/energy/budget.sysml": "6b2f8c827db736130e1f343652d7d45695a4c4b18d5b4e7ac07f3d7a444ca365",
+    "models/libraries/marine/design.sysml": "e39ba68e330e539167b298338b5bb20a98c3edb049d9a405a06df307640ef057",
+    "models/libraries/navigation/inland-obligations.sysml": "8954be8c0904583cb977609428ed23734c59cd05aacf57ee82a8669c8e39da16",
+    "models/libraries/navigation/inland-pair.sysml": "e0bb4518cbc1063a31ae63b5f8d3dbca4c06eb864c7a745199c45e47231de326"
+  },
+  "runtimeSourceHashes": {
+    "__init__.py": "64d808e0eb882a80f2ae567cb4d4659e10e9ffd89e6a564fa004028fc9f8fe64",
+    "backends/__init__.py": "bb2a07f663b348e070089471b3e8e94b065feff3fd97ded31930753edd2abaab",
+    "backends/abi.py": "e0b7b2c4cf5d5787c0ec9465cd6206a1596b6505e0c17d02e9ebdd936f556601",
+    "backends/build.py": "52e282b92f3f198232f4c1f1a9cd311a29a9f5389597ee82b5bbcbf413bcc0c7",
+    "backends/native.py": "90d42c78a5bcafa26e89a344067d34afe1345f40c02b88f224819fb0e561cf61",
+    "backends/opensysml.py": "c2c2d51a00eeb670fb4833f7b04c38e18d85f0421f3515558ce55f6042908f7c",
+    "execution.py": "7ec0dabcb3f0d49ac5f5f04781f2fb9a3476c32bdde294f179a5ed96a04ca84f",
+    "project.py": "8bb6a4e50ea9221efb1bbdd24e69914c5b9f281107c6482b66656c7531fcd611",
+    "provenance.py": "4e8de83f06d76bc170e6d5f77f42fcfd06ebeede0bef76702656e8cb3d05ac38",
+    "records.py": "a0f0455b185595cacffe8a5db5ad0a0a902e631e4a99364d88a09a0387e9871d"
+  },
+  "validation": {
+    "preparePassed": true,
+    "blueDogFullSuite": {
+      "modules": 83,
+      "tests": 1200,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "seconds": 2229.5,
+      "junitInventorySha256": "25e5f19cdac8c19e6b10e1ca9e6ffb25498c2d5d0bdab8a9431873a0f823ca17"
+    },
+    "packageSuite": {
+      "tests": 40,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "finalDiscoveryOnStock": {
+      "tests": 8,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "finalDiscoveryOnPinnedRuntime": {
+      "tests": 8,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "packageCoverageNote": "The 40-case package run preceded addition of the typed-analysis-default regression. Both final 8-case discovery runs include that additional test, covering all 41 current package cases.",
+    "thermalExample": {
+      "tests": 4,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "stockRealBlueDogMass": {
+      "nativeServiceVersion": "v0.13.0",
+      "schema": {
+        "definition": "Analysis::Mechanics::Mass::MassProperties",
+        "inputs": [
+          {
+            "name": "d",
+            "shape": [
+              29
+            ]
+          },
+          {
+            "name": "p",
+            "shape": [
+              41
+            ]
+          },
+          {
+            "name": "m",
+            "shape": [
+              10
+            ]
+          },
+          {
+            "name": "geometry",
+            "shape": [
+              51
+            ]
+          }
+        ],
+        "outputs": [
+          {
+            "name": "totalMass"
+          },
+          {
+            "name": "hullMass"
+          },
+          {
+            "name": "wingMass"
+          },
+          {
+            "name": "keelMass"
+          },
+          {
+            "name": "rudderMass"
+          },
+          {
+            "name": "batteryMass"
+          },
+          {
+            "name": "panelMass"
+          },
+          {
+            "name": "wingDriveMass"
+          },
+          {
+            "name": "rudderDriveMass"
+          },
+          {
+            "name": "equipmentMass"
+          },
+          {
+            "name": "cgX"
+          },
+          {
+            "name": "cgY"
+          },
+          {
+            "name": "cgZ"
+          },
+          {
+            "name": "hullMaterialVolume"
+          },
+          {
+            "name": "wingMaterialVolume"
+          },
+          {
+            "name": "keelMaterialVolume"
+          },
+          {
+            "name": "rudderMaterialVolume"
+          },
+          {
+            "name": "hullLaminateThickness"
+          },
+          {
+            "name": "wingLaminateThickness"
+          },
+          {
+            "name": "keelLaminateThickness"
+          },
+          {
+            "name": "rudderLaminateThickness"
+          }
+        ]
+      },
+      "records": {
+        "MarineDesign::Design": 29,
+        "MarineDesign::Parameters": 41,
+        "MarineDesign::MassProperties": 21
+      },
+      "defaultsMatch": true,
+      "cliCalls": 0,
+      "seconds": 4.175709952993202
+    }
+  },
+  "exactComparison": {
+    "exportCount": 21,
+    "allExportSchemasAndDefaultsEqual": true,
+    "allCalculationAndCheckCSourcesEqual": true,
+    "exportsSha256": "32f77a6bba9884ed579ffbd49c32919d8fe3a4878e5d3266aaad5067a3397089",
+    "generatedPythonSha256": "03d14a77b5e58701cd108b9cd9177f227e414624500978d7e4491686fd6ffb86",
+    "generatedPythonEqual": true,
+    "massOutputCount": 21,
+    "massOutputsEqual": true,
+    "massOutputs": {
+      "totalMass": 32.42177552433935,
+      "hullMass": 7.361832573736306,
+      "wingMass": 4.505333068448055,
+      "keelMass": 3.1220038750413304,
+      "rudderMass": 0.04247630239937877,
+      "batteryMass": 1.4819162357142859,
+      "panelMass": 0.462047164,
+      "wingDriveMass": 0.3212860025,
+      "rudderDriveMass": 0.2012860025,
+      "equipmentMass": 3.25,
+      "cgX": -0.012668882089392573,
+      "cgY": 0.004262828576981905,
+      "cgZ": -0.12345056884807125,
+      "hullMaterialVolume": 0.004937935789569733,
+      "wingMaterialVolume": 0.002823939079211448,
+      "keelMaterialVolume": 0.0019339756074109938,
+      "rudderMaterialVolume": 2.569081778120018e-05,
+      "hullLaminateThickness": 0.0007437686939182453,
+      "wingLaminateThickness": 0.0004958457959454969,
+      "keelLaminateThickness": 0.005950149551345962,
+      "rudderLaminateThickness": 0.0004958457959454969
+    },
+    "batchRowsEqualScalar": 1024,
+    "compiledSourceHashes": {
+      "mass": {
+        "calculation": "0c4b4f9c391720f396bc85984aa17ea7901ca33ebcfa8c28e0f61ae4d9f0a416",
+        "checks": "1da671accc18c357c06103d41f32ec108d97da25b281626e344b7d4ddf73ddaf"
+      },
+      "structure": {
+        "calculation": "40b87c67275cd5c2a62531d79ed9cf33f894b06a9e0b6f52d0e69c6954ab5b59",
+        "checks": null
+      },
+      "concept": {
+        "calculation": "7e515fae90980d41f78185988189a7186e4ea71bf0ad45c3946f02712efbb8b4",
+        "checks": null
+      },
+      "operation": {
+        "calculation": "a04a1e798f9b7b59c711ae4803401e27d934bbb2685a5f87b682a3067571bb37",
+        "checks": "9cc2acc51f6b841be1a1427a72a6bb23d2944f91d719fdab56278b115b10aa03"
+      },
+      "route": {
+        "calculation": "69568914876c47a03bf54fc1d06dacaaa2a48363027a02f11eba7c7688bfbb7c",
+        "checks": null
+      },
+      "wind_sample": {
+        "calculation": "98d565f46f73e0359a9be0b7ceec6a1ae437776b68f12a50b693b0c0c67c5770",
+        "checks": null
+      },
+      "strip_load": {
+        "calculation": "7d7b875f07dfb90e84f9ece780ccf926b9a641acd8294950e2a1a8cf108fd02d",
+        "checks": null
+      },
+      "fetch_sea": {
+        "calculation": "64aa87ed346238633e4cd0a69d6981968657aac1cda793a26f8e48f5c3305153",
+        "checks": null
+      },
+      "speed_retention": {
+        "calculation": "a5cec44875cc8edb3f53d85eacc994377b4a35d318d3177f5b8ed289fbf520d9",
+        "checks": null
+      },
+      "wave_screen": {
+        "calculation": "ad14dbc5e1a5be4a63814db703e3abdae2c3017856426974e276f0dac3e3a0fb",
+        "checks": null
+      },
+      "harmonic_response": {
+        "calculation": "6969f95cc94058ccff1c2f49cca6833d433c724053e48c980a6049dd866a15cd",
+        "checks": null
+      },
+      "orbital_velocity": {
+        "calculation": "a3a543417bc3566504123babe59b2dc47909bef2db3da0dcd8915b63c1121aa7",
+        "checks": null
+      },
+      "foil_load": {
+        "calculation": "2b88b126d2ac0ec7b5f089d26976091744344f99d07a10da792ed9837d42faed",
+        "checks": null
+      },
+      "impedance_term": {
+        "calculation": "6015b302ace217ca1543c2e31ffa0a0782c61044af6d2197ab4ad10e60c993d1",
+        "checks": null
+      },
+      "balance_correction": {
+        "calculation": "ad9f36687351b5fae5ed7f1d433a69f379f71c5c98f07f06b08aa14395c23c0d",
+        "checks": null
+      },
+      "wave_actuation": {
+        "calculation": "2db7fa31ad4e2117a4ccc62572426ef48f95137307f7425296959ad786bed96d",
+        "checks": null
+      },
+      "recovery_segment": {
+        "calculation": "274c64e02d54e17e41badefe88bbc0f721c27333ff0767ca21a95ff3ad6d9250",
+        "checks": null
+      },
+      "sailing_core": {
+        "calculation": "7e78985399d040a91bdc29578fa0ebe1c01bfc12ad8b1ef6a08ba8c600e79b1d",
+        "checks": "9cc2acc51f6b841be1a1427a72a6bb23d2944f91d719fdab56278b115b10aa03"
+      },
+      "hull_resistance": {
+        "calculation": "cac897b03901276e5c6aa1168623c45b403c7a5731e234b5b49a56243a0606a3",
+        "checks": "b84aedd8f58b0ca8141407860861bcca75d8b40aa383eec2e210e9c8bceb0c7e"
+      },
+      "wet_moment": {
+        "calculation": "cb906c13238f5b77c87d013b83fecb415cbde0f6c7bfde9d42977334434eef22",
+        "checks": null
+      },
+      "hydrostatic_balance": {
+        "calculation": "077f7ab12d5a405269a794b927563355de78252daf2c9245521f601ff7258f5a",
+        "checks": "3f09e6191d92a2e22eb339401b23766494d9dd9202ef3c9cddf48cae7569dd12"
+      }
+    }
+  },
+  "timing": {
+    "method": "Single local cold discovery observation before/after; seven repetitions of 200 scalar calls and seven 1024-row batches, after entering an execution session. No competing test/build jobs launched by this task during measurement.",
+    "scope": "Preparation discovery improved; no solver speedup claim. Generated C and numerical execution are unchanged. Small scalar/batch differences are not treated as an improvement.",
+    "before": {
+      "discoverySeconds": 91.14952298700518,
+      "scalarSecondsPerCall": [
+        0.00012474661496526097,
+        0.00012391841497446876,
+        0.00012078152503818274,
+        0.00012271508501726202,
+        0.00011846493995108175,
+        0.00011800629494246095,
+        0.00011790093500167131
+      ],
+      "batchSecondsPerRow": [
+        1.7944794876711967e-06,
+        1.7483740180068708e-06,
+        1.8348281258795396e-06,
+        1.7678525381370491e-06,
+        1.7419365292425937e-06,
+        1.7102460958540178e-06,
+        1.8562734425131566e-06
+      ],
+      "scalarMedian": 0.00012078152503818274,
+      "batchMedian": 1.7678525381370491e-06
+    },
+    "after": {
+      "nativeServiceVersion": "develop-ab22834a6",
+      "discoverySeconds": 4.270329339997261,
+      "scalarSecondsPerCall": [
+        0.00011674530505842995,
+        0.00012180075500509702,
+        0.00012238117000379134,
+        0.00012478139498853125,
+        0.00012217534000228626,
+        0.00011889976500242483,
+        0.00012433911506377627
+      ],
+      "batchSecondsPerRow": [
+        1.6862509824022709e-06,
+        1.644042001203161e-06,
+        1.7077763629913534e-06,
+        1.6387890582336695e-06,
+        1.6544921805916601e-06,
+        1.7447001994241873e-06,
+        1.6161191354058246e-06
+      ],
+      "scalarMedian": 0.00012217534000228626,
+      "batchMedian": 1.6544921805916601e-06
+    }
+  },
+  "remainingLimitations": [
+    "Standalone dataclass generation remains a fork feature, so the compiler pin is unchanged.",
+    "Mass Real-vector inputs still need configured record bindings and aliases; native reflection cannot infer those domain relationships.",
+    "The existing compiler workaround for parameter defaults still uses an API-JSON projection. Mass does not require it.",
+    "Native lifecycle and capability/error checks replace some removed code; total Python line count is roughly unchanged."
+  ],
+  "localEvidenceSha256": {
+    "build/mass-native-final-prepare.log": "050213f9a4113f49a58e163c0867c52f4357d413e45e72528df53b019fa35577",
+    "build/mass-native-package-tests.log": "00e2319e89c67d87271c2b58d032586f172adf68ebd2441cfc5fc768dd628757",
+    "build/mass-native-full-tests.log": "69f35ce8b892b454287fd61cba364caf136fd4f18db3145dec71db1aa1c445e5",
+    "build/mass-native-stock-final.log": "e44a359de6eb4022c2a76212ec7f31a2ec3f9f67eb6cc9b2083ba06e9bd85d28",
+    "build/mass-native-candidate-final.log": "a61cbc6f35a106d592e5dc043c33574947bb035dde3d467f88a923b6920dd855",
+    "build/mass-native-thermal.log": "0e403402695a81571731b057e945a4d371a3447b9c1ec38e1981e028ceee4871",
+    "build/mass-discovery-before.json": "d60b3687369f873edc893bc35d14e671405befbff5a171a0bf4b7380722a2b67",
+    "build/mass-discovery-after.json": "14a3fadea17cd71ce5b57e7354f6c01e642001dcf60e7c02a65b52c12454662e",
+    "build/mass-native-stock-blue-dog.json": "c1d4b77749cf9f3b206f81a32f0c732d68ca9c8ce5d247e2676d4fb6b63374f7"
+  },
+  "commands": [
+    ".venv/bin/python -m tools.boat_analysis.cli prepare",
+    ".venv/bin/python -m pytest packages/sysml-python/tests -q --durations=30 --junitxml=build/mass-native-package-tests.xml",
+    ".venv/bin/python -m tools.testing",
+    "OPENSYSML_BINARY=<stock-or-pinned-sysml> .venv/bin/python -m pytest packages/sysml-python/tests/test_discovery.py -q",
+    "cd examples/thermal && ../../.venv/bin/python -m pytest tests -q",
+    "PYTHONPATH=. .venv/bin/python reviews/mass-native-discovery/measure.py --output build/mass-discovery-after.json"
+  ]
+}

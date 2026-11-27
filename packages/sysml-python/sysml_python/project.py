@@ -34,7 +34,12 @@ class Project:
         self.backend = OpenSysML(executable, sources)
 
     def prepare(self):
+        self.backend.close()
         self.__init__(self.path, executable=self.backend.executable)
+        with self.backend:
+            return self._prepare()
+
+    def _prepare(self):
         package = self.config.get('generated_package','generated')
         if any(not n.isidentifier() or keyword.iskeyword(n) for n in package.split('.')):
             raise ValueError('Invalid generated package')

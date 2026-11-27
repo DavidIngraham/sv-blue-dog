@@ -12,6 +12,17 @@ print(result.power)
 
 Exports are declared under `[tool.sysml_python.exports.<name>]` with a `definition` qualified name. Source discovery uses `models` glob patterns. `generated_package` selects the generated Python package. The caller supplies a pinned executable explicitly or through `OPENSYSML_BINARY`; no tool download or search is hidden in execution.
 
+## Schema discovery
+
+Preparation asks the matching native service for calculation inputs, return
+identities, record fields, types and multiplicities. It preserves declaration
+and explicit return-tuple order, and reads defaults through native FeatureValue
+relationships. One service/model snapshot is shared through preparation and
+closed on success or failure. Normal discovery does not export or index the
+whole model; the parameter-default compiler workaround below still uses an
+API-JSON projection. The compiled scalar and NumPy batch execution path is
+unchanged. Standalone dataclass generation still uses the pinned fork feature.
+
 ## Supported models
 
 Scalar and fixed-vector Real inputs, named scalar or explicit tuple returns (including a one-element vector), Meson-managed native execution, generated immutable input/output records, scalar and shared/per-case batching, model-evaluated default bindings, separately compiled physical input checks, source/compiler provenance in portable generated manifests, and rejection of stale sources. Explicit record bindings preserve model field order independently of Python mapping order. Aliases support existing models with abbreviated parameter names; schemas, dimensions and record fields are never repeated in configuration.
