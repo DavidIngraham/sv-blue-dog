@@ -1,7 +1,7 @@
 """Native model regression helpers; publication builds use tools.publishing."""
-from tools.boat_analysis.model.runtime import ROOT, model_files, native as execute
+from tools.boat_analysis.model.runtime import ROOT, source_files, native as execute
 from markdown_it import MarkdownIt
-MODELS = model_files()
+MODELS = source_files()
 
 def native(*args, models=None):
     if any(arg in ('-render', '-render-document', '-render-documents') for arg in args):

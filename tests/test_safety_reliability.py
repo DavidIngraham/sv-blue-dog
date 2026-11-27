@@ -1,4 +1,5 @@
 """Hazard linkage, honest closure and reliability dependence assumptions."""
+from tools.boat_analysis.model.runtime import parse_model
 from tests.native_diagnostics import assert_model_diagnostics
 
 import pytest
@@ -50,7 +51,7 @@ def test_incomplete_synthetic_disposition_cannot_close(sources,field):
     values[field]='false' if field.endswith('Accepted') else '""'
     body=' '.join('attribute :>> '+k+' = '+v+';' for k,v in values.items())
     extra='package SafetyTest { part example : BlueDog::Analyses::Safety::HazardRecord {'+body+'} }'
-    m=connection().parse_sources((*sources,('safety-negative.sysml',extra)),strict=True)
+    m=parse_model((*sources,('safety-negative.sysml',extra)),strict=True)
     assert m.eval('SafetyTest::example.closed') is False
 
 
@@ -58,7 +59,7 @@ def test_complete_synthetic_disposition_exercises_native_precondition_only(sourc
     body=' '.join('attribute :>> '+k+' = true;' for k in ('implementationEvidenceAccepted','effectivenessEvidenceAccepted',
         'residualRiskAssessmentAccepted','riskDispositionAccepted'))
     body+=' '.join('attribute :>> '+k+' = "synthetic-test-only";' for k in ('controlEvidenceRecord','acceptanceRecord','acceptanceAuthority','identifier','condition','potentialMishap','modes','ownerRole','controlIntent'))
-    m=connection().parse_sources((*sources,('safety-positive.sysml',
+    m=parse_model((*sources,('safety-positive.sysml',
         'package SafetyTest { part example : BlueDog::Analyses::Safety::HazardRecord {'+body+'} }')),strict=True)
     assert m.eval('SafetyTest::example.closed') is True
     assert m.eval('BlueDog::Analyses::Safety::gorge.collisionExposure.closed') is False
@@ -69,7 +70,7 @@ def test_unreviewed_rate_model_cannot_become_supported(sources,missing):
     fields=('profileEvidenceAccepted','rateEvidenceAccepted','constantHazardAccepted',
         'criticalFunctionPartitionAccepted','dependenceTreatmentAccepted','commonCauseCoverageAccepted')
     body=' '.join('attribute :>> '+k+' = '+str(k!=missing).lower()+';' for k in fields)
-    m=connection().parse_sources((*sources,('reliability-negative.sysml',
+    m=parse_model((*sources,('reliability-negative.sysml',
         'package RateTest { part example :> BlueDog::Configurations::Examples::Reliability::gorgeIllustration {'+body+'} }')),strict=True)
     r=m.run_analysis('BlueDog::Analyses::Reliability::CruiseReliability',subject='RateTest::example').outputs
     assert r['modeledFeasible'] == [True]

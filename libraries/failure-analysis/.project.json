@@ -1,0 +1,39 @@
+{
+  "name": "Failure Analysis",
+  "publisher": "DavidIngraham",
+  "version": "0.1.0",
+  "license": "Apache-2.0",
+  "website": "https://github.com/DavidIngraham/sv-blue-dog",
+  "usage": [
+    {
+      "resource": "https://www.omg.org/spec/KerML/20250201/Data-Type-Library.kpar"
+    },
+    {
+      "resource": "https://www.omg.org/spec/KerML/20250201/Function-Library.kpar"
+    },
+    {
+      "resource": "https://www.omg.org/spec/KerML/20250201/Semantic-Library.kpar"
+    },
+    {
+      "resource": "https://www.omg.org/spec/SysML/20250201/Analysis-Domain-Library.kpar"
+    },
+    {
+      "resource": "https://www.omg.org/spec/SysML/20250201/Cause-and-Effect-Domain-Library.kpar"
+    },
+    {
+      "resource": "https://www.omg.org/spec/SysML/20250201/Metadata-Domain-Library.kpar"
+    },
+    {
+      "resource": "https://www.omg.org/spec/SysML/20250201/Quantities-and-Units-Domain-Library.kpar"
+    },
+    {
+      "resource": "https://www.omg.org/spec/SysML/20250201/Requirement-Derivation-Domain-Library.kpar"
+    },
+    {
+      "resource": "https://www.omg.org/spec/SysML/20250201/Systems-Library.kpar"
+    },
+    {
+      "resource": "urn:opensysml:library:DocumentQueries:v0.13.0"
+    }
+  ]
+}

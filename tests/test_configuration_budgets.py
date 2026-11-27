@@ -1,4 +1,5 @@
 """Native configuration applicability, accounting boundaries and meaningful negative controls."""
+from tools.boat_analysis.model.runtime import parse_model
 from tests.native_diagnostics import assert_model_diagnostics
 
 import pytest
@@ -68,7 +69,7 @@ def test_missing_installation_identity_cannot_be_reconciled(sources,missing):
     extra='''package InstallationTest { part example : BlueDog::Configurations::Management::PlannedInstallation {
         ref part :>> design = BlueDog::Configurations::IC01::design; ref part :>> assembly = BlueDog::Architecture::Physical::ic01;
         attribute :>> reconciled = true;'''+body+'} }'
-    m=connection().parse_sources((*sources,(str(ROOT/'reviews/installation.sysml'),extra)),strict=True)
+    m=parse_model((*sources,(str(ROOT/'reviews/installation.sysml'),extra)),strict=True)
     assert m.eval('InstallationTest::example.configurationReconciled') is False
 
 
@@ -81,7 +82,7 @@ def test_empty_peak_is_not_zero_or_ready_even_with_synthetic_review_flags(source
         prefix+'accountingReconciled':'true',
         prefix+'evidenceRecord':'"synthetic-test-only"',
     })
-    m=connection().parse_sources(mutant,strict=True)
+    m=parse_model(mutant,strict=True)
     assert m.eval('BlueDog::Configurations::Management::ic01.sailingElectronics.ready') is False
     assert m.eval('BlueDog::Configurations::Management::ic01.recoveryEssentials.ready') is False
     assert m.eval('BlueDog::Configurations::Management::ic01.wholeVesselMass.ready') is False
@@ -92,7 +93,7 @@ def test_empty_peak_is_not_zero_or_ready_even_with_synthetic_review_flags(source
 def test_changed_bank_owner_updates_only_its_own_accounts(sources,bank):
     target,value=('integration::recoveryBatteryWh','10') if bank=='recovery' else ('design::battery_Wh','900')
     mutant=set_values(sources, {'BlueDog::Configurations::IC01::'+target:value})
-    before=load_model();after=connection().parse_sources(mutant,strict=True)
+    before=load_model();after=parse_model(mutant,strict=True)
     features=[('fixedEquipment.massAllocation','kg','recovery'),('recoveryStorage.nameplateEnergy','J','recovery'),
         ('recoveryStorage.departureEnergy','J','recovery'),('mainStorage.nameplateEnergy','J','main'),('mainStorage.departureEnergy','J','main')]
     for feature,unit,owner in features:

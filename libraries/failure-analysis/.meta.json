@@ -1,0 +1,27 @@
+{
+  "index": {
+    "FailureAnalysis": "FailureAnalysis.sysml",
+    "FailureAnalysisViews": "ReviewRows.sysml",
+    "FailureAnalysisDiagrams": "FailureViews.sysml"
+  },
+  "metamodel": "https://www.omg.org/spec/SysML/20250201",
+  "created": "2026-11-26T00:00:00Z",
+  "checksum": {
+    "FailureAnalysis.sysml": {
+      "algorithm": "SHA256",
+      "value": "0de74977bb67b9493f900ce8a3e37235c46490425351052d4d3ef6dfe55dc6bb"
+    },
+    "FailureViews.sysml": {
+      "algorithm": "SHA256",
+      "value": "bf8d5272af74571782402cb33045efdc88ccbdc31b65d94c9001bc75d2820308"
+    },
+    "LICENSE": {
+      "algorithm": "SHA256",
+      "value": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
+    },
+    "ReviewRows.sysml": {
+      "algorithm": "SHA256",
+      "value": "0486366512ebd6c0e2395c876c7e36e4a235d7336ffbed8c9fcb46abf1809740"
+    }
+  }
+}

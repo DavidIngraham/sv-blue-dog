@@ -1,4 +1,5 @@
 """Native decision context, criterion applicability and current disposition audit."""
+from tools.boat_analysis.model.runtime import parse_model, source_snapshots
 from .runtime import analysis_outputs
 from dataclasses import asdict
 from collections import Counter
@@ -11,7 +12,8 @@ from .install import REVISION
 def native_decision_audit(sources=None):
     sources=tuple(sources) if sources is not None else tuple((str(p),p.read_text()) for p in model_files())
     q=ROOT/'tools/publishing/reference.sysml'
-    m=connection().parse_sources((*sources,(str(q),q.read_text())),strict=True)
+    sources = source_snapshots(sources)
+    m=parse_model((*sources,(str(q),q.read_text())),strict=True)
     tables={n:m.run_document_query('BlueDogDecisionDocuments::'+n) for n in
         ('WorkingRecords','OpenRecords','BasisRecords','RecordStates','Criteria','Basis','DesignBasis')}
     tables['AllocationReviews']=m.run_document_query('BlueDogRequirementBasisDocuments::AllocationClosureRows')

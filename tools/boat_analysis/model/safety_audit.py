@@ -1,4 +1,5 @@
 """Native hazard/control/disposition audit; no risk acceptance or probability inference."""
+from tools.boat_analysis.model.runtime import parse_model, source_snapshots
 from .runtime import analysis_outputs
 from dataclasses import asdict
 import hashlib,json
@@ -10,7 +11,8 @@ from .install import REVISION
 def native_safety_audit(sources=None):
     sources=tuple(sources) if sources is not None else tuple((str(p),p.read_text()) for p in model_files())
     q=ROOT/'tools/publishing/reference.sysml'
-    m=connection().parse_sources((*sources,(str(q),q.read_text())),strict=True)
+    sources = source_snapshots(sources)
+    m=parse_model((*sources,(str(q),q.read_text())),strict=True)
     tables={n:m.run_document_query('BlueDogSafetyDocuments::'+n) for n in ('Hazards','Basis','Dispositions','FailureModes')}
     hazards={r.element.id:r for r in tables['Hazards']}
     modes={r.element.id:r for r in tables['FailureModes']}

@@ -1,5 +1,10 @@
 # OpenSysML v0.13.0 compatibility review
 
+This is the historical 12863d72 compatibility baseline, before domain extraction.
+The [completed portable migration](../../docs/failure-analysis-migration.md)
+supersedes its active pin, library boundary and bootstrap instructions. Its
+measurements below retain their original runtime identity.
+
 The compiler compatibility stack is rebased onto official v0.13.0
 `df402e904b2d227aef4718b908adcf3630241706`. The complete compiler pin, tree,
 source archive checksum and Go toolchain are in

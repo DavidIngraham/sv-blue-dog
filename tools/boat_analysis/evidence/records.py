@@ -112,8 +112,8 @@ def input_path(name, *, purpose=None):
 
 def source_hashes(sources):
     """Resolve evidence locations explicitly and include the loaded physics model."""
-    from tools.boat_analysis.model.runtime import model_files
-    paths = [*model_files(), *(ROOT/"packages/sysml-python/sysml_python").rglob("*.py"), ROOT/"pyproject.toml",
+    from tools.boat_analysis.model.runtime import source_files
+    paths = [*source_files(), *(ROOT/"packages/sysml-python/sysml_python").rglob("*.py"), ROOT/"pyproject.toml",
              ROOT / 'uv.lock', ROOT / 'tools/boat_analysis/evidence/records.py',
              ROOT / 'tools/boat_analysis/model/runtime.py', ROOT / 'tools/boat_analysis/model/install.py',
              ROOT / "tools/boat_analysis/model/preparation.py", ROOT / "tools/boat_analysis/model/hydrostatic_mesh.py"]

@@ -526,7 +526,7 @@ wheels = [
 
 [[package]]
 name = "opensysml"
-source = { directory = ".tools/develop-12863d72c/source/client/python" }
+source = { directory = ".tools/develop-ab22834a6/source/client/python" }
 dependencies = [
     { name = "grpcio" },
     { name = "protobuf" },
@@ -1058,7 +1058,7 @@ dev = [
 
 [package.metadata]
 requires-dist = [
-    { name = "opensysml", directory = ".tools/develop-12863d72c/source/client/python" },
+    { name = "opensysml", directory = ".tools/develop-ab22834a6/source/client/python" },
     { name = "pydantic", specifier = ">=2.14,<3" },
     { name = "pyyaml", specifier = ">=6.0.2,<7" },
     { name = "sysml-python-runtime", editable = "packages/sysml-python" },

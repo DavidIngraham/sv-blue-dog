@@ -18,42 +18,58 @@ SOURCE_SHA256 = PIN["sourceSha256"]
 COMMANDS = ("sysml", "sysml-grpc", "sysml-mcp")
 
 
-def binary_path(command="sysml"):
-    if command not in COMMANDS:
+def profile_pin(profile=None):
+    if profile is None:
+        return PIN
+    if profile != "failure-analysis":
+        raise ValueError(f"Unknown OpenSysML profile: {profile}")
+    return json.loads((ROOT / "tools/failure_analysis/opensysml.json").read_text())
+
+
+def binary_path(command="sysml", profile=None):
+    pin = profile_pin(profile)
+    if command not in pin.get("commands", COMMANDS):
         raise ValueError(f"Unknown OpenSysML command: {command}")
-    return ROOT / ".tools" / RELEASE / (command + (".exe" if platform.system() == "Windows" else ""))
+    return ROOT / ".tools" / pin.get("cacheDirectory", RELEASE) / (command + (".exe" if platform.system() == "Windows" else ""))
 
 
-def main(source_checkout=None):
+def main(source_checkout=None, profile=None):
+    pin = profile_pin(profile)
+    revision = pin["commit"]
+    if pin.get("localOnly") and source_checkout is None:
+        raise SystemExit("This unpublished review candidate requires --source with the existing compiler checkout")
     go = shutil.which("go")
     if not go:
         raise SystemExit("Install Go 1.27.4 or later to build the pinned OpenSysML development revision.")
-    destination = binary_path().parent
+    destination = binary_path(profile=profile).parent
     destination.mkdir(parents=True, exist_ok=True)
     archive_path = destination / "source.zip"
     if source_checkout is not None:
         checkout = str(Path(source_checkout).resolve())
-        tree = subprocess.check_output(["git", "-C", checkout, "rev-parse", f"{REVISION}^{{tree}}"], text=True).strip()
-        if tree != PIN["tree"]:
+        tree = subprocess.check_output(["git", "-C", checkout, "rev-parse", f"{revision}^{{tree}}"], text=True).strip()
+        if tree != pin["tree"]:
             raise SystemExit("Local OpenSysML revision tree does not match the pinned tree")
         archive_path = destination / "local-source.zip"
         subprocess.run(["git", "-C", checkout, "archive", "--format=zip",
-                        f"--prefix=OpenSysML-{REVISION}/", "--output", str(archive_path), REVISION], check=True)
+                        f"--prefix=OpenSysML-{revision}/", "--output", str(archive_path), revision], check=True)
     else:
         if not archive_path.exists():
-            with urllib.request.urlopen(f"https://codeload.github.com/{PIN['repository']}/zip/{REVISION}", timeout=120) as response:
+            with urllib.request.urlopen(f"https://codeload.github.com/{pin['repository']}/zip/{revision}", timeout=120) as response:
                 archive_path.write_bytes(response.read())
-        if hashlib.sha256(archive_path.read_bytes()).hexdigest() != SOURCE_SHA256:
+        if hashlib.sha256(archive_path.read_bytes()).hexdigest() != pin["sourceSha256"]:
             raise SystemExit("OpenSysML source archive checksum mismatch")
     with tempfile.TemporaryDirectory(prefix='bluedog-opensysml-') as directory:
         source = Path(directory)
-        build(go, archive_path, source)
+        build(go, archive_path, source, profile)
         shutil.copytree(source / 'client' / 'python', destination / 'source' / 'client' / 'python',
                         dirs_exist_ok=True)
 
 
-def build(go, archive_path, source):
-    prefix = f"OpenSysML-{REVISION}/"
+def build(go, archive_path, source, profile=None):
+    pin = profile_pin(profile)
+    revision = pin["commit"]
+    release = pin.get("version", RELEASE)
+    prefix = f"OpenSysML-{revision}/"
     with zipfile.ZipFile(archive_path) as archive:
         for member in archive.infolist():
             if member.is_dir():
@@ -66,19 +82,21 @@ def build(go, archive_path, source):
                 raise ValueError("Unsafe upstream archive path")
             target.parent.mkdir(parents=True, exist_ok=True)
             target.write_bytes(archive.read(member))
-    env = dict(os.environ, CGO_ENABLED="0", GOTOOLCHAIN="go" + PIN["goVersion"])
+    env = dict(os.environ, CGO_ENABLED="0", GOTOOLCHAIN="go" + pin["goVersion"])
     subprocess.run([go, "generate", "./internal/workspace/libs"], cwd=source, env=env, check=True)
-    for command in COMMANDS:
-        print(f"Building upstream {command} at {REVISION}", flush=True)
+    for command in pin.get("commands", COMMANDS):
+        print(f"Building upstream {command} at {revision}", flush=True)
         subprocess.run([go, "build", "-buildvcs=false", "-trimpath", "-ldflags",
-                        f"-s -w -X main.Version={RELEASE} -X main.Commit={REVISION}",
-                        "-o", str(binary_path(command)), f"./cmd/{command}"],
+                        f"-s -w -X main.Version={release} -X main.Commit={revision}",
+                        "-o", str(binary_path(command, profile)), f"./cmd/{command}"],
                        cwd=source, env=env, check=True)
-        print(f"Installed {command} at {REVISION}: {binary_path(command)}", flush=True)
+        print(f"Installed {command} at {revision}: {binary_path(command, profile)}", flush=True)
 
 
 if __name__ == "__main__":
     import argparse
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--source', help='Local Git checkout containing the pinned revision')
-    main(parser.parse_args().source)
+    parser.add_argument("--profile", choices=("failure-analysis",))
+    args = parser.parse_args()
+    main(args.source, args.profile)

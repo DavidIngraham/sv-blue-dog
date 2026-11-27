@@ -1,4 +1,5 @@
 """Native V&V planning, evidence applicability and meaningful negative controls."""
+from tools.boat_analysis.model.runtime import parse_model
 from tests.native_diagnostics import assert_model_diagnostics
 
 import pytest
@@ -95,7 +96,7 @@ def test_archived_design_cannot_substitute_for_planned_ic01_test_article(sources
 def test_removing_uncertainty_precondition_changes_native_eligibility(sources):
     old='and measurementBasisAdequate and uncertaintyAdequate and criterionEvaluated'
     assert sum(t.count(old) for _,t in sources)==1
-    m=connection().parse_sources(replace_unique(sources,old,
+    m=parse_model(replace_unique(sources,old,
         'and measurementBasisAdequate and criterionEvaluated'),strict=True)
     inputs={name:True for name in FIELDS}|dict(uncertaintyAdequate=False)
     assert m.calc('BlueDog::Verification::Planning::EvidenceEligibleForAcceptance',

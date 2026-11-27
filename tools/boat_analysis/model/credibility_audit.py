@@ -1,4 +1,6 @@
 """Native analysis intended-use and limitation inventory, without acceptance claims."""
+from tools.boat_analysis.model.runtime import parse_model, source_snapshots
+from tools.failure_analysis.library import project_roots
 from collections import Counter
 from dataclasses import asdict
 import hashlib,json
@@ -10,8 +12,9 @@ from .install import REVISION
 def native_credibility_audit(sources=None):
     sources=tuple(sources) if sources is not None else tuple((str(p),p.read_text()) for p in model_files())
     q=ROOT/'tools/publishing/reference.sysml'
-    m=connection().parse_sources((*sources,(str(q),q.read_text())),strict=True)
-    roots=sorted({c.id for r in m.roots for c in r.children()})
+    sources = source_snapshots(sources)
+    m=parse_model((*sources,(str(q),q.read_text())),strict=True)
+    roots=sorted({c.id for r in project_roots(m) for c in r.children()})
     inventory=m.query(scope=roots,select=['@type','owner','type'],where={
         '@type':'PrimitiveConstraint','property':'@type','operator':'=','value':['AnalysisCaseDefinition','AnalysisCaseUsage']})
     table=m.run_document_query('BlueDogAnalysisDocuments::Uses')
@@ -25,7 +28,7 @@ def native_credibility_audit(sources=None):
     if set(rows)-{c.id for c in inventory}:errors.append('A03 Register contains non-analysis rows')
     return dict(runtimeRevision=REVISION,modelHash=m.hash,
         sourceHashes={str(Path(p).relative_to(ROOT)):hashlib.sha256(t.encode()).hexdigest() for p,t in sources},
-        auditSources={str(p.relative_to(ROOT)):hashlib.sha256(p.read_text().encode()).hexdigest() for p in (q,Path(__file__))},
+        auditSources={str(p.relative_to(ROOT)):hashlib.sha256(p.read_text().encode()).hexdigest() for p in (q,Path(__file__),ROOT/'tools/failure_analysis/library.py')},
         diagnostics=[str(d) for d in m.diagnostics],errors=errors,
         summary=dict(analysisCases=len(inventory),registeredCases=len(rows),
             nativeTypes=dict(Counter(c.get('@type') for c in inventory)),

@@ -1,0 +1,628 @@
+{
+  "schemaVersion": 1,
+  "acceptanceDate": "2026-11-26",
+  "status": "Local application migration verified; compiler size gate remains failed",
+  "compatibilityRuntime": {
+    "repository": "DavidIngraham/OpenSysML",
+    "commit": "ab22834a649c7341e9461ceecffc28b0efd01b21",
+    "tree": "1d93f2c19c4d97d9fd60912456d0c87969fb9e77",
+    "sourceSha256": "d0335b7263070b5b8d9d07fa0a778d4a2edb57c1c6c42a1d536fdc96306788e5",
+    "upstreamCommit": "df402e904b2d227aef4718b908adcf3630241706",
+    "goVersion": "1.27.4",
+    "sourceArchiveKind": "git-archive",
+    "localOnly": true
+  },
+  "stockReceipt": "failure-analysis-stock-receipt.json",
+  "suite": {
+    "modules": 83,
+    "cases": 1200,
+    "initialFailures": [
+      {
+        "class": "tests.test_analysis_credibility",
+        "name": "test_native_use_inventory_covers_definitions_and_configured_usages"
+      },
+      {
+        "class": "tests.test_analysis_credibility",
+        "name": "test_new_nested_typed_analysis_is_registered_without_a_package_list_edit"
+      },
+      {
+        "class": "tests.test_relationship_semantics",
+        "name": "test_authored_pages_contain_views_not_copied_diagrams"
+      }
+    ],
+    "correctiveRunPassed": 46,
+    "effectiveFailuresAfterCorrections": 0,
+    "singleAllGreenFullInvocation": false,
+    "initialRuntimeCommit": "89320c47a503eb2701257c2e2ceb5c8253c3f958",
+    "finalRuntimeInputsIdentical": true,
+    "runtimeGitBlobInventorySha256": "c52529647150b139abb7d9d66a69382f7d3352bfa17cfeb67d9698abd3c6394d"
+  },
+  "initialModuleResults": [
+    {
+      "module": "tests/test_acoustic_equipment.py",
+      "exitCode": 0,
+      "seconds": 3.08
+    },
+    {
+      "module": "tests/test_aerodynamic_figures.py",
+      "exitCode": 0,
+      "seconds": 14.1
+    },
+    {
+      "module": "tests/test_analysis_credibility.py",
+      "exitCode": 1,
+      "seconds": 210.21
+    },
+    {
+      "module": "tests/test_appendage_credibility.py",
+      "exitCode": 0,
+      "seconds": 8.89
+    },
+    {
+      "module": "tests/test_architecture_quality.py",
+      "exitCode": 0,
+      "seconds": 198.74
+    },
+    {
+      "module": "tests/test_avoidance_failures.py",
+      "exitCode": 0,
+      "seconds": 46.59
+    },
+    {
+      "module": "tests/test_behavior_contracts.py",
+      "exitCode": 0,
+      "seconds": 6.8
+    },
+    {
+      "module": "tests/test_candidate_energy_budget.py",
+      "exitCode": 0,
+      "seconds": 146.8
+    },
+    {
+      "module": "tests/test_challenge_baseline.py",
+      "exitCode": 0,
+      "seconds": 39.99
+    },
+    {
+      "module": "tests/test_class_specific_detection.py",
+      "exitCode": 0,
+      "seconds": 2.17
+    },
+    {
+      "module": "tests/test_concept_mission.py",
+      "exitCode": 0,
+      "seconds": 28.22
+    },
+    {
+      "module": "tests/test_configuration_budgets.py",
+      "exitCode": 0,
+      "seconds": 256.85
+    },
+    {
+      "module": "tests/test_continuation.py",
+      "exitCode": 0,
+      "seconds": 133.53
+    },
+    {
+      "module": "tests/test_coupled_evidence.py",
+      "exitCode": 0,
+      "seconds": 1.27
+    },
+    {
+      "module": "tests/test_coupled_operation.py",
+      "exitCode": 0,
+      "seconds": 30.1
+    },
+    {
+      "module": "tests/test_coupled_sizing.py",
+      "exitCode": 0,
+      "seconds": 27.27
+    },
+    {
+      "module": "tests/test_course.py",
+      "exitCode": 0,
+      "seconds": 16.58
+    },
+    {
+      "module": "tests/test_course_map.py",
+      "exitCode": 0,
+      "seconds": 9.15
+    },
+    {
+      "module": "tests/test_course_recovery.py",
+      "exitCode": 0,
+      "seconds": 21.43
+    },
+    {
+      "module": "tests/test_current_sizing.py",
+      "exitCode": 0,
+      "seconds": 40.4
+    },
+    {
+      "module": "tests/test_decision_management.py",
+      "exitCode": 0,
+      "seconds": 170.85
+    },
+    {
+      "module": "tests/test_declarative_studies.py",
+      "exitCode": 0,
+      "seconds": 15.88
+    },
+    {
+      "module": "tests/test_design_boundary.py",
+      "exitCode": 0,
+      "seconds": 24.61
+    },
+    {
+      "module": "tests/test_design_explorer.py",
+      "exitCode": 0,
+      "seconds": 1.22
+    },
+    {
+      "module": "tests/test_design_frontier.py",
+      "exitCode": 0,
+      "seconds": 0.97
+    },
+    {
+      "module": "tests/test_development_risks.py",
+      "exitCode": 0,
+      "seconds": 19.98
+    },
+    {
+      "module": "tests/test_documentation.py",
+      "exitCode": 0,
+      "seconds": 2403.76
+    },
+    {
+      "module": "tests/test_encounter_continuation.py",
+      "exitCode": 0,
+      "seconds": 23.49
+    },
+    {
+      "module": "tests/test_encounter_envelope.py",
+      "exitCode": 0,
+      "seconds": 7.19
+    },
+    {
+      "module": "tests/test_energy.py",
+      "exitCode": 0,
+      "seconds": 105.85
+    },
+    {
+      "module": "tests/test_executable_requirements.py",
+      "exitCode": 0,
+      "seconds": 3.88
+    },
+    {
+      "module": "tests/test_failure_companion.py",
+      "exitCode": 0,
+      "seconds": 35.8
+    },
+    {
+      "module": "tests/test_finite_sections.py",
+      "exitCode": 0,
+      "seconds": 1.32
+    },
+    {
+      "module": "tests/test_geometry_export.py",
+      "exitCode": 0,
+      "seconds": 25.65
+    },
+    {
+      "module": "tests/test_hull_resistance.py",
+      "exitCode": 0,
+      "seconds": 21.13
+    },
+    {
+      "module": "tests/test_hydrostatics.py",
+      "exitCode": 0,
+      "seconds": 24.59
+    },
+    {
+      "module": "tests/test_inline_views.py",
+      "exitCode": 0,
+      "seconds": 15.57
+    },
+    {
+      "module": "tests/test_integrated_candidate.py",
+      "exitCode": 0,
+      "seconds": 21.64
+    },
+    {
+      "module": "tests/test_interface_contracts.py",
+      "exitCode": 0,
+      "seconds": 5.23
+    },
+    {
+      "module": "tests/test_location_traffic.py",
+      "exitCode": 0,
+      "seconds": 2.17
+    },
+    {
+      "module": "tests/test_maneuver_dynamics.py",
+      "exitCode": 0,
+      "seconds": 3.17
+    },
+    {
+      "module": "tests/test_marine_libraries.py",
+      "exitCode": 0,
+      "seconds": 0.77
+    },
+    {
+      "module": "tests/test_mission_execution.py",
+      "exitCode": 0,
+      "seconds": 3.18
+    },
+    {
+      "module": "tests/test_mission_logic.py",
+      "exitCode": 0,
+      "seconds": 5.23
+    },
+    {
+      "module": "tests/test_model_contracts.py",
+      "exitCode": 0,
+      "seconds": 19.27
+    },
+    {
+      "module": "tests/test_named_configuration.py",
+      "exitCode": 0,
+      "seconds": 30.35
+    },
+    {
+      "module": "tests/test_namespace_structure.py",
+      "exitCode": 0,
+      "seconds": 2.62
+    },
+    {
+      "module": "tests/test_native_kernel.py",
+      "exitCode": 0,
+      "seconds": 19.6
+    },
+    {
+      "module": "tests/test_navigation_campaign.py",
+      "exitCode": 0,
+      "seconds": 44.02
+    },
+    {
+      "module": "tests/test_navigation_integration.py",
+      "exitCode": 0,
+      "seconds": 5.38
+    },
+    {
+      "module": "tests/test_oosem_audit.py",
+      "exitCode": 0,
+      "seconds": 17.23
+    },
+    {
+      "module": "tests/test_passage_exposure.py",
+      "exitCode": 0,
+      "seconds": 8.76
+    },
+    {
+      "module": "tests/test_perception.py",
+      "exitCode": 0,
+      "seconds": 93.3
+    },
+    {
+      "module": "tests/test_projection_sections.py",
+      "exitCode": 0,
+      "seconds": 0.52
+    },
+    {
+      "module": "tests/test_protocol_values.py",
+      "exitCode": 0,
+      "seconds": 0.27
+    },
+    {
+      "module": "tests/test_recorded_evidence.py",
+      "exitCode": 0,
+      "seconds": 42.47
+    },
+    {
+      "module": "tests/test_recovery_trade.py",
+      "exitCode": 0,
+      "seconds": 38.21
+    },
+    {
+      "module": "tests/test_relationship_semantics.py",
+      "exitCode": 1,
+      "seconds": 91.09
+    },
+    {
+      "module": "tests/test_reliability.py",
+      "exitCode": 0,
+      "seconds": 121.13
+    },
+    {
+      "module": "tests/test_requirement_quality.py",
+      "exitCode": 0,
+      "seconds": 2.78
+    },
+    {
+      "module": "tests/test_requirements.py",
+      "exitCode": 0,
+      "seconds": 204.43
+    },
+    {
+      "module": "tests/test_risk_cube.py",
+      "exitCode": 0,
+      "seconds": 7.9
+    },
+    {
+      "module": "tests/test_routing.py",
+      "exitCode": 0,
+      "seconds": 10.06
+    },
+    {
+      "module": "tests/test_safety_reliability.py",
+      "exitCode": 0,
+      "seconds": 240.25
+    },
+    {
+      "module": "tests/test_sail_trade.py",
+      "exitCode": 0,
+      "seconds": 27.59
+    },
+    {
+      "module": "tests/test_sailing_performance.py",
+      "exitCode": 0,
+      "seconds": 173.3
+    },
+    {
+      "module": "tests/test_search_discovery.py",
+      "exitCode": 0,
+      "seconds": 1.22
+    },
+    {
+      "module": "tests/test_shared_analysis_namespace.py",
+      "exitCode": 0,
+      "seconds": 7.69
+    },
+    {
+      "module": "tests/test_srr_basis.py",
+      "exitCode": 0,
+      "seconds": 8.19
+    },
+    {
+      "module": "tests/test_srr_current.py",
+      "exitCode": 0,
+      "seconds": 60.89
+    },
+    {
+      "module": "tests/test_structural_acceptance.py",
+      "exitCode": 0,
+      "seconds": 11.06
+    },
+    {
+      "module": "tests/test_study_cli.py",
+      "exitCode": 0,
+      "seconds": 0.62
+    },
+    {
+      "module": "tests/test_surface_environment.py",
+      "exitCode": 0,
+      "seconds": 21.89
+    },
+    {
+      "module": "tests/test_trajectories.py",
+      "exitCode": 0,
+      "seconds": 0.42
+    },
+    {
+      "module": "tests/test_typed_operating.py",
+      "exitCode": 0,
+      "seconds": 22.05
+    },
+    {
+      "module": "tests/test_upstream_client.py",
+      "exitCode": 0,
+      "seconds": 2.63
+    },
+    {
+      "module": "tests/test_verification_evidence.py",
+      "exitCode": 0,
+      "seconds": 126.65
+    },
+    {
+      "module": "tests/test_wave_performance.py",
+      "exitCode": 0,
+      "seconds": 24.76
+    },
+    {
+      "module": "tests/test_weather.py",
+      "exitCode": 0,
+      "seconds": 31.02
+    },
+    {
+      "module": "tests/test_wind_sensing.py",
+      "exitCode": 0,
+      "seconds": 101.23
+    },
+    {
+      "module": "tests/test_wing_analysis.py",
+      "exitCode": 0,
+      "seconds": 0.52
+    },
+    {
+      "module": "tests/test_wing_heel.py",
+      "exitCode": 0,
+      "seconds": 2.07
+    },
+    {
+      "module": "experiments/inland-navigation/test_navigation.py",
+      "exitCode": 0,
+      "seconds": 3.07
+    }
+  ],
+  "finalSteps": [
+    {
+      "phase": "lock",
+      "command": [
+        ".tools/tooling/bin/uv",
+        "lock",
+        "--offline"
+      ],
+      "exitCode": 0
+    },
+    {
+      "phase": "sync",
+      "command": [
+        ".tools/tooling/bin/uv",
+        "sync",
+        "--locked"
+      ],
+      "exitCode": 0
+    },
+    {
+      "phase": "prepare",
+      "command": [
+        ".venv/bin/python",
+        "-m",
+        "tools.boat_analysis.cli",
+        "prepare"
+      ],
+      "exitCode": 0
+    },
+    {
+      "phase": "stock",
+      "command": [
+        ".venv/bin/python",
+        "-m",
+        "tools.failure_analysis"
+      ],
+      "exitCode": 0
+    },
+    {
+      "phase": "corrections",
+      "command": [
+        ".venv/bin/python",
+        "-m",
+        "pytest",
+        "tests/test_relationship_semantics.py",
+        "tests/test_analysis_credibility.py",
+        "-q",
+        "--durations=20",
+        "--junitxml=build/migration-final-corrections.xml"
+      ],
+      "exitCode": 0
+    },
+    {
+      "phase": "publication",
+      "command": [
+        ".venv/bin/python",
+        "-m",
+        "tools.publishing.build"
+      ],
+      "exitCode": 0
+    }
+  ],
+  "binaryHashes": {
+    "sysml": "3bfee7e65fd009fbda4c9b5e08026ede7a677deb3ae7bba3f0c6aebf2e18237f",
+    "sysml-grpc": "5d11e042330f2a8570c4f68c3aac2b273abbacc0e068578d89de6e4b34e13904",
+    "sysml-mcp": "d3b05b5e055faecd09ee56d8bf6f9866f51ae2f00b2b2214b251785cf2801967"
+  },
+  "kpar": {
+    "version": "0.1.0",
+    "bytes": 7194,
+    "sha256": "ffd60b0cf2049520c0b0b9c56149195928298cb2606aa76e63bc0626e048f914"
+  },
+  "evidenceHashes": {
+    "build/migration-full-tests.log": "c7259c71a466f2b8b9cad1ccf08d945f02114a511b058b681c48efa3f9710f88",
+    "build/migration-final-corrections.xml": "c86422f34bddac00ad100fde42432a141c427a0bd59dd764c96dc5decc057e07",
+    "build/migration-final-corrections.log": "8103d9142651edc9a21d2062266b7ba8ecfc6ff297215b9ab43caa6afb9f3c01",
+    "build/migration-final-prepare.log": "050213f9a4113f49a58e163c0867c52f4357d413e45e72528df53b019fa35577",
+    "build/migration-final-stock.log": "ce96b70fb13fe745196dcb05ebdf12508d531875fe6ad739c4680a93b77ee753",
+    "docs/failure-analysis-stock-receipt.json": "29181c53080f3fa3fbf04c58092865379fa63257755f38bdb05b89d8e3c1e75f",
+    "build/migration-final-publication.log": "6bfd301fb909ac000eb8e7e5690ce38f61df59be21c2d868c7fb4ecf170e24a6",
+    "build/migration-final-native-smoke.log": "2b3e0e19d39ce6986c26d061f866596895edbaf16b70988c19e7b1c9d9f6d3c7",
+    "build/migration-final-runtime-package.log": "474fe11344d176d181dc7f2d3f99dbbac4dd10a1d2694dd4c7a1d79eb0132632",
+    "build/migration-final-thermal.log": "6931cf489d82b765a1dda96d889d522c71c27b59d1f623b79f269e355558f941"
+  },
+  "publication": "No push, PR or deployment authorized. Local-only pins require existing source checkouts.",
+  "remainingForkContracts": [
+    "Python record generation",
+    "Native publication and identity contracts",
+    "SysPresent generic identity, export, bounded context, property and lifecycle APIs"
+  ],
+  "compilerSizeGate": {
+    "status": "failed",
+    "bytes": 12712355,
+    "limit": 12600000,
+    "limitChanged": false
+  },
+  "engineeringAcceptance": "No open failure-review action was accepted.",
+  "originalCheckouts": {
+    "sv-blue-dog-editorial": {
+      "head": "b94b6e0231587b52cb5bec800dba408456ca701d",
+      "trackedChanges": 58,
+      "untrackedFiles": 287,
+      "modifiedByMigration": false
+    },
+    "syspresent": {
+      "head": "a62c674a650b1b4c6c44b49a9edc04ac2adafa22",
+      "trackedChanges": 6,
+      "untrackedFiles": 0,
+      "modifiedByMigration": false
+    }
+  },
+  "finalSmoke": [
+    {
+      "phase": "final-native-smoke",
+      "exitCode": 0,
+      "command": [
+        "/home/david/repos/sv-blue-dog-gorge-challenge/.venv/bin/python",
+        "-m",
+        "pytest",
+        "tests/test_native_kernel.py",
+        "tests/test_upstream_client.py",
+        "-q",
+        "--junitxml=/home/david/repos/sv-blue-dog-gorge-challenge/build/migration-final-native-smoke.xml"
+      ]
+    },
+    {
+      "phase": "final-runtime-package",
+      "exitCode": 0,
+      "command": [
+        "/home/david/repos/sv-blue-dog-gorge-challenge/.venv/bin/python",
+        "-m",
+        "pytest",
+        "packages/sysml-python/tests",
+        "-q",
+        "--junitxml=/home/david/repos/sv-blue-dog-gorge-challenge/build/migration-final-runtime-package.xml"
+      ]
+    },
+    {
+      "phase": "final-thermal",
+      "exitCode": 0,
+      "command": [
+        "/home/david/repos/sv-blue-dog-gorge-challenge/.venv/bin/python",
+        "-m",
+        "pytest",
+        "-q",
+        "--junitxml=/home/david/repos/sv-blue-dog-gorge-challenge/build/migration-final-thermal.xml"
+      ]
+    }
+  ],
+  "finalCheckCounts": {
+    "final-native-smoke": {
+      "tests": 12,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "final-runtime-package": {
+      "tests": 33,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "final-thermal": {
+      "tests": 4,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    }
+  },
+  "publishedLocalPages": 39,
+  "modelInputsChanged": false
+}

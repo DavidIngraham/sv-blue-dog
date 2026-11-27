@@ -1,4 +1,5 @@
 """Shared calculation ownership and reusable native execution are real model structure."""
+from tools.boat_analysis.model.runtime import parse_model
 import math
 import pytest
 from tools.boat_analysis.model.runtime import ROOT,connection,load_model,model_files
@@ -22,7 +23,7 @@ def test_only_calculation_libraries_share_analysis_and_mixed_roots_stay_separate
 
 def test_shared_analysis_document_is_standalone_and_executes_native_calculations():
     path=ROOT/'models/libraries/analysis.sysml'
-    model=connection().parse_sources(((str(path),path.read_text()),),strict=True)
+    model=parse_model(((str(path),path.read_text()),),strict=True)
     assert model.calc('Analysis::Reliability::ConstantHazardSurvival',arguments=[0.1,2.0]).value==pytest.approx([math.exp(-0.2)],rel=1e-14,abs=1e-15)
     rows=model.query(scope=['Analysis'],select=[],where={
         '@type':'PrimitiveConstraint','operator':'=','property':'@type','value':['CalculationDefinition']})
@@ -41,7 +42,7 @@ def test_new_domain_calculation_is_discovered_and_runs_without_python_dispatch_e
         editor.add_member(owner,'attribute','inputN',type='ScalarValues::Real',direction='in')
         editor.add_member(owner,'attribute','scale',type='ScalarValues::Real',direction='in')
         editor.add_member(owner,'return','forceN',type='ScalarValues::Real',value='inputN * scale')
-    model=connection().parse_sources(edit_sources(sources,extend),strict=True)
+    model=parse_model(edit_sources(sources,extend),strict=True)
     rows=model.query(scope=['Analysis::Mechanics'],select=[],where={
         '@type':'PrimitiveConstraint','operator':'=','property':'@type','value':['CalculationDefinition']})
     assert owner in {row.id for row in rows}

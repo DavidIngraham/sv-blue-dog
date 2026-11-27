@@ -1,11 +1,12 @@
 """Isolated native model edits and explicit single-site source mutations for tests."""
+from tools.boat_analysis.model.runtime import parse_model, source_snapshots
 from tools.boat_analysis.model.runtime import connection
 
 
 def edit_sources(sources, configure):
     """Return edited source snapshots; never write the checked-out model."""
-    sources = tuple(sources)
-    model = connection().parse_sources(sources, strict=True)
+    sources = source_snapshots(sources)
+    model = parse_model(sources, strict=True)
     editor = model.edit()
     configure(editor)
     result = editor.apply()

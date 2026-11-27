@@ -1,0 +1,16 @@
+{
+  "repository": "Open-MBEE/OpenSysML",
+  "commit": "df402e904b2d227aef4718b908adcf3630241706",
+  "tree": "a8af9a1fd5ad99c6a3ebe9b8d4700510b5ada30c",
+  "sourceSha256": "ae83a234a2faf00b24254af2926685d915012b7d827cbb75d89b95c8dbf81fbf",
+  "upstreamCommit": "df402e904b2d227aef4718b908adcf3630241706",
+  "goVersion": "1.27.4",
+  "version": "v0.13.0",
+  "cacheDirectory": "stock-v0.13.0-df402e904",
+  "commands": [
+    "sysml",
+    "sysml-grpc",
+    "sysml-lsp",
+    "sysml-mcp"
+  ]
+}

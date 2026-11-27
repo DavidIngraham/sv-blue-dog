@@ -1,4 +1,5 @@
 """Decision evidence must distinguish mandatory criteria, studies, ties and authority."""
+from tools.boat_analysis.model.runtime import parse_model
 from tests.native_diagnostics import assert_model_diagnostics
 
 from pathlib import Path
@@ -54,7 +55,7 @@ def test_new_unclassified_working_decision_is_detected():
 def test_acceptance_flag_without_actual_disposition_identity_is_detected():
     sources=tuple((str(p),p.read_text()) for p in model_files())
     # Native ownership identifies exactly the open-question records.
-    m=connection().parse_sources(sources,strict=True)
+    m=parse_model(sources,strict=True)
     rows=m.query(scope=['BlueDog::Decisions::OpenQuestions'], select=['owner'], where={
         '@type':'PrimitiveConstraint','property':'@type','operator':'=','value':['ItemUsage']})
     bindings={row.id+'::accepted':'true' for row in rows
@@ -67,7 +68,7 @@ def test_acceptance_flag_without_actual_disposition_identity_is_detected():
 
 def test_retained_basis_state_is_checked_without_reclassifying_its_content():
     sources=tuple((str(p),p.read_text()) for p in model_files())
-    m=connection().parse_sources(sources,strict=True)
+    m=parse_model(sources,strict=True)
     rows=m.query(scope=['BlueDog::Requirements::Basis'], select=['owner'], where={
         '@type':'PrimitiveConstraint','property':'type','operator':'=','value':['EngineeringDecisions::DecisionRecord']})
     retained=sorted(row.id for row in rows if row.get('owner')=='BlueDog::Requirements::Basis')
@@ -89,7 +90,7 @@ def test_record_outside_register_scopes_is_not_silently_omitted():
 
 
 def mechanism(text):
-    m=connection().parse_sources(((str(EXAMPLE),text),),strict=True)
+    m=parse_model(((str(EXAMPLE),text),),strict=True)
     return m.run_analysis('DecisionMechanismExample::compare')
 
 

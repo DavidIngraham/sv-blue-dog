@@ -1,4 +1,6 @@
 """Native coverage and relationship audit; no second SysML parser or verdict engine."""
+from tools.boat_analysis.model.runtime import parse_model, source_snapshots
+from tools.failure_analysis.library import project_roots
 import argparse
 from dataclasses import asdict
 import hashlib
@@ -13,10 +15,11 @@ GOVERNING = ('GorgeChallenge', 'BlueDog::Goals', 'BlueDog::Requirements', 'BlueD
 
 def native_audit(sources=None):
     sources = tuple(sources) if sources is not None else tuple((str(p), p.read_text(encoding='utf-8')) for p in model_files())
-    model = connection().parse_sources(sources, strict=True)
-    roots = sorted({child.id for root in model.roots for child in root.children()})
+    sources = source_snapshots(sources)
+    model = parse_model(sources, strict=True)
+    roots = sorted({child.id for root in project_roots(model) for child in root.children()})
     audit_file = Path(__file__).with_suffix('.sysml')
-    audit = connection().parse_sources((*sources, (str(audit_file), audit_file.read_text())), strict=True)
+    audit = parse_model((*sources, (str(audit_file), audit_file.read_text())), strict=True)
     deferred = {row.element.id for row in audit.run_document_query('BlueDogAudit::Deferred')}
     studies = {row.element.id for row in audit.run_document_query('BlueDogAudit::StudyObjectives')}
     definitions = {row.id: row.properties for row in model.query(scope=list(GOVERNING), select=['shortName', 'name'], where={

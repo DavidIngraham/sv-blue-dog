@@ -82,16 +82,23 @@ def render_blocks(blocks, directory):
         path = directory / f"view-{index}.sysml"
         path.write_text(block.document(index), encoding="utf-8")
         paths.append(path)
-    models = (*model_files(), ROOT / "tools/publishing/reference.sysml", *paths)
+    from tools.failure_analysis.library import files as failure_libraries
+    from tools.failure_analysis.runtime import native as stock_native, render_images
+    models = (*model_files(), *failure_libraries(), ROOT / "tools/publishing/reference.sysml", *paths)
     validate(models)
     output = directory / "rendered"
     # Keep identities for compact requirement labels and queried dependency links.
     native("-render-documents", output, "-diagram-form", "mermaid",
            "-render-show", "qualifiers,typings", models=models)
+    # These documents and tables must execute on the unmodified release.
     from .relationships import basis_links, include_basis
     basis = basis_links((output / 'BlueDogDocuments-RelationshipRegister.md').read_text(encoding='utf-8'))
     documents = [(output / ((block.target.replace('::', '-') if block.report else f"PageBuild{i}-Content") + ".md")).read_text(encoding="utf-8")
                  for i, block in enumerate(blocks)]
+    failure_models = (*model_files(), ROOT / "tools/publishing/reference.sysml")
+    documents = [render_images(stock_native("-render-document", block.target, models=failure_models), failure_models)
+                 if block.report and block.target.startswith(("BlueDogFailureViews::", "BlueDogAvoidanceDocuments::", "BlueDogReliabilityDocuments::DFMEA")) else text
+                 for block, text in zip(blocks, documents)]
     # Labels still come from native requirement definitions even when a page
     # has already printed an ancestor's statement in an earlier section.
     labels = {name: rid for text in documents for rid, name in

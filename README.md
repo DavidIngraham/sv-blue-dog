@@ -19,18 +19,38 @@ The [running OOSEM maturity assessment](docs/current-assessment.md) connects eac
 ## Work locally
 
 ```sh
-python tools/boat_analysis/model/install.py
+python tools/boat_analysis/model/install.py --source ../opensysml-syspresent-wasm
+python tools/boat_analysis/model/install.py --profile failure-analysis --source ../opensysml-syspresent-wasm
 uv sync --locked
 uv run python -m tools.boat_analysis.cli validate
 uv run python -m tools.boat_analysis.cli prepare
 uv run python -m tools.publishing.build
-uv run pytest -q
+uv run python -m tools.testing
 ```
 
-Python uses the package-free uv project. The Python client, CLI, service and MCP server share revision `12863d72ccbd54a585b405fd10f9c58cbf0f5585` from [our OpenSysML fork](https://github.com/DavidIngraham/OpenSysML/tree/12863d72ccbd54a585b405fd10f9c58cbf0f5585), based on official v0.13.0 `df402e904b2d227aef4718b908adcf3630241706`. This preserves FailureAnalysis and standalone dataclasses; it is a fork review revision. The complete pin, Git tree, archive checksum and toolchain are recorded in `tools/boat_analysis/model/opensysml.json`. Run the installer before `uv sync`; the source build uses Go 1.27.4 and numerical preparation requires a GNU-compatible C compiler. The installer verifies the downloaded commit archive, generates the embedded library snapshot, builds all three executables, and retains the matching Python source under `.tools`. An optional `--source /path/to/OpenSysML` verifies and archives the same pinned Git tree from a local checkout. See [v0.13.0 evidence](reviews/opensysml-v0130/README.md) and [previous baseline and rollback](reviews/opensysml-upgrade/README.md), [modeling conventions](models/README.md), [publishing](docs/reference/authoring.md), and [sizing methods](docs/sizing.md).
+Python uses the package-free uv project. The Python client, CLI, service and MCP
+server share local review revision `ab22834a649c7341e9461ceecffc28b0efd01b21`,
+based on official v0.13.0 `df402e904b2d227aef4718b908adcf3630241706`.
+Generic Python generation and publication contracts still require the compatibility
+fork. Failure Analysis 0.1.0 is an explicit package under `libraries/failure-analysis`;
+its reviews and reports execute on unmodified stock v0.13.0, while the companion
+extracts, validates and renders fault trees. See the
+[migration evidence and remaining fork dependencies](docs/failure-analysis-migration.md).
 
-This pin includes the native runtime MCP tools. Update the pin only after checking full-model validation, numerical regressions and document rendering together; the Python client and native executables must use the same revision. The upgrade record keeps diagnostic differences and measured timings with their exact source revisions.
+The complete pin, Git tree, archive checksum and toolchain are recorded in
+`tools/boat_analysis/model/opensysml.json`. These unpublished local pins require
+`--source` with the existing compiler checkout. Install before `uv sync`; builds
+use Go 1.27.4, the companion uses Node.js 22, and numerical preparation requires
+a GNU-compatible C compiler. The installer verifies the selected Git tree and
+builds matching executables and Python sources. No remote publication is implied.
 
-For an agent host, register `.tools/develop-12863d72c/sysml-mcp` (Windows: `sysml-mcp.exe`) with `-root` pointing to this repository's `models` directory. Prefer its native model queries, verification, execution and rendering tools. The blog retains its authored Markdown, scoped views and existing navigation; OpenSysML supplies model semantics and diagram/report rendering.
+For an agent host, the matching executable is `.tools/develop-ab22834a6/sysml-mcp`
+(Windows: `sysml-mcp.exe`). Source requests must include the project's model inputs
+and the three explicit library units. Verify the server revision and source scope
+before relying on its results; the connected server used in this session was not
+the acceptance runtime. The ordinary Python loader supplies these dependencies.
+See [modeling conventions](models/README.md), [publishing](docs/reference/authoring.md),
+[sizing methods](docs/sizing.md), and the historical
+[v0.13.0 baseline receipt](reviews/opensysml-v0130/README.md).
 
 Generated pages belong in build artifacts. The model owns design facts; documentation explains how we reason about them. Current sizing uses explicit conservative aerodynamic assumptions and refined scenario replay; VSPAERO supplies exploratory finite-wing trends. Recorded outcomes are conditional evidence, not a qualified vessel design.

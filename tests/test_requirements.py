@@ -1,4 +1,5 @@
 """Integration checks for the native publishing outputs, not a second SysML parser."""
+from tools.boat_analysis.model.runtime import parse_model
 from tests.native_diagnostics import assert_model_diagnostics
 
 from types import SimpleNamespace
@@ -36,7 +37,7 @@ def test_native_validation():
 def test_challenge_is_standalone():
     from tools.boat_analysis.model.runtime import ROOT, connection, load_model
     path=ROOT/'models/gorge-challenge.sysml'
-    challenge=connection().parse_sources(((str(path),path.read_text()),),strict=True)
+    challenge=parse_model(((str(path),path.read_text()),),strict=True)
     assert challenge.get('GorgeChallenge::transGorgeChallenge') is not None
     assert challenge.get('BlueDog') is None
     integrated=load_model()
@@ -54,7 +55,7 @@ def test_standalone_challenge_rejects_a_boat_dependency():
     probe='package BoatCouplingProbe { dependency invalid from GorgeChallenge::transGorgeChallenge to BlueDog::Requirements::roundTrip; }'
     # This check must fail if a boat reference is introduced without its model.
     with pytest.raises(ModelError) as error:
-        connection().parse_sources(((str(path),source),('coupling-probe.sysml',probe)),strict=True)
+        parse_model(((str(path),source),('coupling-probe.sysml',probe)),strict=True)
     assert 'BlueDog' in str(error.value)
 
 

@@ -1,4 +1,5 @@
 """Native interface schema and applicability checks, not physical qualification."""
+from tools.boat_analysis.model.runtime import parse_model
 import pytest
 from opensysml.errors import ExecutionError
 from tools.boat_analysis.model.runtime import load_model, model_files, connection
@@ -88,7 +89,7 @@ def test_future_time_guard_is_observable_in_native_negative_control():
     sources=tuple((str(p),p.read_text()) for p in model_files())
     edited=set_values(sources, {'BlueDog::Architecture::Interfaces::ObservationUsable::usable':
         'producerValid and contextApplicable and clockEstablished and maximumAge >= 0 [s] and now - observedAt <= maximumAge'})
-    mutant=connection().parse_sources(edited,strict=True)
+    mutant=parse_model(edited,strict=True)
     assert mutant.calc('BlueDog::Architecture::Interfaces::ObservationUsable',[True,True,True,
         quantity(mutant,'11 [s]'),quantity(mutant,'10 [s]'),quantity(mutant,'1 [s]')]).value == [True]
 

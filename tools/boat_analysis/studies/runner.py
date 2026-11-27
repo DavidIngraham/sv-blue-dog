@@ -212,10 +212,10 @@ def run_study(config_or_path: StudyConfig | str | Path | dict[str, Any], *, mode
         actual = hashlib.sha256(config._source_path.read_bytes()).hexdigest()
         if actual != config._source_sha256:
             raise StudyResolutionError(f'{config._source_path}: study file changed after validation; reload the configuration')
-    from ..model.runtime import ROOT, load_model, model_files
+    from ..model.runtime import ROOT, load_model, source_files
     before_loading = None
     if model is None:
-        files = tuple(Path(p).resolve() for p in (model_files() if models is None else models))
+        files = tuple(Path(p).resolve() for p in source_files(models))
         before_loading = {_label(path, ROOT): _digest(path) for path in files}
         model = load_model(files)
     else:

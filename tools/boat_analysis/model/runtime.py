@@ -23,8 +23,17 @@ def model_files():
 MODELS = model_files()
 
 
-def native(*arguments, models=None, commands=None):
+def source_files(models=None):
+    """Add project dependencies to Blue Dog inputs; standalone snapshots carry theirs."""
     files = model_files() if models is None else tuple(dict.fromkeys(models))
+    if any(path in model_files() for path in files):
+        from tools.failure_analysis.library import files as library_files
+        files = tuple(dict.fromkeys((*files, *library_files())))
+    return files
+
+
+def native(*arguments, models=None, commands=None):
+    files = source_files(models)
     result = subprocess.run(
         [str(binary_path()), *map(str, files), *map(str, arguments)],
         capture_output=True, text=True, encoding="utf-8", cwd=ROOT, input=commands,
@@ -66,13 +75,30 @@ def connection():
     return client
 
 
+def source_snapshots(sources):
+    """Include versioned dependencies in a Blue Dog source snapshot."""
+    sources = tuple(sources)
+    project_names = {str(path) for path in model_files()}
+    if any(str(name) in project_names for name, _ in sources):
+        from tools.failure_analysis.library import files as library_files
+        names = {str(name) for name, _ in sources}
+        sources += tuple((str(path), path.read_text(encoding="utf-8"))
+                         for path in library_files() if str(path) not in names)
+    return sources
+
+
+def parse_model(sources, **kwargs):
+    """Parse a source snapshot with explicit, versioned project dependencies."""
+    return connection().parse_sources(source_snapshots(sources), **kwargs)
+
+
 @lru_cache(maxsize=4)
 def _loaded_model(snapshot):
     return connection().parse_sources(snapshot, strict=True)
 
 
 def load_model(models=None):
-    files = model_files() if models is None else tuple(dict.fromkeys(models))
+    files = source_files(models)
     # Inline source content makes both client and service caches independent of
     # filesystem timestamp granularity and same-size edits.
     snapshot = tuple((str(path), path.read_text(encoding="utf-8")) for path in files)
@@ -154,7 +180,7 @@ def analysis_values(name, models=None):
 def record_analyses(names, output, models=None):
     """Write a standalone native AnalysisRecords snapshot, without editing inputs."""
     output = Path(output).resolve()
-    files = model_files() if models is None else tuple(dict.fromkeys(models))
+    files = source_files(models)
     if output in {Path(path).resolve() for path in files}:
         raise ValueError("Analysis records must not overwrite an input model")
     if not names:

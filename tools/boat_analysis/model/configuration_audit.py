@@ -1,4 +1,6 @@
 """Native configuration identity and resource-accounting scope audit."""
+from tools.boat_analysis.model.runtime import parse_model, source_snapshots
+from tools.failure_analysis.library import project_roots
 from .runtime import analysis_outputs
 from dataclasses import asdict
 import hashlib,json
@@ -10,7 +12,8 @@ from .install import REVISION
 def native_configuration_audit(sources=None):
     sources=tuple(sources) if sources is not None else tuple((str(p),p.read_text()) for p in model_files())
     q=ROOT/'tools/publishing/reference.sysml'
-    m=connection().parse_sources((*sources,(str(q),q.read_text())),strict=True)
+    sources = source_snapshots(sources)
+    m=parse_model((*sources,(str(q),q.read_text())),strict=True)
     tables={n:m.run_document_query('BlueDogConfigurationDocuments::'+n) for n in ('Contexts','Installation','Scopes','Allocations')}
     errors=[]
     expected={'currentCandidate':'BlueDog::Configurations::IC01::design','retainedSizing':'BlueDog::Evidence::SRRCurrent::candidate',
@@ -25,7 +28,7 @@ def native_configuration_audit(sources=None):
     for row in contexts.values():
         if any(not c or c==('',) for c in (*row.cells[:2],*row.cells[3:])):
             errors.append('C01 Incomplete configuration context: '+row.element.id)
-    roots=sorted({child.id for root in m.roots for child in root.children()})
+    roots=sorted({child.id for root in project_roots(m) for child in root.children()})
     def eq(key,values):return {'@type':'PrimitiveConstraint','property':key,'operator':'=','value':values}
     occurrences=m.query(scope=roots,select=['owner','type'],where={'@type':'CompositeConstraint',
         'operator':'and','constraint':[eq('@type',['PartUsage']),eq('type',['MarineDesign::Design','MarineDesign::Parameters'])]})
@@ -67,7 +70,7 @@ def native_configuration_audit(sources=None):
     open_quantities=[dict(scope=r.element.id,missingPeak=not bool(r.cells[3])) for r in tables['Allocations'] if r.cells[2]]
     return dict(runtimeRevision=REVISION,modelHash=m.hash,
         sourceHashes={str(Path(p).relative_to(ROOT)):hashlib.sha256(t.encode()).hexdigest() for p,t in sources},
-        auditSources={str(p.relative_to(ROOT)):hashlib.sha256(p.read_text().encode()).hexdigest() for p in (q,Path(__file__))},
+        auditSources={str(p.relative_to(ROOT)):hashlib.sha256(p.read_text().encode()).hexdigest() for p in (q,Path(__file__),ROOT/'tools/failure_analysis/library.py')},
         diagnostics=[str(d) for d in m.diagnostics],errors=errors,review=review,
         summary=dict(configurationContexts=len(contexts),accountingScopes=len(tables['Scopes'].rows),topLevelDesignParameterParts=len(top_design_parts)),
         missingInstallationRecords=open_installation,unboundedPowerPeaks=open_quantities,

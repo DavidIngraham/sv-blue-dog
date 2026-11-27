@@ -3,6 +3,7 @@
 This reports structural obligations and explicit open decisions. It does not
 infer routing, behavior, physical independence or verification verdicts.
 """
+from tools.boat_analysis.model.runtime import parse_model, source_snapshots
 from dataclasses import asdict
 import hashlib
 import json
@@ -16,7 +17,8 @@ def native_architecture_audit(sources=None):
     sources = tuple(sources) if sources is not None else tuple(
         (str(p), p.read_text()) for p in model_files())
     query_file = ROOT/'tools/publishing/reference.sysml'
-    model = connection().parse_sources((*sources, (str(query_file), query_file.read_text())), strict=True)
+    sources = source_snapshots(sources)
+    model = parse_model((*sources, (str(query_file), query_file.read_text())), strict=True)
     names = ('Responsibilities', 'LogicalExchanges', 'ScenarioActions', 'Mappings', 'Candidate', 'OpenDecisions')
     tables = {name: model.run_document_query('BlueDogArchitectureAudit::'+name) for name in names}
     errors = []

@@ -34,8 +34,10 @@ jobs:
         id: opensysml-cache
         uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830 # v4
         with:
-          path: .tools/develop-*
-          key: opensysml-v1-${{ runner.os }}-${{ runner.arch }}-go1.27.4-${{ hashFiles('tools/boat_analysis/model/install.py', 'tools/boat_analysis/model/opensysml.json') }}
+          path: |
+            .tools/develop-*
+            .tools/stock-v0.13.0-*
+          key: opensysml-v1-${{ runner.os }}-${{ runner.arch }}-go1.27.4-${{ hashFiles('tools/boat_analysis/model/install.py', 'tools/boat_analysis/model/opensysml.json', 'tools/failure_analysis/opensysml.json') }}
       - uses: actions/setup-go@40f1582b2485089dde7abd97c1529aa768e1baff # v5
         if: steps.opensysml-cache.outputs.cache-hit != 'true'
         with:
@@ -43,6 +45,11 @@ jobs:
           cache: false
       - run: python3 tools/boat_analysis/model/install.py
         if: steps.opensysml-cache.outputs.cache-hit != 'true'
+      - run: python3 tools/boat_analysis/model/install.py --profile failure-analysis
+        if: steps.opensysml-cache.outputs.cache-hit != 'true'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
       - run: uv sync --locked
       - name: Select the pinned compiler
         run: python3 -c 'from tools.boat_analysis.model.install import binary_path; print("OPENSYSML_BINARY=" + str(binary_path()))' >> "$GITHUB_ENV"

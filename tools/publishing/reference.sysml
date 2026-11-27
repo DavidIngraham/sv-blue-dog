@@ -746,7 +746,7 @@ package BlueDogAvoidanceDocuments { private import DocumentQueries::*;
     part def concepts :> Document { attribute redefines title = ""; part rows : Table { calc rows : conceptsRows; } }
 }
 
-package BlueDogFailureViews { private import FailureAnalysisViews::*; private import DocumentQueries::*;
+package BlueDogFailureViews { private import FailureAnalysisDiagrams::*; private import DocumentQueries::*;
     view SystemTreeView : FaultTreeView {
         expose BlueDog::Analyses::Safety::AvoidanceFailures::Exposure::encounterDemand;
         expose BlueDog::Analyses::Safety::AvoidanceFailures::Exposure::OR_primaryUnavailable;
@@ -762,7 +762,7 @@ package BlueDogFailureViews { private import FailureAnalysisViews::*; private im
         expose BlueDog::Analyses::Safety::AvoidanceFailures::Exposure::OR_recoveryUnavailable_4;
         expose BlueDog::Analyses::Safety::AvoidanceFailures::Exposure::OR_recoveryUnavailable_5;
     }
-    part def SystemTree :> Document { attribute redefines title = ""; part diagram : Diagram { attribute redefines direction = "BT"; attribute redefines show = "keywords"; ref redefines source = SystemTreeView; } }
+    part def SystemTree :> Document { attribute redefines title = ""; part diagram : Image { attribute redefines location = "failure-analysis:BlueDogFailureViews::SystemTreeView"; } }
     view PrimaryTreeView : FaultTreeView {
         expose BlueDog::Analyses::Safety::AvoidanceFailures::Exposure::OR_observationUnavailable;
         expose BlueDog::Analyses::Safety::AvoidanceFailures::Exposure::OR_assessmentWrong;
@@ -774,7 +774,7 @@ package BlueDogFailureViews { private import FailureAnalysisViews::*; private im
         expose BlueDog::Analyses::Safety::AvoidanceFailures::Exposure::OR_primaryUnavailable_2;
         expose BlueDog::Analyses::Safety::AvoidanceFailures::Exposure::OR_primaryUnavailable_3;
     }
-    part def PrimaryTree :> Document { attribute redefines title = ""; part diagram : Diagram { attribute redefines direction = "BT"; attribute redefines show = "keywords"; ref redefines source = PrimaryTreeView; } }
+    part def PrimaryTree :> Document { attribute redefines title = ""; part diagram : Image { attribute redefines location = "failure-analysis:BlueDogFailureViews::PrimaryTreeView"; } }
     view ScannerTreeView : FaultTreeView {
         expose BlueDog::Analyses::Safety::AvoidanceFailures::scannerJam;
         expose BlueDog::Analyses::Safety::AvoidanceFailures::scannerRevisit;
@@ -788,7 +788,7 @@ package BlueDogFailureViews { private import FailureAnalysisViews::*; private im
         expose BlueDog::Analyses::Safety::AvoidanceFailures::OR_scannerObservationUnavailable_3;
         expose BlueDog::Analyses::Safety::AvoidanceFailures::OR_scannerObservationUnavailable_4;
     }
-    part def ScannerTree :> Document { attribute redefines title = ""; part diagram : Diagram { attribute redefines direction = "BT"; attribute redefines show = "keywords"; ref redefines source = ScannerTreeView; } }
+    part def ScannerTree :> Document { attribute redefines title = ""; part diagram : Image { attribute redefines location = "failure-analysis:BlueDogFailureViews::ScannerTreeView"; } }
 }
 
 package BlueDogArchitectureAudit {

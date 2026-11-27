@@ -1,7 +1,11 @@
 """Native causal model, gate behavior and publication checks."""
 import re
 import pytest
-from tools.boat_analysis.model.runtime import connection, load_model, model_files, ROOT, native
+from tools.boat_analysis.model.runtime import model_files, ROOT
+from tools.failure_analysis.runtime import connection, load_model as stock_model, native, sources, render_view, render_images
+
+def load_model(paths=None):
+    return stock_model(model_files() if paths is None else paths)
 
 LEAVES = ('encounterDemand missedDetection lateObservation falseOrSwappedTrack '
           'wrongClassification wrongMotionPrediction wrongRuleAssessment noFeasibleCommand '
@@ -27,7 +31,7 @@ def cases():
                          + str(leaf in active).lower() + '; }' for leaf in LEAVES)
         parts.append('occurrence ' + name + ' : BlueDog::Analyses::Safety::AvoidanceFailures::Exposure {' + fields + '}')
     source = 'package FailureProbe {' + ''.join(parts) + '}'
-    return connection().parse_sources((*[(str(p), p.read_text()) for p in model_files()],
+    return connection().parse_sources((*sources(model_files()),
                                       ('failure-probe.sysml', source)), strict=True)
 
 @pytest.mark.parametrize('case,primary,fallback,top', [
@@ -56,9 +60,8 @@ def test_open_actions_cannot_be_mistaken_for_accepted_safeguards(review, count, 
 
 
 def test_shared_cause_is_one_native_node_with_two_response_connections():
-    model = load_model((*model_files(), ROOT/'tools/publishing/reference.sysml'))
-    view = model.render_view('BlueDogFailureViews::SystemTreeView')
-    nodes = {node.name.rsplit('::', 1)[-1]: node.id for node in view.nodes if not node.parent}
+    view = render_view((*model_files(), ROOT/'tools/publishing/reference.sysml'), 'BlueDogFailureViews::SystemTreeView')
+    nodes = {node.name.rsplit('::', 1)[-1]: node.id for node in view.nodes}
     for common in ['sharedPowerLoss', 'sharedComputeLoss']:
         targets = {edge.to_id for edge in view.edges if edge.from_id == nodes[common]}
         assert targets == {nodes['OR_primaryUnavailable'], nodes['OR_recoveryUnavailable']}
@@ -77,6 +80,7 @@ def test_native_tables_resolve_event_references_and_diagrams_preserve_connectors
     for name, count in [('SystemTree', 7), ('PrimaryTree', 4), ('ScannerTree', 5)]:
         raw = native('-render-document', 'BlueDogFailureViews::'+name,
                      '-diagram-form', 'mermaid', models=paths)
+        raw = render_images(raw, paths)
         edges = re.findall(r'(n\d+) --> (n\d+)(?:_gate)?', raw)
         assert len(edges) == count
         assert 'subgraph' not in raw and '_anchor' not in raw

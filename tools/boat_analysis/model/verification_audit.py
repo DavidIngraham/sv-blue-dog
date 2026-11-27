@@ -2,6 +2,8 @@
 
 This inventory executes no verification and makes no acceptance decision.
 """
+from tools.boat_analysis.model.runtime import parse_model, source_snapshots
+from tools.failure_analysis.library import project_roots
 from dataclasses import asdict
 import hashlib
 import json
@@ -13,8 +15,9 @@ from .install import REVISION
 def native_verification_audit(sources=None):
     sources=tuple(sources) if sources is not None else tuple((str(p),p.read_text()) for p in model_files())
     query_file=ROOT/'tools/publishing/reference.sysml'
-    m=connection().parse_sources((*sources,(str(query_file),query_file.read_text())),strict=True)
-    roots=sorted({child.id for root in m.roots for child in root.children()})
+    sources = source_snapshots(sources)
+    m=parse_model((*sources,(str(query_file),query_file.read_text())),strict=True)
+    roots=sorted({child.id for root in project_roots(m) for child in root.children()})
     definitions={r.id for r in m.query(scope=roots,select=[],where={'@type':'PrimitiveConstraint',
         'property':'@type','operator':'=','value':['VerificationCaseDefinition']})}
     tables=dict(Plans=m.run_document_query('BlueDogVerificationDocuments::Plans',{'roots':roots}),
@@ -41,7 +44,7 @@ def native_verification_audit(sources=None):
     return dict(runtimeRevision=REVISION,modelHash=m.hash,
         sourceHashes={str(Path(p).relative_to(ROOT)):hashlib.sha256(t.encode()).hexdigest() for p,t in sources},
         auditSources={str(p.relative_to(ROOT)):hashlib.sha256(p.read_text().encode()).hexdigest()
-            for p in (query_file,Path(__file__))},diagnostics=[str(d) for d in m.diagnostics],errors=errors,
+            for p in (query_file,Path(__file__),ROOT/'tools/failure_analysis/library.py')},diagnostics=[str(d) for d in m.diagnostics],errors=errors,
         summary=dict(verificationDefinitions=len(definitions),withPlannedMethods=sum(bool(r.cells[1]) for r in tables['Plans']),
             declaredPlanResults=len(tables['PlannedVerdicts'].rows),integrationPlans=len(open_evidence)),
         openEvidence=open_evidence,tables={name:asdict(table) for name,table in tables.items()},

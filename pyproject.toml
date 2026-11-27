@@ -30,7 +30,7 @@ pythonpath = ["."]
 addopts = "--strict-config --strict-markers"
 
 [tool.sysml_python]
-models = ["models/**/*.sysml"]
+models = ["models/**/*.sysml", "libraries/failure-analysis/*.sysml"]
 generated_package = "tools.boat_analysis.generated"
 backend = "opensysml-c"
 
@@ -53,7 +53,7 @@ parameters = "BlueDog::Analyses::Sizing::Inputs.parameterValues"
 materials = "BlueDog::Analyses::Sizing::Inputs.materialValues"
 
 [tool.uv.sources]
-opensysml = { path = ".tools/develop-12863d72c/source/client/python" }
+opensysml = { path = ".tools/develop-ab22834a6/source/client/python" }
 sysml-python-runtime = { path = "packages/sysml-python", editable = true }
 
 [tool.sysml_python.exports.structure]

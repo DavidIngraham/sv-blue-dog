@@ -1,4 +1,5 @@
 """Execute consumer barriers and qualification restoration through native policy."""
+from tools.boat_analysis.model.runtime import parse_model
 import itertools
 import pytest
 from opensysml.errors import ExecutionError
@@ -109,7 +110,7 @@ def test_removing_durability_barrier_changes_the_native_outcome():
     old='and qualificationStateKnown and not qualifying and disqualificationStored'
     sources=tuple((str(p),p.read_text()) for p in model_files())
     assert sum(t.count(old) for _,t in sources)==1
-    mutant=connection().parse_sources(replace_unique(sources,old,
+    mutant=parse_model(replace_unique(sources,old,
         'and qualificationStateKnown and not qualifying'),strict=True)
     assert execute(mutant,'RecoveryActuationGate',RECOVERY|dict(disqualificationStored=False))['motorEnable'] is True
 

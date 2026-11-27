@@ -63,8 +63,9 @@ The [simulation studies and their limits](../simulation-studies.md) describe the
 ## Running and reading the model
 
 OpenSysML parses and executes the model, supplies document queries and renders
-the diagrams in these articles. Python coordinates geometry, external evidence
-and the numerical search. The equations and acceptance criteria stay in SysML.
+its native diagrams. A companion validates and draws failure trees from those
+native model facts. Python coordinates geometry, external evidence and the
+numerical search. The equations and acceptance criteria stay in SysML.
 
 That separation lets me ask the same engineering question from a script, a
 modeling tool or an agent. The result still depends on the declared inputs and
