@@ -16,3 +16,6 @@ evidence/runs/**/*.json -text whitespace=cr-at-eol
 
 # Saved native geometry is evidence; preserve exact bytes.
 evidence/vsp-geometry/*.vsp3 -text
+
+# Versioned library checksums cover exact bytes, including the license.
+/libraries/failure-analysis/** -text

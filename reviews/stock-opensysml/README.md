@@ -81,3 +81,23 @@ Blue Dog no longer requires a fork pin. SysPresent still has its own pins, and t
 connected MCP service reported `develop-62b904178` against the older Windows model
 workspace; that service was not used as acceptance evidence. Full regression and
 cross-platform CI remain outstanding. No push, PR or deployment was performed.
+
+## Windows foreground checkout handoff
+
+On 27 November 2026, the owner requested the migration branch in the existing
+Windows checkout at `C:\Users\davin\OneDrive\Documentos\Personal Projects\SV Bluedog`.
+That checkout advanced from `f59cf124` to `89d9ddb` (45 commits); no ignored-file
+conflicts were present. Its shared `.git` directory also owns the WSL worktrees.
+The WSL gorge-challenge worktree retains its files at detached commit `89d9ddb`;
+the migration branch is now active in Windows. Neither checkout was deleted.
+
+Windows checkout conversion exposed a checksum mismatch in the FailureAnalysis
+license. Git attributes now preserve the versioned library's exact bytes, and
+the original license bytes were restored. All three library units verify.
+The test-runner unit checks passed natively on Windows: eight passed and one
+POSIX-only test skipped in 1.50 seconds. No full suite was started.
+
+This transfers source and history, not Linux binaries or environments. The
+Windows stock compiler bootstrap, environment synchronization and model/solver
+preparation remain pending; Go was not available on the Windows PATH. Earlier
+stock model/solver evidence remains explicitly WSL evidence.
