@@ -1,0 +1,7 @@
+This package adapts the standalone dataclass emitter and tests originally
+implemented in DavidIngraham/OpenSysML at ab22834a649c7341e9461ceecffc28b0efd01b21,
+under the Apache License 2.0. OpenSysML is an Open-MBEE project.
+
+The emitter now lives in a separate namespace, consumes the unmodified stock
+OpenSysML Python client, and restores declaration order using public native
+symbol queries. No OpenSysML package or compiler is replaced or patched.

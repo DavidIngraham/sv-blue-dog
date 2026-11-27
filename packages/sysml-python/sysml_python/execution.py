@@ -7,7 +7,7 @@ from contextvars import ContextVar
 from functools import lru_cache
 from pathlib import Path
 import numpy as np
-from .provenance import digest, project_root
+from .provenance import digest, project_root, runtime_files
 from .backends.native import prepare_kernels, KernelSpec, BatchError
 import threading
 
@@ -69,12 +69,11 @@ def _validate_project(manifest, contract):
     for path, expected in contract['sourceHashes'].items():
         if checked_digest(root / path) != expected:
             raise ValueError(f'Stale SysML source: {path}; prepare the project again')
-    runtime = Path(__file__).parent
-    actual = {p.relative_to(runtime).as_posix() for p in runtime.rglob('*.py')}
-    if actual != set(contract['runtime']['sourceHashes']):
+    actual = runtime_files()
+    if set(actual) != set(contract['runtime']['sourceHashes']):
         raise ValueError('Runtime implementation changed; prepare the project again')
     for path, expected in contract['runtime']['sourceHashes'].items():
-        if checked_digest(runtime / path) != expected:
+        if checked_digest(actual[path]) != expected:
             raise ValueError('Runtime implementation changed; prepare the project again')
     if checked_digest(manifest.parent / '__init__.py') != contract['pythonHash']:
         raise ValueError('Generated Python differs from prepared contract')

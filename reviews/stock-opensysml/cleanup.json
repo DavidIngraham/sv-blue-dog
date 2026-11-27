@@ -1,0 +1,101 @@
+{
+  "date": "2026-11-27T19:41:52.631541+00:00",
+  "caches": [
+    {
+      "path": "/home/david/repos/sv-blue-dog-gorge-challenge/.tools/develop-12863d72c",
+      "bytes": 242310692,
+      "sourceFilesMatched": 159,
+      "generatedMetadataFiles": 6,
+      "unmatched": [],
+      "archiveSha256": "eeed836c06f244c976af7f0f6d754d780c4a0dcf81b321d96078f30933386a07",
+      "archivePrefix": "OpenSysML-12863d72ccbd54a585b405fd10f9c58cbf0f5585/",
+      "tracked": [],
+      "ignored": true,
+      "duplicateBuildFilesMatched": 42,
+      "commitAvailableInExistingCheckout": true,
+      "binaries": {
+        "sysml-mcp": "d909778f12640f04c9fa5cfefa04a3cc2a03f09aa0b0af5e6bf5cfeb3f339843",
+        "sysml": "3dba7f260ec21b8e98abe7d44b961b1fdf448f55aeced3f237b16b177052a646",
+        "sysml-grpc": "41246f1c562f9b53c2902cd4ce596f81a8f32672775ea579a282a7a689d24c16"
+      },
+      "bytesFreed": 242310692,
+      "action": "removed verified generated cache"
+    },
+    {
+      "path": "/home/david/repos/sv-blue-dog-gorge-challenge/.tools/develop-23ca2e2f0",
+      "bytes": 179069210,
+      "sourceFilesMatched": 135,
+      "generatedMetadataFiles": 6,
+      "unmatched": [],
+      "archiveSha256": "9a3bcf85cf42597063682edc497daa43e2b674577981e0c62216bc1a06e08e62",
+      "archivePrefix": "OpenSysML-23ca2e2f0f1fae4da6bc3e1488951cb017ed43e2/",
+      "tracked": [],
+      "ignored": true,
+      "duplicateBuildFilesMatched": 38,
+      "commitAvailableInExistingCheckout": true,
+      "binaries": {
+        "sysml-mcp": "521f5875b433799ca24d98ee312d89f82a61d169c8dd72774ed818c88a11698f",
+        "sysml": "fb255fe9ee4078cc4f6f61e242393ea76ba1b27049acaafbd07d86d9fac57f68",
+        "sysml-grpc": "6794282661a202936d5f7bd1ee26c5bd47b439b4389e9aa6d1e425e1499612b4"
+      },
+      "retainedExternalTarget": "/home/david/repos/sv-blue-dog-editorial/.tools/develop-23ca2e2f0",
+      "bytesFreed": 0,
+      "action": "removed link only; external target untouched"
+    },
+    {
+      "path": "/home/david/repos/sv-blue-dog-gorge-challenge/.tools/develop-89320c47a",
+      "bytes": 242150270,
+      "sourceFilesMatched": 159,
+      "generatedMetadataFiles": 6,
+      "unmatched": [],
+      "archiveSha256": "2b0d9dfa2707a0de8c2fa9c4e6e154f2dfb7ce06b5ebc25afca5911cd4f22a04",
+      "archivePrefix": "OpenSysML-89320c47a503eb2701257c2e2ceb5c8253c3f958/",
+      "tracked": [],
+      "ignored": true,
+      "duplicateBuildFilesMatched": 42,
+      "commitAvailableInExistingCheckout": true,
+      "binaries": {
+        "sysml-mcp": "eaf44c7346011673cfd679ed14fb1c770c1cc933e10a46a8dde464c6ae260845",
+        "sysml": "9437c91bb09029b51105189f83daefa4fb7657333cc3c338687d74dd18fe524e",
+        "sysml-grpc": "63eada0dd4b7ddfde9ad826ade2925b88badb678ae23db9e116ed0ddb8db55d1"
+      },
+      "bytesFreed": 242150270,
+      "action": "removed verified generated cache"
+    },
+    {
+      "path": "/home/david/repos/sv-blue-dog-gorge-challenge/.tools/develop-ab22834a6",
+      "bytes": 242143306,
+      "sourceFilesMatched": 159,
+      "generatedMetadataFiles": 6,
+      "unmatched": [],
+      "archiveSha256": "d0335b7263070b5b8d9d07fa0a778d4a2edb57c1c6c42a1d536fdc96306788e5",
+      "archivePrefix": "OpenSysML-ab22834a649c7341e9461ceecffc28b0efd01b21/",
+      "tracked": [],
+      "ignored": true,
+      "duplicateBuildFilesMatched": 42,
+      "commitAvailableInExistingCheckout": true,
+      "binaries": {
+        "sysml-mcp": "d3b05b5e055faecd09ee56d8bf6f9866f51ae2f00b2b2214b251785cf2801967",
+        "sysml": "3bfee7e65fd009fbda4c9b5e08026ede7a677deb3ae7bba3f0c6aebf2e18237f",
+        "sysml-grpc": "5d11e042330f2a8570c4f68c3aac2b273abbacc0e068578d89de6e4b34e13904"
+      },
+      "bytesFreed": 242143306,
+      "action": "removed verified generated cache"
+    }
+  ],
+  "abandonedStaging": {
+    "path": "/home/david/repos/sv-blue-dog-gorge-challenge/.tools/site-c4z_6r4r",
+    "bytes": 165228,
+    "removed": true
+  },
+  "bytesFreed": 726769496,
+  "retained": [
+    "stock compiler/client cache",
+    "active Python environment",
+    "tool installer",
+    "migration evidence and test logs",
+    "unique migration handoff archive",
+    "all current source changes",
+    "other checkouts including external symlink target"
+  ]
+}

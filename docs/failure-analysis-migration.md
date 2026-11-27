@@ -12,35 +12,30 @@ adds the three library units; Python generation names them explicitly in its
 source configuration. A saved standalone analysis snapshot includes its dependency
 sources. Dependency hashes are included in provenance.
 
-## Two explicit runtime profiles
+## Stock runtime
 
-`tools/failure_analysis/opensysml.json` identifies unmodified upstream v0.13.0 at
-`df402e904b2d227aef4718b908adcf3630241706`. All failure-review tests, tables and tree
-publication use this stock profile. The native LSP supplies authored reference-prefix
+Both `tools/boat_analysis/model/opensysml.json` and the failure-analysis profile
+identify unmodified upstream v0.13.0 at
+`df402e904b2d227aef4718b908adcf3630241706`. Blue Dog's generic Python record
+extension now lives in `packages/opensysml-python-extensions`, independently of
+the upstream client and compiler. The native LSP supplies authored reference-prefix
 facts because semantic `isReference` does not distinguish an ordinary occurrence
 from an explicitly written reference.
 
-The main `tools/boat_analysis/model/opensysml.json` identifies the v0.13.0-based
-compatibility candidate. Generic Python record generation and the broader native
-publication/identity contracts still require that fork. SysPresent additionally
-needs generic browser identities, declaration export, bounded requirement context,
-model release/memory controls, element properties and declaration-prefix facts.
-Removing Failure Analysis does **not** make the complete applications stock-only.
-The connected MCP server is not the acceptance runtime; it reported another revision.
-
-The current compatibility pins are unpublished local review commits. Their
-`localOnly` flag prevents a misleading remote bootstrap. Use the existing compiler
-checkout; no clone, worktree or backup directory is needed:
-
 ```sh
-python3 tools/boat_analysis/model/install.py --source ../opensysml-syspresent-wasm
-python3 tools/boat_analysis/model/install.py --profile failure-analysis --source ../opensysml-syspresent-wasm
+python3 tools/boat_analysis/model/install.py
 uv sync --locked
 uv run python -m tools.boat_analysis.cli prepare
 uv run python -m tools.failure_analysis
-uv run python -m tools.testing
+uv run python -m tools.testing  # bounded local checks; see TESTING.md for full acceptance
 uv run python -m tools.publishing.build
 ```
+
+The [stock migration review](../reviews/stock-opensysml/README.md) records the
+current acceptance and any publication differences. The previous compatibility
+fork acceptance below is historical evidence. SysPresent is outside this change
+and retains its own dependency pins. The connected MCP server is not automatically
+the acceptance runtime; its revision and source scope must match before use.
 
 Node.js 22 and Go 1.27.4 are used for acceptance. `build/failure-analysis-stock`
 contains the actual review receipt, source/binary hashes, three trees and the DFMEA,
@@ -76,13 +71,12 @@ accepted safeguards or engineering conclusions are inferred.
 
 ## Release boundary
 
-No remote push, PR or deployment is part of this migration. Before publication,
-authorize publication of the local compiler and extension-library commits, verify
-their remote archive hashes, remove `localOnly` and rerun acceptance against the
-published pins. Preserve the existing compiler size and browser-memory budgets.
-The dirty editorial and six-demo checkouts are outside this work and remain untouched.
+No remote push, PR or deployment is part of this migration. Blue Dog uses the
+public upstream source archive and local generic extensions; publishing a compiler
+fork is no longer a bootstrap prerequisite. The dirty editorial and six-demo
+checkouts are outside this work and remain untouched.
 
-## Final local acceptance (26 November 2026)
+## Historical compatibility-fork acceptance (26 November 2026)
 
 The final compatibility pin is `ab22834a649c7341e9461ceecffc28b0efd01b21`, with
 extension-library pin `73160493b505fdf22dbe2f8259a1ed4cb154de9b`. The eight model

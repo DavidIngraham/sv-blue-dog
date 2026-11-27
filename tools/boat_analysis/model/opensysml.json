@@ -1,10 +1,16 @@
 {
-  "repository": "DavidIngraham/OpenSysML",
-  "commit": "ab22834a649c7341e9461ceecffc28b0efd01b21",
-  "tree": "1d93f2c19c4d97d9fd60912456d0c87969fb9e77",
-  "sourceSha256": "d0335b7263070b5b8d9d07fa0a778d4a2edb57c1c6c42a1d536fdc96306788e5",
+  "repository": "Open-MBEE/OpenSysML",
+  "commit": "df402e904b2d227aef4718b908adcf3630241706",
+  "tree": "a8af9a1fd5ad99c6a3ebe9b8d4700510b5ada30c",
+  "sourceSha256": "ae83a234a2faf00b24254af2926685d915012b7d827cbb75d89b95c8dbf81fbf",
   "upstreamCommit": "df402e904b2d227aef4718b908adcf3630241706",
   "goVersion": "1.27.4",
-  "sourceArchiveKind": "git-archive",
-  "localOnly": true
+  "version": "v0.13.0",
+  "cacheDirectory": "stock-v0.13.0-df402e904",
+  "commands": [
+    "sysml",
+    "sysml-grpc",
+    "sysml-lsp",
+    "sysml-mcp"
+  ]
 }

@@ -13,7 +13,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[3]
 PIN = json.loads(Path(__file__).with_name("opensysml.json").read_text())
 REVISION = PIN["commit"]
-RELEASE = "develop-" + REVISION[:9]
+RELEASE = PIN["version"]
 SOURCE_SHA256 = PIN["sourceSha256"]
 COMMANDS = ("sysml", "sysml-grpc", "sysml-mcp")
 
@@ -40,7 +40,7 @@ def main(source_checkout=None, profile=None):
         raise SystemExit("This unpublished review candidate requires --source with the existing compiler checkout")
     go = shutil.which("go")
     if not go:
-        raise SystemExit("Install Go 1.27.4 or later to build the pinned OpenSysML development revision.")
+        raise SystemExit("Install Go 1.27.4 to build the pinned OpenSysML release.")
     destination = binary_path(profile=profile).parent
     destination.mkdir(parents=True, exist_ok=True)
     archive_path = destination / "source.zip"

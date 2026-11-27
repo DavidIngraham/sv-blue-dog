@@ -526,7 +526,7 @@ wheels = [
 
 [[package]]
 name = "opensysml"
-source = { directory = ".tools/develop-ab22834a6/source/client/python" }
+source = { directory = ".tools/stock-v0.13.0-df402e904/source/client/python" }
 dependencies = [
     { name = "grpcio" },
     { name = "protobuf" },
@@ -552,6 +552,17 @@ requires-dist = [
     { name = "types-psutil", marker = "extra == 'dev'", specifier = ">=5.9.0" },
 ]
 provides-extras = ["fmi", "dev"]
+
+[[package]]
+name = "opensysml-python-extensions"
+version = "0.1.0"
+source = { editable = "packages/opensysml-python-extensions" }
+dependencies = [
+    { name = "opensysml" },
+]
+
+[package.metadata]
+requires-dist = [{ name = "opensysml", specifier = "==0.13.0" }]
 
 [[package]]
 name = "packaging"
@@ -1040,9 +1051,10 @@ version = "0.1.0"
 source = { virtual = "." }
 dependencies = [
     { name = "opensysml" },
+    { name = "opensysml-python-extensions" },
     { name = "pydantic" },
     { name = "pyyaml" },
-    { name = "sysml-python-runtime" },
+    { name = "sysml-python-runtime", extra = ["opensysml"] },
 ]
 
 [package.dev-dependencies]
@@ -1058,10 +1070,11 @@ dev = [
 
 [package.metadata]
 requires-dist = [
-    { name = "opensysml", directory = ".tools/develop-ab22834a6/source/client/python" },
+    { name = "opensysml", directory = ".tools/stock-v0.13.0-df402e904/source/client/python" },
+    { name = "opensysml-python-extensions", editable = "packages/opensysml-python-extensions" },
     { name = "pydantic", specifier = ">=2.14,<3" },
     { name = "pyyaml", specifier = ">=6.0.2,<7" },
-    { name = "sysml-python-runtime", editable = "packages/sysml-python" },
+    { name = "sysml-python-runtime", extras = ["opensysml"], editable = "packages/sysml-python" },
 ]
 
 [package.metadata.requires-dev]
@@ -1086,13 +1099,20 @@ dependencies = [
     { name = "numpy" },
 ]
 
+[package.optional-dependencies]
+opensysml = [
+    { name = "opensysml-python-extensions" },
+]
+
 [package.metadata]
 requires-dist = [
     { name = "filelock", specifier = ">=3.16,<4" },
     { name = "meson", specifier = ">=1.7,<2" },
     { name = "ninja", specifier = ">=1.11" },
     { name = "numpy", specifier = ">=2,<3" },
+    { name = "opensysml-python-extensions", marker = "extra == 'opensysml'", specifier = ">=0.1,<0.2" },
 ]
+provides-extras = ["opensysml"]
 
 [[package]]
 name = "trimesh"

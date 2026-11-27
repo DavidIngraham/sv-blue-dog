@@ -1,5 +1,6 @@
 """Shared native SysML runner; pytest retains each case in its test directory."""
 import json
+import os
 import subprocess
 
 import pytest
@@ -28,6 +29,9 @@ def run_model(tmp_path):
 
 @pytest.fixture(scope="session")
 def rendered_site(tmp_path_factory):
+    if run := os.environ.get("BLUEDOG_TEST_RUN"):
+        from tools.test_artifacts import shared_site
+        return shared_site(run)
     from tools.publishing.build import build
     from tools.boat_analysis.model.runtime import ROOT
     output = tmp_path_factory.mktemp("published-site")

@@ -205,7 +205,7 @@ The historical response-envelope entry points are:
 - `RelativeSpeed` and `RangeForResponse`: velocity and distance calculations.
 
 ```sh
-.tools/develop-23ca2e2f0/sysml models -analysis BlueDog::Analyses::EncounterEnvelope::Summary -json
+.tools/stock-v0.13.0-df402e904/sysml models -analysis BlueDog::Analyses::EncounterEnvelope::Summary -json
 ```
 
 The experiment's parameterized result uses `retainedRequirementM`,

@@ -19,32 +19,37 @@ The [running OOSEM maturity assessment](docs/current-assessment.md) connects eac
 ## Work locally
 
 ```sh
-python tools/boat_analysis/model/install.py --source ../opensysml-syspresent-wasm
-python tools/boat_analysis/model/install.py --profile failure-analysis --source ../opensysml-syspresent-wasm
+python tools/boat_analysis/model/install.py
 uv sync --locked
 uv run python -m tools.boat_analysis.cli validate
 uv run python -m tools.boat_analysis.cli prepare
 uv run python -m tools.publishing.build
-uv run python -m tools.testing
+uv run python -m tools.testing  # bounded fast checks
 ```
 
-Python uses the package-free uv project. The Python client, CLI, service and MCP
-server share local review revision `ab22834a649c7341e9461ceecffc28b0efd01b21`,
-based on official v0.13.0 `df402e904b2d227aef4718b908adcf3630241706`.
-Generic Python generation and publication contracts still require the compatibility
-fork. Failure Analysis 0.1.0 is an explicit package under `libraries/failure-analysis`;
-its reviews and reports execute on unmodified stock v0.13.0, while the companion
-extracts, validates and renders fault trees. See the
-[migration evidence and remaining fork dependencies](docs/failure-analysis-migration.md).
+See [testing workflow](TESTING.md) for focused checks and explicit full acceptance.
 
-The complete pin, Git tree, archive checksum and toolchain are recorded in
-`tools/boat_analysis/model/opensysml.json`. These unpublished local pins require
-`--source` with the existing compiler checkout. Install before `uv sync`; builds
-use Go 1.27.4, the companion uses Node.js 22, and numerical preparation requires
-a GNU-compatible C compiler. The installer verifies the selected Git tree and
-builds matching executables and Python sources. No remote publication is implied.
+Python uses the package-free uv project. The Python client, CLI, service, LSP and
+MCP server use unmodified upstream **OpenSysML v0.13.0**, commit
+`df402e904b2d227aef4718b908adcf3630241706`. The generic
+[Python extension](packages/opensysml-python-extensions/README.md) lives in this
+repository and generates standalone records through the stock client's public
+APIs. It neither replaces nor patches OpenSysML. The numerical adapter remains
+in `packages/sysml-python`.
 
-For an agent host, the matching executable is `.tools/develop-ab22834a6/sysml-mcp`
+Failure Analysis 0.1.0 is an explicit package under `libraries/failure-analysis`;
+its companion extracts, validates and renders fault trees. All profiles now use
+the same stock runtime. See [migration details](docs/failure-analysis-migration.md).
+
+The complete upstream pin, Git tree, archive checksum and toolchain are recorded
+in `tools/boat_analysis/model/opensysml.json`. Install before `uv sync`; the
+installer downloads and verifies the upstream source archive and builds matching
+executables and Python sources. No fork checkout is required. Builds use Go
+1.27.4, rendering uses Node.js 22, and numerical preparation requires a
+GNU-compatible C compiler. An optional `--source` accepts an existing checkout
+containing the exact upstream revision.
+
+For an agent host, the matching executable is `.tools/stock-v0.13.0-df402e904/sysml-mcp`
 (Windows: `sysml-mcp.exe`). Source requests must include the project's model inputs
 and the three explicit library units. Verify the server revision and source scope
 before relying on its results; the connected server used in this session was not

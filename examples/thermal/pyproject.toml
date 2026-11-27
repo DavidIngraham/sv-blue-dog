@@ -2,12 +2,14 @@
 name = "sysml-thermal-example"
 version = "0.1.0"
 requires-python = ">=3.12"
-dependencies = ["sysml-python-runtime"]
+dependencies = ["sysml-python-runtime[opensysml]", "opensysml", "opensysml-python-extensions"]
 
 [tool.uv]
 package = false
 
 [tool.uv.sources]
+opensysml = { path = "../../.tools/stock-v0.13.0-df402e904/source/client/python" }
+opensysml-python-extensions = { path = "../../packages/opensysml-python-extensions", editable = true }
 sysml-python-runtime = { path = "../../packages/sysml-python", editable = true }
 
 [tool.sysml_python]

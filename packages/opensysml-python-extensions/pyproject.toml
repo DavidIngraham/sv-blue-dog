@@ -1,0 +1,19 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "opensysml-python-extensions"
+version = "0.1.0"
+description = "Generic standalone record generation for the stock OpenSysML Python client"
+requires-python = ">=3.12"
+dependencies = ["opensysml==0.13.0"]
+license = "Apache-2.0"
+license-files = ["LICENSE", "NOTICE"]
+readme = "README.md"
+
+[project.scripts]
+opensysml-generate-records = "opensysml_extensions.__main__:main"
+
+[tool.setuptools.packages.find]
+include = ["opensysml_extensions*"]

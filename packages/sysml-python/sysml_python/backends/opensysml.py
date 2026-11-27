@@ -71,9 +71,9 @@ class OpenSysML:
         return result.stdout
 
     def record_source(self, definitions):
-        from opensysml.generate import generate_source
+        from opensysml_extensions import generate_source
         return generate_source(self.model, [p.read_text(encoding='utf-8') for p in self.sources],
-                               format='dataclass', selected=sorted(definitions))
+                               selected=sorted(definitions))
 
     def real_shape(self, feature):
         symbol = self.model.get(id=feature.id)

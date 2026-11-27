@@ -21,7 +21,9 @@ relationships. One service/model snapshot is shared through preparation and
 closed on success or failure. Normal discovery does not export or index the
 whole model; the parameter-default compiler workaround below still uses an
 API-JSON projection. The compiled scalar and NumPy batch execution path is
-unchanged. Standalone dataclass generation still uses the pinned fork feature.
+unchanged. Standalone dataclass generation uses the generic local
+`opensysml-python-extensions` package with stock OpenSysML 0.13.0. Install the
+`opensysml` extra plus that local package or wheel for this backend.
 
 ## Supported models
 

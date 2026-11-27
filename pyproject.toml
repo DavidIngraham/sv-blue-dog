@@ -5,7 +5,8 @@ description = "SysML v2 model validation and documentation generation for SV Blu
 requires-python = ">=3.12,<3.14"
 dependencies = [
     "opensysml",
-    "sysml-python-runtime",
+    "opensysml-python-extensions",
+    "sysml-python-runtime[opensysml]",
     "pydantic>=2.14,<3",
     "PyYAML>=6.0.2,<7",
 ]
@@ -53,7 +54,8 @@ parameters = "BlueDog::Analyses::Sizing::Inputs.parameterValues"
 materials = "BlueDog::Analyses::Sizing::Inputs.materialValues"
 
 [tool.uv.sources]
-opensysml = { path = ".tools/develop-ab22834a6/source/client/python" }
+opensysml = { path = ".tools/stock-v0.13.0-df402e904/source/client/python" }
+opensysml-python-extensions = { path = "packages/opensysml-python-extensions", editable = true }
 sysml-python-runtime = { path = "packages/sysml-python", editable = true }
 
 [tool.sysml_python.exports.structure]

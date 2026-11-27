@@ -20,9 +20,9 @@ package BlueDogAudit {
     calc def Derivations :> Query {
         Project(source = WhereMetadata(source = GoverningElements(), 'metadata' = "RequirementDerivation::DerivationMetadata"), columns = (
             Column(name = "Original", cell = { in row : KerML::Kernel::Connector;
-                WhereMetadata(source = row.connectorEnd, 'metadata' = "RequirementDerivation::OriginalRequirementMetadata")->ControlFunctions::collect { in e : KerML::Core::Feature; e.ownedReferenceSubsetting.referencedFeature } }),
+                WhereMetadata(source = row.ownedEndFeature, 'metadata' = "RequirementDerivation::OriginalRequirementMetadata")->ControlFunctions::collect { in e : KerML::Core::Feature; e.ownedReferenceSubsetting.referencedFeature } }),
             Column(name = "Derived", cell = { in row : KerML::Kernel::Connector;
-                WhereMetadata(source = row.connectorEnd, 'metadata' = "RequirementDerivation::DerivedRequirementMetadata")->ControlFunctions::collect { in e : KerML::Core::Feature; e.ownedReferenceSubsetting.referencedFeature } }),
+                WhereMetadata(source = row.ownedEndFeature, 'metadata' = "RequirementDerivation::DerivedRequirementMetadata")->ControlFunctions::collect { in e : KerML::Core::Feature; e.ownedReferenceSubsetting.referencedFeature } }),
             Column(name = "Rationale", path = "rationale.text")))
     }
     calc def Dependencies :> Query {

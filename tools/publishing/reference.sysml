@@ -32,13 +32,14 @@ package BlueDogDocuments {
         attribute redefines title = "Deferred mission requirements";
         part entries : Table { calc rows : DeferredRequirements; }
     }
+    // Metadata belongs to authored end features, not resolved connector endpoints.
     calc def Derivations :> Query {
         Project(source = WhereType(source = ModelElements(), type = "ConnectionUsage"),
             columns = (
             Column(name = "Original", cell = { in row : KerML::Kernel::Connector;
-            WhereMetadata(source = row.connectorEnd, 'metadata' = "RequirementDerivation::OriginalRequirementMetadata")->ControlFunctions::collect { in e : KerML::Core::Feature; e.ownedReferenceSubsetting.referencedFeature } }),
+            WhereMetadata(source = row.ownedEndFeature, 'metadata' = "RequirementDerivation::OriginalRequirementMetadata")->ControlFunctions::collect { in e : KerML::Core::Feature; e.ownedReferenceSubsetting.referencedFeature } }),
             Column(name = "Derived", cell = { in row : KerML::Kernel::Connector;
-            WhereMetadata(source = row.connectorEnd, 'metadata' = "RequirementDerivation::DerivedRequirementMetadata")->ControlFunctions::collect { in e : KerML::Core::Feature; e.ownedReferenceSubsetting.referencedFeature } }),
+            WhereMetadata(source = row.ownedEndFeature, 'metadata' = "RequirementDerivation::DerivedRequirementMetadata")->ControlFunctions::collect { in e : KerML::Core::Feature; e.ownedReferenceSubsetting.referencedFeature } }),
             Column(name = "Status", path = "workStatus.status"), Column(name = "Rationale", path = "rationale.text")))
     }
     calc def UseCaseLinks :> Query {

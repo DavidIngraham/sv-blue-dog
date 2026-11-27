@@ -5,8 +5,9 @@ import pytest
 from sysml_python.backends.native import BatchError, KernelSpec, NativeKernel, prepare_kernels
 
 
-@pytest.fixture
-def kernel(tmp_path):
+@pytest.fixture(scope="module")
+def kernel(tmp_path_factory):
+    tmp_path = tmp_path_factory.mktemp("immutable-native-kernel")
     # Deliberately reuse static output memory: detects missing per-row copies.
     source = tmp_path / 'fixture.c'
     source.write_text('''#include <stdint.h>
@@ -91,8 +92,10 @@ def test_nonfinite_output_is_never_accepted(kernel):
     np.testing.assert_array_equal(result.values[1], [2, 5])
 
 
-def test_source_change_invalidates_compiled_cache(kernel):
-    source = kernel.spec.source
+def test_source_change_invalidates_compiled_cache(kernel, tmp_path):
+    source = tmp_path / kernel.spec.source.name
+    source.write_bytes(kernel.spec.source.read_bytes())
+    kernel = NativeKernel(KernelSpec(source, kernel.spec.arguments, kernel.spec.output_size))
     source.write_text(source.read_text(encoding='utf-8').replace('input.data[0] * scale', 'input.data[0] * scale * 2'), encoding='utf-8')
     updated = NativeKernel(kernel.spec)
     assert updated.lib is not kernel.lib

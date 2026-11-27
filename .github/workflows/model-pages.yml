@@ -35,7 +35,6 @@ jobs:
         uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830 # v4
         with:
           path: |
-            .tools/develop-*
             .tools/stock-v0.13.0-*
           key: opensysml-v1-${{ runner.os }}-${{ runner.arch }}-go1.27.4-${{ hashFiles('tools/boat_analysis/model/install.py', 'tools/boat_analysis/model/opensysml.json', 'tools/failure_analysis/opensysml.json') }}
       - uses: actions/setup-go@40f1582b2485089dde7abd97c1529aa768e1baff # v5
@@ -44,8 +43,6 @@ jobs:
           go-version: '1.27.4'
           cache: false
       - run: python3 tools/boat_analysis/model/install.py
-        if: steps.opensysml-cache.outputs.cache-hit != 'true'
-      - run: python3 tools/boat_analysis/model/install.py --profile failure-analysis
         if: steps.opensysml-cache.outputs.cache-hit != 'true'
       - uses: actions/setup-node@v4
         with:
@@ -69,19 +66,20 @@ jobs:
       - run: uv run python -m tools.boat_analysis.cli prepare
       - run: uv run python -m tools.boat_analysis.cli evidence-check
       - name: Check reusable SysML Python interface
-        run: uv run pytest packages/sysml-python/tests -q
+        run: uv run pytest packages/sysml-python/tests packages/opensysml-python-extensions/tests -q
       - name: Verify installed runtime with an independent project
         run: |
           uv build packages/sysml-python --wheel --out-dir .tools/runtime-dist
+          uv build packages/opensysml-python-extensions --wheel --out-dir .tools/runtime-dist
           template_dir=$(mktemp -d)
           cp examples/thermal/pyproject.toml "$template_dir/"
           cp -R examples/thermal/models examples/thermal/tests "$template_dir/"
           uv venv "$template_dir/.venv" --python 3.12
-          uv pip install --python "$template_dir/.venv/bin/python" .tools/runtime-dist/*.whl 'pytest>=9,<10'
+          uv pip install --python "$template_dir/.venv/bin/python" .tools/runtime-dist/*.whl .tools/stock-v0.13.0-df402e904/source/client/python 'pytest>=9,<10'
           cd "$template_dir"
           .venv/bin/python -m pytest -q
       - name: Run regression modules with isolated native services
-        run: uv run python -m tools.testing
+        run: uv run python -m tools.testing --suite acceptance --keep-going
       - name: Upload test timings
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4

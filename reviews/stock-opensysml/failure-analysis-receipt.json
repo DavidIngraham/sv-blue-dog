@@ -1,0 +1,379 @@
+{
+  "schemaVersion": 1,
+  "runtime": {
+    "repository": "Open-MBEE/OpenSysML",
+    "commit": "df402e904b2d227aef4718b908adcf3630241706",
+    "tree": "a8af9a1fd5ad99c6a3ebe9b8d4700510b5ada30c",
+    "sourceSha256": "ae83a234a2faf00b24254af2926685d915012b7d827cbb75d89b95c8dbf81fbf",
+    "upstreamCommit": "df402e904b2d227aef4718b908adcf3630241706",
+    "goVersion": "1.27.4",
+    "version": "v0.13.0",
+    "cacheDirectory": "stock-v0.13.0-df402e904",
+    "commands": [
+      "sysml",
+      "sysml-grpc",
+      "sysml-lsp",
+      "sysml-mcp"
+    ]
+  },
+  "binarySha256": "82b98b1824e31eb6886c5786a23961eefb1f62873d4e3933b311660e9a61d362",
+  "binaryHashes": {
+    "sysml": "82b98b1824e31eb6886c5786a23961eefb1f62873d4e3933b311660e9a61d362",
+    "sysml-grpc": "d04c1882ec3abf6665a9e438494ebe1b3c890ab86e208ad1b67bfb605ae303d9",
+    "sysml-lsp": "810a8209c4af0f017456c9376b0cbb640810780146cc5f13a426c4bc940d0bd5",
+    "sysml-mcp": "ec1cd79c7a2edfb3d62ec9a25db22cf49754e423eeee4b977678d984967d868c"
+  },
+  "renderedFileHashes": {
+    "System.md": "ce3bb0ae4f62386bd501d6dfef694fbedee0b91a6e3dc1d01bf84e08e6d3383e",
+    "Primary.md": "f63f253c9ffeac0e762b0463a71640e1789f94dc61b5e681c76d591067b02006",
+    "Scanner.md": "df2a7b1d7b6d77c1e4b20350a623fc2ba149fdd3eed16f7c51d3b044216478c8",
+    "DFMEA.md": "d5c1a265d63afb7a9b84540821e10c8a43834541d3ec4e382eb8529e0d2f0e36",
+    "functional.md": "cc610521a1af2674328a2cbd70ba0cdab7f0b010e9dacd879b7c0d3e4feca3d4",
+    "concepts.md": "52049834766aa9b60fe144b0ee7401b1a88c03c1c1642daa097c5321d2431d01"
+  },
+  "sourceHashes": {
+    "models/blue-dog.sysml": "9b4edf033775f6548658dc10fe263fcdc3e80f9c6e66cc36b16ebf6e98d4ba47",
+    "models/gorge-challenge.sysml": "abd0ad9d39cb5b334170c7239862d1e770b521831e56b9f4fa3453c584c54fe9",
+    "models/libraries/analysis.sysml": "98065dc7f0298faffb538558fc960f030787a611632b0650b3706d1e748a37ff",
+    "models/libraries/decision-records.sysml": "93102a19a7e9c69cd35544bf7f4815657164803fd1bbe9af6d6689ad613f52f3",
+    "models/libraries/energy/budget.sysml": "6b2f8c827db736130e1f343652d7d45695a4c4b18d5b4e7ac07f3d7a444ca365",
+    "models/libraries/marine/design.sysml": "e39ba68e330e539167b298338b5bb20a98c3edb049d9a405a06df307640ef057",
+    "models/libraries/navigation/inland-obligations.sysml": "8954be8c0904583cb977609428ed23734c59cd05aacf57ee82a8669c8e39da16",
+    "models/libraries/navigation/inland-pair.sysml": "e0bb4518cbc1063a31ae63b5f8d3dbca4c06eb864c7a745199c45e47231de326",
+    "tools/publishing/reference.sysml": "4c07a8c08cd1b166b703c37d05849f9061abbc05811675e91e574ca539dcfa0d",
+    "libraries/failure-analysis/FailureAnalysis.sysml": "0de74977bb67b9493f900ce8a3e37235c46490425351052d4d3ef6dfe55dc6bb",
+    "libraries/failure-analysis/FailureViews.sysml": "bf8d5272af74571782402cb33045efdc88ccbdc31b65d94c9001bc75d2820308",
+    "libraries/failure-analysis/ReviewRows.sysml": "0486366512ebd6c0e2395c876c7e36e4a235d7336ffbed8c9fcb46abf1809740"
+  },
+  "companionHashes": {
+    "tools/failure_analysis/__init__.py": "85b72746c4c4a1af1b4a38c6f730637774e4be2899ca85abb046601470613230",
+    "tools/failure_analysis/__main__.py": "02e61d403f83304a0fa17c5e46bb30f0615cd2e2cbf466be81bd94188ee631a8",
+    "tools/failure_analysis/cli.py": "2bee7b43ed088bebf55d2cff3eaff6d3e2dae1b5b27e97e62e7b882da9afb7f8",
+    "tools/failure_analysis/graph.mjs": "b11cdf3bdaf0b38bd6a5b1f61db45fa3f13d91bd6e6a78a611500583d6f22cf8",
+    "tools/failure_analysis/graph.py": "f6c3cf6eb303070563358c15e196e93f25da4b2ea8500d917d20b12faeb3cc47",
+    "tools/failure_analysis/library.py": "1901324e7bb0ff52bd39c387510764f032662d8086ed659363b1a048bfccd5d8",
+    "tools/failure_analysis/runner.mjs": "252361b59c4fa774ea3b6ffa06c2c12fdb51570933086cc101b7d34cc5046123",
+    "tools/failure_analysis/runtime.py": "53b597395b3e8263cadab5edf264424d52f1ce9ffc915426b78e2749f0969f4e",
+    "tools/failure_analysis/syntax.py": "5a99b39a3dbe0ce154f42525319e78bfefa0be460fff960786b3b2b4ec7d7c85"
+  },
+  "modelHash": "4a9d1d5d93ca243993953d6adc4d91c6eb64dd4e929f79d3548cd0e4ab8678cf",
+  "reviews": {
+    "BlueDog::Analyses::Safety::DFMEA::starter": {
+      "modeCount": 15,
+      "safetyCriticalCount": 13,
+      "unresolvedCriticalCount": 13,
+      "openActionCount": 15,
+      "reviewReady": false
+    },
+    "BlueDog::Analyses::Safety::AvoidanceFailures::functional": {
+      "modeCount": 17,
+      "safetyCriticalCount": 17,
+      "unresolvedCriticalCount": 17,
+      "openActionCount": 17,
+      "reviewReady": false
+    },
+    "BlueDog::Analyses::Safety::AvoidanceFailures::concepts": {
+      "modeCount": 15,
+      "safetyCriticalCount": 15,
+      "unresolvedCriticalCount": 15,
+      "openActionCount": 15,
+      "reviewReady": false
+    }
+  },
+  "drawings": {
+    "System": {
+      "view": "BlueDogFailureViews::SystemTreeView",
+      "semanticId": "BlueDogFailureViews__SystemTreeView",
+      "kind": "fault-tree",
+      "nodes": [
+        {
+          "id": "BlueDog__Analyses__Safety__AvoidanceFailures__Exposure__encounterDemand",
+          "semanticId": "BlueDog__Analyses__Safety__AvoidanceFailures__Exposure__encounterDemand",
+          "name": "BlueDog::Analyses::Safety::AvoidanceFailures::Exposure::encounterDemand",
+          "kind": "event",
+          "text": "encounterDemand",
+          "detail": ""
+        },
+        {
+          "id": "BlueDog__Analyses__Safety__AvoidanceFailures__Exposure__OR_5fprimaryUnavailable",
+          "semanticId": "BlueDog__Analyses__Safety__AvoidanceFailures__Exposure__OR_5fprimaryUnavailable",
+          "name": "BlueDog::Analyses::Safety::AvoidanceFailures::Exposure::OR_primaryUnavailable",
+          "kind": "OR",
+          "text": "Primary response unavailable",
+          "detail": "partial: one or more gate inputs are outside this view"
+        },
+        {
+          "id": "BlueDog__Analyses__Safety__AvoidanceFailures__Exposure__OR_5frecoveryUnavailable",
+          "semanticId": "BlueDog__Analyses__Safety__AvoidanceFailures__Exposure__OR_5frecoveryUnavailable",
+          "name": "BlueDog::Analyses::Safety::AvoidanceFailures::Exposure::OR_recoveryUnavailable",
+          "kind": "OR",
+          "text": "Recovery response unavailable",
+          "detail": "partial: one or more gate inputs are outside this view"
+        },
+        {
+          "id": "BlueDog__Analyses__Safety__AvoidanceFailures__Exposure__AND_5fsafeSeparationUnsupported",
+          "semanticId": "BlueDog__Analyses__Safety__AvoidanceFailures__Exposure__AND_5fsafeSeparationUnsupported",
+          "name": "BlueDog::Analyses::Safety::AvoidanceFailures::Exposure::AND_safeSeparationUnsupported",
+          "kind": "AND",
+          "text": "Safe separation unsupported",
+          "detail": ""
+        },
+        {
+          "id": "BlueDog__Analyses__Safety__AvoidanceFailures__Exposure__sharedPowerLoss",
+          "semanticId": "BlueDog__Analyses__Safety__AvoidanceFailures__Exposure__sharedPowerLoss",
+          "name": "BlueDog::Analyses::Safety::AvoidanceFailures::Exposure::sharedPowerLoss",
+          "kind": "event",
+          "text": "sharedPowerLoss",
+          "detail": ""
+        },
+        {
+          "id": "BlueDog__Analyses__Safety__AvoidanceFailures__Exposure__sharedComputeLoss",
+          "semanticId": "BlueDog__Analyses__Safety__AvoidanceFailures__Exposure__sharedComputeLoss",
+          "name": "BlueDog::Analyses::Safety::AvoidanceFailures::Exposure::sharedComputeLoss",
+          "kind": "event",
+          "text": "sharedComputeLoss",
+          "detail": ""
+        }
+      ],
+      "edges": [
+        {
+          "id": "BlueDog__Analyses__Safety__AvoidanceFailures__Exposure__AND_5fsafeSeparationUnsupported_5f0",
+          "semanticId": "BlueDog__Analyses__Safety__AvoidanceFailures__Exposure__AND_5fsafeSeparationUnsupported_5f0",
+          "from": "BlueDog__Analyses__Safety__AvoidanceFailures__Exposure__encounterDemand",
+          "to": "BlueDog__Analyses__Safety__AvoidanceFailures__Exposure__AND_5fsafeSeparationUnsupported",
+          "kind": "connection"
+        },
+        {
+          "id": "BlueDog__Analyses__Safety__AvoidanceFailures__Exposure__AND_5fsafeSeparationUnsupported_5f1",
+          "semanticId": "BlueDog__Analyses__Safety__AvoidanceFailures__Exposure__AND_5fsafeSeparationUnsupported_5f1",
+          "from": "BlueDog__Analyses__Safety__AvoidanceFailures__Exposure__OR_5fprimaryUnavailable",
+          "to": "BlueDog__Analyses__Safety__AvoidanceFailures__Exposure__AND_5fsafeSeparationUnsupported",
+          "kind": "connection"
+        },
+        {
+          "id": "BlueDog__Analyses__Safety__AvoidanceFailures__Exposure__AND_5fsafeSeparationUnsupported_5f2",
+          "semanticId": "BlueDog__Analyses__Safety__AvoidanceFailures__Exposure__AND_5fsafeSeparationUnsupported_5f2",
+          "from": "BlueDog__Analyses__Safety__AvoidanceFailures__Exposure__OR_5frecoveryUnavailable",
+          "to": "BlueDog__Analyses__Safety__AvoidanceFailures__Exposure__AND_5fsafeSeparationUnsupported",
+          "kind": "connection"
+        },
+        {
+          "id": "BlueDog__Analyses__Safety__AvoidanceFailures__Exposure__OR_5fprimaryUnavailable_5f4",
+          "semanticId": "BlueDog__Analyses__Safety__AvoidanceFailures__Exposure__OR_5fprimaryUnavailable_5f4",
+          "from": "BlueDog__Analyses__Safety__AvoidanceFailures__Exposure__sharedPowerLoss",
+          "to": "BlueDog__Analyses__Safety__AvoidanceFailures__Exposure__OR_5fprimaryUnavailable",
+          "kind": "connection"
+        },
+        {
+          "id": "BlueDog__Analyses__Safety__AvoidanceFailures__Exposure__OR_5fprimaryUnavailable_5f5",
+          "semanticId": "BlueDog__Analyses__Safety__AvoidanceFailures__Exposure__OR_5fprimaryUnavailable_5f5",
+          "from": "BlueDog__Analyses__Safety__AvoidanceFailures__Exposure__sharedComputeLoss",
+          "to": "BlueDog__Analyses__Safety__AvoidanceFailures__Exposure__OR_5fprimaryUnavailable",
+          "kind": "connection"
+        },
+        {
+          "id": "BlueDog__Analyses__Safety__AvoidanceFailures__Exposure__OR_5frecoveryUnavailable_5f4",
+          "semanticId": "BlueDog__Analyses__Safety__AvoidanceFailures__Exposure__OR_5frecoveryUnavailable_5f4",
+          "from": "BlueDog__Analyses__Safety__AvoidanceFailures__Exposure__sharedPowerLoss",
+          "to": "BlueDog__Analyses__Safety__AvoidanceFailures__Exposure__OR_5frecoveryUnavailable",
+          "kind": "connection"
+        },
+        {
+          "id": "BlueDog__Analyses__Safety__AvoidanceFailures__Exposure__OR_5frecoveryUnavailable_5f5",
+          "semanticId": "BlueDog__Analyses__Safety__AvoidanceFailures__Exposure__OR_5frecoveryUnavailable_5f5",
+          "from": "BlueDog__Analyses__Safety__AvoidanceFailures__Exposure__sharedComputeLoss",
+          "to": "BlueDog__Analyses__Safety__AvoidanceFailures__Exposure__OR_5frecoveryUnavailable",
+          "kind": "connection"
+        }
+      ],
+      "notices": [
+        "BlueDog::Analyses::Safety::AvoidanceFailures::Exposure::OR_primaryUnavailable: partial: one or more gate inputs are outside this view",
+        "BlueDog::Analyses::Safety::AvoidanceFailures::Exposure::OR_recoveryUnavailable: partial: one or more gate inputs are outside this view"
+      ]
+    },
+    "Primary": {
+      "view": "BlueDogFailureViews::PrimaryTreeView",
+      "semanticId": "BlueDogFailureViews__PrimaryTreeView",
+      "kind": "fault-tree",
+      "nodes": [
+        {
+          "id": "BlueDog__Analyses__Safety__AvoidanceFailures__Exposure__OR_5fobservationUnavailable",
+          "semanticId": "BlueDog__Analyses__Safety__AvoidanceFailures__Exposure__OR_5fobservationUnavailable",
+          "name": "BlueDog::Analyses::Safety::AvoidanceFailures::Exposure::OR_observationUnavailable",
+          "kind": "OR",
+          "text": "Observation unavailable",
+          "detail": "partial: one or more gate inputs are outside this view"
+        },
+        {
+          "id": "BlueDog__Analyses__Safety__AvoidanceFailures__Exposure__OR_5fassessmentWrong",
+          "semanticId": "BlueDog__Analyses__Safety__AvoidanceFailures__Exposure__OR_5fassessmentWrong",
+          "name": "BlueDog::Analyses::Safety::AvoidanceFailures::Exposure::OR_assessmentWrong",
+          "kind": "OR",
+          "text": "Assessment wrong",
+          "detail": "partial: one or more gate inputs are outside this view"
+        },
+        {
+          "id": "BlueDog__Analyses__Safety__AvoidanceFailures__Exposure__OR_5fcommandUnsafe",
+          "semanticId": "BlueDog__Analyses__Safety__AvoidanceFailures__Exposure__OR_5fcommandUnsafe",
+          "name": "BlueDog::Analyses::Safety::AvoidanceFailures::Exposure::OR_commandUnsafe",
+          "kind": "OR",
+          "text": "Command unsafe",
+          "detail": "partial: one or more gate inputs are outside this view"
+        },
+        {
+          "id": "BlueDog__Analyses__Safety__AvoidanceFailures__Exposure__OR_5fmaneuverUnavailable",
+          "semanticId": "BlueDog__Analyses__Safety__AvoidanceFailures__Exposure__OR_5fmaneuverUnavailable",
+          "name": "BlueDog::Analyses::Safety::AvoidanceFailures::Exposure::OR_maneuverUnavailable",
+          "kind": "OR",
+          "text": "Maneuver unavailable",
+          "detail": "partial: one or more gate inputs are outside this view"
+        },
+        {
+          "id": "BlueDog__Analyses__Safety__AvoidanceFailures__Exposure__OR_5fprimaryUnavailable",
+          "semanticId": "BlueDog__Analyses__Safety__AvoidanceFailures__Exposure__OR_5fprimaryUnavailable",
+          "name": "BlueDog::Analyses::Safety::AvoidanceFailures::Exposure::OR_primaryUnavailable",
+          "kind": "OR",
+          "text": "Primary response unavailable",
+          "detail": "partial: one or more gate inputs are outside this view"
+        }
+      ],
+      "edges": [
+        {
+          "id": "BlueDog__Analyses__Safety__AvoidanceFailures__Exposure__OR_5fprimaryUnavailable_5f0",
+          "semanticId": "BlueDog__Analyses__Safety__AvoidanceFailures__Exposure__OR_5fprimaryUnavailable_5f0",
+          "from": "BlueDog__Analyses__Safety__AvoidanceFailures__Exposure__OR_5fobservationUnavailable",
+          "to": "BlueDog__Analyses__Safety__AvoidanceFailures__Exposure__OR_5fprimaryUnavailable",
+          "kind": "connection"
+        },
+        {
+          "id": "BlueDog__Analyses__Safety__AvoidanceFailures__Exposure__OR_5fprimaryUnavailable_5f1",
+          "semanticId": "BlueDog__Analyses__Safety__AvoidanceFailures__Exposure__OR_5fprimaryUnavailable_5f1",
+          "from": "BlueDog__Analyses__Safety__AvoidanceFailures__Exposure__OR_5fassessmentWrong",
+          "to": "BlueDog__Analyses__Safety__AvoidanceFailures__Exposure__OR_5fprimaryUnavailable",
+          "kind": "connection"
+        },
+        {
+          "id": "BlueDog__Analyses__Safety__AvoidanceFailures__Exposure__OR_5fprimaryUnavailable_5f2",
+          "semanticId": "BlueDog__Analyses__Safety__AvoidanceFailures__Exposure__OR_5fprimaryUnavailable_5f2",
+          "from": "BlueDog__Analyses__Safety__AvoidanceFailures__Exposure__OR_5fcommandUnsafe",
+          "to": "BlueDog__Analyses__Safety__AvoidanceFailures__Exposure__OR_5fprimaryUnavailable",
+          "kind": "connection"
+        },
+        {
+          "id": "BlueDog__Analyses__Safety__AvoidanceFailures__Exposure__OR_5fprimaryUnavailable_5f3",
+          "semanticId": "BlueDog__Analyses__Safety__AvoidanceFailures__Exposure__OR_5fprimaryUnavailable_5f3",
+          "from": "BlueDog__Analyses__Safety__AvoidanceFailures__Exposure__OR_5fmaneuverUnavailable",
+          "to": "BlueDog__Analyses__Safety__AvoidanceFailures__Exposure__OR_5fprimaryUnavailable",
+          "kind": "connection"
+        }
+      ],
+      "notices": [
+        "BlueDog::Analyses::Safety::AvoidanceFailures::Exposure::OR_observationUnavailable: partial: one or more gate inputs are outside this view",
+        "BlueDog::Analyses::Safety::AvoidanceFailures::Exposure::OR_assessmentWrong: partial: one or more gate inputs are outside this view",
+        "BlueDog::Analyses::Safety::AvoidanceFailures::Exposure::OR_commandUnsafe: partial: one or more gate inputs are outside this view",
+        "BlueDog::Analyses::Safety::AvoidanceFailures::Exposure::OR_maneuverUnavailable: partial: one or more gate inputs are outside this view",
+        "BlueDog::Analyses::Safety::AvoidanceFailures::Exposure::OR_primaryUnavailable: partial: one or more gate inputs are outside this view"
+      ]
+    },
+    "Scanner": {
+      "view": "BlueDogFailureViews::ScannerTreeView",
+      "semanticId": "BlueDogFailureViews__ScannerTreeView",
+      "kind": "fault-tree",
+      "nodes": [
+        {
+          "id": "BlueDog__Analyses__Safety__AvoidanceFailures__scannerJam",
+          "semanticId": "BlueDog__Analyses__Safety__AvoidanceFailures__scannerJam",
+          "name": "BlueDog::Analyses::Safety::AvoidanceFailures::scannerJam",
+          "kind": "event",
+          "text": "scannerJam",
+          "detail": ""
+        },
+        {
+          "id": "BlueDog__Analyses__Safety__AvoidanceFailures__scannerRevisit",
+          "semanticId": "BlueDog__Analyses__Safety__AvoidanceFailures__scannerRevisit",
+          "name": "BlueDog::Analyses::Safety::AvoidanceFailures::scannerRevisit",
+          "kind": "event",
+          "text": "scannerRevisit",
+          "detail": ""
+        },
+        {
+          "id": "BlueDog__Analyses__Safety__AvoidanceFailures__scannerCable",
+          "semanticId": "BlueDog__Analyses__Safety__AvoidanceFailures__scannerCable",
+          "name": "BlueDog::Analyses::Safety::AvoidanceFailures::scannerCable",
+          "kind": "event",
+          "text": "scannerCable",
+          "detail": ""
+        },
+        {
+          "id": "BlueDog__Analyses__Safety__AvoidanceFailures__wetOptics",
+          "semanticId": "BlueDog__Analyses__Safety__AvoidanceFailures__wetOptics",
+          "name": "BlueDog::Analyses::Safety::AvoidanceFailures::wetOptics",
+          "kind": "event",
+          "text": "wetOptics",
+          "detail": ""
+        },
+        {
+          "id": "BlueDog__Analyses__Safety__AvoidanceFailures__sharedHub",
+          "semanticId": "BlueDog__Analyses__Safety__AvoidanceFailures__sharedHub",
+          "name": "BlueDog::Analyses::Safety::AvoidanceFailures::sharedHub",
+          "kind": "event",
+          "text": "sharedHub",
+          "detail": ""
+        },
+        {
+          "id": "BlueDog__Analyses__Safety__AvoidanceFailures__OR_5fscannerObservationUnavailable",
+          "semanticId": "BlueDog__Analyses__Safety__AvoidanceFailures__OR_5fscannerObservationUnavailable",
+          "name": "BlueDog::Analyses::Safety::AvoidanceFailures::OR_scannerObservationUnavailable",
+          "kind": "OR",
+          "text": "Scanner observation unavailable",
+          "detail": ""
+        }
+      ],
+      "edges": [
+        {
+          "id": "BlueDog__Analyses__Safety__AvoidanceFailures__OR_5fscannerObservationUnavailable_5f0",
+          "semanticId": "BlueDog__Analyses__Safety__AvoidanceFailures__OR_5fscannerObservationUnavailable_5f0",
+          "from": "BlueDog__Analyses__Safety__AvoidanceFailures__scannerJam",
+          "to": "BlueDog__Analyses__Safety__AvoidanceFailures__OR_5fscannerObservationUnavailable",
+          "kind": "connection"
+        },
+        {
+          "id": "BlueDog__Analyses__Safety__AvoidanceFailures__OR_5fscannerObservationUnavailable_5f1",
+          "semanticId": "BlueDog__Analyses__Safety__AvoidanceFailures__OR_5fscannerObservationUnavailable_5f1",
+          "from": "BlueDog__Analyses__Safety__AvoidanceFailures__scannerRevisit",
+          "to": "BlueDog__Analyses__Safety__AvoidanceFailures__OR_5fscannerObservationUnavailable",
+          "kind": "connection"
+        },
+        {
+          "id": "BlueDog__Analyses__Safety__AvoidanceFailures__OR_5fscannerObservationUnavailable_5f2",
+          "semanticId": "BlueDog__Analyses__Safety__AvoidanceFailures__OR_5fscannerObservationUnavailable_5f2",
+          "from": "BlueDog__Analyses__Safety__AvoidanceFailures__scannerCable",
+          "to": "BlueDog__Analyses__Safety__AvoidanceFailures__OR_5fscannerObservationUnavailable",
+          "kind": "connection"
+        },
+        {
+          "id": "BlueDog__Analyses__Safety__AvoidanceFailures__OR_5fscannerObservationUnavailable_5f3",
+          "semanticId": "BlueDog__Analyses__Safety__AvoidanceFailures__OR_5fscannerObservationUnavailable_5f3",
+          "from": "BlueDog__Analyses__Safety__AvoidanceFailures__wetOptics",
+          "to": "BlueDog__Analyses__Safety__AvoidanceFailures__OR_5fscannerObservationUnavailable",
+          "kind": "connection"
+        },
+        {
+          "id": "BlueDog__Analyses__Safety__AvoidanceFailures__OR_5fscannerObservationUnavailable_5f4",
+          "semanticId": "BlueDog__Analyses__Safety__AvoidanceFailures__OR_5fscannerObservationUnavailable_5f4",
+          "from": "BlueDog__Analyses__Safety__AvoidanceFailures__sharedHub",
+          "to": "BlueDog__Analyses__Safety__AvoidanceFailures__OR_5fscannerObservationUnavailable",
+          "kind": "connection"
+        }
+      ],
+      "notices": []
+    }
+  },
+  "reportHashes": {
+    "BlueDogReliabilityDocuments::DFMEA": "d5c1a265d63afb7a9b84540821e10c8a43834541d3ec4e382eb8529e0d2f0e36",
+    "BlueDogAvoidanceDocuments::functional": "cc610521a1af2674328a2cbd70ba0cdab7f0b010e9dacd879b7c0d3e4feca3d4",
+    "BlueDogAvoidanceDocuments::concepts": "52049834766aa9b60fe144b0ee7401b1a88c03c1c1642daa097c5321d2431d01"
+  },
+  "functionalReportSha256": "cc610521a1af2674328a2cbd70ba0cdab7f0b010e9dacd879b7c0d3e4feca3d4",
+  "interpretation": "Software migration evidence; open review actions remain unaccepted."
+}

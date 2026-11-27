@@ -1,0 +1,315 @@
+{
+  "date": "2026-11-27",
+  "baselineCommit": "4da29a1093d3f9daba637547229c40599c13b324",
+  "runtime": {
+    "repository": "Open-MBEE/OpenSysML",
+    "commit": "df402e904b2d227aef4718b908adcf3630241706",
+    "tree": "a8af9a1fd5ad99c6a3ebe9b8d4700510b5ada30c",
+    "sourceSha256": "ae83a234a2faf00b24254af2926685d915012b7d827cbb75d89b95c8dbf81fbf",
+    "upstreamCommit": "df402e904b2d227aef4718b908adcf3630241706",
+    "goVersion": "1.27.4",
+    "version": "v0.13.0",
+    "cacheDirectory": "stock-v0.13.0-df402e904",
+    "commands": [
+      "sysml",
+      "sysml-grpc",
+      "sysml-lsp",
+      "sysml-mcp"
+    ]
+  },
+  "preparedExports": {
+    "count": 21,
+    "schemasDefaultsAndCIdentical": true,
+    "modelAndLibraryHashesIdentical": true,
+    "generatedPythonDifference": "generator attribution comment only"
+  },
+  "packages": {
+    "tests": 54,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "thermal": {
+    "tests": 4,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "publication": {
+    "pages": 39,
+    "status": "passed"
+  },
+  "fullAcceptance": {
+    "status": "interrupted-at-user-request",
+    "completedModules": 63,
+    "originalSelectedModules": 83,
+    "completedModuleSeconds": 2017.93,
+    "failedModules": [
+      "tests/test_oosem_audit.py"
+    ],
+    "remainingModulesNotCompleted": 20,
+    "knownFailure": "OOSEM derivation query changed to stock ownedEndFeature; all six affected tests subsequently pass"
+  },
+  "focusedAuditAndHarness": {
+    "suite": "focused",
+    "status": "passed",
+    "seconds": 17.911,
+    "selectedTests": 15,
+    "selectedModules": 2,
+    "publicationBuilds": 0,
+    "selectionComplete": true,
+    "modules": [
+      {
+        "module": "tests/test_oosem_audit.py",
+        "status": "passed",
+        "exitCode": 0,
+        "seconds": 16.023,
+        "tests": 6,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      {
+        "module": "tests/test_testing.py",
+        "status": "passed",
+        "exitCode": 0,
+        "seconds": 1.47,
+        "tests": 9,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      }
+    ]
+  },
+  "sharedPublication": {
+    "suite": "focused",
+    "status": "passed",
+    "seconds": 92.125,
+    "selectedTests": 2,
+    "selectedModules": 2,
+    "publicationBuilds": 1,
+    "selectionComplete": true,
+    "modules": [
+      {
+        "module": "tests/test_analysis_credibility.py",
+        "status": "passed",
+        "exitCode": 0,
+        "seconds": 90.4,
+        "tests": 1,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      {
+        "module": "tests/test_decision_management.py",
+        "status": "passed",
+        "exitCode": 0,
+        "seconds": 0.767,
+        "tests": 1,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      }
+    ]
+  },
+  "nativeFixture": {
+    "suite": "focused",
+    "status": "passed",
+    "seconds": 71.068,
+    "selectedTests": 7,
+    "selectedModules": 1,
+    "publicationBuilds": 0,
+    "selectionComplete": true,
+    "modules": [
+      {
+        "module": "packages/sysml-python/tests/test_native.py",
+        "status": "passed",
+        "exitCode": 0,
+        "seconds": 70.751,
+        "tests": 7,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      }
+    ],
+    "previousCaseSeconds": 145.88
+  },
+  "evidenceSha256": {
+    "build/stock-bootstrap.log": "a9b4bdcbaaca83029d3ca4ce513ffcd515d8e97d1c693903394c79d242f47823",
+    "build/stock-packages.xml": "bc9ab038f3223752bc697cfd82a652605053f2ede4f213b14018a322ff779491",
+    "build/stock-thermal.xml": "8ee899542c84e8f2305453c7a2bf02979fb9d0703e4fb487dc85946908d4377a",
+    "build/stock-mass-after.json": "2136fdf95f0943696cec5f541303920f910394ad9e66e6b28cfba2ce9f1b14c2",
+    "build/stock-audit-derivations.json": "8e8cec07168b6e82904a99c9884da66b43c0100528eb07b8e34b5e2e34e26e37",
+    "build/stock-publication.log": "6bfd301fb909ac000eb8e7e5690ce38f61df59be21c2d868c7fb4ecf170e24a6",
+    "build/failure-analysis-stock/receipt.json": "5c8024becd22d6d5c7dadb41ffc7e8024d21176e26055bb490f0db49e317bd1a",
+    "build/stock-full-tests.log": "a8eca87e129f7fa4e23933ef208ca76eeacb947c14eea786bbc3e305bfdec6dc",
+    "build/stock-wheel-extension.xml": "17d1c9cfc8b913bedf03d605175d313be260020b71378f15c4b32a818e2633b9",
+    "build/stock-wheel-thermal.xml": "4d6f85b552f5e5cf41c57d4f8a852b6adadccaebfab30c993369e60e40cfb429"
+  },
+  "installedWheelExtension": {
+    "tests": 12,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "seconds": 1.107
+  },
+  "installedWheelThermal": {
+    "tests": 4,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "seconds": 40.12
+  },
+  "installedWheelHashes": {
+    "sysml_python_runtime-0.1.0-py3-none-any.whl": "8d5306c3f5d1b452117ed2d943b649c5fd5ea29de63d2f9374fedc4d0995821c",
+    "opensysml_python_extensions-0.1.0-py3-none-any.whl": "6e44f4ca74e66098b6605d4891d4038bef8cc43532670703725a614bad902435"
+  },
+  "mass": {
+    "nativeServiceVersion": "v0.13.0",
+    "valuesIdentical": true,
+    "values": [
+      32.42177552433935,
+      7.361832573736306,
+      4.505333068448055,
+      3.1220038750413304,
+      0.04247630239937877,
+      1.4819162357142859,
+      0.462047164,
+      0.3212860025,
+      0.2012860025,
+      3.25,
+      -0.012668882089392573,
+      0.004262828576981905,
+      -0.12345056884807125,
+      0.004937935789569733,
+      0.002823939079211448,
+      0.0019339756074109938,
+      2.569081778120018e-05,
+      0.0007437686939182453,
+      0.0004958457959454969,
+      0.005950149551345962,
+      0.0004958457959454969
+    ]
+  },
+  "finalFast": {
+    "suite": "fast",
+    "status": "passed",
+    "seconds": 11.632,
+    "selectedTests": 95,
+    "selectedModules": 11,
+    "publicationBuilds": 0,
+    "selectionComplete": true,
+    "modules": [
+      {
+        "module": "tests/test_acoustic_equipment.py",
+        "status": "passed",
+        "exitCode": 0,
+        "seconds": 1.37,
+        "tests": 4,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      {
+        "module": "tests/test_class_specific_detection.py",
+        "status": "passed",
+        "exitCode": 0,
+        "seconds": 1.419,
+        "tests": 33,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      {
+        "module": "tests/test_coupled_evidence.py",
+        "status": "passed",
+        "exitCode": 0,
+        "seconds": 1.068,
+        "tests": 5,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      {
+        "module": "tests/test_design_explorer.py",
+        "status": "passed",
+        "exitCode": 0,
+        "seconds": 1.168,
+        "tests": 1,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      {
+        "module": "tests/test_design_frontier.py",
+        "status": "passed",
+        "exitCode": 0,
+        "seconds": 0.967,
+        "tests": 3,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      {
+        "module": "tests/test_finite_sections.py",
+        "status": "passed",
+        "exitCode": 0,
+        "seconds": 0.82,
+        "tests": 11,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      {
+        "module": "tests/test_marine_libraries.py",
+        "status": "passed",
+        "exitCode": 0,
+        "seconds": 0.968,
+        "tests": 2,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      {
+        "module": "tests/test_projection_sections.py",
+        "status": "passed",
+        "exitCode": 0,
+        "seconds": 0.315,
+        "tests": 10,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      {
+        "module": "tests/test_protocol_values.py",
+        "status": "passed",
+        "exitCode": 0,
+        "seconds": 0.265,
+        "tests": 7,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      {
+        "module": "tests/test_testing.py",
+        "status": "passed",
+        "exitCode": 0,
+        "seconds": 1.519,
+        "tests": 9,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      {
+        "module": "packages/opensysml-python-extensions/tests/test_dataclasses.py",
+        "status": "passed",
+        "exitCode": 0,
+        "seconds": 0.516,
+        "tests": 10,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      }
+    ]
+  }
+}

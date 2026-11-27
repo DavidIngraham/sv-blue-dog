@@ -10,9 +10,9 @@ and report the mismatch.
 
 The dependency revision is pinned in `pyproject.toml`, `uv.lock`, and
 `tools/boat_analysis/model/opensysml.json` (consumed by the installer). Keep the CLI, Python service, MCP server
-and Python client aligned. Bootstrap the pinned fork candidate with
+and Python client aligned. Bootstrap the stock OpenSysML release with
 `python tools/boat_analysis/model/install.py`
-before `uv sync --locked`; Go 1.27.4 is required for the development source build.
+before `uv sync --locked`; Go 1.27.4 is required for the release source build.
 An optional `--source /path/to/OpenSysML` uses a local checkout containing the
 exact pinned commit. See README.md.
 
@@ -132,10 +132,14 @@ evaluations; prefer native OpenSysML APIs for ordinary model operations.
 ## Validation
 
 Run `uv run python -m tools.boat_analysis.cli prepare` after changing model,
-runtime or dependency inputs, then the relevant pytest checks. Run the full suite
-for model, runtime, dependency, test-infrastructure or behavioral changes. For
-prose-only changes, run the publishing build and relevant documentation checks;
-do not rerun the entire engineering suite locally. Always run
+runtime or dependency inputs, then focused checks for the affected behavior. `python -m tools.testing` defaults
+to the bounded fast suite; explicit file/node selections run focused integration
+checks. Use `--suite model` for model checks without publication and `--suite
+publication` for shared-site checks. Full acceptance (`--suite acceptance`) is
+an explicit CI/release gate for model, runtime, dependency, infrastructure and
+behavioral changes, not an automatic local iteration step. Record incomplete or
+interrupted acceptance honestly; do not relabel focused checks as full coverage.
+For prose-only changes, run publishing and relevant documentation checks. Always run
 `uv run python -m tools.publishing.build` before publishing. CI remains the full
 regression gate before deployment.
 

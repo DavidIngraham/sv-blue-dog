@@ -356,3 +356,18 @@ def test_record_defaults_preserve_model_order_and_named_overrides(prepared):
     assert module.heat(size={'height':3}).power == 6
     assert module.heat(size=module.Dimensions(height=3,width=4)).power == 12
     np.testing.assert_array_equal(module.heat.batch(shared={},cases={'size':[{'height':3},{'height':4,'width':5}]}).values,[[6],[20]])
+
+
+def test_extension_source_change_invalidates_prepared_contract(prepared, monkeypatch):
+    from sysml_python import execution
+    project, source, module = prepared
+    files = execution.runtime_files()
+    key = 'opensysml_extensions/dataclasses.py'
+    assert key in files
+    replacement = source.parent / 'extension.py'
+    replacement.write_bytes(files[key].read_bytes())
+    monkeypatch.setattr(execution, 'runtime_files', lambda: {**files, key: replacement})
+    assert module.heat(current=2, resistance=10).power == 40
+    replacement.write_text(replacement.read_text() + '\n# generator changed\n')
+    with pytest.raises(ValueError, match='Runtime implementation changed'):
+        module.heat(current=2, resistance=10)

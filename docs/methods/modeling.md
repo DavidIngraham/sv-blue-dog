@@ -79,7 +79,7 @@ records, generated interfaces and numerical execution.
 
 ## Native OOSEM roles
 
-The architecture uses the pinned [OpenSysML OOSEM library](https://github.com/DavidIngraham/OpenSysML/blob/5578dbc8b56b4f892d9cbf3fd137a1a0cb52cf9c/docs/project/oosem-library.md) for system context, actors, logical responsibilities, hardware, nodes and logical scenarios. This is an OpenSysML method library expressed in SysML, not a separate Blue Dog workflow engine. The [method model](../../models/blue-dog.sysml) holds package classifications, scenario refinements and allocations; diagrams import that model through native `LogicalScenarioView` definitions.
+The architecture uses the pinned [OpenSysML OOSEM library](https://github.com/Open-MBEE/OpenSysML/blob/df402e904b2d227aef4718b908adcf3630241706/docs/project/oosem-library.md) for system context, actors, logical responsibilities, hardware, nodes and logical scenarios. This is an OpenSysML method library expressed in SysML, not a separate Blue Dog workflow engine. The [method model](../../models/blue-dog.sysml) holds package classifications, scenario refinements and allocations; diagrams import that model through native `LogicalScenarioView` definitions.
 
 I connect each function's use case to a logical scenario, allocate its actions to responsibilities, then describe the candidate physical realization and its verification evidence. Typed items describe information crossing action boundaries. Model links identify intended scope; the executable subset is described separately from behavior awaiting implementation.
 
@@ -95,9 +95,9 @@ events in a `FaultTreeView`. A new DFMEA review owns its rows; the reusable
 `ReviewRows` query selects those rows by type. Neither needs project-specific
 Python diagram or table code.
 
-The [redundant-power example](https://github.com/DavidIngraham/OpenSysML/blob/5578dbc8b56b4f892d9cbf3fd137a1a0cb52cf9c/examples/fault-tree.sysml)
+The [redundant-power example](../../tests/fixtures/failure-analysis/review-example.sysml)
 shows the same definitions applied outside Blue Dog. The
-[library guide](https://github.com/DavidIngraham/OpenSysML/blob/5578dbc8b56b4f892d9cbf3fd137a1a0cb52cf9c/docs/guide/failure-analysis.md)
+[library guide](../../libraries/failure-analysis/README.md)
 describes the supported qualitative subset and rendering limits. The reusable
 view controls presentation; it does not establish that the causal argument is
 complete or that its safeguards work on the boat.

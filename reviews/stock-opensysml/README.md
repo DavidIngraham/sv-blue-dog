@@ -1,0 +1,83 @@
+# Blue Dog on stock OpenSysML
+
+Blue Dog now selects the unmodified upstream 0.13.0 compiler and Python client.
+Standalone record generation lives in the generic
+[`opensysml-python-extensions`](../../packages/opensysml-python-extensions/README.md)
+package in this repository. It uses a separate namespace and public native APIs,
+with no boat imports, replacement parser, monkey patches or compiler changes.
+SysPresent and the globally connected MCP service are outside this change.
+
+Baseline: `4da29a1093d3f9daba637547229c40599c13b324`.
+Upstream: `df402e904b2d227aef4718b908adcf3630241706`.
+
+## Migration evidence
+
+The standard installer downloaded and verified the public upstream archive without
+an existing fork checkout. All four tools report the stock revision; the installed
+Python client matches upstream source. Both runtime profiles select that release.
+The extension is separately packaged and versioned. Runtime provenance includes
+its source, so changing the generator invalidates prepared contracts.
+
+- All 21 prepared export schemas, defaults and generated C/check code match the
+  previous baseline exactly. Model and library hashes are unchanged. Generated
+  Python differs only in its generator attribution comment.
+- All 21 mass output values match exactly.
+- 54 runtime/extension tests and four thermal example tests passed.
+- Separately installed wheels passed all 12 extension tests and four independent
+  thermal tests; imports were verified to come from the isolated environment.
+- The complete 39-page publication and the real failure-analysis review passed.
+  DFMEA remains 15 modes, 13 critical/unresolved, 15 open, readiness false;
+  functional and concept readiness also remain false. Software success does not
+  close the engineering findings.
+- Derivation queries now use stock `ownedEndFeature` instead of the fork's
+  `connectorEnd` convenience property. The requirements table is byte-identical;
+  all 67 OOSEM derivation rows match. The six affected audit tests pass.
+
+The previous full application sweep was **stopped at the owner's request** after
+63 of 83 modules completed (33.6 minutes of completed-module time). It had one
+failing module, the OOSEM query fixed and rechecked above. Twenty modules were not
+completed. Full acceptance remains pending; none of the focused results below
+substitutes for that gate. No new full sweep was started.
+
+See [validation.json](validation.json) for counts, timing and artifact hashes, and
+[failure-analysis-receipt.json](failure-analysis-receipt.json) for native review
+provenance. Detailed local logs remain under `build/`.
+
+## Test workflow improvements
+
+The [local test runner](../../TESTING.md) defaults to a bounded fast selection,
+stops on failure, kills its owned process tree on timeout/cancellation and retains
+an explicit partial result. Full application acceptance is an explicit CI/release
+mode. Module process isolation is preserved.
+
+The 12 publication-consuming modules share one fresh site per run, checked against
+input and output hashes. Two real tests in different modules passed in 92.1 seconds:
+90.4 seconds for the first module and 0.77 for the second, with exactly one build.
+Changed sources, damaged output and a failed build cannot be silently reused.
+Source-mutating tests retain isolated files.
+
+Seven native ABI checks now share one immutable compiled fixture, with a separate
+copy for the source-change test. They passed in 71.1 seconds, compared with 145.9
+seconds for those cases before the change. Concurrency, output copying and cache
+invalidation checks remain. The final fast suite passed 95 tests in 11.6 seconds. It excludes native
+integration and publication checks. Detailed timing is in `validation.json`.
+
+## Local cleanup and boundaries
+
+[cleanup.json](cleanup.json) records removal of three verified obsolete fork caches
+and one abandoned publication staging directory: **726,769,496 bytes freed**.
+Cached client sources and build copies matched their source archives; all original
+commits remain available in the existing compiler checkout. The fourth apparent
+cache was a symlink into the editorial checkout: only the link was removed.
+
+The active environment, stock toolchain, installer, historical evidence, unique
+handoff archive and all useful source changes were preserved. The temporary wheel
+proof environment was removed after verification; its wheels and logs remain.
+Original editorial Blue Dog (58 tracked changes, 287 untracked files) and SysPresent
+(six tracked changes) were untouched. The clean compiler and standalone SysPresent
+checkouts retain their original commits.
+
+Blue Dog no longer requires a fork pin. SysPresent still has its own pins, and the
+connected MCP service reported `develop-62b904178` against the older Windows model
+workspace; that service was not used as acceptance evidence. Full regression and
+cross-platform CI remain outstanding. No push, PR or deployment was performed.
