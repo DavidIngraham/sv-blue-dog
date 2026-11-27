@@ -4,6 +4,7 @@ Run in a uv environment containing pyogrio and geopandas. Source exchange sets
 must retain their update files beside the base cell. GDAL applies those updates.
 This extracts evidence, not a navigable route or a clearance certification.
 """
+
 from __future__ import annotations
 
 import argparse
@@ -13,13 +14,26 @@ from pathlib import Path
 
 
 LAYERS = (
-    "BCNLAT", "BOYLAT", "LIGHTS", "RESARE", "FAIRWY", "RECTRC",
-    "NAVLNE", "BRIDGE", "DAMCON", "DEPARE", "LNDARE", "OBSTRN",
-    "MORFAC", "LOKBSN", "UNSARE",
+    "BCNLAT",
+    "BOYLAT",
+    "LIGHTS",
+    "RESARE",
+    "FAIRWY",
+    "RECTRC",
+    "NAVLNE",
+    "BRIDGE",
+    "DAMCON",
+    "DEPARE",
+    "LNDARE",
+    "OBSTRN",
+    "MORFAC",
+    "LOKBSN",
+    "UNSARE",
 )
 
 
 def extract(source: Path, destination: Path) -> None:
+    """Extract selected S-57 layers into planning GeoJSON and a provenance receipt."""
     import pyogrio
 
     destination.mkdir(parents=True, exist_ok=True)
@@ -29,14 +43,20 @@ def extract(source: Path, destination: Path) -> None:
         available = dict(pyogrio.list_layers(cell))
         dsid = pyogrio.read_dataframe(cell, layer="DSID")
         files = sorted(cell.parent.glob(cell.stem + ".*"))
-        manifest.append({
-            "cell": cell.stem,
-            "dataset_identification": json.loads(dsid.to_json(orient="records")),
-            "source_files": [
-                {"name": p.name, "sha256": hashlib.sha256(p.read_bytes()).hexdigest()}
-                for p in files if p.is_file()
-            ],
-        })
+        manifest.append(
+            {
+                "cell": cell.stem,
+                "dataset_identification": json.loads(dsid.to_json(orient="records")),
+                "source_files": [
+                    {
+                        "name": p.name,
+                        "sha256": hashlib.sha256(p.read_bytes()).hexdigest(),
+                    }
+                    for p in files
+                    if p.is_file()
+                ],
+            }
+        )
         for layer in LAYERS:
             if layer not in available:
                 continue
@@ -50,13 +70,23 @@ def extract(source: Path, destination: Path) -> None:
     if not manifest:
         raise ValueError(f"No S-57 base cells found under {source}")
     (destination / "chart-features.geojson").write_text(
-        json.dumps({"type": "FeatureCollection", "features": features}, separators=(",", ":")) + "\n",
+        json.dumps(
+            {"type": "FeatureCollection", "features": features}, separators=(",", ":")
+        )
+        + "\n",
         encoding="utf-8",
     )
     (destination / "chart-extraction.json").write_text(
-        json.dumps({"gdal_version": pyogrio.__gdal_version_string__,
-                    "updates": "GDAL S-57 default APPLY; exchange-set files retained beside base",
-                    "layers": LAYERS, "cells": manifest}, indent=2) + "\n",
+        json.dumps(
+            {
+                "gdal_version": pyogrio.__gdal_version_string__,
+                "updates": "GDAL S-57 default APPLY; exchange-set files retained beside base",
+                "layers": LAYERS,
+                "cells": manifest,
+            },
+            indent=2,
+        )
+        + "\n",
         encoding="utf-8",
     )
 

@@ -1,0 +1,29 @@
+{
+  "filesChecked": 129,
+  "newDocstrings": 335,
+  "executableAstDifferences": [],
+  "baselineCommit": "8f13bddad7421598b9a4038b765f316da33a7855",
+  "ruffVersion": "0.17.6",
+  "formatting": "passed",
+  "publicDocstringChecks": "passed",
+  "compilation": "passed",
+  "focusedTests": {
+    "passed": 25,
+    "skipped": 1,
+    "seconds": 4.6,
+    "modules": [
+      "tests/test_testing.py",
+      "tests/test_protocol_values.py",
+      "tests/test_projection_sections.py"
+    ]
+  },
+  "limitations": [
+    "Study test selection could not collect: existing Windows environment lacks PyYAML.",
+    "Native compiler/bootstrap and prepared artifacts remain pending on Windows; full acceptance was not run."
+  ],
+  "oldScriptsFolder": {
+    "sourceFiles": 0,
+    "cachedBytecodeFiles": 45,
+    "deletion": "Automatic approval review blocked deletion; folder remains."
+  }
+}

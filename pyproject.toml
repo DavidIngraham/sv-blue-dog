@@ -184,3 +184,13 @@ checks = "Analysis::Marine::Hydrostatics::BalanceChecks"
 centerOfGravity = "cg"
 massKg = "mass"
 densityKgM3 = "density"
+
+[tool.ruff]
+required-version = "==0.17.6"
+target-version = "py312"
+line-length = 88
+force-exclude = true
+extend-exclude = ["**/generated/**"]
+
+[tool.ruff.lint]
+select = ["D100", "D101", "D102", "D103", "D104"]

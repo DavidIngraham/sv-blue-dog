@@ -63,3 +63,27 @@ preview sites, superseded debug probes and abandoned staging output after checki
 references and active processes. Site output can be regenerated with
 `python -m tools.publishing.build` after the pinned environment is prepared.
 Do not use a blanket `git clean -fdx` for this checkout.
+
+## Python style checks
+
+The current style gate covers maintained Python under `tools/`. Ruff 0.17.6 is
+pinned in `pyproject.toml`; tool execution does not need the model compiler or a
+project environment sync:
+
+```sh
+uvx --from ruff==0.17.6 ruff format tools
+uvx --from ruff==0.17.6 ruff format --check tools
+uvx --from ruff==0.17.6 ruff check tools
+```
+
+The lint rules require module, public-class, public-function and public-method
+docstrings. Human review still checks whether those docstrings explain the real
+contract. Generated exports and ignored environments are excluded. The separate
+Python style CI workflow runs these checks without starting OpenSysML or solvers.
+Other maintained Python directories can adopt the same formatter in subsequent
+passes; the present gate does not claim they have already been reformatted.
+
+Formatting and docstrings change source digests even when executable syntax is
+unchanged. Regenerate prepared outputs before running analyses, and retain old
+archived results against their original revision. Never update old evidence hashes
+merely to make a style-only change appear compatible.

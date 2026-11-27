@@ -1,4 +1,5 @@
 """Build authored Markdown, native views and reports into Pages and blog imports."""
+
 import argparse
 from dataclasses import replace
 from html import escape
@@ -22,7 +23,12 @@ REPOSITORY = "https://github.com/DavidIngraham/sv-blue-dog"
 
 
 def blocks(source):
-    return [t for t in PARSER.parse(source) if t.type == "fence" and t.info.split()[:1] and t.info.split()[0] in KINDS]
+    """Return supported model/view/report Markdown fences in document order."""
+    return [
+        t
+        for t in PARSER.parse(source)
+        if t.type == "fence" and t.info.split()[:1] and t.info.split()[0] in KINDS
+    ]
 
 
 def scoped_blocks(source):
@@ -32,14 +38,17 @@ def scoped_blocks(source):
     for token in blocks(source):
         block = ViewBlock.parse(token.info, token.content)
         if block.statements:
-            names = re.findall(r'\bexpose\s+(' + QUALIFIED + r')\s*;', block.source)
-            block = replace(block, statement_names=tuple(n for n in names if n not in seen))
+            names = re.findall(r"\bexpose\s+(" + QUALIFIED + r")\s*;", block.source)
+            block = replace(
+                block, statement_names=tuple(n for n in names if n not in seen)
+            )
             seen.update(names)
         result.append(block)
     return result
 
 
 def materialize(source, outputs):
+    """Replace selected fences with rendered outputs while preserving surrounding prose."""
     lines = source.splitlines(keepends=True)
     tokens = blocks(source)
     if len(tokens) != len(outputs):
@@ -55,97 +64,155 @@ def materialize(source, outputs):
         headings = re.findall(r"(?m)^#{1,6} (.+)$", preceding)
         title = headings[-1] if headings else "Model relationships"
         paragraphs = re.sub(r"```.*?```", "", preceding, flags=re.S).split("\n\n")
-        prose = [p.strip() for p in paragraphs if p.strip() and not p.lstrip().startswith(("#", "<", "|"))]
-        description = prose[-1] if prose else "Follow the named model elements and labeled relationships."
+        prose = [
+            p.strip()
+            for p in paragraphs
+            if p.strip() and not p.lstrip().startswith(("#", "<", "|"))
+        ]
+        description = (
+            prose[-1]
+            if prose
+            else "Follow the named model elements and labeled relationships."
+        )
         description = re.sub(r"\[([^]]+)\]\([^)]+\)", r"\1", description)
-        description = re.sub(r"\s+", " ", description).replace("{", "(").replace("}", ")")
-        output = re.sub(r"(?m)^(flowchart (?:TB|BT|LR|RL|TD))\s*$",
-                        lambda m: m[1] + "\n    accTitle: " + title + "\n    accDescr: " + description, output)
+        description = (
+            re.sub(r"\s+", " ", description).replace("{", "(").replace("}", ")")
+        )
+        output = re.sub(
+            r"(?m)^(flowchart (?:TB|BT|LR|RL|TD))\s*$",
+            lambda m: (
+                m[1] + "\n    accTitle: " + title + "\n    accDescr: " + description
+            ),
+            output,
+        )
         lines[start:end] = [re.sub(r"(?m)^#\s*$\n?", "", output).strip() + "\n"]
     return "".join(lines)
 
 
 def readable_report(output):
     """Format native Markdown tables for readers without changing model/evidence data."""
+
     def cell(value):
         clean = value.strip()
-        labels = {'massKg': 'Mass (kg)', 'conditionalPassageHours': 'Conditional passage (h)'}
+        labels = {
+            "massKg": "Mass (kg)",
+            "conditionalPassageHours": "Conditional passage (h)",
+        }
         if clean in labels:
-            return ' ' + labels[clean] + ' '
+            return " " + labels[clean] + " "
         if clean in {"true", "false"}:
             return " " + {"true": "Yes", "false": "No"}[clean] + " "
         number = re.fullmatch(r"(-?\d+\.\d{5,}(?:[eE][+-]?\d+)?)(.*)", clean)
         if number and (not number[2] or number[2].startswith(" \\[")):
             return f" {float(number[1]):.4g}{number[2]} "
-        return re.sub(r"([a-z])([A-Z])", r"\1 \2", value).replace('k Pa', 'kPa')
-    return "\n".join("|".join(cell(c) for c in line.split("|")) if line.startswith("|") else line
-                     for line in output.splitlines())
+        return re.sub(r"([a-z])([A-Z])", r"\1 \2", value).replace("k Pa", "kPa")
+
+    return "\n".join(
+        "|".join(cell(c) for c in line.split("|")) if line.startswith("|") else line
+        for line in output.splitlines()
+    )
 
 
 def body_html(markdown, link=None):
+    """Convert materialized Markdown to HTML and prepare Mermaid diagram blocks."""
     tokens = PARSER.parse(markdown)
     used = set()
     for index, token in enumerate(tokens):
         if token.type == "heading_open":
             label = tokens[index + 1].content
-            base = re.sub(r"\s+", "-", re.sub(r"[^\w\s-]", "", label.lower().strip())) or "section"
+            base = (
+                re.sub(r"\s+", "-", re.sub(r"[^\w\s-]", "", label.lower().strip()))
+                or "section"
+            )
             slug, suffix = base, 1
             while slug in used:
                 slug, suffix = f"{base}-{suffix}", suffix + 1
             used.add(slug)
             token.attrSet("id", slug)
+
     def visit(items):
         for token in items:
-            key = "href" if token.type == "link_open" else "src" if token.type == "image" else None
+            key = (
+                "href"
+                if token.type == "link_open"
+                else "src"
+                if token.type == "image"
+                else None
+            )
             if key and link:
                 token.attrSet(key, link(token.attrGet(key), token.type == "image"))
             if token.children:
                 visit(token.children)
+
     visit(tokens)
     body = PARSER.renderer.render(tokens, PARSER.options, {})
     body = body.replace('<pre><code class="language-mermaid">', '<pre class="mermaid">')
-    return re.sub(r'(<pre class="mermaid">.*?)</code></pre>', r'\1</pre>', body, flags=re.S)
+    return re.sub(
+        r'(<pre class="mermaid">.*?)</code></pre>', r"\1</pre>", body, flags=re.S
+    )
 
 
 def render_page(source, directory):
+    """Render one page's scoped native blocks and return the resulting HTML body."""
     selected = scoped_blocks(source)
     return body_html(materialize(source, render_blocks(selected, directory)))
 
 
 def revision():
-    return os.environ.get("GITHUB_SHA") or subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=ROOT, text=True).strip()
+    """Return the CI revision when supplied, otherwise the checkout's current commit."""
+    return (
+        os.environ.get("GITHUB_SHA")
+        or subprocess.check_output(
+            ["git", "rev-parse", "HEAD"], cwd=ROOT, text=True
+        ).strip()
+    )
 
 
 def page_link(page, target, image, redirects, rev):
+    """Resolve authored links against redirects, generated pages, and revision-pinned sources."""
     url = urlsplit(target)
     if url.scheme or url.netloc or not url.path:
         return target
-    path = posixpath.normpath(posixpath.join("docs", page.parent.as_posix(), unquote(url.path)))
-    suffix = ("?" + url.query if url.query else "") + ("#" + url.fragment if url.fragment else "")
+    path = posixpath.normpath(
+        posixpath.join("docs", page.parent.as_posix(), unquote(url.path))
+    )
+    suffix = ("?" + url.query if url.query else "") + (
+        "#" + url.fragment if url.fragment else ""
+    )
     if path.startswith("docs/"):
         relative = path[5:]
         relative = redirects.get(relative, relative)
-        if '#' in relative:
-            relative, anchor = relative.split('#', 1)
-            suffix = '#' + anchor
+        if "#" in relative:
+            relative, anchor = relative.split("#", 1)
+            suffix = "#" + anchor
         if relative.endswith(".md") and (ROOT / "docs" / relative).is_file():
-            return posixpath.relpath(str(PurePosixPath(relative).with_suffix(".html")), page.parent.as_posix()) + suffix
+            return (
+                posixpath.relpath(
+                    str(PurePosixPath(relative).with_suffix(".html")),
+                    page.parent.as_posix(),
+                )
+                + suffix
+            )
     local = (ROOT / path).resolve()
     if not local.is_relative_to(ROOT) or not local.exists():
         raise ValueError(f"Broken source link in {page}: {target}")
     if image:
-        return f"https://raw.githubusercontent.com/DavidIngraham/sv-blue-dog/{rev}/{path}" + suffix
+        return (
+            f"https://raw.githubusercontent.com/DavidIngraham/sv-blue-dog/{rev}/{path}"
+            + suffix
+        )
     return f"{REPOSITORY}/{'tree' if local.is_dir() else 'blob'}/{rev}/{path}" + suffix
 
 
 def document(title, body, home, source):
+    """Wrap rendered page content in the site's HTML shell with navigation and source links."""
     return f'''<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{escape(title)} · SV Blue Dog</title>
 <style>body{{font:17px/1.65 system-ui;max-width:1120px;margin:2rem auto;padding:0 1.2rem;color:#183047}}nav,footer{{font-size:.9rem;padding:1rem 0;border-bottom:1px solid #ccd}}footer{{border-top:1px solid #ccd;border-bottom:0;margin-top:3rem}}main p,main ul,main ol,main dl,main blockquote{{max-width:74ch}}main p:has(>img),main p:has(>a>img){{max-width:none}}main li{{margin-block:.4rem}}h1,h2,h3{{line-height:1.25;max-width:34ch}}pre{{overflow:auto;background:#f4f7fa;padding:1rem}}table{{border-collapse:collapse;display:block;overflow:auto}}td,th{{border:1px solid #bbc;padding:.45rem;text-align:left}}img{{max-width:100%;height:auto}}a{{color:#145b90}}.mermaid{{background:white;text-align:center}}.mermaid svg{{max-width:none;height:auto}}.diagram-viewport{{overflow:auto;border:1px solid #dde;max-height:85vh}}.diagram-controls{{display:flex;gap:.5rem;margin:.4rem 0}}button{{font:inherit;padding:.2rem .7rem}}dt{{font-weight:600}}dd{{margin-bottom:1rem}}.diagram-error{{color:#8b2315}}</style></head>
 <body><nav><a href="{escape(home)}">SV Blue Dog</a> · <a href="{escape(source)}">Edit this page</a></nav><main>{body}</main>
 <footer><a href="{escape(home)}">Series guide</a> · SV Blue Dog</footer>
-<script type="module" src="{escape(posixpath.join(posixpath.dirname(home), 'assets/explorers.js'))}"></script>
+<script type="module" src="{escape(posixpath.join(posixpath.dirname(home), "assets/explorers.js"))}"></script>
 <script type="module">
 import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@11.12.0/dist/mermaid.esm.min.mjs';
 mermaid.initialize({{startOnLoad:false,securityLevel:'strict'}});
@@ -205,16 +272,28 @@ def _build(source_dir, output_dir):
     with tempfile.TemporaryDirectory(prefix="site-", dir=ROOT / ".tools") as scratch:
         outputs = iter(render_blocks(selected, Path(scratch)))
     output_dir.mkdir(parents=True, exist_ok=True)
-    shutil.copytree(ROOT / 'tools/publishing/assets', output_dir / 'assets', dirs_exist_ok=True)
-    redirects = json.loads((ROOT / "tools/publishing/redirects.json").read_text(encoding="utf-8")) if source_dir == (ROOT / "docs").resolve() else {}
+    shutil.copytree(
+        ROOT / "tools/publishing/assets", output_dir / "assets", dirs_exist_ok=True
+    )
+    redirects = (
+        json.loads(
+            (ROOT / "tools/publishing/redirects.json").read_text(encoding="utf-8")
+        )
+        if source_dir == (ROOT / "docs").resolve()
+        else {}
+    )
     if source_dir == (ROOT / "docs").resolve():
         from tools.boat_analysis.evidence.aerodynamics import render
+
         render(output_dir / "assets/vsp")
         from .concepts import render as render_concepts
+
         render_concepts(output_dir / "assets/concepts")
         from .design_explorer import render as render_explorer
+
         render_explorer(output_dir / "assets/design-explorer")
         from .risk_cube import render_all as render_risk_cube
+
         render_risk_cube(output_dir / "assets/risk")
     rev = revision()
     rendered = {}
@@ -222,11 +301,29 @@ def _build(source_dir, output_dir):
         relative = PurePosixPath(path.relative_to(source_dir).as_posix())
         text = materialize(source, [next(outputs) for _ in blocks(source)])
         rendered[relative.as_posix()] = text
-        body = body_html(text, lambda target, image: page_link(relative, target, image, redirects, rev))
-        title = next((t.children[0].content for t in PARSER.parse(source) if t.type == "inline" and t.children), path.stem)
+        body = body_html(
+            text,
+            lambda target, image: page_link(relative, target, image, redirects, rev),
+        )
+        title = next(
+            (
+                t.children[0].content
+                for t in PARSER.parse(source)
+                if t.type == "inline" and t.children
+            ),
+            path.stem,
+        )
         target = output_dir / relative.with_suffix(".html")
         target.parent.mkdir(parents=True, exist_ok=True)
-        target.write_text(document(title, body, posixpath.relpath("index.html", relative.parent.as_posix()), f"{REPOSITORY}/blob/{rev}/docs/{relative}"), encoding="utf-8")
+        target.write_text(
+            document(
+                title,
+                body,
+                posixpath.relpath("index.html", relative.parent.as_posix()),
+                f"{REPOSITORY}/blob/{rev}/docs/{relative}",
+            ),
+            encoding="utf-8",
+        )
         imported = output_dir / "imports/docs" / relative
         imported.parent.mkdir(parents=True, exist_ok=True)
         imported.write_text(text, encoding="utf-8")
@@ -236,34 +333,60 @@ def _build(source_dir, output_dir):
             raise ValueError(f"Redirect target absent: {old} -> {new}")
         target = output_dir / PurePosixPath(old).with_suffix(".html")
         target.parent.mkdir(parents=True, exist_ok=True)
-        href = posixpath.relpath(str(PurePosixPath(destination.path).with_suffix(".html")), PurePosixPath(old).parent.as_posix())
+        href = posixpath.relpath(
+            str(PurePosixPath(destination.path).with_suffix(".html")),
+            PurePosixPath(old).parent.as_posix(),
+        )
         if destination.fragment:
-            href += '#' + destination.fragment
-        target.write_text(f'<!doctype html><meta charset="utf-8"><meta http-equiv="refresh" content="0;url={escape(href)}"><a href="{escape(href)}">This page moved</a>', encoding="utf-8")
+            href += "#" + destination.fragment
+        target.write_text(
+            f'<!doctype html><meta charset="utf-8"><meta http-equiv="refresh" content="0;url={escape(href)}"><a href="{escape(href)}">This page moved</a>',
+            encoding="utf-8",
+        )
         imported = output_dir / "imports/docs" / old
         imported.parent.mkdir(parents=True, exist_ok=True)
-        imported.write_text("# This page moved\n\n[Continue to the current method](" + posixpath.relpath(new, PurePosixPath(old).parent.as_posix()) + ").\n", encoding="utf-8")
+        imported.write_text(
+            "# This page moved\n\n[Continue to the current method]("
+            + posixpath.relpath(new, PurePosixPath(old).parent.as_posix())
+            + ").\n",
+            encoding="utf-8",
+        )
     (output_dir / ".nojekyll").write_text("", encoding="utf-8")
-    (output_dir / "build.json").write_text(json.dumps({"revision": rev, "pages": sorted(rendered), "viewCount": len(selected)}, indent=2) + "\n", encoding="utf-8")
+    (output_dir / "build.json").write_text(
+        json.dumps(
+            {"revision": rev, "pages": sorted(rendered), "viewCount": len(selected)},
+            indent=2,
+        )
+        + "\n",
+        encoding="utf-8",
+    )
     return pages
-
 
 
 def build(source_dir, output_dir):
     """Publish a complete build atomically enough to avoid stale partial page sets."""
     source_dir, output_dir = source_dir.resolve(), output_dir.resolve()
-    if output_dir == ROOT or source_dir == output_dir or source_dir.is_relative_to(output_dir) or output_dir.is_relative_to(source_dir):
+    if (
+        output_dir == ROOT
+        or source_dir == output_dir
+        or source_dir.is_relative_to(output_dir)
+        or output_dir.is_relative_to(source_dir)
+    ):
         raise ValueError("Output must not contain or replace authored source")
     if output_dir.exists() and any(output_dir.iterdir()):
-        marker = output_dir / 'build.json'
+        marker = output_dir / "build.json"
         if not marker.is_file():
-            raise ValueError("Refusing to replace an output directory without a site build manifest")
-        manifest = json.loads(marker.read_text(encoding='utf-8'))
-        if not {'revision', 'pages', 'viewCount'} <= manifest.keys():
+            raise ValueError(
+                "Refusing to replace an output directory without a site build manifest"
+            )
+        manifest = json.loads(marker.read_text(encoding="utf-8"))
+        if not {"revision", "pages", "viewCount"} <= manifest.keys():
             raise ValueError("Output does not identify a generated site")
     output_dir.parent.mkdir(parents=True, exist_ok=True)
-    with tempfile.TemporaryDirectory(prefix='site-stage-', dir=output_dir.parent) as scratch:
-        staged = Path(scratch) / 'site'
+    with tempfile.TemporaryDirectory(
+        prefix="site-stage-", dir=output_dir.parent
+    ) as scratch:
+        staged = Path(scratch) / "site"
         pages = _build(source_dir, staged)
         if output_dir.exists():
             shutil.rmtree(output_dir)
@@ -272,6 +395,7 @@ def build(source_dir, output_dir):
 
 
 def main():
+    """Build the requested source directory and print the completed page count."""
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--source", type=Path, default=ROOT / "docs")
     parser.add_argument("--output", type=Path, default=ROOT / "build/site")

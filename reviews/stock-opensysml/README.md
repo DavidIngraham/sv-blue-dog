@@ -131,3 +131,17 @@ The Markdown snapshots were retained because their provenance was not fully
 established. No Windows toolchain build or long test suite was started.
 Maintained-script placement and output-retention rules are now in `AGENTS.md`
 and `TESTING.md`; the existing `build/` ignore rule remains appropriate.
+
+## Tools readability pass
+
+Ruff 0.17.6 formatting and public-interface documentation checks now cover all
+129 maintained Python files under `tools/`, with 335 added docstrings and a
+separate lightweight CI job. The executable ASTs match `8f13bdd` after stripping
+docstrings; all files compile. Focused Windows checks passed in 4.6 seconds
+(25 passed, one platform-specific skip). Study tests could not collect because
+the existing environment lacks PyYAML. This is not full native acceptance.
+See [`tools-style.json`](tools-style.json) for the validation scope. Prepared
+outputs need regeneration because source fingerprints have changed.
+
+The old `scripts/` folder contains only 45 cached `.pyc` files and no source.
+Automatic approval review blocked deletion; it remains in place.

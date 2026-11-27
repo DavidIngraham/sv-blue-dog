@@ -139,6 +139,21 @@ Keep temporary analysis outputs in `build/analysis`; preserve accepted evidence
 with its provenance under `evidence/runs/`. Before cleanup, distinguish regenerated
 outputs from authored files and retained evidence; remove only inspected targets.
 
+## Python readability
+
+Format all maintained Python with the repository's pinned Ruff version. Keep
+source formatting out of generated exports, vendor code, and archived evidence.
+For the tools pass, run `uvx --from ruff==0.17.6 ruff format tools` and
+`uvx --from ruff==0.17.6 ruff check tools` before committing.
+
+Document modules and public interfaces for a developer reading them without the
+conversation history. Explain purpose, units, array/record ordering, return
+contracts, state changes, side effects, and failure conditions where relevant.
+Use short docstrings for simple adapters and fuller explanations at numerical,
+native-service, provenance, and publication boundaries. Do not pad docstrings by
+restating parameter names. Explain numerical policy without duplicating equations
+owned by SysML. Separate behavior refactors from formatting/documentation changes.
+
 ## Validation
 
 Run `uv run python -m tools.boat_analysis.cli prepare` after changing model,
