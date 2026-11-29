@@ -27,7 +27,7 @@ This is a timing-assumption difference, not a change in the consequence allowanc
 
 ### What the earlier common-distance study showed
 
-The [encounter allocation](../models/blue-dog.sysml) measures distance from the nearest physical extent of the target. A tow includes its barges; a reported antenna position is not its boundary. The native calculation is:
+The [encounter allocation](../models/analyses/encounter-feasibility.sysml) measures distance from the nearest physical extent of the target. A tow includes its barges; a reported antenna position is not its boundary. The native calculation is:
 
 **required distance = closing speed × (acquisition + processing + command + maneuver + contingency time) + separation + relative-position allowance.**
 
@@ -99,12 +99,12 @@ remove the need to handle an unexpected rider.
 
 ## Choosing an installed sensing stack
 
-I need a complete observation pipeline: acquisition, detection, tracking, range and motion estimation, fusion and timely delivery to guidance. IC-01 allocates 8 W of additional sensing and compute demand to make that choice concrete. Camera count, field of view and frame rate affect both observation coverage and power. Carrier electronics, storage, conversion, cooling and any lens cleaning or heating belong in the installation too. Measure useful observations and battery demand together under the intended workload and temperature.
+I need a complete observation pipeline: acquisition, detection, tracking, range and motion estimation, fusion and timely delivery to guidance. The selected shared installation assigns one C6490 host to perception and avoidance, with a 5 W host estimate and four active IMX708 Wide camera heads from two orientation banks. Native component accounts carry acquisition, navigation, AIS and conversion into the whole-boat budget. Camera count, field of view and frame rate affect both observation coverage and power. The custom carrier needs demonstrated four-stream camera support; lens cleaning or heating is not yet a qualified capability. Measure useful observations, avoidance execution and battery demand together under the intended workload and temperature. Earlier encounter records retain their original configuration and are not execution evidence for this shared-computer hypothesis.
 
 The [physical configuration comparison](reference/sensing-configurations.md)
 identifies actual camera, compute and AIS components and distinguishes
 continuous coverage from a scanning installation. Their power, mounting and
-backup-sensing gaps feed the next boat-sizing decision. They have no credited
+backup-sensing evidence gaps feed the next boat-sizing decision. They have no credited
 detection range yet. The abstract range hypotheses below remain historical
 experiment inputs; they are not predictions for these components.
 
@@ -188,7 +188,7 @@ The [avoidance failure analysis](reliability.md#how-avoidance-can-fail) connects
 ## Leave room for crewed boats
 
 I want Blue Dog to stay out of crewed boats' way before an encounter develops,
-even if that costs time or course progress. This is a [design preference](../models/blue-dog.sysml),
+even if that costs time or course progress. This is a [design preference](../models/vehicle/decisions/design.sysml),
 subject to safe, rule-consistent behavior. Once encounter duties apply, an
 unexpected courtesy turn can defeat another skipper's avoidance maneuver.
 Holding course, permission to act and mandatory action therefore remain distinct.
@@ -227,6 +227,17 @@ recovery. Holding course and speed, acting permissively and acting mandatorily
 remain distinct responses. Established overtaking duties survive track loss.
 The forecast checks command latency, maneuver drift and subsequent sailing as
 separate timed segments, including hazards observed during an occupied maneuver.
+The [observed-contact scenarios](../models/vehicle/verification/regression/navigation/integration-cases.sysml)
+exercise overtaking memory through track loss and uncertain clearance, separate
+channel duties, and rejection of a crossing contact during drift even when the
+eventual sailing direction is clear. Their geometry and assessed facts are
+synthetic. Recorded observations and measured maneuvers are still needed to judge
+whether those assumptions describe an installed system.
+The [observation boundary cases](../models/vehicle/verification/regression/navigation/observation-cases.sysml)
+also keep vessel facts unknown until explicitly delivered and compare identical
+observed tracks with different undisclosed future turns. The [mission comparison](../models/vehicle/verification/regression/navigation/mission-cases.sysml)
+checks that the rule filter preserves empty-scene motion and energy accounting;
+it cannot remove the consequences of a target the sensors never acquired.
 
 This integration accepts an explicitly assessed clear-visibility, non-channel
 context. It rejects unsupported contexts rather than applying visual encounter
@@ -286,7 +297,7 @@ identification and maneuver behavior before informing a hardware trade.
 
 IC-01 links an allocated sensing envelope to one-second guidance assessments, explicit command and maneuver clocks, candidate-specific sailing performance and separately accounted recovery energy. Day/night runs pair clear water, a non-AIS crossing, a stationary low target and a weed patch across fixed seeds. Additional cases exercise the solved wind endpoints, primary sensing/steering/power loss, capsize, recovery after passage standby, finer integration and degraded capabilities. The synthetic reach is 600 m between gates in a 700 m wide water domain, with two hypothetical shore approaches. It is a representative integration exercise, not the complete charted Gorge mission.
 
-Normal sailing must complete; an encounter may complete or deliberately abort and reach a recovery approach safely. These outcomes remain separate. A collision, clearance violation, unsupported sailing state, exhausted recovery bank or censored trajectory prevents the applicable acceptance condition from passing. The [native closure requirement](../models/blue-dog.sysml) also requires compatible sizing and explicit assumptions. The [physical evidence plan](validation-plan.md#exercise-decisions-before-physical-integration) identifies what must replace those assumptions.
+Normal sailing must complete; an encounter may complete or deliberately abort and reach a recovery approach safely. These outcomes remain separate. A collision, clearance violation, unsupported sailing state, exhausted recovery bank or censored trajectory prevents the applicable acceptance condition from passing. The [native closure requirement](../models/analyses/encounter-feasibility.sysml) also requires compatible sizing and explicit assumptions. The [physical evidence plan](validation-plan.md#exercise-decisions-before-physical-integration) identifies what must replace those assumptions.
 
 This case set does not cover every high-speed encounter, occupied-maneuver arrival, false positive, correlated obscuration or recovery-route blockage. Those are specific additions needed before extending the result to the full course.
 
@@ -301,6 +312,16 @@ The [paired continuation study](reference/encounter-continuation.md) records con
 ## Measurements that could change the choice
 
 Before equipment selection, collect time-stamped detections and misses against independent target truth across target class, range, bearing, lighting, glare and spray. Record first acquisition, tracking gaps, position error, end-to-end latency, processor temperature and average/peak installed bus demand. Separate held-out encounters from calibration data. Use the same recorded encounters for candidate pipelines so a comparison does not confound hardware with different traffic.
+
+The [measurement accounting model](../models/analyses/measurement-accounting.sysml)
+admits a declared replacement only within the retained candidate's base-electronics
+allocation and requires its functional scope. Ingestion preserves absent detection
+latencies and records hashes of the synchronized power, observation and metadata
+files. Its capacity screen names the archived 440 Wh candidate; it does not size
+the current design or qualify installed equipment. The
+[synthetic measurement cases](../models/vehicle/verification/regression/measurement-cases.sysml)
+check accounting and missing-data behavior. Physical evidence still requires an
+identified installation, representative encounters and instrument uncertainty.
 
 Measure the boat's achieved swept maneuver and time under both tacks, low wind and adverse current. Compare the resulting detection-distance envelope with the pipeline's measured observation envelope; reject unsupported conditions rather than shortening the required distance by assumption. Repeat at finer control periods only when the implementation and maneuver model support them.
 

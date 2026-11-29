@@ -1,0 +1,151 @@
+{
+  "reviewed": "2026-11-29",
+  "status": "Engineering selection and estimates; no purchasing, physical verification or cost acceptance",
+  "authoritativeBudgets": [
+    "models/configurations/installation-shared.sysml",
+    "models/configurations/installation-recovery.sysml",
+    "models/configurations/installation-storage.sysml"
+  ],
+  "sources": [
+    {
+      "id": "processor",
+      "url": "https://thundercomm.s3.ap-northeast-1.amazonaws.com/uploads/web/C6490/%5Btc-x1-1113-en%5D_TurboX_C6490_SOM_Product_Brief_V1.3.pdf",
+      "scope": "Manufacturer indexed brief: five MIPI CSI interfaces. Direct fetch returned 403; supplementary manufacturer announcement confirms five interfaces. No workload power, module mass, price or IMX708 Wide driver qualification."
+    },
+    {
+      "id": "processor-announcement",
+      "url": "https://www.thundercomm.com/isc-west-turbox-som-release-2022/",
+      "scope": "Manufacturer description of C6490 interfaces; custom carrier required."
+    },
+    {
+      "id": "camera",
+      "url": "https://www.raspberrypi.com/documentation/accessories/camera.html",
+      "scope": "Camera Module 3 Wide: IMX708, 102 degree horizontal FoV, 4 g bare module. A camera specification is not C6490 integration evidence."
+    },
+    {
+      "id": "camera-power",
+      "url": "https://www.raspberrypi.com/documentation/accessories/camera-software.html",
+      "scope": "200-250 mA added host supply is only a scale reference; can include host ISP. Selected separate rail estimate is not a measured 10 Hz load."
+    },
+    {
+      "id": "camera-bank-switch",
+      "url": "https://www.ti.com/product/TS5MP646",
+      "scope": "Four-data-lane 2:1 MIPI switch. Banking two physical orientations does not time-multiplex azimuth coverage."
+    },
+    {
+      "id": "gnss",
+      "url": "https://docs.sparkfun.com/SparkFun_u-blox_MAX-M10S/hardware_overview/",
+      "scope": "3.3 V breakout. Complete assembly includes antenna, local supply and RF selection; chip tracking power is not installed power."
+    },
+    {
+      "id": "gnss-antenna",
+      "url": "https://www.sparkfun.com/gps-gnss-magnetic-mount-antenna-3m-sma.html",
+      "scope": "GPS-14986: 75 g with 3 m cable; 3-5 V active antenna, 10 mA LNA. Two physical orientations; one active."
+    },
+    {
+      "id": "ais",
+      "url": "https://www.quark-elec.com/doc/QK-A026_manual.pdf",
+      "scope": "QK-A024 (no GPS): less than 120 mA at 5 V; A026 is less than 160 mA. Manufacturer requests greater than 500 mA 5 V supply. Selected A024 uses wired USB, no WiFi saving assumed. Installed antenna/mass is a project estimate."
+    },
+    {
+      "id": "telemetry",
+      "url": "https://www.waveshare.com/wiki/SIM7080G_Cat-M/NB-IoT_HAT",
+      "scope": "Manufacturer indexed wiki: SIM7080G LTE-M/NB-IoT, UART, 5 V HAT. Direct fetch 403. Average airtime, registration and peak are design estimates, not observed performance."
+    },
+    {
+      "id": "nav-heads",
+      "url": "https://www.hellamarine.com/shop/navigation-lights/pair/naviled-compact-pair/naviled-compact-2-nm-navigation-light-pair/",
+      "scope": "NaviLED Compact 2 NM short-lead heads: 60 g each. Selected architecture uses separate port/starboard/stern heads, not the heavier Trio."
+    },
+    {
+      "id": "reference-trio",
+      "url": "https://www.hellamarine.com/shop/navigation-lights/tri-colour/naviled-trio-tri-colour-navigation-lamp/",
+      "scope": "Unselected comparison: 400 g, less than 3.5 W tri-colour, less than 1.5 W anchor."
+    },
+    {
+      "id": "allround",
+      "url": "https://www.hellamarine.com/shop/navigation-lights/all-round-360/naviled-360/naviled-360-pro-surface-mount-all-round-navigation/",
+      "scope": "Manufacturer NaviLED 360 PRO: white 2LT 980 910-121, red 2LT 980 910-521; 150 g with 1.4 m cable, 1.5 W, 12-24 V. Mode siting/deployment matrix remain unaccepted."
+    },
+    {
+      "id": "horn",
+      "url": "https://www.wholesalemarine.com/content/PDFs/AFI_10035_Specs.pdf",
+      "scope": "Manufacturer Marinco one-page specification hosted by retailer: 10035, 12 V, max 3 A, 106 dBA at 1 m. No mass supplied; 300 g/head is an installation estimate. No submerged-operation qualification."
+    },
+    {
+      "id": "shape-actuator",
+      "url": "https://www.hiteccs.com/actuators/product-details/HS-5086WP",
+      "scope": "PWM 6 V micro actuator, IP67. Full shape mechanism is custom; manufacturer lists preorder, availability must be confirmed before purchase."
+    },
+    {
+      "id": "buck-rail",
+      "url": "https://www.ti.com/product/TPS543620",
+      "scope": "4-18 V input, 6 A output synchronous buck. Custom board operating point/thermal testing required."
+    },
+    {
+      "id": "buck-boost-rail",
+      "url": "https://www.ti.com/product/TPS55288",
+      "scope": "Buck-boost suitable for regulated 12 V across 4S battery range; 12 V 5 A is a board design target, not guaranteed by chip headline current."
+    },
+    {
+      "id": "cells",
+      "url": "https://www.molicel.com/product/inr-21700-p45b/",
+      "scope": "P45B cell family. Complete battery includes protection, interconnects, holders, restraint and enclosure."
+    },
+    {
+      "id": "cell-minimum",
+      "url": "https://www.molicel.com/cn/wp-content/uploads/Q1201-UN-P45B-4.35Ah-R7A1-TW2305060-001.pdf",
+      "scope": "Manufacturer-hosted test report: 3.6 V, 4.35 Ah minimum, 15.66 Wh. Do not substitute 4.5 Ah typical for minimum."
+    },
+    {
+      "id": "cell-mass",
+      "url": "https://www.molicel.com/wp-content/uploads/FSSF00069AC-Molicel-Prototype-Rechargeable-Li-ion-Cells-EMT3-ONLY.pdf",
+      "scope": "Manufacturer shipping sheet lists 70 g cell mass. Pack mass adds explicitly modeled support."
+    },
+    {
+      "id": "pack-protection",
+      "url": "https://www.ti.com/product/BQ76922",
+      "scope": "3-5 series battery monitor/protector. Complete custom board needs FETs, fuses, sensors and safe pack integration."
+    },
+    {
+      "id": "thrusters",
+      "url": "https://docs.bluerobotics.com/downloads/",
+      "scope": "Manufacturer T200: standard air mass 427 g; 7-20 V range; full throttle can greatly exceed selected pair budget. Use air mass for vessel rollup."
+    },
+    {
+      "id": "thruster-operation",
+      "url": "https://bluerobotics.com/learn/thruster-usage-guide/",
+      "scope": "Wet operation, power and ESC interface. Opposed installation is a project proposal, not manufacturer-guaranteed surface/inverted capability."
+    },
+    {
+      "id": "esc",
+      "url": "https://bluerobotics.com/store/thrusters/speed-controllers/besc30-r3/",
+      "scope": "Basic ESC R3: 16.3 g, 7-26 V, cooling-dependent 30 A. Additional inhibit/current hardware and wiring are explicit estimates."
+    },
+    {
+      "id": "cellular-antenna",
+      "url": "https://www.taoglas.com/product/fxub63-ultra-wide-band-flex-antenna/",
+      "scope": "FXUB63.07.0150C, U.FL, 600-6000 MHz, 2 g bare antenna/cable; installed assembly estimate includes extra support."
+    },
+    {
+      "id": "event-storage",
+      "url": "https://www.swissbit.com/en/products/flash-storage/industrial-microsd-card",
+      "scope": "S-56u 3D pSLC industrial microSD family, 4-128 GB. Selected 8 GB event journal has project board/mount, power and retention assumptions; no power-fail firmware acceptance."
+    },
+    {
+      "id": "storage-ownership",
+      "url": "https://www.ti.com/product/TS3A27518E",
+      "scope": "Six-channel bidirectional 1:2 signal switch selected in IC-01 recovery support for exclusive storage bus ownership; NR-01 uses direct wiring."
+    }
+  ],
+  "limitations": [
+    "Custom C6490 carrier, camera bank and IMX708 driver must be developed; one processor feasibility is assumed, not measured.",
+    "Supplier mass is used only where stated; all other masses and load envelopes are explicit engineering estimates.",
+    "Opposite-orientation optical, GNSS and signal assemblies require physical clearance above water.",
+    "Signals are a proposed capability inventory, not an accepted deployment compliance matrix.",
+    "Four T200s provide two separate differential pairs; their brackets, drag, immersion, thrust at the power cap and recovery speed remain unqualified.",
+    "No measured water ingress, EMC, thermal, radio coverage, battery ageing or cold-weather evidence.",
+    "Main sailing drives and rig choice remain outside fixed-equipment closure.",
+    "Pricing/MOQ for the custom carrier/module and total cost remain unresolved; no low-cost claim is established."
+  ]
+}

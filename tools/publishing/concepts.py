@@ -1,4 +1,4 @@
-"""Publish equal-scale concept sketches from accepted sizing evidence."""
+"""Publish current configuration geometry or explicitly requested archived concepts."""
 
 import argparse
 import hashlib
@@ -6,7 +6,7 @@ import json
 from pathlib import Path
 import numpy as np
 from tools.boat_analysis.evidence.continuation import compatible_stages
-from tools.boat_analysis.evidence.records import run_record, digest
+from tools.boat_analysis.evidence.records import run_record, digest, source_hashes
 from tools.boat_analysis.model.runtime import ROOT
 from tools.boat_analysis.geometry.export import export_candidate, COLORS
 
@@ -38,7 +38,7 @@ def figures(candidates, destination):
                 ("Top", 90, -90),
             ]
         ):
-            ax = fig.add_subplot(2, 4, row * 4 + col + 1, projection="3d")
+            ax = fig.add_subplot(len(candidates), 4, row * 4 + col + 1, projection="3d")
             for component, mesh in meshes.items():
                 ax.add_collection3d(
                     Poly3DCollection(
@@ -85,8 +85,58 @@ def figures(candidates, destination):
     plt.close(fig)
 
 
-def render(output, run=RUN, figures_dir=None):
-    """Export archived concept meshes, metadata, and comparison figures; return manifest entries."""
+def render_current(output, figures_dir=None):
+    """Export IC-01 from native inputs with current calculation/source provenance.
+
+    Mass and waterline are current calculations, not historical acceptance results.
+    This geometry illustration does not qualify the vessel or select its rig.
+    """
+    from tools.boat_analysis.mission.integrated_sizing import named_configuration
+    from tools.boat_analysis.model.vessel import CoupledModel
+    from tools.boat_analysis.model.install import REVISION
+
+    values, design = named_configuration()
+    model = CoupledModel()
+    for name, value in zip(
+        values["parameterNames"], values["parameterValues"], strict=True
+    ):
+        model.parameters[model.c["parameterNames"].index(name)] = value
+    sources = [
+        p.relative_to(ROOT).as_posix()
+        for p in (ROOT / "tools/boat_analysis/geometry").glob("*.py")
+    ]
+    provenance = dict(
+        configuration="BlueDogConfigurationIC01::design",
+        sourceHashes=source_hashes(sources),
+        runtimeRevision=REVISION,
+        scope="Current configuration illustration; no physical qualification or archived-result reproduction.",
+    )
+    output = Path(output)
+    output.mkdir(parents=True, exist_ok=True)
+    label = f"candidate-{design['length_m']:.1f}".replace(".", "p")
+    meshes, meta = export_candidate(
+        model, design, output / (label + ".glb"), provenance=provenance
+    )
+    meta.update(configurationId=values["identifier"], **provenance)
+    (output / (label + ".json")).write_text(
+        json.dumps(meta, indent=2) + "\n", encoding="utf-8"
+    )
+    entries = [{"file": label + ".glb", "metadata": label + ".json", **meta}]
+    (output / "candidates.json").write_text(
+        json.dumps(entries, indent=2) + "\n", encoding="utf-8"
+    )
+    (output / "index.html").write_text(
+        (ROOT / "tools/publishing/concepts.html").read_text(encoding="utf-8"),
+        encoding="utf-8",
+    )
+    figures([(meshes, meta)], figures_dir or output)
+    return entries
+
+
+def render(output, run=None, figures_dir=None):
+    """Export the current configuration, or a strictly compatible explicit archive."""
+    if run is None:
+        return render_current(output, figures_dir)
     from tools.boat_analysis.model.vessel import CoupledModel
 
     directory = ROOT / "evidence/runs" / run
@@ -134,7 +184,9 @@ def render(output, run=RUN, figures_dir=None):
 
 if __name__ == "__main__":
     p = argparse.ArgumentParser(description=__doc__)
-    p.add_argument("--run", default=RUN)
+    p.add_argument(
+        "--run", help="Explicit compatible archived run; default exports current IC-01"
+    )
     p.add_argument("--output", type=Path, default=ROOT / "build/concepts")
     p.add_argument("--figures", type=Path)
     a = p.parse_args()

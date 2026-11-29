@@ -9,6 +9,7 @@ from pathlib import Path, PurePosixPath
 import posixpath
 import re
 import shutil
+import stat
 import subprocess
 import tempfile
 from urllib.parse import urlsplit, unquote
@@ -389,7 +390,18 @@ def build(source_dir, output_dir):
         staged = Path(scratch) / "site"
         pages = _build(source_dir, staged)
         if output_dir.exists():
-            shutil.rmtree(output_dir)
+
+            def writable_retry(function, path, error):
+                if (
+                    os.name != "nt"
+                    or not isinstance(error, PermissionError)
+                    or not Path(path).resolve().is_relative_to(output_dir)
+                ):
+                    raise error
+                os.chmod(path, stat.S_IWRITE)
+                function(path)
+
+            shutil.rmtree(output_dir, onexc=writable_retry)
         staged.rename(output_dir)
     return pages
 

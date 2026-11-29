@@ -57,7 +57,7 @@ def run():
             }
         )
     sources = [
-        "models/libraries/analysis.sysml",
+        "models/libraries/marine/resistance.sysml",
         "tools/boat_analysis/model/resistance.py",
         "tools/boat_analysis/geometry/hull.py",
         "tools/boat_analysis/optimization/resistance_audit.py",

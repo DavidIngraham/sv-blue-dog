@@ -9,7 +9,7 @@ from tools.boat_analysis.mission.maneuver import ManeuverDynamics
 
 def run():
     """Write synthetic maneuver trajectories and the derived encounter envelope."""
-    inputs = analysis_values("BlueDog::Analyses::ManeuverDynamics::StudyInputs")
+    inputs = analysis_values("BlueDogAnalysisManeuverDynamics::StudyInputs")
     runs = []
     for interval in inputs["intervalsS"]:
         for index, name in enumerate(inputs["names"]):
@@ -76,7 +76,7 @@ def run():
         scope="Native encounter timing sensitivities; original traffic "
         "requirement unchanged; weed cases are separate sensitivities.",
         qualified=False,
-        outputs=analysis_values("BlueDog::Analyses::EncounterEnvelope::Summary"),
+        outputs=analysis_values("BlueDogAnalysisEncounterEnvelope::Summary"),
         sourceHashes=record["sourceHashes"],
     )
     output_path("encounter-envelope.json").write_text(

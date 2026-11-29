@@ -29,14 +29,14 @@ package Page_structures_and_recovery_0 {
     private import DiagramLayout::*;
     view StrengthRelationships : GeneralView {
         filter @SysML::RequirementUsage;
-        expose BlueDog::Requirements::Structure::structuralIntegrity;
-        expose BlueDog::Requirements::Structure::bendingStrength;
-        expose BlueDog::Requirements::Structure::panelStrength;
-        expose BlueDog::Requirements::Structure::rootProofLoad;
-        metadata Layout about BlueDog::Requirements::Structure::structuralIntegrity { x = 400; y = 0; }
-        metadata Layout about BlueDog::Requirements::Structure::bendingStrength { x = 0; y = 240; }
-        metadata Layout about BlueDog::Requirements::Structure::panelStrength { x = 400; y = 240; }
-        metadata Layout about BlueDog::Requirements::Structure::rootProofLoad { x = 800; y = 240; }
+        expose BlueDogRequirementsStructure::structuralIntegrity;
+        expose BlueDogRequirementsStructure::bendingStrength;
+        expose BlueDogRequirementsStructure::panelStrength;
+        expose BlueDogRequirementsStructure::rootProofLoad;
+        metadata Layout about BlueDogRequirementsStructure::structuralIntegrity { x = 400; y = 0; }
+        metadata Layout about BlueDogRequirementsStructure::bendingStrength { x = 0; y = 240; }
+        metadata Layout about BlueDogRequirementsStructure::panelStrength { x = 400; y = 240; }
+        metadata Layout about BlueDogRequirementsStructure::rootProofLoad { x = 800; y = 240; }
     }
 }
 ```
@@ -47,14 +47,14 @@ package Page_structures_and_recovery_1 {
     private import DiagramLayout::*;
     view StiffnessRelationships : GeneralView {
         filter @SysML::RequirementUsage;
-        expose BlueDog::Requirements::Structure::structuralIntegrity;
-        expose BlueDog::Requirements::Structure::appendageDeflection;
-        expose BlueDog::Requirements::Structure::hullDeflection;
-        expose BlueDog::Requirements::Structure::panelDeflection;
-        metadata Layout about BlueDog::Requirements::Structure::structuralIntegrity { x = 400; y = 0; }
-        metadata Layout about BlueDog::Requirements::Structure::appendageDeflection { x = 0; y = 240; }
-        metadata Layout about BlueDog::Requirements::Structure::hullDeflection { x = 400; y = 240; }
-        metadata Layout about BlueDog::Requirements::Structure::panelDeflection { x = 800; y = 240; }
+        expose BlueDogRequirementsStructure::structuralIntegrity;
+        expose BlueDogRequirementsStructure::appendageDeflection;
+        expose BlueDogRequirementsStructure::hullDeflection;
+        expose BlueDogRequirementsStructure::panelDeflection;
+        metadata Layout about BlueDogRequirementsStructure::structuralIntegrity { x = 400; y = 0; }
+        metadata Layout about BlueDogRequirementsStructure::appendageDeflection { x = 0; y = 240; }
+        metadata Layout about BlueDogRequirementsStructure::hullDeflection { x = 400; y = 240; }
+        metadata Layout about BlueDogRequirementsStructure::panelDeflection { x = 800; y = 240; }
     }
 }
 ```
@@ -86,6 +86,8 @@ The following archived 2.009 m reference study covers sealed, freely flooded and
 ![Restoring moment versus heel for the archived 2.009 m reference, comparing sealed, freely flooded and water-retaining wing states. Crosses mark pitch-unstable equilibria.](figures/coupled-recovery.svg)
 
 </details>
+
+Every team must provide a means of recovery; the challenge does not mandate an onboard system. NR-01 allocates retrieval to team members with a kayak and carries no recovery-only propulsion, controller or battery. Its flotation, component retention and primary safety-hold functions still need evidence, as do kayak access, locating and pickup under the declared conditions.
 
 Unassisted self-righting and powered recovery answer different needs. A boat that preserves the required safety capabilities while inverted and regains upright control without motor use or intervention may continue qualifying. IC-01 also allocates inverted powered recovery for a casualty that cannot do so; using that path ends qualification. Neither sampled static righting moments nor a simulated shore approach demonstrates either physical capability.
 

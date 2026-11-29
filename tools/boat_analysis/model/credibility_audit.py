@@ -6,7 +6,7 @@ from collections import Counter
 from dataclasses import asdict
 import hashlib, json
 from pathlib import Path
-from .runtime import ROOT, connection, model_files
+from .runtime import ROOT, model_files
 from .install import REVISION
 
 
@@ -19,11 +19,11 @@ def native_credibility_audit(sources=None):
     sources = (
         tuple(sources)
         if sources is not None
-        else tuple((str(p), p.read_text()) for p in model_files())
+        else tuple((str(p), p.read_text(encoding="utf-8")) for p in model_files())
     )
-    q = ROOT / "tools/publishing/reference.sysml"
+    q = ROOT / "models/vehicle/verification/analysis-queries.sysml"
     sources = source_snapshots(sources)
-    m = parse_model((*sources, (str(q), q.read_text())), strict=True)
+    m = parse_model(sources, strict=True)
     roots = sorted({c.id for r in project_roots(m) for c in r.children()})
     inventory = m.query(
         scope=roots,
@@ -35,20 +35,22 @@ def native_credibility_audit(sources=None):
             "value": ["AnalysisCaseDefinition", "AnalysisCaseUsage"],
         },
     )
-    table = m.run_document_query("BlueDogAnalysisDocuments::Uses")
+    table = m.run_document_query(
+        "BlueDogAnalysisQueries::Uses", bindings={"packageNames": roots}
+    )
     rows = {r.element.id: r for r in table}
     errors = []
-    for case in inventory:
-        row = rows.get(case.id)
-        if row is None:
-            errors.append("A03 Analysis absent from use register: " + case.id)
-        elif any(
-            len(c) != 1 or not isinstance(c[0], str) or not c[0].strip()
-            for c in row.cells
-        ):
-            errors.append("A05 Missing/ambiguous use or limitation: " + case.id)
-    if set(rows) - {c.id for c in inventory}:
-        errors.append("A03 Register contains non-analysis rows")
+    checks = m.run_document_query(
+        "BlueDogAnalysisQueries::UseChecks", bindings={"packageNames": roots}
+    )
+    if not checks.columns or not checks.rows:
+        raise ValueError("Native analysis checks returned no objectives")
+    for row in checks:
+        for message, cell in zip(checks.columns, row.cells, strict=True):
+            if len(cell) != 1 or type(cell[0]) is not bool:
+                raise ValueError("Unevaluated native analysis check: " + row.element.id)
+            if not cell[0]:
+                errors.append(message + ": " + row.element.id)
     return dict(
         runtimeRevision=REVISION,
         modelHash=m.hash,
@@ -57,7 +59,7 @@ def native_credibility_audit(sources=None):
             for p, t in sources
         },
         auditSources={
-            str(p.relative_to(ROOT)): hashlib.sha256(p.read_text().encode()).hexdigest()
+            str(p.relative_to(ROOT)): hashlib.sha256(p.read_bytes()).hexdigest()
             for p in (q, Path(__file__), ROOT / "tools/failure_analysis/library.py")
         },
         diagnostics=[str(d) for d in m.diagnostics],

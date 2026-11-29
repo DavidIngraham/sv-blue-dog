@@ -1,17 +1,27 @@
 """Ingest recorded bus and target-observation measurements; never invent hardware data."""
 
-from tools.boat_analysis.model.runtime import scalar_calculation
-import argparse, csv, hashlib, json, math
+import argparse
+import csv
+import hashlib
+import json
+import math
 from pathlib import Path
 import numpy as np
-from tools.boat_analysis.model.runtime import load_model, analysis_values
+from tools.boat_analysis.model.runtime import load_model, scalar_calculation
+from tools.boat_analysis.model.install import REVISION
 
 
-def ingest(power_path, observation_path, metadata_path):
+def ingest(power_path, observation_path, metadata_path, *, model=None):
     """Validate recorded power/observation inputs and derive measured summary quantities.
 
     Return metadata, raw-file hashes, bus power summaries, and native capacity
-    screening. Missing measurement records are not replaced with invented samples."""
+    screening against the explicitly historical candidate allocation. ``model``
+    binds a caller's native snapshot; otherwise load the checkout model. Python
+    owns record validation, trapezoidal integration and quantile estimation;
+    native calculations own replacement admission and accounting. All powers
+    are watts and times seconds. Missing detections have no latency. Invalid
+    records or inadmissible replacement claims raise ValueError.
+    """
     paths = [Path(p) for p in (power_path, observation_path, metadata_path)]
     metadata = json.loads(paths[2].read_text())
     for key in (
@@ -77,39 +87,45 @@ def ingest(power_path, observation_path, metadata_path):
     ):
         raise ValueError("Ordered distinct frame times required")
     replaced = float(metadata.get("replacedBaseElectronicsW", 0))
-    base = analysis_values("BlueDog::Analyses::EncounterFeasibility::Inputs")[
-        "baselineElectronicsW"
-    ]
-    if not math.isfinite(replaced) or not 0 <= replaced <= base:
+    m = model if model is not None else load_model()
+    policy = "BlueDogAnalysisMeasurementAccounting::"
+    if not math.isfinite(replaced) or not scalar_calculation(
+        m, policy + "ReplacementAllowed", arguments=[replaced]
+    ):
         raise ValueError("Replacement exceeds the existing base electronics allocation")
-    if replaced and not metadata.get("replacementScope"):
+    if not scalar_calculation(
+        m,
+        policy + "ScopeDeclared",
+        arguments=[replaced, bool(metadata.get("replacementScope"))],
+    ):
         raise ValueError(
             "Identify exactly which base functions the measured stack replaces"
         )
-    m = load_model()
     increment = float(
         scalar_calculation(
             m,
-            "BlueDog::Analyses::EncounterFeasibility::InstalledIncrement",
+            "BlueDogAnalysisEncounterFeasibility::InstalledIncrement",
             arguments=[average, replaced],
         )
     )
     headroom = float(
         scalar_calculation(
             m,
-            "BlueDog::Analyses::EncounterFeasibility::EnergyScreen",
+            "BlueDogAnalysisEncounterFeasibility::EnergyScreen",
             arguments=[increment],
         )
     )
     capacity = float(
         scalar_calculation(
             m,
-            "BlueDog::Analyses::EncounterFeasibility::CapacityLowerBound",
+            "BlueDogAnalysisEncounterFeasibility::CapacityLowerBound",
             arguments=[increment],
         )
     )
     return dict(
         metadata=metadata,
+        modelHash=m.hash,
+        runtimeRevision=REVISION,
         sourceFiles={
             str(p.resolve()): hashlib.sha256(p.read_bytes()).hexdigest() for p in paths
         },
@@ -120,13 +136,18 @@ def ingest(power_path, observation_path, metadata_path):
         latencyP95S=float(np.quantile(latency, 0.95)) if latency else None,
         targetPresentFrames=len(observations),
         missedFrames=misses,
-        missFraction=misses / len(observations),
+        missFraction=float(
+            scalar_calculation(
+                m, policy + "MissFraction", arguments=[misses, len(observations)]
+            )
+        ),
         incrementalBusW=increment,
         remainingCandidateWh=headroom,
         fixedPassageCapacityLowerBoundWh=capacity,
-        physicalQualification=False,
-        hardwareSelected=False,
-        resizingStatus="requires coupled mass, packaging, peak and passage replay; fixed-passage capacity is not a feasible resized design",
+        physicalQualification=m.eval(policy + "physicalQualification"),
+        hardwareSelected=m.eval(policy + "hardwareSelected"),
+        resizingStatus=m.eval(policy + "resizingStatus"),
+        screenConfiguration=m.eval(policy + "screenConfiguration"),
     )
 
 

@@ -1,0 +1,1354 @@
+{
+  "status": "One-shot editing pass; tests, collection, preparation, native execution and rendering deferred for owner approval.",
+  "files": {
+    "tests/test_aerodynamic_figures.py": {
+      "destination": "tests/tooling/publishing/test_aerodynamic_figures.py",
+      "category": "publishing",
+      "deletedDefinitions": [],
+      "movedModelDefinitions": [],
+      "retainedDefinitions": [
+        "test_gallery_assets_and_sample_provenance"
+      ],
+      "reason": "Tooling contract: transport, external numerical implementation, publication, provenance or orchestration. Engineering acceptance stays in the model.",
+      "deletionReason": null,
+      "editedDefinitions": [
+        "Removed fixed model/catalog/archive result expectations; retained tool fidelity."
+      ]
+    },
+    "tests/test_analysis_credibility.py": {
+      "destination": "tests/tooling/runtime/test_analysis_credibility.py",
+      "category": "runtime",
+      "deletedDefinitions": [
+        "test_missing_use_review_argument_is_rejected",
+        "test_use_limitations_are_published_as_native_content"
+      ],
+      "movedModelDefinitions": [
+        "test_native_use_inventory_covers_definitions_and_configured_usages"
+      ],
+      "retainedDefinitions": [
+        "test_both_access_paths_check_both_fingerprints",
+        "test_no_fingerprints_is_not_a_current_result",
+        "test_missing_current_record_never_implicitly_uses_archive",
+        "test_explicit_historical_roles_use_manifest_checked_reader",
+        "test_role_cannot_disguise_current_results_or_wrong_kind",
+        "test_current_valid_record_and_path_agree",
+        "test_native_inventory_detects_missing_scope_or_use",
+        "test_new_nested_typed_analysis_is_registered_without_a_package_list_edit",
+        "test_registered_reference_role_preserves_unchanged_geometry_consumers"
+      ],
+      "reason": "Tooling contract: transport, external numerical implementation, publication, provenance or orchestration. Engineering acceptance stays in the model.",
+      "deletionReason": "Removed copied engineering expectations, archived verdict locks, or redundant boundary tests tied to deleted snapshot fixtures.",
+      "editedDefinitions": [
+        "Removed fixed model/catalog/archive result expectations; retained tool fidelity."
+      ]
+    },
+    "tests/test_architecture_quality.py": {
+      "destination": "tests/tooling/runtime/test_architecture_quality.py",
+      "category": "runtime",
+      "deletedDefinitions": [
+        "test_rendered_architecture_tables_identify_both_sides"
+      ],
+      "movedModelDefinitions": [
+        "test_scenarios_responsibilities_and_exchanges_have_native_correspondences"
+      ],
+      "retainedDefinitions": [
+        "test_missing_recovery_scenario_owner_is_detected",
+        "test_missing_propulsion_responsibility_allocation_is_detected",
+        "test_missing_recovery_command_mapping_is_detected",
+        "test_archived_design_cannot_become_the_candidate_mapping_subject",
+        "test_operator_cannot_replace_candidate_propulsion_allocation",
+        "test_scope_is_required_for_shared_implementation_claims"
+      ],
+      "reason": "Tooling contract: transport, external numerical implementation, publication, provenance or orchestration. Engineering acceptance stays in the model.",
+      "deletionReason": "Duplicates model identities, topology, policy, fixed engineering outcomes or incidental publication text; no independent tooling contract.",
+      "editedDefinitions": [
+        "Removed fixed model/catalog/archive result expectations; retained tool fidelity."
+      ]
+    },
+    "tests/test_archive_observation_transport.py": {
+      "destination": "tests/tooling/evidence/test_archive_observation_transport.py",
+      "category": "evidence",
+      "deletedDefinitions": [],
+      "movedModelDefinitions": [],
+      "retainedDefinitions": [
+        "test_native_observations_preserve_archived_values",
+        "test_archive_source_revisions_and_bytes_remain_reproducible"
+      ],
+      "reason": "Tooling contract: transport, external numerical implementation, publication, provenance or orchestration. Engineering acceptance stays in the model.",
+      "deletionReason": null
+    },
+    "tests/test_behavior_contracts.py": {
+      "destination": "tests/tooling/runtime/test_behavior_contracts.py",
+      "category": "runtime",
+      "deletedDefinitions": [
+        "test_native_gate_parameters_are_required",
+        "test_native_recovery_graph_acknowledges_storage_before_actuation",
+        "test_removing_durability_barrier_changes_the_native_outcome"
+      ],
+      "movedModelDefinitions": [],
+      "retainedDefinitions": [
+        "test_qualification_restoration_adapter_preserves_native_result_and_trace",
+        "test_unknown_restoration_is_not_coerced_to_valid",
+        "test_missing_durability_acknowledgment_cannot_enable_motor"
+      ],
+      "reason": "Tooling contract: transport, external numerical implementation, publication, provenance or orchestration. Engineering acceptance stays in the model.",
+      "deletionReason": "Duplicates model identities, topology, policy, fixed engineering outcomes or incidental publication text; no independent tooling contract."
+    },
+    "tests/test_candidate_energy_budget.py": {
+      "destination": "tests/tooling/publishing/test_candidate_energy_budget.py",
+      "category": "publishing",
+      "deletedDefinitions": [
+        "test_candidate_budget_is_the_primary_published_budget"
+      ],
+      "movedModelDefinitions": [],
+      "retainedDefinitions": [
+        "test_candidate_budget_reconciles_with_archived_replay",
+        "test_candidate_budget_projection_is_reproducible"
+      ],
+      "reason": "Tooling contract: transport, external numerical implementation, publication, provenance or orchestration. Engineering acceptance stays in the model.",
+      "deletionReason": "Duplicates model identities, topology, policy, fixed engineering outcomes or incidental publication text; no independent tooling contract."
+    },
+    "tests/test_command_transport.py": {
+      "destination": "tests/tooling/runtime/test_command_transport.py",
+      "category": "runtime",
+      "deletedDefinitions": [
+        "test_native_objective_detects_removed_heading_guard"
+      ],
+      "movedModelDefinitions": [],
+      "retainedDefinitions": [
+        "test_clock_transports_native_decisions",
+        "test_clock_requires_achieved_heading_observation",
+        "test_composed_command_cases_have_explicit_execution_order",
+        "test_clock_rebinds_interleaved_observations"
+      ],
+      "reason": "Tooling contract: transport, external numerical implementation, publication, provenance or orchestration. Engineering acceptance stays in the model.",
+      "deletionReason": "Duplicates model identities, topology, policy, fixed engineering outcomes or incidental publication text; no independent tooling contract."
+    },
+    "tests/test_concept_mission.py": {
+      "destination": "tests/tooling/analysis/test_concept_mission.py",
+      "category": "analysis",
+      "deletedDefinitions": [],
+      "movedModelDefinitions": [],
+      "retainedDefinitions": [
+        "test_velocity_envelope_interpolation_and_no_extrapolation"
+      ],
+      "reason": "Tooling contract: transport, external numerical implementation, publication, provenance or orchestration. Engineering acceptance stays in the model.",
+      "deletionReason": null
+    },
+    "tests/test_configuration_budgets.py": {
+      "destination": "tests/tooling/runtime/test_configuration_budgets.py",
+      "category": "runtime",
+      "deletedDefinitions": [],
+      "movedModelDefinitions": [],
+      "retainedDefinitions": [
+        "test_all_top_level_design_parameter_parts_have_context_and_no_acceptance",
+        "test_native_accounting_consistency_findings_are_reported",
+        "test_new_unclassified_top_level_design_is_detected",
+        "test_new_unclassified_design_in_deep_namespace_is_detected"
+      ],
+      "reason": "Tooling contract: transport, external numerical implementation, publication, provenance or orchestration. Engineering acceptance stays in the model.",
+      "deletionReason": null
+    },
+    "tests/test_continuation.py": {
+      "destination": "tests/tooling/analysis/test_continuation.py",
+      "category": "analysis",
+      "deletedDefinitions": [],
+      "movedModelDefinitions": [],
+      "retainedDefinitions": [
+        "test_length_is_fixed_while_other_variable_finds_equilibrium",
+        "test_incompatible_capacity_is_not_reported_as_feasible",
+        "test_length_outside_model_bounds_rejected",
+        "test_archived_campaign_and_model_projection_agree",
+        "test_finite_passage_projection_preserves_interrupted_status_and_lineage"
+      ],
+      "reason": "Tooling contract: transport, external numerical implementation, publication, provenance or orchestration. Engineering acceptance stays in the model.",
+      "deletionReason": null
+    },
+    "tests/test_coupled_evidence.py": {
+      "destination": "tests/tooling/analysis/test_coupled_evidence.py",
+      "category": "analysis",
+      "deletedDefinitions": [],
+      "movedModelDefinitions": [],
+      "retainedDefinitions": [
+        "test_replay_enforces_energy_before_using_a_diagnostic"
+      ],
+      "reason": "Tooling contract: transport, external numerical implementation, publication, provenance or orchestration. Engineering acceptance stays in the model.",
+      "deletionReason": null
+    },
+    "tests/test_coupled_operation.py": {
+      "destination": "tests/tooling/analysis/test_coupled_operation.py",
+      "category": "analysis",
+      "deletedDefinitions": [
+        "test_finite_search_keeps_peak_but_removes_daily_energy_constraints"
+      ],
+      "movedModelDefinitions": [],
+      "retainedDefinitions": [
+        "test_wetted_surface_excludes_waterplane_cap",
+        "test_ballast_volume_and_nonoverlap",
+        "test_compiled_operation_matches_interpreter",
+        "test_coupled_geometry_mass_and_hydrostatics_share_wing_pose",
+        "test_generated_interfaces_use_native_numeric_sequences",
+        "test_compiled_structure_matches_native_calculation",
+        "test_shared_search_jacobian_preserves_both_constraint_blocks",
+        "test_design_cache_preserves_state_dependent_results",
+        "test_search_derivative_does_not_cross_a_polar_interpolation_breakpoint"
+      ],
+      "reason": "Tooling contract: transport, external numerical implementation, publication, provenance or orchestration. Engineering acceptance stays in the model.",
+      "deletionReason": "Duplicates model identities, topology, policy, fixed engineering outcomes or incidental publication text; no independent tooling contract."
+    },
+    "tests/test_coupled_sizing.py": {
+      "destination": "tests/tooling/analysis/test_coupled_sizing.py",
+      "category": "analysis",
+      "deletedDefinitions": [
+        "test_mass_reference_provenance"
+      ],
+      "movedModelDefinitions": [],
+      "retainedDefinitions": [
+        "test_box_metrics_are_independent_of_tetrahedral_internal_faces",
+        "test_square_skin_section_matches_closed_form_and_rotation",
+        "test_shape_scaling_and_degenerate_foil_tip_cells",
+        "test_compiled_mass_matches_native_cases",
+        "test_polar_nodes_provenance_and_no_extrapolation"
+      ],
+      "reason": "Tooling contract: transport, external numerical implementation, publication, provenance or orchestration. Engineering acceptance stays in the model.",
+      "deletionReason": "Duplicates model identities, topology, policy, fixed engineering outcomes or incidental publication text; no independent tooling contract.",
+      "editedDefinitions": [
+        "Removed fixed model/catalog/archive result expectations; retained tool fidelity."
+      ]
+    },
+    "tests/test_course.py": {
+      "destination": "tests/tooling/analysis/test_course.py",
+      "category": "analysis",
+      "deletedDefinitions": [],
+      "movedModelDefinitions": [
+        "test_model_gate_segments_clear_charted_land_and_restrictions"
+      ],
+      "retainedDefinitions": [
+        "test_finite_directed_gate_crossing",
+        "test_frame_round_trip_and_offset"
+      ],
+      "reason": "Tooling contract: transport, external numerical implementation, publication, provenance or orchestration. Engineering acceptance stays in the model.",
+      "deletionReason": null
+    },
+    "tests/test_course_map.py": {
+      "destination": "tests/tooling/publishing/test_course_map.py",
+      "category": "publishing",
+      "deletedDefinitions": [],
+      "movedModelDefinitions": [],
+      "retainedDefinitions": [
+        "test_rendered_tracks_retain_model_coordinates",
+        "test_satellite_overlay_uses_returned_extent_and_north_up"
+      ],
+      "reason": "Tooling contract: transport, external numerical implementation, publication, provenance or orchestration. Engineering acceptance stays in the model.",
+      "deletionReason": null
+    },
+    "tests/test_course_recovery.py": {
+      "destination": "tests/tooling/runtime/test_course_recovery.py",
+      "category": "runtime",
+      "deletedDefinitions": [],
+      "movedModelDefinitions": [],
+      "retainedDefinitions": [
+        "test_segment_adapter_preserves_native_values_and_infeasibility"
+      ],
+      "reason": "Tooling contract: transport, external numerical implementation, publication, provenance or orchestration. Engineering acceptance stays in the model.",
+      "deletionReason": null
+    },
+    "tests/test_current_sizing.py": {
+      "destination": "tests/tooling/evidence/test_current_sizing.py",
+      "category": "evidence",
+      "deletedDefinitions": [],
+      "movedModelDefinitions": [],
+      "retainedDefinitions": [
+        "test_current_sources_and_projection_are_reproducible",
+        "test_full_search_keeps_design_free_and_controls_in_declared_domain",
+        "test_current_replay_has_all_scenarios_and_native_reviews_match_evidence"
+      ],
+      "reason": "Tooling contract: transport, external numerical implementation, publication, provenance or orchestration. Engineering acceptance stays in the model.",
+      "deletionReason": null
+    },
+    "tests/test_decision_management.py": {
+      "destination": "tests/tooling/runtime/test_decision_management.py",
+      "category": "runtime",
+      "deletedDefinitions": [
+        "test_retained_basis_state_is_checked_without_reclassifying_its_content"
+      ],
+      "movedModelDefinitions": [],
+      "retainedDefinitions": [
+        "test_native_decision_scope_and_current_evidence_are_explicit",
+        "test_native_audit_detects_scope_or_criterion_corruption",
+        "test_new_unclassified_working_decision_is_detected",
+        "test_acceptance_flag_without_actual_disposition_identity_is_detected",
+        "test_record_outside_register_scopes_is_not_silently_omitted"
+      ],
+      "reason": "Tooling contract: transport, external numerical implementation, publication, provenance or orchestration. Engineering acceptance stays in the model.",
+      "deletionReason": "Duplicates model identities, topology, policy, fixed engineering outcomes or incidental publication text; no independent tooling contract."
+    },
+    "tests/test_declarative_studies.py": {
+      "destination": "tests/tooling/runtime/test_declarative_studies.py",
+      "category": "runtime",
+      "deletedDefinitions": [],
+      "movedModelDefinitions": [],
+      "retainedDefinitions": [
+        "test_defaults_are_explicit_and_native_values_preserve_their_types",
+        "test_invalid_root_configuration_fails_before_model_loading",
+        "test_only_explicit_scalar_assumptions_are_allowed",
+        "test_external_assumptions_require_rationale_and_reject_executable_fields",
+        "test_duplicate_yaml_keys_are_not_silently_overwritten",
+        "test_selectors_cannot_silently_broaden_or_pick_first",
+        "test_missing_and_ambiguous_matches_report_selector_path",
+        "test_discovered_cases_are_ordered_by_native_id_and_repeated_runs_are_stable",
+        "test_new_model_case_is_discovered_without_a_python_registry_edit",
+        "test_subject_binding_uses_an_identified_model_configuration_and_records_assumptions",
+        "test_missing_unknown_or_wrongly_typed_inputs_cannot_pass",
+        "test_failed_native_objectives_are_retained_distinctly_from_execution_errors",
+        "test_nonfinite_external_assumptions_fail_with_argument_path",
+        "test_scalar_bindings_cannot_masquerade_as_native_dimensional_values",
+        "test_argument_keys_cannot_collapse_into_an_overwritten_binding",
+        "test_yaml_cannot_invoke_python_or_hide_bindings_in_merges",
+        "test_preloaded_configuration_cannot_execute_after_its_source_changes",
+        "test_injected_stale_snapshot_cannot_claim_current_disk_provenance",
+        "test_native_trade_evaluations_export_without_losing_tie_or_selection_semantics",
+        "test_nested_unrepresentable_output_is_execution_error_with_retained_native_report"
+      ],
+      "reason": "Tooling contract: transport, external numerical implementation, publication, provenance or orchestration. Engineering acceptance stays in the model.",
+      "deletionReason": null
+    },
+    "tests/test_design_boundary.py": {
+      "destination": "tests/tooling/runtime/test_design_boundary.py",
+      "category": "runtime",
+      "deletedDefinitions": [],
+      "movedModelDefinitions": [],
+      "retainedDefinitions": [
+        "test_records_preserve_model_vectors_and_reject_drift",
+        "test_configuration_accepts_record_without_numerical_change",
+        "test_mass_kernel_accepts_both_typed_inputs",
+        "test_ballast_density_invalidates_geometry_cache"
+      ],
+      "reason": "Tooling contract: transport, external numerical implementation, publication, provenance or orchestration. Engineering acceptance stays in the model.",
+      "deletionReason": null
+    },
+    "tests/test_design_explorer.py": {
+      "destination": "tests/tooling/publishing/test_design_explorer.py",
+      "category": "publishing",
+      "deletedDefinitions": [],
+      "movedModelDefinitions": [],
+      "retainedDefinitions": [
+        "test_native_contract_export"
+      ],
+      "reason": "Tooling contract: transport, external numerical implementation, publication, provenance or orchestration. Engineering acceptance stays in the model.",
+      "deletionReason": null
+    },
+    "tests/test_design_frontier.py": {
+      "destination": "tests/tooling/analysis/test_design_frontier.py",
+      "category": "analysis",
+      "deletedDefinitions": [],
+      "movedModelDefinitions": [],
+      "retainedDefinitions": [
+        "test_frontier_preserves_mass_speed_trade_and_rejects_dominated",
+        "test_equal_metrics_do_not_silently_discard_different_concepts",
+        "test_feasible_iterates_survive_infeasible_termination_and_seed_next_objective"
+      ],
+      "reason": "Tooling contract: transport, external numerical implementation, publication, provenance or orchestration. Engineering acceptance stays in the model.",
+      "deletionReason": null
+    },
+    "tests/test_development_risks.py": {
+      "destination": "tests/tooling/publishing/test_development_risks.py",
+      "category": "publishing",
+      "deletedDefinitions": [],
+      "movedModelDefinitions": [],
+      "retainedDefinitions": [
+        "test_risk_actions_are_published_from_model",
+        "test_standard_risk_metadata_and_unknown_probability",
+        "test_assessment_basis_and_evidence_are_published"
+      ],
+      "reason": "Tooling contract: transport, external numerical implementation, publication, provenance or orchestration. Engineering acceptance stays in the model.",
+      "deletionReason": null
+    },
+    "tests/test_documentation.py": {
+      "destination": "tests/tooling/publishing/test_documentation.py",
+      "category": "publishing",
+      "deletedDefinitions": [],
+      "movedModelDefinitions": [],
+      "retainedDefinitions": [
+        "test_repository_markdown_links_resolve",
+        "test_generated_index_links_every_focused_requirement_page",
+        "test_rendered_internal_links_and_fragments_resolve"
+      ],
+      "reason": "Tooling contract: transport, external numerical implementation, publication, provenance or orchestration. Engineering acceptance stays in the model.",
+      "deletionReason": null
+    },
+    "tests/test_encounter_continuation.py": {
+      "destination": "tests/tooling/runtime/test_encounter_continuation.py",
+      "category": "runtime",
+      "deletedDefinitions": [],
+      "movedModelDefinitions": [],
+      "retainedDefinitions": [
+        "test_completed_recovery_result_uses_standard_json"
+      ],
+      "reason": "Tooling contract: transport, external numerical implementation, publication, provenance or orchestration. Engineering acceptance stays in the model.",
+      "deletionReason": null
+    },
+    "tests/test_encounter_envelope.py": {
+      "destination": "tests/tooling/runtime/test_encounter_envelope.py",
+      "category": "runtime",
+      "deletedDefinitions": [],
+      "movedModelDefinitions": [],
+      "retainedDefinitions": [
+        "test_interleaved_inputs_do_not_leak_between_native_evaluations",
+        "test_missing_inputs_cannot_reuse_previous_response_bound",
+        "test_summary_native_cli_client_parity"
+      ],
+      "reason": "Tooling contract: transport, external numerical implementation, publication, provenance or orchestration. Engineering acceptance stays in the model.",
+      "deletionReason": null
+    },
+    "tests/test_failure_companion.py": {
+      "destination": "tests/tooling/publishing/test_failure_companion.py",
+      "category": "publishing",
+      "deletedDefinitions": [],
+      "movedModelDefinitions": [],
+      "retainedDefinitions": [
+        "test_portable_trees",
+        "test_invalid_trees_fail_closed",
+        "test_versioned_archive_preserves_native_report",
+        "test_reusable_review_query_and_image_rendering",
+        "test_cli_extracts_native_shared_cause_identities",
+        "test_cli_refuses_a_cycle_without_emitting_a_drawing"
+      ],
+      "reason": "Tooling contract: transport, external numerical implementation, publication, provenance or orchestration. Engineering acceptance stays in the model.",
+      "deletionReason": null
+    },
+    "tests/test_finite_sections.py": {
+      "destination": "tests/tooling/analysis/test_finite_sections.py",
+      "category": "analysis",
+      "deletedDefinitions": [],
+      "movedModelDefinitions": [],
+      "retainedDefinitions": [
+        "test_rectangular_skin_matches_exact_closed_form",
+        "test_circular_annulus_matches_closed_form",
+        "test_concavity_is_not_filled_by_a_convex_envelope",
+        "test_thin_limit_and_solid_saturation",
+        "test_actual_cad_and_foil_sections_cannot_exceed_their_solid_inertia",
+        "test_invalid_thickness_is_rejected"
+      ],
+      "reason": "Tooling contract: transport, external numerical implementation, publication, provenance or orchestration. Engineering acceptance stays in the model.",
+      "deletionReason": null
+    },
+    "tests/test_geometry_export.py": {
+      "destination": "tests/tooling/publishing/test_geometry_export.py",
+      "category": "publishing",
+      "deletedDefinitions": [],
+      "movedModelDefinitions": [],
+      "retainedDefinitions": [
+        "test_tetrahedron_exterior_is_closed_outward_and_volume_preserving",
+        "test_shared_internal_face_is_removed",
+        "test_candidate_glb_matches_analysis_volumes_and_dimensions"
+      ],
+      "reason": "Tooling contract: transport, external numerical implementation, publication, provenance or orchestration. Engineering acceptance stays in the model.",
+      "deletionReason": null
+    },
+    "tests/test_hull_resistance.py": {
+      "destination": "tests/tooling/analysis/test_hull_resistance.py",
+      "category": "analysis",
+      "deletedDefinitions": [
+        "test_domain_extrapolation_is_rejected",
+        "test_geometry_audit_preserves_out_of_domain_findings",
+        "test_native_interpreter_parity"
+      ],
+      "movedModelDefinitions": [],
+      "retainedDefinitions": [
+        "test_upright_hull_features_for_rectangular_prism",
+        "test_fullness_changes_prismatic_coefficient_without_changing_midship",
+        "test_deck_area_follows_fullness_geometry",
+        "test_compiled_resistance_matches_fresh_native_calculation",
+        "test_malformed_hull_input_is_rejected"
+      ],
+      "reason": "Tooling contract: transport, external numerical implementation, publication, provenance or orchestration. Engineering acceptance stays in the model.",
+      "deletionReason": null,
+      "editedDefinitions": [
+        "Compiled resistance now compares fresh native results; deleted archived result and hardcoded physical domain expectations."
+      ]
+    },
+    "tests/test_hydrostatics.py": {
+      "destination": "tests/tooling/analysis/test_hydrostatics.py",
+      "category": "analysis",
+      "deletedDefinitions": [],
+      "movedModelDefinitions": [],
+      "retainedDefinitions": [
+        "test_clipping_matches_independent_convex_hull_for_all_wet_counts",
+        "test_vertex_plane_and_vertex_permutation_invariance",
+        "test_box_displacement_translation_and_small_angle_metacentric_height",
+        "test_pitch_and_roll_are_distinct_and_sink_is_rejected",
+        "test_free_pitch_solves_offset_cg_and_reports_inverted_instability",
+        "test_geometry_changes_with_wing_camber_and_trim_without_changing_volume",
+        "test_mesh_batch_matches_independent_sum_and_checks_inputs"
+      ],
+      "reason": "Tooling contract: transport, external numerical implementation, publication, provenance or orchestration. Engineering acceptance stays in the model.",
+      "deletionReason": null
+    },
+    "tests/test_inline_views.py": {
+      "destination": "tests/tooling/publishing/test_inline_views.py",
+      "category": "publishing",
+      "deletedDefinitions": [],
+      "movedModelDefinitions": [],
+      "retainedDefinitions": [
+        "test_view_blocks_cannot_redeclare_requirements",
+        "test_native_publication_adds_context_and_formats_only_report_tables",
+        "test_reference_disclosure_preserves_heading_anchor",
+        "test_bad_view_options_fail",
+        "test_inline_view_resolves_actual_refinement_and_statements",
+        "test_unresolved_model_reference_fails_build",
+        "test_ordinary_code_fence_is_preserved",
+        "test_rebuild_removes_stale_pages_and_exports_blog_markdown",
+        "test_failed_build_preserves_last_complete_site"
+      ],
+      "reason": "Tooling contract: transport, external numerical implementation, publication, provenance or orchestration. Engineering acceptance stays in the model.",
+      "deletionReason": null
+    },
+    "tests/test_integrated_candidate.py": {
+      "destination": "tests/tooling/runtime/test_integrated_candidate.py",
+      "category": "runtime",
+      "deletedDefinitions": [
+        "test_archived_integration_record_preserves_native_screening_parity"
+      ],
+      "movedModelDefinitions": [],
+      "retainedDefinitions": [
+        "test_recorded_consequence_fields_bind_without_reinterpreting_native_verdict",
+        "test_parallel_operating_worker_binds_the_complete_candidate"
+      ],
+      "reason": "Tooling contract: transport, external numerical implementation, publication, provenance or orchestration. Engineering acceptance stays in the model.",
+      "deletionReason": "Removed copied engineering expectations, archived verdict locks, or redundant boundary tests tied to deleted snapshot fixtures."
+    },
+    "tests/test_interface_contracts.py": {
+      "destination": null,
+      "category": "runtime",
+      "deletedDefinitions": [
+        "fields",
+        "model",
+        "quantity",
+        "test_command_context_does_not_supply_default_authority_or_times",
+        "test_future_time_guard_is_observable_in_native_negative_control",
+        "test_missing_freshness_criterion_is_not_success",
+        "test_observation_timestamps_and_validity_are_explicit"
+      ],
+      "movedModelDefinitions": [],
+      "retainedDefinitions": [],
+      "reason": "Tooling contract: transport, external numerical implementation, publication, provenance or orchestration. Engineering acceptance stays in the model.",
+      "deletionReason": "Duplicates model identities, topology, policy, fixed engineering outcomes or incidental publication text; no independent tooling contract."
+    },
+    "tests/test_location_traffic.py": {
+      "destination": null,
+      "category": "runtime",
+      "deletedDefinitions": [
+        "model",
+        "test_hazard_and_verification_cases_remain_explicit"
+      ],
+      "movedModelDefinitions": [],
+      "retainedDefinitions": [],
+      "reason": "Tooling contract: transport, external numerical implementation, publication, provenance or orchestration. Engineering acceptance stays in the model.",
+      "deletionReason": "Duplicates model identities, topology, policy, fixed engineering outcomes or incidental publication text; no independent tooling contract."
+    },
+    "tests/test_maneuver_provider.py": {
+      "destination": "tests/tooling/runtime/test_maneuver_provider.py",
+      "category": "runtime",
+      "deletedDefinitions": [],
+      "movedModelDefinitions": [],
+      "retainedDefinitions": [
+        "test_native_maneuver_queries_external_provider"
+      ],
+      "reason": "Tooling contract: transport, external numerical implementation, publication, provenance or orchestration. Engineering acceptance stays in the model.",
+      "deletionReason": null
+    },
+    "tests/test_maneuver_transport.py": {
+      "destination": "tests/tooling/runtime/test_maneuver_transport.py",
+      "category": "runtime",
+      "deletedDefinitions": [
+        "test_native_guard_mutation_reaches_adapter"
+      ],
+      "movedModelDefinitions": [],
+      "retainedDefinitions": [
+        "test_sequence_state_matches_native_execution",
+        "test_rejected_inputs_do_not_mutate_state",
+        "test_missing_native_input_cannot_produce_motion",
+        "test_observation_cache_rebinds_heading_and_target",
+        "test_sequence_execution_has_explicit_order",
+        "test_unknown_keys_and_nonfinite_values_fail_transport"
+      ],
+      "reason": "Tooling contract: transport, external numerical implementation, publication, provenance or orchestration. Engineering acceptance stays in the model.",
+      "deletionReason": "Duplicates model identities, topology, policy, fixed engineering outcomes or incidental publication text; no independent tooling contract."
+    },
+    "tests/test_marine_libraries.py": {
+      "destination": "tests/tooling/runtime/test_marine_libraries.py",
+      "category": "runtime",
+      "deletedDefinitions": [],
+      "movedModelDefinitions": [
+        "test_libraries_validate_without_blue_dog"
+      ],
+      "retainedDefinitions": [
+        "test_another_boat_can_use_actuation_without_vehicle_requirements"
+      ],
+      "reason": "Tooling contract: transport, external numerical implementation, publication, provenance or orchestration. Engineering acceptance stays in the model.",
+      "deletionReason": null
+    },
+    "tests/test_mission_execution.py": {
+      "destination": "tests/tooling/runtime/mission_fixture.py",
+      "category": "runtime",
+      "deletedDefinitions": [],
+      "movedModelDefinitions": [],
+      "retainedDefinitions": [],
+      "reason": "Tooling contract: transport, external numerical implementation, publication, provenance or orchestration. Engineering acceptance stays in the model.",
+      "deletionReason": null
+    },
+    "tests/test_mission_logic.py": {
+      "destination": "tests/tooling/runtime/test_mission_logic.py",
+      "category": "runtime",
+      "deletedDefinitions": [
+        "test_event_qualification_persists_in_native_adapter_outside_engine",
+        "test_model_policy_change_changes_simulator_behavior"
+      ],
+      "movedModelDefinitions": [],
+      "retainedDefinitions": [
+        "test_full_supervisory_trace_is_json_serializable",
+        "test_unknown_event_fails_explicitly",
+        "test_righting_without_capsize_is_invalid"
+      ],
+      "reason": "Tooling contract: transport, external numerical implementation, publication, provenance or orchestration. Engineering acceptance stays in the model.",
+      "deletionReason": "Duplicates model identities, topology, policy, fixed engineering outcomes or incidental publication text; no independent tooling contract."
+    },
+    "tests/test_model_contracts.py": {
+      "destination": "tests/tooling/runtime/test_model_contracts.py",
+      "category": "runtime",
+      "deletedDefinitions": [
+        "test_mass_preconditions_apply_to_scalar_and_batch"
+      ],
+      "movedModelDefinitions": [],
+      "retainedDefinitions": [
+        "test_schema_follows_model_names_order_and_dimensions",
+        "test_unsupported_schema_fails_preparation",
+        "test_mass_scalar_batch_defaults_and_typed_records",
+        "test_generated_widths_and_finite_checks_cover_both_apis",
+        "test_stale_precondition_code_is_rejected"
+      ],
+      "reason": "Tooling contract: transport, external numerical implementation, publication, provenance or orchestration. Engineering acceptance stays in the model.",
+      "deletionReason": "Removed copied engineering expectations, archived verdict locks, or redundant boundary tests tied to deleted snapshot fixtures."
+    },
+    "tests/test_model_regression_runner.py": {
+      "destination": "tests/tooling/runtime/test_model_regression_runner.py",
+      "category": "runtime",
+      "deletedDefinitions": [],
+      "movedModelDefinitions": [],
+      "retainedDefinitions": [
+        "test_native_failed_objective_is_rejected",
+        "test_removed_objective_cannot_be_a_successful_regression",
+        "test_unrelated_failure_cannot_satisfy_expected_missing_input",
+        "test_new_nested_cases_are_discovered_and_unsupported_kinds_rejected",
+        "test_empty_native_inventory_is_rejected",
+        "test_query_cases_require_nonempty_singleton_boolean_objectives",
+        "test_calculation_without_query_specialization_cannot_pass",
+        "test_native_metadata_query_detects_missing_record_basis"
+      ],
+      "reason": "Tooling contract: transport, external numerical implementation, publication, provenance or orchestration. Engineering acceptance stays in the model.",
+      "deletionReason": null
+    },
+    "tests/test_model_regressions.py": {
+      "destination": "tests/model/test_execution.py",
+      "category": "model",
+      "deletedDefinitions": [],
+      "movedModelDefinitions": [],
+      "retainedDefinitions": [
+        "test_model_regression"
+      ],
+      "reason": "Model execution delegates objectives and verdicts to OpenSysML.",
+      "deletionReason": null
+    },
+    "tests/test_named_configuration.py": {
+      "destination": "tests/tooling/runtime/test_named_configuration.py",
+      "category": "runtime",
+      "deletedDefinitions": [
+        "test_named_ic01_preserves_the_complete_archived_design"
+      ],
+      "movedModelDefinitions": [],
+      "retainedDefinitions": [
+        "test_named_design_can_load_without_reading_archived_results",
+        "test_configuration_mutation_changes_native_inputs_and_recovery_result",
+        "test_named_demonstration_links_native_arithmetic_to_recovery_policy"
+      ],
+      "reason": "Tooling contract: transport, external numerical implementation, publication, provenance or orchestration. Engineering acceptance stays in the model.",
+      "deletionReason": "Current configuration may evolve independently of an archive; demonstration assertions duplicated modeled behavior.",
+      "editedDefinitions": [
+        "test_named_demonstration_links_native_arithmetic_to_recovery_policy",
+        "test_configuration_mutation_changes_native_inputs_and_recovery_result"
+      ]
+    },
+    "tests/test_namespace_structure.py": {
+      "destination": "tests/tooling/runtime/test_namespace_structure.py",
+      "category": "runtime",
+      "deletedDefinitions": [],
+      "movedModelDefinitions": [
+        "test_source_packages_are_unique_and_reasonably_sized"
+      ],
+      "retainedDefinitions": [
+        "test_real_studies_bind_native_elements_in_separate_packages",
+        "test_new_file_is_discovered_without_a_package_list"
+      ],
+      "reason": "Tooling contract: transport, external numerical implementation, publication, provenance or orchestration. Engineering acceptance stays in the model.",
+      "deletionReason": null
+    },
+    "tests/test_native_energy.py": {
+      "destination": "tests/tooling/runtime/test_native_energy.py",
+      "category": "runtime",
+      "deletedDefinitions": [],
+      "movedModelDefinitions": [],
+      "retainedDefinitions": [
+        "test_energy_inputs_bind_freshly_and_preserve_optional_bank",
+        "test_missing_native_energy_outputs_fail",
+        "test_native_interval_scheduling_and_interleaving"
+      ],
+      "reason": "Tooling contract: transport, external numerical implementation, publication, provenance or orchestration. Engineering acceptance stays in the model.",
+      "deletionReason": null
+    },
+    "tests/test_native_environment.py": {
+      "destination": "tests/tooling/runtime/test_native_environment.py",
+      "category": "runtime",
+      "deletedDefinitions": [],
+      "movedModelDefinitions": [],
+      "retainedDefinitions": [
+        "test_wave_cache_columns_cannot_truncate",
+        "test_wind_validity_columns_must_align",
+        "test_prescribed_surface_is_fresh_and_binds_native_observations",
+        "test_wake_provider_preserves_scalar_and_array_shapes",
+        "test_mission_surface_columns_preserve_actual_observations"
+      ],
+      "reason": "Tooling contract: transport, external numerical implementation, publication, provenance or orchestration. Engineering acceptance stays in the model.",
+      "deletionReason": null
+    },
+    "tests/test_native_geometry_tool.py": {
+      "destination": "tests/tooling/runtime/test_native_geometry_tool.py",
+      "category": "runtime",
+      "deletedDefinitions": [],
+      "movedModelDefinitions": [],
+      "retainedDefinitions": [
+        "test_geometry_boundary_rejects_incomplete_arrays",
+        "test_geometry_boundary_rejects_zero_time_interval",
+        "test_geometry_performance_propagates_source_identity_failure"
+      ],
+      "reason": "Tooling contract: transport, external numerical implementation, publication, provenance or orchestration. Engineering acceptance stays in the model.",
+      "deletionReason": null
+    },
+    "tests/test_native_kernel.py": {
+      "destination": "tests/tooling/runtime/test_native_kernel.py",
+      "category": "runtime",
+      "deletedDefinitions": [],
+      "movedModelDefinitions": [],
+      "retainedDefinitions": [
+        "test_real_operation_batch_matches_scalar",
+        "test_real_surface_output_types",
+        "test_generated_runtime_recovers_after_a_failed_row"
+      ],
+      "reason": "Tooling contract: transport, external numerical implementation, publication, provenance or orchestration. Engineering acceptance stays in the model.",
+      "deletionReason": null
+    },
+    "tests/test_native_maneuver_geometry_tool.py": {
+      "destination": "tests/tooling/runtime/test_native_maneuver_geometry_tool.py",
+      "category": "runtime",
+      "deletedDefinitions": [],
+      "movedModelDefinitions": [],
+      "retainedDefinitions": [
+        "test_trajectory_rejects_truncated_histories",
+        "test_trajectory_rejects_incomplete_geometry",
+        "test_contact_indices_cannot_wrap",
+        "test_trajectory_rejects_nonfinite_geometry",
+        "test_optional_observations_and_interleaving",
+        "test_maneuver_geometry_requires_matching_snapshot"
+      ],
+      "reason": "Tooling contract: transport, external numerical implementation, publication, provenance or orchestration. Engineering acceptance stays in the model.",
+      "deletionReason": null
+    },
+    "tests/test_native_measurement_tool.py": {
+      "destination": "tests/tooling/runtime/test_native_measurement_tool.py",
+      "category": "runtime",
+      "deletedDefinitions": [],
+      "movedModelDefinitions": [],
+      "retainedDefinitions": [
+        "test_record_columns_cannot_truncate",
+        "test_missing_decisions_round_trip_as_empty_cells",
+        "test_ingestion_hashes_exact_record_bytes",
+        "test_nonfinite_csv_samples_fail",
+        "test_missing_detection_time_fails"
+      ],
+      "reason": "Tooling contract: transport, external numerical implementation, publication, provenance or orchestration. Engineering acceptance stays in the model.",
+      "deletionReason": null
+    },
+    "tests/test_native_mission_tool.py": {
+      "destination": "tests/tooling/runtime/test_native_mission_tool.py",
+      "category": "runtime",
+      "deletedDefinitions": [],
+      "movedModelDefinitions": [],
+      "retainedDefinitions": [
+        "test_candidate_performance_columns_cannot_truncate",
+        "test_summary_columns_distinguish_absence_from_zero",
+        "test_summary_schema_cannot_silently_omit_accounting",
+        "test_timing_columns_preserve_sparse_actual_event_identity",
+        "test_scheduled_command_columns_preserve_record_identity",
+        "test_backup_provider_is_fresh_and_separate",
+        "test_scene_boundary_rejects_misaligned_native_columns",
+        "test_external_snapshot_identifies_the_calling_model",
+        "test_external_snapshot_rejects_different_execution_inputs",
+        "test_external_snapshot_rejects_unsaved_native_mutation",
+        "test_native_performance_propagates_snapshot_failure",
+        "test_native_performance_requires_explicit_execution_context",
+        "test_native_performances_bind_fresh_scenarios_when_interleaved",
+        "test_external_protocol_never_manufactures_outputs_for_invalid_requests"
+      ],
+      "reason": "Tooling contract: transport, external numerical implementation, publication, provenance or orchestration. Engineering acceptance stays in the model.",
+      "deletionReason": null
+    },
+    "tests/test_native_navigation_tool.py": {
+      "destination": "tests/tooling/runtime/test_native_navigation_tool.py",
+      "category": "runtime",
+      "deletedDefinitions": [],
+      "movedModelDefinitions": [],
+      "retainedDefinitions": [
+        "test_session_rejects_truncated_events",
+        "test_session_rejects_incomplete_geometry",
+        "test_session_rejects_invalid_segment_transport",
+        "test_selection_indices_cannot_wrap",
+        "test_sessions_are_isolated_and_preserve_sources",
+        "test_navigation_requires_matching_snapshot",
+        "test_named_sampling_requires_a_provider",
+        "test_configured_sampling_has_fresh_state",
+        "test_navigation_context_rejects_scene_fields",
+        "test_mission_navigation_requires_observation_provider"
+      ],
+      "reason": "Tooling contract: transport, external numerical implementation, publication, provenance or orchestration. Engineering acceptance stays in the model.",
+      "deletionReason": null
+    },
+    "tests/test_native_perception_tool.py": {
+      "destination": "tests/tooling/runtime/test_native_perception_tool.py",
+      "category": "runtime",
+      "deletedDefinitions": [],
+      "movedModelDefinitions": [],
+      "retainedDefinitions": [
+        "test_activation_call_columns_cannot_hide_extra_times",
+        "test_observation_boundary_rejects_incomplete_schedule",
+        "test_observation_boundary_rejects_incomplete_dropout",
+        "test_observation_boundary_rejects_changed_actor_identity",
+        "test_observation_performance_propagates_source_identity_failure",
+        "test_observation_protocol_rejects_malformed_identity"
+      ],
+      "reason": "Tooling contract: transport, external numerical implementation, publication, provenance or orchestration. Engineering acceptance stays in the model.",
+      "deletionReason": null
+    },
+    "tests/test_native_recovery_tool.py": {
+      "destination": "tests/tooling/runtime/test_native_recovery_tool.py",
+      "category": "runtime",
+      "deletedDefinitions": [],
+      "movedModelDefinitions": [],
+      "retainedDefinitions": [
+        "test_alternative_site_columns_cannot_truncate",
+        "test_recovery_site_forms_are_unambiguous",
+        "test_drift_boundary_rejects_incomplete_geometry",
+        "test_drift_performance_propagates_source_identity_failure",
+        "test_recovery_boundary_rejects_malformed_current_columns",
+        "test_recovery_boundary_rejects_current_before_first_observation",
+        "test_recovery_boundary_rejects_partial_inverted_capability",
+        "test_recovery_performance_propagates_source_identity_failure",
+        "test_external_recovery_protocol_rejects_malformed_requests"
+      ],
+      "reason": "Tooling contract: transport, external numerical implementation, publication, provenance or orchestration. Engineering acceptance stays in the model.",
+      "deletionReason": null
+    },
+    "tests/test_native_surface.py": {
+      "destination": "tests/tooling/runtime/test_native_surface.py",
+      "category": "runtime",
+      "deletedDefinitions": [],
+      "movedModelDefinitions": [],
+      "retainedDefinitions": [
+        "test_sea_columns_cannot_truncate",
+        "test_sea_history_binds_fresh_native_observations",
+        "test_surface_native_scheduling_and_interleaving"
+      ],
+      "reason": "Tooling contract: transport, external numerical implementation, publication, provenance or orchestration. Engineering acceptance stays in the model.",
+      "deletionReason": null
+    },
+    "tests/test_native_surface_numerics.py": {
+      "destination": "tests/tooling/runtime/test_native_surface_numerics.py",
+      "category": "runtime",
+      "deletedDefinitions": [],
+      "movedModelDefinitions": [],
+      "retainedDefinitions": [
+        "test_surface_typed_records_preserve_array_transport",
+        "test_prescribed_response_rejects_truncated_columns",
+        "test_prescribed_response_returns_fresh_pose_arrays",
+        "test_surface_protocol_rejects_malformed_identity"
+      ],
+      "reason": "Tooling contract: transport, external numerical implementation, publication, provenance or orchestration. Engineering acceptance stays in the model.",
+      "deletionReason": null
+    },
+    "tests/test_navigation_campaign.py": {
+      "destination": "tests/tooling/evidence/test_navigation_campaign.py",
+      "category": "evidence",
+      "deletedDefinitions": [],
+      "movedModelDefinitions": [],
+      "retainedDefinitions": [
+        "test_navigation_replay_retains_native_provenance_and_frozen_scope"
+      ],
+      "reason": "Tooling contract: transport, external numerical implementation, publication, provenance or orchestration. Engineering acceptance stays in the model.",
+      "deletionReason": null
+    },
+    "tests/test_navigation_integration.py": {
+      "destination": "tests/tooling/evidence/test_navigation_integration.py",
+      "category": "evidence",
+      "deletedDefinitions": [],
+      "movedModelDefinitions": [],
+      "retainedDefinitions": [
+        "test_replay_hashes_include_native_decisions"
+      ],
+      "reason": "Tooling contract: transport, external numerical implementation, publication, provenance or orchestration. Engineering acceptance stays in the model.",
+      "deletionReason": null
+    },
+    "tests/test_oosem_audit.py": {
+      "destination": "tests/tooling/runtime/test_oosem_audit.py",
+      "category": "runtime",
+      "deletedDefinitions": [],
+      "movedModelDefinitions": [],
+      "retainedDefinitions": [
+        "test_current_coverage_distinguishes_plans_studies_and_future_scope",
+        "test_removing_a_current_verification_objective_is_detected",
+        "test_native_derivation_predicates_detect_corrupted_ends",
+        "test_unregistered_evidence_is_rejected",
+        "test_explicit_current_mission_annotation_does_not_hide_missing_verification",
+        "test_manifest_input_artifact_change_is_rejected"
+      ],
+      "reason": "Tooling contract: transport, external numerical implementation, publication, provenance or orchestration. Engineering acceptance stays in the model.",
+      "deletionReason": null
+    },
+    "tests/test_perception.py": {
+      "destination": "tests/tooling/publishing/test_perception.py",
+      "category": "publishing",
+      "deletedDefinitions": [],
+      "movedModelDefinitions": [],
+      "retainedDefinitions": [
+        "test_reports_publish_model_ranges_and_provisional_stack_energy"
+      ],
+      "reason": "Tooling contract: transport, external numerical implementation, publication, provenance or orchestration. Engineering acceptance stays in the model.",
+      "deletionReason": null
+    },
+    "tests/test_projection_sections.py": {
+      "destination": "tests/tooling/evidence/test_projection_sections.py",
+      "category": "evidence",
+      "deletedDefinitions": [],
+      "movedModelDefinitions": [],
+      "retainedDefinitions": [
+        "test_each_declared_projection_updates_only_its_own_bytes",
+        "test_missing_duplicate_reversed_or_overlapping_markers_cannot_overwrite_model",
+        "test_projection_content_cannot_inject_section_boundaries",
+        "test_freshness_check_reports_section_without_modifying_canonical_document",
+        "test_unknown_section_is_explicit",
+        "test_generator_package_arguments_preserve_legacy_identity_without_qualified_declarations"
+      ],
+      "reason": "Tooling contract: transport, external numerical implementation, publication, provenance or orchestration. Engineering acceptance stays in the model.",
+      "deletionReason": null
+    },
+    "tests/test_protocol_values.py": {
+      "destination": "tests/tooling/runtime/test_protocol_values.py",
+      "category": "runtime",
+      "deletedDefinitions": [],
+      "movedModelDefinitions": [],
+      "retainedDefinitions": [
+        "test_scalar_boundary_preserves_explicit_single_element_vectors_and_native_reply",
+        "test_scalar_boundary_rejects_zero_and_multiple_values",
+        "test_scalar_calculation_keeps_false",
+        "test_scalar_calculation_rejects_non_scalar_cardinality"
+      ],
+      "reason": "Tooling contract: transport, external numerical implementation, publication, provenance or orchestration. Engineering acceptance stays in the model.",
+      "deletionReason": null
+    },
+    "tests/test_recorded_evidence.py": {
+      "destination": "tests/tooling/evidence/test_recorded_evidence.py",
+      "category": "evidence",
+      "deletedDefinitions": [],
+      "movedModelDefinitions": [],
+      "retainedDefinitions": [
+        "test_recorded_sources_match_original_revision",
+        "test_archived_candidate_is_not_relabelled_as_verified",
+        "test_model_projection_matches_immutable_evidence",
+        "test_archive_preserves_dependencies_and_rejects_changed_sources"
+      ],
+      "reason": "Tooling contract: transport, external numerical implementation, publication, provenance or orchestration. Engineering acceptance stays in the model.",
+      "deletionReason": null
+    },
+    "tests/test_relationship_semantics.py": {
+      "destination": "tests/tooling/publishing/test_relationship_semantics.py",
+      "category": "publishing",
+      "deletedDefinitions": [],
+      "movedModelDefinitions": [],
+      "retainedDefinitions": [
+        "test_publication_queries_preserve_canonical_native_rows",
+        "test_mixed_compact_and_native_diagram_identities",
+        "test_common_namespace_labels_resolve_through_unique_native_identities",
+        "test_authored_pages_contain_views_not_copied_diagrams",
+        "test_typed_native_nodes_disambiguate_identical_display_suffixes"
+      ],
+      "reason": "Tooling contract: transport, external numerical implementation, publication, provenance or orchestration. Engineering acceptance stays in the model.",
+      "deletionReason": null
+    },
+    "tests/test_reliability.py": {
+      "destination": null,
+      "category": "publishing",
+      "deletedDefinitions": [
+        "test_rendered_dfmea_trace_links"
+      ],
+      "movedModelDefinitions": [],
+      "retainedDefinitions": [],
+      "reason": "Tooling contract: transport, external numerical implementation, publication, provenance or orchestration. Engineering acceptance stays in the model.",
+      "deletionReason": "Removed copied engineering expectations, archived verdict locks, or redundant boundary tests tied to deleted snapshot fixtures."
+    },
+    "tests/test_requirements.py": {
+      "destination": "tests/tooling/publishing/test_requirements.py",
+      "category": "publishing",
+      "deletedDefinitions": [],
+      "movedModelDefinitions": [
+        "test_challenge_is_standalone",
+        "test_native_validation",
+        "test_standalone_challenge_rejects_a_boat_dependency"
+      ],
+      "retainedDefinitions": [
+        "test_native_inventory_discovers_nested_same_named_requirements",
+        "test_diagram_preserves_expected_derivations",
+        "test_use_case_and_satisfaction_traceability",
+        "test_register_preserves_ids_status_and_relationships",
+        "test_focused_views_cover_all_derivations",
+        "test_statements_exclude_supporting_material",
+        "test_oosem_scenarios_render_declared_behavior",
+        "test_oosem_context_exposes_mission_participants"
+      ],
+      "reason": "Tooling contract: transport, external numerical implementation, publication, provenance or orchestration. Engineering acceptance stays in the model.",
+      "deletionReason": null
+    },
+    "tests/test_risk_cube.py": {
+      "destination": "tests/tooling/publishing/test_risk_cube.py",
+      "category": "publishing",
+      "deletedDefinitions": [],
+      "movedModelDefinitions": [],
+      "retainedDefinitions": [
+        "test_ordinal_classes_do_not_accept_numeric_probabilities",
+        "test_risk_export_preserves_native_columns",
+        "test_render_places_assessed_and_retains_unknown",
+        "test_risk_kinds_have_separate_cubes"
+      ],
+      "reason": "Tooling contract: transport, external numerical implementation, publication, provenance or orchestration. Engineering acceptance stays in the model.",
+      "deletionReason": null
+    },
+    "tests/test_routing.py": {
+      "destination": "tests/tooling/analysis/test_routing.py",
+      "category": "analysis",
+      "deletedDefinitions": [],
+      "movedModelDefinitions": [
+        "test_current_rounding_and_return_remain_chart_clear",
+        "test_both_legs_use_the_selected_bridge_span"
+      ],
+      "retainedDefinitions": [
+        "test_route_goes_around_island_without_shortcutting",
+        "test_disconnected_water_is_not_bridged",
+        "test_gate_on_land_is_rejected",
+        "test_commercial_encounters_exclude_archived_reaches_outside_course"
+      ],
+      "reason": "Tooling contract: transport, external numerical implementation, publication, provenance or orchestration. Engineering acceptance stays in the model.",
+      "deletionReason": null
+    },
+    "tests/test_safety_reliability.py": {
+      "destination": "tests/tooling/runtime/test_safety_reliability.py",
+      "category": "runtime",
+      "deletedDefinitions": [],
+      "movedModelDefinitions": [],
+      "retainedDefinitions": [
+        "test_initial_hazards_have_controls_plans_and_critical_contributors",
+        "test_missing_hazard_argument_link_is_detected"
+      ],
+      "reason": "Tooling contract: transport, external numerical implementation, publication, provenance or orchestration. Engineering acceptance stays in the model.",
+      "deletionReason": null
+    },
+    "tests/test_search_discovery.py": {
+      "destination": "tests/tooling/runtime/test_search_discovery.py",
+      "category": "runtime",
+      "deletedDefinitions": [
+        "test_search_feasibility_uses_model_screen_and_default"
+      ],
+      "movedModelDefinitions": [],
+      "retainedDefinitions": [
+        "test_reordered_native_parameters_retain_density_and_gravity",
+        "test_search_rejects_bounds_without_a_native_field",
+        "test_search_rejects_duplicate_native_parameter_names",
+        "test_search_cannot_infer_an_empty_operating_coverage"
+      ],
+      "reason": "Tooling contract: transport, external numerical implementation, publication, provenance or orchestration. Engineering acceptance stays in the model.",
+      "deletionReason": "Removed copied engineering expectations, archived verdict locks, or redundant boundary tests tied to deleted snapshot fixtures."
+    },
+    "tests/test_shared_analysis_namespace.py": {
+      "destination": "tests/tooling/runtime/test_shared_analysis_namespace.py",
+      "category": "runtime",
+      "deletedDefinitions": [
+        "test_calculations_and_domain_schemas_have_distinct_owners"
+      ],
+      "movedModelDefinitions": [
+        "test_calculation_libraries_execute_without_blue_dog"
+      ],
+      "retainedDefinitions": [
+        "test_new_calculation_file_executes_without_python_dispatch_edits"
+      ],
+      "reason": "Tooling contract: transport, external numerical implementation, publication, provenance or orchestration. Engineering acceptance stays in the model.",
+      "deletionReason": "Duplicates model identities, topology, policy, fixed engineering outcomes or incidental publication text; no independent tooling contract."
+    },
+    "tests/test_structural_acceptance.py": {
+      "destination": null,
+      "category": "runtime",
+      "deletedDefinitions": [
+        "observations",
+        "test_shared_evaluation_matches_cli",
+        "test_shared_inputs_do_not_leak"
+      ],
+      "movedModelDefinitions": [],
+      "retainedDefinitions": [],
+      "reason": "Tooling contract: transport, external numerical implementation, publication, provenance or orchestration. Engineering acceptance stays in the model.",
+      "deletionReason": "Removed copied engineering expectations, archived verdict locks, or redundant boundary tests tied to deleted snapshot fixtures."
+    },
+    "tests/test_study_cli.py": {
+      "destination": "tests/tooling/runtime/test_study_cli.py",
+      "category": "runtime",
+      "deletedDefinitions": [],
+      "movedModelDefinitions": [],
+      "retainedDefinitions": [
+        "test_schema_command_uses_the_pydantic_schema_without_native_execution",
+        "test_cli_invalid_config_includes_path_and_has_no_native_side_effects",
+        "test_cli_writes_retained_report_and_exits_nonzero_for_failed_objectives",
+        "test_cli_does_not_overwrite_the_study_file"
+      ],
+      "reason": "Tooling contract: transport, external numerical implementation, publication, provenance or orchestration. Engineering acceptance stays in the model.",
+      "deletionReason": null
+    },
+    "tests/test_surface_environment.py": {
+      "destination": "tests/tooling/analysis/test_surface_environment.py",
+      "category": "analysis",
+      "deletedDefinitions": [],
+      "movedModelDefinitions": [],
+      "retainedDefinitions": [
+        "test_motion_point_velocity_matches_finite_difference"
+      ],
+      "reason": "Tooling contract: transport, external numerical implementation, publication, provenance or orchestration. Engineering acceptance stays in the model.",
+      "deletionReason": null
+    },
+    "tests/test_testing.py": {
+      "destination": "tests/tooling/runtime/test_testing.py",
+      "category": "runtime",
+      "deletedDefinitions": [],
+      "movedModelDefinitions": [],
+      "retainedDefinitions": [
+        "test_publication_is_built_once_per_run",
+        "test_publication_rejects_input_changes_and_output_damage",
+        "test_failed_build_is_not_repeated_by_each_module",
+        "test_changes_during_build_are_not_accepted",
+        "test_timeout_terminates_owned_command",
+        "test_selector_keeps_node_and_rejects_escape",
+        "test_run_records_incomplete_coverage_after_first_failure",
+        "test_interrupt_is_explicit_and_keeps_partial_results",
+        "test_timeout_also_stops_descendant_ignoring_termination"
+      ],
+      "reason": "Tooling contract: transport, external numerical implementation, publication, provenance or orchestration. Engineering acceptance stays in the model.",
+      "deletionReason": null
+    },
+    "tests/test_trajectories.py": {
+      "destination": "tests/tooling/analysis/test_trajectories.py",
+      "category": "analysis",
+      "deletedDefinitions": [
+        "test_deterministic_history_has_day_night_and_nonnegative_conditions"
+      ],
+      "movedModelDefinitions": [],
+      "retainedDefinitions": [
+        "test_seed_reproduces_history_and_longer_run_preserves_prefix"
+      ],
+      "reason": "Tooling contract: transport, external numerical implementation, publication, provenance or orchestration. Engineering acceptance stays in the model.",
+      "deletionReason": "Removed copied engineering expectations, archived verdict locks, or redundant boundary tests tied to deleted snapshot fixtures."
+    },
+    "tests/test_typed_operating.py": {
+      "destination": "tests/tooling/runtime/test_typed_operating.py",
+      "category": "runtime",
+      "deletedDefinitions": [],
+      "movedModelDefinitions": [],
+      "retainedDefinitions": [
+        "test_named_calls_and_shuffled_mass_match_vectors",
+        "test_typed_batch_scalar_parity_and_empty",
+        "test_typed_surface_provider_matches_vector_provider",
+        "test_record_orders_match_physics_contract",
+        "test_empty_batch_keeps_shape_validation",
+        "test_coupled_state_and_mass_record_api"
+      ],
+      "reason": "Tooling contract: transport, external numerical implementation, publication, provenance or orchestration. Engineering acceptance stays in the model.",
+      "deletionReason": null
+    },
+    "tests/test_upstream_client.py": {
+      "destination": "tests/tooling/runtime/test_upstream_client.py",
+      "category": "runtime",
+      "deletedDefinitions": [],
+      "movedModelDefinitions": [],
+      "retainedDefinitions": [
+        "test_private_service_rejects_an_identity_outside_the_pin",
+        "test_typed_analysis_and_cli_agree_on_example_objective",
+        "test_typed_inconclusive_verification_matches_nonpassing_cli",
+        "test_typed_analysis_preserves_strings_and_reloads_edits",
+        "test_failed_analysis_is_not_accepted_as_input",
+        "test_numerical_boundary_converts_rationals_without_rewriting_text",
+        "test_mission_classifier_accepts_numpy_booleans_and_rejects_truthy_strings",
+        "test_native_analysis_records_reload_with_case_and_output",
+        "test_missing_record_does_not_replace_existing_evidence",
+        "test_partial_record_batch_preserves_previous_snapshot_and_companion",
+        "test_record_provenance_identifies_captured_input_when_file_changes",
+        "test_repeated_record_requests_keep_distinct_native_run_identities",
+        "test_native_records_distinguish_runs_from_nested_verdicts_and_unrelated_parts"
+      ],
+      "reason": "Tooling contract: transport, external numerical implementation, publication, provenance or orchestration. Engineering acceptance stays in the model.",
+      "deletionReason": null
+    },
+    "tests/test_verification_evidence.py": {
+      "destination": "tests/tooling/runtime/test_verification_evidence.py",
+      "category": "runtime",
+      "deletedDefinitions": [
+        "test_missing_evidence_review_input_is_not_success",
+        "test_removing_uncertainty_precondition_changes_native_eligibility"
+      ],
+      "movedModelDefinitions": [
+        "test_configured_verification_executions_preserve_declared_native_verdicts"
+      ],
+      "retainedDefinitions": [
+        "test_all_project_definitions_have_methods_and_objectives_without_execution",
+        "test_nested_unplanned_verification_is_not_lost_beneath_namespace_containers",
+        "test_missing_method_annotation_is_detected"
+      ],
+      "reason": "Tooling contract: transport, external numerical implementation, publication, provenance or orchestration. Engineering acceptance stays in the model.",
+      "deletionReason": "Removed copied engineering expectations, archived verdict locks, or redundant boundary tests tied to deleted snapshot fixtures."
+    },
+    "tests/test_wave_performance.py": {
+      "destination": "tests/tooling/analysis/test_wave_performance.py",
+      "category": "analysis",
+      "deletedDefinitions": [],
+      "movedModelDefinitions": [],
+      "retainedDefinitions": [
+        "test_uniform_tetrahedron_moments",
+        "test_motion_about_offset_origin_has_correct_point_velocity",
+        "test_capytaine_long_wave_heave_follows_surface"
+      ],
+      "reason": "Tooling contract: transport, external numerical implementation, publication, provenance or orchestration. Engineering acceptance stays in the model.",
+      "deletionReason": null
+    },
+    "tests/test_weather.py": {
+      "destination": "tests/tooling/analysis/test_weather.py",
+      "category": "analysis",
+      "deletedDefinitions": [
+        "test_profiles_keep_safety_constraints_and_report_east"
+      ],
+      "movedModelDefinitions": [],
+      "retainedDefinitions": [
+        "test_archive_unit_conversion_and_native_classification_parity",
+        "test_window_selection_does_not_peek_and_gaps_are_not_success",
+        "test_frozen_archive_matches_native_projection"
+      ],
+      "reason": "Tooling contract: transport, external numerical implementation, publication, provenance or orchestration. Engineering acceptance stays in the model.",
+      "deletionReason": "Duplicates model identities, topology, policy, fixed engineering outcomes or incidental publication text; no independent tooling contract.",
+      "editedDefinitions": [
+        "Removed fixed model/catalog/archive result expectations; retained tool fidelity."
+      ]
+    },
+    "tests/test_wind_sensing.py": {
+      "destination": "tests/tooling/publishing/test_wind_sensing.py",
+      "category": "publishing",
+      "deletedDefinitions": [
+        "test_wind_thread_reaches_current_mission_root"
+      ],
+      "movedModelDefinitions": [],
+      "retainedDefinitions": [
+        "test_plain_dependencies_are_not_relabelled_as_derivations",
+        "test_compact_labels_retain_native_identity",
+        "test_all_requirement_views_include_their_upstream_context",
+        "test_same_named_requirements_keep_their_native_ids",
+        "test_native_common_namespace_elision_keeps_basis_edges"
+      ],
+      "reason": "Tooling contract: transport, external numerical implementation, publication, provenance or orchestration. Engineering acceptance stays in the model.",
+      "deletionReason": "Duplicates model identities, topology, policy, fixed engineering outcomes or incidental publication text; no independent tooling contract."
+    },
+    "tests/test_wing_analysis.py": {
+      "destination": "tests/tooling/evidence/test_wing_analysis.py",
+      "category": "evidence",
+      "deletedDefinitions": [],
+      "movedModelDefinitions": [],
+      "retainedDefinitions": [
+        "test_wing_geometry_preserves_missing_data_and_source_identity",
+        "test_reference_run_provenance_and_result_arrays"
+      ],
+      "reason": "Tooling contract: transport, external numerical implementation, publication, provenance or orchestration. Engineering acceptance stays in the model.",
+      "deletionReason": null
+    },
+    "tests/test_wing_heel.py": {
+      "destination": "tests/tooling/analysis/test_wing_heel.py",
+      "category": "analysis",
+      "deletedDefinitions": [],
+      "movedModelDefinitions": [],
+      "retainedDefinitions": [
+        "test_upright_incidence_recovers_original_sweep",
+        "test_beam_wind_heel_is_spanwise_flow_not_a_cosine_rescale",
+        "test_rotation_preserves_wind_and_force_norms",
+        "test_archived_heel_run_has_complete_cases_and_reproducible_source"
+      ],
+      "reason": "Tooling contract: transport, external numerical implementation, publication, provenance or orchestration. Engineering acceptance stays in the model.",
+      "deletionReason": null,
+      "editedDefinitions": [
+        "Removed fixed model/catalog/archive result expectations; retained tool fidelity."
+      ]
+    },
+    "reviews/native-model-execution/test_publication.py": {
+      "destination": null,
+      "category": "deleted",
+      "reason": "Obsolete duplicated publication suite imports deleted model/prose snapshots; canonical publisher tests live under tests/tooling/publishing.",
+      "original": "\"\"\"Reuse publication assertions with the scoped build excluding archived assets.\n\nThe default build is checked separately. This suite validates current native\nanalysis, configuration and verification content without waiving archive integrity.\n\"\"\"\n\nfrom importlib import import_module\n\nfrom tests.test_analysis_credibility import (\n    test_use_limitations_are_published_as_native_content as test_use_limitations_are_published_as_native_content,\n)\nfrom tests.test_configuration_budgets import (\n    test_rendered_configuration_budget_scopes_preserve_unknowns as test_rendered_configuration_budget_scopes_preserve_unknowns,\n)\nfrom tests.test_verification_evidence import (\n    test_rendered_verification_tables_preserve_plan_and_execution_distinction as test_rendered_verification_tables_preserve_plan_and_execution_distinction,\n)\n\nrendered_site = import_module(\n    \"reviews.test-logic-duplication.test_native_publication\"\n).rendered_site\n",
+      "retainedDefinitions": [],
+      "deletedDefinitions": []
+    },
+    "reviews/native-package-layout/test_publication.py": {
+      "destination": null,
+      "category": "deleted",
+      "reason": "Obsolete duplicated publication suite imports deleted model/prose snapshots; canonical publisher tests live under tests/tooling/publishing.",
+      "original": "\"\"\"Reuse current page assertions without bypassing archived-asset provenance.\n\nThe default site build is recorded separately. The existing custom-source build\nchecks the same authored pages and native views but excludes global geometry\nassets and redirects; it is not full publication acceptance.\n\"\"\"\n\nfrom importlib import import_module\n\nfrom tests.test_analysis_credibility import (\n    test_use_limitations_are_published_as_native_content as test_use_limitations_are_published_as_native_content,\n)\nfrom tests.test_architecture_quality import (\n    test_rendered_architecture_tables_identify_both_sides as test_rendered_architecture_tables_identify_both_sides,\n)\nfrom tests.test_candidate_energy_budget import (\n    test_candidate_budget_is_the_primary_published_budget as test_candidate_budget_is_the_primary_published_budget,\n)\nfrom tests.test_safety_reliability import (\n    test_rendered_hazards_keep_evidence_and_acceptance_open as test_rendered_hazards_keep_evidence_and_acceptance_open,\n)\nfrom tests.test_verification_evidence import (\n    test_rendered_verification_tables_preserve_plan_and_execution_distinction as test_rendered_verification_tables_preserve_plan_and_execution_distinction,\n)\n\nexisting = import_module(\"reviews.test-logic-duplication.test_native_publication\")\nrendered_site = existing.rendered_site\nnative_documents = existing.native_documents\npublished_model = existing.published_model\n\n# Preserve the established assertions and their parametrization. Only the\n# shared, supported custom-source publication fixture differs from the full site.\nfor name in (\n    \"test_rendered_configuration_budget_scopes_preserve_unknowns\",\n    \"test_decision_and_criterion_registers_are_published\",\n    \"test_authored_pages_contain_views_not_copied_diagrams\",\n    \"test_construction_views_show_model_basis_and_qualification\",\n    \"test_requirement_context_does_not_repeat_authoritative_statements\",\n    \"test_semantic_diagrams_are_small_connected_native_views\",\n    \"test_focused_views_cover_all_derivations\",\n    \"test_all_requirement_views_include_their_upstream_context\",\n    \"test_wind_thread_reaches_current_mission_root\",\n):\n    globals()[name] = getattr(existing, name)\n",
+      "retainedDefinitions": [],
+      "deletedDefinitions": []
+    },
+    "reviews/test-logic-duplication/test_native_publication.py": {
+      "destination": null,
+      "category": "deleted",
+      "reason": "Obsolete duplicated publication suite imports deleted model/prose snapshots; canonical publisher tests live under tests/tooling/publishing.",
+      "original": "\"\"\"Check native page content with the publisher's supported custom-source build.\n\nThis excludes the default site's archived geometry assets and redirect checks.\nIt is scoped validation, not a substitute for the full publication gate.\nExisting publication assertions are imported unchanged to avoid another oracle.\n\"\"\"\n\nimport shutil\n\nimport pytest\n\nfrom tests.conftest import native_documents as native_documents\nfrom tests.test_configuration_budgets import (\n    test_rendered_configuration_budget_scopes_preserve_unknowns as test_rendered_configuration_budget_scopes_preserve_unknowns,\n)\nfrom tests.test_decision_management import (\n    test_decision_and_criterion_registers_are_published as test_decision_and_criterion_registers_are_published,\n)\nfrom tests.test_relationship_semantics import (\n    test_authored_pages_contain_views_not_copied_diagrams as test_authored_pages_contain_views_not_copied_diagrams,\n    test_construction_views_show_model_basis_and_qualification as test_construction_views_show_model_basis_and_qualification,\n    test_requirement_context_does_not_repeat_authoritative_statements as test_requirement_context_does_not_repeat_authoritative_statements,\n    test_semantic_diagrams_are_small_connected_native_views as test_semantic_diagrams_are_small_connected_native_views,\n)\nfrom tests.test_requirements import (\n    published_model as published_model,\n    test_focused_views_cover_all_derivations as test_focused_views_cover_all_derivations,\n)\nfrom tests.test_wind_sensing import (\n    test_all_requirement_views_include_their_upstream_context as test_all_requirement_views_include_their_upstream_context,\n    test_wind_thread_reaches_current_mission_root as test_wind_thread_reaches_current_mission_root,\n)\nfrom tools.boat_analysis.model.runtime import ROOT\nfrom tools.publishing.build import build\n\n\n@pytest.fixture(scope=\"session\")\ndef rendered_site(tmp_path_factory):\n    \"\"\"Render current authored pages and native views without global study assets.\"\"\"\n    workspace = tmp_path_factory.mktemp(\"native-publication\")\n    source = workspace / \"docs\"\n    shutil.copytree(ROOT / \"docs\", source)\n    output = workspace / \"site\"\n    build(source, output)\n    return output\n",
+      "retainedDefinitions": [],
+      "deletedDefinitions": []
+    },
+    "tests\\tooling\\fixtures\\shared-acceptance.sysml": {
+      "destination": null,
+      "reason": "Unused fixture for deleted structural predicate snapshots.",
+      "originalText": "package SharedAcceptanceTests {\n    private import SI::*;\n    doc /* Test adapters expose observations as call inputs. Production requirements\n     * own every constraint; each evaluation binds a fresh set of observations. */\n    requirement def WetCouponStiffness :> BlueDogRequirementsStructure::WetCouponStiffness {\n        subject target;\n        in attribute :>> creditedModulusPa;\n        in attribute :>> qualifiedModulusPa;\n        in attribute :>> evidenceAccepted;\n    }\n    requirement def WetCouponStrength :> BlueDogRequirementsStructure::WetCouponStrength {\n        subject target;\n        in attribute :>> creditedAllowablePa;\n        in attribute :>> qualifiedAllowablePa;\n        in attribute :>> evidenceAccepted;\n    }\n    requirement def AppendageDeflection :> BlueDogRequirementsStructure::AppendageDeflection {\n        subject target;\n        in attribute :>> fraction;\n        in attribute :>> validatedMaximumFraction;\n        in attribute :>> limitEvidenceAccepted;\n    }\n    requirement def HullDeflection :> BlueDogRequirementsStructure::HullDeflection {\n        subject target;\n        in attribute :>> fraction;\n        in attribute :>> validatedMaximumFraction;\n        in attribute :>> limitEvidenceAccepted;\n    }\n    requirement def PanelDeflection :> BlueDogRequirementsStructure::PanelDeflection {\n        subject target;\n        in attribute :>> fraction;\n        in attribute :>> validatedMaximumFraction;\n        in attribute :>> limitEvidenceAccepted;\n    }\n    requirement def PrintTileEnvelope :> BlueDogRequirementsStructure::PrintTileEnvelope {\n        subject target;\n        in attribute :>> jobXM;\n        in attribute :>> jobYM;\n        in attribute :>> jobZM;\n        in attribute :>> slicerEvidenceAccepted;\n    }\n    requirement def LaunchClearance :> BlueDogRequirementsStructure::LaunchClearance {\n        subject target;\n        in attribute :>> availableDepthM;\n        in attribute :>> immersedDepthM;\n        in attribute :>> requiredClearanceM;\n        in attribute :>> siteEvidenceAccepted;\n    }\n    requirement def ReserveBuoyancy :> BlueDogRequirementsStructure::ReserveBuoyancy {\n        subject target;\n        in attribute :>> availableBuoyancyN;\n        in attribute :>> loadedWeightN;\n        in attribute :>> caseCoverageAccepted;\n    }\n    requirement def LoadedFreeboard :> BlueDogRequirementsStructure::LoadedFreeboard {\n        subject target;\n        in attribute :>> minimumOpeningClearanceM;\n        in attribute :>> caseCoverageAccepted;\n    }\n    requirement def BendingStrength :> BlueDogRequirementsStructure::BendingStrength {\n        subject target;\n        in attribute :>> stressPa;\n        in attribute :>> qualifiedAllowablePa;\n        in attribute :>> evidenceAccepted;\n    }\n    requirement def PanelStrength :> BlueDogRequirementsStructure::PanelStrength {\n        subject target;\n        in attribute :>> stressPa;\n        in attribute :>> qualifiedAllowablePa;\n        in attribute :>> evidenceAccepted;\n    }\n    requirement def PrintedMaterialAging :> BlueDogRequirementsEnvironment::PrintedMaterialAging {\n        subject target;\n        in attribute :>> creditedLoadCapacityN;\n        in attribute :>> qualifiedAgedCapacityN;\n        in attribute :>> exposureEvidenceAccepted;\n    }\n    requirement def DesktopManufacture :> BlueDogRequirements::DesktopManufacture {\n        subject target;\n        in attribute :>> jobX;\n        in attribute :>> jobY;\n        in attribute :>> jobZ;\n    }\n    requirement def RestartDeadline :> BlueDogRequirementsOperation::RestartDeadline {\n        subject target;\n        in attribute :>> measuredRestartTime;\n    }\n    requirement def RecoveryEnergy :> BlueDogRequirements::RecoveryEnergy {\n        subject target;\n        in attribute :>> motorPower;\n        in attribute :>> essentialPower;\n        in attribute :>> reserveEnergy;\n        in attribute :>> poweredDuration;\n        in attribute :>> essentialDuration;\n        in attribute :>> uncertaintyFactor;\n        in attribute :>> routeFeasible;\n    }\n    requirement def RightingDeadline :> BlueDogRequirementsSurvival::RightingDeadline {\n        subject target;\n        in attribute :>> measuredRightingTime;\n    }\n    requirement def ControlRecoveryDeadline :> BlueDogRequirementsSurvival::ControlRecoveryDeadline {\n        subject target;\n        in attribute :>> measuredControlRecoveryTime;\n    }\n    requirement def NavigationValidEpochs :> BlueDogRequirementsOperation::NavigationValidEpochs {\n        subject target;\n        in attribute :>> validEpochs;\n    }\n    requirement def LaunchEnergyAdmission :> BlueDogRequirementsOperation::LaunchEnergyAdmission {\n        subject target;\n        in attribute :>> conservativeStartEnergy;\n        in attribute :>> protectedReserve;\n        in attribute :>> estimateAge;\n        in attribute :>> estimateValid;\n        in attribute :>> reserveValid;\n        in attribute :>> missionStartEnabled;\n    }\n    requirement def MotorQualificationInvariant :> BlueDogRequirementsSurvival::MotorQualificationInvariant {\n        subject target;\n        in attribute :>> qualificationStateKnown;\n        in attribute :>> qualifying;\n        in attribute :>> motorEnabled;\n    }\n    requirement def SustainedReserveProtection :> BlueDogRequirementsEnergy::SustainedReserveProtection {\n        subject target;\n        in attribute :>> samples;\n        in attribute :>> reserve;\n    }\n    requirement def RepeatableCycleBalance :> BlueDogRequirementsEnergy::RepeatableCycleBalance {\n        subject target;\n        in attribute :>> initialEnergy;\n        in attribute :>> finalEnergy;\n    }\n    requirement def PeakSupplyCapability :> BlueDogRequirementsEnergy::PeakSupplyCapability {\n        subject target;\n        in attribute :>> demands;\n        in attribute :>> availablePower;\n    }\n    requirement def HarvestCampaignCoverage :> BlueDogRequirementsEnergy::HarvestCampaignCoverage {\n        subject target;\n        in attribute :>> duration;\n        in attribute :>> dayCount;\n        in attribute :>> enabledHours;\n    }\n    requirement def EnergyEvidenceReadiness :> BlueDogRequirementsEnergy::EnergyEvidenceReadiness {\n        subject target;\n        in attribute :>> accepted;\n    }\n}\n",
+      "retainedDefinitions": [],
+      "deletedDefinitions": []
+    },
+    "experiments/inland-navigation/test_navigation.py": {
+      "destination": "experiments/inland-navigation/test_navigation.py",
+      "category": "runtime",
+      "deletedDefinitions": [
+        "test_assurance_cannot_override_native_failed_domain"
+      ],
+      "reason": "Redundant upstream argument rejection tied to removed copied navigation composition outcomes.",
+      "removedText": "def test_assurance_cannot_override_native_failed_domain(model):\n    from opensysml.errors import OpenSysMLError\n\n    with pytest.raises(OpenSysMLError, match=\"generalSupported\"):\n        model.run_analysis(\n            \"BlueDogRegressionNavigationComposition::Composition\",\n            subject=\"InlandExtended::context\",\n            named_arguments=dict(\n                additionalApplicableClausesReviewed=True, generalSupported=True\n            ),\n        )\n",
+      "retainedDefinitions": [
+        "test_missing_input_is_not_defaulted",
+        "test_native_interface_matches_transport_schema",
+        "test_reusable_rule_sources_are_loaded_once",
+        "test_extended_interface_and_missing_input",
+        "test_native_required_input_is_not_defaulted"
+      ]
+    }
+  }
+}

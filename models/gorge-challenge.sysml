@@ -12,6 +12,10 @@ package GorgeChallenge {
     private import ISQ::*;
     private import SI::*;
     attribute maximumOverallLength : LengthValue = 1.2 [m];
+    comment recoveryPolicyDecision /* Owner decision, 29 November 2026: every team
+     * must provide a means of recovery. An onboard recovery system is permitted
+     * but optional when the team provides a separate recovery plan. Autonomous
+     * recovery is not a challenge entry requirement. */
     requirement def <'C-000'> TransGorgeChallenge {
         metadata workStatus : ModelingMetadata::StatusInfo { status = ModelingMetadata::StatusKind::open; }
         doc /* The vessel shall autonomously sail one round trip from Bingen, around buoy 16 near Stevenson, and back to Bingen.*/
@@ -160,23 +164,23 @@ package GorgeChallenge {
         end #original source ::> transGorgeChallenge;
         end #derive target ::> safetyCapabilityAbort;
     }
-    requirement def <'C-013'> AutonomousShoreRecovery {
+    requirement def <'C-013'> RecoveryMeans {
         metadata workStatus : ModelingMetadata::StatusInfo { status = ModelingMetadata::StatusKind::open; }
-        doc /* Following a safety abort, the vessel shall autonomously initiate recovery toward a suitable shore-accessible retrieval location. */
-        comment conditions /* Do not wait for operator intervention or communications. Select a viable route based on remaining capabilities. Intentional grounding at a suitable accessible shore is permitted. */
-        metadata rationale : ModelingMetadata::Rationale { text = "Owner-selected recovery policy; residual risk of movement after traffic-sensing failure requires explicit analysis and review, not assumed acceptance."; }
+        doc /* Each team shall provide a means to recover its vessel from the declared course and casualty conditions. */
+        comment conditions /* Identify the recovery means and responsible team for the attempt. An onboard recovery system is permitted but not required when a separate team recovery plan is provided. The plan covers location, access, retrieval and return to shore after abort or completion, including capsize and unavailable vessel communications. Autonomous recovery is not required. External assistance during the scored passage ends qualification under C-003. */
+        metadata rationale : ModelingMetadata::Rationale { text = "Owner decision of 29 November 2026: require recovery capability at team level without prescribing onboard propulsion or autonomous shore travel. Configuration-specific plans allocate the obligation."; }
     }
-    requirement autonomousShoreRecovery : AutonomousShoreRecovery;
-    #derivation connection deriveAutonomousShoreRecovery {
+    requirement recoveryMeans : RecoveryMeans;
+    #derivation connection deriveRecoveryMeans {
         metadata workStatus : ModelingMetadata::StatusInfo { status = ModelingMetadata::StatusKind::open; }
         end #original source ::> transGorgeChallenge;
-        end #derive target ::> autonomousShoreRecovery;
+        end #derive target ::> recoveryMeans;
     }
     requirement def <'C-014'> AbortAlert {
         metadata workStatus : ModelingMetadata::StatusInfo { status = ModelingMetadata::StatusKind::open; }
         doc /* The vessel shall attempt immediate transmission of an abort alert when an abort is declared. */
         comment conditions /* Queue the alert while communications are unavailable and transmit when contact returns. */
-        metadata rationale : ModelingMetadata::Rationale { text = "Operator awareness supports shore retrieval without being a prerequisite for recovery."; }
+        metadata rationale : ModelingMetadata::Rationale { text = "Available-link alerts support the selected recovery plan; loss of contact must be addressed by that plan and must not prevent safety abort."; }
     }
     requirement abortAlert : AbortAlert;
     #derivation connection deriveAbortAlert {
@@ -222,9 +226,9 @@ package GorgeChallenge {
     }
     requirement def <'C-018'> CapsizeRecovery {
         metadata workStatus : ModelingMetadata::StatusInfo { status = ModelingMetadata::StatusKind::open; }
-        doc /* The vessel shall demonstrate autonomous travel to a suitable shore retrieval location following capsize without communications. */
-        comment conditions /* Self-righting is not prescribed; inverted recovery is permitted. Auxiliary propulsion ends qualification. Demonstrate against declared course recovery conditions. */
-        metadata rationale : ModelingMetadata::Rationale { text = "Limp recovery is the required outcome; hull architecture remains open."; }
+        doc /* The team shall demonstrate retrieval of its vessel following capsize using its declared recovery means. */
+        comment conditions /* Demonstrate the selected onboard or external-team plan in the declared course recovery conditions, including loss of vessel communications. Autonomous travel and self-righting are not prescribed. Auxiliary propulsion or external intervention during the scored attempt ends qualification. */
+        metadata rationale : ModelingMetadata::Rationale { text = "Post-capsize retrieval remains required; its allocation may be to onboard equipment or a separate team plan."; }
     }
     requirement capsizeRecovery : CapsizeRecovery;
     #derivation connection deriveCapsizeRecovery {
@@ -248,7 +252,7 @@ package GorgeChallenge {
         metadata workStatus : ModelingMetadata::StatusInfo { status = ModelingMetadata::StatusKind::open; }
         doc /* Loss of communications alone shall not terminate an otherwise safe qualifying attempt. */
         comment conditions /* Continue navigation and retain telemetry onboard; replay retained data after reconnection. */
-        metadata rationale : ModelingMetadata::Rationale { text = "Onboard safety and recovery do not depend on contact."; }
+        metadata rationale : ModelingMetadata::Rationale { text = "Onboard qualification and safety-abort decisions do not wait for contact. The selected recovery plan must address loss of vessel communications."; }
     }
     requirement communicationOutageAutonomy : OutageAutonomy;
     #derivation connection deriveOutageAutonomy {
@@ -282,9 +286,9 @@ package GorgeChallenge {
     }
     requirement def <'C-023'> CourseRecoveryReserve {
         metadata workStatus : ModelingMetadata::StatusInfo { status = ModelingMetadata::StatusKind::open; }
-        doc /* The vessel shall protect sufficient energy to reach a suitable shore retrieval location from its current course position. */
-        comment conditions /* Account for adverse current, essential onboard loads and uncertainty along the recovery route. No fixed motor-runtime reserve is substituted for route analysis. */
-        metadata rationale : ModelingMetadata::Rationale { text = "Reserve follows the course and available recovery destinations."; }
+        doc /* The vessel shall protect sufficient onboard energy for its allocated functions throughout the declared recovery plan. */
+        comment conditions /* For onboard recovery, account for route, current, propulsion, essential loads and uncertainty through shore arrival. For external-team recovery, account for required onboard safety, signaling, location reporting and retention through the planned retrieval interval. External recovery resources belong to the team plan, not vessel mass or energy. A fixed waiting allowance is not evidence of team response time. */
+        metadata rationale : ModelingMetadata::Rationale { text = "The protected reserve follows the configuration's recovery allocation; no propulsion reserve is imposed on a vessel recovered by its team."; }
     }
     requirement courseRecoveryReserve : CourseRecoveryReserve;
     #derivation connection deriveCourseRecoveryReserve {
@@ -294,8 +298,8 @@ package GorgeChallenge {
     }
     requirement def <'C-024'> ReserveAbort {
         metadata workStatus : ModelingMetadata::StatusInfo { status = ModelingMetadata::StatusKind::open; }
-        doc /* The vessel shall initiate autonomous recovery before further mission continuation would compromise the course-dependent recovery reserve. */
-        comment conditions /* Include the decision and maneuver margin needed to enter recovery. */
+        doc /* The vessel shall terminate the attempt and enter its allocated recovery response before further continuation would compromise the protected recovery reserve. */
+        comment conditions /* Include decision and transition margins. An onboard allocation may initiate shore recovery; an external-team allocation enters the nonqualifying retrieval-wait response and attempts the C-014 alert. Safety abort does not wait for contact or team arrival. */
         metadata rationale : ModelingMetadata::Rationale { text = "Protecting reserve requires timely action, not only energy monitoring."; }
     }
     requirement reserveAbort : ReserveAbort;
@@ -330,7 +334,7 @@ package GorgeChallenge {
     }
     requirement def <'C-027'> RecoveryConspicuity {
         metadata workStatus : ModelingMetadata::StatusInfo { status = ModelingMetadata::StatusKind::open; }
-        doc /* The vessel shall present conspicuous recovery indications during autonomous shore recovery. */
+        doc /* The vessel shall present conspicuous recovery indications while awaiting or undergoing recovery. */
         comment conditions /* Allocate indications consistently with applicable navigation signals; no light or sound configuration is prescribed here. */
         metadata rationale : ModelingMetadata::Rationale { text = "Prompt recovery and operator alerts do not replace visibility to other users."; }
     }

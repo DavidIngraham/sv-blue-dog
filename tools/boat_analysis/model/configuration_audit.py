@@ -2,11 +2,12 @@
 
 from tools.boat_analysis.model.runtime import parse_model, source_snapshots
 from tools.failure_analysis.library import project_roots
-from .runtime import analysis_outputs
+from .runtime import scalar_outputs
 from dataclasses import asdict
+from google.protobuf.json_format import MessageToDict
 import hashlib, json
 from pathlib import Path
-from .runtime import ROOT, connection, model_files
+from .runtime import ROOT, model_files
 from .install import REVISION
 
 
@@ -19,35 +20,45 @@ def native_configuration_audit(sources=None):
     sources = (
         tuple(sources)
         if sources is not None
-        else tuple((str(p), p.read_text()) for p in model_files())
+        else tuple((str(p), p.read_text(encoding="utf-8")) for p in model_files())
     )
-    q = ROOT / "tools/publishing/reference.sysml"
+    q = ROOT / "models/vehicle/verification/configuration-queries.sysml"
     sources = source_snapshots(sources)
-    m = parse_model((*sources, (str(q), q.read_text())), strict=True)
+    m = parse_model(sources, strict=True)
     tables = {
         n: m.run_document_query("BlueDogConfigurationDocuments::" + n)
         for n in ("Contexts", "Installation", "Scopes", "Allocations")
     }
     errors = []
-    expected = {
-        "currentCandidate": "BlueDog::Configurations::IC01::design",
-        "retainedSizing": "BlueDog::Evidence::SRRCurrent::candidate",
-        "illustrativeLoads": "BlueDog::Configurations::Examples::Energy::sailing",
-    }
-    contexts = {r.element.id.rsplit("::", 1)[-1]: r for r in tables["Contexts"]}
-    for name, subject in expected.items():
-        row = contexts.get(name)
-        if row is None:
-            errors.append("C01 Missing configuration context: " + name)
-            continue
-        if any(not c or c == ("",) for c in (*row.cells[:2], *row.cells[3:])):
-            errors.append("C01 Incomplete configuration context: " + row.element.id)
-        if [x.id for x in row.cells[2]] != [subject]:
-            errors.append("C02 Wrong represented subject: " + row.element.id)
-    for row in contexts.values():
-        if any(not c or c == ("",) for c in (*row.cells[:2], *row.cells[3:])):
-            errors.append("C01 Incomplete configuration context: " + row.element.id)
+    contexts = {r.element.id: r for r in tables["Contexts"]}
     roots = sorted({child.id for root in project_roots(m) for child in root.children()})
+    for query, messages in (
+        ("ContextChecks", ("C01 Incomplete configuration context",)),
+        (
+            "ScopeChecks",
+            (
+                "C07 Incomplete accounting context",
+                "C07 Invalid allocated quantity",
+            ),
+        ),
+        ("ContextCoverage", ("C02 Unclassified top-level design/parameter part",)),
+    ):
+        checks = m.run_document_query(
+            "BlueDogConfigurationDocuments::" + query,
+            bindings={"roots": roots} if query == "ContextCoverage" else None,
+        )
+        if not checks.columns or not checks.rows:
+            raise ValueError(
+                "Native configuration checks returned no objectives: " + query
+            )
+        for row in checks:
+            for message, cell in zip(messages, row.cells, strict=True):
+                if len(cell) != 1 or type(cell[0]) is not bool:
+                    raise ValueError(
+                        "Unevaluated native configuration check: " + row.element.id
+                    )
+                if not cell[0]:
+                    errors.append(message + ": " + row.element.id)
 
     def eq(key, values):
         return {
@@ -69,66 +80,20 @@ def native_configuration_audit(sources=None):
             ],
         },
     )
-    # Namespace depth is organizational. Independent design/parameter usages
-    # are owned by native packages, including deeply nested project namespaces;
-    # usages inside parts/definitions remain contextual references.
-    package_ids = {
-        row.id
-        for row in m.query(scope=roots, select=[], where=eq("@type", ["Package"]))
+    independent_designs = {
+        row.element.id
+        for row in m.run_document_query(
+            "BlueDogConfigurationDocuments::IndependentDesigns",
+            bindings={"roots": roots},
+        )
     }
-    top_design_parts = [r for r in occurrences if r.get("owner") in package_ids]
-    represented = {x.id for row in contexts.values() for x in row.cells[2]}
-    for row in top_design_parts:
-        if row.id not in represented:
-            errors.append("C02 Unclassified top-level design/parameter part: " + row.id)
-    for row in tables["Installation"]:
-        for i, expected_id in enumerate(
-            (
-                "BlueDog::Configurations::IC01::design",
-                "BlueDog::Architecture::Physical::ic01",
-            )
-        ):
-            if [x.id for x in row.cells[i]] != [expected_id]:
-                errors.append(
-                    "C04 Wrong planned installation reference: " + row.element.id
-                )
-    for row in tables["Scopes"]:
-        if [x.id for x in row.cells[2]] != ["BlueDog::Configurations::IC01::design"]:
-            errors.append("C07 Wrong accounting configuration: " + row.element.id)
-        if any(not c or c == ("",) for i, c in enumerate(row.cells[:-1]) if i != 2):
-            errors.append("C07 Incomplete accounting context: " + row.element.id)
-        if m.eval(row.element.id + ".quantitiesValid") is not True:
-            errors.append("C07 Invalid allocated quantity: " + row.element.id)
-    # Native equality checks the documented owner relationship, without reimplementing rollup equations.
-    owner_bindings = {
-        "ic01.mainStorage.nameplateEnergy": "BlueDog::Configurations::IC01::design.battery_Wh * 3600 [J]",
-        "ic01.mainStorage.departureEnergy": "BlueDog::Configurations::Management::ic01.mainStorage.nameplateEnergy * BlueDog::Configurations::OperatingEnvironment::Inputs.usable_fraction * BlueDog::Configurations::OperatingEnvironment::Inputs.initial_fraction",
-        "ic01.fixedEquipment.massAllocation": "BlueDog::Configurations::IC01::integration.fixedEquipmentKg * 1 [kg]",
-        "ic01.sailingElectronics.averagePowerAllocation": "BlueDog::Configurations::IC01::integration.electronicsW * 1 [W]",
-        "ic01.recoveryEssentials.averagePowerAllocation": "BlueDog::Configurations::IC01::integration.recoveryEssentialW * 1 [W]",
-        "ic01.recoveryStorage.nameplateEnergy": "BlueDog::Configurations::IC01::integration.recoveryBatteryWh * 3600 [J]",
-        "ic01.recoveryStorage.departureEnergy": "BlueDog::Configurations::IC01::integration.recoveryDepartureWh * 3600 [J]",
-        "ic01.responseTiming.acquisitionLatency": "BlueDog::Configurations::IC01::integration.sensorLatencyS * 1 [s]",
-        "ic01.responseTiming.assessmentLatency": "BlueDog::Configurations::IC01::integration.assessmentS * 1 [s]",
-        "ic01.responseTiming.commandLatency": "BlueDog::Configurations::IC01::integration.commandS * 1 [s]",
-        "ic01.responseTiming.maneuverDuration": "BlueDog::Configurations::IC01::integration.maneuverS * 1 [s]",
-    }
-    for feature, owner in owner_bindings.items():
-        if (
-            m.eval(
-                "BlueDog::Configurations::Management::" + feature + " == " + owner,
-                context_symbol_id="BlueDog::Configurations::Management",
-            )
-            is not True
-        ):
-            errors.append(
-                "C10 Accounting binding differs from its declared owner: " + feature
-            )
-    review = analysis_outputs(
-        m,
-        "BlueDog::Configurations::Management::AccountingReview",
-        subject="BlueDog::Configurations::Management::ic01",
-    )
+    assessment = "BlueDogConfigurationManagement::currentReview"
+    result = m.run_analysis(assessment)
+    review = scalar_outputs(m, assessment, result.outputs)
+    if not result.verdicts or not result.satisfied:
+        errors.append(
+            "C07 Native accounting consistency objective failed: " + assessment
+        )
     open_installation = [
         name
         for name, cell in zip(
@@ -138,9 +103,10 @@ def native_configuration_audit(sources=None):
         if not cell
     ]
     open_quantities = [
-        dict(scope=r.element.id, missingPeak=not bool(r.cells[3]))
-        for r in tables["Allocations"]
-        if r.cells[2]
+        dict(scope=r.element.id, missingPeak=True)
+        for r in m.run_document_query(
+            "BlueDogConfigurationDocuments::UnboundedPowerPeaks"
+        )
     ]
     return dict(
         runtimeRevision=REVISION,
@@ -150,26 +116,35 @@ def native_configuration_audit(sources=None):
             for p, t in sources
         },
         auditSources={
-            str(p.relative_to(ROOT)): hashlib.sha256(p.read_text().encode()).hexdigest()
+            str(p.relative_to(ROOT)): hashlib.sha256(p.read_bytes()).hexdigest()
             for p in (q, Path(__file__), ROOT / "tools/failure_analysis/library.py")
         },
         diagnostics=[str(d) for d in m.diagnostics],
         errors=errors,
         review=review,
+        verdicts=[
+            MessageToDict(
+                verdict._pb,
+                preserving_proto_field_name=True,
+                always_print_fields_with_no_presence=True,
+            )
+            for verdict in result.verdicts
+        ],
         summary=dict(
             configurationContexts=len(contexts),
             accountingScopes=len(tables["Scopes"].rows),
-            topLevelDesignParameterParts=len(top_design_parts),
+            topLevelDesignParameterParts=len(independent_designs),
         ),
         missingInstallationRecords=open_installation,
         unboundedPowerPeaks=open_quantities,
         openRequiredQuantities=[
             r.element.id
-            for r in tables["Scopes"]
-            if m.eval(r.element.id + ".requiredQuantitiesPresent") is not True
+            for r in m.run_document_query(
+                "BlueDogConfigurationDocuments::MissingRequiredQuantities"
+            )
         ],
         designOccurrences=[
-            dict(id=r.id, properties=r.properties, topLevel=r in top_design_parts)
+            dict(id=r.id, properties=r.properties, topLevel=r.id in independent_designs)
             for r in occurrences
         ],
         tables={n: asdict(t) for n, t in tables.items()},

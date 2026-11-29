@@ -4,44 +4,68 @@ from sysml_python import execution_session
 import math
 import numpy as np
 
-from tools.boat_analysis.generated import fetch_sea, wave_screen, speed_retention
+from tools.boat_analysis.generated import wave_screen, speed_retention
+from tools.boat_analysis.model.runtime import (
+    action_outputs,
+    analysis_values,
+    load_model,
+    numerical_value,
+)
+
+EXECUTION = "BlueDogSurfaceExecution::"
+
+
+def sea_rows(outputs):
+    """Partition native hourly component columns, rejecting truncated responses.
+
+    Heights are metres, periods seconds and propagation angles degrees. Counts
+    include empty hours; zero reported components do not mean absent time coverage.
+    The model owns both the recurrence and the reporting threshold.
+    """
+    counts = outputs["rowCounts"]
+    columns = [outputs[name] for name in ("heightsM", "periodsS", "directionsDeg")]
+    if any(type(count) is not int or count < 0 for count in counts) or any(
+        len(column) != sum(counts) for column in columns
+    ):
+        raise ValueError("Native sea counts and component columns must align")
+    components = list(zip(*columns, strict=True))
+    rows, offset = [], 0
+    for count in counts:
+        rows.append(components[offset : offset + count])
+        offset += count
+    return rows
 
 
 class SeaHistory:
     """Build a persistent hourly sea history from seeded weather and native policy."""
 
-    @execution_session()
-    def __init__(self, weather, policy, gravity=9.80665):
-        fetch, tau, *_ = policy
-        if fetch <= 0 or tau <= 0:
+    def __init__(self, weather, policy, gravity=None):
+        """Bind weather observations to native memory; retain only reported rows."""
+        configuration = analysis_values("BlueDogAnalysisSurfaceEnvironment::Inputs")
+        result = action_outputs(
+            load_model(),
+            EXECUTION + "SeaHistory",
+            inputs=dict(
+                windSpeedMps=[state.wind_mps for state in weather.rows],
+                windFromDeg=[state.wind_from_deg for state in weather.rows],
+                fetchM=policy[0],
+                growthHours=policy[1],
+                gravityMps2=configuration["gravityMps2"]
+                if gravity is None
+                else gravity,
+                reportMinHeightM=configuration["reportMinSeaHeightM"],
+            ),
+        )
+        if not result["admitted"]:
             raise ValueError("Positive fetch and wave growth time required")
-        growth = fetch_sea
-        self.rows = []
-        components = {}
-        decay = math.exp(-1 / tau)
-        for index, state in enumerate(weather.rows):
-            # Two opposing long-crested trains preserve old waves after a wind
-            # reversal. No independent draw can erase the previous sea state.
-            direction = (state.wind_from_deg + 180) % 360
-            sea = growth(x=[state.wind_mps, fetch, gravity])
-            target, period = sea.height, sea.period
-            if index == 0:
-                components[direction] = (target, period)
-            for key in list(components):
-                h, t = components[key]
-                components[key] = (h * math.sqrt(decay), t)
-            previous = components.get(direction, (0.0, period))[0]
-            components[direction] = (
-                math.sqrt(previous**2 + (1 - decay) * target**2),
-                period,
+        self.rows = sea_rows(
+            numerical_value(
+                {
+                    name: result[name]
+                    for name in ("rowCounts", "heightsM", "periodsS", "directionsDeg")
+                }
             )
-            self.rows.append(
-                [
-                    (float(h), float(t), float(d))
-                    for d, (h, t) in components.items()
-                    if h > 1e-5
-                ]
-            )
+        )
 
     def at(self, seconds):
         """Return the covered hourly sea state at elapsed seconds; reject extrapolation."""
@@ -62,6 +86,10 @@ class WaveEffects:
         self.config = inputs["surfaceEnvironment"]
         self.policy = self.config["seaPolicy"]
         self.sea = SeaHistory(weather, self.policy)
+        self.native_model = load_model()
+        self.wake_actor_names = analysis_values(
+            "BlueDogAnalysisSurfaceEnvironment::Inputs"
+        )["wakeActorNames"]
         self.traffic = traffic
         self.kernel = wave_screen
         self.retention = speed_retention
@@ -82,27 +110,52 @@ class WaveEffects:
         self.current = current
         self.components = list(self.sea.at(seconds))
         _, _, _, height, period, duration, radius = self.policy
-        for i, actor in enumerate(self.traffic):
-            if i in self.seen or actor.name not in (
-                "commercial tow",
-                "recreational powerboat",
-                "passenger vessel",
-            ):
-                continue
-            if actor.start_seconds <= seconds <= actor.end_seconds:
-                delta = np.asarray(position) - actor.position(seconds)
-                if 0 < np.linalg.norm(delta) <= radius:
-                    # Radial propagation allocation, no claimed Kelvin wake model.
-                    direction = (
-                        90 - math.degrees(math.atan2(delta[1], delta[0]))
-                    ) % 360
-                    self.wakes[i] = (seconds + duration, height, period, direction)
-                    self.seen.add(i)
-        for i, (expiry, h, t, d) in list(self.wakes.items()):
-            if expiry > seconds:
+        # Geometry may be evaluated outside an actor's interval; the native
+        # activity condition prevents such a position from creating a wake.
+        deltas = [
+            np.asarray(position) - actor.position(seconds) for actor in self.traffic
+        ]
+        count = len(self.traffic)
+        values = action_outputs(
+            self.native_model,
+            EXECUTION + "WakeStep",
+            inputs=dict(
+                actorNames=[actor.name for actor in self.traffic],
+                eligibleNames=self.wake_actor_names,
+                startSeconds=[actor.start_seconds for actor in self.traffic],
+                endSeconds=[actor.end_seconds for actor in self.traffic],
+                rangeM=[float(np.linalg.norm(delta)) for delta in deltas],
+                seenBefore=[i in self.seen for i in range(count)],
+                activeBefore=[i in self.wakes for i in range(count)],
+                expiryBefore=[
+                    self.wakes[i][0] if i in self.wakes else 0.0 for i in range(count)
+                ],
+                seconds=seconds,
+                durationS=duration,
+                radiusM=radius,
+            ),
+        )
+        if not values["admitted"]:
+            raise ValueError("Native wake actor columns were not admitted")
+        columns = numerical_value(
+            [
+                values[name]
+                for name in ("seenNext", "activeNext", "spawned", "expiryNext")
+            ]
+        )
+        if any(len(column) != count for column in columns):
+            raise ValueError("Native wake results must cover every actor")
+        self.seen = {i for i, seen in enumerate(values["seenNext"]) if seen}
+        for i, (active, created, expiry) in enumerate(zip(*columns[1:], strict=True)):
+            if created:
+                delta = deltas[i]
+                direction = (90 - math.degrees(math.atan2(delta[1], delta[0]))) % 360
+                self.wakes[i] = (expiry, height, period, direction)
+            if active:
+                _, h, t, d = self.wakes[i]
                 self.components.append((h, t, d))
             else:
-                del self.wakes[i]
+                self.wakes.pop(i, None)
 
     @execution_session()
     def evaluate(self, wind, headings, speeds, *, motion_diagnostics=False):

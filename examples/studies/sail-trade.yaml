@@ -4,9 +4,9 @@ groups:
   - name: candidates
     select:
       kind: AnalysisCaseUsage
-      owner: BlueDog::Analyses::SailTrade
-      type: BlueDog::Analyses::SailTrade::TradeAssessment
+      owner: BlueDogAnalysisSailTrade
+      type: BlueDogAnalysisSailTrade::TradeAssessment
       cardinality: many
   - name: buoyancy
     select:
-      id: BlueDog::Analyses::SailTrade::buoyancyIllustration
+      id: BlueDogAnalysisSailTrade::buoyancyIllustration

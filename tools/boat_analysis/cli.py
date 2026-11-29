@@ -46,6 +46,12 @@ def main():
     continuation.add_argument("--budget", type=int, default=60)
     continuation.add_argument("--extensions", type=int, default=2)
     continuation.add_argument("--seed-run", default="2026-10-12-appendage-credibility")
+    for search_parser in (solve, continuation):
+        search_parser.add_argument(
+            "--allocation-study",
+            action="store_true",
+            help="Allow conditional sizing with open installation records",
+        )
     operating = commands.add_parser("operating")
     operating.add_argument("--budget", type=int, default=70)
     replay = commands.add_parser("replay")
@@ -139,7 +145,13 @@ def main():
     elif args.command == "solve":
         from .optimization.search import run
 
-        run(args.budget, args.resume, args.resolution, args.route_profile)
+        run(
+            args.budget,
+            args.resume,
+            args.resolution,
+            args.route_profile,
+            allocation_study=args.allocation_study,
+        )
     elif args.command == "continue-sizing":
         from .optimization.continuation import run
 
@@ -150,6 +162,7 @@ def main():
             args.budget,
             args.extensions,
             args.seed_run,
+            allocation_study=args.allocation_study,
         )
     elif args.command == "operating":
         from .optimization.operating import run

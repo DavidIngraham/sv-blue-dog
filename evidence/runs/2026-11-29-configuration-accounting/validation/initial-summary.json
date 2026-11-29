@@ -1,0 +1,34 @@
+{
+  "suite": "focused",
+  "status": "failed",
+  "budgetSeconds": 1800,
+  "selectedTests": 14,
+  "modules": [
+    {
+      "module": "tests/tooling/runtime/test_named_configuration.py",
+      "status": "passed",
+      "budgetSeconds": 300,
+      "exitCode": 0,
+      "seconds": 92.646,
+      "tests": 6,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "module": "tests/model/test_consistency.py",
+      "status": "failed",
+      "budgetSeconds": 300,
+      "exitCode": 1,
+      "seconds": 7.024,
+      "tests": 2,
+      "failures": 1,
+      "errors": 0,
+      "skipped": 0
+    }
+  ],
+  "publicationBuilds": 0,
+  "selectionComplete": false,
+  "seconds": 101.178,
+  "selectedModules": 4
+}

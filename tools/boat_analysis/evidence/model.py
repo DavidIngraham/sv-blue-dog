@@ -8,7 +8,7 @@ from tools.boat_analysis.model.runtime import ROOT
 from .projection import check_projection, write_projection, projection_package
 
 
-def model_source(directory=BASELINE, package="BlueDog::Evidence::RecordedSizing"):
+def model_source(directory=BASELINE, package="BlueDogEvidenceRecordedSizing"):
     """Generate named SysML instances from an immutable run without resolving a new design."""
     package = projection_package(package)
     manifest = json.loads((directory / "manifest.json").read_text(encoding="utf-8"))
@@ -96,8 +96,8 @@ def model_source(directory=BASELINE, package="BlueDog::Evidence::RecordedSizing"
                 lines += [f"        attribute {key} : Real = {literal(difference)};"]
             lines += ["    }"]
         lines += [
-            "    dependency assumptions from candidate to BlueDog::Analyses::AerodynamicPolicy::sizing;",
-            "    dependency convergenceBasis from convergence0 to BlueDog::Analyses::AerodynamicPolicy::convergenceInputs;",
+            "    dependency assumptions from candidate to BlueDogAnalysisAerodynamicPolicy::sizing;",
+            "    dependency convergenceBasis from convergence0 to BlueDogAnalysisAerodynamicPolicy::convergenceInputs;",
         ]
         recovery = run_record(directory, "coupled-recovery.json")
         combinations = [
@@ -137,7 +137,7 @@ def model_source(directory=BASELINE, package="BlueDog::Evidence::RecordedSizing"
             ]
             lines += [
                 "    }",
-                f"    dependency ingressBasis{index} from ingress{index} to BlueDog::Requirements::selfRighting;",
+                f"    dependency ingressBasis{index} from ingress{index} to BlueDogRequirementsEnvironment::selfRighting;",
             ]
     for record in replay["scenarios"]:
         name = record["scenario"]
@@ -170,7 +170,7 @@ def model_source(directory=BASELINE, package="BlueDog::Evidence::RecordedSizing"
         }
         label = "primary" if directory == CURRENT and name == "nominal" else name
         lines += [
-            f"    part {name} : BlueDog::Analyses::Sizing::Evidence::Scenario {{",
+            f"    part {name} : BlueDogAnalysisSizing::Evidence::Scenario {{",
             f'        attribute :>> label = "{label}";',
         ]
         if directory == CURRENT:
@@ -226,10 +226,10 @@ def model_source(directory=BASELINE, package="BlueDog::Evidence::RecordedSizing"
         ]
         lines += [
             "    }",
-            f"    analysis {name}Review : BlueDog::Analyses::Sizing::Evidence::Review {{ subject :>> scenario = {name}; }}",
+            f"    analysis {name}Review : BlueDogAnalysisSizing::Evidence::Review {{ subject :>> scenario = {name}; }}",
         ]
     lines += [
-        "    dependency candidateBasis from candidate to BlueDog::Decisions::Design::sizingBaseline;",
+        "    dependency candidateBasis from candidate to BlueDogDecisions::Design::sizingBaseline;",
         "}",
     ]
     return "\n".join(lines) + "\n"
@@ -247,7 +247,7 @@ def main():
     args = parser.parse_args()
     section = "current-sizing" if args.current else "coupled-2026-10-10"
     source = (
-        model_source(CURRENT, "BlueDog::Evidence::CurrentSizing")
+        model_source(CURRENT, "BlueDogEvidenceCurrentSizing")
         if args.current
         else model_source()
     )

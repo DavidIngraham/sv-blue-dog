@@ -24,7 +24,7 @@ from .runtime import analysis_values
 
 def policy_inputs():
     """Read the model's surface-environment analysis inputs."""
-    return analysis_values("BlueDog::Analyses::SurfaceEnvironment::Inputs")
+    return analysis_values("BlueDogAnalysisSurfaceEnvironment::Inputs")
 
 
 class SurfaceOperation:

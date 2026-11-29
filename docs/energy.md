@@ -2,47 +2,87 @@
 
 **OOSEM:** Trades, optimization and analysis · [Current assessment](current-assessment.md)
 
-Can IC-01 power its sensors and controls for the passage and still recover after a fault? I budget the main and recovery batteries separately, using the sailing performance of the same candidate. The answer currently depends on allocated equipment loads; measuring the installation is the next test of that budget.
+I compare NR-01's shared equipment with IC-01's additional independent recovery installation. The challenge requires every team to provide a recovery means, but does not require onboard or autonomous recovery. NR-01 relies on team members with a kayak; IC-01 selects onboard shore recovery. Both use one primary perception/guidance processor and no solar. IC-03 retains the IC-01 equipment and adds the separate solar comparison.
 
 <a id="installed-load-rollup-and-its-limits"></a>
+The [selected shared assemblies](../models/configurations/installation-shared.sysml), [recovery assemblies](../models/configurations/installation-recovery.sysml) and [packs](../models/configurations/installation-storage.sysml) supply the mass and power estimates used in sizing. The [source register](../evidence/sensing/2026-11-29-installation/sources.json) distinguishes supplier specifications from custom-board, enclosure, mounting and duty estimates. These are concrete engineering selections, not purchased or physically qualified installations.
+
 ## Current candidate budget
 
-IC-01 allocates a **1,300 Wh main pack** and a **60 Wh independent recovery pack**. Its electronics include the existing 4.5 W base allocation and about 0.07 W wind installation plus **8 W additional sensing/compute demand**. Actuation comes from its own solved operating states. The model includes **1.2 kg additional equipment**, with recovery-battery mass separately derived from the existing specific-energy assumption. These are simultaneous capability and load targets; no selected installation has demonstrated them.
+| Quantity | NR-01 | IC-01 | IC-03 solar comparison |
+| --- | ---: | ---: | ---: |
+| Selected fixed-equipment estimate | 3.917 kg | 8.907 kg | 8.907 kg plus PV support |
+| Main pack, 4S32P Molicel P45B | 2,004.48 Wh / 10.16 kg | Same | Same |
+| Separate recovery pack, 4S4P | None | 250.56 Wh / 1.42 kg | Same as IC-01 |
+| Sailing electronics/services, lamps on | 17.05 W | 17.05 W | 17.25 W |
+| Adequate-visibility daylight electronics/services | 13.71 W | 13.71 W | 13.91 W |
+| Whole-vessel conditional mass | 20.62 kg | 25.61 kg | 26.21 kg |
+| PV area | None | None | 0.20 m² |
 
-The independent pack begins with **43.2 Wh**, after the allocated 80% usable and 90% departure fractions. It draws **0.05 W standby** during sailing. Active recovery uses battery-side allocations of **50 W propulsion + 8 W essentials upright**, or **40 W + 8 W inverted**, with a 1.2 route-energy factor and 2 Wh arrival allowance. Allocated water-relative speeds are 1.5 m/s upright and 0.5 m/s inverted. The [native candidate](../models/blue-dog.sysml) and [recovery route model](../models/libraries/analysis.sysml) own those assumptions. The main-pack screen retains its existing protected reserve as additional conservatism; no transfer between packs is credited.
+Recovery-pack mass is already included in IC-01's fixed-equipment total. The main pack is separate. Wind equipment, structural attachments and modeled sailing drives are also separate, so none is added twice. The whole-vessel result still uses conditional structure/rig/drive estimates and a common fixed-equipment CG location; it is not a weighed article or a completed installation layout.
 
-The [integration study](encounter-feasibility.md#close-the-candidate-loop) checks local chronological energy, the main pack's nominal full-passage screen, standby exposure and sampled recovery reachability together. These are distinct scopes: initializing a recovery bank after passage standby does not create a full-course voyage trajectory. Solar harvest is disabled. Primary sailing load shuts down on abort in the allocated architecture, and recovery draws from its independent account. Hardware peaks, conversion, thermal behavior and fault isolation still need installed measurements.
+The [native closure cases](../models/analyses/installation-closure.sysml) pass for both named fixed-equipment fits. Passive brackets and storage accounts require mass and source coverage, without fictitious consumer-power entries. Active assemblies retain paired mode-power estimates and independent allocation limits. A [native budget assessment](../models/analyses/installed-equipment.sysml) checks the selected estimates, recovery exclusion, electrical envelopes and recovery storage. Search admission uses these concrete estimates; it still does not establish hull fit, sailing feasibility or hardware qualification.
 
-The [IC-01 calculation](../evidence/runs/2026-10-15-integrated-candidate/integrated-sizing.json) gives the following budget. Values are rounded here; the linked record retains the numerical precision:
+## Shared equipment and its demand
 
-| Account | Value | Basis |
-| --- | --- | --- |
-| Maximum sampled average sailing load | 12.9 W | Electronics, wind installation and candidate actuation at the bus |
-| Maximum sampled peak sailing load | 15.6 W | Operating samples; not a measured surge envelope |
-| Main usable capacity / departure energy | 1,040 / 936 Wh | 80% usable capacity, then 90% departure fraction |
-| Energy exposure | 54.6 h | 38.9 h nominal passage × 1.25, plus 6 h |
-| Required main-pack energy | 834 Wh | Sailing withdrawal, discharge losses, self-discharge and 49.2 Wh reserve |
-| Remaining main-pack headroom | 102 Wh | Departure minus required energy |
-| Independent recovery departure | 43.2 Wh | Separate account, unavailable to ordinary sailing |
-| Independent recovery after exposure standby | 40.5 Wh | 0.05 W standby over the same 54.6 h |
+| Assembly | Selected hardware | Installed estimate |
+| --- | --- | ---: |
+| Primary navigation | SparkFun MAX-M10S, opposite-orientation GPS-14986 antennas, RF selection and local supply | 0.200 kg |
+| Telemetry | Waveshare SIM7080G LTE-M HAT, antenna and isolated UART interface | 0.100 kg |
+| Primary perception/guidance | Thundercomm C6490 SOM, custom four-CSI carrier, Camera Module 3 Wide banks, QK-A024 AIS, attitude, cooling and wiring | 0.792 kg |
+| Signaling | Hella NaviLED Compact/360 heads, Marinco 10035 horns, shape mechanism, drivers and mounts | 2.300 kg |
+| Retained mission records | Swissbit S-56u industrial microSD journal, local supply and socket | 0.025 kg |
+| Distribution/support | TPS543620/TPS55288 rails, watchdog, monitoring, enclosure and harness | 0.500 kg |
 
-Capacity, departure and remaining-energy rows are successive account states, not additive loads. Recovery route demand is evaluated against the independent account. The additional 8 W remains a target requiring simultaneous sensing-performance evidence; the nominal margin does not authorize arbitrary extra equipment.
+The C6490 module exposes five camera interfaces; the custom carrier uses four. Eight camera heads provide four azimuth sectors in each of two orientation banks, with four cameras active at a time. This adds physical heads without another primary processor or blind-sector scanning. The model retains the detector/tracker/selective-classifier pipeline. Driver/ISP integration for IMX708 Wide, bank transition, marine visibility and achieved throughput remain unproven. The module/carrier price and development cost need a quote; this selection does not establish a low total cost.
 
-## What could change this budget?
+The signal assembly includes opposite-orientation heads and horns, plus white/red displays and a latching shape mechanism. These are retained safety functions in NR-01 as well as IC-01. The proposed mode matrix is in the model; its arcs, spacing, visibility, sound level, shape applicability and immersion survival still need deployment-specific review. The 2.3 kg installed estimate includes both orientation banks, the shape mechanism, drivers and support. The heavier Hella Trio remains an unselected reference, not the installed lamp.
 
-The 4.5 W base electronics allocation and additional 8 W sensing/compute target must become a measured installation budget. Acquisition, processing, communications, cooling and conversion all count. If a shared processor replaces an existing controller, I subtract the replaced load once before adding the complete new installation.
+| Normal nighttime bus contribution | Estimate |
+| --- | ---: |
+| Whole primary compute rail including conversion | 5.56 W |
+| Four active camera rails including conversion | 5.56 W |
+| AIS and attitude/carrier interface | 1.00 W |
+| Sailing lamps including conversion | 3.33 W |
+| Cellular active/listening average | 0.42 W |
+| Navigation | 0.17 W |
+| Horn duty and shape transitions | 0.44 W |
+| Housekeeping and wind | 0.47 W |
+| Retained journal | 0.10 W |
 
-The [physical sensing comparison](reference/sensing-configurations.md) gives
-that reconciliation specific hardware. Four high-resolution cameras draw a
-quoted 10–12 W for streaming alone; three wider global-shutter cameras draw
-7.5–9 W. Host processing, AIS, conversion and protective installation remain
-additional. A scanning camera reduces the camera count but introduces blind
-intervals. None is a demonstrated fit to the present budget, and independent
-recovery observation still needs its own installation.
+The host's 5 W and camera's 1.25 W estimates are not demonstrated workload measurements. Cellular reporting uses the explicit active/listening hypothesis; it takes no deep-sleep credit. Passive optical hoods are selected, with no heater, cleaner or illuminator. That choice leaves wet-window and darkness capability unqualified rather than assigning missing equipment zero mass.
 
-The earlier 440 Wh reference shows why this matters: its nominal headroom is only **4 Wh**. Even a small continuous addition requires more storage. The resulting mass changes sailing performance and passage time, so I must resize the candidate rather than divide the extra energy by a battery’s specific energy and call the design finished. IC-01 is one coupled response to that problem.
+The retained journal is independent of primary boot storage. NR-01 connects it directly to the primary host; IC-01 adds exclusive bus ownership and isolated supply takeover so its recovery controller can access it after primary failure. Record size, atomic writes, brownout integrity and takeover still need implementation/testing.
 
-At IC-01’s 54.6-hour exposure, an extra watt drawn continuously from the battery costs about **54.6 Wh** before any change to passage time. Duty cycling saves energy only if the observation gaps still permit a timely response to traffic. The [sensing comparison](encounter-feasibility.md#choosing-an-installed-sensing-stack) sets out the performance evidence that must accompany a power measurement.
+The selected fixed equipment has an **86.60 W coincident peak design envelope**. The main pack's protected bus design envelope is 200 W at its low-voltage boundary. This comparison excludes sailing-actuator peaks, and neither number is a measured electrical rating. Rail thermal performance, inrush, antenna siting and reconnect behavior remain test needs.
+
+## IC-01's independent recovery installation
+
+IC-01 adds **4.990 kg**: four T200 thrusters, four Basic ESC R3 drives with inhibition/current monitoring, opposed mounts/guards, a separate C6490 controller and camera banks, independent navigation, isolated service takeover and a protected recovery pack. Two thrusters operate as a differential pair in either orientation. This avoids relying on the main rudder after inversion, but mounting clearance, added drag, vegetation tolerance and thrust at the power cap remain unqualified.
+
+The active pair is budgeted at **100 W**, with a **120 W pair peak cap** that must be implemented in the drive protection. Manufacturer full-throttle thrust cannot be claimed at that cap. The recovery essential-load estimate is **24.57 W**, including independent observations and conservative shared telemetry/signaling demand. The essential-load budget covers the independent recovery controller and observations as well as shared services. Complete recovery peak demand is **204.63 W**, against a 250 W protected pack design envelope.
+
+The independent 250.56 Wh pack starts with **180.40 Wh** under the existing usable/departure policy. Standby draws 0.05 W at the bus, or 0.0756 W from storage after the same discharge/self-loss policy used for the main bank. After 55 hours it retains **176.25 Wh**. The retained half-hour motor/two-hour essential-load comparison, with 1.2 uncertainty and the separate arrival allowance, leaves **42.00 Wh**. Recovery planning uses 111.11 W motor and 27.32 W essential **stored-energy withdrawal**, distinct from the 100 W and 24.57 W load-bus estimates. Losses are applied once and self-discharge is not added to both loads. This is a planning exposure, not a qualified worst-course recovery route. Existing recovery speeds remain unvalidated hypotheses.
+
+NR-01 carries none of this recovery-only equipment, standby demand or recovery storage. Its kayak, crew and retrieval equipment are external team resources with an unassessed team budget. Its primary safety-hold reserve uses two hours of the complete restricted-visibility primary load, losses and uncertainty. That duration must be checked against the team plan; it is not an accepted kayak response guarantee. IC-01's current main reserve protects at least the same hold and retains the modeled main-bank contingency floor. Neither calculation credits transferring energy from the main bank after its failure.
+
+## Solar credit and weather availability
+
+The [native chronological cases](../models/analyses/configuration-energy.sysml) use the existing 55-hour profile, current selected loads and the separate 0.35 W average sailing-actuation study input. Daylight lamp-off credit requires adequate visibility. The NR-01 restricted-visibility case keeps lamps on and uses ten seconds of horn operation per two minutes throughout; it is an engineering exposure, not a substituted navigation rule.
+
+| Native 55-hour case | Minimum energy above protected reserve |
+| --- | ---: |
+| IC-01 or NR-01, declared daylight lamp credit | 369.2 Wh |
+| IC-01, lamps always on | 324.8 Wh |
+| NR-01, lamps always on and restricted-visibility horn exposure | 145.6 Wh |
+| IC-03, illustrative sun | 613.5 Wh |
+| IC-03, zero harvest | 357.0 Wh |
+
+The 4S32P main pack uses the cell's minimum 4.35 Ah capacity. Its modeled mass includes cells, protection, busbars, holders, sealed housing and restraint. The native comparisons retain positive reserve headroom in the normal and restricted-visibility cases. Cold/aged usable capacity and actual passage duration remain unmeasured; extra energy margin is not proof of endurance.
+
+IC-03 adds 0.40 kg panel and 0.20 kg/0.20 W support. It receives harvest credit only in the explicit illuminated scenario; all hardware remains in the zero-harvest case. No solar-based battery reduction is claimed.
+
+The [earlier geometry-domain preflight](../evidence/runs/2026-11-29-configuration-accounting/results.json) and [PV-equipped replay](../evidence/runs/2026-11-29-avoidance-budget/battery1450.json) belong to their original equipment and battery configurations. Their sailing, righting and fit results do not qualify these heavier selections. The next physical design question is whether the selected assemblies, antenna/optical sightlines and independent propulsors can be installed with acceptable CG, drag and clearance in the retained 1.2 m hull.
 
 <details>
 <summary>Earlier 440 Wh reference: detailed ledger and fixed-passage sensitivity</summary>
@@ -60,7 +100,7 @@ The energy ledger adds **236.39 Wh delivered to loads**, **26.27 Wh discharge lo
 
 This finite-passage screen credits **no solar harvest**. The [chronological simulator](mission-simulation.md) separately follows harvest and battery state, and can add explicit maneuver-energy allowances. Its candidate adapter uses maximum sampled average load as well. A simulation trajectory and this conservative static exposure are different assessments; their energy totals must not be combined.
 
-The [native budget](../models/blue-dog.sysml) reconstructs the [retained replay](../evidence/runs/2026-10-13-srr-readiness/srr-readiness.json). Its [generated inputs](../models/blue-dog.sysml) retain the archived parameters, governing cases and source revision. Native assertions reconcile average power, peak power, departure energy and required energy with that replay. Updating hardware assumptions requires a new replay; editing this report cannot silently make an archived candidate feasible.
+The [native budget](../models/analyses/candidate-energy.sysml) reconstructs the [retained replay](../evidence/runs/2026-10-13-srr-readiness/srr-readiness.json). Its [generated inputs](../models/evidence/srrcurrent.sysml) retain the archived parameters, governing cases and source revision. The report interprets the archived inputs and their average power, peak power, departure energy and required energy within that replay's scope. Updating hardware assumptions requires a new replay; editing this report cannot silently make an archived candidate feasible.
 
 <a id="equipment-still-needing-an-allocation"></a>
 ### Unresolved loads in the earlier reference
@@ -68,7 +108,7 @@ The [native budget](../models/blue-dog.sysml) reconstructs the [retained replay]
 ```sysml-report BlueDogCandidateEnergyDocuments::MissingAllocations
 ```
 
-The reference's **4.5 W electronics line is one unresolved allowance**, not a sum of established component budgets. Its function list describes intended coverage, not proof those functions fit. IC-01 adds an explicit 8 W capability target, but camera/sonar acquisition and avoidance inference still have no measured component allocation. Unknown demand is not zero, and none of the proposed sensing capabilities is credited as installed. A selected stack must replace the lump with measured component/mode loads, accounting once for any shared processor, then pass sizing and chronological passage/recovery replay.
+The reference's **4.5 W electronics line is one unresolved allowance**, not a sum of established component budgets. Its function list describes intended coverage, not proof those functions fit. That historical integration used an 8 W increment. Current IC-01 instead binds the shared-computer equipment accounts above; acquisition and inference still need installed measurements. Unknown demand is not zero, and none of the proposed sensing capabilities is credited as installed. The selected installation needs measured component/mode loads, accounting once for any shared processor, followed by sizing and chronological passage/recovery replay.
 
 <a id="what-an-additional-watt-costs"></a>
 ### What an additional watt costs in the reference
@@ -96,7 +136,7 @@ The [sensing and encounter comparison](encounter-feasibility.md#choosing-an-inst
 ```sysml-report BlueDogDocuments::EnergyBudget
 ```
 
-This [example configuration](../models/blue-dog.sysml) demonstrates component accounting. It is **not the retained candidate**: its 2 W computer, 1 W traffic sensor and actuator allocations do not feed the candidate's 4.5 W electronics allowance or torque-based actuation calculations. Its totals must not be substituted for, or added to, the candidate budget above.
+This [example configuration](../models/configurations/examples.sysml) demonstrates component accounting. It is **not the retained 440 Wh reference**: its 2 W computer, 1 W traffic sensor and actuator allocations do not feed that historical reference's 4.5 W electronics allowance or torque-based actuation calculations. Its totals must not be substituted for, or added to, the candidate budget above.
 
 </details>
 
@@ -109,9 +149,9 @@ The [wind-observation thread](requirements/requirements-autonomy.md#wind-observa
 | ULP Wired Mini | Current candidate allocation | Continuous vessel power, including interface and conversion allowances |
 | Bluetooth Portable Mini | Component experiments | Its own battery, charged ashore |
 
-The [native equipment record](../models/blue-dog.sysml) retains supplier specifications and installation allowances.
+The [native equipment record](../models/configurations/wind-equipment.sysml) retains supplier specifications and installation allowances.
 
-The portable sensor carries its own battery and is charged ashore. Its supplier runtime is a planning input for individual tests. The sizing allocation budgets the wired sensor continuously, including conversion losses and an interface allowance. Installed mass includes the mount and cabling; the sizing model accounts for the installation's elevated center of gravity. These allowances and their sources live in the [equipment model](../models/blue-dog.sysml), separately from the manufacturer's specifications.
+The portable sensor carries its own battery and is charged ashore. Its supplier runtime is a planning input for individual tests. The sizing allocation budgets the wired sensor continuously, including conversion losses and an interface allowance. Installed mass includes the mount and cabling; the sizing model accounts for the installation's elevated center of gravity. These allowances and their sources live in the [equipment model](../models/configurations/acoustic-equipment.sysml), separately from the manufacturer's specifications.
 
 The wired component allocation feeds the current energy and mass calculations, including the finite-passage size study. Each archive retains its own inputs. Bench measurements will replace the interface, mounting and power allowances before hardware qualification.
 
@@ -146,16 +186,16 @@ package Page_energy_0 {
     private import DiagramLayout::*;
     view EnergySemantics : GeneralView {
         filter @SysML::RequirementUsage;
-        expose BlueDog::Requirements::sustainedEnergyFeasibility;
-        expose BlueDog::Requirements::sustainedReserveProtection;
-        expose BlueDog::Requirements::SustainedReserveProtectionCriterion;
-        expose BlueDog::Analyses::Energy::SustainedEnergyVerification;
-        expose BlueDog::Architecture::missionContext::boat::energy;
-        metadata Layout about BlueDog::Requirements::sustainedEnergyFeasibility { x = 0; y = 0; }
-        metadata Layout about BlueDog::Requirements::sustainedReserveProtection { x = 360; y = 0; }
-        metadata Layout about BlueDog::Requirements::SustainedReserveProtectionCriterion { x = 0; y = 200; }
-        metadata Layout about BlueDog::Analyses::Energy::SustainedEnergyVerification { x = 360; y = 200; }
-        metadata Layout about BlueDog::Architecture::missionContext::boat::energy { x = 0; y = 400; }
+        expose BlueDogRequirementsEnergy::sustainedEnergyFeasibility;
+        expose BlueDogRequirementsEnergy::sustainedReserveProtection;
+        expose BlueDogRequirementsEnergy::SustainedReserveProtectionCriterion;
+        expose BlueDogAnalysisEnergy::SustainedEnergyVerification;
+        expose BlueDogArchitecture::missionContext::boat::energy;
+        metadata Layout about BlueDogRequirementsEnergy::sustainedEnergyFeasibility { x = 0; y = 0; }
+        metadata Layout about BlueDogRequirementsEnergy::sustainedReserveProtection { x = 360; y = 0; }
+        metadata Layout about BlueDogRequirementsEnergy::SustainedReserveProtectionCriterion { x = 0; y = 200; }
+        metadata Layout about BlueDogAnalysisEnergy::SustainedEnergyVerification { x = 360; y = 200; }
+        metadata Layout about BlueDogArchitecture::missionContext::boat::energy { x = 0; y = 400; }
     }
 }
 ```
@@ -164,7 +204,7 @@ package Page_energy_0 {
 
 ## Reconcile measured installation loads
 
-A shared-compute installation replaces a declared part of the base electronics load and adds its measured complete stack load. The [native calculation](../models/blue-dog.sysml) uses **increment = measured bus load − explicitly replaced base load**; the [measurement procedure](validation-plan.md#measure-sensing-and-shared-compute-as-an-installation) retains power, latency, misses and configuration together. This keeps acquisition and processing from being counted twice.
+A shared-compute installation replaces a declared part of the base electronics load and adds its measured complete stack load. The [native calculation](../models/libraries/energy/actuation.sysml) uses **increment = measured bus load − explicitly replaced base load**; the [measurement procedure](validation-plan.md#measure-sensing-and-shared-compute-as-an-installation) retains power, latency, misses and configuration together. This keeps acquisition and processing from being counted twice.
 
 No measured installation has been supplied. The four earlier sensing stacks remain hypotheses; IC-01 is a resized working candidate with an allocated capability target, rather than a selected hardware stack. The [measurement workflow](reference/sensing-measurements.md) also provides a fixed-passage capacity bound using the earlier reference’s demand, usable fraction and departure charge. Added battery mass, propulsion demand, packaging and passage time require a coupled solve before that number can become a candidate budget. Compare measured pipelines on the same held-out encounters, then replay the feasible resized candidates chronologically.
 
@@ -172,9 +212,15 @@ No measured installation has been supplied. The four earlier sensing stacks rema
 
 IC-01's fixed-equipment allowance already includes the additional equipment and
 recovery battery mass. Its electronics allowance already includes the additional
-8 W target and provisioned wired wind installation. Adding those contributions a
+shared primary avoidance/perception allocation and provisioned wired wind installation. Adding those contributions a
 second time would change the answer without changing the boat. A measured shared
 installation must identify what it replaces before its demand is added.
+
+Each account obtains its value from the declared source and unit conversion.
+The native accounting assessment checks that the accounts refer to the
+installation's configuration. The account boundaries above govern which
+contributions can be added; installed quantities and operating adequacy still
+require the identified measurements below.
 
 <details>
 <summary>IC-01 accounting boundaries, owners and allocated quantities</summary>

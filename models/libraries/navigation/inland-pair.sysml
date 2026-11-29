@@ -17,7 +17,7 @@ package InlandNavigationExperiment {
  part context;
  analysis def Assess {
   doc /* One stable pair identity at one observation. Call repeatedly with nextMemory from the preceding result; preserve memory on uncertain clearance. Changing vessel identity requires explicit caller reset. Rule 13 memory, Rule 12 roles, Rule 17 escalation and Rule 9 obligations remain distinct. No turn command, CPA threshold, safe-speed calculation or observation classifier is implemented.*/
-  subject encounter;
+  subject encounter default = context;
   in attribute inlandProfile : Truth;
   in attribute inSight : Truth {
    doc /* Rule 3(k) visual observability assessed externally. AIS/radar acquisition alone is not sufficient.*/

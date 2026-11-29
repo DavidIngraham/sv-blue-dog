@@ -1,79 +1,131 @@
-"""Opt-in low-order maneuver dynamics, with equations and defaults in SysML.
+"""Transport native maneuver decisions into mutable simulation state.
 
-Python performs heading geometry and midpoint trajectory integration. Coefficients
-are unvalidated scenario hypotheses; neither this adapter nor a completed turn
-establishes a physical maneuver envelope. Legacy missions do not instantiate it.
+SysML owns heading normalization, turn classification, coefficient admissibility,
+retention, speed/yaw advancement and completion. Python retains state, trace records
+and midpoint velocity geometry. Degrees, metres and seconds cross this boundary.
+The coefficients are unvalidated hypotheses, not an installed maneuver envelope.
 """
 
+from functools import lru_cache
 import math
+
 from tools.boat_analysis.model.runtime import (
-    load_model,
-    numerical_value,
     action_outputs,
     analysis_outputs,
+    load_model,
+    numerical_value,
+    scalar_calculation,
 )
+
+POLICY = "BlueDogAnalysisManeuverExecution"
+
+
+@lru_cache(maxsize=8)
+def _defaults(model):
+    """Read immutable coefficient defaults once per native model snapshot."""
+    return numerical_value(
+        analysis_outputs(model, "BlueDogAnalysisManeuverDynamics::Defaults")
+    )
+
+
+@lru_cache(maxsize=8)
+def _trace_scope(model):
+    """Read the model's hypothesis identity and physical-evidence status."""
+    root = POLICY + "::traceScope."
+    return {
+        name: model.eval(root + name)
+        for name in ("maneuverModel", "physicalValidation")
+    }
+
+
+@lru_cache(maxsize=32)
+def _calculation_parameters(model, name):
+    """Read the positional RPC's input order from native parameter declarations."""
+    return tuple(
+        member.name
+        for member in model.get(name=POLICY + "::" + name).children()
+        if member.metadata.get("direction") == "in"
+    )
+
+
+def _calculate(model, name, **inputs):
+    """Bind named adapter fields in native declaration order and require one result."""
+    names = _calculation_parameters(model, name)
+    if set(names) != set(inputs):
+        raise ValueError(f"Incomplete or unsupported calculation inputs: {name}")
+    return numerical_value(
+        scalar_calculation(
+            model, POLICY + "::" + name, arguments=[inputs[field] for field in names]
+        )
+    )
 
 
 def angle_error(target, heading):
-    """Return the signed shortest heading difference in degrees, in [-180, 180)."""
-    return (target - heading + 180.0) % 360.0 - 180.0
+    """Return the model's signed shortest heading difference, in degrees."""
+    return _calculate(
+        load_model(), "HeadingError", targetDeg=target, headingDeg=heading
+    )
 
 
 def maneuver_kind(heading, target, wind_from):
-    """Classify crossings of the wind-from/away rays on the shortest turn arc."""
-    if target is None:
-        return "turn"
-    delta = angle_error(target, heading)
-    for ray, kind in ((wind_from, "tack"), (wind_from + 180.0, "gybe")):
-        crossing = angle_error(ray, heading)
-        if (
-            abs(crossing) > 1e-9
-            and crossing * delta > 0
-            and abs(crossing) <= abs(delta)
-        ):
-            return kind
-    return "turn"
+    """Return the model's wind-relative classification for the requested turn."""
+    return _calculate(
+        load_model(),
+        "Classify",
+        headingDeg=heading,
+        targetPresent=target is not None,
+        targetDeg=0 if target is None else target,
+        windFromDeg=wind_from,
+    )
 
 
 class ManeuverDynamics:
-    """Integrate low-order maneuver state using native equations and explicit commands."""
+    """Persist one simulator's native maneuver state and external velocity geometry.
+
+    Unsupported keys and nonfinite Python values fail before native serialization.
+    The native model decides admissibility of finite coefficient and step values.
+    Only identical complete achieved-heading observations reuse a turning result;
+    changing state, target or model invalidates that observation.
+    """
 
     def __init__(self, initial_heading, coefficients=None, initial_speed=0.0):
-        if (
-            not all(math.isfinite(v) for v in (initial_heading, initial_speed))
-            or initial_speed < 0
-        ):
-            raise ValueError("Finite heading and nonnegative initial speed required")
+        if not all(math.isfinite(v) for v in (initial_heading, initial_speed)):
+            raise ValueError("Finite heading and initial speed required")
         self.model = load_model()
-        self.coefficients = numerical_value(
-            analysis_outputs(
-                self.model, "BlueDog::Analyses::ManeuverDynamics::Defaults"
-            )
-        )
+        self.coefficients = _defaults(self.model).copy()
         if coefficients:
             if set(coefficients) - set(self.coefficients):
                 raise ValueError("Unknown maneuver coefficient")
             self.coefficients.update(coefficients)
-        c = self.coefficients
-        if not all(math.isfinite(v) for v in c.values()) or min(c.values()) < 0:
-            raise ValueError("Finite nonnegative maneuver coefficients required")
-        if (
-            c["authoritySpeedMps"] <= c["minimumSteerSpeedMps"]
-            or min(c["maxTurnRateDegS"], c["accelerationMps2"], c["decelerationMps2"])
-            <= 0
-        ):
-            raise ValueError(
-                "Positive turn/acceleration limits and ordered authority speeds required"
-            )
-        if any(c[k] > 1 for k in c if k.endswith("Retention")):
-            raise ValueError("Speed retention must be between zero and one")
-        self.heading = float(initial_heading) % 360.0
+        if not all(math.isfinite(v) for v in self.coefficients.values()):
+            raise ValueError("Finite maneuver coefficients required")
+        if not _calculate(self.model, "CoefficientsValid", **self.coefficients):
+            raise ValueError("Model rejected maneuver coefficients")
+        if not _calculate(self.model, "InitialSpeedValid", speedMps=initial_speed):
+            raise ValueError("Model rejected initial speed")
+        self.heading = _calculate(
+            self.model, "NormalizeHeading", degrees=float(initial_heading)
+        )
         self.speed = float(initial_speed)
         self.trace = []
+        self.scope = _trace_scope(self.model).copy()
+        self._last_turning = None
 
     def turning(self, target):
-        """Return whether the current heading still differs from a requested target."""
-        return target is not None and abs(angle_error(target, self.heading)) > 1e-7
+        """Report native completion against the current achieved heading and target."""
+        key = (self.model, self.heading, target)
+        if self._last_turning is None or self._last_turning[0] != key:
+            self._last_turning = (
+                key,
+                _calculate(
+                    self.model,
+                    "Turning",
+                    headingDeg=self.heading,
+                    targetPresent=target is not None,
+                    targetDeg=0 if target is None else target,
+                ),
+            )
+        return self._last_turning[1]
 
     def step(
         self,
@@ -83,59 +135,69 @@ class ManeuverDynamics:
         kind="turn",
         rudder_fraction=1.0,
     ):
-        """Advance maneuver state by dt_seconds and retain native inputs/outputs in the trace."""
-        if kind not in {"turn", "tack", "gybe", "recovery"}:
-            raise ValueError("Unknown maneuver kind")
-        values = [target_speed_mps, dt_seconds, rudder_fraction]
+        """Execute one native step; return legacy numeric fields and midpoint velocity.
+
+        Rejected input raises ValueError without changing state or trace. A successful
+        call persists native heading/speed and serializes native decisions. Trace input
+        aliases headingErrorDeg and speedRetention preserve existing report consumers.
+        """
+        values = [
+            self.heading,
+            self.speed,
+            target_speed_mps,
+            dt_seconds,
+            rudder_fraction,
+        ]
         if target_heading is not None:
             values.append(target_heading)
-        if (
-            not all(math.isfinite(v) for v in values)
-            or target_speed_mps < 0
-            or dt_seconds <= 0
-            or not 0 <= rudder_fraction <= 1
-        ):
-            raise ValueError("Invalid maneuver step")
-        turning = self.turning(target_heading)
-        c = self.coefficients
-        args = {
-            k: c[k]
-            for k in (
-                "maxTurnRateDegS",
-                "authoritySpeedMps",
-                "minimumSteerSpeedMps",
-                "accelerationMps2",
-                "decelerationMps2",
-            )
-        }
-        args.update(
-            headingErrorDeg=angle_error(target_heading, self.heading)
-            if turning
-            else 0.0,
+        if not all(math.isfinite(v) for v in values):
+            raise ValueError("Finite maneuver step values required")
+        args = dict(
+            self.coefficients,
+            headingDeg=self.heading,
+            targetPresent=target_heading is not None,
+            targetDeg=0 if target_heading is None else target_heading,
             speedMps=self.speed,
             targetSpeedMps=target_speed_mps,
             intervalS=dt_seconds,
             rudderFraction=rudder_fraction,
-            speedRetention=c[kind + "SpeedRetention"] if turning else 1.0,
+            kind=kind,
         )
-        result = numerical_value(
-            action_outputs(
-                self.model, "BlueDog::Analyses::ManeuverDynamics::Advance", inputs=args
+        native = numerical_value(
+            action_outputs(self.model, POLICY + "::Step", inputs=args)
+        )
+        if not native["admitted"]:
+            raise ValueError("Model rejected maneuver step")
+        result = {
+            name: native[name]
+            for name in (
+                "speedNextMps",
+                "speedMeanMps",
+                "turnRateDegS",
+                "deltaHeadingDeg",
             )
-        )
+        }
         midpoint = math.radians(self.heading + result["deltaHeadingDeg"] / 2)
-        self.heading = (self.heading + result["deltaHeadingDeg"]) % 360.0
-        self.speed = result["speedNextMps"]
+        self.heading = native["headingNextDeg"]
+        self.speed = native["speedNextMps"]
+        self._last_turning = (
+            (self.model, self.heading, target_heading),
+            native["turningAfter"],
+        )
         result.update(
             headingDeg=self.heading,
             speedMps=self.speed,
-            meanSpeedMps=result["speedMeanMps"],
+            meanSpeedMps=native["speedMeanMps"],
             kind=kind,
-            turning=self.turning(target_heading),
+            turning=native["turningAfter"],
             velocity=[
-                result["speedMeanMps"] * math.cos(midpoint),
-                result["speedMeanMps"] * math.sin(midpoint),
+                native["speedMeanMps"] * math.cos(midpoint),
+                native["speedMeanMps"] * math.sin(midpoint),
             ],
+        )
+        args.update(
+            headingErrorDeg=native["commandErrorDeg"],
+            speedRetention=native["retentionUsed"],
         )
         self.trace.append(dict(inputs=args, outputs=result.copy()))
         return result

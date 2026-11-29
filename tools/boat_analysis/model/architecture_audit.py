@@ -6,12 +6,13 @@ infer routing, behavior, physical independence or verification verdicts.
 
 from tools.boat_analysis.model.runtime import parse_model, source_snapshots
 from dataclasses import asdict
+from collections import Counter
 import hashlib
 import json
 from pathlib import Path
 
 from .install import REVISION
-from .runtime import ROOT, connection, model_files
+from .runtime import ROOT, model_files
 
 
 def native_architecture_audit(sources=None):
@@ -23,13 +24,11 @@ def native_architecture_audit(sources=None):
     sources = (
         tuple(sources)
         if sources is not None
-        else tuple((str(p), p.read_text()) for p in model_files())
+        else tuple((str(p), p.read_text(encoding="utf-8")) for p in model_files())
     )
-    query_file = ROOT / "tools/publishing/reference.sysml"
+    query_file = ROOT / "models/vehicle/verification/architecture-queries.sysml"
     sources = source_snapshots(sources)
-    model = parse_model(
-        (*sources, (str(query_file), query_file.read_text())), strict=True
-    )
+    model = parse_model(sources, strict=True)
     names = (
         "Responsibilities",
         "LogicalExchanges",
@@ -44,133 +43,43 @@ def native_architecture_audit(sources=None):
     }
     errors = []
 
-    def elements(scope, kind):
-        return model.query(
-            scope=[scope],
-            select=["owner"],
-            where={
-                "@type": "PrimitiveConstraint",
-                "operator": "=",
-                "property": "@type",
-                "value": [kind],
-            },
-        )
-
-    logical_owner = "BlueDog::Architecture::Logical::LogicalVessel"
-    implementation_owner = "BlueDog::Architecture::Physical::IC01Candidate"
-    logical_parts = {
-        r.id
-        for r in elements(logical_owner, "PartUsage")
-        if r.get("owner") == logical_owner
-    }
-    candidate_parts = {
-        r.id
-        for r in elements(implementation_owner, "PartUsage")
-        if r.get("owner") == implementation_owner
-    }
-    candidate_flows = {
-        r.id
-        for r in elements(implementation_owner, "FlowUsage")
-        if r.get("owner") == implementation_owner
-    }
-    for row in tables["Responsibilities"]:
-        if row.element.id not in logical_parts:
-            continue
-        targets = row.cells[tables["Responsibilities"].columns.index("Implementation")]
-        if not targets:
-            errors.append("L02 Missing candidate allocation: " + row.element.id)
-        for target in targets:
-            if target.type != "PartUsage" or target.id not in candidate_parts:
-                errors.append(
-                    "L03 Invalid candidate responsibility target: "
-                    + row.element.id
-                    + " -> "
-                    + target.id
-                )
-    for row in tables["LogicalExchanges"]:
-        targets = row.cells[tables["LogicalExchanges"].columns.index("Implementation")]
-        if not targets:
-            errors.append("I01 Unmapped logical exchange: " + row.element.id)
-        for target in targets:
-            if not (
-                (target.type == "FlowUsage" and target.id in candidate_flows)
-                or (target.type == "PartUsage" and target.id in candidate_parts)
-            ):
-                errors.append(
-                    "I01 Invalid exchange implementation: "
-                    + row.element.id
-                    + " -> "
-                    + target.id
-                )
-
-    # Native owner and typing facts select steps within the scenario definitions
-    # used by the package's scenario usages, rather than guessing from names.
-    scenario_package = "BlueDog::Method::Scenarios"
-    action_owners = {
-        r.id: r.get("owner") for r in elements(scenario_package, "ActionUsage")
-    }
-    definitions = {
-        t.id
-        for row in tables["ScenarioActions"]
-        if action_owners.get(row.element.id) == scenario_package
-        for t in row.cells[1]
-    }
-    scenario_steps = [
-        row
-        for row in tables["ScenarioActions"]
-        if row.element.type == "ActionUsage"
-        and action_owners.get(row.element.id) in definitions
-    ]
-    operator = "BlueDog::Architecture::MissionContext::operator"
-    for row in scenario_steps:
-        if not row.cells[0]:
-            errors.append("L01 Unowned scenario action: " + row.element.id)
-        for target in row.cells[0]:
-            if target.id not in logical_parts and target.id != operator:
-                errors.append(
-                    "L01 Invalid scenario owner: " + row.element.id + " -> " + target.id
-                )
-
-    mapping_counts = {}
-    for row in tables["Mappings"]:
-        scope, configurations, paths, types = row.cells
-        kinds = [
-            t.id for t in types if t.id.startswith("BlueDog::Architecture::Contracts::")
-        ]
-        if len(kinds) != 1:
-            errors.append(
-                "L03 Missing or ambiguous mapping convention: " + row.element.id
+    for name in (
+        "ResponsibilityChecks",
+        "ExchangeChecks",
+        "ScenarioChecks",
+        "MappingChecks",
+    ):
+        checks = model.run_document_query("BlueDogArchitectureAudit::" + name)
+        if not checks.columns or not checks.rows:
+            raise ValueError(
+                "Native architecture checks returned no objectives: " + name
             )
-            continue
-        kind = kinds[0].rsplit("::", 1)[-1]
-        mapping_counts[kind] = mapping_counts.get(kind, 0) + 1
-        if not scope or not any(str(v).strip() for v in scope):
-            errors.append("L02 Unscoped allocation: " + row.element.id)
-        if kind != "ContextMapping":
-            if [r.id for r in configurations] != [
-                "BlueDog::Configurations::IC01::design"
-            ]:
-                errors.append(
-                    "C01 Wrong or missing candidate configuration: " + row.element.id
+        for row in checks:
+            if len(row.cells) != len(checks.columns):
+                raise ValueError(
+                    "Incomplete native architecture check row: " + row.element.id
                 )
-            if len(paths) != 1 or paths[0].id not in {
-                "BlueDog::Architecture::Contracts::ImplementationPath::" + p
-                for p in ("primary", "recovery", "shared")
-            }:
-                errors.append("L05 Missing implementation path: " + row.element.id)
+            for message, cell in zip(checks.columns, row.cells, strict=True):
+                if len(cell) != 1 or type(cell[0]) is not bool:
+                    raise ValueError(
+                        "Unevaluated native architecture check: "
+                        + row.element.id
+                        + ": "
+                        + message
+                    )
+                if not cell[0]:
+                    errors.append(message + ": " + row.element.id)
 
-    candidate = list(tables["Candidate"])
-    if len(candidate) != 1 or [r.id for r in candidate[0].cells[0]] != [
-        "BlueDog::Configurations::IC01::design"
-    ]:
-        errors.append("C01 Candidate assembly is not bound to IC-01 design")
-    if len(candidate) != 1 or [r.id for r in candidate[0].cells[1]] != [
-        "BlueDog::Configurations::IC01::integration"
-    ]:
-        errors.append(
-            "C01 Candidate assembly is not bound to IC-01 integration assumptions"
-        )
-
+    inventory = {
+        name: model.run_document_query("BlueDogArchitectureAudit::" + name)
+        for name in ("LogicalParts", "ScenarioDefinitions", "ScenarioSteps")
+    }
+    # Counts describe the native inventory; they never determine a verdict.
+    mapping_counts = Counter(
+        element.id.rsplit("::", 1)[-1]
+        for row in tables["Mappings"]
+        for element in row.cells[3]
+    )
     return dict(
         modelHash=model.hash,
         runtimeRevision=REVISION,
@@ -187,10 +96,10 @@ def native_architecture_audit(sources=None):
         diagnostics=[str(d) for d in model.diagnostics],
         errors=errors,
         summary=dict(
-            logicalResponsibilities=len(logical_parts),
+            logicalResponsibilities=len(inventory["LogicalParts"].rows),
             logicalExchanges=len(tables["LogicalExchanges"].rows),
-            scenarios=len(definitions),
-            scenarioSteps=len(scenario_steps),
+            scenarios=len(inventory["ScenarioDefinitions"].rows),
+            scenarioSteps=len(inventory["ScenarioSteps"].rows),
             mappings=mapping_counts,
         ),
         tables={name: asdict(table) for name, table in tables.items()},

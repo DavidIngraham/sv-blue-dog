@@ -6,7 +6,7 @@ The job is a finite, unassisted round trip from Bingen around Buoy 16 near Steve
 
 ## Mission and challenge rules
 
-The course, length limit, propulsion and independence rules define the attempt. A convenient implementation cannot redefine those conditions.
+The course, length limit, propulsion and independence rules define the attempt. Every team must provide a recovery means. An onboard recovery system is allowed but optional when the team provides a separate recovery plan; autonomous recovery is not required. IC-01 selects autonomous shore recovery, while NR-01 relies on team members with a kayak. Both must cover capsize retrieval and unavailable vessel communications. External assistance during the scored passage still ends qualification.
 
 C-007 explicitly requires the U.S. Inland Navigation Rules and applicable local navigation provisions for the approved course. The organizer reviews the governing rule and notice baseline, each entrant's applicability assessment and evidence for the admitted conditions. Entrants justify their own sensing distances, margins and maneuver capability.
 
@@ -22,49 +22,49 @@ package Page_mission_0 {
     private import DiagramLayout::*;
     view thread : GeneralView {
         filter @SysML::RequirementUsage;
-        expose BlueDog::Requirements::challengeMotorInhibition;
-        expose BlueDog::Requirements::commandIntegrity;
-        expose BlueDog::Requirements::communications;
-        expose BlueDog::Requirements::cruisePerformance;
-        expose BlueDog::Requirements::environmentalEnvelope;
-        expose BlueDog::Requirements::gorgeEnvironment;
-        expose BlueDog::Requirements::ingressResponse;
-        expose BlueDog::Requirements::missionEvidence;
-        expose BlueDog::Requirements::missionReliability;
-        expose BlueDog::Requirements::multiDayEndurance;
-        expose BlueDog::Requirements::navigationAndControl;
-        expose BlueDog::Requirements::operatingBoundary;
+        expose BlueDogRequirementsOperation::challengeMotorInhibition;
+        expose BlueDogRequirements::commandIntegrity;
+        expose BlueDogRequirements::communications;
+        expose BlueDogRequirementsPerformance::cruisePerformance;
+        expose BlueDogRequirements::environmentalEnvelope;
+        expose BlueDogRequirementsEnvironment::gorgeEnvironment;
+        expose BlueDogRequirements::ingressResponse;
+        expose BlueDogRequirements::missionEvidence;
+        expose BlueDogRequirementsPerformance::missionReliability;
+        expose BlueDogRequirements::multiDayEndurance;
+        expose BlueDogRequirements::navigationAndControl;
+        expose BlueDogRequirements::operatingBoundary;
         expose GorgeChallenge::restrictedWaters;
-        expose BlueDog::Requirements::regulatoryClassification;
-        expose BlueDog::Requirements::resetRecovery;
-        expose BlueDog::Requirements::roundTrip;
-        expose BlueDog::Requirements::emergencyControl;
-        expose BlueDog::Requirements::serviceability;
-        expose BlueDog::Requirements::windObservation;
+        expose BlueDogRequirements::regulatoryClassification;
+        expose BlueDogRequirements::resetRecovery;
+        expose BlueDogRequirements::roundTrip;
+        expose BlueDogRequirements::emergencyControl;
+        expose BlueDogRequirements::serviceability;
+        expose BlueDogRequirementsWind::windObservation;
         expose GorgeChallenge::courseCompletion;
         expose GorgeChallenge::emergencyIntervention;
         expose GorgeChallenge::liveObservation;
         expose GorgeChallenge::sailingPropulsion;
         expose GorgeChallenge::transGorgeChallenge;
         expose GorgeChallenge::unassistedAttempt;
-        metadata Layout about BlueDog::Requirements::challengeMotorInhibition { x = 0; y = 0; }
-        metadata Layout about BlueDog::Requirements::commandIntegrity { x = 320; y = 0; }
-        metadata Layout about BlueDog::Requirements::communications { x = 640; y = 0; }
-        metadata Layout about BlueDog::Requirements::cruisePerformance { x = 960; y = 0; }
-        metadata Layout about BlueDog::Requirements::environmentalEnvelope { x = 0; y = 400; }
-        metadata Layout about BlueDog::Requirements::gorgeEnvironment { x = 320; y = 400; }
-        metadata Layout about BlueDog::Requirements::ingressResponse { x = 640; y = 400; }
-        metadata Layout about BlueDog::Requirements::missionEvidence { x = 960; y = 400; }
-        metadata Layout about BlueDog::Requirements::missionReliability { x = 0; y = 800; }
-        metadata Layout about BlueDog::Requirements::multiDayEndurance { x = 320; y = 800; }
-        metadata Layout about BlueDog::Requirements::navigationAndControl { x = 640; y = 800; }
-        metadata Layout about BlueDog::Requirements::operatingBoundary { x = 960; y = 800; }
-        metadata Layout about BlueDog::Requirements::regulatoryClassification { x = 0; y = 1200; }
-        metadata Layout about BlueDog::Requirements::resetRecovery { x = 320; y = 1200; }
-        metadata Layout about BlueDog::Requirements::roundTrip { x = 640; y = 1200; }
-        metadata Layout about BlueDog::Requirements::emergencyControl { x = 960; y = 1200; }
-        metadata Layout about BlueDog::Requirements::serviceability { x = 0; y = 1600; }
-        metadata Layout about BlueDog::Requirements::windObservation { x = 320; y = 1600; }
+        metadata Layout about BlueDogRequirementsOperation::challengeMotorInhibition { x = 0; y = 0; }
+        metadata Layout about BlueDogRequirements::commandIntegrity { x = 320; y = 0; }
+        metadata Layout about BlueDogRequirements::communications { x = 640; y = 0; }
+        metadata Layout about BlueDogRequirementsPerformance::cruisePerformance { x = 960; y = 0; }
+        metadata Layout about BlueDogRequirements::environmentalEnvelope { x = 0; y = 400; }
+        metadata Layout about BlueDogRequirementsEnvironment::gorgeEnvironment { x = 320; y = 400; }
+        metadata Layout about BlueDogRequirements::ingressResponse { x = 640; y = 400; }
+        metadata Layout about BlueDogRequirements::missionEvidence { x = 960; y = 400; }
+        metadata Layout about BlueDogRequirementsPerformance::missionReliability { x = 0; y = 800; }
+        metadata Layout about BlueDogRequirements::multiDayEndurance { x = 320; y = 800; }
+        metadata Layout about BlueDogRequirements::navigationAndControl { x = 640; y = 800; }
+        metadata Layout about BlueDogRequirements::operatingBoundary { x = 960; y = 800; }
+        metadata Layout about BlueDogRequirements::regulatoryClassification { x = 0; y = 1200; }
+        metadata Layout about BlueDogRequirements::resetRecovery { x = 320; y = 1200; }
+        metadata Layout about BlueDogRequirements::roundTrip { x = 640; y = 1200; }
+        metadata Layout about BlueDogRequirements::emergencyControl { x = 960; y = 1200; }
+        metadata Layout about BlueDogRequirements::serviceability { x = 0; y = 1600; }
+        metadata Layout about BlueDogRequirementsWind::windObservation { x = 320; y = 1600; }
         metadata Layout about GorgeChallenge::courseCompletion { x = 640; y = 1600; }
         metadata Layout about GorgeChallenge::emergencyIntervention { x = 960; y = 1600; }
         metadata Layout about GorgeChallenge::liveObservation { x = 0; y = 2000; }
@@ -92,45 +92,45 @@ package Page_mission_1 {
     private import DiagramLayout::*;
     view thread : GeneralView {
         filter @SysML::RequirementUsage;
-        expose BlueDog::Requirements::cruiseEvidence;
-        expose BlueDog::Requirements::cruisePerformance;
-        expose BlueDog::Requirements::energyAwareness;
-        expose BlueDog::Requirements::energyEvidenceReadiness;
-        expose BlueDog::Requirements::legProgress;
-        expose BlueDog::Requirements::lowEnergyRecovery;
-        expose BlueDog::Requirements::multiDayEndurance;
-        expose BlueDog::Requirements::navigationAndControl;
-        expose BlueDog::Requirements::passageDuration;
-        expose BlueDog::Requirements::peakSupplyCapability;
-        expose BlueDog::Requirements::recoveryEnergy;
-        expose BlueDog::Requirements::recoveryPropulsion;
-        expose BlueDog::Requirements::roundTrip;
-        expose BlueDog::Requirements::emergencyControl;
-        expose BlueDog::Requirements::sustainedReserveProtection;
-        expose BlueDog::Requirements::windObservation;
-        expose BlueDog::Requirements::windSensingEndurance;
+        expose BlueDogRequirementsPerformance::cruiseEvidence;
+        expose BlueDogRequirementsPerformance::cruisePerformance;
+        expose BlueDogRequirements::energyAwareness;
+        expose BlueDogRequirementsEnergy::energyEvidenceReadiness;
+        expose BlueDogRequirementsPerformance::legProgress;
+        expose BlueDogRequirements::lowEnergyRecovery;
+        expose BlueDogRequirements::multiDayEndurance;
+        expose BlueDogRequirements::navigationAndControl;
+        expose BlueDogRequirementsPerformance::passageDuration;
+        expose BlueDogRequirementsEnergy::peakSupplyCapability;
+        expose BlueDogRequirements::recoveryEnergy;
+        expose BlueDogRequirements::recoveryPropulsion;
+        expose BlueDogRequirements::roundTrip;
+        expose BlueDogRequirements::emergencyControl;
+        expose BlueDogRequirementsEnergy::sustainedReserveProtection;
+        expose BlueDogRequirementsWind::windObservation;
+        expose BlueDogRequirementsWind::windSensingEndurance;
         expose GorgeChallenge::courseCompletion;
         expose GorgeChallenge::emergencyIntervention;
         expose GorgeChallenge::sailingPropulsion;
         expose GorgeChallenge::transGorgeChallenge;
         expose GorgeChallenge::unassistedAttempt;
-        metadata Layout about BlueDog::Requirements::cruiseEvidence { x = 0; y = 0; }
-        metadata Layout about BlueDog::Requirements::cruisePerformance { x = 320; y = 0; }
-        metadata Layout about BlueDog::Requirements::energyAwareness { x = 640; y = 0; }
-        metadata Layout about BlueDog::Requirements::energyEvidenceReadiness { x = 960; y = 0; }
-        metadata Layout about BlueDog::Requirements::legProgress { x = 320; y = 400; }
-        metadata Layout about BlueDog::Requirements::lowEnergyRecovery { x = 640; y = 400; }
-        metadata Layout about BlueDog::Requirements::multiDayEndurance { x = 960; y = 400; }
-        metadata Layout about BlueDog::Requirements::navigationAndControl { x = 0; y = 800; }
-        metadata Layout about BlueDog::Requirements::passageDuration { x = 320; y = 800; }
-        metadata Layout about BlueDog::Requirements::peakSupplyCapability { x = 640; y = 800; }
-        metadata Layout about BlueDog::Requirements::recoveryEnergy { x = 960; y = 800; }
-        metadata Layout about BlueDog::Requirements::recoveryPropulsion { x = 0; y = 1200; }
-        metadata Layout about BlueDog::Requirements::roundTrip { x = 320; y = 1200; }
-        metadata Layout about BlueDog::Requirements::emergencyControl { x = 640; y = 1200; }
-        metadata Layout about BlueDog::Requirements::sustainedReserveProtection { x = 960; y = 1200; }
-        metadata Layout about BlueDog::Requirements::windObservation { x = 0; y = 1600; }
-        metadata Layout about BlueDog::Requirements::windSensingEndurance { x = 320; y = 1600; }
+        metadata Layout about BlueDogRequirementsPerformance::cruiseEvidence { x = 0; y = 0; }
+        metadata Layout about BlueDogRequirementsPerformance::cruisePerformance { x = 320; y = 0; }
+        metadata Layout about BlueDogRequirements::energyAwareness { x = 640; y = 0; }
+        metadata Layout about BlueDogRequirementsEnergy::energyEvidenceReadiness { x = 960; y = 0; }
+        metadata Layout about BlueDogRequirementsPerformance::legProgress { x = 320; y = 400; }
+        metadata Layout about BlueDogRequirements::lowEnergyRecovery { x = 640; y = 400; }
+        metadata Layout about BlueDogRequirements::multiDayEndurance { x = 960; y = 400; }
+        metadata Layout about BlueDogRequirements::navigationAndControl { x = 0; y = 800; }
+        metadata Layout about BlueDogRequirementsPerformance::passageDuration { x = 320; y = 800; }
+        metadata Layout about BlueDogRequirementsEnergy::peakSupplyCapability { x = 640; y = 800; }
+        metadata Layout about BlueDogRequirements::recoveryEnergy { x = 960; y = 800; }
+        metadata Layout about BlueDogRequirements::recoveryPropulsion { x = 0; y = 1200; }
+        metadata Layout about BlueDogRequirements::roundTrip { x = 320; y = 1200; }
+        metadata Layout about BlueDogRequirements::emergencyControl { x = 640; y = 1200; }
+        metadata Layout about BlueDogRequirementsEnergy::sustainedReserveProtection { x = 960; y = 1200; }
+        metadata Layout about BlueDogRequirementsWind::windObservation { x = 0; y = 1600; }
+        metadata Layout about BlueDogRequirementsWind::windSensingEndurance { x = 320; y = 1600; }
         metadata Layout about GorgeChallenge::courseCompletion { x = 640; y = 1600; }
         metadata Layout about GorgeChallenge::emergencyIntervention { x = 960; y = 1600; }
         metadata Layout about GorgeChallenge::sailingPropulsion { x = 0; y = 2000; }
@@ -156,21 +156,21 @@ package Page_mission_2 {
     private import DiagramLayout::*;
     view thread : GeneralView {
         filter @SysML::RequirementUsage;
-        expose BlueDog::Requirements::criticalFailureDisposition;
-        expose BlueDog::Requirements::failureRateBudget;
-        expose BlueDog::Requirements::missionReliability;
-        expose BlueDog::Requirements::missionSuccessProbability;
-        expose BlueDog::Requirements::reliabilityEvidence;
-        expose BlueDog::Requirements::roundTrip;
+        expose BlueDogRequirementsPerformance::criticalFailureDisposition;
+        expose BlueDogRequirementsPerformance::failureRateBudget;
+        expose BlueDogRequirementsPerformance::missionReliability;
+        expose BlueDogRequirementsPerformance::missionSuccessProbability;
+        expose BlueDogRequirementsPerformance::reliabilityEvidence;
+        expose BlueDogRequirements::roundTrip;
         expose GorgeChallenge::courseCompletion;
         expose GorgeChallenge::sailingPropulsion;
         expose GorgeChallenge::transGorgeChallenge;
-        metadata Layout about BlueDog::Requirements::criticalFailureDisposition { x = 0; y = 0; }
-        metadata Layout about BlueDog::Requirements::failureRateBudget { x = 320; y = 0; }
-        metadata Layout about BlueDog::Requirements::missionReliability { x = 640; y = 0; }
-        metadata Layout about BlueDog::Requirements::missionSuccessProbability { x = 960; y = 0; }
-        metadata Layout about BlueDog::Requirements::reliabilityEvidence { x = 0; y = 400; }
-        metadata Layout about BlueDog::Requirements::roundTrip { x = 320; y = 400; }
+        metadata Layout about BlueDogRequirementsPerformance::criticalFailureDisposition { x = 0; y = 0; }
+        metadata Layout about BlueDogRequirementsPerformance::failureRateBudget { x = 320; y = 0; }
+        metadata Layout about BlueDogRequirementsPerformance::missionReliability { x = 640; y = 0; }
+        metadata Layout about BlueDogRequirementsPerformance::missionSuccessProbability { x = 960; y = 0; }
+        metadata Layout about BlueDogRequirementsPerformance::reliabilityEvidence { x = 0; y = 400; }
+        metadata Layout about BlueDogRequirements::roundTrip { x = 320; y = 400; }
         metadata Layout about GorgeChallenge::courseCompletion { x = 640; y = 400; }
         metadata Layout about GorgeChallenge::sailingPropulsion { x = 960; y = 400; }
         metadata Layout about GorgeChallenge::transGorgeChallenge { x = 0; y = 800; }

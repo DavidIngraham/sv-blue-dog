@@ -16,7 +16,8 @@ ROOT = Path(__file__).resolve().parents[1]
 FILTERS = {
     "fast": "not integration and not publication",
     "model": "not publication",
-    "publication": "publication",
+    "tooling": "",
+    "publication": "",
     "acceptance": "",
     "focused": "",
 }
@@ -137,7 +138,7 @@ def main(argv=None):
         help="Files, directories or pytest node IDs for focused checks",
     )
     parser.add_argument(
-        "--suite", choices=("fast", "model", "publication", "acceptance")
+        "--suite", choices=("fast", "model", "tooling", "publication", "acceptance")
     )
     parser.add_argument(
         "--list",
@@ -149,7 +150,11 @@ def main(argv=None):
         type=float,
         help="Total wall-clock limit, including collection and site building",
     )
-    parser.add_argument("--module-timeout", type=float, default=300)
+    parser.add_argument(
+        "--module-timeout",
+        type=float,
+        help="Override the configured per-module budget for this run",
+    )
     parser.add_argument(
         "--keep-going",
         action="store_true",
@@ -158,22 +163,31 @@ def main(argv=None):
     parser.add_argument("--output", type=Path, default=ROOT / "build/test-results")
     args = parser.parse_args(argv)
     suite = args.suite or ("focused" if args.paths else "fast")
+    policy = json.loads((ROOT / "tools/test-suites.json").read_text())
     budget = (
         args.budget_seconds
         if args.budget_seconds is not None
-        else (120 if suite == "fast" else 1800)
+        else policy["suiteBudgetsSeconds"][suite]
     )
-    if budget <= 0 or args.module_timeout <= 0:
+    if budget <= 0 or (args.module_timeout is not None and args.module_timeout <= 0):
         parser.error("Time budgets must be positive")
-    selected = (
-        selectors(args.paths)
-        if args.paths
-        else (
-            json.loads((ROOT / "tools/test-suites.json").read_text())["fast"]
-            if suite == "fast"
-            else inventory()
-        )
-    )
+    if args.paths:
+        selected = args.paths
+    elif suite == "fast":
+        selected = policy["fast"]
+    elif suite == "model":
+        selected = ["tests/model"]
+    elif suite == "tooling":
+        selected = [
+            "tests/tooling",
+            "packages/sysml-python/tests",
+            "packages/opensysml-python-extensions/tests",
+            "experiments/inland-navigation/test_navigation.py",
+        ]
+    elif suite == "publication":
+        selected = ["tests/tooling/publishing"]
+    else:
+        selected = inventory()
     selected = selectors(selected)
     args.output.mkdir(parents=True, exist_ok=True)
     run = Path(
@@ -183,6 +197,9 @@ def main(argv=None):
         json.dumps({"run": str(run)}, indent=2) + "\n"
     )
     environment = dict(os.environ, BLUEDOG_TEST_RUN=str(run))
+    from tools.boat_analysis.model.install import binary_path
+
+    environment["OPENSYSML_BINARY"] = str(binary_path())
     environment.pop("BLUEDOG_TEST_COLLECTION", None)
     environment.setdefault("GOMEMLIMIT", "3GiB")
     environment.setdefault("GOGC", "50")
@@ -266,7 +283,12 @@ def main(argv=None):
                 raise ValueError(
                     "Collected module has no matching requested selector: " + name
                 )
-            current = dict(module=name, status="running")
+            module_budget = (
+                args.module_timeout
+                if args.module_timeout is not None
+                else policy["moduleBudgetsSeconds"].get(name, 300)
+            )
+            current = dict(module=name, status="running", budgetSeconds=module_budget)
             rows.append(current)
             save()
             print("START " + name, flush=True)
@@ -280,14 +302,12 @@ def main(argv=None):
                 *targets,
                 "-q",
                 *marker,
-                "--durations=10",
+                "--durations=30",
                 "--junitxml=" + str(xml),
             ]
             if not args.keep_going:
                 command.append("-x")
-            code = run_command(
-                command, log, environment, min(remaining, args.module_timeout)
-            )
+            code = run_command(command, log, environment, min(remaining, module_budget))
             current.update(
                 exitCode=code,
                 status="passed" if code == 0 else "failed",

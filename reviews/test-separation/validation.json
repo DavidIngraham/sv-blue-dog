@@ -1,0 +1,407 @@
+{
+  "date": "2026-11-28",
+  "status": "passed with explicit platform skips",
+  "scope": "Combined serial focused runs covering the collected model, tooling, publishing and reusable-package inventory, plus the independent thermal example. Not a CI/release acceptance invocation or an installed-wheel portability gate.",
+  "runtimeRevision": "df402e904b2d227aef4718b908adcf3630241706",
+  "nativeProperties": {
+    "runtimeRevision": "df402e904b2d227aef4718b908adcf3630241706",
+    "modelHash": "cce49946e5dcb99f11093a8086182aebf4b1728cbeac734fcc74ba2bd5219c77"
+  },
+  "compiler": "w64devkit 2.10.0 / GCC 16.2.0; explicit CC and process PATH",
+  "expectedChecks": 798,
+  "recordedChecks": 798,
+  "counts": {
+    "passed": 796,
+    "skipped": 2
+  },
+  "groups": {
+    "model": {
+      "passed": 35
+    },
+    "publishing": {
+      "passed": 72
+    },
+    "example": {
+      "passed": 4
+    },
+    "tooling": {
+      "passed": 685,
+      "skipped": 2
+    }
+  },
+  "missingChecks": [],
+  "unresolvedFailures": {},
+  "skippedChecks": {
+    "tests/tooling/runtime/test_testing.py::test_timeout_also_stops_descendant_ignoring_termination": {
+      "status": "skipped",
+      "seconds": 0.0,
+      "run": "20261128-154648-w8sccl40",
+      "message": "POSIX process-group regression"
+    },
+    "packages/sysml-python/tests/test_project.py::test_source_aliases_preserve_resolved_discovery_semantics": {
+      "status": "skipped",
+      "seconds": 0.872,
+      "run": "20261128-155627-87fg7lx7",
+      "message": "Windows account lacks symbolic-link creation privilege"
+    }
+  },
+  "coverageDigest": "4e47b69a759f484b125ef8b73fef3e1fa6f193993a633f278a24bd946dbacc89",
+  "runs": [
+    {
+      "path": "build/test-results/20261128-151404-q7zdtvkw",
+      "status": "passed",
+      "seconds": 63.407,
+      "selectedTests": 35,
+      "selectionComplete": true,
+      "publicationBuilds": 0
+    },
+    {
+      "path": "build/test-results/20261128-151515-2w9mfmpa",
+      "status": "interrupted",
+      "seconds": 358.966,
+      "selectedTests": 687,
+      "selectionComplete": false,
+      "publicationBuilds": 0
+    },
+    {
+      "path": "build/test-results/20261128-152206-b5d_0rjg",
+      "status": "passed",
+      "seconds": 33.393,
+      "selectedTests": 42,
+      "selectionComplete": true,
+      "publicationBuilds": 0
+    },
+    {
+      "path": "build/test-results/20261128-152259-iidjso3r",
+      "status": "failed",
+      "seconds": 1376.939,
+      "selectedTests": 570,
+      "selectionComplete": false,
+      "publicationBuilds": 0
+    },
+    {
+      "path": "build/test-results/20261128-154648-w8sccl40",
+      "status": "failed",
+      "seconds": 139.712,
+      "selectedTests": 58,
+      "selectionComplete": true,
+      "publicationBuilds": 0
+    },
+    {
+      "path": "build/test-results/20261128-154918-_0p5grfu",
+      "status": "failed",
+      "seconds": 318.046,
+      "selectedTests": 72,
+      "selectionComplete": false,
+      "publicationBuilds": 1,
+      "publication": {
+        "status": "failed",
+        "inputs": "1904f14f0988dd13209d17ecf12289a8cfb7add70bace19a53b77e6e5285f94a",
+        "builds": 1,
+        "seconds": 73.295
+      }
+    },
+    {
+      "path": "build/test-results/20261128-155533-8ok63m6a",
+      "status": "failed",
+      "seconds": 23.82,
+      "selectedTests": 23,
+      "selectionComplete": true,
+      "publicationBuilds": 0
+    },
+    {
+      "path": "build/test-results/20261128-155627-87fg7lx7",
+      "status": "passed",
+      "seconds": 14.569,
+      "selectedTests": 19,
+      "selectionComplete": true,
+      "publicationBuilds": 0
+    },
+    {
+      "path": "build/test-results/20261128-155703-1xxr3ywg",
+      "status": "passed",
+      "seconds": 213.666,
+      "selectedTests": 32,
+      "selectionComplete": true,
+      "publicationBuilds": 1,
+      "publication": {
+        "status": "complete",
+        "inputs": "33f50a7e156b9e98ea177ae2ad5981c89b4f07b9c04393f44f668df781ffbf4b",
+        "builds": 1,
+        "outputs": {
+          ".nojekyll": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "architecture.html": "8376d000888a0505f59e24ebd19603a427740d65ef73008404377af22065d5f8",
+          "assets\\concepts\\candidate-1p2.glb": "b1f23b70e2a16eb5c2568d028105b2422ddf538cfcd0c9093f94e2668cac3047",
+          "assets\\concepts\\candidate-1p2.json": "677f54ba162b5d5bb6f49e34a723f7e485557898b0a4c12e88985f31089485e9",
+          "assets\\concepts\\candidates.json": "757478cd94766b0b39f7789f209cbd4430cdb6801643e38c4d46ef4a022052c0",
+          "assets\\concepts\\index.html": "06f7263b718598cc3316d2e146735a319723853a326da33a46baa41f549064d9",
+          "assets\\concepts\\sizing-concepts.png": "b33cdc4ba557ac7f25be826b5cd4a1ec105af75816a73b37fe9c1f64980d562c",
+          "assets\\design-explorer\\design.json": "295a7d75da64356d7e87a88ca965fb929b2efc97c84a452bb2680e23820e88b2",
+          "assets\\design-explorer.css": "f8731831e75816ba0f47646ba324b37d4414ae184ba4b4d4f518c64886f436dc",
+          "assets\\design-explorer.js": "38abe9090ed0e28a60f1e785c59a918e2e1af7b7f0887e785584067dcf43fd31",
+          "assets\\explorers.js": "aa591371c88cc808de4576c1c01a96f90ac5cf68d134992646ddeb7c12df3acb",
+          "assets\\risk\\cube.png": "a8b208179eaf8b87ed482e4e970d1b195f4f0984100a216aae91d013d814d240",
+          "assets\\risk\\cube.svg": "3dbc399ebc5d0c0fed0bd91346192839f35e3a1e97d416ecd3b42570e2c4ee2e",
+          "assets\\risk\\data.json": "f3dd060059f56b185ef5447c4c53a79594231610666f7372d459cb99a7370666",
+          "assets\\risk\\risks.json": "adf1af0b3142e1dd83e0b9ad0fa98652cbedf68d06ce0e1c6c4456db1500caf0",
+          "assets\\risk\\technical\\cube.png": "a8b208179eaf8b87ed482e4e970d1b195f4f0984100a216aae91d013d814d240",
+          "assets\\risk\\technical\\cube.svg": "3dbc399ebc5d0c0fed0bd91346192839f35e3a1e97d416ecd3b42570e2c4ee2e",
+          "assets\\risk\\technical\\data.json": "f3dd060059f56b185ef5447c4c53a79594231610666f7372d459cb99a7370666",
+          "assets\\risk-explorer.css": "87f84bda4b9bfb7375de69a54a11de5f8a09ed027f78b7ea7b4b587f9c6fe7ea",
+          "assets\\risk-explorer.js": "e904f3c024af23da9eac6eb51bd3fbf11e197311426a5a6f861d6eff393e8b9c",
+          "assets\\vsp\\aspect-sweeps.png": "c1c508bcbb89c22003fda0d845f9565f3e3c3667f6c824c35cd80022d22713e4",
+          "assets\\vsp\\aspect-sweeps.svg": "4c9de1b08ae10edc24e7c31fc5572e4deb47efa2e2dfaa1057f3fe192fcfb36e",
+          "assets\\vsp\\camber-sweeps.png": "a97719a8072d4cbe5cc39e3012717ef070cb2490506cf20bb47a54228607a8ce",
+          "assets\\vsp\\camber-sweeps.svg": "b7c00281e36a744853706f1d19b735878fc35e8986dc5d9035d6947d55305cd6",
+          "assets\\vsp\\candidate-interpolation.png": "6e51f25e21321b549b6130062080e6436d4f23c37b8baa54eb0745dca1571a45",
+          "assets\\vsp\\candidate-interpolation.svg": "d6a0329cd92962b5f6a038f624ff6034e14ea62f9f87f1cfad374ef166dc6bc6",
+          "assets\\vsp\\convergence.png": "fb84c772ac782854bbd6213f14e5ad92e9f1a24937a29a5ffed64f47253d9710",
+          "assets\\vsp\\convergence.svg": "92946e3b83d3bbcdbccf75a708d12f27802bdf99f1ee594a4c32468de43b7eaa",
+          "assets\\vsp\\heel-awa-135.png": "7462a7f8e311b61230840e24a5be82cd3807aaf32dee2b9fef8de5a663708071",
+          "assets\\vsp\\heel-awa-135.svg": "9467cea6e2b3a24ca681d12e8b359e5c8bf466310f0179e79996cda81d0118bb",
+          "assets\\vsp\\heel-awa-45.png": "a8f1a32d0c2d1c6ab12d32054436a1be55e3362be2df65bf1fdc68e8ea8f0a51",
+          "assets\\vsp\\heel-awa-45.svg": "58e94c7054d5dcff2441355c62a4e188b0f232522271d169bc1a98795584176a",
+          "assets\\vsp\\heel-awa-90.png": "06b8305d43b5db8753d4ec2918f7cfde214a52ee054992fc97e545ce6398fcd9",
+          "assets\\vsp\\heel-awa-90.svg": "17590b53a65e47daaba0a2454e84997539ec8c218bca86bd07a4be21895a613b",
+          "assets\\vsp\\heel-comparison.json": "ed8dbd2cd670329e91d2e72ea4652d7e451c58d1069793e730d78ea31e13ad1f",
+          "assets\\vsp\\heel-projection-comparison.png": "33dae415f60c49fced96f2ec92c20fa189e2faede491bad24d5bc163785ae08f",
+          "assets\\vsp\\heel-projection-comparison.svg": "13310a39b1c3c70c3a3e7bfe5c7c66cb1a4986503b4b1c78671de5395f762670",
+          "assets\\vsp\\induced-polars.png": "f3c4f0062f02a0fe295c2aa64639adf0402fb8997588e9693e5d65bca7dd39f5",
+          "assets\\vsp\\induced-polars.svg": "65b1a593c20f6b73679576c153bec291e6a3fcaa889604d731f35a250304e64d",
+          "assets\\vsp\\provenance.json": "75466277bb6525e3d90993e93089929ea8f9d12f4b2dedd85596b9ab87bd3d4c",
+          "assets\\vsp\\reference-64.vsp3": "71c5ccfe716cc9826591b3c653418fca5ee1a29e11f4fc137ab12f55b1a93b82",
+          "assets\\vsp\\reference-perspective.png": "b1c018bf747c4f4d1385368e5a389951a16c61e0ccb2c74e24f0369cbaac78e2",
+          "assets\\vsp\\reference-planform.png": "c99cbd7ccc7036b41d66665b636a3ed381dbf698178c77cc2baefb056a56fd58",
+          "assets\\vsp\\reference-sweeps.png": "93728829b16fc037eedb2056fa52560d15a269074f8f01a62aafd6f7d379e92f",
+          "assets\\vsp\\reference-sweeps.svg": "ee07cddab308c3f50a0b854f9a3705018131bfdfc7bbd0683a6c1049066eb16b",
+          "assets\\vsp\\reverse-sweeps.png": "30ff6bf3c4be946f7ac84edc7f28ef90bc21dfe7fc28de351dfc7729a077e4a3",
+          "assets\\vsp\\reverse-sweeps.svg": "897e8d3aa2eb2ed53179ef6d11bec85e86e0871d06e344c1975f9781baa5a632",
+          "assets\\vsp\\sections.png": "9e438177f70fecbdb48b106920925cbde2be68444f1c86428fa42f5a2d4ebc3a",
+          "assets\\vsp\\sections.svg": "2bce9cac36b224f90ffb435897f43efa86d7c163f774898de3cd8ad402990212",
+          "build.json": "a45e34e8c551fed2ba987ea028c569d5a1820795a61e8f491a11eb917583b0ae",
+          "current-assessment.html": "86ba2a3ba989ae81e2666c431e3a369969ab19d5a574402f8eb4e7256b9c15f0",
+          "encounter-feasibility.html": "9b7feee1840654a766790c88bc041d240d19fa389c0b75372f8b3c33aed3a427",
+          "energy.html": "8332b9c8bb244853243ed834795ce3ff6d7b92a1bbe4381bf336d9260eeaf501",
+          "failure-analysis-migration.html": "f8f3eb17f97791d58fc9140e28fa111f4b16eefee8f38af1c048c04f176377b7",
+          "imports\\docs\\architecture.md": "b483435b959858dc6a8898664419e2da6c6386317d35240d9a8581b4a7d52b6e",
+          "imports\\docs\\current-assessment.md": "744bef51b206ceb245b0cd3e512c1a8a55751fbc51adcf9c4df0a6beccefa347",
+          "imports\\docs\\encounter-feasibility.md": "e08b5069cac9657060dc481ece35dc8c5053940ddd77347caff2fc71006fb112",
+          "imports\\docs\\energy.md": "ab59f648bec3a2ed1122bf6185cf0905bda032bf2b15aedfe1809472da87df9a",
+          "imports\\docs\\failure-analysis-migration.md": "7d67f8cafc5c4f421160e4442edf3c68244b84bcd4386f4125a14c5acd173307",
+          "imports\\docs\\index.md": "c23f137c7e3d7b9a1cfa81eeaaea59a58f37ec4e9542ca0c5b2c69bfbfde585f",
+          "imports\\docs\\methods\\modeling.md": "2dc53305085dfa75eac0d4f1523b92f0fcbc50d73b8226fe4d285e80d6b4292d",
+          "imports\\docs\\mission-simulation.md": "22a71f4577427f0d7ce16cabd02b1ed4f67827cbb34ea6096fa5b99b4a180d46",
+          "imports\\docs\\operating-constraints.md": "6fdadc0b7c1ee05c3f3cd666973ae6095531c441bd3c39210ab3a16d07506635",
+          "imports\\docs\\recovery-propulsion.md": "97321bbf2157a56109010bfcd687b64294e2be40ddef299ec6f80a92951f84a1",
+          "imports\\docs\\reference\\acoustic-sensing.md": "82c7febe16c64a4d722e528d196340e2ed8e423ed784fef71ae7533761fa6671",
+          "imports\\docs\\reference\\authoring.md": "ea361e41569007b469ef847551e4d9cfbaaec9ff474a61845976f314fe0e637f",
+          "imports\\docs\\reference\\declarative-studies.md": "8fd137e4cce7408cab72bce3b60863b4ac3273a4d93530715024c5ca16ffeb25",
+          "imports\\docs\\reference\\encounter-continuation.md": "3169bd893dcd104c3a1adeb271a7555c540825b6100a41f949f3b499d13a9912",
+          "imports\\docs\\reference\\encounter-envelope.md": "8a83a1aff0403e27f86cdcc0e7e206dbbdd81d72dac1bd2291638b58fe24e7cc",
+          "imports\\docs\\reference\\environmental-replays.md": "913c7ccc550f2090e4c81feb9de9162a86557e6b304702a8ed06af11167edbe5",
+          "imports\\docs\\reference\\maneuver-dynamics.md": "ba38ccc29f7d821690d0fb71bde5f42c18bd9a5d29976668fd01d223e4d530cd",
+          "imports\\docs\\reference\\model-runtime.md": "af538515623d6927d4c08491ad427e38d53fb7b68ee96e489eccbfc67b12f0c8",
+          "imports\\docs\\reference\\namespace-structure.md": "efd71e08a9d8447729a2a1cf37c8bcdba320c977f7a60a38bf8e9fb2f04f9d00",
+          "imports\\docs\\reference\\original-mission-campaign.md": "95131406d050d8f379a960184da4a6183360809eaf79f74de32fbe1bcedd9b80",
+          "imports\\docs\\reference\\sensing-configurations.md": "5f0abc6cd244d6f24de70a1cab85cae8506e235691a6f4e3f9896d312e95f870",
+          "imports\\docs\\reference\\sensing-measurements.md": "1ff52aecbdcb391325c8ba8147b5d399443f4b0f42b932bee4d0d6b15aac6a5a",
+          "imports\\docs\\reference\\sizing-workflow.md": "ca0095a57fd11ffe902d678a68a1731aa8423002c09a8cf36376a5c044becd20",
+          "imports\\docs\\reliability.md": "7729e3357c24a6f5a8c39fa07e81fbab3f0f4fa9ca5928bc81e1aed70db1bbd0",
+          "imports\\docs\\requirements\\requirements-autonomy.md": "d622052474903e75f7c935de729afccf4a300cf80f748168c8f9f28a5968185b",
+          "imports\\docs\\requirements\\requirements-energy.md": "fb10351add9b54ca8045b7dcd9c539101757d6dfbb930d5d99c756bc6bcf3bb5",
+          "imports\\docs\\requirements\\requirements-environment.md": "46b639125ebd74decbb13c3a2c2e78bb5cebf172cff1a0c40806d25a67bd9dc6",
+          "imports\\docs\\requirements\\requirements-mission.md": "3ee788cb1f5bfc226d4130c7a945510446c01b3ad8c060db536a2dd13f19b62d",
+          "imports\\docs\\requirements\\requirements-practicality.md": "56e080861a9fe85ba09b142ef7354d3cd60726fd0f56c7cb843937db3b908af7",
+          "imports\\docs\\requirements\\requirements-safety.md": "f2b958bc64c78a98e93ae247ae444b34d28e94a5ba6556e6e027f2da28aff406",
+          "imports\\docs\\requirements.md": "c0246cf97a3934587700990ffedd3dac28164b067dfe080217e6aab3e24dc3fb",
+          "imports\\docs\\restarting-sv-blue-dog.md": "122694aa1ca903fbe2959530ecf9a0481f01ade2c67e2b68aa19562650a51db9",
+          "imports\\docs\\results.md": "e561136c8ad88a99c8c376d35b4e850b4ac83bb9742b73fc3ba418099a95d38e",
+          "imports\\docs\\sail-trade.md": "5607ff320d7b65e22f861a15ab77e2eb0bbe75edf4c78868ca90f0b505c19e22",
+          "imports\\docs\\simulation-studies.md": "7a67ad2f74ded5840a8edbf570ac90ca0cffbc0c9653e7c9c9ad35ce582b4d6c",
+          "imports\\docs\\site-and-environment-evidence.md": "2c25ab9fc3559bc0fdbd2438fdfb13919535e481e9b51c6f78aa86ee0c39a7aa",
+          "imports\\docs\\sizing.md": "7e9decf64ece83ba4796ccda317d47d080491f64b63c5bc1d06f4172a6c27c5b",
+          "imports\\docs\\structures-and-recovery.md": "09f34971056013616511f5cf86cbf732daf5da3395d8d146da455b5e8a3251d5",
+          "imports\\docs\\validation-plan.md": "6378dc3c2f3ff919f1ce82911f400e0dcf88d236eb82328bc90dd6caa41956e8",
+          "index.html": "4173f80e130b26d18e59cac8751c8d6f5f6b562f3767347e024066ea96145220",
+          "methods\\modeling.html": "f82bf946ee52402f09f55f1a5fb7fe1a8dead02558208a60f4fbd2823c2ba050",
+          "mission-simulation.html": "800cd8d8c5e1f16c277b2a70241463dd2bac7ae95f0d389a7c701de7abda3da1",
+          "operating-constraints.html": "11b54ee6e9e98e406c70abc82caf4ba8b2fc3aeeb2cbf5db7217779e1c17978c",
+          "recovery-propulsion.html": "6709470b4ee2a248a7c29a2f52f3e4fc6487b6d2b2b16f9b783fd0306525461e",
+          "reference\\acoustic-sensing.html": "94f8b8c4172e04d9e4fbcb00e07c5d349bc807da969d825cc90f966731e524d5",
+          "reference\\authoring.html": "319b6956cf147a54a98b361587826e812f9604e6773c949e2fb210efaf1d72c4",
+          "reference\\declarative-studies.html": "c0adf43c3db831a04b56012d85d0dd8b555ba1315a0ae1b43317c6c8687b3938",
+          "reference\\encounter-continuation.html": "a4f05d842293d371bf37c7c61c7c241bbe55e131b0d6f2c8c3434256bdf3ef15",
+          "reference\\encounter-envelope.html": "f1e3f230e0be1530e3231f91f0540abbeb838bfbfc9965d661275ebf36983df6",
+          "reference\\environmental-replays.html": "fc50ba1e2355c5da7699d799987b60be9ad25ff254b05c518084bfc9641358e4",
+          "reference\\maneuver-dynamics.html": "60e718c2c08ce6f7ad4a307f883440d6ff22692ead15983d2b20879268ca99c9",
+          "reference\\model-runtime.html": "4e65bc47a454f30d845631d9a3940ccb7bb20776172471689bc720d58c7f1772",
+          "reference\\namespace-structure.html": "1d0f22d570912c8835a8ad0f64cccce8cfb3599c27b765404e7677a91f3bfaeb",
+          "reference\\original-mission-campaign.html": "86ab87a1661249eddfa399b86bd5c7b446c35a7077f42a836a605d9e22c7c270",
+          "reference\\sensing-configurations.html": "57c3bb18fc1f55276d4ac3f46737dd6d01a658d7507efcaa1b27f18d5230da0e",
+          "reference\\sensing-measurements.html": "daa7afd2c8a93d098b575d1bc34c6e8e08399c740f0a785a13f6d1c403984379",
+          "reference\\sizing-workflow.html": "2395cb4153cba470bac8f7b38fb3ea4d59e41842a4ed4f6caa2a09b87cc3222a",
+          "reliability.html": "7514adc507f159485f14255ed4ebc56c54a6e2760b40144df7b13dd667fdef45",
+          "requirements\\requirements-autonomy.html": "b623ac74eb031e74cf79c9503884d89d172436d68d19360d04daeeba23bda1ce",
+          "requirements\\requirements-energy.html": "d7910359288f3a814b2697525b4edf14fbc78453213a22c42982d51a147c9344",
+          "requirements\\requirements-environment.html": "bb4bc395bbb6317fe59a90e698d9c29b05ce1ef5da9065a634cda24bd100ec8f",
+          "requirements\\requirements-mission.html": "3c70d9673a1c565d1a585c23c49be6ad6b10b77b213ae1e4b8e2a410f67da87e",
+          "requirements\\requirements-practicality.html": "98fbaafaa3bc8a3820d43eca68c254be5bdeacdd6a6c1bdb15da6579482af9c4",
+          "requirements\\requirements-safety.html": "65ca8012f74d68da645df33504830750f10318ec31c0f6f0a8d672ac4f8e908f",
+          "requirements.html": "682b37bec93ac4e514a25ac73436298bef1a1ef63029eb999d66eaea583e16d3",
+          "restarting-sv-blue-dog.html": "0cf8bc6f8b32aa9139dba2d0584d9b03a6e0265b4ba506f646fceaaba11a25b8",
+          "results.html": "00c53095c27e67bf4634c1e83038ef5bfa0b5f6111f10f47b5e4ba90c0654fb6",
+          "sail-trade.html": "c1f4608d921862869f0e869a002094a013f7cdcd0607c1dc24b577d0edb9fc81",
+          "simulation-studies.html": "5a4cc277a2d7de1c28b9bb60a7cab3bdc0563ce900ed553e53f6a79db0318a52",
+          "site-and-environment-evidence.html": "deadc9f165bb7616a69a66fb42b752a929cb767b3638c9cf0ba03ff5ab18ba42",
+          "sizing.html": "8287ee84e7a6bf095bebf63d0cc3d98159e4e0cb1d0bfda698cf985a8deeb986",
+          "structures-and-recovery.html": "68d190a19691a438afabea3e15c0c7b3061106648846bf37803848aa54a2aec3",
+          "validation-plan.html": "7fe70869250ad350da63869acb57a79fe634832421f8c37307b702e3c526ebfd"
+        },
+        "seconds": 158.914
+      }
+    },
+    {
+      "path": "build/test-results/20261128-160046-lxqxal73",
+      "status": "passed",
+      "seconds": 995.615,
+      "selectedTests": 112,
+      "selectionComplete": true,
+      "publicationBuilds": 0
+    }
+  ],
+  "thermalJUnit": "build/analysis/test-separation-validation/thermal.xml",
+  "preparation": {
+    "status": "passed",
+    "log": "build/analysis/test-separation-validation/prepare.log",
+    "approximateSeconds": 300,
+    "runs": 1
+  },
+  "lint": {
+    "toolsRuff": "passed; pinned 0.17.6",
+    "format": "243 files checked",
+    "testUndefinedNames": "passed"
+  },
+  "slowestChecks": [
+    {
+      "nodeId": "tests/tooling/publishing/test_documentation.py::test_rendered_internal_links_and_fragments_resolve",
+      "status": "passed",
+      "seconds": 159.851,
+      "run": "20261128-155703-1xxr3ywg"
+    },
+    {
+      "nodeId": "tests/tooling/runtime/test_named_configuration.py::test_named_demonstration_links_native_arithmetic_to_recovery_policy",
+      "status": "passed",
+      "seconds": 49.94,
+      "run": "20261128-152259-iidjso3r"
+    },
+    {
+      "nodeId": "tests/tooling/analysis/test_wave_performance.py::test_capytaine_long_wave_heave_follows_surface",
+      "status": "passed",
+      "seconds": 41.17,
+      "run": "20261128-152259-iidjso3r"
+    },
+    {
+      "nodeId": "tests/tooling/runtime/test_model_regression_runner.py::test_native_failed_objective_is_rejected",
+      "status": "passed",
+      "seconds": 33.386,
+      "run": "20261128-152259-iidjso3r"
+    },
+    {
+      "nodeId": "tests/tooling/publishing/test_inline_views.py::test_inline_view_resolves_actual_refinement_and_statements",
+      "status": "passed",
+      "seconds": 30.389,
+      "run": "20261128-154918-_0p5grfu"
+    },
+    {
+      "nodeId": "tests/tooling/publishing/test_development_risks.py::test_standard_risk_metadata_and_unknown_probability",
+      "status": "passed",
+      "seconds": 29.722,
+      "run": "20261128-154918-_0p5grfu"
+    },
+    {
+      "nodeId": "tests/tooling/analysis/test_native_benchmarks.py::test_native_tool_benchmark[BlueDogRegressionRecoveryExecution::positionAndCurrentReserve]",
+      "status": "passed",
+      "seconds": 28.452,
+      "run": "20261128-160046-lxqxal73"
+    },
+    {
+      "nodeId": "tests/tooling/runtime/test_analysis_credibility.py::test_native_inventory_detects_missing_scope_or_use[missing_annotation]",
+      "status": "passed",
+      "seconds": 27.894,
+      "run": "20261128-151515-2w9mfmpa"
+    },
+    {
+      "nodeId": "tests/tooling/analysis/test_native_benchmarks.py::test_native_tool_benchmark[BlueDogRegressionNavigationMission::emptySceneParity]",
+      "status": "passed",
+      "seconds": 27.88,
+      "run": "20261128-160046-lxqxal73"
+    },
+    {
+      "nodeId": "tests/tooling/analysis/test_native_benchmarks.py::test_native_tool_benchmark[BlueDogRegressionSurfaceNumerics::stripRefinement]",
+      "status": "passed",
+      "seconds": 26.293,
+      "run": "20261128-160046-lxqxal73"
+    },
+    {
+      "nodeId": "tests/tooling/publishing/test_requirements.py::test_native_inventory_discovers_nested_same_named_requirements",
+      "status": "passed",
+      "seconds": 25.896,
+      "run": "20261128-155703-1xxr3ywg"
+    },
+    {
+      "nodeId": "tests/tooling/analysis/test_native_benchmarks.py::test_native_tool_benchmark[BlueDogRegressionSurfaceNumerics::waveFollowingClearance]",
+      "status": "passed",
+      "seconds": 24.675,
+      "run": "20261128-160046-lxqxal73"
+    },
+    {
+      "nodeId": "tests/tooling/publishing/test_perception.py::test_reports_publish_model_ranges_and_provisional_stack_energy",
+      "status": "passed",
+      "seconds": 23.961,
+      "run": "20261128-154918-_0p5grfu"
+    },
+    {
+      "nodeId": "tests/tooling/analysis/test_native_benchmarks.py::test_native_tool_benchmark[BlueDogRegressionNavigationObservations::factsTravelWithObservations]",
+      "status": "passed",
+      "seconds": 23.327,
+      "run": "20261128-160046-lxqxal73"
+    },
+    {
+      "nodeId": "tests/tooling/analysis/test_native_benchmarks.py::test_native_tool_benchmark[BlueDogRegressionNavigationObservations::futureTruthCannotChangePermission]",
+      "status": "passed",
+      "seconds": 23.046,
+      "run": "20261128-160046-lxqxal73"
+    },
+    {
+      "nodeId": "tests/tooling/runtime/test_design_boundary.py::test_configuration_accepts_record_without_numerical_change",
+      "status": "passed",
+      "seconds": 22.435,
+      "run": "20261128-152206-b5d_0rjg"
+    },
+    {
+      "nodeId": "tests/tooling/runtime/test_safety_reliability.py::test_missing_hazard_argument_link_is_detected[contributors]",
+      "status": "passed",
+      "seconds": 21.832,
+      "run": "20261128-152259-iidjso3r"
+    },
+    {
+      "nodeId": "tests/tooling/analysis/test_native_benchmarks.py::test_native_tool_benchmark[BlueDogRegressionMissionGeometry::integrationRefinement]",
+      "status": "passed",
+      "seconds": 21.38,
+      "run": "20261128-160046-lxqxal73"
+    },
+    {
+      "nodeId": "tests/tooling/analysis/test_native_benchmarks.py::test_native_tool_benchmark[BlueDogRegressionSurfaceNumerics::rollChangesIncidence]",
+      "status": "passed",
+      "seconds": 21.206,
+      "run": "20261128-160046-lxqxal73"
+    },
+    {
+      "nodeId": "tests/tooling/analysis/test_native_benchmarks.py::test_native_tool_benchmark[BlueDogRegressionRecoveryExecution::invertedCapability]",
+      "status": "passed",
+      "seconds": 20.83,
+      "run": "20261128-160046-lxqxal73"
+    }
+  ],
+  "interpretation": "Software and model execution evidence only; no physical qualification or engineering policy changes. Earlier failed/interrupted attempts are retained and superseded only by identified completed checks."
+}

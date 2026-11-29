@@ -141,11 +141,8 @@ def render_blocks(blocks, directory):
     # These documents and tables must execute on the unmodified release.
     from .relationships import basis_links, include_basis
 
-    basis = basis_links(
-        (output / "BlueDogDocuments-RelationshipRegister.md").read_text(
-            encoding="utf-8"
-        )
-    )
+    native_model = load_model(models)
+    basis = basis_links(native_model)
     documents = [
         (
             output
@@ -186,7 +183,6 @@ def render_blocks(blocks, directory):
     }
     # Native usage identities disambiguate equally named definitions in
     # different packages (for example the two OutageAutonomy requirements).
-    native_model = load_model(models)
     label_rows = native_model.run_document_query("BlueDogDocuments::RequirementLabels")
     labels.update(
         {

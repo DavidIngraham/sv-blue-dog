@@ -39,7 +39,6 @@ def _evaluate(name, items):
     outputs = analysis_outputs(
         rule_model(),
         name,
-        subject=name.rsplit("::", 1)[0] + "::context",
         named_arguments=args,
     )
     return {
@@ -98,7 +97,7 @@ class NavigationAssessment:
     def __init__(self, *, assessed_context=None, label="unassessed"):
         self.context = dict(assessed_context or {})
         self.label = label
-        self.policy = evaluate("BlueDog::Behavior::Navigation::Policy")
+        self.policy = evaluate("BlueDogBehavior::Navigation::Policy")
         self.memory = {}
         self.approved = {}
         self.latest = {}
@@ -151,7 +150,7 @@ class NavigationAssessment:
         )
         self.latest = {}
         context = evaluate(
-            "BlueDog::Behavior::Navigation::Context",
+            "BlueDogBehavior::Navigation::Context",
             inlandProfile=self.context.get("inlandProfile", "unknown"),
             channelContext=self.context.get("channelContext", "unknown"),
             restrictedVisibility=self.context.get("restrictedVisibility", "unknown"),
@@ -253,7 +252,7 @@ class NavigationAssessment:
                 substantialTurnDeg=float(self.policy["substantialTurnDeg"]),
             )
             release = evaluate(
-                "BlueDog::Behavior::Navigation::Geometry",
+                "BlueDogBehavior::Navigation::Geometry",
                 **geometry,
                 headingChangeDeg=0.0,
                 speedChangeMps=0.0,
@@ -385,7 +384,7 @@ class NavigationAssessment:
                     else (proposed - heading + 180) % 360 - 180
                 )
                 g = evaluate(
-                    "BlueDog::Behavior::Navigation::Geometry",
+                    "BlueDogBehavior::Navigation::Geometry",
                     **dict(
                         geometry,
                         headingKnown=heading is not None and proposed is not None,
@@ -403,7 +402,7 @@ class NavigationAssessment:
                 )
                 result = evaluate("InlandNavigationExperiment::Assess", **candidate)
                 decision = evaluate(
-                    "BlueDog::Behavior::Navigation::Candidate",
+                    "BlueDogBehavior::Navigation::Candidate",
                     relevant=relevant,
                     supported=result["selectionSupported"],
                     candidateClear=candidate_clear,

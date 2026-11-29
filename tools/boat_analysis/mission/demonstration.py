@@ -23,7 +23,7 @@ STUDY = ROOT / "examples/studies/recovery.yaml"
 # Legacy import compatibility only. Execution discovers every configured
 # RecoveryScreen usage through the study; this tuple does not select runs.
 CASES = tuple(
-    "BlueDog::Analyses::IntegratedCandidate::" + name
+    "BlueDogAnalysisIntegratedCandidate::" + name
     for name in (
         "IC01RecoveryIllustration",
         "IC01InvertedRecoveryIllustration",

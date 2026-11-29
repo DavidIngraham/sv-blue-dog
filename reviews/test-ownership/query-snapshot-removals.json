@@ -1,0 +1,10 @@
+{
+  "BlueDogRegressionManagement": ["subjectChecks", "requiredContexts", "installationChecks"],
+  "BlueDogConfigurationDocuments": ["SubjectChecks", "RequiredContexts", "InstallationChecks"],
+  "BlueDogConfigurationManagement": ["OwnershipConstraints"],
+  "BlueDogRegressionDecisionRecords": ["requiredBasisChecks", "holdingDriveChecks", "recordKinds"],
+  "BlueDogDecisionChecks": ["RequiredBasisChecks", "HoldingDriveChecks"],
+  "BlueDogRegressionRequirementQueries": ["openDecisions", "DecisionRecords"],
+  "BlueDogRegressionRelationships": ["challengeIndependence"],
+  "BlueDogRegressionDecisionMechanism": null
+}

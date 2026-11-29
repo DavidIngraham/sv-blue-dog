@@ -24,13 +24,13 @@ The failure mechanisms matter. Electronics faults may accumulate with running ti
 
 The design comparison I want is therefore **probability of completing the round trip**, evaluated jointly over weather, current, holds, energy use and failures. Each candidate should have an operating policy: sail faster when conditions permit, reduce speed or hold when the accumulated risk would otherwise rise. Unsuccessful routes must remain in that comparison. Traffic safety and accepted critical-failure dispositions remain launch gates.
 
-The native [passage-exposure analysis](../models/blue-dog.sysml) generates the curves and example points. It shares its constant-hazard calculation with the cruise reliability model. The current force-balance solver does not model dynamic planing or speed-dependent failure rates; the contour is a sensitivity study, not a planing-boat selection. A hull comparison with actual performance and loading evidence will deserve its own story.
+The native [passage-exposure analysis](../models/analyses/passage-exposure.sysml) generates the curves and example points. It shares its constant-hazard calculation with the cruise reliability model. The current force-balance solver does not model dynamic planing or speed-dependent failure rates; the contour is a sensitivity study, not a planing-boat selection. A hull comparison with actual performance and loading evidence will deserve its own story.
 
 ## Finite endurance and future missions
 
 The current mission has no completion deadline and retains protected recovery reserve. Its battery may finish below its starting charge if reserve and peak-power requirements remain satisfied throughout the voyage. Repeating the same energy cycle indefinitely is a separate future objective.
 
-IC-01 has been exercised in local encounter and recovery simulations. Comparing its chance of completing the mission requires full-course histories with failures tied to the conditions, loads and operating time along each route.
+Archived IC-01 configurations have been exercised in local encounter and recovery simulations. The selected equipment and masses still need their own coupled replay. Comparing its chance of completing the mission requires full-course histories with failures tied to the conditions, loads and operating time along each route.
 
 Hawai‘i and repeated operation need separate endurance studies; the present comparison concerns one Gorge round trip.
 
@@ -40,14 +40,14 @@ package Page_reliability_0 {
     private import DiagramLayout::*;
     view CruiseSemantics : GeneralView {
         filter @SysML::RequirementUsage;
-        expose BlueDog::Requirements::cruisePerformance;
-        expose BlueDog::Requirements::legProgress;
-        expose BlueDog::Verification::Requirements::MissionPerformanceAssessmentVerification;
-        expose BlueDog::Architecture::missionContext::boat;
-        metadata Layout about BlueDog::Requirements::cruisePerformance { x = 0; y = 0; }
-        metadata Layout about BlueDog::Requirements::legProgress { x = 360; y = 0; }
-        metadata Layout about BlueDog::Verification::Requirements::MissionPerformanceAssessmentVerification { x = 360; y = 200; }
-        metadata Layout about BlueDog::Architecture::missionContext::boat { x = 0; y = 400; }
+        expose BlueDogRequirementsPerformance::cruisePerformance;
+        expose BlueDogRequirementsPerformance::legProgress;
+        expose BlueDogVerificationRequirements::MissionPerformanceAssessmentVerification;
+        expose BlueDogArchitecture::missionContext::boat;
+        metadata Layout about BlueDogRequirementsPerformance::cruisePerformance { x = 0; y = 0; }
+        metadata Layout about BlueDogRequirementsPerformance::legProgress { x = 360; y = 0; }
+        metadata Layout about BlueDogVerificationRequirements::MissionPerformanceAssessmentVerification { x = 360; y = 200; }
+        metadata Layout about BlueDogArchitecture::missionContext::boat { x = 0; y = 400; }
     }
 }
 ```
@@ -58,14 +58,14 @@ package Page_reliability_1 {
     private import DiagramLayout::*;
     view ReliabilitySemantics : GeneralView {
         filter @SysML::RequirementUsage;
-        expose BlueDog::Requirements::missionReliability;
-        expose BlueDog::Requirements::missionSuccessProbability;
-        expose BlueDog::Analyses::Reliability::VoyageReliabilityVerification;
-        expose BlueDog::Architecture::missionContext::boat;
-        metadata Layout about BlueDog::Requirements::missionReliability { x = 0; y = 0; }
-        metadata Layout about BlueDog::Requirements::missionSuccessProbability { x = 360; y = 0; }
-        metadata Layout about BlueDog::Analyses::Reliability::VoyageReliabilityVerification { x = 360; y = 200; }
-        metadata Layout about BlueDog::Architecture::missionContext::boat { x = 0; y = 400; }
+        expose BlueDogRequirementsPerformance::missionReliability;
+        expose BlueDogRequirementsPerformance::missionSuccessProbability;
+        expose BlueDogAnalysisReliability::VoyageReliabilityVerification;
+        expose BlueDogArchitecture::missionContext::boat;
+        metadata Layout about BlueDogRequirementsPerformance::missionReliability { x = 0; y = 0; }
+        metadata Layout about BlueDogRequirementsPerformance::missionSuccessProbability { x = 360; y = 0; }
+        metadata Layout about BlueDogAnalysisReliability::VoyageReliabilityVerification { x = 360; y = 200; }
+        metadata Layout about BlueDogArchitecture::missionContext::boat { x = 0; y = 400; }
     }
 }
 ```
@@ -74,7 +74,7 @@ The L-101/L-102 reliability verdict assesses provisional study targets. Q-102 pa
 
 ## Combine weather and failure exposure
 
-The [weather-window study](operating-constraints.md#gorge-weather-and-launch-windows) explains how a favorable launch window can change during the passage. IC-01's nominal westerly result does not establish all-season capability.
+The [weather-window study](operating-constraints.md#gorge-weather-and-launch-windows) explains how a favorable launch window can change during the passage. The archived IC-01 nominal westerly result does not establish all-season capability or performance for the selected installation.
 
 Weather-route success and hardware survival are different quantities. A useful comparison must combine them over complete trajectories, including failed routes and holds. Applying a hazard rate only to the average successful passage would omit important risk. No weather probability has been accepted as an allocation of the mission reliability target.
 
@@ -88,16 +88,16 @@ package Page_reliability_2 {
     private import DiagramLayout::*;
     view WeedSemantics : GeneralView {
         filter @SysML::RequirementUsage;
-        expose BlueDog::Requirements::submergedWeedPassage;
-        expose BlueDog::Requirements::weedPassageSpeed;
-        expose BlueDog::Requirements::weedPassageSteering;
-        expose BlueDog::Architecture::missionContext::boat;
-        expose BlueDog::Verification::Requirements::SubmergedWeedPassageVerification;
-        metadata Layout about BlueDog::Requirements::submergedWeedPassage { x = 0; y = 0; }
-        metadata Layout about BlueDog::Requirements::weedPassageSpeed { x = 360; y = 0; }
-        metadata Layout about BlueDog::Requirements::weedPassageSteering { x = 0; y = 200; }
-        metadata Layout about BlueDog::Architecture::missionContext::boat { x = 360; y = 200; }
-        metadata Layout about BlueDog::Verification::Requirements::SubmergedWeedPassageVerification { x = 0; y = 400; }
+        expose BlueDogRequirementsEnvironment::submergedWeedPassage;
+        expose BlueDogRequirementsSurvival::weedPassageSpeed;
+        expose BlueDogRequirementsSurvival::weedPassageSteering;
+        expose BlueDogArchitecture::missionContext::boat;
+        expose BlueDogVerificationRequirements::SubmergedWeedPassageVerification;
+        metadata Layout about BlueDogRequirementsEnvironment::submergedWeedPassage { x = 0; y = 0; }
+        metadata Layout about BlueDogRequirementsSurvival::weedPassageSpeed { x = 360; y = 0; }
+        metadata Layout about BlueDogRequirementsSurvival::weedPassageSteering { x = 0; y = 200; }
+        metadata Layout about BlueDogArchitecture::missionContext::boat { x = 360; y = 200; }
+        metadata Layout about BlueDogVerificationRequirements::SubmergedWeedPassageVerification { x = 0; y = 400; }
     }
 }
 ```
@@ -165,7 +165,10 @@ in the preceding tree rather than repeated here.
 
 ### What changes with the physical concept
 
-For SC-03, one scanning camera, the observation branch has the following causes.
+For the historical SC-03 scanning-camera comparison, the observation branch has
+the following causes. Current [SC-04/05/06 candidates](reference/sensing-configurations.md)
+use fixed CSI cameras; their node, timestamp, thermal and coverage faults need
+installation-specific analysis. The scanner tree does not establish their reliability.
 Each input means the fault or condition has already defeated the required
 observation within the response interval; a harmless splash or brief delay does
 not automatically assert a failure.
@@ -201,7 +204,7 @@ common-cause boundaries and completeness remain unverified. No failure rates or
 independence assumptions are assigned, and these trees do not yet inject faults
 into the mission simulator.
 
-My next comparison needs measured sailing and maneuvering performance, followed by failure evidence appropriate to each mechanism. The [DFMEA](../models/blue-dog.sysml) helps choose those tests; the [reliability analysis](../models/blue-dog.sysml) connects their results to passage exposure.
+My next comparison needs measured sailing and maneuvering performance, followed by failure evidence appropriate to each mechanism. The [DFMEA](../models/analyses/safety/dfmea.sysml) helps choose those tests; the [reliability analysis](../models/analyses/reliability.sysml) connects their results to passage exposure.
 
 
 ### Hazard controls and actual disposition

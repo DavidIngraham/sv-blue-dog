@@ -2,8 +2,8 @@
 
 A study describes which model analyses to execute and, when needed, which named
 subject and external scenario assumptions to supply. OpenSysML owns analysis
-inputs, defaults, engineering equations, objectives and verdicts. The existing
-`sysml-python` export declarations still own generated numerical adapters;
+inputs, defaults, engineering equations, objectives and verdicts. The
+`sysml-python` export declarations identify generated numerical adapters;
 SciPy, geometry and quadrature remain reusable Python algorithms.
 
 ```sh
@@ -33,8 +33,8 @@ groups:
   - name: contenders
     select:
       kind: AnalysisCaseUsage
-      owner: BlueDog::Analyses::SailTrade
-      type: BlueDog::Analyses::SailTrade::TradeAssessment
+      owner: BlueDogAnalysisSailTrade
+      type: BlueDogAnalysisSailTrade::TradeAssessment
       cardinality: many
 ```
 
@@ -95,7 +95,7 @@ recording format. The existing `cli record` command saves bound model cases.
 It does not capture YAML scenario overrides, so do not relabel a recording of a
 default case as evidence for a separately overridden scenario.
 
-The existing recovery demonstration now discovers all configured `RecoveryScreen`
+The recovery demonstration discovers all configured `RecoveryScreen`
 usages from `examples/studies/recovery.yaml` and uses their native outputs in its
 supervisory traces. Its module API, CLI, report fields and optional native records
 remain available. `CASES` is retained only as an old import compatibility tuple;

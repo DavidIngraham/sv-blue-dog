@@ -1,0 +1,11 @@
+{
+  "purpose": "Private Windows compiler for the pinned OpenSysML GNU C output; no global PATH change",
+  "release": "w64devkit 2.10.0",
+  "source": "https://github.com/skeeto/w64devkit/releases/tag/v2.10.0",
+  "asset": "https://github.com/skeeto/w64devkit/releases/download/v2.10.0/w64devkit-x64-2.10.0.7z.exe",
+  "sha256": "18d0a4c71a166f8401ab6305781bec5882b40b5e06ba9807c61cb5f3b3c6325e",
+  "verification": "Downloaded bytes matched the SHA-256 published by the official GitHub release asset API before extraction.",
+  "compilerVersion": "gcc.exe (GCC) 16.2.0",
+  "compiler": "C:/Users/davin/.cache/bluedog/toolchains/w64devkit-2.10.0/w64devkit/bin/gcc.exe",
+  "compatibility": "The local compiled adapter supplies Windows strndup allocation compatibility. It does not rewrite emitted model equations. MSVC cannot compile this pinned GNU C output. No upstream PR was opened."
+}

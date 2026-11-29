@@ -1,0 +1,43 @@
+{
+  "status": "Supplier inputs and benchmark references; no Blue Dog physical acceptance",
+  "sources": [
+    {
+      "url": "https://huggingface.co/qualcomm/YOLOv8-Detection/raw/main/README.md",
+      "retrieved": "2026-11-28",
+      "sha256": "59d71ddbf017a77e24678f57f86480d347714008db670d01358d580dba5e864b",
+      "localReviewCopy": "build/analysis/traffic-compute/vendor-sources/qualcomm-yolov8-card.txt",
+      "scope": "YOLOv8-N 640x640; QCS6490 QNN_DLC w8a8 4.697 ms inference. Not full pipeline or power evidence."
+    },
+    {
+      "url": "https://raw.githubusercontent.com/hailo-ai/hailo_model_zoo/master/docs/public_models/HAILO8L/HAILO8L_object_detection.rst",
+      "retrieved": "2026-11-28",
+      "sha256": "ea6c3013e5ea6edeee0d264809db3d31af54e006b8914f1b76c53ce1c402c04f",
+      "localReviewCopy": "build/analysis/traffic-compute/vendor-sources/hailo8l-benchmarks.txt",
+      "scope": "YOLOv8n batch-one 201 FPS; Intel i5-9400, PCIe Gen3 x4, DFC 2.20.0, room temperature. Not Pi throughput."
+    },
+    {
+      "url": "https://hailo.ai/wp-content/uploads/2024/02/hailo8l_product_brief_1.2.pdf",
+      "retrieved": "2026-11-28",
+      "sha256": "4279c5cfb81b93a86daae184da1a8bc5eb5b67a6ddfc33ed236ad3701e07360d",
+      "localReviewCopy": "build/analysis/traffic-compute/vendor-sources/hailo8l-product.pdf",
+      "scope": "13 TOPS, typical accelerator power 1.5 W; host is additional."
+    },
+    {
+      "url": "https://www.dfi.com/Uploads/DownloadCenter/561179fd-b968-4152-9948-706ec00c9faa/DFI%20EC900-QCS_Ultra%20Small%20Size%20System-Datasheet.pdf?timestamp=1732818387.02237",
+      "retrieved": "2026-11-28",
+      "sha256": "5152e097fb10bb2da2b9110bc0cd0f269d3f84c82fe21305a8e73c08afcc832d",
+      "localReviewCopy": "build/analysis/traffic-compute/vendor-sources/qcs6490-dfi-system.pdf",
+      "scope": "DFI EC900-QCS 3 W typical, 7.25 W max, weight TBD; unspecified workload, not RB3 power evidence."
+    },
+    {
+      "url": "https://www.qualcomm.com/internet-of-things/products/q6-series/qcs6490",
+      "retrieved": "2026-11-28",
+      "scope": "12 dense TOPS, up to five concurrent cameras; carrier implementation and installed power not established."
+    },
+    {
+      "url": "https://www.nvidia.com/en-us/autonomous-machines/embedded-systems/jetson-orin/nano-super-developer-kit/",
+      "retrieved": "2026-11-28",
+      "scope": "Published 7-25 W range; used only to motivate sensitivity points, not measured installed load."
+    }
+  ]
+}

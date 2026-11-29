@@ -1,178 +1,97 @@
 # Model namespaces and source maintenance
 
-[Blue Dog's project model](../../models/blue-dog.sysml) has one native root,
-`BlueDog`. Packages group related engineering definitions. A component's owning
-package does not make it a component of the boat: part composition, interfaces,
-allocations, satisfaction and verification relationships state those meanings.
-The [modeling conventions](../../models/README.md) explain their use.
+The [model sources](../../models/README.md) use independent native packages in
+OOSEM folders. Every root package has one source file. OpenSysML loads the files
+together and resolves their imports and qualified references directly; there is
+no concatenation or namespace-merging build step.
 
-## Ownership
+Package ownership groups engineering definitions. It does not establish boat
+composition, implementation allocation, satisfaction or verification. Those
+relationships remain explicit in the model.
 
-```text
-GorgeChallenge (independent rules; no boat dependency)
+## Ownership and file size
 
-BlueDog
-├── Mission
-│   ├── Course
-│   ├── Scope
-│   └── UseCases
-├── Requirements
-│   ├── Basis
-│   └── Structure
-├── Architecture
-│   ├── Logical
-│   ├── Physical
-│   ├── Interfaces
-│   ├── Contracts
-│   └── Correspondence
-├── Behavior
-│   ├── Contracts
-│   ├── MissionLogic
-│   └── Navigation
-├── Analyses
-│   ├── Sizing (including Uncertainty, Credibility and Evidence)
-│   ├── Operating
-│   ├── Safety (including DFMEA and AvoidanceFailures)
-│   └── other project studies
-├── Configurations
-│   ├── IC01
-│   ├── Management
-│   ├── Examples (Energy, Sailing and Reliability)
-│   └── shared input and equipment configurations
-├── Decisions
-│   ├── Context
-│   ├── Design
-│   ├── OpenQuestions
-│   └── TradeCriteria
-├── Verification
-│   ├── Challenge
-│   ├── Requirements
-│   ├── Planning
-│   └── Satisfaction
-├── Evidence
-│   ├── Sources
-│   └── generated recorded-result projections
-├── Method (including Scenarios)
-├── Goals
-└── DesignIntent
-```
-
-This outline shows ownership areas and selected children, rather than every
-analysis. Native semantic queries provide the full inventory. Mission actions
-also live directly in `Mission`, and system composition and context directly
-in `Architecture`.
-
-The standalone [`GorgeChallenge`](../../models/gorge-challenge.sysml) owns the
-entrant/organizer rules, their derivations and the maximum vessel length. It
-parses without `BlueDog` or the marine libraries. Blue Dog references these rules;
-the independent challenge does not reference Blue Dog.
-
-`BlueDog::Mission::Course` remains the boat project's proposed gate geometry,
-chart-based route, planning margins and sizing-distance binding. These proposals
-are not accepted organizer course definitions or universal rules for entrants.
-Mission selection and future-scope annotations stay in `BlueDog::Mission::Scope`;
-boat qualification cases stay in `BlueDog::Verification::Challenge`.
-
-Reusable calculation-only libraries share the independent `Analysis` root:
-
-```text
-Analysis
-├── Marine
-│   ├── Appendages, Concept, Course
-│   ├── Hydrostatics, Propulsion, Recovery, Resistance
-│   └── Sailing, Surface, WavePerformance, Weather
-├── Mechanics
-│   ├── Mass
-│   └── Structures
-├── Energy
-│   └── Actuation
-└── Reliability
-```
-
-These packages own numerical calculations and their documentation. For example,
-`Analysis::Marine::Resistance::Evaluate` is a reusable resistance kernel and
-`Analysis::Mechanics::Mass::MassProperties` computes mass properties. Project
-studies and configuration bindings stay under `BlueDog::Analyses`.
-
-Five mixed/domain roots remain separate. `MarineDesign` owns named design,
-parameter, operating-state and result schemas; its vector adapters belong with
-that contract. `MarineEnergy` owns electrical loads, batteries, budget/interval
-types, their derived properties and rollup. `InlandExtended` and
-`InlandNavigationExperiment` own navigation-domain enums, contexts and conditional
-rule assessments. `EngineeringDecisions` owns decision and review records.
-Owning a calculation or an analysis case does not by itself make such a library
-calculation-only, and package ownership does not create physical composition.
-
-The loaded model has **8 top-level packages and 115 packages in total**, including
-107 nested packages, in eight source documents. These are native namespace counts,
-not counts of view roots or boat components. Shared calculations have no Blue Dog
-dependencies. Their SI/vector boundary conventions and existing numerical limits
-remain part of the contract; grouping them adds no new engineering capability.
-
-## Adding or selecting model elements
-
-Put a project definition under the area that owns its engineering meaning. Keep
-the IC-01 candidate under `BlueDog::Configurations::IC01`, reusable calculations
-under the appropriate `Analysis` domain and project bindings under `BlueDog::Analyses`. Use
-native references for relationships between areas; importing a package does not
-establish traceability or engineering authority.
-
-Use exact qualified IDs or supported native types/ownership queries in Python,
-YAML and publication views. For example, a sail-trade usage selector has owner
-`BlueDog::Analyses::SailTrade` and type
-`BlueDog::Analyses::SailTrade::TradeAssessment`. The
-[declarative study contract](declarative-studies.md) specifies direct ownership,
-cardinality, defaults, missing inputs and provenance. Add a typed usage under the
-selected owner to extend that study without adding a Python selection list.
-Do not infer meaning from a package's display name or source filename.
-
-## Canonical source and generated evidence
-
-`models/gorge-challenge.sysml` contains the canonical independent challenge.
-`models/blue-dog.sysml` contains the complete native boat project package. The pinned
-runtime does not resolve independent files as reopened fragments of the same
-package. Keep the project document canonical; a second file declaring another
-`BlueDog` root is not an extension mechanism. The shared `Analysis` package is likewise canonical in
-`models/libraries/analysis.sysml`; do not reopen it across independent files.
-The five mixed/domain libraries remain separate source documents. Use the pinned
-native editor and semantic validation when changing declarations and references. When editing
-a shared calculation through the native client, select the calculation document
-as the primary source; the pinned editor cannot rewrite secondary documents.
-A new reusable calculation can be discovered and executed through the native API
-without adding a Python dispatch list.
-
-Seven evidence sections inside the canonical document have explicit
-`BEGIN GENERATED PROJECTION` / `END GENERATED PROJECTION` comment boundaries.
-Generators own only the bytes between their matching markers and preserve the
-rest of the document. Do not hand-edit their payloads or restore old standalone
-projection files under `models/`.
-
-| Section | Native package in `BlueDog::Evidence` | Generator |
+| Engineering responsibility | Source | Native identity |
 | --- | --- | --- |
-| `coupled-2026-10-10` | `RecordedSizing` | `tools.boat_analysis.evidence.model` |
-| `current-sizing` | `CurrentSizing` | `tools.boat_analysis.evidence.model --current` |
-| `sizing-continuation` | `SizingContinuation` | `tools.boat_analysis.evidence.continuation 2026-10-12-continuation` |
-| `finite-passage-sizing` | `FinitePassageSizing` | `tools.boat_analysis.evidence.continuation 2026-10-12-finite-passage --package BlueDog::Evidence::FinitePassageSizing` |
-| `srr-current` | `SRRCurrent` | `tools.publishing.srr --run 2026-10-13-srr-readiness` |
-| `srr-frontier` | `SRRFrontier` | `tools.publishing.frontier --run 2026-10-13-srr-frontier` |
-| `gorge-wind` | `WindObservations` | `tools.boat_analysis.environment.climatology` |
+| Independent challenge | [gorge-challenge.sysml](../../models/gorge-challenge.sysml) | `GorgeChallenge` |
+| Boat mission and course | [missions/mission.sysml](../../models/missions/mission.sysml) | `BlueDogMission` |
+| System requirements | [vehicle/requirements/](../../models/vehicle/requirements/) | `BlueDogRequirements` and subject packages |
+| System composition | [vehicle/architecture/system.sysml](../../models/vehicle/architecture/system.sysml) | `BlueDogArchitecture` |
+| Logical responsibilities | [vehicle/architecture/logical.sysml](../../models/vehicle/architecture/logical.sysml) | `BlueDogArchitectureLogical` |
+| Candidate implementation | [vehicle/architecture/physical.sysml](../../models/vehicle/architecture/physical.sysml) | `BlueDogArchitecturePhysical` |
+| Executable policy | [vehicle/behavior/mission-policy.sysml](../../models/vehicle/behavior/mission-policy.sysml) | `BlueDogBehavior` |
+| Project analysis | [analyses/appendages.sysml](../../models/analyses/appendages.sysml), other study files | `BlueDogAnalysisAppendages`, other study packages |
+| IC-01 configuration | [configurations/ic01.sysml](../../models/configurations/ic01.sysml) | `BlueDogConfigurationIC01` |
+| Verification | [vehicle/verification/](../../models/vehicle/verification/) | `BlueDogVerification…` |
+| Executable regression | [vehicle/verification/regression/](../../models/vehicle/verification/regression/) | `BlueDogRegression…` |
+| Reusable calculations | [libraries/](../../models/libraries/) | `MarineResistanceCalculations`, `MechanicsMassCalculations`, other domain packages |
 
-Run these modules with `uv run python -m`. Append `--check` to compare the
-section with its recorded or frozen inputs without writing model sources or
-plots. The weather check uses frozen observations and cannot be combined with
-`--fetch`. The section helper validates unique, ordered, nonoverlapping marker
-pairs before writing.
+Keep files below 1,000 lines, usually below 500. Keep a coherent calculation,
+behavior or acceptance procedure together. Divide growing subjects by engineering
+responsibility and update the references to moved elements. Do not repeat a root
+package declaration across independent files or add aliases solely to imitate an
+ownership hierarchy that the native model does not have.
 
-Historical `evidence/runs/` records retain their original source revisions, names
-and hashes. Their model projections do not turn those records into current
-physical evidence. Current execution reports record the actual qualified IDs,
-source hashes and runtime. Consumers of older qualified IDs must update their
-bindings (for example, `MarineSailing::Core` becomes
-`Analysis::Marine::Sailing::Core`); the active model has no old-root alias facade. Historical replay
-against an archived source revision continues to use that revision's names.
+The small `BlueDog` package in [project.sysml](../../models/project.sysml) records
+the project description and owner intent. It is not an umbrella owning the other
+source packages. Folders provide the reading sequence; native relationships
+provide engineering traceability.
 
-After model changes, run `uv run python -m tools.boat_analysis.cli prepare`, the
-relevant checks and the full regression suite as required by
-[AGENTS.md](../../AGENTS.md). Build the publication with
-`uv run python -m tools.publishing.build` before publishing. Namespace validation
-establishes resolution and ownership; it adds no physical qualification evidence.
+`GorgeChallenge` remains independent of the boat. Boat course proposals remain
+in `BlueDogMission::Course`, mission applicability in `BlueDogMission::Scope`,
+and boat qualification cases in `BlueDogVerificationChallenge`.
+
+Calculation-only packages remain independent of Blue Dog. Domain schemas such as
+`MarineDesign`, `MarineEnergy`, `InlandExtended`, `InlandNavigationExperiment`
+and `EngineeringDecisions` retain their own contracts. File organization does not determine their numerical or qualification limits.
+
+## Discovery and editing
+
+Use native model IDs, types and relationships in execution adapters and queries.
+A study binds, for example, `BlueDogAnalysisSailTrade::TradeAssessment`; moving a
+file does not change that identity unless its owning package changes.
+
+The native `BlueDogRegression::Cases` query accepts `packageNames` and selects
+cases annotated with `BlueDogRegression::Case`. The runner binds the package
+identities from the loaded native documents, so a new separately owned source
+can contribute cases without changing a Python dispatch table. Case bodies own
+their inputs, acceptance objectives and expected errors.
+
+Queries for requirement coverage include each requirement subject package.
+Analysis-use audits bind the live workspace package set. Publication documents
+state their intended engineering scope explicitly. Imports do not establish
+traceability or engineering authority.
+
+Native edits report the actual source document holding a declaration. Use the
+pinned native editor and validate the complete source set after an edit. Keep
+source mutation checks isolated from immutable numerical evaluation loads.
+
+## Generated evidence
+
+Each projection has its own file and an explicit `BEGIN GENERATED PROJECTION` /
+`END GENERATED PROJECTION` marker pair. Its generator owns only the marked bytes;
+authored text outside the pair is preserved.
+
+| Section | Source in `models/evidence/` | Generator |
+| --- | --- | --- |
+| `coupled-2026-10-10` | `recorded-sizing.sysml` | `tools.boat_analysis.evidence.model` |
+| `current-sizing` | `current-sizing.sysml` | `tools.boat_analysis.evidence.model --current` |
+| `sizing-continuation` | `sizing-continuation.sysml` | `tools.boat_analysis.evidence.continuation 2026-10-12-continuation` |
+| `finite-passage-sizing` | `finite-passage-sizing.sysml` | `tools.boat_analysis.evidence.continuation 2026-10-12-finite-passage --package BlueDogEvidenceFinitePassageSizing` |
+| `srr-current` | `srrcurrent.sysml` | `tools.publishing.srr --run 2026-10-13-srr-readiness` |
+| `srr-frontier` | `srrfrontier.sysml` | `tools.publishing.frontier --run 2026-10-13-srr-frontier` |
+| `gorge-wind` | `wind-observations.sysml` | `tools.boat_analysis.environment.climatology` |
+
+Run modules with `uv run python -m`. Add `--check` to compare against recorded or
+frozen inputs without writing source or plots. Weather checks use frozen
+observations and cannot combine `--check` with `--fetch`.
+
+Historical `evidence/runs/` records retain their original source revisions,
+identities and hashes. Current projections preserve those historical subjects;
+they do not make archived results current physical evidence. New execution
+records identify the actual source set and runtime revision.
+
+After model changes, run preparation and relevant native checks as required by
+[AGENTS.md](../../AGENTS.md). Run the publishing build before publishing. Native
+resolution and execution checks establish model consistency, not physical
+qualification.

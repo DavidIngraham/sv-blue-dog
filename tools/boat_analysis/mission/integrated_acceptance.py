@@ -1,27 +1,50 @@
 """Observed facts supplied to the native integrated-candidate requirement."""
 
-import math
-from ..model.runtime import load_model
+from ..model.runtime import analysis_outputs, load_model, scalar_calculation
 
 
-def safe(row):
-    """Classify a recorded mission using terminal, coverage, and collision facts."""
-    consequence = row["consequence_summary"]
-    return (
-        row["outcome"] not in ("safety_violation", "censored", "incomplete")
-        and consequence.get("termination")
-        not in ("drift_censored", "recovery_censored", "shore_contact")
-        and row["outside_performance_coverage_seconds"] == 0
-        and not consequence.get("collision", False)
-        and not consequence.get("clearance_violated", False)
-        and not consequence.get("truthClearanceViolated", False)
+def _screen(name, *arguments, model=None):
+    """Execute a native recorded-observation screen with freshly bound facts."""
+    return scalar_calculation(
+        model if model is not None else load_model(),
+        "BlueDogAnalysisIntegratedCandidate::" + name,
+        arguments=list(arguments),
     )
 
 
-def recovered(row):
+def safe(row, *, model=None):
+    """Classify a recorded mission using terminal, coverage, and collision facts."""
+    consequence = row["consequence_summary"]
+    return _screen(
+        "RecordedMissionSafe",
+        row["outcome"],
+        consequence.get("termination", ""),
+        row["outside_performance_coverage_seconds"],
+        consequence.get("collision", False),
+        consequence.get("clearance_violated", False),
+        consequence.get("truthClearanceViolated", False),
+        model=model,
+    )
+
+
+def recovered(row, *, model=None):
     """Require both the safety screen and arrival at the assessed recovery approach."""
-    return (
-        safe(row) and row["recovery_summary"]["outcome"] == "recovery_approach_reached"
+    return _screen(
+        "RecordedRecoverySupported",
+        safe(row, model=model),
+        row["recovery_summary"]["outcome"],
+        model=model,
+    )
+
+
+def _encounter(row, *, model=None):
+    """Bind optional recovery output from an otherwise complete mission record."""
+    return _screen(
+        "RecordedEncounterSupported",
+        safe(row, model=model),
+        row["outcome"],
+        row.get("recovery_summary", {}).get("outcome", ""),
+        model=model,
     )
 
 
@@ -32,6 +55,8 @@ def assess(report):
     this check does not substitute synthetic outcomes for field evidence."""
     candidate = report["sizing"]
     p = candidate["allocation"]
+    model = load_model()
+    coverage = analysis_outputs(model, "BlueDogAnalysisIntegratedCandidate::Inputs")
     nominal = [r for r in report["missions"] if r["case"] == "clear"]
     encounters = [r for r in report["missions"] if r["case"] != "clear"]
     rows = report["missions"] + report["casualties"]
@@ -43,25 +68,19 @@ def assess(report):
     }
     expected = {
         (case, int(seed), night)
-        for case in ("clear", "non-AIS crossing", "low target", "weed patch")
+        for case in coverage["missionCaseNames"]
         for seed in p["seeds"]
         for night in (False, True)
     }
     complete = expected <= paired and {
         r["windMps"] for r in nominal if "windMps" in r
     } == set(candidate["inputs"]["performance"]["winds"])
-    casualties = {
-        "sensing_loss",
-        "steering_loss",
-        "power_loss",
-        "capsize",
-        "end-exposure power_loss",
-        "end-exposure capsize",
-    }
+    casualties = set(coverage["casualtyCaseNames"])
     refinement = report.get("refinement", [])
-    refined = {r["case"] for r in refinement} == {"clear", "weed patch"} and all(
-        safe(r)
-        and (r["outcome"] == "qualified_completion" or recovered(r))
+    refined = {r["case"] for r in refinement} == set(
+        coverage["refinementCaseNames"]
+    ) and all(
+        _encounter(r, model=model)
         and any(
             base["case"] == r["case"]
             and base["seed"] == r["seed"]
@@ -77,41 +96,50 @@ def assess(report):
             and all(candidate["inputs"]["performance"]["validWinds"])
         ),
         nominalPass=complete
-        and all(safe(r) and r["outcome"] == "qualified_completion" for r in nominal),
-        encountersPass=complete
         and all(
-            safe(r) and (r["outcome"] == "qualified_completion" or recovered(r))
-            for r in encounters
+            _screen(
+                "RecordedNominalSupported",
+                safe(r, model=model),
+                r["outcome"],
+                model=model,
+            )
+            for r in nominal
         ),
+        encountersPass=complete and all(_encounter(r, model=model) for r in encounters),
         recoveryPass=casualties == {r["case"] for r in report["casualties"]}
-        and all(recovered(r) for r in report["casualties"]),
+        and all(recovered(r, model=model) for r in report["casualties"]),
         energyPass=bool(report["recoveryCoverage"]["passed"])
         and all(
-            r["minimum_energy_wh"] > 0 and r["energy_summary"]["recoveryStoredWh"] > 0
+            _screen(
+                "RecordedEnergySupported",
+                r["minimum_energy_wh"],
+                r["energy_summary"]["recoveryStoredWh"],
+                model=model,
+            )
             for r in rows
         ),
         timingPass=refined
-        and bool(timing)
-        and all(
-            math.isclose(
-                t["appliedSeconds"] - t["selectedSeconds"],
-                p["commandLatencySeconds"],
-                abs_tol=1e-7,
-            )
-            and math.isclose(
-                t["maneuverCompleteSeconds"] - t["appliedSeconds"],
-                p["maneuverSeconds"] if t["turn"] else 0.0,
-                abs_tol=1e-7,
-            )
-            for t in timing
+        and _screen(
+            "RecordedTimingsSupported",
+            [t["selectedSeconds"] for t in timing],
+            [t["appliedSeconds"] for t in timing],
+            [t["maneuverCompleteSeconds"] for t in timing],
+            [t["turn"] for t in timing],
+            p["commandLatencySeconds"],
+            p["maneuverSeconds"],
+            model=model,
         ),
         assumptionsRecorded=bool(
             report["assumptions"] and report["physicalEvidenceNeeds"]
         ),
     )
-    verdict = load_model().verify_requirement(
-        "BlueDog::Analyses::IntegratedCandidate::VirtualClosure", named_arguments=facts
+    verdict = model.verify_requirement(
+        "BlueDogAnalysisIntegratedCandidate::VirtualClosure", named_arguments=facts
     )
+    if load_model().hash != model.hash:
+        raise ValueError(
+            "Model sources changed while assessing recorded integration facts"
+        )
     return dict(
         facts=facts,
         virtualClosure=bool(verdict.holds),

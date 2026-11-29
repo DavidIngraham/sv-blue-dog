@@ -1,0 +1,33 @@
+{
+  "date": "2026-11-28",
+  "status": "editing complete; unvalidated",
+  "testsRun": false,
+  "collectionRun": false,
+  "preparationRun": false,
+  "nativeExecutionRun": false,
+  "publicationBuildRun": false,
+  "sourceInspectionOnly": true,
+  "pythonSourceDefinitions": {
+    "tooling": 402,
+    "model": 14
+  },
+  "originalRootTestModules": 85,
+  "originalRootTestDefinitions": 393,
+  "currentTestsTreeDefinitions": 362,
+  "nativeBefore": 1141,
+  "nativeDispositions": {
+    "deleted": 932,
+    "input_fixture": 79,
+    "model": 18,
+    "tooling": 112
+  },
+  "emptyNativeFilesRemoved": 59,
+  "reviewedNativeSourceLinesBefore": 14331,
+  "reviewedNativeSourceLinesAfter": 2136,
+  "reviewedNativeSourceLineReduction": 12195,
+  "countLimit": "Static source definitions and prior native inventory; not collected pytest instances. LOC covers native sources with retained pre-edit snapshots.",
+  "validation": {
+    "report": "validation.json",
+    "status": "796 passed; 2 explicit Windows capability skips; no unresolved failures"
+  }
+}

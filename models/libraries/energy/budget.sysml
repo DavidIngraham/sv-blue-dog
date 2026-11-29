@@ -2,6 +2,17 @@ package MarineEnergy {
     private import ScalarValues::*;
     private import ISQ::*;
     private import SI::*;
+    calc def PhotovoltaicBusPowerW {
+        doc /* Panel area in square metres and irradiance in W/m2. Resource factor
+         * describes the selected illuminated condition; timeline weather/shading
+         * multiplies it separately. Zero installed area produces zero harvest. */
+        in areaM2 : Real;
+        in irradianceWm2 : Real;
+        in panelEfficiency : Real;
+        in conversionEfficiency : Real;
+        in resourceFactor : Real;
+        return : Real = areaM2*irradianceWm2*panelEfficiency*conversionEfficiency*resourceFactor;
+    }
     part def ElectricalLoad {
         attribute label : String;
         attribute activePower : PowerValue;
@@ -13,15 +24,15 @@ package MarineEnergy {
             (idlePower + (activePower - idlePower) * activeFraction) * uncertaintyFactor / conversionEfficiency;
         attribute peakPower : PowerValue = activePower * uncertaintyFactor / conversionEfficiency;
         attribute valid : Boolean = activePower >= idlePower and idlePower >= 0 [W] and
-            activeFraction >= 0 and activeFraction <= 1 and
-            conversionEfficiency > 0 and conversionEfficiency <= 1 and uncertaintyFactor >= 1;
+        activeFraction >= 0 and activeFraction <= 1 and
+        conversionEfficiency > 0 and conversionEfficiency <= 1 and uncertaintyFactor >= 1;
     }
     part def LoadBudget {
         part loads : ElectricalLoad [1..*] ordered;
         attribute averagePower : PowerValue = NumericalFunctions::sum(loads.averagePower);
         attribute peakPower : PowerValue = NumericalFunctions::sum(loads.peakPower);
         attribute valid : Boolean = SequenceFunctions::size(loads) > 0 and
-            loads->ControlFunctions::forAll { in load : ElectricalLoad; load.valid };
+        loads->ControlFunctions::forAll { in load : ElectricalLoad; load.valid };
     }
     part def Battery {
         attribute nominalEnergy : EnergyValue;
@@ -33,9 +44,9 @@ package MarineEnergy {
         attribute selfDischargePower : PowerValue;
         attribute maxDischargePower : PowerValue;
         attribute valid : Boolean = nominalEnergy > 0 [J] and usableFraction > 0 and usableFraction <= 1 and
-            chargeEfficiency > 0 and chargeEfficiency <= 1 and
-            dischargeEfficiency > 0 and dischargeEfficiency <= 1 and
-            maxChargePower >= 0 [W] and maxDischargePower > 0 [W] and selfDischargePower >= 0 [W];
+        chargeEfficiency > 0 and chargeEfficiency <= 1 and
+        dischargeEfficiency > 0 and dischargeEfficiency <= 1 and
+        maxChargePower >= 0 [W] and maxDischargePower > 0 [W] and selfDischargePower >= 0 [W];
     }
     part def Interval {
         ref part budget : LoadBudget;
@@ -43,18 +54,16 @@ package MarineEnergy {
         attribute harvestEnabled : Boolean;
         attribute rawHarvestPower : PowerValue;
         attribute harvestEfficiency : Real;
-        attribute busHarvestPower : PowerValue = if harvestEnabled ? rawHarvestPower * harvestEfficiency else 0 [W];
-        attribute netBusPower : PowerValue = busHarvestPower - budget.averagePower;
+        attribute busHarvestPower : PowerValue = HarvestPower(harvestEnabled,rawHarvestPower,harvestEfficiency);
+        attribute netBusPower : PowerValue = NetBusPower(busHarvestPower,budget.averagePower);
         attribute valid : Boolean = duration > 0 [s] and rawHarvestPower >= 0 [W] and
-            harvestEfficiency > 0 and harvestEfficiency <= 1 and budget.valid;
+        harvestEfficiency > 0 and harvestEfficiency <= 1 and budget.valid;
     }
     calc def StorageRate {
         in interval : Interval;
         in battery : Battery;
         return rate : PowerValue;
-        if interval.netBusPower >= 0 [W] ?
-            NumericalFunctions::min(interval.netBusPower * battery.chargeEfficiency / (1 [W]), battery.maxChargePower / (1 [W])) * 1 [W] - battery.selfDischargePower
-        else interval.netBusPower / battery.dischargeEfficiency - battery.selfDischargePower
+        StoragePowerRate(interval.netBusPower,battery.chargeEfficiency,battery.dischargeEfficiency,battery.maxChargePower,battery.selfDischargePower)
     }
     analysis def BudgetRollup {
         subject budget : LoadBudget;
@@ -64,5 +73,25 @@ package MarineEnergy {
         out attribute peakContributions : PowerValue [*] ordered nonunique = budget.loads.peakPower;
         out attribute coincidentPeak : PowerValue = budget.peakPower;
         return averageDemand : PowerValue = budget.averagePower;
+    }
+    calc def HarvestPower {
+        in enabled : Boolean;
+        in rawPower : PowerValue;
+        in efficiency : Real;
+        return : PowerValue = if enabled ? rawPower * efficiency else 0 [W];
+    }
+    calc def NetBusPower {
+        in harvestPower : PowerValue;
+        in loadPower : PowerValue;
+        return : PowerValue = harvestPower - loadPower;
+    }
+    calc def StoragePowerRate {
+        doc /* Single storage-rate equation for typed budget intervals and live scalar observations; positive net bus power charges subject to the declared cap, negative power incurs discharge loss, and self-discharge applies in both branches.*/
+        in netBusPower : PowerValue;
+        in chargeEfficiency : Real;
+        in dischargeEfficiency : Real;
+        in maxChargePower : PowerValue;
+        in selfDischargePower : PowerValue;
+        return : PowerValue = if netBusPower >= 0 [W] ? NumericalFunctions::min(netBusPower * chargeEfficiency / (1 [W]), maxChargePower / (1 [W])) * 1 [W] - selfDischargePower else netBusPower / dischargeEfficiency - selfDischargePower;
     }
 }

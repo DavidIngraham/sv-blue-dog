@@ -1,0 +1,5671 @@
+{
+  "date": "2026-11-27",
+  "modules": 89,
+  "testFunctions": 636,
+  "sourceLines": 8654,
+  "families": {
+    "Reusable packages and example": 5,
+    "Navigation rule experiment": 1,
+    "Evidence and configuration": 9,
+    "Publication and semantic inventories": 10,
+    "Native semantic audits": 9,
+    "CLI and value decoding": 10,
+    "Runtime and integration contracts": 14,
+    "Behavior and requirement scenarios": 17,
+    "Numerical methods and independent checks": 14
+  },
+  "files": [
+    {
+      "path": "examples/thermal/tests/test_thermal.py",
+      "family": "Reusable packages and example",
+      "lines": 34,
+      "testFunctions": 4,
+      "findings": "",
+      "sha256": "ff6e9f025d4474f57ae0362aa3336e7982f494b3c012ce02241f56e03bb84f1a",
+      "functions": [
+        {
+          "name": "test_model_default_and_explicit_override",
+          "line": 16
+        },
+        {
+          "name": "test_shared_resistance_and_per_case_current",
+          "line": 21
+        },
+        {
+          "name": "test_invalid_inputs_are_rejected",
+          "line": 27
+        },
+        {
+          "name": "test_model_physical_check_applies_to_overrides",
+          "line": 32
+        }
+      ],
+      "calls": {
+        "Path": 1,
+        "Project": 1,
+        "Project(Path(__file__).parents[1] / 'pyproject.toml').prepare": 1,
+        "float": 1,
+        "heat": 4,
+        "heat.batch": 1,
+        "importlib.import_module": 1,
+        "np.testing.assert_array_equal": 1,
+        "pytest.fixture": 1,
+        "pytest.raises": 2
+      }
+    },
+    {
+      "path": "experiments/inland-navigation/test_navigation.py",
+      "family": "Navigation rule experiment",
+      "lines": 132,
+      "testFunctions": 14,
+      "findings": "",
+      "sha256": "7e49b33ad66e66a58e02bf35d01dca1119aeec67da26e0192caf9ab91c5711bb",
+      "functions": [
+        {
+          "name": "test_rule_scenario",
+          "line": 13
+        },
+        {
+          "name": "test_missing_input_is_not_defaulted",
+          "line": 16
+        },
+        {
+          "name": "test_native_interface_matches_transport_schema",
+          "line": 21
+        },
+        {
+          "name": "test_reusable_rule_sources_are_loaded_once",
+          "line": 24
+        },
+        {
+          "name": "test_extended_rule_scenario",
+          "line": 34
+        },
+        {
+          "name": "test_extended_interface_and_missing_input",
+          "line": 38
+        },
+        {
+          "name": "test_composed_native_assessment_rejects_independent_channel_failure",
+          "line": 55
+        },
+        {
+          "name": "test_native_required_input_is_not_defaulted",
+          "line": 70
+        },
+        {
+          "name": "test_composition_cannot_override_inconsistent_visibility",
+          "line": 81
+        },
+        {
+          "name": "test_composition_rejects_risk_discarded_after_steady_bearing",
+          "line": 89
+        },
+        {
+          "name": "test_assurance_cannot_override_native_failed_domain",
+          "line": 99
+        },
+        {
+          "name": "test_composition_rejects_disconnected_passage_exchange",
+          "line": 107
+        },
+        {
+          "name": "test_composition_requires_evidence_for_core_agreement",
+          "line": 116
+        },
+        {
+          "name": "test_motor_sailing_requires_powered_signal_mode",
+          "line": 123
+        }
+      ],
+      "calls": {
+        "(experiment.HERE / 'cases.json').read_text": 1,
+        "(experiment.HERE / 'extended-cases.json').read_text": 1,
+        "(experiment.HERE / 'navigation.sysml').exists": 1,
+        "EnumLiteral": 1,
+        "composed_frames": 7,
+        "dict": 13,
+        "experiment.assess": 2,
+        "experiment.compose_candidate": 9,
+        "experiment.execute_case": 2,
+        "experiment.input_types": 3,
+        "experiment.load": 1,
+        "frames['InlandExtended::ChannelsAndTSS'].update": 1,
+        "frames['InlandExtended::General'].update": 1,
+        "frames['InlandExtended::LightsAndShapes'].update": 1,
+        "frames['InlandExtended::RestrictedVisibility'].update": 1,
+        "frames['InlandExtended::Signals'].update": 1,
+        "frames['InlandNavigationExperiment::Assess'].update": 1,
+        "inputs.items": 1,
+        "inputs.pop": 1,
+        "iter": 1,
+        "json.loads": 2,
+        "model.run_analysis": 1,
+        "model_files": 1,
+        "next": 1,
+        "pytest.fixture": 1,
+        "pytest.mark.parametrize": 3,
+        "pytest.raises": 4,
+        "s['analysis'].endswith": 1,
+        "set": 6
+      }
+    },
+    {
+      "path": "packages/opensysml-python-extensions/tests/test_dataclasses.py",
+      "family": "Reusable packages and example",
+      "lines": 168,
+      "testFunctions": 9,
+      "findings": "",
+      "sha256": "487f0df3ad6a64ad742e7cfb6d4b6c6d183b5cb41c876944c5177b91fc19268e",
+      "functions": [
+        {
+          "name": "test_frozen_independent_round_trip_and_validation",
+          "line": 52
+        },
+        {
+          "name": "test_optional_and_collection_are_detached_and_enforce_cardinality",
+          "line": 75
+        },
+        {
+          "name": "test_inheritance_redefinition_and_evaluated_instance",
+          "line": 89
+        },
+        {
+          "name": "test_unsupported_types_are_explicit",
+          "line": 103
+        },
+        {
+          "name": "test_collisions_cycles_and_missing_bases_are_explicit",
+          "line": 108
+        },
+        {
+          "name": "test_deterministic_and_standard_library_only",
+          "line": 116
+        },
+        {
+          "name": "test_declaration_order_and_numeric_protocols",
+          "line": 122
+        },
+        {
+          "name": "test_live_declaration_order_defaults_and_multifile_inheritance",
+          "line": 130
+        },
+        {
+          "name": "test_live_cli_generation_check_and_snapshot",
+          "line": 149
+        }
+      ],
+      "calls": {
+        "Connection": 2,
+        "Definition": 1,
+        "FakeInstance": 3,
+        "Feature": 1,
+        "Fraction": 1,
+        "Multiplicity": 2,
+        "Path": 1,
+        "Specialization": 2,
+        "SymbolFacts": 2,
+        "TypeFacts": 4,
+        "cls": 6,
+        "cls.from_mapping": 3,
+        "compile": 3,
+        "connection.load": 1,
+        "connection.parse_sources": 1,
+        "dataclasses.fields": 3,
+        "dataclasses.is_dataclass": 1,
+        "dataclasses.replace": 1,
+        "definition": 10,
+        "exec": 3,
+        "feature": 2,
+        "float": 1,
+        "fqn.split": 1,
+        "generate_source": 1,
+        "load": 4,
+        "m.Base.from_instance": 1,
+        "m.Child.from_instance": 2,
+        "main": 3,
+        "model.instantiate": 2,
+        "module.Child": 1,
+        "module.Child.from_instance": 1,
+        "module.Design.from_instance": 1,
+        "monkeypatch.setenv": 1,
+        "os.environ.get": 1,
+        "output.read_text": 2,
+        "output.write_text": 1,
+        "path.with_name": 1,
+        "pytest.mark.parametrize": 1,
+        "pytest.raises": 12,
+        "pytest.skip": 1,
+        "render_dataclasses": 7,
+        "samples.append": 1,
+        "scalar": 12,
+        "source.write_text": 1,
+        "str": 5,
+        "super": 1,
+        "super().__init__": 1,
+        "tuple": 2,
+        "type": 2,
+        "types.ModuleType": 3,
+        "value.to_mapping": 3
+      }
+    },
+    {
+      "path": "packages/sysml-python/tests/test_discovery.py",
+      "family": "Reusable packages and example",
+      "lines": 73,
+      "testFunctions": 4,
+      "findings": "",
+      "sha256": "3a3c7457130ae32b6cedbe7e39fb57d3bb8d34bd5238666d36997e984697995e",
+      "functions": [
+        {
+          "name": "test_native_discovery_keeps_declaration_and_return_order_without_export",
+          "line": 29
+        },
+        {
+          "name": "test_native_discovery_refuses_unsupported_interfaces",
+          "line": 48
+        },
+        {
+          "name": "test_missing_definition_is_an_explicit_schema_error",
+          "line": 55
+        },
+        {
+          "name": "test_analysis_defaults_use_typed_values_without_cli_text",
+          "line": 60
+        }
+      ],
+      "calls": {
+        "AssertionError": 2,
+        "OpenSysML": 1,
+        "backend.analysis_values": 1,
+        "backend.describe": 3,
+        "backend.record": 1,
+        "backend.sources[0].write_text": 1,
+        "monkeypatch.setattr": 2,
+        "os.environ.get": 1,
+        "pytest.mark.parametrize": 1,
+        "pytest.raises": 2,
+        "pytest.skip": 1,
+        "source.read_text": 1,
+        "source.read_text().replace": 1,
+        "source.write_text": 2
+      }
+    },
+    {
+      "path": "packages/sysml-python/tests/test_native.py",
+      "family": "Reusable packages and example",
+      "lines": 171,
+      "testFunctions": 11,
+      "findings": "",
+      "sha256": "570cb9c676c3b529c5e7ee7b4cef73f0119517b774ba2be39d3c52a99d582df7",
+      "functions": [
+        {
+          "name": "test_batch_copy_strides_chunks_and_scalar_equivalence",
+          "line": 29
+        },
+        {
+          "name": "test_batch_error_index_and_recovery",
+          "line": 43
+        },
+        {
+          "name": "test_empty_and_invalid_batches",
+          "line": 54
+        },
+        {
+          "name": "test_instances_share_lock_and_copy_outputs",
+          "line": 65
+        },
+        {
+          "name": "test_output_abi_mismatch_is_checked",
+          "line": 78
+        },
+        {
+          "name": "test_nonfinite_output_is_never_accepted",
+          "line": 86
+        },
+        {
+          "name": "test_source_change_invalidates_compiled_cache",
+          "line": 95
+        },
+        {
+          "name": "test_group_build_cache_and_isolated_state",
+          "line": 106
+        },
+        {
+          "name": "test_meson_diagnostic_includes_compiler_error",
+          "line": 136
+        },
+        {
+          "name": "test_conflicting_source_names_rejected",
+          "line": 145
+        },
+        {
+          "name": "test_concurrent_processes_publish_one_snapshot",
+          "line": 155
+        }
+      ],
+      "calls": {
+        "(a / 'same.c').write_text": 1,
+        "(b / 'same.c').write_text": 1,
+        "(tmp_path / '.native').glob": 3,
+        "AssertionError": 1,
+        "KernelSpec": 4,
+        "NativeKernel": 5,
+        "ThreadPoolExecutor": 2,
+        "a.mkdir": 1,
+        "b.mkdir": 1,
+        "build_libraries": 2,
+        "enumerate": 1,
+        "kernel.evaluate": 4,
+        "kernel.evaluate_batch": 8,
+        "kernel.spec.source.read_bytes": 1,
+        "kernels[sources[0]].evaluate": 1,
+        "kernels[sources[1]].evaluate": 1,
+        "len": 3,
+        "list": 5,
+        "monkeypatch.setattr": 1,
+        "np.arange": 2,
+        "np.arange(42.0).reshape": 1,
+        "np.array": 2,
+        "np.isnan": 2,
+        "np.isnan(result.values[0]).all": 1,
+        "np.isnan(result.values[1]).all": 1,
+        "np.testing.assert_array_equal": 9,
+        "pool.map": 2,
+        "prepare_kernels": 2,
+        "pytest.fixture": 1,
+        "pytest.raises": 7,
+        "range": 3,
+        "source.read_text": 1,
+        "source.read_text(encoding='utf-8').replace": 1,
+        "source.write_bytes": 1,
+        "source.write_text": 5,
+        "sources.append": 1,
+        "str": 1,
+        "subprocess.check_output": 1,
+        "subprocess.check_output([sys.executable, '-c', script, str(source)], text=True).strip": 1,
+        "target.evaluate_batch": 1,
+        "tmp_path_factory.mktemp": 1,
+        "updated.evaluate": 1,
+        "wrong.evaluate": 1,
+        "wrong.evaluate_batch": 1,
+        "zip": 1
+      }
+    },
+    {
+      "path": "packages/sysml-python/tests/test_project.py",
+      "family": "Reusable packages and example",
+      "lines": 373,
+      "testFunctions": 20,
+      "findings": "",
+      "sha256": "e14b13312731e010f7e353ec4fe7333f4935a4dd8145c123a5d05923fd36e818",
+      "functions": [
+        {
+          "name": "test_typed_scalar_batch_and_no_implicit_broadcast",
+          "line": 35
+        },
+        {
+          "name": "test_stale_source_rejected_and_reprepare_reloads",
+          "line": 45
+        },
+        {
+          "name": "test_model_default_is_bound_before_native_execution",
+          "line": 55
+        },
+        {
+          "name": "test_source_hash_cache_detects_same_size_rewrite",
+          "line": 69
+        },
+        {
+          "name": "test_independent_records_checks_and_batches",
+          "line": 89
+        },
+        {
+          "name": "test_single_named_vector_return_and_array_copy",
+          "line": 143
+        },
+        {
+          "name": "test_execution_session_checks_before_use_and_after_nested_work",
+          "line": 160
+        },
+        {
+          "name": "test_execution_session_decorator_and_exception_cleanup",
+          "line": 177
+        },
+        {
+          "name": "test_prepared_project_is_relocatable",
+          "line": 193
+        },
+        {
+          "name": "test_configuration_and_source_discovery_are_checked",
+          "line": 207
+        },
+        {
+          "name": "test_execution_report_records_actual_build_and_failed_session",
+          "line": 223
+        },
+        {
+          "name": "test_generated_batch_signature_is_statically_named",
+          "line": 252
+        },
+        {
+          "name": "test_unsupported_record_schemas_fail_explicitly",
+          "line": 271
+        },
+        {
+          "name": "test_snapshot_field_can_use_mapping_method_name",
+          "line": 280
+        },
+        {
+          "name": "test_source_aliases_preserve_resolved_discovery_semantics",
+          "line": 297
+        },
+        {
+          "name": "test_real_scalar_with_compiler_numeric_union",
+          "line": 307
+        },
+        {
+          "name": "test_existing_user_package_is_not_overwritten",
+          "line": 320
+        },
+        {
+          "name": "test_constant_calculation_without_inputs",
+          "line": 329
+        },
+        {
+          "name": "test_record_defaults_preserve_model_order_and_named_overrides",
+          "line": 342
+        },
+        {
+          "name": "test_extension_source_change_invalidates_prepared_contract",
+          "line": 361
+        }
+      ],
+      "calls": {
+        "(tmp_path / 'plate.sysml').write_text": 1,
+        "Project": 2,
+        "Project(config, executable=executable).prepare": 1,
+        "RuntimeError": 1,
+        "alias.symlink_to": 1,
+        "as_array": 1,
+        "calculate": 2,
+        "calls.append": 1,
+        "config.write_text": 2,
+        "detached['sourceHashes'].clear": 1,
+        "execution.checked_digest": 3,
+        "execution.runtime_files": 1,
+        "execution_session": 8,
+        "extra.write_text": 1,
+        "failed.to_mapping": 1,
+        "fields": 1,
+        "files[key].read_bytes": 1,
+        "first.to_mapping": 1,
+        "float": 1,
+        "get_type_hints": 1,
+        "importlib.util.module_from_spec": 9,
+        "importlib.util.spec_from_file_location": 9,
+        "isinstance": 1,
+        "len": 3,
+        "module.Dimensions": 9,
+        "module.Dimensions(width=np.float32(2), height=np.int64(3)).to_mapping": 1,
+        "module.area": 3,
+        "module.area.batch": 2,
+        "module.area.prepare_inputs": 1,
+        "module.heat": 34,
+        "module.heat.batch": 7,
+        "module.heat.provenance": 5,
+        "monkeypatch.setattr": 2,
+        "np.float32": 1,
+        "np.int64": 1,
+        "np.testing.assert_array_equal": 8,
+        "original": 1,
+        "os.environ.get": 2,
+        "os.utime": 1,
+        "output.read_text": 1,
+        "output.write_text": 1,
+        "project.path.read_text": 4,
+        "project.path.write_text": 4,
+        "project.prepare": 13,
+        "pytest.mark.parametrize": 2,
+        "pytest.raises": 18,
+        "pytest.skip": 2,
+        "record.to_mapping": 1,
+        "replace": 2,
+        "replacement.read_text": 1,
+        "replacement.write_bytes": 1,
+        "replacement.write_text": 1,
+        "report.to_mapping": 1,
+        "result.as_array": 1,
+        "set": 4,
+        "shutil.copytree": 1,
+        "source.read_text": 8,
+        "source.read_text().replace": 5,
+        "source.stat": 1,
+        "source.with_name": 2,
+        "source.write_text": 15,
+        "spec.loader.exec_module": 9,
+        "type": 1
+      }
+    },
+    {
+      "path": "tests/test_acoustic_equipment.py",
+      "family": "Evidence and configuration",
+      "lines": 26,
+      "testFunctions": 2,
+      "findings": "",
+      "sha256": "e2c776181b4d73d2529cdd1c2858040e5fcf6751f9d4d946f9c7089e4404dc6c",
+      "functions": [
+        {
+          "name": "test_recorder_allowance_includes_nominal_phantom_supply_once_and_keeps_partial_budget",
+          "line": 6
+        },
+        {
+          "name": "test_catalogue_specs_never_supply_observation_or_recovery_acceptance",
+          "line": 20
+        }
+      ],
+      "calls": {
+        "getattr": 1,
+        "load_model": 2,
+        "load_model().instantiate": 1,
+        "load_model().run_analysis": 1,
+        "numerical_value": 1,
+        "pytest.approx": 7,
+        "pytest.mark.parametrize": 1
+      }
+    },
+    {
+      "path": "tests/test_aerodynamic_figures.py",
+      "family": "Publication and semantic inventories",
+      "lines": 17,
+      "testFunctions": 1,
+      "findings": "",
+      "sha256": "e19683711177c53a1a4217d18d1c1fee05725929be19562dbb5b7166b493af96",
+      "functions": [
+        {
+          "name": "test_gallery_assets_and_sample_provenance",
+          "line": 8
+        }
+      ],
+      "calls": {
+        "(ROOT / 'docs/sail-trade.md').read_text": 1,
+        "(out / 'provenance.json').read_text": 1,
+        "(out / name).stat": 1,
+        "all": 1,
+        "json.loads": 1,
+        "len": 1,
+        "re.findall": 1,
+        "render": 1
+      }
+    },
+    {
+      "path": "tests/test_analysis_credibility.py",
+      "family": "Native semantic audits",
+      "lines": 137,
+      "testFunctions": 13,
+      "findings": "",
+      "sha256": "b1425a3a10889e9d006bdea2ec327f71cfb3d68a1b273840f0de68933b1e77ca",
+      "functions": [
+        {
+          "name": "test_both_access_paths_check_both_fingerprints",
+          "line": 26
+        },
+        {
+          "name": "test_no_fingerprints_is_not_a_current_result",
+          "line": 32
+        },
+        {
+          "name": "test_missing_current_record_never_implicitly_uses_archive",
+          "line": 37
+        },
+        {
+          "name": "test_explicit_historical_roles_use_manifest_checked_reader",
+          "line": 44
+        },
+        {
+          "name": "test_role_cannot_disguise_current_results_or_wrong_kind",
+          "line": 52
+        },
+        {
+          "name": "test_current_valid_record_and_path_agree",
+          "line": 56
+        },
+        {
+          "name": "test_native_use_inventory_covers_definitions_and_configured_usages",
+          "line": 62
+        },
+        {
+          "name": "test_native_inventory_detects_missing_scope_or_use",
+          "line": 72
+        },
+        {
+          "name": "test_new_nested_typed_analysis_is_registered_without_a_package_list_edit",
+          "line": 84
+        },
+        {
+          "name": "test_each_proposed_use_precondition_is_required",
+          "line": 113
+        },
+        {
+          "name": "test_review_preconditions_dont_require_a_passing_design_result",
+          "line": 118
+        },
+        {
+          "name": "test_registered_reference_role_preserves_unchanged_geometry_consumers",
+          "line": 123
+        },
+        {
+          "name": "test_use_limitations_are_published_as_native_content",
+          "line": 132
+        }
+      ],
+      "calls": {
+        "(rendered_site / 'imports/docs/simulation-studies.md').read_text": 1,
+        "(root / name).write_text": 1,
+        "(tmp_path / name).write_text": 1,
+        "(work / 'result.json').write_text": 2,
+        "accessor": 1,
+        "any": 1,
+        "assert_model_diagnostics": 2,
+        "calls.append": 2,
+        "delete_symbols": 1,
+        "edit_sources": 1,
+        "editor.add_member": 4,
+        "editor.add_metadata": 1,
+        "iter": 1,
+        "json.dumps": 1,
+        "len": 1,
+        "load_model": 3,
+        "load_model().calc": 3,
+        "model_files": 2,
+        "monkeypatch.setattr": 5,
+        "native_credibility_audit": 3,
+        "next": 1,
+        "p.read_text": 2,
+        "pytest.fail": 1,
+        "pytest.mark.parametrize": 6,
+        "pytest.raises": 7,
+        "records.digest": 2,
+        "records.input_path": 2,
+        "records.input_record": 7,
+        "set": 1,
+        "set_values": 1,
+        "sources.append": 2,
+        "str": 4,
+        "work.mkdir": 1
+      }
+    },
+    {
+      "path": "tests/test_appendage_credibility.py",
+      "family": "CLI and value decoding",
+      "lines": 33,
+      "testFunctions": 2,
+      "findings": "",
+      "sha256": "f1a8d184915460772007d7471e2d3535936dbee826ae790c152a6db59f21aef9",
+      "functions": [
+        {
+          "name": "test_native_geometry_boundaries_and_independent_oracle",
+          "line": 7
+        },
+        {
+          "name": "test_rudder_torque_arm_matches_modeled_stock",
+          "line": 30
+        }
+      ],
+      "calls": {
+        "''.join": 1,
+        "','.join": 1,
+        "d.copy": 1,
+        "enumerate": 1,
+        "expressions.append": 1,
+        "json.loads": 2,
+        "map": 1,
+        "native": 2,
+        "native_value": 2,
+        "path.write_text": 1,
+        "pytest.approx": 2,
+        "range": 1
+      }
+    },
+    {
+      "path": "tests/test_architecture_quality.py",
+      "family": "Native semantic audits",
+      "lines": 84,
+      "testFunctions": 8,
+      "findings": "",
+      "sha256": "8ce37143f2ea76297b45d141aea12be417af3f8282a8fbfb353b242730509d6f",
+      "functions": [
+        {
+          "name": "test_scenarios_responsibilities_and_exchanges_have_native_correspondences",
+          "line": 21
+        },
+        {
+          "name": "test_missing_recovery_scenario_owner_is_detected",
+          "line": 32
+        },
+        {
+          "name": "test_missing_propulsion_responsibility_allocation_is_detected",
+          "line": 39
+        },
+        {
+          "name": "test_missing_recovery_command_mapping_is_detected",
+          "line": 44
+        },
+        {
+          "name": "test_archived_design_cannot_become_the_candidate_mapping_subject",
+          "line": 49
+        },
+        {
+          "name": "test_operator_cannot_replace_candidate_propulsion_allocation",
+          "line": 59
+        },
+        {
+          "name": "test_scope_is_required_for_shared_implementation_claims",
+          "line": 67
+        },
+        {
+          "name": "test_rendered_architecture_tables_identify_both_sides",
+          "line": 74
+        }
+      ],
+      "calls": {
+        "''.join": 1,
+        "''.join(cell.split()).casefold": 1,
+        "(rendered_site / 'imports/docs/architecture.md').read_text": 1,
+        "altered": 2,
+        "any": 1,
+        "assert_model_diagnostics": 1,
+        "cell.split": 1,
+        "delete_symbols": 2,
+        "e.startswith": 1,
+        "line.split": 1,
+        "line.startswith": 1,
+        "model_files": 1,
+        "native_architecture_audit": 7,
+        "p.read_text": 1,
+        "pytest.fixture": 1,
+        "replace_unique": 1,
+        "set_values": 2,
+        "str": 1,
+        "text.splitlines": 1,
+        "tuple": 1
+      }
+    },
+    {
+      "path": "tests/test_avoidance_failures.py",
+      "family": "Runtime and integration contracts",
+      "lines": 97,
+      "testFunctions": 5,
+      "findings": "",
+      "sha256": "e238c0be04df644a7ae8a3abe4f28da513d9b6788ebf6bceb6178287b61f45ff",
+      "functions": [
+        {
+          "name": "test_encounter_demand_and_complete_response_paths",
+          "line": 43
+        },
+        {
+          "name": "test_open_actions_cannot_be_mistaken_for_accepted_safeguards",
+          "line": 55
+        },
+        {
+          "name": "test_shared_cause_is_one_native_node_with_two_response_connections",
+          "line": 62
+        },
+        {
+          "name": "test_native_tables_resolve_event_references_and_diagrams_preserve_connectors",
+          "line": 71
+        },
+        {
+          "name": "test_unassessed_exposure_does_not_default_to_safe",
+          "line": 93
+        }
+      ],
+      "calls": {
+        "''.join": 2,
+        "'encounterDemand missedDetection lateObservation falseOrSwappedTrack wrongClassification wrongMotionPrediction wrongRuleAssessment noFeasibleCommand unsafeCourtesyChange steeringUnavailable sailControlUnavailable unobservedExecutionError sharedPowerLoss sharedComputeLoss unsafeAbortTransition inadequateRecoveryObservation noSafeRecoveryRoute recoveryTooLate'.split": 1,
+        "cases.run_analysis": 1,
+        "connection": 1,
+        "connection().parse_sources": 1,
+        "dict": 2,
+        "len": 3,
+        "load_model": 2,
+        "load_model().run_analysis": 2,
+        "model_files": 4,
+        "native": 3,
+        "node.name.rsplit": 1,
+        "parts.append": 1,
+        "pytest.fixture": 1,
+        "pytest.mark.parametrize": 2,
+        "pytest.raises": 1,
+        "re.findall": 1,
+        "re.search": 1,
+        "render_images": 1,
+        "render_view": 1,
+        "set": 1,
+        "settings.items": 1,
+        "sources": 1,
+        "stock_model": 1,
+        "str": 1,
+        "str(leaf in active).lower": 1
+      }
+    },
+    {
+      "path": "tests/test_behavior_contracts.py",
+      "family": "Behavior and requirement scenarios",
+      "lines": 139,
+      "testFunctions": 13,
+      "findings": "",
+      "sha256": "0a6582f9ca6a68dc470c2926afe3b64dd78f71f72b43dabee266fd04d887b924",
+      "functions": [
+        {
+          "name": "test_each_sailing_barrier_independently_prevents_actuation",
+          "line": 29
+        },
+        {
+          "name": "test_each_recovery_barrier_independently_inhibits_motor",
+          "line": 35
+        },
+        {
+          "name": "test_recovery_authority_does_not_imply_motor_permission",
+          "line": 40
+        },
+        {
+          "name": "test_restart_never_recovers_qualification_without_a_consistent_record",
+          "line": 53
+        },
+        {
+          "name": "test_restored_observations_cannot_undo_restart_fallback",
+          "line": 62
+        },
+        {
+          "name": "test_valid_restart_and_new_attempt_are_distinct_operations",
+          "line": 73
+        },
+        {
+          "name": "test_unknown_restoration_is_not_coerced_to_valid",
+          "line": 82
+        },
+        {
+          "name": "test_native_expired_context_blocks_otherwise_nominal_sailing",
+          "line": 88
+        },
+        {
+          "name": "test_native_observation_action_reuses_the_interface_predicate",
+          "line": 96
+        },
+        {
+          "name": "test_missing_durability_acknowledgment_cannot_enable_motor",
+          "line": 104
+        },
+        {
+          "name": "test_removing_durability_barrier_changes_the_native_outcome",
+          "line": 109
+        },
+        {
+          "name": "test_native_gate_parameters_are_required",
+          "line": 118
+        },
+        {
+          "name": "test_native_recovery_graph_acknowledges_storage_before_actuation",
+          "line": 127
+        }
+      ],
+      "calls": {
+        "MissionLogic": 4,
+        "MissionLogic().cycle": 1,
+        "MissionLogic().restore_qualification": 1,
+        "RECOVERY.items": 1,
+        "action_outputs": 1,
+        "all": 1,
+        "dict": 10,
+        "execute": 12,
+        "f.get": 2,
+        "itertools.product": 1,
+        "json.loads": 2,
+        "load_model": 1,
+        "logic.cycle": 2,
+        "logic.event": 1,
+        "logic.restore_qualification": 4,
+        "model.eval": 2,
+        "model.execute_action": 1,
+        "model.export_graphs": 2,
+        "model_files": 1,
+        "next": 2,
+        "p.get": 1,
+        "p.read_text": 1,
+        "parse_model": 1,
+        "pytest.fixture": 1,
+        "pytest.mark.parametrize": 4,
+        "pytest.raises": 2,
+        "q": 6,
+        "replace_unique": 1,
+        "scalar_calculation": 1,
+        "str": 1,
+        "sum": 1,
+        "t.count": 1,
+        "tuple": 2
+      }
+    },
+    {
+      "path": "tests/test_candidate_energy_budget.py",
+      "family": "Evidence and configuration",
+      "lines": 36,
+      "testFunctions": 3,
+      "findings": "",
+      "sha256": "e5f51d2ea4ee47e840d36873cfc3a11054126516e980fab4767bebacab047098",
+      "functions": [
+        {
+          "name": "test_candidate_budget_reconciles_with_archived_replay",
+          "line": 7
+        },
+        {
+          "name": "test_candidate_budget_projection_is_reproducible",
+          "line": 20
+        },
+        {
+          "name": "test_candidate_budget_is_the_primary_published_budget",
+          "line": 29
+        }
+      ],
+      "calls": {
+        "(rendered_site / 'imports/docs/energy.md').read_text": 1,
+        "analysis_values": 1,
+        "max": 2,
+        "projection_path": 2,
+        "projection_path().read_bytes": 2,
+        "pytest.approx": 5,
+        "read_projection": 1,
+        "render": 1,
+        "run_record": 1,
+        "text.index": 2
+      }
+    },
+    {
+      "path": "tests/test_challenge_baseline.py",
+      "family": "CLI and value decoding",
+      "lines": 22,
+      "testFunctions": 2,
+      "findings": "",
+      "sha256": "c9225cff1a7577ef3c92c8f061f3065d3435d1c42a87af6d243d2dd8c0e019ee",
+      "functions": [
+        {
+          "name": "test_overall_length",
+          "line": 9
+        },
+        {
+          "name": "test_missing_length_does_not_pass",
+          "line": 17
+        }
+      ],
+      "calls": {
+        "pytest.mark.parametrize": 1,
+        "run_model": 2
+      }
+    },
+    {
+      "path": "tests/test_class_specific_detection.py",
+      "family": "Behavior and requirement scenarios",
+      "lines": 103,
+      "testFunctions": 9,
+      "findings": "",
+      "sha256": "b4387f7dff4137f4b4720a81b8ab0d6a4477f2346974ef575ebf0ba0d738cb32",
+      "functions": [
+        {
+          "name": "test_current_class_summary_keeps_historical_numbers_separate",
+          "line": 28
+        },
+        {
+          "name": "test_supplied_consistent_reviews_have_no_hidden_750_floor",
+          "line": 37
+        },
+        {
+          "name": "test_consequence_cannot_discount_kinematic_distance",
+          "line": 43
+        },
+        {
+          "name": "test_missing_or_inadequate_evidence_cannot_accept",
+          "line": 61
+        },
+        {
+          "name": "test_unclassified_requires_declared_conservative_plausible_class_review",
+          "line": 66
+        },
+        {
+          "name": "test_sensor_timing_alone_cannot_establish_response_reliability",
+          "line": 71
+        },
+        {
+          "name": "test_unreviewed_response_criterion_cannot_publish_reviewed_distance",
+          "line": 83
+        },
+        {
+          "name": "test_reviewed_criteria_can_precede_response_evidence",
+          "line": 91
+        },
+        {
+          "name": "test_wind_sports_require_the_same_supported_allocation_inputs",
+          "line": 100
+        }
+      ],
+      "calls": {
+        "assess": 12,
+        "dict": 1,
+        "inputs.update": 1,
+        "load_model": 1,
+        "model.run_analysis": 3,
+        "numerical_value": 3,
+        "pytest.approx": 2,
+        "pytest.fixture": 1,
+        "pytest.mark.parametrize": 3
+      }
+    },
+    {
+      "path": "tests/test_concept_mission.py",
+      "family": "Numerical methods and independent checks",
+      "lines": 50,
+      "testFunctions": 3,
+      "findings": "",
+      "sha256": "373d5d5e433d5c91c9b9c193452d51d39aed8e67ffb862ffb144337b28c5585e",
+      "functions": [
+        {
+          "name": "test_velocity_envelope_interpolation_and_no_extrapolation",
+          "line": 6
+        },
+        {
+          "name": "test_native_passage_energy_and_packaging_oracle",
+          "line": 15
+        },
+        {
+          "name": "test_candidate_storage_uses_net_bus_power_and_reports_missing_coverage",
+          "line": 36
+        }
+      ],
+      "calls": {
+        "LineString": 2,
+        "Passage": 2,
+        "Performance": 1,
+        "box": 1,
+        "concept": 2,
+        "np.array": 1,
+        "np.array_equal": 1,
+        "np.ones": 3,
+        "np.sqrt": 1,
+        "p.speeds": 5,
+        "pytest.approx": 7,
+        "pytest.skip": 1,
+        "simulate": 1
+      }
+    },
+    {
+      "path": "tests/test_configuration_budgets.py",
+      "family": "Native semantic audits",
+      "lines": 110,
+      "testFunctions": 9,
+      "findings": "F4",
+      "sha256": "72f9cc6c32d05c6418ea27f6e43fa85f04d9971d9b47ac0d2457b01227a13d7c",
+      "functions": [
+        {
+          "name": "test_all_top_level_design_parameter_parts_have_context_and_no_acceptance",
+          "line": 17
+        },
+        {
+          "name": "test_historical_bingen_and_440wh_replay_are_different_subjects",
+          "line": 28
+        },
+        {
+          "name": "test_substitution_double_counting_and_invalid_demand_are_detected",
+          "line": 48
+        },
+        {
+          "name": "test_new_unclassified_top_level_design_is_detected",
+          "line": 53
+        },
+        {
+          "name": "test_new_unclassified_design_in_deep_namespace_is_detected",
+          "line": 58
+        },
+        {
+          "name": "test_missing_installation_identity_cannot_be_reconciled",
+          "line": 65
+        },
+        {
+          "name": "test_empty_peak_is_not_zero_or_ready_even_with_synthetic_review_flags",
+          "line": 76
+        },
+        {
+          "name": "test_changed_bank_owner_updates_only_its_own_accounts",
+          "line": 93
+        },
+        {
+          "name": "test_rendered_configuration_budget_scopes_preserve_unknowns",
+          "line": 106
+        }
+      ],
+      "calls": {
+        "' '.join": 1,
+        "(rendered_site / 'imports/docs/architecture.md').read_text": 1,
+        "(rendered_site / 'imports/docs/energy.md').read_text": 1,
+        "after.eval": 1,
+        "all": 1,
+        "any": 1,
+        "assert_model_diagnostics": 1,
+        "before.eval": 1,
+        "dict": 2,
+        "len": 3,
+        "load_model": 3,
+        "load_model().eval": 2,
+        "m.eval": 5,
+        "model_files": 1,
+        "native_configuration_audit": 5,
+        "p.read_text": 1,
+        "parse_model": 3,
+        "pytest.fixture": 2,
+        "pytest.mark.parametrize": 3,
+        "r['element']['id'].rsplit": 1,
+        "set_values": 3,
+        "str": 4,
+        "tuple": 1,
+        "values.items": 1,
+        "values.pop": 1
+      }
+    },
+    {
+      "path": "tests/test_continuation.py",
+      "family": "Numerical methods and independent checks",
+      "lines": 124,
+      "testFunctions": 8,
+      "findings": "",
+      "sha256": "960f6917aee1eb6c84b67286f44dcf964632f91b4c5dc7dce09a6146214a6ea0",
+      "functions": [
+        {
+          "name": "test_length_is_fixed_while_other_variable_finds_equilibrium",
+          "line": 29
+        },
+        {
+          "name": "test_incompatible_capacity_is_not_reported_as_feasible",
+          "line": 37
+        },
+        {
+          "name": "test_length_outside_model_bounds_rejected",
+          "line": 44
+        },
+        {
+          "name": "test_archived_campaign_and_model_projection_agree",
+          "line": 49
+        },
+        {
+          "name": "test_retained_target_is_rejected_by_current_geometry_policy",
+          "line": 62
+        },
+        {
+          "name": "test_restored_baseline_retains_its_geometry_screen_evidence",
+          "line": 77
+        },
+        {
+          "name": "test_finite_passage_projection_preserves_interrupted_status_and_lineage",
+          "line": 94
+        },
+        {
+          "name": "test_larger_archived_baseline_is_ineligible_under_current_challenge",
+          "line": 109
+        }
+      ],
+      "calls": {
+        "Problem": 3,
+        "SimpleNamespace": 1,
+        "Toy": 3,
+        "abs": 1,
+        "all": 2,
+        "compatible_stages": 1,
+        "model_source": 2,
+        "np.array": 11,
+        "np.isfinite": 1,
+        "np.minimum": 1,
+        "np.ones": 1,
+        "np.zeros": 1,
+        "p.evaluate": 3,
+        "p.feasible": 2,
+        "pytest.approx": 5,
+        "pytest.raises": 1,
+        "pytest.skip": 3,
+        "read_projection": 2,
+        "run_record": 5,
+        "self.evaluate": 2,
+        "solve_stage": 3,
+        "verify_run_sources": 3
+      }
+    },
+    {
+      "path": "tests/test_coupled_evidence.py",
+      "family": "Evidence and configuration",
+      "lines": 89,
+      "testFunctions": 5,
+      "findings": "",
+      "sha256": "6176fe8e0189a753213f62ec382732d20cda2849956030fdc61f261bc028757b",
+      "functions": [
+        {
+          "name": "test_coupled_search_preserves_balance_and_explicit_nonqualification",
+          "line": 7
+        },
+        {
+          "name": "test_all_declared_sensitivities_are_recorded",
+          "line": 18
+        },
+        {
+          "name": "test_water_ingress_sensitivity_covers_both_media_and_locked_rig_positions",
+          "line": 45
+        },
+        {
+          "name": "test_missing_pitch_samples_have_full_range_diagnostic",
+          "line": 60
+        },
+        {
+          "name": "test_replay_enforces_energy_before_using_a_diagnostic",
+          "line": 73
+        }
+      ],
+      "calls": {
+        "abs": 6,
+        "all": 1,
+        "baseline_record": 5,
+        "c['structure'].values": 1,
+        "calls.append": 2,
+        "calls.clear": 1,
+        "isinstance": 1,
+        "len": 7,
+        "min": 5,
+        "monkeypatch.setattr": 2,
+        "replay.operating_case": 2,
+        "sum": 1
+      }
+    },
+    {
+      "path": "tests/test_coupled_operation.py",
+      "family": "Numerical methods and independent checks",
+      "lines": 275,
+      "testFunctions": 19,
+      "findings": "",
+      "sha256": "9e01a9c4c152915e22843bfeef69987ba7daf356000a603782d509be9592143e",
+      "functions": [
+        {
+          "name": "test_wetted_surface_excludes_waterplane_cap",
+          "line": 12
+        },
+        {
+          "name": "test_ballast_volume_and_nonoverlap",
+          "line": 21
+        },
+        {
+          "name": "test_compiled_operation_matches_interpreter",
+          "line": 39
+        },
+        {
+          "name": "test_direct_aerodynamic_moment_is_independent_of_lift_credit",
+          "line": 50
+        },
+        {
+          "name": "test_mast_reference_shift_conserves_total_yaw",
+          "line": 61
+        },
+        {
+          "name": "test_locked_drive_saves_holding_power_without_free_motion",
+          "line": 71
+        },
+        {
+          "name": "test_route_tack_weights_cancel_crosswind_velocity",
+          "line": 83
+        },
+        {
+          "name": "test_coupled_geometry_mass_and_hydrostatics_share_wing_pose",
+          "line": 97
+        },
+        {
+          "name": "test_structural_stiffness_and_strength_respond_to_material_evidence",
+          "line": 109
+        },
+        {
+          "name": "test_generated_interfaces_use_native_numeric_sequences",
+          "line": 126
+        },
+        {
+          "name": "test_native_hull_resistance_is_in_force_balance_and_domain_outputs",
+          "line": 136
+        },
+        {
+          "name": "test_loaded_waterline_does_not_move_hardware_lever_arms",
+          "line": 151
+        },
+        {
+          "name": "test_shared_search_jacobian_preserves_both_constraint_blocks",
+          "line": 162
+        },
+        {
+          "name": "test_panel_fit_uses_actual_deck_area",
+          "line": 177
+        },
+        {
+          "name": "test_design_cache_preserves_state_dependent_results",
+          "line": 190
+        },
+        {
+          "name": "test_finite_search_keeps_peak_but_removes_daily_energy_constraints",
+          "line": 203
+        },
+        {
+          "name": "test_route_assigns_easterly_upstream_to_windward",
+          "line": 230
+        },
+        {
+          "name": "test_native_structure_uses_finite_inertia_and_section_modulus",
+          "line": 248
+        },
+        {
+          "name": "test_search_derivative_does_not_cross_a_polar_interpolation_breakpoint",
+          "line": 264
+        }
+      ],
+      "calls": {
+        "CoupledModel": 4,
+        "Problem": 2,
+        "Problem.__new__": 2,
+        "abs": 1,
+        "any": 1,
+        "ballast_geometry": 1,
+        "body[:, :, 2].max": 1,
+        "calls.append": 1,
+        "convex_tetrahedra": 1,
+        "current_record": 1,
+        "dict": 8,
+        "enumerate": 1,
+        "evaluate_resistance": 1,
+        "g.copy": 3,
+        "input_record": 1,
+        "itertools.product": 1,
+        "k": 15,
+        "k.prepare_inputs": 2,
+        "kernel": 2,
+        "kernel.prepare_inputs": 1,
+        "kernel.prepare_inputs(water=water, states=states)['policy'].copy": 1,
+        "len": 7,
+        "list": 9,
+        "m.values": 7,
+        "metrics": 3,
+        "model.configuration": 5,
+        "model.hydro.moments": 1,
+        "model.parameters.copy": 1,
+        "next": 1,
+        "np.array": 12,
+        "np.sqrt": 4,
+        "np.testing.assert_allclose": 12,
+        "np.testing.assert_array_equal": 1,
+        "operation": 1,
+        "operation(**inputs).items": 1,
+        "p.constraint_names.index": 1,
+        "p.evaluate": 5,
+        "p.initial": 3,
+        "p.jacobians": 3,
+        "p.residual_jacobian": 1,
+        "path.read_text": 1,
+        "pytest.approx": 31,
+        "pytest.raises": 1,
+        "pytest.skip": 1,
+        "r['ineq'][:8 * len(names)].reshape": 1,
+        "r['outputs'].items": 1,
+        "re.search": 1,
+        "reversed": 1,
+        "set": 1,
+        "signature[1].endswith": 1,
+        "skin_triangles": 1,
+        "states.extend": 3,
+        "structure": 7,
+        "wet_area": 4,
+        "x.copy": 3,
+        "z.copy": 3,
+        "zip": 7
+      }
+    },
+    {
+      "path": "tests/test_coupled_sizing.py",
+      "family": "Numerical methods and independent checks",
+      "lines": 97,
+      "testFunctions": 6,
+      "findings": "",
+      "sha256": "31bed46a07462fbc0e1adda0369049a02e83a5e0aebd804fefc615e5fac35d72",
+      "functions": [
+        {
+          "name": "test_box_metrics_are_independent_of_tetrahedral_internal_faces",
+          "line": 10
+        },
+        {
+          "name": "test_square_skin_section_matches_closed_form_and_rotation",
+          "line": 18
+        },
+        {
+          "name": "test_shape_scaling_and_degenerate_foil_tip_cells",
+          "line": 31
+        },
+        {
+          "name": "test_native_mass_derivatives_and_centroid_bookkeeping",
+          "line": 45
+        },
+        {
+          "name": "test_polar_nodes_provenance_and_no_extrapolation",
+          "line": 78
+        },
+        {
+          "name": "test_mass_reference_provenance",
+          "line": 94
+        }
+      ],
+      "calls": {
+        "(ROOT / '.tools/coupled-contract.json').read_text": 1,
+        "WingPolar": 1,
+        "abs": 2,
+        "all": 1,
+        "build_geometry": 3,
+        "c.update": 1,
+        "c['designNames'].index": 3,
+        "convex_tetrahedra": 2,
+        "enumerate": 1,
+        "input_record": 4,
+        "itertools.product": 1,
+        "json.loads": 2,
+        "legacy.items": 1,
+        "list": 4,
+        "mass": 7,
+        "mass(design=x, geometry=geometry).to_mapping": 4,
+        "mass(design=x, geometry=geometry, parameters=legacy_parameters).to_mapping": 1,
+        "mass(design=x, geometry=geometry, parameters=relocated).to_mapping": 1,
+        "mass(design=x, geometry=geometry, parameters=without_sensor).to_mapping": 1,
+        "metrics": 3,
+        "next": 1,
+        "np.array": 9,
+        "np.concatenate": 1,
+        "np.cos": 2,
+        "np.isfinite": 1,
+        "np.isfinite(a).all": 1,
+        "np.ones": 1,
+        "np.sin": 2,
+        "np.sqrt": 1,
+        "np.testing.assert_allclose": 6,
+        "np.testing.assert_array_equal": 1,
+        "p.copy": 2,
+        "polar.evaluate": 2,
+        "polar.path.read_text": 1,
+        "pytest.approx": 15,
+        "pytest.mark.skipif": 1,
+        "pytest.raises": 1,
+        "r['design'].values": 1,
+        "reference": 2,
+        "saved['parameters'].get": 1,
+        "section_properties": 2,
+        "sum": 1,
+        "v.values": 2,
+        "zero['values']['Alpha'].index": 1
+      }
+    },
+    {
+      "path": "tests/test_course.py",
+      "family": "Behavior and requirement scenarios",
+      "lines": 80,
+      "testFunctions": 5,
+      "findings": "",
+      "sha256": "56445963856b70565d053508c0ed35226809a2f13e27f9740b2d832bccd5df22",
+      "functions": [
+        {
+          "name": "test_finite_directed_gate_crossing",
+          "line": 13
+        },
+        {
+          "name": "test_frame_round_trip_and_offset",
+          "line": 22
+        },
+        {
+          "name": "test_model_gate_segments_clear_charted_land_and_restrictions",
+          "line": 31
+        },
+        {
+          "name": "test_long_passage_has_no_gorge_deadline",
+          "line": 49
+        },
+        {
+          "name": "test_sizing_and_replay_share_chart_reference_distance",
+          "line": 69
+        }
+      ],
+      "calls": {
+        "','.join": 1,
+        "(root / 'evidence/course/2026-10-11/chart-features.geojson').read_text": 1,
+        "LineString": 1,
+        "LocalFrame": 2,
+        "Path": 1,
+        "Path(__file__).resolve": 1,
+        "collect": 1,
+        "crossing_direction": 5,
+        "depth.covers": 1,
+        "frame.project": 1,
+        "frame.unproject": 1,
+        "gate.intersects": 2,
+        "json.loads": 1,
+        "marker_gate": 3,
+        "native_value": 3,
+        "pytest.approx": 2,
+        "pytest.raises": 1,
+        "range": 1,
+        "run_model": 3,
+        "shape": 1,
+        "str": 1,
+        "transform": 1,
+        "unary_union": 1
+      }
+    },
+    {
+      "path": "tests/test_course_map.py",
+      "family": "Publication and semantic inventories",
+      "lines": 39,
+      "testFunctions": 2,
+      "findings": "",
+      "sha256": "7304de00db08e0d8dd40d7107c9c26e0f04c2ff94fef3a503c97a59486910b86",
+      "functions": [
+        {
+          "name": "test_rendered_tracks_retain_model_coordinates",
+          "line": 12
+        },
+        {
+          "name": "test_satellite_overlay_uses_returned_extent_and_north_up",
+          "line": 28
+        }
+      ],
+      "calls": {
+        "(ARCHIVE / 'manifest.json').read_text": 1,
+        "ElementTree.parse": 1,
+        "LocalFrame": 1,
+        "LocalFrame().unproject": 1,
+        "any": 1,
+        "build": 2,
+        "cos": 2,
+        "e.get": 2,
+        "e.tag.endswith": 2,
+        "image_xy": 3,
+        "json.loads": 1,
+        "len": 2,
+        "line.get": 1,
+        "line.get('points').split": 1,
+        "list": 1,
+        "map": 1,
+        "mercator": 2,
+        "next": 1,
+        "p.split": 1,
+        "pytest.approx": 6,
+        "radians": 2,
+        "render": 1,
+        "rounding_paths": 1,
+        "tree.iter": 2,
+        "tuple": 1,
+        "zip": 2
+      }
+    },
+    {
+      "path": "tests/test_course_recovery.py",
+      "family": "Behavior and requirement scenarios",
+      "lines": 114,
+      "testFunctions": 12,
+      "findings": "",
+      "sha256": "28f2796050e26579d6f1b3431a0efeabef1eb52b744b3478becbe26204d7adef",
+      "functions": [
+        {
+          "name": "test_current_compensation_and_energy",
+          "line": 19
+        },
+        {
+          "name": "test_reserve_varies_with_position_and_current",
+          "line": 27
+        },
+        {
+          "name": "test_capsized_performance_is_explicit",
+          "line": 35
+        },
+        {
+          "name": "test_recovery_stops_when_current_changes_beyond_authority",
+          "line": 44
+        },
+        {
+          "name": "test_capsize_recovers_without_communications_and_disqualifies",
+          "line": 50
+        },
+        {
+          "name": "test_refuge_does_not_autonomously_resume",
+          "line": 61
+        },
+        {
+          "name": "test_no_recovery_model_cannot_claim_recovery",
+          "line": 68
+        },
+        {
+          "name": "test_recovery_collision_is_not_hidden_by_failed_detector",
+          "line": 74
+        },
+        {
+          "name": "test_dynamic_reserve_triggers_before_exhaustion",
+          "line": 83
+        },
+        {
+          "name": "test_forecast_invalidity_aborts_even_without_monitoring_link",
+          "line": 96
+        },
+        {
+          "name": "test_weather_service_outage_alone_does_not_abort",
+          "line": 105
+        },
+        {
+          "name": "test_manual_weather_update_disqualifies",
+          "line": 111
+        }
+      ],
+      "calls": {
+        "Event": 8,
+        "LineString": 1,
+        "RecoveryCapability": 2,
+        "RecoveryPlanner": 2,
+        "RecoverySite": 1,
+        "Traffic": 1,
+        "all": 1,
+        "any": 4,
+        "box": 1,
+        "execute_recovery": 2,
+        "fixture": 8,
+        "missing.plan": 1,
+        "np.array": 7,
+        "planner.plan": 7,
+        "planner.segment": 3,
+        "pytest.approx": 3,
+        "pytest.fixture": 1,
+        "pytest.mark.skipif": 1,
+        "simulate": 8
+      }
+    },
+    {
+      "path": "tests/test_current_sizing.py",
+      "family": "Evidence and configuration",
+      "lines": 86,
+      "testFunctions": 5,
+      "findings": "F5",
+      "sha256": "feb6fb26b67233467cf690390e1640628bee3d58b297fce9da2d1192dea58012",
+      "functions": [
+        {
+          "name": "test_current_sources_and_projection_are_reproducible",
+          "line": 10
+        },
+        {
+          "name": "test_full_search_keeps_design_free_and_controls_in_declared_domain",
+          "line": 17
+        },
+        {
+          "name": "test_current_replay_has_all_scenarios_and_native_reviews_match_evidence",
+          "line": 41
+        },
+        {
+          "name": "test_convergence_flags_recompute_from_recorded_coefficients",
+          "line": 57
+        },
+        {
+          "name": "test_current_recovery_covers_ingress_media_and_missing_pitch_samples",
+          "line": 70
+        }
+      ],
+      "calls": {
+        "(ROOT / '.tools/coupled-operation-contract.json').read_text": 1,
+        "abs": 3,
+        "all": 1,
+        "bool": 1,
+        "c.get": 1,
+        "case['structure'].values": 1,
+        "comparison['maxAbsoluteDifference'].values": 1,
+        "digest": 1,
+        "expected.add": 1,
+        "json.loads": 2,
+        "len": 11,
+        "list": 1,
+        "min": 2,
+        "model_source": 1,
+        "native": 1,
+        "native_value": 1,
+        "np.abs": 1,
+        "np.all": 1,
+        "np.array": 2,
+        "np.max": 1,
+        "pytest.approx": 1,
+        "read_projection": 1,
+        "result['designBounds'].items": 1,
+        "run_record": 6,
+        "set": 1,
+        "sum": 1,
+        "verify_run_sources": 1
+      }
+    },
+    {
+      "path": "tests/test_decision_management.py",
+      "family": "Native semantic audits",
+      "lines": 134,
+      "testFunctions": 12,
+      "findings": "",
+      "sha256": "dfefee7bc6a13b7eb95362686fdd88cda90ef650204bbaef0040eb1c29725fee",
+      "functions": [
+        {
+          "name": "test_native_decision_scope_and_current_evidence_are_explicit",
+          "line": 13
+        },
+        {
+          "name": "test_native_audit_detects_scope_or_criterion_corruption",
+          "line": 35
+        },
+        {
+          "name": "test_native_audit_detects_changed_duration_basis",
+          "line": 40
+        },
+        {
+          "name": "test_new_unclassified_working_decision_is_detected",
+          "line": 48
+        },
+        {
+          "name": "test_acceptance_flag_without_actual_disposition_identity_is_detected",
+          "line": 55
+        },
+        {
+          "name": "test_retained_basis_state_is_checked_without_reclassifying_its_content",
+          "line": 69
+        },
+        {
+          "name": "test_record_outside_register_scopes_is_not_silently_omitted",
+          "line": 80
+        },
+        {
+          "name": "test_native_tie_is_reported_and_first_selection_is_order_dependent",
+          "line": 97
+        },
+        {
+          "name": "test_native_preference_reverses_with_supplied_metric",
+          "line": 107
+        },
+        {
+          "name": "test_native_missing_metric_is_visible_not_zero",
+          "line": 114
+        },
+        {
+          "name": "test_native_supplied_admitted_subset_is_the_only_selection_pool",
+          "line": 121
+        },
+        {
+          "name": "test_decision_and_criterion_registers_are_published",
+          "line": 127
+        }
+      ],
+      "calls": {
+        "(rendered_site / 'imports/docs/sail-trade.md').read_text": 1,
+        "EXAMPLE.read_text": 4,
+        "EXAMPLE.read_text().replace": 3,
+        "all": 5,
+        "any": 5,
+        "assert_model_diagnostics": 1,
+        "dict": 2,
+        "len": 4,
+        "m.query": 2,
+        "m.run_analysis": 1,
+        "mechanism": 5,
+        "model_files": 6,
+        "native_decision_audit": 7,
+        "p.read_text": 6,
+        "parse_model": 3,
+        "pytest.mark.parametrize": 2,
+        "r['assessments'].values": 1,
+        "replace_unique": 2,
+        "row.get": 2,
+        "set_values": 3,
+        "sorted": 1,
+        "source.replace": 1,
+        "sources.append": 1,
+        "str": 8,
+        "sum": 3,
+        "table['columns'].index": 1,
+        "tuple": 5,
+        "x.startswith": 4
+      }
+    },
+    {
+      "path": "tests/test_declarative_studies.py",
+      "family": "Runtime and integration contracts",
+      "lines": 358,
+      "testFunctions": 20,
+      "findings": "",
+      "sha256": "fab240026caf5f5b8491ad467aa907c74ecb8d3e771678d16adbb91574fc538e",
+      "functions": [
+        {
+          "name": "test_defaults_are_explicit_and_native_values_preserve_their_types",
+          "line": 40
+        },
+        {
+          "name": "test_invalid_root_configuration_fails_before_model_loading",
+          "line": 61
+        },
+        {
+          "name": "test_only_explicit_scalar_assumptions_are_allowed",
+          "line": 76
+        },
+        {
+          "name": "test_external_assumptions_require_rationale_and_reject_executable_fields",
+          "line": 96
+        },
+        {
+          "name": "test_duplicate_yaml_keys_are_not_silently_overwritten",
+          "line": 110
+        },
+        {
+          "name": "test_selectors_cannot_silently_broaden_or_pick_first",
+          "line": 123
+        },
+        {
+          "name": "test_missing_and_ambiguous_matches_report_selector_path",
+          "line": 128
+        },
+        {
+          "name": "test_discovered_cases_are_ordered_by_native_id_and_repeated_runs_are_stable",
+          "line": 142
+        },
+        {
+          "name": "test_new_model_case_is_discovered_without_a_python_registry_edit",
+          "line": 160
+        },
+        {
+          "name": "test_subject_binding_uses_an_identified_model_configuration_and_records_assumptions",
+          "line": 179
+        },
+        {
+          "name": "test_missing_unknown_or_wrongly_typed_inputs_cannot_pass",
+          "line": 200
+        },
+        {
+          "name": "test_failed_native_objectives_are_retained_distinctly_from_execution_errors",
+          "line": 211
+        },
+        {
+          "name": "test_nonfinite_external_assumptions_fail_with_argument_path",
+          "line": 230
+        },
+        {
+          "name": "test_scalar_bindings_cannot_masquerade_as_native_dimensional_values",
+          "line": 245
+        },
+        {
+          "name": "test_argument_keys_cannot_collapse_into_an_overwritten_binding",
+          "line": 257
+        },
+        {
+          "name": "test_yaml_cannot_invoke_python_or_hide_bindings_in_merges",
+          "line": 280
+        },
+        {
+          "name": "test_preloaded_configuration_cannot_execute_after_its_source_changes",
+          "line": 289
+        },
+        {
+          "name": "test_injected_stale_snapshot_cannot_claim_current_disk_provenance",
+          "line": 306
+        },
+        {
+          "name": "test_native_trade_evaluations_export_without_losing_tie_or_selection_semantics",
+          "line": 319
+        },
+        {
+          "name": "test_nested_unrepresentable_output_is_execution_error_with_retained_native_report",
+          "line": 337
+        }
+      ],
+      "calls": {
+        "AnalysisResult": 1,
+        "CaseEvaluation": 1,
+        "Fraction": 1,
+        "Path": 1,
+        "SimpleNamespace": 2,
+        "UnsupportedValueError": 1,
+        "_native_json": 1,
+        "extra.write_text": 1,
+        "first['nativeOutputs'].values": 1,
+        "hasattr": 1,
+        "iter": 2,
+        "json.dumps": 1,
+        "len": 3,
+        "list": 3,
+        "load_model": 1,
+        "load_study": 14,
+        "monkeypatch.setattr": 4,
+        "next": 2,
+        "only_output": 4,
+        "path.read_text": 1,
+        "path.read_text().replace": 1,
+        "path.write_text": 5,
+        "permissive['nativeAnalyses'].values": 1,
+        "pytest.approx": 2,
+        "pytest.fail": 2,
+        "pytest.fixture": 1,
+        "pytest.mark.parametrize": 8,
+        "pytest.raises": 14,
+        "report['nativeOutputs'].values": 1,
+        "resolve_selector": 2,
+        "run_study": 14,
+        "set": 1,
+        "sorted": 1,
+        "str": 25,
+        "str(caught.value).lower": 4,
+        "value.update": 1,
+        "write_config": 17
+      }
+    },
+    {
+      "path": "tests/test_design_boundary.py",
+      "family": "Runtime and integration contracts",
+      "lines": 58,
+      "testFunctions": 4,
+      "findings": "",
+      "sha256": "6e9059b4e6a0cc878399e1c83888343b37c12b580c9cc08a3fc50a39f7d3bb36",
+      "functions": [
+        {
+          "name": "test_records_preserve_model_vectors_and_reject_drift",
+          "line": 12
+        },
+        {
+          "name": "test_configuration_accepts_record_without_numerical_change",
+          "line": 27
+        },
+        {
+          "name": "test_mass_kernel_accepts_both_typed_inputs",
+          "line": 38
+        },
+        {
+          "name": "test_ballast_density_invalidates_geometry_cache",
+          "line": 45
+        }
+      ],
+      "calls": {
+        "(ROOT / '.tools/coupled-contract.json').read_text": 1,
+        "CoupledModel": 3,
+        "as_array": 2,
+        "fields": 1,
+        "float": 1,
+        "from_array": 5,
+        "json.loads": 1,
+        "list": 1,
+        "list(model.assumptions.to_mapping()).index": 1,
+        "model.assumptions.to_mapping": 1,
+        "model.at_state": 3,
+        "model.candidate": 3,
+        "model.configuration": 3,
+        "model.design_record": 3,
+        "model.mass": 1,
+        "model.mass(design=model.design_record(x), geometry=geometry[:51], parameters=model.assumptions).to_mapping": 1,
+        "np.array_equal": 1,
+        "np.testing.assert_array_equal": 3,
+        "pytest.raises": 3,
+        "replace": 1
+      }
+    },
+    {
+      "path": "tests/test_design_explorer.py",
+      "family": "Publication and semantic inventories",
+      "lines": 32,
+      "testFunctions": 1,
+      "findings": "",
+      "sha256": "f1d37aaf112f0d5673368e35f33328461b03dc8de0ee29f97b551588a4f37fa0",
+      "functions": [
+        {
+          "name": "test_native_contract_export",
+          "line": 9
+        }
+      ],
+      "calls": {
+        "(ROOT / '.tools/coupled-contract.json').read_text": 1,
+        "(ROOT / '.tools/coupled-operation-contract.json').read_text": 1,
+        "(ROOT / 'evidence/runs/2026-10-15-integrated-candidate/integrated-sizing.json').read_text": 1,
+        "(tmp_path / 'design.json').read_text": 1,
+        "json.loads": 4,
+        "len": 1,
+        "next": 1,
+        "np.array": 2,
+        "np.testing.assert_allclose": 2,
+        "render": 1,
+        "wing_section": 1
+      }
+    },
+    {
+      "path": "tests/test_design_frontier.py",
+      "family": "Numerical methods and independent checks",
+      "lines": 47,
+      "testFunctions": 3,
+      "findings": "",
+      "sha256": "cfbd61d20b7c6466bc335a65d937ea86a845cab9d22677321450e7ff932192b3",
+      "functions": [
+        {
+          "name": "test_frontier_preserves_mass_speed_trade_and_rejects_dominated",
+          "line": 5
+        },
+        {
+          "name": "test_equal_metrics_do_not_silently_discard_different_concepts",
+          "line": 15
+        },
+        {
+          "name": "test_feasible_iterates_survive_infeasible_termination_and_seed_next_objective",
+          "line": 20
+        }
+      ],
+      "calls": {
+        "SimpleNamespace": 2,
+        "all": 1,
+        "dict": 8,
+        "float": 1,
+        "frontier.solve": 1,
+        "kwargs['callback']": 1,
+        "len": 3,
+        "monkeypatch.setattr": 1,
+        "nondominated": 2,
+        "np.array": 4,
+        "np.ones": 1,
+        "np.zeros": 3,
+        "start.copy": 1,
+        "starts.append": 1
+      }
+    },
+    {
+      "path": "tests/test_development_risks.py",
+      "family": "Publication and semantic inventories",
+      "lines": 41,
+      "testFunctions": 3,
+      "findings": "",
+      "sha256": "1e354d0ea53777681e1e1aea92f5ad52dc1835b06a9f876ba544b4073d0fe857",
+      "functions": [
+        {
+          "name": "test_risk_actions_are_published_from_model",
+          "line": 5
+        },
+        {
+          "name": "test_standard_risk_metadata_and_unknown_probability",
+          "line": 14
+        },
+        {
+          "name": "test_assessment_basis_and_evidence_are_published",
+          "line": 30
+        }
+      ],
+      "calls": {
+        "native": 3,
+        "range": 3,
+        "report.count": 3,
+        "run_record": 1,
+        "source.write_text": 1
+      }
+    },
+    {
+      "path": "tests/test_documentation.py",
+      "family": "Publication and semantic inventories",
+      "lines": 60,
+      "testFunctions": 3,
+      "findings": "",
+      "sha256": "db321599d7fdfa6201d3af3d029a38f6d6a68ba9c9e8778b5e4f53c2165c20bf",
+      "functions": [
+        {
+          "name": "test_repository_markdown_links_resolve",
+          "line": 9
+        },
+        {
+          "name": "test_generated_index_links_every_focused_requirement_page",
+          "line": 26
+        },
+        {
+          "name": "test_rendered_internal_links_and_fragments_resolve",
+          "line": 34
+        }
+      ],
+      "calls": {
+        "'\\n'.join": 2,
+        "(ROOT / 'docs/requirements').glob": 1,
+        "(ROOT / 'docs/requirements.md').read_text": 1,
+        "(page.parent / unquote(url.path)).resolve": 2,
+        "Links": 1,
+        "Path": 1,
+        "Path(__file__).resolve": 1,
+        "ROOT.joinpath": 2,
+        "ROOT.joinpath('docs').rglob": 1,
+        "ROOT.joinpath('models').rglob": 1,
+        "dict": 1,
+        "len": 1,
+        "missing.append": 2,
+        "p.read_text": 1,
+        "p.resolve": 1,
+        "page.read_text": 1,
+        "page.relative_to": 2,
+        "pages.items": 1,
+        "path.exists": 1,
+        "re.findall": 2,
+        "re.sub": 1,
+        "rendered_site.rglob": 1,
+        "self.feed": 1,
+        "self.ids.add": 1,
+        "self.links.append": 1,
+        "set": 2,
+        "super": 1,
+        "super().__init__": 1,
+        "target.strip": 1,
+        "unquote": 3,
+        "urlsplit": 2
+      }
+    },
+    {
+      "path": "tests/test_encounter_continuation.py",
+      "family": "Behavior and requirement scenarios",
+      "lines": 86,
+      "testFunctions": 8,
+      "findings": "",
+      "sha256": "ff32dc8e3caabb23d4ad51c0085f7c06449d26a925b07a76666079472851546e",
+      "functions": [
+        {
+          "name": "test_delivery_and_maneuver_cannot_restart_at_fast_assessment",
+          "line": 11
+        },
+        {
+          "name": "test_depleted_energy_does_not_stop_drift_before_shore",
+          "line": 26
+        },
+        {
+          "name": "test_drift_continues_after_clearance_to_collision",
+          "line": 34
+        },
+        {
+          "name": "test_common_cause_continues_to_declared_horizon",
+          "line": 41
+        },
+        {
+          "name": "test_measurement_accounting_excludes_declared_shared_base",
+          "line": 57
+        },
+        {
+          "name": "test_measurement_rejects_excess_replacement",
+          "line": 67
+        },
+        {
+          "name": "test_native_timing_requirement",
+          "line": 73
+        },
+        {
+          "name": "test_completed_recovery_result_uses_standard_json",
+          "line": 79
+        }
+      ],
+      "calls": {
+        "CommandClock": 1,
+        "Event": 2,
+        "LineString": 1,
+        "RecoveryCapability": 1,
+        "RecoveryPlanner": 1,
+        "RecoverySite": 1,
+        "Traffic": 1,
+        "asdict": 1,
+        "box": 2,
+        "clock.advance": 3,
+        "clock.busy": 1,
+        "clock.drifting": 1,
+        "clock.select": 2,
+        "dict": 1,
+        "execute_drift": 2,
+        "fixture": 2,
+        "ingest": 2,
+        "json.dumps": 2,
+        "json.loads": 1,
+        "load_model": 1,
+        "load_model().verify_requirement": 1,
+        "meta.write_text": 1,
+        "obs.write_text": 1,
+        "power.write_text": 1,
+        "pytest.approx": 3,
+        "pytest.mark.parametrize": 2,
+        "pytest.raises": 2,
+        "range": 1,
+        "records": 2,
+        "simulate": 2
+      }
+    },
+    {
+      "path": "tests/test_encounter_envelope.py",
+      "family": "Behavior and requirement scenarios",
+      "lines": 138,
+      "testFunctions": 10,
+      "findings": "",
+      "sha256": "e104be2f41ea3dfbfdf2b1a7050bb741d701d2a478a2653cd5c707a1481ca0ab",
+      "functions": [
+        {
+          "name": "test_original_criteria_and_archived_budget_are_unchanged",
+          "line": 33
+        },
+        {
+          "name": "test_occupied_interval_epoch_and_overlap",
+          "line": 45
+        },
+        {
+          "name": "test_assessment_phase_is_charged_once_after_release",
+          "line": 59
+        },
+        {
+          "name": "test_relative_motion_geometries_and_common_current",
+          "line": 66
+        },
+        {
+          "name": "test_slow_or_stationary_target_preserves_historical_comparison",
+          "line": 80
+        },
+        {
+          "name": "test_achieved_turn_time_replaces_fifteen_second_hypothesis",
+          "line": 97
+        },
+        {
+          "name": "test_unknown_or_invalid_bound_cannot_produce_a_finite_pass",
+          "line": 110
+        },
+        {
+          "name": "test_interleaved_inputs_do_not_leak_between_native_evaluations",
+          "line": 119
+        },
+        {
+          "name": "test_missing_inputs_cannot_reuse_previous_response_bound",
+          "line": 126
+        },
+        {
+          "name": "test_summary_native_cli_client_parity",
+          "line": 134
+        }
+      ],
+      "calls": {
+        "dict": 1,
+        "envelope_model.run_analysis": 4,
+        "evaluate": 24,
+        "inputs.update": 1,
+        "json.loads": 1,
+        "load_model": 1,
+        "model.run_analysis": 1,
+        "native": 1,
+        "native_value": 1,
+        "numerical_value": 4,
+        "pytest.approx": 1,
+        "pytest.fixture": 1,
+        "pytest.mark.parametrize": 1,
+        "pytest.raises": 1,
+        "result['status'].startswith": 1
+      }
+    },
+    {
+      "path": "tests/test_energy.py",
+      "family": "CLI and value decoding",
+      "lines": 156,
+      "testFunctions": 14,
+      "findings": "F3,F7",
+      "sha256": "55ce867498b7f472c9ba31745adf24fe37a7b0eee98091616ab7275f6a9985fa",
+      "functions": [
+        {
+          "name": "test_rollup_and_synthetic_campaign",
+          "line": 30
+        },
+        {
+          "name": "test_overnight_failure_despite_recovered_final_energy",
+          "line": 45
+        },
+        {
+          "name": "test_no_harvest_exhausts_storage",
+          "line": 52
+        },
+        {
+          "name": "test_finite_campaign_can_consume_charge_without_being_repeatable",
+          "line": 62
+        },
+        {
+          "name": "test_charge_rate_limit_cannot_hide_behind_available_solar",
+          "line": 73
+        },
+        {
+          "name": "test_peak_supply_is_independent_of_average_energy",
+          "line": 78
+        },
+        {
+          "name": "test_enabled_zero_resource_still_counts_against_campaign",
+          "line": 85
+        },
+        {
+          "name": "test_invalid_input_does_not_pass",
+          "line": 96
+        },
+        {
+          "name": "test_missing_input_does_not_pass",
+          "line": 102
+        },
+        {
+          "name": "test_mode_change_and_component_growth_are_rolled_up",
+          "line": 108
+        },
+        {
+          "name": "test_surviving_finite_run_does_not_establish_repeatability",
+          "line": 124
+        },
+        {
+          "name": "test_verification_requires_evidence_and_numerical_success",
+          "line": 133
+        },
+        {
+          "name": "test_invalid_inputs_cannot_be_verified_even_with_evidence_flag",
+          "line": 144
+        },
+        {
+          "name": "test_harvest_window_overlap_is_counted_in_each_day",
+          "line": 149
+        }
+      ],
+      "calls": {
+        "' '.join": 3,
+        "assert_model_diagnostics": 1,
+        "budget['averageDemand'].split": 1,
+        "budget['coincidentPeak'].split": 1,
+        "check_values": 1,
+        "float": 3,
+        "json.loads": 1,
+        "len": 1,
+        "map": 1,
+        "max": 1,
+        "native_energy_case": 1,
+        "numbers": 2,
+        "pytest.approx": 4,
+        "pytest.mark.parametrize": 1,
+        "range": 3,
+        "re.findall": 1,
+        "run_case": 15,
+        "run_model": 1,
+        "scalar_display": 1
+      }
+    },
+    {
+      "path": "tests/test_executable_requirements.py",
+      "family": "Behavior and requirement scenarios",
+      "lines": 120,
+      "testFunctions": 11,
+      "findings": "F6",
+      "sha256": "03c3af8765a0388f3c49fca3513247d6baf599b469ad4807541c399485976790",
+      "functions": [
+        {
+          "name": "test_print_job_out_of_bounds",
+          "line": 20
+        },
+        {
+          "name": "test_print_job_boundaries_and_units",
+          "line": 25
+        },
+        {
+          "name": "test_reset_deadline",
+          "line": 32
+        },
+        {
+          "name": "test_recovery_energy_boundary",
+          "line": 44
+        },
+        {
+          "name": "test_capsize_deadlines",
+          "line": 55
+        },
+        {
+          "name": "test_navigation_availability_counts_missing_epochs",
+          "line": 65
+        },
+        {
+          "name": "test_launch_energy_valid_start",
+          "line": 73
+        },
+        {
+          "name": "test_launch_energy_gate_and_input_validity",
+          "line": 83
+        },
+        {
+          "name": "test_challenge_motor_invariant",
+          "line": 91
+        },
+        {
+          "name": "test_missing_observations_cannot_pass",
+          "line": 102
+        },
+        {
+          "name": "test_sustained_energy_atomic_criteria_boundaries",
+          "line": 116
+        }
+      ],
+      "calls": {
+        "acceptance": 1,
+        "acceptance_model.eval": 1,
+        "dict": 5,
+        "evaluate": 11,
+        "inputs.items": 1,
+        "pytest.mark.parametrize": 15,
+        "str": 5,
+        "str(enabled).lower": 1,
+        "str(known).lower": 1,
+        "str(motor).lower": 1,
+        "str(qualifying).lower": 1
+      }
+    },
+    {
+      "path": "tests/test_failure_companion.py",
+      "family": "Runtime and integration contracts",
+      "lines": 116,
+      "testFunctions": 9,
+      "findings": "",
+      "sha256": "b8c20473f1ff825782880ac8372e56bed2b2ed5046b436f1998991dd9c266364",
+      "functions": [
+        {
+          "name": "test_portable_trees",
+          "line": 14
+        },
+        {
+          "name": "test_invalid_trees_fail_closed",
+          "line": 37
+        },
+        {
+          "name": "test_real_review_on_stock",
+          "line": 42
+        },
+        {
+          "name": "test_real_trees_on_stock",
+          "line": 55
+        },
+        {
+          "name": "test_versioned_archive_runs_the_real_report_on_stock",
+          "line": 61
+        },
+        {
+          "name": "test_reusable_review_query_and_false_readiness",
+          "line": 76
+        },
+        {
+          "name": "test_empty_verification_results_do_not_clear_a_critical_mode",
+          "line": 89
+        },
+        {
+          "name": "test_cli_extracts_native_shared_cause_identities",
+          "line": 96
+        },
+        {
+          "name": "test_cli_refuses_a_cycle_without_emitting_a_drawing",
+          "line": 108
+        }
+      ],
+      "calls": {
+        "all": 2,
+        "archive": 2,
+        "binary_path": 1,
+        "bundle.read_bytes": 1,
+        "dict": 2,
+        "hashlib.sha256": 1,
+        "hashlib.sha256(result.stdout).hexdigest": 1,
+        "json.loads": 1,
+        "len": 7,
+        "list": 2,
+        "map": 1,
+        "model.run_analysis": 3,
+        "model.run_document_query": 1,
+        "model_files": 3,
+        "next": 1,
+        "pytest.mark.parametrize": 3,
+        "pytest.raises": 1,
+        "repeated.read_bytes": 1,
+        "runtime.load_model": 3,
+        "runtime.native": 1,
+        "runtime.render_images": 1,
+        "runtime.render_view": 3,
+        "scalar_outputs": 2,
+        "str": 5,
+        "subprocess.run": 3,
+        "sum": 2
+      }
+    },
+    {
+      "path": "tests/test_finite_sections.py",
+      "family": "Numerical methods and independent checks",
+      "lines": 60,
+      "testFunctions": 6,
+      "findings": "",
+      "sha256": "4ae3a9efeb5551c9333c0be9abb5eeae082be0929e358a66ca6d5ed68f29618e",
+      "functions": [
+        {
+          "name": "test_rectangular_skin_matches_exact_closed_form",
+          "line": 9
+        },
+        {
+          "name": "test_circular_annulus_matches_closed_form",
+          "line": 20
+        },
+        {
+          "name": "test_concavity_is_not_filled_by_a_convex_envelope",
+          "line": 27
+        },
+        {
+          "name": "test_thin_limit_and_solid_saturation",
+          "line": 37
+        },
+        {
+          "name": "test_actual_cad_and_foil_sections_cannot_exceed_their_solid_inertia",
+          "line": 47
+        },
+        {
+          "name": "test_invalid_thickness_is_rejected",
+          "line": 59
+        }
+      ],
+      "calls": {
+        "__import__": 1,
+        "__import__('tools.boat_analysis.evidence.records', fromlist=['baseline_record']).baseline_record": 1,
+        "build_geometry": 1,
+        "finite_skin_properties": 10,
+        "float": 2,
+        "max": 2,
+        "min": 4,
+        "np.all": 1,
+        "np.array": 4,
+        "np.cos": 3,
+        "np.diff": 1,
+        "np.hypot": 1,
+        "np.linspace": 1,
+        "np.ptp": 1,
+        "np.ptp(p, axis=0).max": 1,
+        "np.sin": 3,
+        "np.testing.assert_allclose": 4,
+        "outlines.values": 1,
+        "pytest.approx": 3,
+        "pytest.mark.parametrize": 2,
+        "pytest.raises": 1,
+        "section_properties": 1
+      }
+    },
+    {
+      "path": "tests/test_geometry_export.py",
+      "family": "Numerical methods and independent checks",
+      "lines": 39,
+      "testFunctions": 3,
+      "findings": "",
+      "sha256": "36e23bf43dfdcb1c1bb23e51c8352538e0196c6a01e8a8fda5bbf3117677ceb3",
+      "functions": [
+        {
+          "name": "test_tetrahedron_exterior_is_closed_outward_and_volume_preserving",
+          "line": 8
+        },
+        {
+          "name": "test_shared_internal_face_is_removed",
+          "line": 17
+        },
+        {
+          "name": "test_candidate_glb_matches_analysis_volumes_and_dimensions",
+          "line": 25
+        }
+      ],
+      "calls": {
+        "(mesh.vertices @ TO_GLTF).max": 1,
+        "(mesh.vertices @ TO_GLTF).min": 1,
+        "entry['components'].items": 1,
+        "exterior": 2,
+        "len": 1,
+        "np.allclose": 3,
+        "np.array": 2,
+        "np.linalg.det": 1,
+        "pytest.approx": 5,
+        "pytest.skip": 1,
+        "render": 1,
+        "trimesh.load": 1
+      }
+    },
+    {
+      "path": "tests/test_hull_resistance.py",
+      "family": "Numerical methods and independent checks",
+      "lines": 104,
+      "testFunctions": 8,
+      "findings": "",
+      "sha256": "cdbbb05140ed160077e2e6d7e30368271c0f3b45aa167dc8069c8cd4106f92d4",
+      "functions": [
+        {
+          "name": "test_published_equation_and_coefficient_row",
+          "line": 16
+        },
+        {
+          "name": "test_native_interpreter_parity",
+          "line": 33
+        },
+        {
+          "name": "test_froude_interpolation_and_geometric_similarity",
+          "line": 40
+        },
+        {
+          "name": "test_domain_extrapolation_is_rejected",
+          "line": 50
+        },
+        {
+          "name": "test_upright_hull_features_for_rectangular_prism",
+          "line": 61
+        },
+        {
+          "name": "test_geometry_audit_preserves_out_of_domain_findings",
+          "line": 73
+        },
+        {
+          "name": "test_fullness_changes_prismatic_coefficient_without_changing_midship",
+          "line": 83
+        },
+        {
+          "name": "test_deck_area_follows_fullness_geometry",
+          "line": 98
+        }
+      ],
+      "calls": {
+        "c['outputs'].items": 1,
+        "case['screen'].items": 1,
+        "convex_tetrahedra": 1,
+        "deck_area": 2,
+        "evidence": 4,
+        "f": 5,
+        "h.copy": 2,
+        "hull_geometry": 1,
+        "input_record": 2,
+        "kernel": 9,
+        "list": 2,
+        "metrics": 4,
+        "np.array": 4,
+        "np.testing.assert_allclose": 3,
+        "product": 1,
+        "pytest.approx": 12,
+        "pytest.raises": 6,
+        "pytest.skip": 1,
+        "set": 1,
+        "tapered_hull_geometry": 4,
+        "upright_hull_features": 5,
+        "v": 3
+      }
+    },
+    {
+      "path": "tests/test_hydrostatics.py",
+      "family": "Numerical methods and independent checks",
+      "lines": 114,
+      "testFunctions": 8,
+      "findings": "",
+      "sha256": "d0b78f7fdc01b74b9bc903bf421705098cda04370bd71cabc76e81466c7de70d",
+      "functions": [
+        {
+          "name": "test_clipping_matches_independent_convex_hull_for_all_wet_counts",
+          "line": 32
+        },
+        {
+          "name": "test_vertex_plane_and_vertex_permutation_invariance",
+          "line": 40
+        },
+        {
+          "name": "test_box_displacement_translation_and_small_angle_metacentric_height",
+          "line": 47
+        },
+        {
+          "name": "test_pitch_and_roll_are_distinct_and_sink_is_rejected",
+          "line": 61
+        },
+        {
+          "name": "test_free_pitch_solves_offset_cg_and_reports_inverted_instability",
+          "line": 68
+        },
+        {
+          "name": "test_geometry_changes_with_wing_camber_and_trim_without_changing_volume",
+          "line": 80
+        },
+        {
+          "name": "test_native_actuator_accounting_keeps_idle_and_movement_losses",
+          "line": 92
+        },
+        {
+          "name": "test_mesh_batch_matches_independent_sum_and_checks_inputs",
+          "line": 104
+        }
+      ],
+      "calls": {
+        "ConvexHull": 1,
+        "DisplacementBody": 6,
+        "MeshHydrostatics": 1,
+        "abs": 4,
+        "assert_model_diagnostics": 1,
+        "convex_tetrahedra": 3,
+        "equilibrium": 5,
+        "free_pitch_equilibrium": 2,
+        "itertools.combinations": 1,
+        "itertools.permutations": 1,
+        "itertools.product": 3,
+        "json.loads": 2,
+        "kernel.balance": 1,
+        "kernel.moments": 6,
+        "len": 1,
+        "list": 4,
+        "native": 1,
+        "np.allclose": 2,
+        "np.array": 1,
+        "np.deg2rad": 1,
+        "np.empty": 1,
+        "np.linalg.det": 1,
+        "np.random.default_rng": 2,
+        "np.round": 1,
+        "np.sin": 1,
+        "np.testing.assert_allclose": 3,
+        "np.unique": 1,
+        "np.vstack": 1,
+        "np.zeros": 3,
+        "oracle": 3,
+        "pytest.approx": 10,
+        "pytest.fixture": 1,
+        "pytest.raises": 4,
+        "pytest.skip": 1,
+        "range": 2,
+        "result.get": 1,
+        "rng.normal": 2,
+        "sorted": 1,
+        "sum": 1,
+        "tetra.mean": 1,
+        "vertices.append": 1,
+        "vertices.mean": 1,
+        "wing_geometry": 3,
+        "zip": 1
+      }
+    },
+    {
+      "path": "tests/test_inline_views.py",
+      "family": "Publication and semantic inventories",
+      "lines": 92,
+      "testFunctions": 9,
+      "findings": "",
+      "sha256": "d1efa903f32c9719621fc812da490a0795990704ef67e0bac0405199e496cebb",
+      "functions": [
+        {
+          "name": "test_view_blocks_cannot_redeclare_requirements",
+          "line": 9
+        },
+        {
+          "name": "test_native_publication_adds_context_and_formats_only_report_tables",
+          "line": 14
+        },
+        {
+          "name": "test_reference_disclosure_preserves_heading_anchor",
+          "line": 27
+        },
+        {
+          "name": "test_bad_view_options_fail",
+          "line": 34
+        },
+        {
+          "name": "test_inline_view_resolves_actual_refinement_and_statements",
+          "line": 39
+        },
+        {
+          "name": "test_unresolved_model_reference_fails_build",
+          "line": 50
+        },
+        {
+          "name": "test_ordinary_code_fence_is_preserved",
+          "line": 61
+        },
+        {
+          "name": "test_rebuild_removes_stale_pages_and_exports_blog_markdown",
+          "line": 67
+        },
+        {
+          "name": "test_failed_build_preserves_last_complete_site",
+          "line": 81
+        }
+      ],
+      "calls": {
+        "(ROOT / 'docs/methods/modeling.md').read_text": 1,
+        "(output / 'first.html').exists": 1,
+        "(output / 'imports/docs/first.md').exists": 1,
+        "(output / 'imports/docs/second.md').read_text": 1,
+        "(output / 'index.html').read_bytes": 2,
+        "(source / 'first.md').unlink": 1,
+        "(source / 'first.md').write_text": 1,
+        "(source / 'second.md').write_text": 1,
+        "ViewBlock.parse": 2,
+        "body_html": 1,
+        "build": 4,
+        "materialize": 2,
+        "page.write_text": 2,
+        "pytest.raises": 4,
+        "render_page": 3,
+        "source.mkdir": 2,
+        "source.replace": 1
+      }
+    },
+    {
+      "path": "tests/test_integrated_candidate.py",
+      "family": "Numerical methods and independent checks",
+      "lines": 134,
+      "testFunctions": 13,
+      "findings": "",
+      "sha256": "85fc907965bdbf2b6de55713bdde1a4a668208907f0e84eeafc25a509a9fac94",
+      "functions": [
+        {
+          "name": "test_backup_activation_has_no_retrospective_tracks",
+          "line": 22
+        },
+        {
+          "name": "test_handoff_allowance_affects_observations_without_changing_truth",
+          "line": 31
+        },
+        {
+          "name": "test_independent_recovery_uses_its_own_bank",
+          "line": 42
+        },
+        {
+          "name": "test_shared_fault_does_not_receive_independent_authority",
+          "line": 52
+        },
+        {
+          "name": "test_empty_recovery_bank_cannot_mask_primary_power_failure",
+          "line": 58
+        },
+        {
+          "name": "test_sailing_accounts_for_recovery_standby_separately",
+          "line": 65
+        },
+        {
+          "name": "test_backup_observations_stop_an_obstructed_recovery",
+          "line": 72
+        },
+        {
+          "name": "test_backup_observations_select_an_unobstructed_alternative_approach",
+          "line": 82
+        },
+        {
+          "name": "test_native_closure_rejects_each_unclosed_loop",
+          "line": 94
+        },
+        {
+          "name": "test_prediction_horizon_and_gate_capture_at_fast_update",
+          "line": 102
+        },
+        {
+          "name": "test_integrated_acceptance_cannot_count_an_unresolved_run_as_safe",
+          "line": 111
+        },
+        {
+          "name": "test_integrated_acceptance_rejects_unsupported_performance_and_truth_violations",
+          "line": 116
+        },
+        {
+          "name": "test_parallel_operating_worker_binds_the_complete_candidate",
+          "line": 123
+        }
+      ],
+      "calls": {
+        "Event": 3,
+        "LineString": 3,
+        "Observations": 6,
+        "RecoveryCapability": 2,
+        "RecoveryPlanner": 2,
+        "RecoverySite": 3,
+        "SensorEnvelope": 6,
+        "Traffic": 3,
+        "abs": 1,
+        "all": 1,
+        "args[0].update": 1,
+        "asdict": 1,
+        "candidate": 7,
+        "dict": 4,
+        "dict.fromkeys": 1,
+        "execute_recovery": 2,
+        "fixture": 1,
+        "json.dumps": 1,
+        "load_model": 1,
+        "m.parameters.tolist": 1,
+        "m.verify_requirement": 2,
+        "monkeypatch.setattr": 2,
+        "np.array": 1,
+        "np.zeros": 3,
+        "provider.activate": 2,
+        "provider.next_boundary": 1,
+        "provider.observe": 2,
+        "provider.summary": 2,
+        "pytest.approx": 1,
+        "pytest.mark.parametrize": 2,
+        "pytest.raises": 2,
+        "replay._operating_worker": 2,
+        "safe": 4,
+        "seen.append": 1,
+        "simulate": 5
+      }
+    },
+    {
+      "path": "tests/test_interface_contracts.py",
+      "family": "Behavior and requirement scenarios",
+      "lines": 95,
+      "testFunctions": 6,
+      "findings": "",
+      "sha256": "58ac17da73ed560ff8e15b0da07a5dbfd5a0e4372c4c4cde5306d2e8a6a0e4aa",
+      "functions": [
+        {
+          "name": "test_observation_timestamps_and_validity_are_explicit",
+          "line": 18
+        },
+        {
+          "name": "test_command_context_does_not_supply_default_authority_or_times",
+          "line": 33
+        },
+        {
+          "name": "test_native_observation_acceptance",
+          "line": 58
+        },
+        {
+          "name": "test_native_command_applicability",
+          "line": 76
+        },
+        {
+          "name": "test_missing_freshness_criterion_is_not_success",
+          "line": 82
+        },
+        {
+          "name": "test_future_time_guard_is_observable_in_native_negative_control",
+          "line": 88
+        }
+      ],
+      "calls": {
+        "all": 1,
+        "fields": 1,
+        "len": 2,
+        "load_model": 1,
+        "model.calc": 3,
+        "model.eval": 1,
+        "model.find": 4,
+        "model.find('BlueDog::Architecture::Interfaces::CommandContext').attribute_facts": 1,
+        "model.find(name).attribute_facts": 1,
+        "model_files": 1,
+        "mutant.calc": 1,
+        "p.read_text": 1,
+        "parse_model": 1,
+        "pytest.fixture": 1,
+        "pytest.mark.parametrize": 2,
+        "pytest.raises": 1,
+        "quantity": 7,
+        "set_values": 1,
+        "str": 3,
+        "tuple": 1
+      }
+    },
+    {
+      "path": "tests/test_location_traffic.py",
+      "family": "Behavior and requirement scenarios",
+      "lines": 64,
+      "testFunctions": 5,
+      "findings": "",
+      "sha256": "03981bc0feb8ee1666ac52bb7f90926a19b3d317f14e093e6e22653b29dd5f9f",
+      "functions": [
+        {
+          "name": "test_conditional_exposure_is_not_launch_authorization",
+          "line": 24
+        },
+        {
+          "name": "test_missing_scope_or_time_support_is_not_zero_exposure",
+          "line": 40
+        },
+        {
+          "name": "test_low_exposure_never_waives_acceptance",
+          "line": 51
+        },
+        {
+          "name": "test_delay_can_invalidate_previously_supported_window",
+          "line": 54
+        },
+        {
+          "name": "test_hazard_and_verification_cases_remain_explicit",
+          "line": 60
+        }
+      ],
+      "calls": {
+        "args.update": 1,
+        "dict": 1,
+        "load_model": 1,
+        "model.find": 2,
+        "model.run_analysis": 1,
+        "numerical_value": 1,
+        "pytest.fixture": 1,
+        "pytest.mark.parametrize": 2,
+        "window": 6
+      }
+    },
+    {
+      "path": "tests/test_maneuver_dynamics.py",
+      "family": "Behavior and requirement scenarios",
+      "lines": 165,
+      "testFunctions": 12,
+      "findings": "",
+      "sha256": "60fff7f08ac01291ba59ae1dfe7e6c57feeaede55bb025102cafe2ca118c99a0",
+      "functions": [
+        {
+          "name": "test_command_delivery_does_not_teleport_heading_or_finish_a_slow_turn",
+          "line": 13
+        },
+        {
+          "name": "test_each_maneuver_loses_speed_with_bounded_deceleration",
+          "line": 31
+        },
+        {
+          "name": "test_rudder_authority_uses_water_speed_not_current_and_zero_rudder_cannot_turn",
+          "line": 40
+        },
+        {
+          "name": "test_turn_trajectory_converges_under_time_refinement",
+          "line": 64
+        },
+        {
+          "name": "test_hazard_appearing_during_turn_is_scored_without_preempting_it",
+          "line": 71
+        },
+        {
+          "name": "test_shortest_turn_classification_includes_both_tacks_and_gybes",
+          "line": 84
+        },
+        {
+          "name": "test_engine_option_records_actual_bounded_steps_and_keeps_legacy_explicit",
+          "line": 92
+        },
+        {
+          "name": "test_unknown_or_nonphysical_coefficient_is_rejected",
+          "line": 106
+        },
+        {
+          "name": "test_engine_calm_current_does_not_create_rudder_authority",
+          "line": 112
+        },
+        {
+          "name": "test_engine_uses_candidate_provider_at_the_achieved_heading",
+          "line": 123
+        },
+        {
+          "name": "test_capsize_does_not_relabel_interrupted_turn_as_completed",
+          "line": 143
+        },
+        {
+          "name": "test_cancelled_pending_command_is_never_applied_or_completed",
+          "line": 156
+        }
+      ],
+      "calls": {
+        "CommandClock": 3,
+        "Event": 2,
+        "LineString": 1,
+        "ManeuverDynamics": 11,
+        "Traffic": 1,
+        "abs": 3,
+        "actual_angles.append": 1,
+        "all": 4,
+        "angle_error": 1,
+        "any": 1,
+        "clock.advance": 4,
+        "clock.busy": 2,
+        "clock.cancel": 1,
+        "clock.select": 5,
+        "fixture": 4,
+        "float": 1,
+        "len": 1,
+        "m.step": 8,
+        "maneuver_kind": 4,
+        "monkeypatch.setattr": 1,
+        "np.array": 2,
+        "np.asarray": 6,
+        "np.linalg.norm": 1,
+        "np.ndim": 1,
+        "np.zeros": 3,
+        "np.zeros_like": 1,
+        "pytest.approx": 9,
+        "pytest.mark.parametrize": 1,
+        "pytest.raises": 5,
+        "range": 5,
+        "round": 1,
+        "rudder_failed.step": 1,
+        "simulate": 5,
+        "stopped.step": 1,
+        "target.collides": 1,
+        "trajectory": 2
+      }
+    },
+    {
+      "path": "tests/test_marine_libraries.py",
+      "family": "Numerical methods and independent checks",
+      "lines": 23,
+      "testFunctions": 2,
+      "findings": "",
+      "sha256": "7e6ee06ac5d63442dc48ade2f10cf188bf29795a20011008c64934b7339731b0",
+      "functions": [
+        {
+          "name": "test_libraries_validate_without_blue_dog",
+          "line": 5
+        },
+        {
+          "name": "test_another_boat_can_use_actuation_without_vehicle_requirements",
+          "line": 12
+        }
+      ],
+      "calls": {
+        "(ROOT / 'models/libraries').rglob": 2,
+        "case.write_text": 1,
+        "file.read_text": 1,
+        "json.loads": 1,
+        "native": 1,
+        "tuple": 2,
+        "validate": 1
+      }
+    },
+    {
+      "path": "tests/test_mission_execution.py",
+      "family": "Behavior and requirement scenarios",
+      "lines": 174,
+      "testFunctions": 19,
+      "findings": "",
+      "sha256": "a10bfd4dd67472914d3e127d7f4a03679e89913dc0a3130e3379ff0ef4f03267",
+      "functions": [
+        {
+          "name": "test_mission_crosses_all_gates_in_order",
+          "line": 21
+        },
+        {
+          "name": "test_monitoring_outage_does_not_require_intervention",
+          "line": 29
+        },
+        {
+          "name": "test_intervention_disqualifies_attempt",
+          "line": 36
+        },
+        {
+          "name": "test_horizon_is_censoring_not_deadline_failure",
+          "line": 40
+        },
+        {
+          "name": "test_no_harvesting_can_complete_finite_mission",
+          "line": 46
+        },
+        {
+          "name": "test_reserve_depletion_stops_mission",
+          "line": 53
+        },
+        {
+          "name": "test_fast_crossing_traffic_cannot_tunnel_between_samples",
+          "line": 60
+        },
+        {
+          "name": "test_same_crossing_at_different_times_is_not_collision",
+          "line": 68
+        },
+        {
+          "name": "test_full_tow_footprint_is_used",
+          "line": 73
+        },
+        {
+          "name": "test_native_acceptance_precedence",
+          "line": 86
+        },
+        {
+          "name": "test_continuous_encounter_geometry",
+          "line": 97
+        },
+        {
+          "name": "test_stationary_non_ais_fisherman_is_obstacle_for_declared_duration",
+          "line": 102
+        },
+        {
+          "name": "test_terminal_history_records_reserve_stop",
+          "line": 108
+        },
+        {
+          "name": "test_wind_sensor_outage_does_not_create_station_keeping",
+          "line": 116
+        },
+        {
+          "name": "test_blocked_traffic_domain_stops_instead_of_inventing_safe_control",
+          "line": 123
+        },
+        {
+          "name": "test_integration_refinement_preserves_fixed_controller_behavior",
+          "line": 132
+        },
+        {
+          "name": "test_intervention_is_applied_at_its_time_between_integration_samples",
+          "line": 142
+        },
+        {
+          "name": "test_instant_maneuver_charge_updates_terminal_history_at_same_timestamp",
+          "line": 149
+        },
+        {
+          "name": "test_port_rounding_requires_north_west_south_checkpoints",
+          "line": 158
+        }
+      ],
+      "calls": {
+        "Event": 4,
+        "LineString": 15,
+        "Point": 1,
+        "Traffic": 6,
+        "actor.assess": 1,
+        "actor.collides": 6,
+        "all": 1,
+        "any": 2,
+        "box": 1,
+        "center.buffer": 1,
+        "evaluate_outcome": 1,
+        "fixture": 13,
+        "max": 2,
+        "min": 2,
+        "np.array": 13,
+        "pytest.mark.parametrize": 3,
+        "results.append": 1,
+        "row['outputs'].get": 1,
+        "simulate": 13,
+        "track.distance": 1,
+        "water.difference": 1
+      }
+    },
+    {
+      "path": "tests/test_mission_logic.py",
+      "family": "Behavior and requirement scenarios",
+      "lines": 216,
+      "testFunctions": 19,
+      "findings": "F8",
+      "sha256": "7885e906c83d363d56cf8f3bbc43db21568d12603cbd9bc8513fa5c3705cc98c",
+      "functions": [
+        {
+          "name": "test_abort_latch_survives_restored_inputs_and_run_reset",
+          "line": 10
+        },
+        {
+          "name": "test_supervisor_precedence_and_traffic_mode",
+          "line": 22
+        },
+        {
+          "name": "test_unknown_event_fails_explicitly",
+          "line": 29
+        },
+        {
+          "name": "test_wind_loss_and_expiry_drive_executed_motion",
+          "line": 34
+        },
+        {
+          "name": "test_model_policy_change_changes_simulator_behavior",
+          "line": 44
+        },
+        {
+          "name": "test_native_capsize_observation_policy",
+          "line": 66
+        },
+        {
+          "name": "test_unassisted_righting_preserves_attempt_but_never_sails_inverted",
+          "line": 74
+        },
+        {
+          "name": "test_righting_cannot_erase_disqualifying_event",
+          "line": 90
+        },
+        {
+          "name": "test_unobserved_righting_never_resumes_or_counts_drift_gate_crossings",
+          "line": 97
+        },
+        {
+          "name": "test_righting_without_safety_confirmation_aborts",
+          "line": 108
+        },
+        {
+          "name": "test_righting_without_capsize_is_invalid",
+          "line": 114
+        },
+        {
+          "name": "test_inverted_permissions_are_native_and_fail_closed",
+          "line": 119
+        },
+        {
+          "name": "test_navigation_degradation_requires_confirmed_backup_safety",
+          "line": 130
+        },
+        {
+          "name": "test_event_qualification_persists_in_native_adapter_outside_engine",
+          "line": 142
+        },
+        {
+          "name": "test_low_reserve_capsize_and_communications_outage_latch_once",
+          "line": 152
+        },
+        {
+          "name": "test_safe_capsize_and_navigation_outage_resume_without_hidden_sailing",
+          "line": 164
+        },
+        {
+          "name": "test_navigation_loss_without_backup_confirmation_aborts_during_capsize",
+          "line": 180
+        },
+        {
+          "name": "test_reserve_exhaustion_during_safe_inversion_ends_attempt_with_queued_alert",
+          "line": 192
+        },
+        {
+          "name": "test_simultaneous_navigation_observations_cannot_erase_safety_loss",
+          "line": 209
+        }
+      ],
+      "calls": {
+        "Event": 23,
+        "MissionLogic": 11,
+        "MissionLogic().cycle": 4,
+        "all": 6,
+        "altered.write_text": 1,
+        "any": 10,
+        "fixture": 12,
+        "json.dumps": 1,
+        "load_model": 1,
+        "logic.capsize": 4,
+        "logic.cycle": 13,
+        "logic.event": 2,
+        "model_files": 1,
+        "monkeypatch.setattr": 1,
+        "next": 1,
+        "path.read_text": 1,
+        "path.read_text().replace": 1,
+        "pytest.approx": 1,
+        "pytest.mark.parametrize": 5,
+        "pytest.raises": 2,
+        "row['action'].endswith": 2,
+        "row['inputs'].get": 1,
+        "row['outputs'].get": 2,
+        "simulate": 12,
+        "tuple": 1
+      }
+    },
+    {
+      "path": "tests/test_model_contracts.py",
+      "family": "Runtime and integration contracts",
+      "lines": 105,
+      "testFunctions": 6,
+      "findings": "",
+      "sha256": "ffbad30958f4685f1fea02a1c349ddc4462360580e9e50e3862254ce534a6472",
+      "functions": [
+        {
+          "name": "test_schema_follows_model_names_order_and_dimensions",
+          "line": 16
+        },
+        {
+          "name": "test_unsupported_schema_fails_preparation",
+          "line": 29
+        },
+        {
+          "name": "test_mass_scalar_batch_defaults_and_typed_records",
+          "line": 49
+        },
+        {
+          "name": "test_mass_preconditions_apply_to_scalar_and_batch",
+          "line": 65
+        },
+        {
+          "name": "test_generated_widths_and_finite_checks_cover_both_apis",
+          "line": 78
+        },
+        {
+          "name": "test_stale_precondition_code_is_rejected",
+          "line": 90
+        }
+      ],
+      "calls": {
+        "(ROOT / '.tools/coupled-contract.json').read_text": 1,
+        "(directory / 'manifest.json').read_text": 1,
+        "Calculation": 1,
+        "Calculation(manifest, 'mass', MassResult).load": 1,
+        "OpenSysML": 1,
+        "OpenSysML(binary_path(), (path,)).describe": 1,
+        "binary_path": 1,
+        "d.copy": 1,
+        "describe": 3,
+        "expected.values": 1,
+        "fields": 1,
+        "from_array": 2,
+        "g.copy": 1,
+        "input_record": 1,
+        "json.dumps": 1,
+        "json.loads": 2,
+        "k": 6,
+        "k(**values).values": 1,
+        "k.batch": 5,
+        "len": 2,
+        "list": 4,
+        "manifest.write_text": 1,
+        "model": 2,
+        "np.array": 2,
+        "np.concatenate": 1,
+        "np.empty": 1,
+        "np.isfinite": 1,
+        "np.isfinite(list(k(**values).values())).all": 1,
+        "np.stack": 2,
+        "np.testing.assert_allclose": 1,
+        "os.path.relpath": 1,
+        "p.copy": 1,
+        "path.write_text": 3,
+        "pytest.fixture": 1,
+        "pytest.mark.parametrize": 1,
+        "pytest.raises": 7,
+        "pytest.skip": 1,
+        "record['geometry'].values": 1,
+        "shutil.copyfile": 1,
+        "str": 1,
+        "type": 1,
+        "values.items": 1,
+        "values[field].copy": 1
+      }
+    },
+    {
+      "path": "tests/test_named_configuration.py",
+      "family": "Evidence and configuration",
+      "lines": 104,
+      "testFunctions": 7,
+      "findings": "F8",
+      "sha256": "4eb6f1c61888eab80619cb650db7cb2f884fc6fafc009c19b2f48dbd943c0e04",
+      "functions": [
+        {
+          "name": "test_named_ic01_preserves_the_complete_archived_design",
+          "line": 10
+        },
+        {
+          "name": "test_named_design_can_load_without_reading_archived_results",
+          "line": 20
+        },
+        {
+          "name": "test_native_recovery_cases_distinguish_reserve_and_route_limits",
+          "line": 28
+        },
+        {
+          "name": "test_configuration_mutation_changes_native_inputs_and_recovery_result",
+          "line": 42
+        },
+        {
+          "name": "test_recovery_screen_rejects_negative_exposure",
+          "line": 63
+        },
+        {
+          "name": "test_ic01_recovery_screen_rejects_an_alternate_configuration",
+          "line": 70
+        },
+        {
+          "name": "test_named_demonstration_links_native_arithmetic_to_recovery_policy",
+          "line": 79
+        }
+      ],
+      "calls": {
+        "AssertionError": 1,
+        "all": 1,
+        "altered.write_text": 1,
+        "analysis_values": 3,
+        "any": 2,
+        "dict": 3,
+        "float": 1,
+        "integrated_sizing.named_configuration": 1,
+        "json.loads": 1,
+        "len": 1,
+        "load_model": 5,
+        "load_model().run_analysis": 2,
+        "model.run_analysis": 2,
+        "model_files": 1,
+        "monkeypatch.setattr": 1,
+        "named_configuration": 1,
+        "numerical_value": 1,
+        "original.read_text": 1,
+        "output.read_text": 1,
+        "pytest.approx": 4,
+        "r['outputs'].get": 2,
+        "run": 2,
+        "run_record": 1,
+        "scalar_outputs": 4,
+        "set": 2,
+        "source.replace": 2,
+        "tuple": 1,
+        "validate": 1,
+        "zip": 1
+      }
+    },
+    {
+      "path": "tests/test_namespace_structure.py",
+      "family": "Native semantic audits",
+      "lines": 50,
+      "testFunctions": 3,
+      "findings": "",
+      "sha256": "c5fa0885458a9758957880013335dce92b707ef35be3cf5fbf9ab9827d20fcdd",
+      "functions": [
+        {
+          "name": "test_boat_and_independent_challenge_have_separate_native_roots",
+          "line": 7
+        },
+        {
+          "name": "test_engineering_areas_are_owned_packages_with_canonical_identities",
+          "line": 24
+        },
+        {
+          "name": "test_real_studies_bind_canonical_owned_elements_without_alias_facades",
+          "line": 40
+        }
+      ],
+      "calls": {
+        "all": 1,
+        "dict": 1,
+        "identifier.startswith": 1,
+        "list": 1,
+        "load_model": 3,
+        "load_study": 1,
+        "model.get": 6,
+        "model.query": 1,
+        "model_files": 1,
+        "owned_sources.items": 1,
+        "package.id.startswith": 1,
+        "path.is_relative_to": 2,
+        "resolve_selector": 2,
+        "roots[str(path)].children": 2,
+        "row.get": 1,
+        "str": 2,
+        "subject.startswith": 1,
+        "zip": 1
+      }
+    },
+    {
+      "path": "tests/test_native_kernel.py",
+      "family": "Runtime and integration contracts",
+      "lines": 42,
+      "testFunctions": 3,
+      "findings": "",
+      "sha256": "e34ea383e5f7dc69d64c16a78c8c038caab4f0e9642a655171fa38f2f999efba",
+      "functions": [
+        {
+          "name": "test_real_operation_batch_matches_scalar",
+          "line": 6
+        },
+        {
+          "name": "test_real_surface_output_types",
+          "line": 25
+        },
+        {
+          "name": "test_generated_runtime_recovers_after_a_failed_row",
+          "line": 34
+        }
+      ],
+      "calls": {
+        "calculation": 1,
+        "calculation(x=v).as_array": 1,
+        "calculation.batch": 1,
+        "dict": 1,
+        "getattr": 1,
+        "input_record": 1,
+        "k": 2,
+        "k(**shared, state=s).values": 1,
+        "k(x=valid).as_array": 1,
+        "k.batch": 3,
+        "list": 1,
+        "np.array": 1,
+        "np.isnan": 1,
+        "np.isnan(result.values[1]).all": 1,
+        "np.linspace": 1,
+        "np.testing.assert_allclose": 2,
+        "np.testing.assert_array_equal": 2,
+        "np.tile": 1,
+        "pytest.mark.parametrize": 1,
+        "pytest.raises": 1,
+        "valid.copy": 1
+      }
+    },
+    {
+      "path": "tests/test_navigation_campaign.py",
+      "family": "Evidence and configuration",
+      "lines": 28,
+      "testFunctions": 2,
+      "findings": "",
+      "sha256": "aeedeec323d8ed0ce6cbf43b1149699abd3b3627ecf9cdb8a5abf7356f9ee3c4",
+      "functions": [
+        {
+          "name": "test_navigation_replay_retains_native_provenance_and_frozen_scope",
+          "line": 7
+        },
+        {
+          "name": "test_summary_keeps_adverse_controls_and_refusal_separate_from_steering",
+          "line": 18
+        }
+      ],
+      "calls": {
+        "Counter": 1,
+        "all": 2,
+        "dict": 1,
+        "len": 1,
+        "record['summary'].items": 1,
+        "run_record": 2,
+        "sum": 1,
+        "verify_run_sources": 1
+      }
+    },
+    {
+      "path": "tests/test_navigation_integration.py",
+      "family": "Behavior and requirement scenarios",
+      "lines": 168,
+      "testFunctions": 15,
+      "findings": "",
+      "sha256": "42cb8f9a30bae27ac933a649c55628a258d5d189fc9320054f50adb15ef73186",
+      "functions": [
+        {
+          "name": "test_stand_on_holds_until_assessed_escalation",
+          "line": 20
+        },
+        {
+          "name": "test_unknown_observed_status_cannot_approve_candidate",
+          "line": 42
+        },
+        {
+          "name": "test_overtaking_memory_survives_track_loss_and_releases_on_observed_clearance",
+          "line": 48
+        },
+        {
+          "name": "test_unknown_clearance_does_not_erase_overtaking_memory",
+          "line": 58
+        },
+        {
+          "name": "test_navigation_metadata_is_explicit_and_delayed_with_observation",
+          "line": 65
+        },
+        {
+          "name": "test_navigation_cannot_use_truth_or_rescue_an_unseen_target",
+          "line": 75
+        },
+        {
+          "name": "test_unobserved_future_turn_cannot_change_navigation_decision",
+          "line": 84
+        },
+        {
+          "name": "test_committed_turn_does_not_need_a_second_heading_change",
+          "line": 96
+        },
+        {
+          "name": "test_independent_channel_duty_is_not_skipped_when_pair_is_clear",
+          "line": 102
+        },
+        {
+          "name": "test_replay_hashes_include_native_decisions",
+          "line": 109
+        },
+        {
+          "name": "test_depower_is_not_a_substantial_heading_change",
+          "line": 116
+        },
+        {
+          "name": "test_empty_scene_has_identical_candidate_grid_in_both_modes",
+          "line": 124
+        },
+        {
+          "name": "test_new_target_during_drift_is_not_hidden_by_safe_eventual_heading",
+          "line": 134
+        },
+        {
+          "name": "test_approval_cannot_carry_a_skipped_pair_into_a_new_command",
+          "line": 150
+        },
+        {
+          "name": "test_new_candidate_segment_conflict_is_checked_even_when_holding_is_clear",
+          "line": 161
+        }
+      ],
+      "calls": {
+        "LineString": 5,
+        "NavigationAssessment": 11,
+        "Observations": 6,
+        "SensorEnvelope": 6,
+        "Traffic": 4,
+        "assess": 11,
+        "assess(nav, []).any": 1,
+        "assess(nav, [], position=[200.0, 0.0]).any": 1,
+        "assess(nav, [target()]).any": 1,
+        "assess(nav, [target()], position=[200.0, 0.0]).any": 1,
+        "assess(nav, [target({})]).any": 1,
+        "candidate": 10,
+        "default.observe": 1,
+        "dict": 2,
+        "evaluate": 2,
+        "explicit.observe": 3,
+        "fixture": 3,
+        "inputs.update": 1,
+        "masks.append": 1,
+        "nav.assess": 3,
+        "nav.selected": 2,
+        "nav.summary": 1,
+        "np.array": 17,
+        "np.array_equal": 1,
+        "np.asarray": 1,
+        "np.ones": 1,
+        "np.zeros": 10,
+        "observations.observe": 2,
+        "pytest.raises": 1,
+        "replace": 1,
+        "simulate": 4,
+        "source_hashes": 1,
+        "target": 9,
+        "trajectory_clear": 2
+      }
+    },
+    {
+      "path": "tests/test_oosem_audit.py",
+      "family": "Native semantic audits",
+      "lines": 81,
+      "testFunctions": 6,
+      "findings": "",
+      "sha256": "7932fa13a6bf73cd45069667ac9288d57955411343b8925b81583ceeca2e7be6",
+      "functions": [
+        {
+          "name": "test_current_coverage_distinguishes_plans_studies_and_future_scope",
+          "line": 19
+        },
+        {
+          "name": "test_removing_a_current_verification_objective_is_detected",
+          "line": 33
+        },
+        {
+          "name": "test_unregistered_evidence_is_rejected",
+          "line": 42
+        },
+        {
+          "name": "test_explicit_current_mission_annotation_does_not_hide_missing_verification",
+          "line": 52
+        },
+        {
+          "name": "test_manifest_input_artifact_change_is_rejected",
+          "line": 61
+        },
+        {
+          "name": "test_challenge_dependencies_stay_independent_and_blue_dog_adopts_them",
+          "line": 74
+        }
+      ],
+      "calls": {
+        "(directory / 'manifest.json').write_text": 1,
+        "(directory / 'orphan.json').write_text": 1,
+        "(tmp_path / 'input.json').write_bytes": 3,
+        "all": 3,
+        "any": 4,
+        "assert_model_diagnostics": 1,
+        "audit.archive_audit": 1,
+        "audit.manifest_integrity": 3,
+        "audit.native_audit": 3,
+        "directory.mkdir": 1,
+        "hashlib.sha256": 1,
+        "hashlib.sha256(original).hexdigest": 1,
+        "json.dumps": 1,
+        "model_files": 2,
+        "monkeypatch.setattr": 2,
+        "original.replace": 1,
+        "p.read_text": 2,
+        "pytest.fixture": 1,
+        "pytest.raises": 2,
+        "r['element']['id'].startswith": 1,
+        "replace_unique": 1,
+        "set_values": 1,
+        "str": 2,
+        "sum": 1,
+        "text.count": 1,
+        "v['id'].startswith": 3
+      }
+    },
+    {
+      "path": "tests/test_passage_exposure.py",
+      "family": "CLI and value decoding",
+      "lines": 31,
+      "testFunctions": 2,
+      "findings": "",
+      "sha256": "1452fb2dd550c28ba163583b6b381242edb01a3e9027258afdeaa7a7394486d2",
+      "functions": [
+        {
+          "name": "test_equal_survival_contours_and_faster_example",
+          "line": 7
+        },
+        {
+          "name": "test_gorge_does_not_inherit_future_mission_constraints",
+          "line": 19
+        }
+      ],
+      "calls": {
+        "dict": 1,
+        "math.exp": 3,
+        "native_value": 2,
+        "pytest.approx": 3,
+        "run_model": 2,
+        "zip": 1
+      }
+    },
+    {
+      "path": "tests/test_perception.py",
+      "family": "Behavior and requirement scenarios",
+      "lines": 112,
+      "testFunctions": 11,
+      "findings": "",
+      "sha256": "677e9678fc0ac0bc2e55ba268218a90370e226738683b9eaac6d42d72789ce6d",
+      "functions": [
+        {
+          "name": "test_latency_expiry_and_dropout",
+          "line": 16
+        },
+        {
+          "name": "test_no_future_track_or_future_appearance_leaks",
+          "line": 26
+        },
+        {
+          "name": "test_range_cooperation_and_weeds_are_separate",
+          "line": 35
+        },
+        {
+          "name": "test_total_misses_cannot_be_rescued_by_truth_guard",
+          "line": 42
+        },
+        {
+          "name": "test_seeded_observations_are_repeatable",
+          "line": 54
+        },
+        {
+          "name": "test_native_distance_and_energy_sensitivities",
+          "line": 66
+        },
+        {
+          "name": "test_common_cause_loss_does_not_invent_backup",
+          "line": 79
+        },
+        {
+          "name": "test_invalid_envelope_rejected",
+          "line": 87
+        },
+        {
+          "name": "test_night_reduces_noncooperative_range_and_position_error_is_bounded",
+          "line": 92
+        },
+        {
+          "name": "test_unseen_weed_contact_is_independently_scored",
+          "line": 101
+        },
+        {
+          "name": "test_reports_publish_model_ranges_and_provisional_stack_energy",
+          "line": 107
+        }
+      ],
+      "calls": {
+        "(rendered_site / 'imports/docs/encounter-feasibility.md').read_text": 1,
+        "Event": 1,
+        "LineString": 4,
+        "Observations": 10,
+        "Observations(e).observe": 4,
+        "Observations(e, night=True).observe": 1,
+        "SensorEnvelope": 8,
+        "Traffic": 4,
+        "a.position": 1,
+        "actor": 6,
+        "analysis_values": 1,
+        "any": 1,
+        "contact.position": 1,
+        "distance": 3,
+        "fixture": 4,
+        "float": 4,
+        "len": 3,
+        "load_model": 1,
+        "np.array": 9,
+        "np.linalg.norm": 1,
+        "np.zeros": 5,
+        "p.observe": 1,
+        "positions.append": 1,
+        "provider.observe": 8,
+        "pytest.approx": 5,
+        "pytest.mark.parametrize": 2,
+        "pytest.raises": 1,
+        "range": 2,
+        "replace": 2,
+        "results.append": 1,
+        "scalar_calculation": 3,
+        "seen.position": 1,
+        "simulate": 4,
+        "truth[0].position": 1,
+        "tuple": 1
+      }
+    },
+    {
+      "path": "tests/test_projection_sections.py",
+      "family": "Runtime and integration contracts",
+      "lines": 96,
+      "testFunctions": 6,
+      "findings": "",
+      "sha256": "2832d17be8609e9d98d77d10bfb9f421edc27df0989d3fe122fff7d6a35048e0",
+      "functions": [
+        {
+          "name": "test_each_declared_projection_updates_only_its_own_bytes",
+          "line": 18
+        },
+        {
+          "name": "test_missing_duplicate_reversed_or_overlapping_markers_cannot_overwrite_model",
+          "line": 50
+        },
+        {
+          "name": "test_projection_content_cannot_inject_section_boundaries",
+          "line": 59
+        },
+        {
+          "name": "test_freshness_check_reports_section_without_modifying_canonical_document",
+          "line": 68
+        },
+        {
+          "name": "test_unknown_section_and_damaged_indentation_are_explicit",
+          "line": 77
+        },
+        {
+          "name": "test_generator_package_arguments_preserve_legacy_identity_without_qualified_declarations",
+          "line": 88
+        }
+      ],
+      "calls": {
+        "''.join": 1,
+        "(f'        // BEGIN GENERATED PROJECTION: {key}\\n' + indented + f'        // END GENERATED PROJECTION: {key}\\n').encode": 1,
+        "SECTIONS.values": 1,
+        "SECTIONS[key].rsplit": 1,
+        "b''.join": 1,
+        "before.replace": 1,
+        "block": 9,
+        "block('current-sizing').replace": 1,
+        "canonical.rsplit": 1,
+        "check_projection": 2,
+        "line.strip": 1,
+        "list": 1,
+        "path.read_bytes": 8,
+        "path.stat": 2,
+        "path.write_bytes": 5,
+        "projection_package": 5,
+        "pytest.mark.parametrize": 2,
+        "pytest.raises": 6,
+        "read_projection": 3,
+        "source.splitlines": 1,
+        "write_projection": 4
+      }
+    },
+    {
+      "path": "tests/test_protocol_values.py",
+      "family": "Runtime and integration contracts",
+      "lines": 39,
+      "testFunctions": 4,
+      "findings": "",
+      "sha256": "fca2e808e299dfbd760259940ed80ea798b865be20812a0585539641722d6776",
+      "functions": [
+        {
+          "name": "test_scalar_boundary_preserves_explicit_single_element_vectors_and_native_reply",
+          "line": 17
+        },
+        {
+          "name": "test_scalar_boundary_rejects_zero_and_multiple_values",
+          "line": 24
+        },
+        {
+          "name": "test_scalar_calculation_keeps_false",
+          "line": 30
+        },
+        {
+          "name": "test_scalar_calculation_rejects_non_scalar_cardinality",
+          "line": 36
+        }
+      ],
+      "calls": {
+        "Model": 2,
+        "SimpleNamespace": 9,
+        "pytest.mark.parametrize": 3,
+        "pytest.raises": 2,
+        "scalar_calculation": 2,
+        "scalar_outputs": 2
+      }
+    },
+    {
+      "path": "tests/test_recorded_evidence.py",
+      "family": "Evidence and configuration",
+      "lines": 61,
+      "testFunctions": 5,
+      "findings": "",
+      "sha256": "ac8ec26128822de9514cb90de6342eced0bcd97ae4132b99cf06bc751b879ba0",
+      "functions": [
+        {
+          "name": "test_recorded_sources_match_original_revision",
+          "line": 4
+        },
+        {
+          "name": "test_archived_candidate_is_not_relabelled_as_verified",
+          "line": 8
+        },
+        {
+          "name": "test_model_projection_matches_immutable_evidence",
+          "line": 14
+        },
+        {
+          "name": "test_native_record_review_distinguishes_nominal_and_adverse_cases",
+          "line": 21
+        },
+        {
+          "name": "test_archive_preserves_dependencies_and_rejects_changed_sources",
+          "line": 32
+        }
+      ],
+      "calls": {
+        "(destination / 'input.json').exists": 1,
+        "(root / 'evidence/runs/bad-study').exists": 1,
+        "(root / 'model.sysml').write_text": 1,
+        "baseline_record": 1,
+        "dependency.write_text": 2,
+        "json.dumps": 4,
+        "json.loads": 1,
+        "model_source": 1,
+        "monkeypatch.setattr": 2,
+        "native": 1,
+        "output.write_text": 2,
+        "pytest.raises": 2,
+        "read_projection": 1,
+        "records.archive_run": 3,
+        "records.digest": 3,
+        "records.verify_run_sources": 1,
+        "root.mkdir": 1,
+        "str": 1,
+        "subprocess.run": 3,
+        "verify_baseline_sources": 1,
+        "work.mkdir": 1
+      }
+    },
+    {
+      "path": "tests/test_recovery_trade.py",
+      "family": "CLI and value decoding",
+      "lines": 58,
+      "testFunctions": 4,
+      "findings": "F3",
+      "sha256": "12d811356de5395c63f61ff8968b022f041f37d021564fc91c42d145f6f4bbfe",
+      "functions": [
+        {
+          "name": "test_example_outputs_and_unproven_gates",
+          "line": 25
+        },
+        {
+          "name": "test_insufficient_reserve_fails_objective",
+          "line": 36
+        },
+        {
+          "name": "test_invalid_inputs_are_not_accepted",
+          "line": 45
+        },
+        {
+          "name": "test_static_reference_and_diameter_sensitivity",
+          "line": 52
+        }
+      ],
+      "calls": {
+        "' '.join": 1,
+        "assert_model_diagnostics": 1,
+        "bindings.items": 1,
+        "check_values": 4,
+        "check_values(report['checks'][0])['idealPower'].split": 2,
+        "float": 4,
+        "json.loads": 1,
+        "native_recovery_trade": 1,
+        "pytest.approx": 4,
+        "pytest.mark.parametrize": 1,
+        "re.fullmatch": 1,
+        "run_model": 1,
+        "values['electricalPower'].split": 1,
+        "variant": 4,
+        "zip": 1
+      }
+    },
+    {
+      "path": "tests/test_relationship_semantics.py",
+      "family": "Publication and semantic inventories",
+      "lines": 173,
+      "testFunctions": 8,
+      "findings": "F2",
+      "sha256": "924832dbedca7bdf9cabff42efd20eb0e120e25d60dcaa0a3f426fefe64667c2",
+      "functions": [
+        {
+          "name": "test_mixed_compact_and_native_diagram_identities",
+          "line": 10
+        },
+        {
+          "name": "test_common_namespace_labels_resolve_through_unique_native_identities",
+          "line": 22
+        },
+        {
+          "name": "test_formal_refinements_are_distinct_from_design_dependencies",
+          "line": 43
+        },
+        {
+          "name": "test_semantic_diagrams_are_small_connected_native_views",
+          "line": 73
+        },
+        {
+          "name": "test_authored_pages_contain_views_not_copied_diagrams",
+          "line": 107
+        },
+        {
+          "name": "test_requirement_context_does_not_repeat_authoritative_statements",
+          "line": 137
+        },
+        {
+          "name": "test_construction_views_show_model_basis_and_qualification",
+          "line": 146
+        },
+        {
+          "name": "test_typed_native_nodes_disambiguate_identical_display_suffixes",
+          "line": 164
+        }
+      ],
+      "calls": {
+        "(rendered_site / 'imports/docs/requirements/requirements-mission.md').read_text": 1,
+        "(rendered_site / 'imports/docs/requirements/requirements-practicality.md').read_text": 1,
+        "(rendered_site / f'imports/docs/{name}.md').read_text": 1,
+        "(rendered_site / f'imports/docs/{page}.md').read_text": 1,
+        "Path": 2,
+        "Path(f'docs/{name}.md').read_text": 1,
+        "Path(f'docs/{page}.md').read_text": 1,
+        "block.info.split": 3,
+        "block.info.startswith": 2,
+        "blocks": 4,
+        "construction.count": 1,
+        "diagram_nodes": 1,
+        "envelope.count": 1,
+        "include_basis": 4,
+        "iter": 1,
+        "len": 7,
+        "materials.count": 2,
+        "native": 1,
+        "next": 6,
+        "pytest.fixture": 1,
+        "pytest.mark.parametrize": 1,
+        "pytest.raises": 2,
+        "re.findall": 8,
+        "re.search": 1,
+        "relationship_report.split": 1,
+        "rendered.count": 1,
+        "set": 1,
+        "text.count": 2,
+        "token.info.split": 2,
+        "token.info.split()[1].endswith": 1
+      }
+    },
+    {
+      "path": "tests/test_reliability.py",
+      "family": "CLI and value decoding",
+      "lines": 154,
+      "testFunctions": 12,
+      "findings": "F3",
+      "sha256": "2850b1623d8aba6789c3fab56325aed09e65c92e9915c3dd09a1f06f0312af97",
+      "functions": [
+        {
+          "name": "test_synthetic_exposure_and_evidence_gate",
+          "line": 21
+        },
+        {
+          "name": "test_holds_increase_exposure_and_tighten_budget",
+          "line": 35
+        },
+        {
+          "name": "test_invalid_profile_cannot_pass",
+          "line": 53
+        },
+        {
+          "name": "test_positive_but_inadequate_progress_fails",
+          "line": 60
+        },
+        {
+          "name": "test_common_cause_rate_is_included",
+          "line": 68
+        },
+        {
+          "name": "test_failures_invalidate_zero_failure_demonstration",
+          "line": 75
+        },
+        {
+          "name": "test_accepted_but_short_test_is_a_verification_failure",
+          "line": 82
+        },
+        {
+          "name": "test_accepted_synthetic_fixture_exercises_pass_path",
+          "line": 95
+        },
+        {
+          "name": "test_dfmea_starter_stays_open_and_has_real_links",
+          "line": 108
+        },
+        {
+          "name": "test_slow_progress_is_allowed_with_sufficient_qualified_exposure",
+          "line": 123
+        },
+        {
+          "name": "test_binding_duration_is_independent_of_provisional_reliability",
+          "line": 136
+        },
+        {
+          "name": "test_duration_cannot_pass_an_accepted_profile_beyond_qualified_exposure",
+          "line": 151
+        }
+      ],
+      "calls": {
+        "assert_model_diagnostics": 1,
+        "cruise": 14,
+        "float": 10,
+        "load_model": 1,
+        "load_model().run_analysis": 1,
+        "native": 1,
+        "pytest.approx": 3,
+        "pytest.mark.parametrize": 2,
+        "run_model": 1,
+        "scalar_display": 1,
+        "str": 1,
+        "str(accepted).lower": 1,
+        "v.get": 2,
+        "v['groundSpeeds'].count": 1
+      }
+    },
+    {
+      "path": "tests/test_requirement_quality.py",
+      "family": "Native semantic audits",
+      "lines": 39,
+      "testFunctions": 2,
+      "findings": "",
+      "sha256": "0b20817a9d28c43d9e8eb2d706742c1e628d97c5dab7f91f4f18dfe7b51792ec",
+      "functions": [
+        {
+          "name": "test_new_process_and_disturbance_outcomes_have_direct_objectives",
+          "line": 12
+        },
+        {
+          "name": "test_open_allocations_and_procedure_choices_have_reviewable_closure_records",
+          "line": 28
+        }
+      ],
+      "calls": {
+        "all": 4,
+        "len": 3,
+        "load_model": 1,
+        "model_files": 1,
+        "pytest.fixture": 1,
+        "quality_model.run_document_query": 4,
+        "range": 1
+      }
+    },
+    {
+      "path": "tests/test_requirements.py",
+      "family": "Publication and semantic inventories",
+      "lines": 221,
+      "testFunctions": 12,
+      "findings": "F1,F2",
+      "sha256": "55e84dbab451b4643c88b8439d6b8d64cc5cdaf3e0cb582930bfc035911e129d",
+      "functions": [
+        {
+          "name": "test_native_validation",
+          "line": 34
+        },
+        {
+          "name": "test_challenge_is_standalone",
+          "line": 37
+        },
+        {
+          "name": "test_standalone_challenge_rejects_a_boat_dependency",
+          "line": 50
+        },
+        {
+          "name": "test_diagram_preserves_expected_derivations",
+          "line": 62
+        },
+        {
+          "name": "test_use_case_and_satisfaction_traceability",
+          "line": 78
+        },
+        {
+          "name": "test_mission_drivers_do_not_entail_owner_constraints",
+          "line": 102
+        },
+        {
+          "name": "test_register_preserves_ids_status_and_relationships",
+          "line": 115
+        },
+        {
+          "name": "test_focused_views_cover_all_derivations",
+          "line": 143
+        },
+        {
+          "name": "test_statements_exclude_supporting_material",
+          "line": 167
+        },
+        {
+          "name": "test_planned_verification_cannot_report_a_pass",
+          "line": 191
+        },
+        {
+          "name": "test_oosem_scenarios_render_declared_behavior",
+          "line": 205
+        },
+        {
+          "name": "test_oosem_context_exposes_mission_participants",
+          "line": 218
+        }
+      ],
+      "calls": {
+        "Path": 3,
+        "Path('docs/figures/requirements-derivation.md').exists": 1,
+        "Path('docs/requirements').glob": 1,
+        "Path(__file__).with_name": 1,
+        "Path(__file__).with_name('atomic_requirements.json').read_text": 1,
+        "SimpleNamespace": 1,
+        "all": 3,
+        "any": 1,
+        "assert_model_diagnostics": 2,
+        "challenge.get": 2,
+        "diagram_nodes": 1,
+        "dict": 2,
+        "edges.add": 1,
+        "expected.update": 9,
+        "integrated.get": 4,
+        "json.loads": 2,
+        "len": 12,
+        "line.startswith": 2,
+        "load_model": 1,
+        "model.nodes.items": 1,
+        "name.rsplit": 2,
+        "native": 8,
+        "native_graph": 1,
+        "native_register": 1,
+        "nodes.items": 1,
+        "page.read_text": 1,
+        "parse_model": 2,
+        "path.read_text": 2,
+        "published_model.markdown.splitlines": 1,
+        "pytest.fixture": 1,
+        "pytest.mark.parametrize": 2,
+        "pytest.raises": 1,
+        "range": 6,
+        "re.findall": 10,
+        "re.search": 1,
+        "refinements.add": 1,
+        "run_model": 1,
+        "set": 9,
+        "str": 3,
+        "text.split": 1,
+        "tuple": 1,
+        "zip": 1
+      }
+    },
+    {
+      "path": "tests/test_risk_cube.py",
+      "family": "Publication and semantic inventories",
+      "lines": 41,
+      "testFunctions": 4,
+      "findings": "",
+      "sha256": "829fd647ad0217470dcce52739190599a7ee4fa95cfd62bc2259ae5dff31d694",
+      "functions": [
+        {
+          "name": "test_ordinal_classes_do_not_accept_numeric_probabilities",
+          "line": 5
+        },
+        {
+          "name": "test_native_risks_have_explicit_qualitative_assessments",
+          "line": 14
+        },
+        {
+          "name": "test_render_places_assessed_and_retains_unknown",
+          "line": 24
+        },
+        {
+          "name": "test_risk_kinds_have_separate_cubes",
+          "line": 34
+        }
+      ],
+      "calls": {
+        "(tmp_path / 'cube.svg').read_text": 1,
+        "all": 3,
+        "coordinate": 5,
+        "dict": 4,
+        "len": 1,
+        "next": 1,
+        "paths['schedule'].read_text": 2,
+        "paths['technical'].read_text": 2,
+        "pytest.raises": 1,
+        "r['status'].split": 1,
+        "read_rows": 1,
+        "render": 1,
+        "render(tmp_path, rows).read_text": 1,
+        "render_all": 1,
+        "set": 1
+      }
+    },
+    {
+      "path": "tests/test_routing.py",
+      "family": "Behavior and requirement scenarios",
+      "lines": 55,
+      "testFunctions": 6,
+      "findings": "",
+      "sha256": "1b8fe3d23f73013ddc350aa6807bb7f1899760a378f37c85b8e3086cebb1af0d",
+      "functions": [
+        {
+          "name": "test_route_goes_around_island_without_shortcutting",
+          "line": 7
+        },
+        {
+          "name": "test_disconnected_water_is_not_bridged",
+          "line": 15
+        },
+        {
+          "name": "test_gate_on_land_is_rejected",
+          "line": 21
+        },
+        {
+          "name": "test_current_rounding_and_return_remain_chart_clear",
+          "line": 26
+        },
+        {
+          "name": "test_commercial_encounters_exclude_archived_reaches_outside_course",
+          "line": 37
+        },
+        {
+          "name": "test_both_legs_use_the_selected_bridge_span",
+          "line": 49
+        }
+      ],
+      "calls": {
+        "all": 3,
+        "box": 6,
+        "box(0, 0, 1000, 500).difference": 1,
+        "box(0, 0, 400, 400).union": 1,
+        "build": 3,
+        "gates.values": 1,
+        "mission_inputs": 1,
+        "path.intersects": 3,
+        "paths[1].intersects": 1,
+        "paths[2].intersects": 1,
+        "pytest.approx": 1,
+        "pytest.raises": 2,
+        "reference_route": 3,
+        "rounding_paths": 2,
+        "route.envelope.covers": 1,
+        "sum": 1,
+        "traffic_scenarios": 1,
+        "water.covers": 3
+      }
+    },
+    {
+      "path": "tests/test_safety_reliability.py",
+      "family": "Native semantic audits",
+      "lines": 84,
+      "testFunctions": 7,
+      "findings": "",
+      "sha256": "7f2e407e499e673f60ece49adede96cb6c2dc78e907891a1428db71f224b88bf",
+      "functions": [
+        {
+          "name": "test_initial_hazards_have_controls_plans_and_critical_contributors",
+          "line": 17
+        },
+        {
+          "name": "test_wrong_configuration_is_detected",
+          "line": 28
+        },
+        {
+          "name": "test_missing_hazard_argument_link_is_detected",
+          "line": 38
+        },
+        {
+          "name": "test_incomplete_synthetic_disposition_cannot_close",
+          "line": 46
+        },
+        {
+          "name": "test_complete_synthetic_disposition_exercises_native_precondition_only",
+          "line": 58
+        },
+        {
+          "name": "test_unreviewed_rate_model_cannot_become_supported",
+          "line": 69
+        },
+        {
+          "name": "test_rendered_hazards_keep_evidence_and_acceptance_open",
+          "line": 80
+        }
+      ],
+      "calls": {
+        "' '.join": 4,
+        "(rendered_site / 'imports/docs/reliability.md').read_text": 1,
+        "all": 3,
+        "assert_model_diagnostics": 1,
+        "delete_symbols": 1,
+        "dict": 2,
+        "field.endswith": 1,
+        "len": 1,
+        "links.values": 1,
+        "m.eval": 3,
+        "m.run_analysis": 1,
+        "model_files": 1,
+        "native_safety_audit": 3,
+        "p.read_text": 1,
+        "parse_model": 3,
+        "pytest.fixture": 2,
+        "pytest.mark.parametrize": 3,
+        "range": 1,
+        "report['support'].values": 1,
+        "set_values": 1,
+        "str": 3,
+        "str(k != missing).lower": 1,
+        "sum": 1,
+        "tuple": 1,
+        "values.items": 1
+      }
+    },
+    {
+      "path": "tests/test_sail_trade.py",
+      "family": "CLI and value decoding",
+      "lines": 54,
+      "testFunctions": 2,
+      "findings": "",
+      "sha256": "8059bf95ef33e45d8561904c9f6433da733e94d272b3a3d0096ef9be8f90fb31",
+      "functions": [
+        {
+          "name": "test_published_assessments_do_not_reject_unknown_candidates",
+          "line": 16
+        },
+        {
+          "name": "test_soft_sail_can_qualify_or_fail_from_actual_gates",
+          "line": 39
+        }
+      ],
+      "calls": {
+        "', '.join": 1,
+        "MODEL.read_text": 1,
+        "assert_model_diagnostics": 1,
+        "fixture.write_text": 1,
+        "float": 2,
+        "json.loads": 2,
+        "model_files": 1,
+        "native": 2,
+        "original.count": 1,
+        "pytest.approx": 2,
+        "pytest.mark.parametrize": 1,
+        "re.search": 1,
+        "re.search(pattern, source, re.S).group": 1,
+        "re.subn": 1,
+        "replacement.count": 1,
+        "result.get": 1,
+        "tuple": 1,
+        "values": 4
+      }
+    },
+    {
+      "path": "tests/test_sailing_performance.py",
+      "family": "CLI and value decoding",
+      "lines": 166,
+      "testFunctions": 13,
+      "findings": "F3,F7",
+      "sha256": "60bfa789e86a2c573eb4d8932e2d382cd92a33beb199337953402d1a6c6929f1",
+      "functions": [
+        {
+          "name": "test_upstream_polar_demand_and_hull_screen",
+          "line": 31
+        },
+        {
+          "name": "test_speed_either_side_of_the_inverse_boundary",
+          "line": 46
+        },
+        {
+          "name": "test_tacking_gybing_and_current_are_not_conflated",
+          "line": 53
+        },
+        {
+          "name": "test_shorter_time_budget_and_leeway_raise_upwind_demand",
+          "line": 63
+        },
+        {
+          "name": "test_current_reduces_or_increases_demand_without_being_derated",
+          "line": 72
+        },
+        {
+          "name": "test_hull_length_changes_reference_not_predicted_speed",
+          "line": 80
+        },
+        {
+          "name": "test_wind_strength_changes_required_ratio_not_a_predicted_polar",
+          "line": 89
+        },
+        {
+          "name": "test_invalid_inputs_or_nonforward_heading_cannot_pass",
+          "line": 112
+        },
+        {
+          "name": "test_one_evidence_flag_does_not_support_the_claim",
+          "line": 120
+        },
+        {
+          "name": "test_coupled_polar_legs_change_cruise_exposure",
+          "line": 125
+        },
+        {
+          "name": "test_time_allocations_cannot_overbook_the_mission",
+          "line": 139
+        },
+        {
+          "name": "test_offshore_probe_is_duration_driven_and_unaccepted",
+          "line": 153
+        },
+        {
+          "name": "test_progress_allocation_has_no_artificial_half_meter_per_second_floor",
+          "line": 162
+        }
+      ],
+      "calls": {
+        "assert_model_diagnostics": 1,
+        "float": 3,
+        "math.cos": 2,
+        "math.sqrt": 3,
+        "number": 30,
+        "pytest.approx": 17,
+        "pytest.mark.parametrize": 3,
+        "results.append": 1,
+        "run_model": 4,
+        "sailing": 17,
+        "scalar_display": 4,
+        "v.get": 2,
+        "value.split": 1,
+        "values[name].split": 1
+      }
+    },
+    {
+      "path": "tests/test_search_discovery.py",
+      "family": "Runtime and integration contracts",
+      "lines": 67,
+      "testFunctions": 4,
+      "findings": "",
+      "sha256": "626110d1ed0af832a2853b0ca1afd5de21560da5c335377b7dea820a68933d7b",
+      "functions": [
+        {
+          "name": "test_reordered_native_parameters_retain_density_and_gravity",
+          "line": 31
+        },
+        {
+          "name": "test_search_rejects_bounds_without_a_native_field",
+          "line": 46
+        },
+        {
+          "name": "test_search_rejects_duplicate_native_parameter_names",
+          "line": 54
+        },
+        {
+          "name": "test_search_cannot_infer_an_empty_operating_coverage",
+          "line": 62
+        }
+      ],
+      "calls": {
+        "SimpleNamespace": 2,
+        "densities.append": 1,
+        "dict": 5,
+        "fake_model": 4,
+        "fields": 2,
+        "len": 4,
+        "list": 2,
+        "monkeypatch.setattr": 5,
+        "np.array": 2,
+        "np.ones": 1,
+        "np.testing.assert_array_equal": 1,
+        "object": 1,
+        "problem.design_data": 1,
+        "pytest.mark.parametrize": 1,
+        "pytest.raises": 3,
+        "range": 1,
+        "search.Problem": 4,
+        "tuple": 1,
+        "values.values": 1
+      }
+    },
+    {
+      "path": "tests/test_shared_analysis_namespace.py",
+      "family": "Runtime and integration contracts",
+      "lines": 49,
+      "testFunctions": 3,
+      "findings": "",
+      "sha256": "ebc279e86b58bac3784996b90ddb9e7bb76e2e4aa0d807961b525bb1616304a5",
+      "functions": [
+        {
+          "name": "test_only_calculation_libraries_share_analysis_and_mixed_roots_stay_separate",
+          "line": 9
+        },
+        {
+          "name": "test_shared_analysis_document_is_standalone_and_executes_native_calculations",
+          "line": 24
+        },
+        {
+          "name": "test_new_domain_calculation_is_discovered_and_runs_without_python_dispatch_edits",
+          "line": 34
+        }
+      ],
+      "calls": {
+        "all": 1,
+        "edit_sources": 1,
+        "editor.add_member": 4,
+        "len": 2,
+        "load_model": 1,
+        "math.exp": 1,
+        "model.calc": 2,
+        "model.get": 3,
+        "model.query": 3,
+        "model_files": 2,
+        "p.read_text": 1,
+        "parse_model": 2,
+        "path.read_text": 1,
+        "pytest.approx": 1,
+        "r.get": 1,
+        "row.id.startswith": 1,
+        "str": 2,
+        "tuple": 1
+      }
+    },
+    {
+      "path": "tests/test_srr_basis.py",
+      "family": "CLI and value decoding",
+      "lines": 24,
+      "testFunctions": 2,
+      "findings": "F3,F7",
+      "sha256": "f8e4e1b5b2d1beecd2c3da8e9004ac08d38992789a1c9882aae4b897500b2f79",
+      "functions": [
+        {
+          "name": "test_encounter_ranges_cover_latency_and_closure",
+          "line": 14
+        },
+        {
+          "name": "test_recovery_risk_sensitivity_is_not_a_measured_probability",
+          "line": 20
+        }
+      ],
+      "calls": {
+        "json.loads": 1,
+        "math.exp": 2,
+        "max": 2,
+        "native": 1,
+        "native_value": 1,
+        "pytest.approx": 2,
+        "values": 2,
+        "zip": 2
+      }
+    },
+    {
+      "path": "tests/test_srr_current.py",
+      "family": "Evidence and configuration",
+      "lines": 19,
+      "testFunctions": 1,
+      "findings": "",
+      "sha256": "fc62b87e65489432ce2e4e7902696d32119b4de92da673cf40c75648bdbdb45a",
+      "functions": [
+        {
+          "name": "test_current_candidate_has_positive_energy_and_passes_refined_screens",
+          "line": 6
+        }
+      ],
+      "calls": {
+        "all": 1,
+        "pytest.approx": 1,
+        "run_record": 1,
+        "verify_run_sources": 1
+      }
+    },
+    {
+      "path": "tests/test_structural_acceptance.py",
+      "family": "Behavior and requirement scenarios",
+      "lines": 62,
+      "testFunctions": 6,
+      "findings": "",
+      "sha256": "64bdfed6825acdab7477969833b283d488772af32d04cbfb9f64a65bd2e87232",
+      "functions": [
+        {
+          "name": "test_lower_material_properties_are_allowed_but_overcredit_is_not",
+          "line": 9
+        },
+        {
+          "name": "test_functional_limit_replaces_assumed_screen",
+          "line": 18
+        },
+        {
+          "name": "test_design_specific_acceptance",
+          "line": 34
+        },
+        {
+          "name": "test_aged_capacity_is_compared_with_design_credit",
+          "line": 40
+        },
+        {
+          "name": "test_shared_inputs_do_not_leak",
+          "line": 47
+        },
+        {
+          "name": "test_shared_evaluation_matches_cli",
+          "line": 56
+        }
+      ],
+      "calls": {
+        "' '.join": 1,
+        "acceptance": 16,
+        "dict": 17,
+        "inputs.items": 1,
+        "pytest.mark.parametrize": 4,
+        "run_model": 1,
+        "str": 1,
+        "str(value).lower": 1
+      }
+    },
+    {
+      "path": "tests/test_study_cli.py",
+      "family": "Runtime and integration contracts",
+      "lines": 63,
+      "testFunctions": 4,
+      "findings": "",
+      "sha256": "7036ac858ea3d0b59937ea8fe91d18e0b082734d2838d2acdd5e8b056bf70fa7",
+      "functions": [
+        {
+          "name": "test_schema_command_uses_the_pydantic_schema_without_native_execution",
+          "line": 11
+        },
+        {
+          "name": "test_cli_invalid_config_includes_path_and_has_no_native_side_effects",
+          "line": 22
+        },
+        {
+          "name": "test_cli_writes_retained_report_and_exits_nonzero_for_failed_objectives",
+          "line": 35
+        },
+        {
+          "name": "test_cli_does_not_overwrite_the_study_file",
+          "line": 53
+        }
+      ],
+      "calls": {
+        "StudyObjectivesError": 1,
+        "capsys.readouterr": 2,
+        "config.read_text": 1,
+        "config.write_text": 3,
+        "json.loads": 2,
+        "main": 4,
+        "monkeypatch.setattr": 8,
+        "output.read_text": 2,
+        "pytest.fail": 2,
+        "pytest.raises": 3,
+        "str": 7
+      }
+    },
+    {
+      "path": "tests/test_surface_environment.py",
+      "family": "Numerical methods and independent checks",
+      "lines": 173,
+      "testFunctions": 13,
+      "findings": "",
+      "sha256": "fbffd45a72d3ee12e51f3a639dc352392eae365ddb417f01acc3b647fb1c71f3",
+      "functions": [
+        {
+          "name": "test_log_profile_reference_height_and_near_surface",
+          "line": 20
+        },
+        {
+          "name": "test_strip_force_direction_and_moment",
+          "line": 30
+        },
+        {
+          "name": "test_calm_and_opposing_current_wave_limits",
+          "line": 36
+        },
+        {
+          "name": "test_fetch_growth_and_persistent_reversal",
+          "line": 54
+        },
+        {
+          "name": "test_uniform_strip_provider_matches_legacy_upright_loads",
+          "line": 66
+        },
+        {
+          "name": "test_quadrature_refinement_and_shear_reduce_drive",
+          "line": 81
+        },
+        {
+          "name": "test_unsupported_wind_bracket_is_not_interpolated",
+          "line": 93
+        },
+        {
+          "name": "test_wake_is_triggered_once_and_expires",
+          "line": 101
+        },
+        {
+          "name": "test_mission_executes_scalar_wave_adjusted_speed",
+          "line": 120
+        },
+        {
+          "name": "test_motion_point_velocity_matches_finite_difference",
+          "line": 135
+        },
+        {
+          "name": "test_wave_following_cancels_center_clearance_but_not_wind_height",
+          "line": 143
+        },
+        {
+          "name": "test_harmonic_velocity_signed_encounter",
+          "line": 155
+        },
+        {
+          "name": "test_zero_motion_preserves_strip_solution",
+          "line": 163
+        }
+      ],
+      "calls": {
+        "CoupledModel": 3,
+        "LineString": 3,
+        "MotionResponse": 3,
+        "Performance": 1,
+        "SeaHistory": 1,
+        "SimpleNamespace": 2,
+        "SurfaceOperation": 4,
+        "SurfaceOperation(m.operating_contract, m.polar, [10, 0.0002, 0.05, 8], shear=False).evaluate": 1,
+        "SurfaceOperation(m.operating_contract, m.polar, [10, 0.0002, 0.05, n]).evaluate": 1,
+        "Traffic": 1,
+        "WaveEffects": 1,
+        "Weather": 3,
+        "box": 1,
+        "dict": 5,
+        "fixed.clearance": 1,
+        "fn": 1,
+        "fn(x=values).as_array": 1,
+        "follow.clearance": 2,
+        "follow.samples": 1,
+        "getattr": 1,
+        "growth": 3,
+        "kernel": 2,
+        "kernel(x=later).as_array": 1,
+        "kernel(x=x).as_array": 1,
+        "kernels['SpeedRetention']": 2,
+        "kernels['StripLoad']": 1,
+        "len": 2,
+        "m.polar.evaluate": 2,
+        "math.log": 2,
+        "max": 1,
+        "min": 1,
+        "model.operation": 1,
+        "model.polar.evaluate": 1,
+        "names.items": 1,
+        "np.array": 2,
+        "np.ndim": 1,
+        "np.zeros": 1,
+        "p.covered": 3,
+        "p.speeds": 1,
+        "point_motion": 3,
+        "pose.copy": 1,
+        "provider.evaluate": 3,
+        "pytest.approx": 14,
+        "pytest.fixture": 1,
+        "pytest.mark.skipif": 1,
+        "sea.at": 1,
+        "simulate": 1,
+        "surface.evaluate": 1,
+        "wave": 5,
+        "waves.evaluate": 3,
+        "waves.update": 2,
+        "wind": 2,
+        "x.copy": 5
+      }
+    },
+    {
+      "path": "tests/test_testing.py",
+      "family": "Runtime and integration contracts",
+      "lines": 126,
+      "testFunctions": 9,
+      "findings": "",
+      "sha256": "5eb46a4fefa730d51b4f40a65117ac10852fe6170e554a26b7c259aacc730bf3",
+      "functions": [
+        {
+          "name": "test_publication_is_built_once_per_run",
+          "line": 12
+        },
+        {
+          "name": "test_publication_rejects_input_changes_and_output_damage",
+          "line": 25
+        },
+        {
+          "name": "test_failed_build_is_not_repeated_by_each_module",
+          "line": 37
+        },
+        {
+          "name": "test_changes_during_build_are_not_accepted",
+          "line": 49
+        },
+        {
+          "name": "test_timeout_terminates_owned_command",
+          "line": 60
+        },
+        {
+          "name": "test_selector_keeps_node_and_rejects_escape",
+          "line": 67
+        },
+        {
+          "name": "test_run_records_incomplete_coverage_after_first_failure",
+          "line": 77
+        },
+        {
+          "name": "test_interrupt_is_explicit_and_keeps_partial_results",
+          "line": 97
+        },
+        {
+          "name": "test_timeout_also_stops_descendant_ignoring_termination",
+          "line": 113
+        }
+      ],
+      "calls": {
+        "(Path(json.loads((tmp_path / 'latest.json').read_text())['run']) / 'summary.json').read_text": 1,
+        "(output / 'index.html').write_text": 1,
+        "(path / 'index.html').write_text": 3,
+        "(run / 'summary.json').read_text": 1,
+        "(tmp_path / 'empty').mkdir": 1,
+        "(tmp_path / 'latest.json').read_text": 2,
+        "(tmp_path / 'run-one/site.json').read_text": 1,
+        "(tmp_path / 'site.json').read_text": 1,
+        "(tmp_path / 'test_example.py').write_text": 1,
+        "(tmp_path / 'timeout.log').read_text": 1,
+        "Path": 7,
+        "Path(environment['BLUEDOG_TEST_COLLECTION']).write_text": 2,
+        "Path(log).write_text": 1,
+        "Path(xml).write_text": 1,
+        "RuntimeError": 1,
+        "arg.split": 1,
+        "arg.startswith": 1,
+        "calls.append": 3,
+        "dict": 2,
+        "int": 1,
+        "json.dumps": 2,
+        "json.loads": 6,
+        "len": 4,
+        "monkeypatch.setattr": 4,
+        "next": 1,
+        "path.mkdir": 3,
+        "pid_file.exists": 1,
+        "pid_file.read_text": 1,
+        "pytest.fail": 1,
+        "pytest.mark.skipif": 1,
+        "pytest.raises": 7,
+        "range": 1,
+        "repr": 2,
+        "shared_site": 9,
+        "stat.exists": 1,
+        "stat.read_text": 1,
+        "stat.read_text().split": 1,
+        "str": 3,
+        "testing.main": 2,
+        "testing.run_command": 2,
+        "testing.selectors": 3,
+        "time.sleep": 1
+      }
+    },
+    {
+      "path": "tests/test_trajectories.py",
+      "family": "Behavior and requirement scenarios",
+      "lines": 23,
+      "testFunctions": 2,
+      "findings": "",
+      "sha256": "216b4be003678cf66b0b58108f7d6c74839a1c532436a1dbf18318bdff9ed82b",
+      "functions": [
+        {
+          "name": "test_seed_reproduces_history_and_longer_run_preserves_prefix",
+          "line": 8
+        },
+        {
+          "name": "test_deterministic_history_has_day_night_and_nonnegative_conditions",
+          "line": 16
+        }
+      ],
+      "calls": {
+        "WeatherHistory": 5,
+        "all": 1,
+        "history.at": 4,
+        "pytest.raises": 1
+      }
+    },
+    {
+      "path": "tests/test_typed_operating.py",
+      "family": "Runtime and integration contracts",
+      "lines": 88,
+      "testFunctions": 6,
+      "findings": "",
+      "sha256": "714d2fad26d8da1b3548df049ac0f65aab7cce9d21197f5f2e1e27a48589b3f6",
+      "functions": [
+        {
+          "name": "test_named_calls_and_shuffled_mass_match_vectors",
+          "line": 29
+        },
+        {
+          "name": "test_typed_batch_scalar_parity_and_empty",
+          "line": 41
+        },
+        {
+          "name": "test_typed_surface_provider_matches_vector_provider",
+          "line": 53
+        },
+        {
+          "name": "test_record_orders_match_physics_contract",
+          "line": 61
+        },
+        {
+          "name": "test_empty_batch_keeps_shape_validation",
+          "line": 72
+        },
+        {
+          "name": "test_coupled_state_and_mass_record_api",
+          "line": 79
+        }
+      ],
+      "calls": {
+        "(ROOT / '.tools/coupled-operation-contract.json').read_text": 1,
+        "AppendageLoads": 1,
+        "CoupledModel": 1,
+        "SurfaceOperation": 1,
+        "WingPolar": 1,
+        "as_array": 2,
+        "dict": 3,
+        "fields": 2,
+        "float": 1,
+        "from_array": 1,
+        "input_record": 1,
+        "json.loads": 1,
+        "kernel": 5,
+        "kernel(**shared, state=s).values": 1,
+        "kernel.batch": 3,
+        "len": 1,
+        "list": 2,
+        "model.at_state": 2,
+        "model.configuration": 1,
+        "model.design_record": 1,
+        "model.mass": 1,
+        "model.mass(design=design, geometry=geometry[:51]).to_mapping": 1,
+        "np.empty": 1,
+        "np.testing.assert_allclose": 1,
+        "np.testing.assert_array_equal": 1,
+        "provider.evaluate": 2,
+        "pytest.fixture": 1,
+        "pytest.mark.skipif": 1,
+        "pytest.raises": 3,
+        "raw.pop": 1,
+        "replace": 3,
+        "reversed": 1,
+        "typed.items": 3,
+        "typed['mass'].to_mapping": 1,
+        "typed['mass'].to_mapping().items": 1,
+        "types.items": 1,
+        "zip": 1
+      }
+    },
+    {
+      "path": "tests/test_upstream_client.py",
+      "family": "Runtime and integration contracts",
+      "lines": 111,
+      "testFunctions": 7,
+      "findings": "F9",
+      "sha256": "fa1f8c4adcd255b5a72359857c4bf635f5464a3df147275e0c3b45a8ea6368f2",
+      "functions": [
+        {
+          "name": "test_typed_analysis_preserves_strings_and_reloads_edits",
+          "line": 10
+        },
+        {
+          "name": "test_failed_analysis_is_not_accepted_as_input",
+          "line": 27
+        },
+        {
+          "name": "test_numerical_boundary_converts_rationals_without_rewriting_text",
+          "line": 34
+        },
+        {
+          "name": "test_mission_classifier_accepts_numpy_booleans_and_rejects_truthy_strings",
+          "line": 40
+        },
+        {
+          "name": "test_native_analysis_records_reload_with_case_and_output",
+          "line": 49
+        },
+        {
+          "name": "test_missing_record_does_not_replace_existing_evidence",
+          "line": 73
+        },
+        {
+          "name": "test_native_records_distinguish_runs_from_nested_verdicts_and_unrelated_parts",
+          "line": 83
+        }
+      ],
+      "calls": {
+        "Fraction": 1,
+        "analysis_values": 3,
+        "binary_path": 1,
+        "binary_path().read_bytes": 1,
+        "dependency.write_text": 1,
+        "evaluate_outcome": 3,
+        "hashlib.sha256": 3,
+        "hashlib.sha256(binary_path().read_bytes()).hexdigest": 1,
+        "hashlib.sha256(output.read_bytes()).hexdigest": 1,
+        "hashlib.sha256(source.read_bytes()).hexdigest": 1,
+        "json.loads": 1,
+        "load_model": 5,
+        "map": 1,
+        "model.instantiate": 6,
+        "numerical_value": 2,
+        "object": 1,
+        "os.utime": 1,
+        "output.read_bytes": 1,
+        "output.read_text": 1,
+        "output.with_suffix": 1,
+        "output.with_suffix('.sysml.provenance.json').read_text": 1,
+        "output.write_text": 1,
+        "pytest.raises": 5,
+        "record_analyses": 4,
+        "source.read_bytes": 1,
+        "source.read_text": 1,
+        "source.stat": 1,
+        "source.write_text": 6,
+        "str": 1,
+        "text.replace": 1
+      }
+    },
+    {
+      "path": "tests/test_verification_evidence.py",
+      "family": "Native semantic audits",
+      "lines": 110,
+      "testFunctions": 10,
+      "findings": "",
+      "sha256": "32af0bface664d73239bde7791852ca83ec16dc728948e3738db4c61e8f47165",
+      "functions": [
+        {
+          "name": "test_all_project_definitions_have_methods_and_objectives_without_execution",
+          "line": 20
+        },
+        {
+          "name": "test_nested_unplanned_verification_is_not_lost_beneath_namespace_containers",
+          "line": 31
+        },
+        {
+          "name": "test_method_choices_distinguish_inspection_analysis_and_user_demonstration",
+          "line": 39
+        },
+        {
+          "name": "test_numerical_eligibility_never_changes_planned_verdicts",
+          "line": 48
+        },
+        {
+          "name": "test_incomplete_or_failed_evidence_cannot_support_affirmative_acceptance",
+          "line": 73
+        },
+        {
+          "name": "test_missing_evidence_review_input_is_not_success",
+          "line": 80
+        },
+        {
+          "name": "test_missing_method_annotation_is_detected",
+          "line": 85
+        },
+        {
+          "name": "test_archived_design_cannot_substitute_for_planned_ic01_test_article",
+          "line": 90
+        },
+        {
+          "name": "test_removing_uncertainty_precondition_changes_native_eligibility",
+          "line": 96
+        },
+        {
+          "name": "test_rendered_verification_tables_preserve_plan_and_execution_distinction",
+          "line": 106
+        }
+      ],
+      "calls": {
+        "(rendered_site / 'imports/docs/validation-plan.md').read_text": 1,
+        "all": 1,
+        "assert_model_diagnostics": 1,
+        "delete_symbols": 1,
+        "dict": 2,
+        "load_model": 3,
+        "load_model().calc": 2,
+        "m.calc": 2,
+        "m.eval": 1,
+        "methods": 4,
+        "model_files": 1,
+        "native_verification_audit": 4,
+        "p.read_text": 1,
+        "parse_model": 1,
+        "pytest.fixture": 2,
+        "pytest.mark.parametrize": 1,
+        "pytest.raises": 1,
+        "replace_unique": 1,
+        "set": 1,
+        "set_values": 1,
+        "str": 2,
+        "sum": 1,
+        "t.count": 1,
+        "tuple": 1,
+        "x['id'].rsplit": 1
+      }
+    },
+    {
+      "path": "tests/test_wave_performance.py",
+      "family": "Numerical methods and independent checks",
+      "lines": 146,
+      "testFunctions": 9,
+      "findings": "",
+      "sha256": "fe4a673e664434b229b8ce31c35d7be4d545a1f86669a54f8d1d208697b2706d",
+      "functions": [
+        {
+          "name": "test_uniform_tetrahedron_moments",
+          "line": 9
+        },
+        {
+          "name": "test_native_wave_kinematics_and_damped_oscillator",
+          "line": 19
+        },
+        {
+          "name": "test_foil_limits_and_steady_force_oracle",
+          "line": 34
+        },
+        {
+          "name": "test_wave_cache_interpolates_and_never_crosses_unsupported_nodes",
+          "line": 55
+        },
+        {
+          "name": "test_mission_wave_cache_supplies_power_without_second_speed_penalty",
+          "line": 66
+        },
+        {
+          "name": "test_motion_about_offset_origin_has_correct_point_velocity",
+          "line": 85
+        },
+        {
+          "name": "test_capytaine_long_wave_heave_follows_surface",
+          "line": 92
+        },
+        {
+          "name": "test_small_wave_limit_recovers_steady_balance_and_power",
+          "line": 109
+        },
+        {
+          "name": "test_stored_wind_coordinate_matches_cartesian_lift_and_roll_velocity",
+          "line": 134
+        }
+      ],
+      "calls": {
+        "CoupledModel": 2,
+        "LineString": 2,
+        "QuietResponse": 1,
+        "SurfaceOperation": 2,
+        "SurfaceOperation(model.operating_contract, model.polar, [10, 0.0002, 0.05, 8]).evaluate": 1,
+        "WaveAveragedOperation": 1,
+        "WaveAveragedOperation(model.operating_contract, model.polar, [10, 0.0002, 0.05, 8], QuietResponse(), 1e-09, 3, 0).evaluate": 1,
+        "WavePerformance": 2,
+        "abs": 2,
+        "body.add_translation_dof": 1,
+        "body.immersed_part": 1,
+        "box": 1,
+        "cache": 3,
+        "complex": 1,
+        "cpt.BEMSolver": 1,
+        "cpt.DiffractionProblem": 1,
+        "cpt.FloatingBody": 1,
+        "cpt.RadiationProblem": 1,
+        "cpt.mesh_sphere": 1,
+        "dict": 7,
+        "distribution": 1,
+        "foil": 2,
+        "from_array": 1,
+        "froude_krylov_force": 1,
+        "generated.foil_load": 1,
+        "generated.foil_load(x=values).as_array": 1,
+        "generated.impedance_term": 1,
+        "generated.impedance_term(x=values).as_array": 1,
+        "generated.orbital_velocity": 1,
+        "generated.orbital_velocity(x=values).as_array": 1,
+        "generated.strip_load": 1,
+        "generated.strip_load(x=values).as_array": 1,
+        "kernel": 1,
+        "m.polar.evaluate": 1,
+        "model.design_record": 1,
+        "model.polar.evaluate": 1,
+        "monkeypatch.setattr": 1,
+        "nodes.append": 1,
+        "np.array": 3,
+        "np.diag": 1,
+        "np.dot": 1,
+        "np.zeros": 2,
+        "orbital": 3,
+        "p.set_condition": 5,
+        "p.speeds": 2,
+        "point_motion": 2,
+        "pose.copy": 1,
+        "provider.evaluate": 2,
+        "pytest.approx": 16,
+        "pytest.mark.parametrize": 1,
+        "pytest.mark.skipif": 1,
+        "range": 1,
+        "set": 1,
+        "simulate": 1,
+        "solver.solve": 2,
+        "strip": 1,
+        "zip": 1
+      }
+    },
+    {
+      "path": "tests/test_weather.py",
+      "family": "CLI and value decoding",
+      "lines": 97,
+      "testFunctions": 5,
+      "findings": "F3,F8",
+      "sha256": "cd46ddaf3975d5be5da689fe38bef90091defbf79e45b934758a15f2ef1fb8c0",
+      "functions": [
+        {
+          "name": "test_from_direction_and_missing_wind",
+          "line": 17
+        },
+        {
+          "name": "test_window_selection_does_not_peek_and_gaps_are_not_success",
+          "line": 29
+        },
+        {
+          "name": "test_frozen_archive_matches_native_projection",
+          "line": 43
+        },
+        {
+          "name": "test_native_probability_does_not_average_failed_duration",
+          "line": 61
+        },
+        {
+          "name": "test_profiles_keep_safety_constraints_and_report_east",
+          "line": 78
+        }
+      ],
+      "calls": {
+        "(DIRECTORY / 'manifest.json').read_text": 1,
+        "(DIRECTORY / item['file']).read_bytes": 1,
+        "Problem": 2,
+        "STATIONS.items": 1,
+        "aggregate": 2,
+        "annual.constraint_names.index": 2,
+        "annual.evaluate": 1,
+        "challenge.evaluate": 1,
+        "challenge.initial": 1,
+        "classify": 8,
+        "datetime": 1,
+        "dict": 2,
+        "enumerate": 1,
+        "hashlib.sha256": 1,
+        "hashlib.sha256((DIRECTORY / item['file']).read_bytes()).hexdigest": 1,
+        "json.dumps": 1,
+        "json.loads": 1,
+        "len": 1,
+        "native_value": 1,
+        "next": 1,
+        "np.testing.assert_allclose": 2,
+        "observations": 1,
+        "policy": 1,
+        "projection.split": 1,
+        "projection.split(f\"part {name}_{row['season']} :\", 1)[1].split": 1,
+        "pytest.approx": 1,
+        "pytest.fixture": 1,
+        "pytest.skip": 1,
+        "range": 2,
+        "read_projection": 1,
+        "records.update": 1,
+        "row.items": 1,
+        "run_model": 1,
+        "set": 2,
+        "sum": 1,
+        "timedelta": 2
+      }
+    },
+    {
+      "path": "tests/test_wind_sensing.py",
+      "family": "Publication and semantic inventories",
+      "lines": 107,
+      "testFunctions": 7,
+      "findings": "F2",
+      "sha256": "4ca5075fb420b9422536191761e31a324270145c691c21d87ed98cae6c4a8193",
+      "functions": [
+        {
+          "name": "test_native_sensor_budgets",
+          "line": 9
+        },
+        {
+          "name": "test_plain_dependencies_are_not_relabelled_as_derivations",
+          "line": 21
+        },
+        {
+          "name": "test_compact_labels_retain_native_identity",
+          "line": 29
+        },
+        {
+          "name": "test_wind_thread_reaches_current_mission_root",
+          "line": 36
+        },
+        {
+          "name": "test_all_requirement_views_include_their_upstream_context",
+          "line": 49
+        },
+        {
+          "name": "test_same_named_requirements_keep_their_native_ids",
+          "line": 79
+        },
+        {
+          "name": "test_native_common_namespace_elision_keeps_basis_edges",
+          "line": 95
+        }
+      ],
+      "calls": {
+        "(rendered_site / 'imports/docs/requirements').glob": 1,
+        "(rendered_site / 'imports/docs/requirements/requirements-autonomy.md').read_text": 1,
+        "basis_links": 2,
+        "bool": 1,
+        "diagram_nodes": 3,
+        "diagram_nodes(diagram).items": 1,
+        "dict": 1,
+        "include_basis": 4,
+        "name[0].lower": 1,
+        "native": 2,
+        "native_graph": 1,
+        "native_value": 1,
+        "node_names.values": 1,
+        "nodes.values": 1,
+        "nodes[a].rsplit": 1,
+        "nodes[b].rsplit": 1,
+        "page.read_text": 1,
+        "pytest.approx": 4,
+        "q.rsplit": 2,
+        "re.findall": 5,
+        "re.search": 1,
+        "result.count": 2,
+        "run_model": 1,
+        "set": 1,
+        "text.split": 1
+      }
+    },
+    {
+      "path": "tests/test_wing_analysis.py",
+      "family": "Evidence and configuration",
+      "lines": 35,
+      "testFunctions": 2,
+      "findings": "",
+      "sha256": "249f12427ce9c6d05176fef8365eb4337f6b1ccd050494706bcfb79d6b4fd7aa",
+      "functions": [
+        {
+          "name": "test_wing_geometry_preserves_missing_data_and_source_identity",
+          "line": 9
+        },
+        {
+          "name": "test_reference_runs_are_finite_consistent_and_not_qualified",
+          "line": 22
+        }
+      ],
+      "calls": {
+        "(ROOT / 'evidence/runs/2026-10-10-coupled/manifest.json').read_text": 1,
+        "(ROOT / r['source']).read_bytes": 1,
+        "Path": 1,
+        "Path(__file__).resolve": 1,
+        "all": 3,
+        "baseline_record": 2,
+        "bool": 1,
+        "driver.replace": 1,
+        "hashlib.sha256": 2,
+        "hashlib.sha256((ROOT / r['source']).read_bytes()).hexdigest": 1,
+        "hashlib.sha256(driver.replace(b'\\r\\n', b'\\n')).hexdigest": 1,
+        "json.loads": 1,
+        "len": 5,
+        "math.isclose": 2,
+        "math.isfinite": 1,
+        "subprocess.check_output": 1,
+        "sum": 1,
+        "zip": 3
+      }
+    },
+    {
+      "path": "tests/test_wing_heel.py",
+      "family": "Numerical methods and independent checks",
+      "lines": 57,
+      "testFunctions": 4,
+      "findings": "",
+      "sha256": "325bdf986c55d298eef86643830636dabb77458dafaef547b7967afe97aa3ca3",
+      "functions": [
+        {
+          "name": "test_upright_incidence_recovers_original_sweep",
+          "line": 8
+        },
+        {
+          "name": "test_beam_wind_heel_is_spanwise_flow_not_a_cosine_rescale",
+          "line": 13
+        },
+        {
+          "name": "test_rotation_preserves_wind_and_force_norms",
+          "line": 19
+        },
+        {
+          "name": "test_archived_heel_run_has_complete_cases_and_reproducible_source",
+          "line": 30
+        }
+      ],
+      "calls": {
+        "content.replace": 1,
+        "data['sourceHashes'].items": 1,
+        "enumerate": 1,
+        "hashlib.sha256": 1,
+        "hashlib.sha256(content.replace(b'\\r\\n', b'\\n')).hexdigest": 1,
+        "inflow": 5,
+        "len": 3,
+        "load": 1,
+        "np.allclose": 6,
+        "np.array": 1,
+        "np.cos": 5,
+        "np.eye": 1,
+        "np.isclose": 4,
+        "np.isfinite": 1,
+        "np.isfinite(values).all": 1,
+        "np.linalg.det": 1,
+        "np.radians": 4,
+        "np.sin": 4,
+        "orientation": 1,
+        "pytest.mark.parametrize": 1,
+        "row['raw'].items": 1,
+        "subprocess.check_output": 1
+      }
+    }
+  ]
+}

@@ -4,11 +4,28 @@
 
 Which measurements could change the boat I build? IC-01 gives me a specific geometry, load budget and recovery architecture to challenge. I will start with experiments that could force a different sensor, propulsion system, rig or structure, then integrate the supported choices into the first boat.
 
+For the IC-01/IC-03 comparison, measure complete installed mass and bus demand, then establish route/season irradiance and sail/mast shadow histories. Exercise no-sun periods, charge saturation and support consumption before reducing battery capacity. Recheck resistance-domain applicability before expensive sailing solves. The synthetic sensing envelope is not a camera acceptance result, and the main-bank contingency is not a qualified backup power path.
+
+NR-01 needs a different recovery demonstration: team members must locate, intercept, secure and retrieve the loaded boat using a kayak, including capsize and unavailable vessel communications. Review personnel, kayak capacity, launch/access points, weather and darkness limits, and measured response time against flotation and the onboard safety hold. The [planned kayak verification](../models/vehicle/verification/challenge.sysml) remains inconclusive. IC-01 retains its separate onboard-recovery trials; a successful kayak retrieval does not qualify its motor path.
+
 ## What I need to establish
 
-I organize verification around the [current Gorge obligations](requirements.md): mission qualification, safe autonomous operation, usable energy and recovery reserve, environmental survival, construction and handling. The model identifies 243 current product and process requirements and two provisional reliability study objectives, each with a verification objective. The 12 future statements concern separate missions and do not set acceptance criteria for the Gorge boat. Their procedures depend on the conditions and configurations selected for those missions.
+I organize verification around the [current Gorge obligations](requirements.md): mission qualification, safe autonomous operation, usable energy and recovery reserve, environmental survival, construction and handling. The model identifies current product and process requirements and provisional reliability study objectives, with configuration-specific applicability and verification objectives. The 12 future statements concern separate missions and do not set acceptance criteria for the Gorge boat. Their procedures depend on the conditions and configurations selected for those missions.
 
 A defined objective says what must be assessed. A procedure says how to collect the evidence. An executable predicate evaluates supplied inputs; an analysis or simulation supplies evidence within its validity domain. Physical testing establishes what an identified installation actually does. I can accept a claim only when the evidence addresses its criterion and conditions. The planned cases remain inconclusive when that evidence is absent; a simulation pass does not establish physical qualification.
+
+I check the model itself with executable reference scenarios. These cover appendage
+geometry, structural limits, energy histories, sailing and recovery estimates,
+encounter timing, evidence eligibility and supervisory state sequences. Each case
+supplies observations to the production model and compares its result with an
+explicit reference expectation. Boundary cases include missing observations,
+expired commands, failed criteria and restored inputs after an abort. The
+[model conventions](../models/README.md) describe how these cases remain separate
+from vessel verification evidence.
+
+The numerical solvers still need independent benchmarks, and the simulator still
+needs integration checks for achieved motion and event ordering. A correct policy
+decision does not establish that sensors, storage or actuators can carry it out.
 
 ## Methods, configurations and acceptance
 
@@ -22,7 +39,7 @@ The native method register distinguishes inspection, analysis, demonstration and
 
 </details>
 
-The [integration and recovery-use plans](../models/blue-dog.sysml) identify the intended IC-01 design and assembly. Actual article, released procedure and instrument identities remain unset. The interface bench plan checks command/permission applicability, durable disqualification, restart and physical motor-enable timing. The recovery-use plan combines product criteria with the operator's complete approach, capture, retention and one-person pickup task.
+The [integration and recovery-use plans](../models/vehicle/verification/planning.sysml) identify the intended IC-01 design and assembly. Actual article, released procedure and instrument identities remain unset. The interface bench plan checks command/permission applicability, durable disqualification, restart and physical motor-enable timing. The recovery-use plan combines product criteria with the operator's complete approach, capture, retention and one-person pickup task.
 
 <details>
 <summary>Candidate configurations and missing execution details</summary>
@@ -40,7 +57,7 @@ This follows [NASA verification](https://www.nasa.gov/reference/5-3-product-veri
 
 The challenge's C-007 requires the [U.S. Inland Navigation Rules](https://www.ecfr.gov/current/title-33/chapter-I/subchapter-E) and applicable local provisions. Before entry approval, the organizer reviews the identified boat, course, propulsion modes, operating conditions and current rule/notice baseline. The entrant supplies applicability decisions, justified exclusions, observation and maneuver limits, predeclared acceptance criteria and supporting demonstrations. Unsupported conditions cannot enter the admitted operating envelope.
 
-The [Blue Dog verification cases](../models/blue-dog.sysml) each verify the independent `GorgeChallenge::navigationRules` and link to their legal sources:
+The [Blue Dog verification cases](../models/vehicle/verification/requirements.sysml) each verify the independent `GorgeChallenge::navigationRules` and link to their legal sources:
 
 | Model case | Source and review scope |
 | --- | --- |
@@ -70,7 +87,7 @@ Before each experiment I will record the configuration, predicted result, uncert
 
 ## Exercise decisions before physical integration
 
-IC-01 passes a [bounded set of local integration cases](encounter-feasibility.md#close-the-candidate-loop), using its own mass, sailing performance, electrical demand and independent recovery allocation. The [acceptance requirement](../models/blue-dog.sysml) requires those capabilities to work together. Safe abort remains distinct from course completion, and a modeled recovery approach remains distinct from physical shore retention.
+IC-01 passes a [bounded set of local integration cases](encounter-feasibility.md#close-the-candidate-loop), using its own mass, sailing performance, electrical demand and independent recovery allocation. The [acceptance requirement](../models/analyses/integrated-candidate.sysml) requires those capabilities to work together. Safe abort remains distinct from course completion, and a modeled recovery approach remains distinct from physical shore retention.
 
 <details>
 <summary>Which integration assumptions each physical test must establish</summary>
@@ -92,14 +109,39 @@ I will also replay recorded observations and injected faults through the mission
 
 ## Measure sensing and shared compute as an installation
 
-The [physical shortlist](reference/sensing-configurations.md) supplies two fixed
-camera layouts and a scanning comparison. I will first check whether each camera
+The [selected C6490 installation and development alternatives](reference/sensing-configurations.md) use controlled
+CSI-camera capture. Pi/Hailo and RUBIK layouts remain comparisons. I will first check whether each camera
 can support detection and metric range/motion estimation against independent
 target truth. Useful image resolution alone does not establish a usable track.
 I will then measure the complete sensor and compute installation at the regulated bus,
 including acquisition, processing and thermal behavior. I will record the hardware and
 software revision, instruments, clock basis and operating conditions so the
 electrical and observation results describe the same installation.
+
+The bench priority is IC-01's shared perception/avoidance computer: establish
+whether the complete workload fits the 5 W target, with all four camera inputs
+and the required collision-assessment and command deadlines. A two-camera
+Pi/Hailo bring-up can test interfaces but cannot validate that full workload.
+I will compare 1, 2, 5 and
+10 Hz detector schedules on the same source scenes, while separately recording
+capture rate, exposure and delivered-track age. Tests must include simultaneous
+streams, processing backlog, missed frames, glare/occlusion, rolling-shutter motion,
+node loss and invalid attitude. I will compare full-image resizing, overlapping
+high-resolution bands and tracked regions against independent target truth.
+Band coverage and the assumed non-sampling delay must be demonstrated; a fast
+NPU benchmark cannot supply them. The selected C6490 carrier needs four-stream wide-camera driver/ISP and control validation; development-board results do not establish that capability.
+
+The [power comparison](../models/analyses/avionics-power.sysml) includes a stricter 3 W
+whole-computer / 0.5 W per-camera target for comparison, without replacing the
+current allocation or reducing capture coverage. I will measure camera rails and
+whole-host incremental demand together so ISP and memory work are counted once.
+Measurements must include logging, simultaneous targets, thermal steady state
+and startup. I will separately measure GNSS acquisition/tracking, telemetry at
+the 30-second delivery cadence with reconnection/backlog, lamp/sound modes and
+housekeeping. Deep-sleep modem current and an NPU-only benchmark cannot establish
+the installed average or peak budget. The selected Hella/Marinco signaling assembly needs measured mass and power, physical placement and a completed lighting-mode assessment.
+
+Installation-budget closure uses the [native paired-account objectives](../models/analyses/installation-closure.sysml). Supply a named selection, source, mass, average and peak bus demand for the declared mode, including support and functional coverage. Unknowns stay absent. The native cases cover mass-only records, missing selection, missing support, wrong modes, exact limits, and mass, average-power and peak overruns. These boundary cases exercise this admission rule without prescribing vessel totals. The current selected fixed-equipment estimates pass those objectives; software checks do not turn them into accepted hardware. Explicit passive applicability covers brackets and storage without fictitious consumer loads. Next, measure the selected C6490/camera pipeline, signal/radio duty and peaks, protected pack behavior, takeover latency and T200 performance at the modeled cap.
 
 I will pair detections and misses with independently observed targets and synchronized power and command timestamps. I will keep occupied kayaks, occupied stand-up paddleboards, people in the water and unoccupied craft separate, including uncertain occupancy. Results must distinguish range, target class, lighting and obscuration: an average can hide the conditions that determine whether the boat can operate. Held-out encounters will test the calibrated model independently.
 

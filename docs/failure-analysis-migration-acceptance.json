@@ -18,15 +18,15 @@
     "cases": 1200,
     "initialFailures": [
       {
-        "class": "tests.test_analysis_credibility",
+        "class": "tests.tooling.runtime.test_analysis_credibility",
         "name": "test_native_use_inventory_covers_definitions_and_configured_usages"
       },
       {
-        "class": "tests.test_analysis_credibility",
+        "class": "tests.tooling.runtime.test_analysis_credibility",
         "name": "test_new_nested_typed_analysis_is_registered_without_a_package_list_edit"
       },
       {
-        "class": "tests.test_relationship_semantics",
+        "class": "tests.tooling.publishing.test_relationship_semantics",
         "name": "test_authored_pages_contain_views_not_copied_diagrams"
       }
     ],
@@ -44,12 +44,12 @@
       "seconds": 3.08
     },
     {
-      "module": "tests/test_aerodynamic_figures.py",
+      "module": "tests/tooling/publishing/test_aerodynamic_figures.py",
       "exitCode": 0,
       "seconds": 14.1
     },
     {
-      "module": "tests/test_analysis_credibility.py",
+      "module": "tests/tooling/runtime/test_analysis_credibility.py",
       "exitCode": 1,
       "seconds": 210.21
     },
@@ -59,7 +59,7 @@
       "seconds": 8.89
     },
     {
-      "module": "tests/test_architecture_quality.py",
+      "module": "tests/tooling/runtime/test_architecture_quality.py",
       "exitCode": 0,
       "seconds": 198.74
     },
@@ -69,12 +69,12 @@
       "seconds": 46.59
     },
     {
-      "module": "tests/test_behavior_contracts.py",
+      "module": "tests/tooling/runtime/test_behavior_contracts.py",
       "exitCode": 0,
       "seconds": 6.8
     },
     {
-      "module": "tests/test_candidate_energy_budget.py",
+      "module": "tests/tooling/publishing/test_candidate_energy_budget.py",
       "exitCode": 0,
       "seconds": 146.8
     },
@@ -89,97 +89,97 @@
       "seconds": 2.17
     },
     {
-      "module": "tests/test_concept_mission.py",
+      "module": "tests/tooling/analysis/test_concept_mission.py",
       "exitCode": 0,
       "seconds": 28.22
     },
     {
-      "module": "tests/test_configuration_budgets.py",
+      "module": "tests/tooling/runtime/test_configuration_budgets.py",
       "exitCode": 0,
       "seconds": 256.85
     },
     {
-      "module": "tests/test_continuation.py",
+      "module": "tests/tooling/analysis/test_continuation.py",
       "exitCode": 0,
       "seconds": 133.53
     },
     {
-      "module": "tests/test_coupled_evidence.py",
+      "module": "tests/tooling/analysis/test_coupled_evidence.py",
       "exitCode": 0,
       "seconds": 1.27
     },
     {
-      "module": "tests/test_coupled_operation.py",
+      "module": "tests/tooling/analysis/test_coupled_operation.py",
       "exitCode": 0,
       "seconds": 30.1
     },
     {
-      "module": "tests/test_coupled_sizing.py",
+      "module": "tests/tooling/analysis/test_coupled_sizing.py",
       "exitCode": 0,
       "seconds": 27.27
     },
     {
-      "module": "tests/test_course.py",
+      "module": "tests/tooling/analysis/test_course.py",
       "exitCode": 0,
       "seconds": 16.58
     },
     {
-      "module": "tests/test_course_map.py",
+      "module": "tests/tooling/publishing/test_course_map.py",
       "exitCode": 0,
       "seconds": 9.15
     },
     {
-      "module": "tests/test_course_recovery.py",
+      "module": "tests/tooling/runtime/test_course_recovery.py",
       "exitCode": 0,
       "seconds": 21.43
     },
     {
-      "module": "tests/test_current_sizing.py",
+      "module": "tests/tooling/evidence/test_current_sizing.py",
       "exitCode": 0,
       "seconds": 40.4
     },
     {
-      "module": "tests/test_decision_management.py",
+      "module": "tests/tooling/runtime/test_decision_management.py",
       "exitCode": 0,
       "seconds": 170.85
     },
     {
-      "module": "tests/test_declarative_studies.py",
+      "module": "tests/tooling/runtime/test_declarative_studies.py",
       "exitCode": 0,
       "seconds": 15.88
     },
     {
-      "module": "tests/test_design_boundary.py",
+      "module": "tests/tooling/runtime/test_design_boundary.py",
       "exitCode": 0,
       "seconds": 24.61
     },
     {
-      "module": "tests/test_design_explorer.py",
+      "module": "tests/tooling/publishing/test_design_explorer.py",
       "exitCode": 0,
       "seconds": 1.22
     },
     {
-      "module": "tests/test_design_frontier.py",
+      "module": "tests/tooling/analysis/test_design_frontier.py",
       "exitCode": 0,
       "seconds": 0.97
     },
     {
-      "module": "tests/test_development_risks.py",
+      "module": "tests/tooling/publishing/test_development_risks.py",
       "exitCode": 0,
       "seconds": 19.98
     },
     {
-      "module": "tests/test_documentation.py",
+      "module": "tests/tooling/publishing/test_documentation.py",
       "exitCode": 0,
       "seconds": 2403.76
     },
     {
-      "module": "tests/test_encounter_continuation.py",
+      "module": "tests/tooling/runtime/test_encounter_continuation.py",
       "exitCode": 0,
       "seconds": 23.49
     },
     {
-      "module": "tests/test_encounter_envelope.py",
+      "module": "tests/tooling/runtime/test_encounter_envelope.py",
       "exitCode": 0,
       "seconds": 7.19
     },
@@ -194,37 +194,37 @@
       "seconds": 3.88
     },
     {
-      "module": "tests/test_failure_companion.py",
+      "module": "tests/tooling/publishing/test_failure_companion.py",
       "exitCode": 0,
       "seconds": 35.8
     },
     {
-      "module": "tests/test_finite_sections.py",
+      "module": "tests/tooling/analysis/test_finite_sections.py",
       "exitCode": 0,
       "seconds": 1.32
     },
     {
-      "module": "tests/test_geometry_export.py",
+      "module": "tests/tooling/publishing/test_geometry_export.py",
       "exitCode": 0,
       "seconds": 25.65
     },
     {
-      "module": "tests/test_hull_resistance.py",
+      "module": "tests/tooling/analysis/test_hull_resistance.py",
       "exitCode": 0,
       "seconds": 21.13
     },
     {
-      "module": "tests/test_hydrostatics.py",
+      "module": "tests/tooling/analysis/test_hydrostatics.py",
       "exitCode": 0,
       "seconds": 24.59
     },
     {
-      "module": "tests/test_inline_views.py",
+      "module": "tests/tooling/publishing/test_inline_views.py",
       "exitCode": 0,
       "seconds": 15.57
     },
     {
-      "module": "tests/test_integrated_candidate.py",
+      "module": "tests/tooling/runtime/test_integrated_candidate.py",
       "exitCode": 0,
       "seconds": 21.64
     },
@@ -244,52 +244,52 @@
       "seconds": 3.17
     },
     {
-      "module": "tests/test_marine_libraries.py",
+      "module": "tests/tooling/runtime/test_marine_libraries.py",
       "exitCode": 0,
       "seconds": 0.77
     },
     {
-      "module": "tests/test_mission_execution.py",
+      "module": "tests/tooling/runtime/mission_fixture.py",
       "exitCode": 0,
       "seconds": 3.18
     },
     {
-      "module": "tests/test_mission_logic.py",
+      "module": "tests/tooling/runtime/test_mission_logic.py",
       "exitCode": 0,
       "seconds": 5.23
     },
     {
-      "module": "tests/test_model_contracts.py",
+      "module": "tests/tooling/runtime/test_model_contracts.py",
       "exitCode": 0,
       "seconds": 19.27
     },
     {
-      "module": "tests/test_named_configuration.py",
+      "module": "tests/tooling/runtime/test_named_configuration.py",
       "exitCode": 0,
       "seconds": 30.35
     },
     {
-      "module": "tests/test_namespace_structure.py",
+      "module": "tests/tooling/runtime/test_namespace_structure.py",
       "exitCode": 0,
       "seconds": 2.62
     },
     {
-      "module": "tests/test_native_kernel.py",
+      "module": "tests/tooling/runtime/test_native_kernel.py",
       "exitCode": 0,
       "seconds": 19.6
     },
     {
-      "module": "tests/test_navigation_campaign.py",
+      "module": "tests/tooling/evidence/test_navigation_campaign.py",
       "exitCode": 0,
       "seconds": 44.02
     },
     {
-      "module": "tests/test_navigation_integration.py",
+      "module": "tests/tooling/evidence/test_navigation_integration.py",
       "exitCode": 0,
       "seconds": 5.38
     },
     {
-      "module": "tests/test_oosem_audit.py",
+      "module": "tests/tooling/runtime/test_oosem_audit.py",
       "exitCode": 0,
       "seconds": 17.23
     },
@@ -299,22 +299,22 @@
       "seconds": 8.76
     },
     {
-      "module": "tests/test_perception.py",
+      "module": "tests/tooling/publishing/test_perception.py",
       "exitCode": 0,
       "seconds": 93.3
     },
     {
-      "module": "tests/test_projection_sections.py",
+      "module": "tests/tooling/evidence/test_projection_sections.py",
       "exitCode": 0,
       "seconds": 0.52
     },
     {
-      "module": "tests/test_protocol_values.py",
+      "module": "tests/tooling/runtime/test_protocol_values.py",
       "exitCode": 0,
       "seconds": 0.27
     },
     {
-      "module": "tests/test_recorded_evidence.py",
+      "module": "tests/tooling/evidence/test_recorded_evidence.py",
       "exitCode": 0,
       "seconds": 42.47
     },
@@ -324,12 +324,12 @@
       "seconds": 38.21
     },
     {
-      "module": "tests/test_relationship_semantics.py",
+      "module": "tests/tooling/publishing/test_relationship_semantics.py",
       "exitCode": 1,
       "seconds": 91.09
     },
     {
-      "module": "tests/test_reliability.py",
+      "module": "tests/tooling/publishing/test_reliability.py",
       "exitCode": 0,
       "seconds": 121.13
     },
@@ -339,22 +339,22 @@
       "seconds": 2.78
     },
     {
-      "module": "tests/test_requirements.py",
+      "module": "tests/tooling/publishing/test_requirements.py",
       "exitCode": 0,
       "seconds": 204.43
     },
     {
-      "module": "tests/test_risk_cube.py",
+      "module": "tests/tooling/publishing/test_risk_cube.py",
       "exitCode": 0,
       "seconds": 7.9
     },
     {
-      "module": "tests/test_routing.py",
+      "module": "tests/tooling/analysis/test_routing.py",
       "exitCode": 0,
       "seconds": 10.06
     },
     {
-      "module": "tests/test_safety_reliability.py",
+      "module": "tests/tooling/runtime/test_safety_reliability.py",
       "exitCode": 0,
       "seconds": 240.25
     },
@@ -369,12 +369,12 @@
       "seconds": 173.3
     },
     {
-      "module": "tests/test_search_discovery.py",
+      "module": "tests/tooling/runtime/test_search_discovery.py",
       "exitCode": 0,
       "seconds": 1.22
     },
     {
-      "module": "tests/test_shared_analysis_namespace.py",
+      "module": "tests/tooling/runtime/test_shared_analysis_namespace.py",
       "exitCode": 0,
       "seconds": 7.69
     },
@@ -389,62 +389,62 @@
       "seconds": 60.89
     },
     {
-      "module": "tests/test_structural_acceptance.py",
+      "module": "tests/tooling/runtime/test_structural_acceptance.py",
       "exitCode": 0,
       "seconds": 11.06
     },
     {
-      "module": "tests/test_study_cli.py",
+      "module": "tests/tooling/runtime/test_study_cli.py",
       "exitCode": 0,
       "seconds": 0.62
     },
     {
-      "module": "tests/test_surface_environment.py",
+      "module": "tests/tooling/analysis/test_surface_environment.py",
       "exitCode": 0,
       "seconds": 21.89
     },
     {
-      "module": "tests/test_trajectories.py",
+      "module": "tests/tooling/analysis/test_trajectories.py",
       "exitCode": 0,
       "seconds": 0.42
     },
     {
-      "module": "tests/test_typed_operating.py",
+      "module": "tests/tooling/runtime/test_typed_operating.py",
       "exitCode": 0,
       "seconds": 22.05
     },
     {
-      "module": "tests/test_upstream_client.py",
+      "module": "tests/tooling/runtime/test_upstream_client.py",
       "exitCode": 0,
       "seconds": 2.63
     },
     {
-      "module": "tests/test_verification_evidence.py",
+      "module": "tests/tooling/runtime/test_verification_evidence.py",
       "exitCode": 0,
       "seconds": 126.65
     },
     {
-      "module": "tests/test_wave_performance.py",
+      "module": "tests/tooling/analysis/test_wave_performance.py",
       "exitCode": 0,
       "seconds": 24.76
     },
     {
-      "module": "tests/test_weather.py",
+      "module": "tests/tooling/analysis/test_weather.py",
       "exitCode": 0,
       "seconds": 31.02
     },
     {
-      "module": "tests/test_wind_sensing.py",
+      "module": "tests/tooling/publishing/test_wind_sensing.py",
       "exitCode": 0,
       "seconds": 101.23
     },
     {
-      "module": "tests/test_wing_analysis.py",
+      "module": "tests/tooling/evidence/test_wing_analysis.py",
       "exitCode": 0,
       "seconds": 0.52
     },
     {
-      "module": "tests/test_wing_heel.py",
+      "module": "tests/tooling/analysis/test_wing_heel.py",
       "exitCode": 0,
       "seconds": 2.07
     },
@@ -498,8 +498,8 @@
         ".venv/bin/python",
         "-m",
         "pytest",
-        "tests/test_relationship_semantics.py",
-        "tests/test_analysis_credibility.py",
+        "tests/tooling/publishing/test_relationship_semantics.py",
+        "tests/tooling/runtime/test_analysis_credibility.py",
         "-q",
         "--durations=20",
         "--junitxml=build/migration-final-corrections.xml"
@@ -573,8 +573,8 @@
         "/home/david/repos/sv-blue-dog-gorge-challenge/.venv/bin/python",
         "-m",
         "pytest",
-        "tests/test_native_kernel.py",
-        "tests/test_upstream_client.py",
+        "tests/tooling/runtime/test_native_kernel.py",
+        "tests/tooling/runtime/test_upstream_client.py",
         "-q",
         "--junitxml=/home/david/repos/sv-blue-dog-gorge-challenge/build/migration-final-native-smoke.xml"
       ]

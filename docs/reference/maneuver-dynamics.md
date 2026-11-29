@@ -6,10 +6,14 @@ turn rate and acceleration, reduces speed during a turn, tack or gybe, and makes
 rudder authority depend on speed through the water. Current moves the boat but
 does not supply that steering authority.
 
-The [native model](../../models/blue-dog.sysml) owns the
+The [native model](../../models/analyses/maneuver-dynamics.sysml) owns the
 equations, coefficients and study cases. Its coefficients are unmeasured
-hypotheses. The Python adapter integrates heading and position. It does not
-resolve yaw inertia, roll, wave excitation or sail handling.
+hypotheses. The [execution model](../../models/analyses/maneuver-execution.sysml)
+owns wind-relative classification, admissible inputs, heading advancement and
+completion; the [sequence model](../../models/analyses/maneuver-sequence.sysml)
+can execute repeated steps and record the first achieved completion. Python
+integrates position from midpoint heading and water-relative speed. The hypothesis
+does not resolve yaw inertia, roll, wave excitation or sail handling.
 
 ## A bounded component experiment
 
@@ -33,6 +37,16 @@ changes the completion times by at most half a second in these cases, but that
 numerical agreement does not validate the assumed coefficients. An unfinished
 turn supplies no finite maneuver-time bound.
 
+The [trajectory checks](../../models/vehicle/verification/regression/maneuver-geometry-cases.sysml)
+execute native motion histories before integrating position. Their synthetic
+current cases separate ground motion from steering authority. A 30-second turn
+compares 0.5-second and 0.25-second integration, with independent limits on
+heading, completion time and endpoint separation. Another case introduces a
+stationary target at the achieved position four seconds into the turn: contact
+is scored while the command policy still rejects a replacement heading. These
+checks address numerical consistency and timing, not safe avoidance or measured
+swept-path clearance.
+
 ## What changes in a mission replay
 
 The optional `maneuverDynamics` input requires an initial heading and can supply
@@ -40,6 +54,14 @@ an initial speed and coefficient overrides. Command delivery still takes time.
 The boat retains its previous motion while a command is pending, then follows
 the bounded turn. A replacement heading remains blocked until both the allocated
 occupied interval and the actual heading change are complete.
+
+The [short mission scenarios](../../models/vehicle/verification/regression/maneuver-mission-cases.sysml)
+declare their maneuver configuration, command latency and capsize/righting
+observations in the model. Their objectives check motion histories and command
+records returned by numerical integration. Restored control does not relabel an
+interrupted command as completed. A separate
+[provider observation contract](../../models/vehicle/verification/regression/maneuver-provider-cases.sysml)
+checks which achieved heading reaches the external sailing-speed calculation.
 
 Existing campaigns retain their original maneuver representation unless this
 option is supplied. In particular, the archived IC-01 campaign is not evidence

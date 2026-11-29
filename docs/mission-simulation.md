@@ -12,9 +12,9 @@ The [encounter-feasibility study](encounter-feasibility.md) supplies explicit de
 
 ## Executable supervisory logic
 
-The [mission supervisor](../models/blue-dog.sysml) decides whether sailing is permitted, how events change the attempt, and whether an available recovery path can be used. I keep those decisions in the model so I can trace a simulated action back to the mission policy. Heading selection and motion remain simplified guidance calculations, rather than a complete autopilot.
+The [mission supervisor](../models/vehicle/behavior/mission-policy.sysml) decides whether sailing is permitted, how events change the attempt, and whether an available recovery path can be used. I keep those decisions in the model so I can trace a simulated action back to the mission policy. Heading selection and motion remain simplified guidance calculations, rather than a complete autopilot.
 
-A wind observation outage inhibits sailing while the vessel drifts with the current. Restoring the observation permits sailing again. Communications loss alone does not end the attempt. A safety abort latches: restoring inputs does not resume qualification. Capsize itself is not a disqualifying event. Unassisted righting may preserve the attempt if safety capabilities remain available while inverted and upright control returns; motor use, outside intervention or loss of those safety capabilities ends qualification. The archived IC-01 casualty case exercises inverted powered recovery, not an unassisted self-righting demonstration. Alert delivery does not block autonomous recovery. A held forecast remains usable during a service outage; a declared invalid forecast triggers abort and recovery.
+A wind observation outage inhibits sailing while the vessel drifts with the current. Restoring the observation permits sailing again. Communications loss alone does not end the attempt. A safety abort latches: restoring inputs does not resume qualification. Capsize itself is not a disqualifying event. Unassisted righting may preserve the attempt if safety capabilities remain available while inverted and upright control returns; motor use, outside intervention or loss of those safety capabilities ends qualification. The archived IC-01 casualty case exercises inverted powered recovery, not an unassisted self-righting demonstration. Alert delivery does not block IC-01 autonomous recovery. NR-01 has a separate native team-retrieval response; these existing onboard-recovery simulations do not predict kayak arrival or interception. A held forecast remains usable during a service outage; a declared invalid forecast triggers abort and recovery.
 
 The capsize case has two distinct observations: safety functions remain available while inverted, then unassisted righting restores upright control. In between, the boat drifts, consumes energy and remains exposed to chart and traffic hazards. It cannot sail, score gate crossings or collect solar energy. Missing safety evidence triggers abort. This exercises the qualification policy; the righting motion itself still needs a physical model and measurements.
 
@@ -23,6 +23,15 @@ A decision trace records the facts presented to the supervisor and what it decid
 The native policy owns sailing, gate-scoring and harvest permissions as well as persistent qualification loss. A navigation outage inhibits sailing; retaining qualification requires explicit confirmation that the required safety functions remain available. A reported loss of a required safety capability ends qualification for the attempt, even if another observation at the same time reports restored availability. Communications loss alone leaves safe autonomous operation available. Reaching the protected reserve threshold requests a safety abort in every simulation mode; choosing whether to continue the trajectory afterward changes the simulated exposure, not the qualification decision.
 
 The [named IC-01 demonstration](reference/model-runtime.md#run-the-named-integration-candidate) exercises these combinations and passes native recovery-energy results into the recovery policy. The three illustrative routes distinguish enough reserve, a feasible route with insufficient inverted reserve, and current that removes upstream recovery authority. Their supplied observations and simplified propulsion assumptions are explicit; none establishes a measured recovery envelope.
+
+The [energy model](../models/analyses/mission-energy.sysml) accounts for each elapsed
+interval, maneuver withdrawal and reserve decision. Candidate accounting combines
+solar and demand at the bus before conversion losses, charging limits and
+self-discharge; the conceptual vessel retains its declared harvest convention.
+Main and independent recovery banks remain separate. A negative main-bank result
+exposes exhaustion, while independent-bank withdrawal stops at zero. These
+simulation assumptions still need the [installed energy measurements](energy.md)
+that would justify their use for the physical boat.
 
 ## A course tied to charted markers
 
@@ -74,15 +83,44 @@ In the archived fixed-duration representation, consider a heading selected at ti
 
 **A new heading cannot pre-empt a pending command or active maneuver.** Margin checks can request abort during that interval, but the next heading selection waits. A hazard first observed then may therefore need more lead time than the fresh-response distance calculation allows. Passing the declared one-second/two-second schedule does not establish the complete avoidance deadline.
 
+The [executable scheduling model](../models/vehicle/behavior/command-scheduling.sysml)
+decides delivery, lockout, completion and cancellation from explicit current
+observations. With maneuver dynamics enabled, the minimum interval must expire
+and the achieved-heading observation must release the turn before another command
+can be selected. Cancellation takes precedence over delivery when processed first
+at the same instant; a cancelled or interrupted record cannot later become a
+completed maneuver. The simulator retains pending commands and records and
+integrates physical motion. This conceptual schedule still needs measured
+transport, clock synchronization and controller arbitration evidence.
+
+The optional [maneuver execution](../models/analyses/maneuver-execution.sysml)
+model classifies wind-relative turns, admits coefficient and step inputs, selects
+speed retention, advances the bounded dynamics and evaluates achieved heading.
+A [native sequence](../models/analyses/maneuver-sequence.sysml) repeats those steps
+with explicit state and records the first observed completion. Python converts the
+resulting speed and midpoint heading into displacement and evaluates contact
+geometry. These are synthetic component predictions: a completed modeled turn is
+not a measured maneuver capability.
+
+[Short mission cases](../models/vehicle/verification/regression/maneuver-mission-cases.sysml)
+exercise those predictions with command latency, calm-water drift and capsize
+followed by observed righting. They distinguish a scheduled finish from recorded
+completion: righting can restore control while the interrupted command remains
+interrupted. The [provider observation contract](../models/vehicle/verification/regression/maneuver-provider-cases.sysml)
+checks that the external speed provider receives the achieved heading. These
+checks do not correlate the maneuver coefficients or establish righting dynamics.
+
 IC-01’s prediction horizon is fixed independently of the assessment clock. Guidance ranks forward progress and distance from the reference route, aims toward the next gate and rejects zero-speed sailing headings. Depowering remains an explicit option, but it allows current-driven drift rather than holding position.
 
 The calculation ends motion steps at command delivery, maneuver completion, weather changes and other events. A finer step therefore tests the same controller rather than making it react faster. Both the drifting and sailing portions of a maneuver must remain inside the chart domain. The averaged sailing envelope still omits resolved tack excursions, which matter near hazards.
 
 ### Two batteries through the voyage
 
-Normal sailing draws from the main pack, while the independent recovery pack supplies its standby load. In IC-01’s abort hypothesis, primary sailing demand shuts down and recovery propulsion plus essential functions draw from the recovery pack. Energy remaining in the main pack cannot conceal an exhausted recovery bank.
+For the IC-01 onboard-recovery allocation, normal sailing draws from the main pack, while the independent recovery pack supplies its standby load. In IC-01’s abort hypothesis, primary sailing demand shuts down and recovery propulsion plus essential functions draw from the recovery pack. Energy remaining in the main pack cannot conceal an exhausted recovery bank.
 
 The finite passage may finish with less energy than it started with. It must preserve its recovery option throughout the trip. There is no 72-hour challenge deadline: the simulation horizon is a computational limit, and reaching it leaves the outcome censored—unfinished within the recorded observation period.
+
+NR-01 carries only the main pack and protects primary safety functions while awaiting team retrieval. Its native allocation and energy cases evaluate that hold; the chronological onboard-recovery cases described here do not simulate the kayak or establish its response time.
 
 ### Abort, recover or continue drifting
 
@@ -114,6 +152,14 @@ for an installed boat.
 The candidate provider forms an averaged-tack velocity envelope from the four solved operating states at each modeled wind speed. Intermediate directions represent time-sharing between those sailing states; they are not independently solved or measured polar points, and their small-scale tack excursions are not resolved by the point-mass track. Wind interpolation stays inside the solved interval. Outside that interval the simulation credits only drift and reports the unsupported time instead of extrapolating performance. Full polars and explicit tack dynamics are still needed before accepting navigation performance near hazards.
 
 The electrical configuration uses candidate storage, usable fraction, departure charge, panel area and maximum solved operating bus load. It integrates net bus power with charge/discharge efficiency, charge-rate limitation and self-discharge. Maneuver energy remains an explicit additional scenario allowance. The no-harvest passage screen and a chronological replay answer different questions. Solar collection is configuration-specific; IC-01's integration record disables it.
+
+An optional wave-aware cache supplies both speed and bus power for its supported
+conditions. The simulator keeps resistance and clearance diagnostics visible but
+does not apply a second speed reduction to that cached performance. The
+[native environmental scenarios](../models/vehicle/verification/regression/environment-cases.sysml)
+exercise unsupported nodes, short wave-inclusive missions and this separation of
+diagnostics from applied performance. Their declared synthetic nodes and provider
+hypotheses do not establish measured operating coverage.
 
 ## Navigation duties in the local replay
 

@@ -9,10 +9,11 @@ from bisect import bisect_left
 import json
 import os
 from pathlib import Path
-import select
+from queue import Empty, Queue
 import subprocess
 import tempfile
 import time
+from threading import Thread
 
 
 class SyntaxFactsError(ValueError):
@@ -34,6 +35,20 @@ class _LSP:
         )
         self.sequence = 0
         self.buffer = bytearray()
+        self.incoming = Queue()
+        self.reader = Thread(target=self._read_output, daemon=True)
+        self.reader.start()
+
+    def _read_output(self):
+        # Windows select() accepts sockets, not the native server's stdout pipe.
+        # One blocking reader keeps framing and deadlines identical on both OSes.
+        try:
+            while chunk := os.read(self.process.stdout.fileno(), 65536):
+                self.incoming.put(chunk)
+        except OSError as error:
+            self.incoming.put(error)
+        finally:
+            self.incoming.put(b"")
 
     def send(self, method, params, ident=None):
         """Send a notification, or a request when an identifier is supplied."""
@@ -63,12 +78,14 @@ class _LSP:
 
             def receive():
                 remaining = deadline - time.monotonic()
-                if (
-                    remaining <= 0
-                    or not select.select([self.process.stdout], [], [], remaining)[0]
-                ):
+                if remaining <= 0:
                     raise SyntaxFactsError("Native LSP timed out: " + method)
-                chunk = os.read(self.process.stdout.fileno(), 65536)
+                try:
+                    chunk = self.incoming.get(timeout=remaining)
+                except Empty as error:
+                    raise SyntaxFactsError("Native LSP timed out: " + method) from error
+                if isinstance(chunk, OSError):
+                    raise SyntaxFactsError("Native LSP output failed") from chunk
                 if not chunk:
                     raise SyntaxFactsError("Native LSP closed its output")
                 self.buffer.extend(chunk)
@@ -114,6 +131,9 @@ class _LSP:
             if self.process.poll() is None:
                 self.call("shutdown", None)
                 self.send("exit", None)
+        except (SyntaxFactsError, OSError):
+            # Preserve an earlier protocol error while still reaping the child.
+            pass
         finally:
             self.process.stdin.close()
             try:
@@ -121,6 +141,8 @@ class _LSP:
             except subprocess.TimeoutExpired:
                 self.process.kill()
                 self.process.wait()
+            self.reader.join(timeout=5)
+            self.process.stdout.close()
 
 
 def _position(value):

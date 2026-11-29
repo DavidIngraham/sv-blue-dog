@@ -1,0 +1,67 @@
+{
+  "suite": "focused",
+  "status": "passed",
+  "budgetSeconds": 1800,
+  "selectedTests": 15,
+  "modules": [
+    {
+      "module": "tests/model/test_configuration_accounting.py",
+      "status": "passed",
+      "budgetSeconds": 300,
+      "exitCode": 0,
+      "seconds": 3.542,
+      "tests": 5,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "module": "tests/model/test_consistency.py",
+      "status": "passed",
+      "budgetSeconds": 300,
+      "exitCode": 0,
+      "seconds": 9.41,
+      "tests": 3,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "module": "tests/tooling/runtime/test_native_energy.py",
+      "status": "passed",
+      "budgetSeconds": 300,
+      "exitCode": 0,
+      "seconds": 9.338,
+      "tests": 4,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "module": "tests/tooling/runtime/test_optional_pv.py",
+      "status": "passed",
+      "budgetSeconds": 300,
+      "exitCode": 0,
+      "seconds": 20.496,
+      "tests": 2,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "module": "tests/tooling/publishing/test_documentation.py",
+      "status": "passed",
+      "budgetSeconds": 300,
+      "exitCode": 0,
+      "seconds": 2.508,
+      "tests": 1,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    }
+  ],
+  "publicationBuilds": 0,
+  "selectionComplete": true,
+  "seconds": 47.884,
+  "selectedModules": 5
+}

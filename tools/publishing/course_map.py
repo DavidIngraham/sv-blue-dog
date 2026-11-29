@@ -135,7 +135,7 @@ def render():
     text(
         32,
         518,
-        "Gate references and route: NOAA ENC · Gate offsets: BlueDog::Mission::Course model",
+        "Gate references and route: NOAA ENC · Gate offsets: BlueDogMission::Course model",
         14,
     )
     text(

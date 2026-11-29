@@ -1,91 +1,223 @@
-# Physical sensing configurations to measure
+# Traffic observation architecture and frame rates
 
-**Supplier review: 16 October 2026.** I need a physical installation to test against IC-01’s sensing assumptions. These three configurations name cameras, processing, interfaces and mounting concepts. They are bench candidates, not selected equipment or evidence that the boat meets the class-specific observation allocations. No sensing simulation has been changed for this comparison.
+I want direct control over image capture,
+processing and evidence, at a lower hardware cost. Luxonis smart cameras are
+excluded from current candidate development. The current alternatives use bare
+CSI cameras with software-controlled hosts. None is an installed or qualified
+traffic-awareness system.
 
-The [model record](../../models/blue-dog.sysml) separates supplier specifications from project allowances and leaves installed-budget, detection, latency and independent-recovery acceptance false. The [source register](../../evidence/sensing/2026-10-16/sources.json) records URLs, retrieval date, source scope and available response hashes.
+The [candidate model](../../models/configurations/perception-architecture.sysml),
+[timing hypotheses](../../models/configurations/perception-timing.sysml) and
+[native analyses](../../models/analyses/perception-architecture.sysml) own the
+inputs and calculations below. [Supplier sources](../../evidence/sensing/2026-11-29-architecture/sources.json)
+separate published specifications and dated prices from unmeasured study targets.
+The [selected shared installation](../../models/configurations/installation-shared.sysml) uses one Thundercomm C6490 SOM on a custom four-CSI carrier. Eight IMX708 Wide heads form opposite-orientation banks, four active at a time. The 5 W complete-host and 1.25 W per-active-camera estimates give **12.11 W** including AIS, interfaces and conversion, or **17.05 W** with retained services, lamps and wind. The [installation source register](../../evidence/sensing/2026-11-29-installation/sources.json) distinguishes supplier interfaces from project mass/power estimates.
 
-The [acoustic alternatives](acoustic-sensing.md) add a synchronized hydrophone
-array, a narrow-beam forward sonar and a multibeam imaging sonar to the trade.
-They address different observations and have their own installation limits;
-none is credited as a complete replacement for traffic awareness.
+The C6490 SOM exposes five MIPI interfaces; the two-port RUBIK development board below does not. Four-stream IMX708 Wide support, bank switching and end-to-end workload performance still need development and measurement. Custom carrier development and module pricing remain cost uncertainties. No Luxonis or Nvidia hardware is selected. [Candidate results](../results.md) show the mass and storage consequences. The multi-node layouts below remain comparisons, not evidence that multiple primary processors are necessary.
 
-## Three optical primary installations
+## Candidates with explicit camera control
 
-All three use on-camera RVC2 inference, a **Raspberry Pi 4 Model B** for track association, AIS fusion, logging and guidance messages, an externally powered USB 3 hub, and a **Quark QK-A026 AIS/GPS receiver** connected by USB. The cameras use their factory fixed-focus lenses. AIS supplies cooperative reports; it cannot cover non-transmitting craft or define a tow’s full boundary. VHF/GPS antennas, lengths of coax and the final powered-hub SKU remain procurement items within the support allowance.
-
-| Configuration | Specific camera and mounting | Why investigate it | Principal limitation |
+| Candidate | Camera and compute arrangement | Camera/compute price basis | Main open issue |
 | --- | --- | --- | --- |
-| **SC-01: fixed high-resolution ring** | Four OAK-1 W IMX378 cameras at 90° azimuth intervals; 4056 × 3040 pixels and 95° horizontal field per camera | Simultaneous observation with more angular samples for small distant targets | Only 5° nominal overlap; four camera loads already exceed the 8 W increment before host and installation losses |
-| **SC-02: fixed global-shutter ring** | Three OAK-1 W OV9782 cameras at 120° intervals; 1280 × 800 pixels and 127° horizontal field per camera | One fewer camera and global-shutter images during motion | 7° nominal overlap, much less angular detail; workload and complete installation still need a new budget |
-| **SC-03: scanning high-resolution head** | One SC-01 camera on a Hitec HS-785HB azimuth winch, commanded by a Pololu Micro Maestro 6; bounded sweep followed by a cable-safe return | Lower camera count and a direct measurement of the power-versus-revisit trade | Does not observe all bearings simultaneously; sweep, return, settling and inference add blind intervals |
+| **SC-04 — two-node comparison** | Four Camera Module 3 Wide cameras; two Pi 5 2GB hosts, each with one Hailo-8L AI HAT+ and two direct CSI cameras | **$435**; one two-camera node **$217.50** | Sustained dual-camera processing, memory and power under the actual workload |
+| **SC-05 — Qualcomm development contender** | Same four wide cameras; two RUBIK Pi 3 QCS6490 boards | **$498**, using a historical board price | Wide camera is explicitly absent from the supplier's supported combinations; driver/ISP validation needed |
+| **SC-06 — Qualcomm supported-camera comparison** | Six standard Camera Module 3 cameras; three RUBIK Pi 3 boards | **$687**, using a historical board price | Extra board/cameras and network switch; dual-stream performance still unverified |
 
-The field and sensor variants come from [Luxonis’ current hardware documentation](https://docs.luxonis.com/hardware/products/OAK-1%20W.md). The simple overlap calculation assumes unobstructed, horizontal optical axes. It is not a coverage guarantee when the boat heels or the rig masks a sector. I would mount the fixed cameras around a common mast bracket with clear windows, then map the actual masked bearings through rig travel and heel. The choice must work with any of the three open rig concepts.
+These are camera/compute **subtotals**, not installed prices or purchase quotes.
+They exclude storage, coolers, cables, regulators, AIS, attitude interfaces,
+windows/enclosures, mounts, recovery equipment, tax, shipping and development.
 
-A rough angular-sampling check uses the historical 750 m comparison distance to explain why resolution matters; it is not a current universal requirement. A one-metre-wide target at 750 m spans about 0.076°. Dividing that angle by the full horizontal field gives about **3.3 average image pixels for SC-01** and **0.77 for SC-02** at full sensor width. These are analyst calculations using average angular sampling, not lens-calibrated image projections or detection predictions. Lens distortion, target contrast, blur, crop and neural-network input downsampling can make the useful observation much worse. Neither catalogue provides a demonstrated Blue Dog detection range or end-to-end response time.
+Pi 5 2GB has a manufacturer price basis of
+[$77.50](https://www.raspberrypi.com/news/price-increases-for-2gb-raspberry-pi-4-and-raspberry-pi-5/);
+the [13 TOPS AI HAT+ starts at $70](https://www.raspberrypi.com/products/ai-hat/).
+Camera Module 3's manufacturer prices are
+[$25 standard and $35 wide](https://www.raspberrypi.com/news/new-autofocus-camera-modules/).
+The RUBIK subtotal uses its manufacturer's
+[$179 launch reference](https://www.thundercomm.com/rubik-pi-3-ces-2025/); I could
+not confirm a current store quote. Memory capacity and supported runtime versions
+must be checked before buying a whole ring.
 
-**The non-AIS ranging architecture is still unresolved.** Each installation is monocular: seeing a target and estimating its bearing does not supply metric range or closing speed. The fixed rings' small adjacent overlaps do not establish stereo coverage around the boat, and scanning alone does not establish range. Any image-based range method would need identified geometric assumptions, camera calibration, boat attitude and uncertainty bounds; estimating motion over time also needs observable target tracks and known own-boat motion. Those capabilities must be demonstrated or supplied by complementary equipment before this becomes a complete avoidance pipeline.
+The Pi/RUBIK comparison boards each expose two camera connections. Their published interfaces do not establish the selected custom carrier. The selected orientation switches do not time-multiplex its four active azimuth sectors. RUBIK's
+[compatibility list](https://www.thundercomm.com/rubik-pi-3/en/docs/peripheral-compatibility-list/)
+supports the standard Camera Module 3 and excludes the Wide/NoIR versions.
+The standard lens has 66° horizontal coverage, requiring six cameras for this
+ring concept. Camera Module 3 Wide has **102° horizontal coverage**, giving
+12° nominal overlap with four cameras. Its advertised 120° is diagonal.
+[Camera specifications](https://www.raspberrypi.com/documentation/accessories/camera.html).
 
-For the scanner, Hitec lists 3.5 turns of travel, 110 g mass and a nominal 1.38 s/60° speed at 6 V. On that stated speed basis, one 360° sweep alone takes **8.28 seconds**, before dwell, settling or return. I would verify the angle/speed convention and loaded motion on the bench; even the ideal value is incompatible with treating this as a fresh all-bearing observation every second. The servo is splash-proof, not qualified for immersion. Its 6 V no-load current is 250 mA and its stall current 1.8 A, so moving and jammed states require separate supply checks. [Hitec specifications](https://hitecrcd.com/hs-785hb-karbonite-3-5-turn-winch-servo/). The [Maestro controller](https://www.pololu.com/product/1350/specs) adds 4.8 g; its quoted controller current excludes servo demand.
+SC-04 offers control of sensor mode, exposure/gain limits, focus, crop, ISP tuning,
+timestamps, inference scheduling and saved source images through
+[libcamera/Picamera2](https://www.raspberrypi.com/documentation/accessories/camera-software.html).
+I would calibrate and hold focus rather than let it hunt during distant-target
+tracking. Hailo and Qualcomm still use vendor inference compilers/runtimes;
+configurable capture does not make the entire stack open source.
 
-## Power: component subtotals are not installed consumption
+## Processing in the multi-node comparisons
 
-Luxonis gives **2.5–3 W for streaming**, up to **1 W for AI**, and up to **0.5 W for encoding** per camera. For this monocular installation I do not add its generic stereo-processing allowance. The resulting camera-only planning cases are:
+Each two-camera node performs capture, image processing, inference and local
+track association. Short protected CSI ribbons stay inside the optical assembly.
+The nodes exchange timestamped tracklets, health and selected diagnostic images
+over Ethernet. One primary node fuses the observations with AIS and attitude
+before delivering tracks to the primary controller. Routine raw image recording
+stays local.
 
-| Configuration | Streaming subtotal | Streaming high + AI + encoding allowances |
-| --- | --- | --- |
-| SC-01, four cameras | 10–12 W | 18 W |
-| SC-02, three cameras | 7.5–9 W | 13.5 W |
-| SC-03, one camera | 2.5–3 W | 4.5 W, plus scanner/controller |
+This partition avoids transporting full raw streams to a single computer. Two
+full-resolution RAW10 cameras at 10 fps generate **2.39 Gbit/s of pixel payload**
+before protocol overhead, exceeding a 1 Gbit/s Ethernet link. SC-06 needs a
+network switch or another verified connection; its cost, power and mass remain
+outside the subtotal. A serial/CAN/controller interface also needs an identified
+implementation and budget.
 
-These workload cases are not measured minimum/maximum installed powers. Simultaneously achieving useful frame rate, inference and latency must be demonstrated. Reducing frame rate changes the observation problem as well as the budget. [Camera power basis](https://docs.luxonis.com/hardware/products/OAK-1%20W.md).
+Every observation needs sensor/exposure time, camera identity, calibration,
+attitude alignment, class/range uncertainty and validity. Latest-frame queues
+must be bounded; a backlog of old detections is not current awareness. AIS helps
+with cooperative craft but cannot cover non-transmitting craft or tow extents.
+Image boxes and small camera overlaps do not establish metric range or closing
+speed. That measurement architecture remains unresolved.
 
-The QK-A026’s legacy manufacturer manual specifies less than 120 mA at 5 V, giving a **0.6 W component ceiling** for the stated unit. The reviewed manual is dated 2016; the delivered hardware/firmware revision must be checked. [QK-A026 manual](https://quark-elec.com/doc/QK-A026_application_note.pdf).
+Two primary nodes are not an independent recovery system. Losing a node loses
+its observed sectors. Report blind sectors and invalidity to the existing safety
+policy; an empty detection list must not become a clear-water claim. IC-01 separately selects recovery observation, control, power, antennas and opposite-orientation hardware. NR-01 instead assigns retrieval to its kayak team. Neither allocation makes a failed primary observation sector safe.
 
-I reserve the following **unmeasured project planning allowances**, not supplier promises:
+## What frame rate is actually needed?
 
-| Support item | Planning treatment |
+Capture rate, detector rate, track-update rate and risk-assessment cadence are
+different quantities. The current one-second risk-update obligation does not
+specify a camera frame rate.
+
+The native timing study includes the worst sampling phase. It assumes three
+usable frames to confirm a track and a **0.2 s non-sampling pipeline allowance**.
+That allowance includes capture age/readout, transfer, inference and fusion; it
+must be measured. Two missed frames are a bounded stress case, not an assumption
+that repeated glare or occlusion will clear after two frames.
+
+| Detector rate per observed bearing | First usable observation, no miss | Three-frame confirmation | Confirmation with two misses |
+| --- | --- | --- | --- |
+| 1 Hz | 1.20 s | 3.20 s | 5.20 s |
+| 2 Hz | 0.70 s | 1.70 s | 2.70 s |
+| 5 Hz | 0.40 s | 0.80 s | 1.20 s |
+| 10 Hz | 0.30 s | 0.50 s | 0.70 s |
+
+At 5 Hz, first observation with two misses takes 0.8 s under these assumptions.
+Issue an initial hazard observation before track/class confirmation and retain
+the conservative unknown-class policy. Do not delay safety assessment until a
+narrow class label is available. A sub-one-second confirmed track allowing two
+misses needs at least **6.25 Hz** in this model; 10 Hz is a practical bench target.
+
+The kinematic check also depends on usable detection distance. In the explicitly
+historical fast-encounter sensitivity—18 m/s closing speed, 33 s after delivery,
+40 m combined clearance/position allowance—a 650 m usable-track range leaves
+only 0.889 s for observation. With the same confirmation/miss assumptions it
+needs **7.26 Hz**. At 700 m, the necessary rate falls to **1.44 Hz**. At 600 m
+there is no positive sampling budget: a faster detector cannot repair the
+assumed response envelope. These distances are hypothetical inputs, not accepted
+ranges; [current class allocations remain open](../../models/analyses/class-detection.sysml).
+The scenario explains why neither “1 fps is enough” nor “we need 30 fps” follows
+from boat speed alone.
+
+I would start the bench pipeline with **10 fps full-resolution capture, 5 Hz
+detailed discovery and 10 Hz active-region processing**, plus a 2 Hz full-frame
+overview. These are schedules to test, not proof of an operating envelope.
+The proposed camera's published full-resolution mode is about **14.35 fps**;
+20–30 fps requires a different mode with reduced detail. The
+[published mode listing](https://www.raspberrypi.com/documentation/computers/compute-module.html)
+is not evidence of simultaneous two-camera/NPU throughput.
+
+## Exposure and image detail can dominate frame rate
+
+The native optical calculation illustrates the limits. With the wide lens, a
+one-metre frontal target at 200 m occupies about **9.3 full-resolution pixels**,
+but only **1.3 pixels** after resizing the full image to 640 pixels wide. A
+0.3 m feature at 100 m occupies about **5.6 pixels** natively and **0.8** after
+that resize. Binning halves these native pixel counts. These are approximate
+central rectilinear projections, not detection probabilities or calibrated
+wide-lens edge predictions.
+
+That is why I would investigate high-resolution horizon bands and tracked regions,
+not feed every full frame through a small resized detector and assume small
+targets survive. Band coverage must follow measured attitude and include the
+relevant water/near-field region. It can miss hazards above or below the band;
+low-resolution overview does not guarantee their detection. If attitude or band
+coverage is invalid, the pipeline must expose the gap.
+
+At **30°/s camera rotation**, a two-pixel rotation-blur allowance calls for roughly
+**2 ms exposure**. Ten degrees per second allows about 6.1 ms; 60°/s about 1.0 ms.
+These are sensitivity cases, not measured boat dynamics. Increasing frame rate
+does not itself enforce short exposure, and pose compensation cannot undo blur
+or unmodeled rolling-shutter skew. At 30°/s, the example 50-pixel association gate
+would require about 21 Hz without motion compensation, versus 3.2 Hz with a
+2°/s residual and the stated transverse-motion case.
+
+An IMU-aligned pipeline, calibrated exposure timestamps and bounded shutter time
+therefore matter more than requesting 30 fps indiscriminately. Short exposure
+reduces collected light; the visible-light camera candidates do not close the
+darkness/glare requirements. NoIR also needs usable illumination. A global-shutter
+or low-light sensor remains an alternative if measured blur/noise defeats this
+architecture, with its own resolution, optics, power and cost trade.
+
+## Compute scheduling
+
+For a four-camera ring, overlapping 640-pixel tiles require **45 windows per
+full image**. Exhaustive full-frame detection at 5 Hz needs **900 inferences/s**.
+That exceeds the two Hailo-8L reference rates used in the study before any host
+overhead is included.
+
+A 640-pixel-high band requires nine overlapping windows per camera. The proposed
+5 Hz band search, two active windows per camera at 10 Hz, and 2 Hz overview total
+**268 inferences/s**, or **134 per node**. This is about two-thirds of the retained
+Hailo batch-one reference rate. That reference used a different host/link and
+does not establish Pi throughput, marine accuracy or end-to-end latency.
+Additional targets, networks or wider bands increase the demand. The 0.2 s
+pipeline allowance cannot be credited until the actual schedule demonstrates it.
+
+## Central NPUs and the compute budget
+
+The native candidate screen removes the old smart-camera processing loads and
+powered hub. It counts each new host/NPU once, cameras separately, AIS, a provisional
+attitude interface and conversion loss. Base mission electronics and wired wind
+remain; no undocumented replacement credit is taken.
+
+| Candidate | Primary subtotal with low/high compute targets |
 | --- | --- |
-| Pi 4B host under the actual pipeline | 3–6 W exploratory load cases; benchmark and replace |
-| Powered USB hub | 0.3–1 W exploratory electronics loss, excluding power delivered to cameras |
-| DC conversion to regulated rails | 90% efficiency placeholder; test across load and battery voltage |
-| Storage, fusing, harness and connectors | Included in common support mass; electrical losses and leakage need measurement |
-| Optical windows, mounts, condensation control, cleaning/heating | Mass allowance below; cleaning/heating demand unresolved, not zero |
-| Recovery-side observation and processing | Separate unresolved installation, not hidden in the primary subtotal |
+| SC-04 | 16.44 / 23.11 W |
+| SC-05 | 12.00 / 18.67 W |
+| SC-06 | 17.56 / 27.56 W, excluding its unresolved switch |
 
-The Pi’s recommended supply rating is not its operating consumption. Its USB ports also cannot simply power the ring: the published Pi 4 total peripheral limit is 1.2 A, below the four cameras’ streaming demand at 5 V. The powered hub needs an adequate rail, no unintended backfeed and a measured combined bandwidth/latency budget. [Raspberry Pi hardware documentation](https://www.raspberrypi.com/documentation/computers/raspberry-pi.html).
+**These are unmeasured scenarios, not product consumption ranges.** The model
+uses 1 W per camera, with 0.5/1/1.5 W sensitivity; 5/8 W per Pi/Hailo node or
+3/6 W per Qualcomm node, including local compute, storage, network and cooling.
+It does not reuse the DFI board's power as a RUBIK measurement. Cleaning/heating,
+additional interfaces, lighting and independent recovery still need allocations.
 
-IC-01 allocates **8 W additional sensing/compute plus a 4.5 W base electronics lump**. SC-01’s cameras alone exceed the increment; SC-02 has almost none left even in its lowest streaming case. With the provisional 3 W host and 0.3 W hub cases and the AIS ceiling, SC-02 totals 11.4 W at component rails, or about 12.67 W at 90% conversion, before other mission electronics. That is an illustrative planning case, not a lower bound or measured demand. It shows why claiming the whole 12.5 W as freely available would be misleading. The base also carries functions that a new host may not replace. I must identify those replacements explicitly and resize the boat if the reconciled installation exceeds its budget. SC-03 might reduce average demand, but its blind intervals prevent crediting the existing timing envelope.
+The low SC-04 scenario is materially below the previous four-smart-camera
+comparison, but exceeds the prior IC-01 8 W increment by 8.44 W. Over a no-harvest
+24-hour sensitivity this adds **225 Wh battery withdrawal**, equivalent to about
+**313 Wh nameplate or 2.23 kg** under the existing pack assumptions. This is
+incremental resource pressure, not a resized feasible boat. Actual passage time,
+reserve, stability, trim and installation must be reassessed with measured loads.
 
-## Mass and packaging
+Bare cameras total 16 g in the four-camera concepts, but that does not establish
+an installed mass saving. Two hosts, heat paths, regulators, mounts/windows,
+sealing and cables need a reconciled bill of materials. The previous single-host
+support allowance cannot be carried over unchanged.
 
-Luxonis lists **53.1 g** for OAK-1 W; the procurement check must confirm the chosen variant and included hardware. This excludes the boat’s protective windows, mounting and wiring. [Product specification](https://shop.luxonis.com/products/oak-1-w).
+## What to measure before changing the boat
 
-For a first packaging target I allow **450 g common primary support**, including Pi, hub, receiver/antennas, storage, power distribution, common case and wiring; **80 g per fixed-camera housing/mount**; or **150 g for the scanner’s sealed bearing/mount**, plus its 110 g servo and 4.8 g controller. These are deliberately visible project allocations, not a completed bill of materials.
+Start with one SC-04 two-camera node and the same retained scenes on a standard-
+camera Qualcomm node. Record actual mode, exposure, gain, focus, raw pixels,
+timestamps, model weights/precision, dropped/late frames, detection misses and
+false alarms, track continuity, class confusion, CPU/NPU load, rail/bus power and
+sealed-case temperature. Include simultaneous cameras, memory pressure, queues,
+node loss, glare, motion, low-profile targets and occupants beside apparently
+empty craft. Use independently measured range and motion.
 
-| Configuration | Quoted camera/mechanism mass | Primary subtotal with those planning allowances | Remainder against IC-01’s 1.2 kg added-equipment allocation |
-| --- | --- | --- | --- |
-| SC-01 | 212.4 g cameras | 982.4 g | 217.6 g |
-| SC-02 | 159.3 g cameras | 849.3 g | 350.7 g |
-| SC-03 | 167.9 g camera, servo and controller | 767.9 g | 432.1 g |
+Replay the same source sequences at 1, 2, 5 and 10 detector Hz and compare the
+full pipeline. Frame-level recall and latency on successful detections alone
+cannot establish encounter-level timely-track performance. Apply the current
+class-specific review, confidence and conservative-unknown policy; do not
+invent a universal acceptance threshold.
 
-**The remainder is not free payload.** The 1.2 kg allocation also has to accommodate the intended additional recovery equipment; its battery mass is handled separately in IC-01. Independent recovery sensing, any remaining recovery hardware, structural reinforcement and cleaning equipment are not closed by these primary subtotals. These tables identify packaging experiments, not a passing installed-mass claim.
-
-## The independent recovery blocker
-
-None of these primary installations realizes IC-01’s independently observed upright/inverted recovery assumption. A shared Pi, hub, regulator or mast failure can remove every primary camera at once. Inversion can immerse or obscure the optical windows and antennas; sealing alone does not restore an above-water view.
-
-A physical recovery concept needs its own processor, navigation and observation inputs, isolated power/data boundaries and useful fields of view in each admitted attitude. One approach worth packaging is separate upright- and inverted-facing observation heads, each located to remain above the relevant waterline, with an independent controller in a sealed compartment. The inverted waterline and rig geometry must establish whether those locations exist. Duplicating two cameras does not automatically provide all-bearing coverage, independent navigation or enough recovery-bank endurance. I leave the components, mass and power of that subsystem unresolved rather than assume a cheap backup detector.
-
-Before claiming qualification-preserving capsize recovery, the boat must also retain its required safety functions while inverted and restore upright control unassisted. These candidate installations provide no such evidence. Powered recovery remains a separate disqualified path.
-
-## Underwater option and a radar rejection
-
-**Ping360 is an optional underwater experiment, not the third primary traffic solution.** Its manufacturer specifies 510 g with cable and 5 W maximum, and a full scan at its 50 m range setting takes 33 seconds. A restricted forward sector can trade coverage for revisit time. Catalogue range does not establish thin-weed detection, and underwater returns do not cover above-water hazards. Its 0–30°C temperature range, mount, drag, snagging and whether it remains submerged after inversion all matter. Adding it to SC-02’s provisional primary mass already exceeds 1.2 kg before a sonar mount or independent backup. The page was out of stock at review, so availability is another explicit dependency. [Blue Robotics specifications](https://bluerobotics.com/store/sonars/imaging-sonars/ping360-sonar-r1-rp/).
-
-**Garmin GMR Fantom 18x is ruled out as an IC-01 drop-in.** The radome alone weighs 6.35 kg; published maximum electrical demand is 33 W transmitting normally or 24 W in power-save mode, with 4 W standby. It exceeds the current mass and power allowances before installation and interface hardware. Its advertised 50 W is RF output, not battery consumption. I retain it as a scale comparison rather than pretend that “radar-assisted” names an affordable allocation on this boat. [Garmin installation manual](https://static.garmin.com/pumac/GMR_Fantom_Domes_18x_24x_Install_EN-US.pdf).
-
-## What I would measure first
-
-I would begin with one camera of each fixed-ring variant on the same target scenes, recording original images, delivered tracks, latency and power against independently measured target range and motion. I would test whether a proposed ranging method can distinguish relevant distances and closing motion, retain its uncertainty and identify cases where range is unobservable. Detecting a few target pixels is not enough. This tests both the angular-resolution trade and the unresolved ranging architecture before buying a complete ring. Next I would build the chosen ring with the actual host, hub, windows and power rails and measure simultaneous performance, heating, coverage through heel and rig movement, and fault behavior. The scanner is a timing-limited comparison, not the preferred way to satisfy the present response requirement.
-
-No candidate is selected, and none receives an invented day/night range. The immediate decisions are whether either fixed layout can produce useful tracks within a revised load budget, and whether a physically independent recovery observation installation fits the boat at all. The [synchronized measurement procedure](sensing-measurements.md) records those results before any later sensing simulation uses them.
+The [measurement procedure](sensing-measurements.md) describes retained records
+and the limits of the existing importer. The [acoustic alternatives](acoustic-sensing.md)
+remain complementary studies. The old SC-01/02/03 and processor-only calculations
+remain historical source inputs; they are not current purchase candidates.

@@ -1,0 +1,8 @@
+{
+  "originalFunction": "experiments/inland-navigation/run.py::compose_candidate",
+  "originalLines": 110,
+  "originalSha256": "3b7f6d5dcd604ccea57ad96320de7705b140824c7ea2f4d3c045fd6b8bf65b5b",
+  "archivedAt": "reviews/test-ownership/original-navigation-composition.txt",
+  "nativePackage": "BlueDogRegressionNavigationComposition",
+  "validation": "build/analysis/test-ownership-eighth.xml"
+}

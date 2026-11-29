@@ -1,0 +1,332 @@
+{
+  "baseline": "fed3dfe934e40aabf6e0f75f087990619a686a0b",
+  "formatter": "ruff 0.17.6",
+  "scope": "Tracked changed source/test files; review artifacts excluded",
+  "files": [
+    {
+      "path": "docs/current-assessment.md",
+      "before": 260,
+      "after": 266,
+      "formattedBaseline": 260,
+      "netRemoved": -6,
+      "normalizedNetRemoved": -6,
+      "sha256": "5815240d660045f8da3923ffc31ebcf1c3438799a27f0959da2b12fddd959487"
+    },
+    {
+      "path": "docs/energy.md",
+      "before": 209,
+      "after": 214,
+      "formattedBaseline": 209,
+      "netRemoved": -5,
+      "normalizedNetRemoved": -5,
+      "sha256": "71b8f2a078cf4f474fca004df558cba989dfd4f11e4ce23d718036c5cc3d8089"
+    },
+    {
+      "path": "models/blue-dog.sysml",
+      "before": 13730,
+      "after": 13768,
+      "formattedBaseline": 13730,
+      "netRemoved": -38,
+      "normalizedNetRemoved": -38,
+      "sha256": "b4f155c966052ba96f20ce368806678ca12c6a94311702f987bf09aab8c23733"
+    },
+    {
+      "path": "tests/atomic_requirements.json",
+      "before": 1321,
+      "after": 0,
+      "formattedBaseline": 1321,
+      "netRemoved": 1321,
+      "normalizedNetRemoved": 1321,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "tests/conftest.py",
+      "before": 57,
+      "after": 113,
+      "formattedBaseline": 67,
+      "netRemoved": -56,
+      "normalizedNetRemoved": -46,
+      "sha256": "e164ec73bc1652749dec46eb38c14c512dcc515b3d47314e453710ebcb97289b"
+    },
+    {
+      "path": "tests/native_cases.py",
+      "before": 61,
+      "after": 50,
+      "formattedBaseline": 100,
+      "netRemoved": 11,
+      "normalizedNetRemoved": 50,
+      "sha256": "aa6fc631108a86f04b579521df82e3a51b69a28feef3dd6403f051ee9aa37618"
+    },
+    {
+      "path": "tests/test_appendage_credibility.py",
+      "before": 33,
+      "after": 60,
+      "formattedBaseline": 82,
+      "netRemoved": -27,
+      "normalizedNetRemoved": 22,
+      "sha256": "be3d1816867f5aaccf03be4276371fae39c51d1e2e68fc7db34f3ec4b685238e"
+    },
+    {
+      "path": "tests/test_configuration_budgets.py",
+      "before": 110,
+      "after": 260,
+      "formattedBaseline": 234,
+      "netRemoved": -150,
+      "normalizedNetRemoved": -26,
+      "sha256": "a6f2d25626f47001cc1da4b5fa58801dbb3c83886f7a0815bb710df79c52c83d"
+    },
+    {
+      "path": "tests/test_course.py",
+      "before": 80,
+      "after": 92,
+      "formattedBaseline": 104,
+      "netRemoved": -12,
+      "normalizedNetRemoved": 12,
+      "sha256": "e629d8707aa5bbe8e4ba473ec1865076812b9a512d4bce3740acf910bba65c2d"
+    },
+    {
+      "path": "tests/test_current_sizing.py",
+      "before": 86,
+      "after": 195,
+      "formattedBaseline": 161,
+      "netRemoved": -109,
+      "normalizedNetRemoved": -34,
+      "sha256": "6d715469add4599263a61774c02517a38c0881c7862e7bb57f0f166c3e7370d5"
+    },
+    {
+      "path": "tests/test_decision_management.py",
+      "before": 134,
+      "after": 259,
+      "formattedBaseline": 241,
+      "netRemoved": -125,
+      "normalizedNetRemoved": -18,
+      "sha256": "449e10f3f654568d2a8c67f4a024dc24e1a8f1faf18f7fdfba77e9fa420df03c"
+    },
+    {
+      "path": "tests/test_energy.py",
+      "before": 156,
+      "after": 219,
+      "formattedBaseline": 229,
+      "netRemoved": -63,
+      "normalizedNetRemoved": 10,
+      "sha256": "7e44222f1a9de02af6a28b8047afb31222ddf85d48739918d3ac44faec08d342"
+    },
+    {
+      "path": "tests/test_executable_requirements.py",
+      "before": 120,
+      "after": 229,
+      "formattedBaseline": 223,
+      "netRemoved": -109,
+      "normalizedNetRemoved": -6,
+      "sha256": "b18a79c8d090d9f1e16b6891a5fef5d02c13a1bfef0449cf0bd9305d8bee8fa9"
+    },
+    {
+      "path": "tests/test_hydrostatics.py",
+      "before": 114,
+      "after": 155,
+      "formattedBaseline": 159,
+      "netRemoved": -41,
+      "normalizedNetRemoved": 4,
+      "sha256": "a00a424ead9078f3debe555fe37611ab778576e612ff3443cc873cc7ccf86885"
+    },
+    {
+      "path": "tests/test_mission_logic.py",
+      "before": 216,
+      "after": 292,
+      "formattedBaseline": 291,
+      "netRemoved": -76,
+      "normalizedNetRemoved": -1,
+      "sha256": "062dbc538320489eb4a1bbc6c9b3888e7c5b18862446eaa4b11d222560d280c4"
+    },
+    {
+      "path": "tests/test_named_configuration.py",
+      "before": 104,
+      "after": 167,
+      "formattedBaseline": 168,
+      "netRemoved": -63,
+      "normalizedNetRemoved": 1,
+      "sha256": "e189b0b609332740bbd531119dad15d96700128a695f166fe484637995e9c06a"
+    },
+    {
+      "path": "tests/test_passage_exposure.py",
+      "before": 31,
+      "after": 29,
+      "formattedBaseline": 40,
+      "netRemoved": 2,
+      "normalizedNetRemoved": 11,
+      "sha256": "e7d5b1ce17b643b275d37c6f6c1f7a977e91478c055c2a969c740393943ed3d5"
+    },
+    {
+      "path": "tests/test_recorded_evidence.py",
+      "before": 61,
+      "after": 102,
+      "formattedBaseline": 109,
+      "netRemoved": -41,
+      "normalizedNetRemoved": 7,
+      "sha256": "dc66ddf58d370edf942d4e94c6e662501107d070916f8f88764b05fa4b269ab4"
+    },
+    {
+      "path": "tests/test_recovery_trade.py",
+      "before": 58,
+      "after": 92,
+      "formattedBaseline": 93,
+      "netRemoved": -34,
+      "normalizedNetRemoved": 1,
+      "sha256": "c33ac0d7406d1d62b128271aeacd50a92001ac2f881997caef15d876c51a7695"
+    },
+    {
+      "path": "tests/test_relationship_semantics.py",
+      "before": 173,
+      "after": 241,
+      "formattedBaseline": 233,
+      "netRemoved": -68,
+      "normalizedNetRemoved": -8,
+      "sha256": "47f70d329b9e684664b4a3471339ebf882ffe27acaee992692ef5bc47b200ce8"
+    },
+    {
+      "path": "tests/test_reliability.py",
+      "before": 154,
+      "after": 183,
+      "formattedBaseline": 195,
+      "netRemoved": -29,
+      "normalizedNetRemoved": 12,
+      "sha256": "3a74137748716c939109d684cea5faa65c56bac9ab1a34233a33419558464a8e"
+    },
+    {
+      "path": "tests/test_requirements.py",
+      "before": 221,
+      "after": 378,
+      "formattedBaseline": 412,
+      "netRemoved": -157,
+      "normalizedNetRemoved": 34,
+      "sha256": "a8cefb7972c1b4b22e89cfef3ed802fc412fea464221ccb9805269af6a1ce28f"
+    },
+    {
+      "path": "tests/test_sail_trade.py",
+      "before": 54,
+      "after": 56,
+      "formattedBaseline": 89,
+      "netRemoved": -2,
+      "normalizedNetRemoved": 33,
+      "sha256": "4f9c4a71bd88d67c97cdc15eaa7279865f27c1c056d86da8b7f5b8e4d47551c6"
+    },
+    {
+      "path": "tests/test_sailing_performance.py",
+      "before": 166,
+      "after": 211,
+      "formattedBaseline": 234,
+      "netRemoved": -45,
+      "normalizedNetRemoved": 23,
+      "sha256": "85b4ce6d16bea5ee0e839b4ae8f8932b5451bda52b2acc873e60590719e87926"
+    },
+    {
+      "path": "tests/test_srr_basis.py",
+      "before": 24,
+      "after": 28,
+      "formattedBaseline": 35,
+      "netRemoved": -4,
+      "normalizedNetRemoved": 7,
+      "sha256": "60ab5c3d9b62c1443f28c15931bc15f7df131c767d75b75b5d20adc6fa5783e5"
+    },
+    {
+      "path": "tests/test_upstream_client.py",
+      "before": 111,
+      "after": 298,
+      "formattedBaseline": 156,
+      "netRemoved": -187,
+      "normalizedNetRemoved": -142,
+      "sha256": "304cadd10dee5614386ec26f3803c8036f03b1df099fe258c9b0f2535aea24ee"
+    },
+    {
+      "path": "tests/test_weather.py",
+      "before": 97,
+      "after": 123,
+      "formattedBaseline": 129,
+      "netRemoved": -26,
+      "normalizedNetRemoved": 6,
+      "sha256": "7d6bf57f18faa4c1c834e44d3832ad0651ea2a90062d50b14c3c18307d626cf8"
+    },
+    {
+      "path": "tests/test_wind_sensing.py",
+      "before": 107,
+      "after": 164,
+      "formattedBaseline": 163,
+      "netRemoved": -57,
+      "normalizedNetRemoved": -1,
+      "sha256": "b375b340dfdaa455a8f21e8655b9c8a7cee3b4d49131495fdf68fc5d6f6fb0ff"
+    },
+    {
+      "path": "tools/boat_analysis/model/configuration_audit.py",
+      "before": 211,
+      "after": 199,
+      "formattedBaseline": 211,
+      "netRemoved": 12,
+      "normalizedNetRemoved": 12,
+      "sha256": "98b50261dd8b99f7ab55056539099bdac6e3686c5265e7dff973c3a0772efbc4"
+    },
+    {
+      "path": "tools/boat_analysis/model/runtime.py",
+      "before": 334,
+      "after": 336,
+      "formattedBaseline": 334,
+      "netRemoved": -2,
+      "normalizedNetRemoved": -2,
+      "sha256": "13cfa0979e288792266b30b37acff1b91d6603944451afb53d89d542c379548a"
+    },
+    {
+      "path": "tools/publishing/relationships.py",
+      "before": 110,
+      "after": 110,
+      "formattedBaseline": 110,
+      "netRemoved": 0,
+      "normalizedNetRemoved": 0,
+      "sha256": "b3be47d90b3525f951605d7d4458fda4b88eeae33c9500de1214e6235999be44"
+    },
+    {
+      "path": "tools/publishing/views.py",
+      "before": 221,
+      "after": 217,
+      "formattedBaseline": 221,
+      "netRemoved": 4,
+      "normalizedNetRemoved": 4,
+      "sha256": "f98a3c8f3bbc6d0998075f348ebdae35285c9b6316ee42e735f224f65c3be56a"
+    }
+  ],
+  "groups": {
+    "sourceAndTests": {
+      "before": 18455,
+      "after": 18626,
+      "formattedBaseline": 19874,
+      "netRemoved": -171,
+      "normalizedNetRemoved": 1248
+    },
+    "documentation": {
+      "before": 469,
+      "after": 480,
+      "formattedBaseline": 469,
+      "netRemoved": -11,
+      "normalizedNetRemoved": -11
+    },
+    "python": {
+      "before": 3404,
+      "after": 4858,
+      "formattedBaseline": 4823,
+      "netRemoved": -1454,
+      "normalizedNetRemoved": -35
+    },
+    "sysml": {
+      "before": 13730,
+      "after": 13768,
+      "formattedBaseline": 13730,
+      "netRemoved": -38,
+      "normalizedNetRemoved": -38
+    },
+    "json": {
+      "before": 1321,
+      "after": 0,
+      "formattedBaseline": 1321,
+      "netRemoved": 1321,
+      "normalizedNetRemoved": 1321
+    }
+  }
+}

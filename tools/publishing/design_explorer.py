@@ -6,7 +6,6 @@ section are exported from the same contracts used by the Python sizing model.
 
 import argparse
 import json
-import re
 import numpy as np
 import subprocess
 from pathlib import Path
@@ -32,9 +31,7 @@ def render(output):
     )
     design = Design.from_mapping(candidate["design"]).to_mapping()
     assumptions = Parameters.from_mapping(candidate["replay"]["parameters"])
-    text = (ROOT / "models/blue-dog.sysml").read_text()
-    materials = re.search(r"out attribute materialValues.*?= \((.*?)\);", text, re.S)[1]
-    material_names = re.findall(r"material\.(\w+)", materials)
+    material_names = mass["materialNames"]
     if len(material_names) != len(mass["materialValues"]):
         raise ValueError("Material input names and values differ")
     u, mean, half = section_data()

@@ -1,0 +1,164 @@
+[
+  {
+    "target": "BlueDogRegressionAdditionalCases",
+    "file": "models/vehicle/verification/regression/additional-cases.sysml",
+    "applied": true
+  },
+  {
+    "target": "BlueDogRegressionBudgetAndNumericalCases",
+    "file": "models/vehicle/verification/regression/budget-and-numerical-cases.sysml",
+    "applied": true
+  },
+  {
+    "target": "BlueDogRegressionEquipmentAccounting",
+    "file": "models/vehicle/verification/regression/equipment-accounting.sysml",
+    "applied": true
+  },
+  {
+    "target": "BlueDogRegressionRetainedScreens",
+    "file": "models/vehicle/verification/regression/retained-screen-cases.sysml",
+    "applied": true
+  },
+  {
+    "target": "BlueDogRegressionRiskAssessments",
+    "file": "models/vehicle/verification/regression/risk-assessment-cases.sysml",
+    "applied": true
+  },
+  {
+    "target": "BlueDogRegressionCourseExposure",
+    "file": "models/vehicle/verification/regression/course-and-exposure.sysml",
+    "applied": true
+  },
+  {
+    "target": "BlueDogRegressionEncounterFeasibility",
+    "file": "models/vehicle/verification/regression/encounter-feasibility-cases.sysml",
+    "applied": true
+  },
+  {
+    "target": "BlueDogRegressionConceptEnergy",
+    "file": "models/vehicle/verification/regression/concept-energy-cases.sysml",
+    "applied": true
+  },
+  {
+    "target": "BlueDogRegressionRouteReferences",
+    "file": "models/vehicle/verification/regression/route-reference-cases.sysml",
+    "applied": true
+  },
+  {
+    "target": "BlueDogRegressionSurfacePhysics",
+    "file": "models/vehicle/verification/regression/surface-physics-cases.sysml",
+    "applied": true
+  },
+  {
+    "target": "BlueDogRegressionWeather",
+    "file": "models/vehicle/verification/regression/weather-cases.sysml",
+    "applied": true
+  },
+  {
+    "target": "BlueDogRegressionManeuverClassification",
+    "file": "models/vehicle/verification/regression/maneuver-classification.sysml",
+    "applied": true
+  },
+  {
+    "target": "BlueDogRegressionMissionObservations",
+    "file": "models/vehicle/verification/regression/mission-observation-cases.sysml",
+    "applied": false,
+    "refused": [
+      {
+        "failure": "delete-referenced",
+        "message": "BlueDogRegressionMissionObservations is referenced by BlueDogRegressionDriftConsequences::commonCauseHorizonInputs::time (c:\\Users\\davin\\OneDrive\\Documentos\\Personal Projects\\SV Bluedog\\models\\vehicle\\verification\\regression\\drift-consequence-cases.sysml), BlueDogRegressionIntegratedFixtures::Candidate::time (c:\\Users\\davin\\OneDrive\\Documentos\\Personal Projects\\SV Bluedog\\models\\vehicle\\verification\\regression\\integrated\\fixtures.sysml), BlueDogRegressionIntegratedMission::emptyBankInputs::time (c:\\Users\\davin\\OneDrive\\Documentos\\Personal Projects\\SV Bluedog\\models\\vehicle\\verification\\regression\\integrated\\mission.sysml), BlueDogRegressionIntegratedMission::fastGuidanceInputs::time (c:\\Users\\davin\\OneDrive\\Documentos\\Personal Projects\\SV Bluedog\\models\\vehicle\\verification\\regression\\integrated\\mission.sysml), BlueDogRegressionIntegratedMission::sharedFaultInputs::time (c:\\Users\\davin\\OneDrive\\Documentos\\Personal Projects\\SV Bluedog\\models\\vehicle\\verification\\regression\\integrated\\mission.sysml), BlueDogRegressionIntegratedMission::standbyInputs::energy (c:\\Users\\davin\\OneDrive\\Documentos\\Personal Projects\\SV Bluedog\\models\\vehicle\\verification\\regression\\integrated\\mission.sysml), BlueDogRegressionIntegratedMission::standbyInputs::time (c:\\Users\\davin\\OneDrive\\Documentos\\Personal Projects\\SV Bluedog\\models\\vehicle\\verification\\regression\\integrated\\mission.sysml), require constraint in BlueDogRegressionIntegratedMission::capsize::expected (c:\\Users\\davin\\OneDrive\\Documentos\\Personal Projects\\SV Bluedog\\models\\vehicle\\verification\\regression\\integrated\\mission.sysml), require constraint in BlueDogRegressionIntegratedMission::powerLoss::expected (c:\\Users\\davin\\OneDrive\\Documentos\\Personal Projects\\SV Bluedog\\models\\vehicle\\verification\\regression\\integrated\\mission.sysml), require constraint in BlueDogRegressionIntegratedMission::standby::expected (c:\\Users\\davin\\OneDrive\\Documentos\\Personal Projects\\SV Bluedog\\models\\vehicle\\verification\\regression\\integrated\\mission.sysml), require constraint in BlueDogRegressionIntegratedMission::steeringLoss::expected (c:\\Users\\davin\\OneDrive\\Documentos\\Personal Projects\\SV Bluedog\\models\\vehicle\\verification\\regression\\integrated\\mission.sysml), BlueDogRegressionManeuverMission::calmCurrentInputs::time (c:\\Users\\davin\\OneDrive\\Documentos\\Personal Projects\\SV Bluedog\\models\\vehicle\\verification\\regression\\maneuver-mission-cases.sysml), BlueDogRegressionManeuverMission::calmCurrentInputs::weather (c:\\Users\\davin\\OneDrive\\Documentos\\Personal Projects\\SV Bluedog\\models\\vehicle\\verification\\regression\\maneuver-mission-cases.sysml), BlueDogRegressionManeuverMission::capsizeRestorationInputs::time (c:\\Users\\davin\\OneDrive\\Documentos\\Personal Projects\\SV Bluedog\\models\\vehicle\\verification\\regression\\maneuver-mission-cases.sysml), BlueDogRegressionManeuverMission::dynamicStepsInputs::time (c:\\Users\\davin\\OneDrive\\Documentos\\Personal Projects\\SV Bluedog\\models\\vehicle\\verification\\regression\\maneuver-mission-cases.sysml), BlueDogRegressionManeuverMission::legacyStepsInputs::time (c:\\Users\\davin\\OneDrive\\Documentos\\Personal Projects\\SV Bluedog\\models\\vehicle\\verification\\regression\\maneuver-mission-cases.sysml), BlueDogRegressionManeuverMissionFixtures::providerInputs::time (c:\\Users\\davin\\OneDrive\\Documentos\\Personal Projects\\SV Bluedog\\models\\vehicle\\verification\\regression\\maneuver-mission-fixtures.sysml), BlueDogRegressionMissionTool::Inputs::angles (c:\\Users\\davin\\OneDrive\\Documentos\\Personal Projects\\SV Bluedog\\models\\vehicle\\verification\\regression\\mission-tool.sysml), BlueDogRegressionMissionTool::Inputs::continueAfterAbort (c:\\Users\\davin\\OneDrive\\Documentos\\Personal Projects\\SV Bluedog\\models\\vehicle\\verification\\regression\\mission-tool.sysml), BlueDogRegressionMissionTool::Inputs::controlPeriodSeconds (c:\\Users\\davin\\OneDrive\\Documentos\\Personal Projects\\SV Bluedog\\models\\vehicle\\verification\\regression\\mission-tool.sysml), BlueDogRegressionMissionTool::Inputs::dimensions (c:\\Users\\davin\\OneDrive\\Documentos\\Personal Projects\\SV Bluedog\\models\\vehicle\\verification\\regression\\mission-tool.sysml), BlueDogRegressionMissionTool::Inputs::energy (c:\\Users\\davin\\OneDrive\\Documentos\\Personal Projects\\SV Bluedog\\models\\vehicle\\verification\\regression\\mission-tool.sysml), BlueDogRegressionMissionTool::Inputs::gateApproachM (c:\\Users\\davin\\OneDrive\\Documentos\\Personal Projects\\SV Bluedog\\models\\vehicle\\verification\\regression\\mission-tool.sysml), BlueDogRegressionMissionTool::Inputs::gateDirections (c:\\Users\\davin\\OneDrive\\Documentos\\Personal Projects\\SV Bluedog\\models\\vehicle\\verification\\regression\\mission-tool.sysml), BlueDogRegressionMissionTool::Inputs::gateNames (c:\\Users\\davin\\OneDrive\\Documentos\\Personal Projects\\SV Bluedog\\models\\vehicle\\verification\\regression\\mission-tool.sysml), BlueDogRegressionMissionTool::Inputs::speedRatios (c:\\Users\\davin\\OneDrive\\Documentos\\Personal Projects\\SV Bluedog\\models\\vehicle\\verification\\regression\\mission-tool.sysml), BlueDogRegressionMissionTool::Inputs::time (c:\\Users\\davin\\OneDrive\\Documentos\\Personal Projects\\SV Bluedog\\models\\vehicle\\verification\\regression\\mission-tool.sysml), BlueDogRegressionMissionTool::Inputs::weather (c:\\Users\\davin\\OneDrive\\Documentos\\Personal Projects\\SV Bluedog\\models\\vehicle\\verification\\regression\\mission-tool.sysml), BlueDogRegressionDriftConsequences::commonCauseHorizonInputs::continueAfterAbort (c:\\Users\\davin\\OneDrive\\Documentos\\Personal Projects\\SV Bluedog\\models\\vehicle\\verification\\regression\\drift-consequence-cases.sysml), BlueDogRegressionDriftConsequences::completedRecoveryInputs::continueAfterAbort (c:\\Users\\davin\\OneDrive\\Documentos\\Personal Projects\\SV Bluedog\\models\\vehicle\\verification\\regression\\drift-consequence-cases.sysml), BlueDogRegressionEnvironmentFixtures::waveAdjustedInputs::angles (c:\\Users\\davin\\OneDrive\\Documentos\\Personal Projects\\SV Bluedog\\models\\vehicle\\verification\\regression\\environment-fixtures.sysml), BlueDogRegressionEnvironmentFixtures::waveAdjustedInputs::controlPeriodSeconds (c:\\Users\\davin\\OneDrive\\Documentos\\Personal Projects\\SV Bluedog\\models\\vehicle\\verification\\regression\\environment-fixtures.sysml), BlueDogRegressionEnvironmentFixtures::waveAdjustedInputs::dimensions (c:\\Users\\davin\\OneDrive\\Documentos\\Personal Projects\\SV Bluedog\\models\\vehicle\\verification\\regression\\environment-fixtures.sysml), BlueDogRegressionEnvironmentFixtures::waveAdjustedInputs::energy (c:\\Users\\davin\\OneDrive\\Documentos\\Personal Projects\\SV Bluedog\\models\\vehicle\\verification\\regression\\environment-fixtures.sysml), BlueDogRegressionEnvironmentFixtures::waveAdjustedInputs::gateApproachM (c:\\Users\\davin\\OneDrive\\Documentos\\Personal Projects\\SV Bluedog\\models\\vehicle\\verification\\regression\\environment-fixtures.sysml), BlueDogRegressionEnvironmentFixtures::waveAdjustedInputs::gateDirections (c:\\Users\\davin\\OneDrive\\Documentos\\Personal Projects\\SV Bluedog\\models\\vehicle\\verification\\regression\\environment-fixtures.sysml), BlueDogRegressionEnvironmentFixtures::waveAdjustedInputs::gateNames (c:\\Users\\davin\\OneDrive\\Documentos\\Personal Projects\\SV Bluedog\\models\\vehicle\\verification\\regression\\environment-fixtures.sysml), BlueDogRegressionEnvironmentFixtures::waveAdjustedInputs::speedRatios (c:\\Users\\davin\\OneDrive\\Documentos\\Personal Projects\\SV Bluedog\\models\\vehicle\\verification\\regression\\environment-fixtures.sysml), BlueDogRegressionEnvironmentFixtures::waveAdjustedInputs::time (c:\\Users\\davin\\OneDrive\\Documentos\\Personal Projects\\SV Bluedog\\models\\vehicle\\verification\\regression\\environment-fixtures.sysml), BlueDogRegressionEnvironmentFixtures::waveAdjustedInputs::weather (c:\\Users\\davin\\OneDrive\\Documentos\\Personal Projects\\SV Bluedog\\models\\vehicle\\verification\\regression\\environment-fixtures.sysml), BlueDogRegressionEnvironmentFixtures::waveCachedInputs::angles (c:\\Users\\davin\\OneDrive\\Documentos\\Personal Projects\\SV Bluedog\\models\\vehicle\\verification\\regression\\environment-fixtures.sysml), BlueDogRegressionEnvironmentFixtures::waveCachedInputs::controlPeriodSeconds (c:\\Users\\davin\\OneDrive\\Documentos\\Personal Projects\\SV Bluedog\\models\\vehicle\\verification\\regression\\environment-fixtures.sysml), BlueDogRegressionEnvironmentFixtures::waveCachedInputs::dimensions (c:\\Users\\davin\\OneDrive\\Documentos\\Personal Projects\\SV Bluedog\\models\\vehicle\\verification\\regression\\environment-fixtures.sysml), BlueDogRegressionEnvironmentFixtures::waveCachedInputs::energy (c:\\Users\\davin\\OneDrive\\Documentos\\Personal Projects\\SV Bluedog\\models\\vehicle\\verification\\regression\\environment-fixtures.sysml), BlueDogRegressionEnvironmentFixtures::waveCachedInputs::gateApproachM (c:\\Users\\davin\\OneDrive\\Documentos\\Personal Projects\\SV Bluedog\\models\\vehicle\\verification\\regression\\environment-fixtures.sysml), BlueDogRegressionEnvironmentFixtures::waveCachedInputs::gateDirections (c:\\Users\\davin\\OneDrive\\Documentos\\Personal Projects\\SV Bluedog\\models\\vehicle\\verification\\regression\\environment-fixtures.sysml), BlueDogRegressionEnvironmentFixtures::waveCachedInputs::gateNames (c:\\Users\\davin\\OneDrive\\Documentos\\Personal Projects\\SV Bluedog\\models\\vehicle\\verification\\regression\\environment-fixtures.sysml), BlueDogRegressionEnvironmentFixtures::waveCachedInputs::speedRatios (c:\\Users\\davin\\OneDrive\\Documentos\\Personal Projects\\SV Bluedog\\models\\vehicle\\verification\\regression\\environment-fixtures.sysml), BlueDogRegressionEnvironmentFixtures::waveCachedInputs::time (c:\\Users\\davin\\OneDrive\\Documentos\\Personal Projects\\SV Bluedog\\models\\vehicle\\verification\\regression\\environment-fixtures.sysml), BlueDogRegressionEnvironmentFixtures::waveCachedInputs::weather (c:\\Users\\davin\\OneDrive\\Documentos\\Personal Projects\\SV Bluedog\\models\\vehicle\\verification\\regression\\environment-fixtures.sysml), BlueDogRegressionIntegratedFixtures::Candidate::angles (c:\\Users\\davin\\OneDrive\\Documentos\\Personal Projects\\SV Bluedog\\models\\vehicle\\verification\\regression\\integrated\\fixtures.sysml), BlueDogRegressionIntegratedFixtures::Candidate::dimensions (c:\\Users\\davin\\OneDrive\\Documentos\\Personal Projects\\SV Bluedog\\models\\vehicle\\verification\\regression\\integrated\\fixtures.sysml), BlueDogRegressionIntegratedFixtures::Candidate::energy (c:\\Users\\davin\\OneDrive\\Documentos\\Personal Projects\\SV Bluedog\\models\\vehicle\\verification\\regression\\integrated\\fixtures.sysml), BlueDogRegressionIntegratedFixtures::Candidate::gateApproachM (c:\\Users\\davin\\OneDrive\\Documentos\\Personal Projects\\SV Bluedog\\models\\vehicle\\verification\\regression\\integrated\\fixtures.sysml), BlueDogRegressionIntegratedFixtures::Candidate::gateDirections (c:\\Users\\davin\\OneDrive\\Documentos\\Personal Projects\\SV Bluedog\\models\\vehicle\\verification\\regression\\integrated\\fixtures.sysml), BlueDogRegressionIntegratedFixtures::Candidate::gateNames (c:\\Users\\davin\\OneDrive\\Documentos\\Personal Projects\\SV Bluedog\\models\\vehicle\\verification\\regression\\integrated\\fixtures.sysml), BlueDogRegressionIntegratedFixtures::Candidate::speedRatios (c:\\Users\\davin\\OneDrive\\Documentos\\Personal Projects\\SV Bluedog\\models\\vehicle\\verification\\regression\\integrated\\fixtures.sysml), BlueDogRegressionIntegratedFixtures::Candidate::weather (c:\\Users\\davin\\OneDrive\\Documentos\\Personal Projects\\SV Bluedog\\models\\vehicle\\verification\\regression\\integrated\\fixtures.sysml), BlueDogRegressionMissionEnergy::missingCoverageInputs::angles (c:\\Users\\davin\\OneDrive\\Documentos\\Personal Projects\\SV Bluedog\\models\\vehicle\\verification\\regression\\mission-energy-cases.sysml), BlueDogRegressionMissionEnergy::missingCoverageInputs::continueAfterAbort (c:\\Users\\davin\\OneDrive\\Documentos\\Personal Projects\\SV Bluedog\\models\\vehicle\\verification\\regression\\mission-energy-cases.sysml), BlueDogRegressionMissionEnergy::missingCoverageInputs::controlPeriodSeconds (c:\\Users\\davin\\OneDrive\\Documentos\\Personal Projects\\SV Bluedog\\models\\vehicle\\verification\\regression\\mission-energy-cases.sysml), BlueDogRegressionMissionEnergy::missingCoverageInputs::dimensions (c:\\Users\\davin\\OneDrive\\Documentos\\Personal Projects\\SV Bluedog\\models\\vehicle\\verification\\regression\\mission-energy-cases.sysml), BlueDogRegressionMissionEnergy::missingCoverageInputs::energy (c:\\Users\\davin\\OneDrive\\Documentos\\Personal Projects\\SV Bluedog\\models\\vehicle\\verification\\regression\\mission-energy-cases.sysml), BlueDogRegressionMissionEnergy::missingCoverageInputs::gateApproachM (c:\\Users\\davin\\OneDrive\\Documentos\\Personal Projects\\SV Bluedog\\models\\vehicle\\verification\\regression\\mission-energy-cases.sysml), BlueDogRegressionMissionEnergy::missingCoverageInputs::gateDirections (c:\\Users\\davin\\OneDrive\\Documentos\\Personal Projects\\SV Bluedog\\models\\vehicle\\verification\\regression\\mission-energy-cases.sysml), BlueDogRegressionMissionEnergy::missingCoverageInputs::gateNames (c:\\Users\\davin\\OneDrive\\Documentos\\Personal Projects\\SV Bluedog\\models\\vehicle\\verification\\regression\\mission-energy-cases.sysml), BlueDogRegressionMissionEnergy::missingCoverageInputs::speedRatios (c:\\Users\\davin\\OneDrive\\Documentos\\Personal Projects\\SV Bluedog\\models\\vehicle\\verification\\regression\\mission-energy-cases.sysml), BlueDogRegressionMissionEnergy::missingCoverageInputs::time (c:\\Users\\davin\\OneDrive\\Documentos\\Personal Projects\\SV Bluedog\\models\\vehicle\\verification\\regression\\mission-energy-cases.sysml), BlueDogRegressionMissionEnergy::missingCoverageInputs::weather (c:\\Users\\davin\\OneDrive\\Documentos\\Personal Projects\\SV Bluedog\\models\\vehicle\\verification\\regression\\mission-energy-cases.sysml), BlueDogRegressionMissionExecution::horizonInputs::time (c:\\Users\\davin\\OneDrive\\Documentos\\Personal Projects\\SV Bluedog\\models\\vehicle\\verification\\regression\\mission-execution-cases.sysml), BlueDogRegressionMissionExecution::noHarvestInputs::energy (c:\\Users\\davin\\OneDrive\\Documentos\\Personal Projects\\SV Bluedog\\models\\vehicle\\verification\\regression\\mission-execution-cases.sysml), BlueDogRegressionMissionExecution::reserveDepletionInputs::energy (c:\\Users\\davin\\OneDrive\\Documentos\\Personal Projects\\SV Bluedog\\models\\vehicle\\verification\\regression\\mission-execution-cases.sysml), BlueDogRegressionMissionExecution::terminalHistoryInputs::energy (c:\\Users\\davin\\OneDrive\\Documentos\\Personal Projects\\SV Bluedog\\models\\vehicle\\verification\\regression\\mission-execution-cases.sysml), BlueDogRegressionMissionGeometry::coarseInputs::time (c:\\Users\\davin\\OneDrive\\Documentos\\Personal Projects\\SV Bluedog\\models\\vehicle\\verification\\regression\\mission-geometry-cases.sysml), BlueDogRegressionMissionGeometry::fineInputs::time (c:\\Users\\davin\\OneDrive\\Documentos\\Personal Projects\\SV Bluedog\\models\\vehicle\\verification\\regression\\mission-geometry-cases.sysml), BlueDogRegressionMissionGeometry::instantManeuverChargeInputs::energy (c:\\Users\\davin\\OneDrive\\Documentos\\Personal Projects\\SV Bluedog\\models\\vehicle\\verification\\regression\\mission-geometry-cases.sysml), BlueDogRegressionMissionGeometry::mediumInputs::time (c:\\Users\\davin\\OneDrive\\Documentos\\Personal Projects\\SV Bluedog\\models\\vehicle\\verification\\regression\\mission-geometry-cases.sysml), BlueDogRegressionMissionGeometry::portRoundingInputs::gateDirections (c:\\Users\\davin\\OneDrive\\Documentos\\Personal Projects\\SV Bluedog\\models\\vehicle\\verification\\regression\\mission-geometry-cases.sysml), BlueDogRegressionMissionGeometry::portRoundingInputs::gateNames (c:\\Users\\davin\\OneDrive\\Documentos\\Personal Projects\\SV Bluedog\\models\\vehicle\\verification\\regression\\mission-geometry-cases.sysml), BlueDogRegressionMissionSequences::inversionReserveContinuesInputs::continueAfterAbort (c:\\Users\\davin\\OneDrive\\Documentos\\Personal Projects\\SV Bluedog\\models\\vehicle\\verification\\regression\\mission-observation-sequences.sysml), BlueDogRegressionMissionSequences::inversionReserveContinuesInputs::energy (c:\\Users\\davin\\OneDrive\\Documentos\\Personal Projects\\SV Bluedog\\models\\vehicle\\verification\\regression\\mission-observation-sequences.sysml), BlueDogRegressionMissionSequences::inversionReserveContinuesInputs::time (c:\\Users\\davin\\OneDrive\\Documentos\\Personal Projects\\SV Bluedog\\models\\vehicle\\verification\\regression\\mission-observation-sequences.sysml), BlueDogRegressionMissionSequences::inversionReserveStopsInputs::continueAfterAbort (c:\\Users\\davin\\OneDrive\\Documentos\\Personal Projects\\SV Bluedog\\models\\vehicle\\verification\\regression\\mission-observation-sequences.sysml), BlueDogRegressionMissionSequences::inversionReserveStopsInputs::energy (c:\\Users\\davin\\OneDrive\\Documentos\\Personal Projects\\SV Bluedog\\models\\vehicle\\verification\\regression\\mission-observation-sequences.sysml), BlueDogRegressionMissionSequences::inversionReserveStopsInputs::time (c:\\Users\\davin\\OneDrive\\Documentos\\Personal Projects\\SV Bluedog\\models\\vehicle\\verification\\regression\\mission-observation-sequences.sysml), BlueDogRegressionMissionSequences::unobservedRightingInputs::time (c:\\Users\\davin\\OneDrive\\Documentos\\Personal Projects\\SV Bluedog\\models\\vehicle\\verification\\regression\\mission-observation-sequences.sysml), BlueDogRegressionRecoveryExecution::dynamicMissionInputs::energy (c:\\Users\\davin\\OneDrive\\Documentos\\Personal Projects\\SV Bluedog\\models\\vehicle\\verification\\regression\\recovery-execution-cases.sysml), require constraint in BlueDogRegressionMissionGeometry::portRounding::expected (c:\\Users\\davin\\OneDrive\\Documentos\\Personal Projects\\SV Bluedog\\models\\vehicle\\verification\\regression\\mission-geometry-cases.sysml); delete it with cascade to remove those declarations"
+      }
+    ]
+  },
+  {
+    "target": "BlueDogRegressionFailureReadiness",
+    "file": "models/vehicle/verification/regression/failure-readiness-cases.sysml",
+    "applied": true
+  },
+  {
+    "target": "BlueDogRegressionAvoidanceFailures",
+    "file": "models/vehicle/verification/regression/avoidance-failure-cases.sysml",
+    "applied": true
+  },
+  {
+    "target": "BlueDogRegressionEvidenceEligibility",
+    "file": "models/vehicle/verification/regression/evidence-eligibility.sysml",
+    "applied": true
+  },
+  {
+    "target": "BlueDogRegressionInterfaceCases",
+    "file": "models/vehicle/verification/regression/interface-cases.sysml",
+    "applied": true
+  },
+  {
+    "target": "BlueDogRegressionConsumerSequenceCases",
+    "file": "models/vehicle/verification/regression/consumer-sequence-cases.sysml",
+    "applied": true
+  },
+  {
+    "target": "BlueDogRegressionStructuralAcceptance",
+    "file": "models/vehicle/verification/regression/structural-acceptance.sysml",
+    "applied": true
+  },
+  {
+    "target": "BlueDogRegressionArchiveBaselineRecovery",
+    "file": "models/vehicle/verification/regression/archive-baseline-recovery.sysml",
+    "applied": true
+  },
+  {
+    "target": "BlueDogRegressionArchiveBaselineReplay",
+    "file": "models/vehicle/verification/regression/archive-baseline-replay.sysml",
+    "applied": true
+  },
+  {
+    "target": "BlueDogRegressionArchiveBaselineSearch",
+    "file": "models/vehicle/verification/regression/archive-baseline-search.sysml",
+    "applied": true
+  },
+  {
+    "target": "BlueDogRegressionArchiveBingenRecovery",
+    "file": "models/vehicle/verification/regression/archive-bingen-recovery.sysml",
+    "applied": true
+  },
+  {
+    "target": "BlueDogRegressionArchiveBingenReplay",
+    "file": "models/vehicle/verification/regression/archive-bingen-replay.sysml",
+    "applied": true
+  },
+  {
+    "target": "BlueDogRegressionArchiveBingenSearch",
+    "file": "models/vehicle/verification/regression/archive-bingen-search.sysml",
+    "applied": true
+  },
+  {
+    "target": "BlueDogRegressionArchiveChecks",
+    "file": "models/vehicle/verification/regression/archive-checks.sysml",
+    "applied": false,
+    "refused": [
+      {
+        "failure": "delete-referenced",
+        "message": "BlueDogRegressionArchiveChecks is referenced by import BlueDogRegressionArchiveChecks::* in BlueDogRegressionArchiveContinuation (c:\\Users\\davin\\OneDrive\\Documentos\\Personal Projects\\SV Bluedog\\models\\vehicle\\verification\\regression\\archive-continuation.sysml), BlueDogRegressionArchiveConvergence::comparison0::'differences' (c:\\Users\\davin\\OneDrive\\Documentos\\Personal Projects\\SV Bluedog\\models\\vehicle\\verification\\regression\\archive-convergence.sysml), BlueDogRegressionArchiveConvergence::comparison1::'differences' (c:\\Users\\davin\\OneDrive\\Documentos\\Personal Projects\\SV Bluedog\\models\\vehicle\\verification\\regression\\archive-convergence.sysml), BlueDogRegressionArchiveConvergence::comparison2::'differences' (c:\\Users\\davin\\OneDrive\\Documentos\\Personal Projects\\SV Bluedog\\models\\vehicle\\verification\\regression\\archive-convergence.sysml), BlueDogRegressionArchiveConvergence::comparison3::'differences' (c:\\Users\\davin\\OneDrive\\Documentos\\Personal Projects\\SV Bluedog\\models\\vehicle\\verification\\regression\\archive-convergence.sysml), BlueDogRegressionArchiveConvergence::comparison4::'differences' (c:\\Users\\davin\\OneDrive\\Documentos\\Personal Projects\\SV Bluedog\\models\\vehicle\\verification\\regression\\archive-convergence.sysml), BlueDogRegressionArchiveConvergence::comparison5::'differences' (c:\\Users\\davin\\OneDrive\\Documentos\\Personal Projects\\SV Bluedog\\models\\vehicle\\verification\\regression\\archive-convergence.sysml), import BlueDogRegressionArchiveChecks::* in BlueDogRegressionArchiveConvergence (c:\\Users\\davin\\OneDrive\\Documentos\\Personal Projects\\SV Bluedog\\models\\vehicle\\verification\\regression\\archive-convergence.sysml), import BlueDogRegressionArchiveChecks::* in BlueDogRegressionArchiveNavigation (c:\\Users\\davin\\OneDrive\\Documentos\\Personal Projects\\SV Bluedog\\models\\vehicle\\verification\\regression\\archive-navigation.sysml), import BlueDogRegressionArchiveChecks::* in BlueDogRegressionArchiveSRR (c:\\Users\\davin\\OneDrive\\Documentos\\Personal Projects\\SV Bluedog\\models\\vehicle\\verification\\regression\\archive-srr.sysml), require constraint in BlueDogRegressionArchiveConvergence::comparison0::expected (c:\\Users\\davin\\OneDrive\\Documentos\\Personal Projects\\SV Bluedog\\models\\vehicle\\verification\\regression\\archive-convergence.sysml), require constraint in BlueDogRegressionArchiveConvergence::comparison0::expected (c:\\Users\\davin\\OneDrive\\Documentos\\Personal Projects\\SV Bluedog\\models\\vehicle\\verification\\regression\\archive-convergence.sysml), require constraint in BlueDogRegressionArchiveConvergence::comparison0::expected (c:\\Users\\davin\\OneDrive\\Documentos\\Personal Projects\\SV Bluedog\\models\\vehicle\\verification\\regression\\archive-convergence.sysml), require constraint in BlueDogRegressionArchiveConvergence::comparison0::expected (c:\\Users\\davin\\OneDrive\\Documentos\\Personal Projects\\SV Bluedog\\models\\vehicle\\verification\\regression\\archive-convergence.sysml), require constraint in BlueDogRegressionArchiveConvergence::comparison1::expected (c:\\Users\\davin\\OneDrive\\Documentos\\Personal Projects\\SV Bluedog\\models\\vehicle\\verification\\regression\\archive-convergence.sysml), require constraint in BlueDogRegressionArchiveConvergence::comparison1::expected (c:\\Users\\davin\\OneDrive\\Documentos\\Personal Projects\\SV Bluedog\\models\\vehicle\\verification\\regression\\archive-convergence.sysml), require constraint in BlueDogRegressionArchiveConvergence::comparison1::expected (c:\\Users\\davin\\OneDrive\\Documentos\\Personal Projects\\SV Bluedog\\models\\vehicle\\verification\\regression\\archive-convergence.sysml), require constraint in BlueDogRegressionArchiveConvergence::comparison1::expected (c:\\Users\\davin\\OneDrive\\Documentos\\Personal Projects\\SV Bluedog\\models\\vehicle\\verification\\regression\\archive-convergence.sysml), require constraint in BlueDogRegressionArchiveConvergence::comparison2::expected (c:\\Users\\davin\\OneDrive\\Documentos\\Personal Projects\\SV Bluedog\\models\\vehicle\\verification\\regression\\archive-convergence.sysml), require constraint in BlueDogRegressionArchiveConvergence::comparison2::expected (c:\\Users\\davin\\OneDrive\\Documentos\\Personal Projects\\SV Bluedog\\models\\vehicle\\verification\\regression\\archive-convergence.sysml), require constraint in BlueDogRegressionArchiveConvergence::comparison2::expected (c:\\Users\\davin\\OneDrive\\Documentos\\Personal Projects\\SV Bluedog\\models\\vehicle\\verification\\regression\\archive-convergence.sysml), require constraint in BlueDogRegressionArchiveConvergence::comparison2::expected (c:\\Users\\davin\\OneDrive\\Documentos\\Personal Projects\\SV Bluedog\\models\\vehicle\\verification\\regression\\archive-convergence.sysml), require constraint in BlueDogRegressionArchiveConvergence::comparison3::expected (c:\\Users\\davin\\OneDrive\\Documentos\\Personal Projects\\SV Bluedog\\models\\vehicle\\verification\\regression\\archive-convergence.sysml), require constraint in BlueDogRegressionArchiveConvergence::comparison3::expected (c:\\Users\\davin\\OneDrive\\Documentos\\Personal Projects\\SV Bluedog\\models\\vehicle\\verification\\regression\\archive-convergence.sysml), require constraint in BlueDogRegressionArchiveConvergence::comparison3::expected (c:\\Users\\davin\\OneDrive\\Documentos\\Personal Projects\\SV Bluedog\\models\\vehicle\\verification\\regression\\archive-convergence.sysml), require constraint in BlueDogRegressionArchiveConvergence::comparison3::expected (c:\\Users\\davin\\OneDrive\\Documentos\\Personal Projects\\SV Bluedog\\models\\vehicle\\verification\\regression\\archive-convergence.sysml), require constraint in BlueDogRegressionArchiveConvergence::comparison4::expected (c:\\Users\\davin\\OneDrive\\Documentos\\Personal Projects\\SV Bluedog\\models\\vehicle\\verification\\regression\\archive-convergence.sysml), require constraint in BlueDogRegressionArchiveConvergence::comparison4::expected (c:\\Users\\davin\\OneDrive\\Documentos\\Personal Projects\\SV Bluedog\\models\\vehicle\\verification\\regression\\archive-convergence.sysml), require constraint in BlueDogRegressionArchiveConvergence::comparison4::expected (c:\\Users\\davin\\OneDrive\\Documentos\\Personal Projects\\SV Bluedog\\models\\vehicle\\verification\\regression\\archive-convergence.sysml), require constraint in BlueDogRegressionArchiveConvergence::comparison4::expected (c:\\Users\\davin\\OneDrive\\Documentos\\Personal Projects\\SV Bluedog\\models\\vehicle\\verification\\regression\\archive-convergence.sysml), require constraint in BlueDogRegressionArchiveConvergence::comparison5::expected (c:\\Users\\davin\\OneDrive\\Documentos\\Personal Projects\\SV Bluedog\\models\\vehicle\\verification\\regression\\archive-convergence.sysml), require constraint in BlueDogRegressionArchiveConvergence::comparison5::expected (c:\\Users\\davin\\OneDrive\\Documentos\\Personal Projects\\SV Bluedog\\models\\vehicle\\verification\\regression\\archive-convergence.sysml), require constraint in BlueDogRegressionArchiveConvergence::comparison5::expected (c:\\Users\\davin\\OneDrive\\Documentos\\Personal Projects\\SV Bluedog\\models\\vehicle\\verification\\regression\\archive-convergence.sysml), require constraint in BlueDogRegressionArchiveConvergence::comparison5::expected (c:\\Users\\davin\\OneDrive\\Documentos\\Personal Projects\\SV Bluedog\\models\\vehicle\\verification\\regression\\archive-convergence.sysml); delete it with cascade to remove those declarations"
+      }
+    ]
+  },
+  {
+    "target": "BlueDogRegressionArchiveContinuation",
+    "file": "models/vehicle/verification/regression/archive-continuation.sysml",
+    "applied": true
+  },
+  {
+    "target": "BlueDogRegressionArchiveConvergence",
+    "file": "models/vehicle/verification/regression/archive-convergence.sysml",
+    "applied": true
+  },
+  {
+    "target": "BlueDogRegressionArchiveNavigation",
+    "file": "models/vehicle/verification/regression/archive-navigation.sysml",
+    "applied": true
+  },
+  {
+    "target": "BlueDogRegressionArchiveSRR",
+    "file": "models/vehicle/verification/regression/archive-srr.sysml",
+    "applied": true
+  }
+]

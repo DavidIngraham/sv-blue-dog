@@ -37,9 +37,9 @@ def save(name, record):
     )
 
 
-def named_configuration():
+def named_configuration(analysis="BlueDogAnalysisIntegratedCandidate::Inputs"):
     """The complete design is a native named configuration, never archive overlays."""
-    values = analysis_values("BlueDog::Analyses::IntegratedCandidate::Inputs")
+    values = analysis_values(analysis)
     design = dict(zip(values["designNames"], values["designValues"], strict=True))
     if len(design) != len(values["designNames"]):
         raise ValueError("Named configuration has duplicate design properties")
@@ -61,7 +61,7 @@ def sizing(budget=35, warm_start=None):
     seed_source = dict(
         path=source.relative_to(ROOT).as_posix(),
         sha256=digest(source),
-        scope="Initial operating guesses only; complete design comes from BlueDog::Configurations::IC01::design",
+        scope="Initial operating guesses only; complete design comes from BlueDogConfigurationIC01::design",
     )
     if warm_start:
         seed_path = Path(warm_start)
@@ -142,10 +142,23 @@ def sizing(budget=35, warm_start=None):
         recoveryBatteryWh=p["recoveryDepartureWh"],
     )
     inputs["time"][4] = p["maneuverSeconds"]
-    inputs["energy"][5] = 0.0
+    inputs["energy"][5] = p["harvestBusW"]
+    inputs["energy"][2] = p["mainReserveWh"]
+    inputs["configurationContext"] = {
+        key: p[key]
+        for key in (
+            "identifier",
+            "harvestConditionId",
+            "resourceEvidenceAccepted",
+            "sensingScenarioId",
+            "sensingScenarioScope",
+            "sensingCapabilityAccepted",
+            "mainReservePolicyId",
+        )
+    }
     record = dict(
         identifier=p["identifier"],
-        configuration="BlueDog::Configurations::IC01::design",
+        configuration="BlueDogConfigurationIC01::design",
         inputs=inputs,
         allocation=p,
         design=design,

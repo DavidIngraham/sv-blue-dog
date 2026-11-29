@@ -1,0 +1,1496 @@
+{
+  "sourceHashes": {
+    "experiments/inland-navigation/cases.json": "b8191d89effdab7f383a10fb567f6af4beb7c4ac7e25ace12f7d37d3bb69526d",
+    "experiments/inland-navigation/extended-cases.json": "8f5e36092620825ee69c86440cbaf25f27187d7e7fca8a98afcb19b077325fae"
+  },
+  "cases": [
+    {
+      "analysis": "InlandNavigationExperiment::Assess",
+      "scenario": "Port gives way to starboard",
+      "steps": 1,
+      "nativeCase": "BlueDogRegressionNavigationAssess1::case001"
+    },
+    {
+      "analysis": "InlandNavigationExperiment::Assess",
+      "scenario": "Starboard stands on",
+      "steps": 1,
+      "nativeCase": "BlueDogRegressionNavigationAssess1::case002"
+    },
+    {
+      "analysis": "InlandNavigationExperiment::Assess",
+      "scenario": "Same tack own windward",
+      "steps": 1,
+      "nativeCase": "BlueDogRegressionNavigationAssess1::case003"
+    },
+    {
+      "analysis": "InlandNavigationExperiment::Assess",
+      "scenario": "Same tack own leeward",
+      "steps": 1,
+      "nativeCase": "BlueDogRegressionNavigationAssess1::case004"
+    },
+    {
+      "analysis": "InlandNavigationExperiment::Assess",
+      "scenario": "Port with unknown tack to windward",
+      "steps": 1,
+      "nativeCase": "BlueDogRegressionNavigationAssess1::case005"
+    },
+    {
+      "analysis": "InlandNavigationExperiment::Assess",
+      "scenario": "Starboard with unknown other tack is not automatically stand-on",
+      "steps": 1,
+      "nativeCase": "BlueDogRegressionNavigationAssess1::case006"
+    },
+    {
+      "analysis": "InlandNavigationExperiment::Assess",
+      "scenario": "Own tack unresolved",
+      "steps": 1,
+      "nativeCase": "BlueDogRegressionNavigationAssess1::case007"
+    },
+    {
+      "analysis": "InlandNavigationExperiment::Assess",
+      "scenario": "Same tack windward relation unresolved",
+      "steps": 1,
+      "nativeCase": "BlueDogRegressionNavigationAssess1::case008"
+    },
+    {
+      "analysis": "InlandNavigationExperiment::Assess",
+      "scenario": "Unknown risk is treated as present",
+      "steps": 1,
+      "nativeCase": "BlueDogRegressionNavigationAssess1::case009"
+    },
+    {
+      "analysis": "InlandNavigationExperiment::Assess",
+      "scenario": "Reported no collision risk without overtaking",
+      "steps": 1,
+      "nativeCase": "BlueDogRegressionNavigationAssess1::case010"
+    },
+    {
+      "analysis": "InlandNavigationExperiment::Assess",
+      "scenario": "Own overtaking overrides starboard tack",
+      "steps": 1,
+      "nativeCase": "BlueDogRegressionNavigationAssess1::case011"
+    },
+    {
+      "analysis": "InlandNavigationExperiment::Assess",
+      "scenario": "Other overtaking overrides own port tack",
+      "steps": 1,
+      "nativeCase": "BlueDogRegressionNavigationAssess1::case012"
+    },
+    {
+      "analysis": "InlandNavigationExperiment::Assess",
+      "scenario": "Exact 112.5-degree boundary is not more than abaft beam",
+      "steps": 1,
+      "nativeCase": "BlueDogRegressionNavigationAssess1::case013"
+    },
+    {
+      "analysis": "InlandNavigationExperiment::Assess",
+      "scenario": "Just aft of boundary",
+      "steps": 1,
+      "nativeCase": "BlueDogRegressionNavigationAssess1::case014"
+    },
+    {
+      "analysis": "InlandNavigationExperiment::Assess",
+      "scenario": "Bearing interval straddles boundary",
+      "steps": 1,
+      "nativeCase": "BlueDogRegressionNavigationAssess1::case015"
+    },
+    {
+      "analysis": "InlandNavigationExperiment::Assess",
+      "scenario": "Uncertain coming-up movement from astern",
+      "steps": 1,
+      "nativeCase": "BlueDogRegressionNavigationAssess1::case016"
+    },
+    {
+      "analysis": "InlandNavigationExperiment::Assess",
+      "scenario": "Explicit own overtaking doubt",
+      "steps": 1,
+      "nativeCase": "BlueDogRegressionNavigationAssess1::case017"
+    },
+    {
+      "analysis": "InlandNavigationExperiment::Assess",
+      "scenario": "Unresolved declared doubt uses conservative own duty",
+      "steps": 1,
+      "nativeCase": "BlueDogRegressionNavigationAssess1::case018"
+    },
+    {
+      "analysis": "InlandNavigationExperiment::Assess",
+      "scenario": "Other overtaking uncertainty gives no stand-on credit",
+      "steps": 1,
+      "nativeCase": "BlueDogRegressionNavigationAssess1::case019"
+    },
+    {
+      "analysis": "InlandNavigationExperiment::Assess",
+      "scenario": "Contradictory overtakers",
+      "steps": 1,
+      "nativeCase": "BlueDogRegressionNavigationAssess1::case020"
+    },
+    {
+      "analysis": "InlandNavigationExperiment::Assess",
+      "scenario": "Active overtaking duty survives low risk",
+      "steps": 1,
+      "nativeCase": "BlueDogRegressionNavigationAssess1::case021"
+    },
+    {
+      "analysis": "InlandNavigationExperiment::Assess",
+      "scenario": "Clearance conflicts with risk",
+      "steps": 1,
+      "nativeCase": "BlueDogRegressionNavigationAssess1::case022"
+    },
+    {
+      "analysis": "InlandNavigationExperiment::Assess",
+      "scenario": "Unknown risk cannot confirm release",
+      "steps": 1,
+      "nativeCase": "BlueDogRegressionNavigationAssess1::case023"
+    },
+    {
+      "analysis": "InlandNavigationExperiment::Assess",
+      "scenario": "Stand-on may act",
+      "steps": 1,
+      "nativeCase": "BlueDogRegressionNavigationAssess1::case024"
+    },
+    {
+      "analysis": "InlandNavigationExperiment::Assess",
+      "scenario": "Stand-on shall act even if other action looks appropriate",
+      "steps": 1,
+      "nativeCase": "BlueDogRegressionNavigationAssess1::case025"
+    },
+    {
+      "analysis": "InlandNavigationExperiment::Assess",
+      "scenario": "Stand-on unknown appropriateness",
+      "steps": 1,
+      "nativeCase": "BlueDogRegressionNavigationAssess2::case026"
+    },
+    {
+      "analysis": "InlandNavigationExperiment::Assess",
+      "scenario": "Stand-on unknown mandatory-action threshold",
+      "steps": 1,
+      "nativeCase": "BlueDogRegressionNavigationAssess2::case027"
+    },
+    {
+      "analysis": "InlandNavigationExperiment::Assess",
+      "scenario": "Known permission with unknown mandatory-action threshold",
+      "steps": 1,
+      "nativeCase": "BlueDogRegressionNavigationAssess2::case028"
+    },
+    {
+      "analysis": "InlandNavigationExperiment::Assess",
+      "scenario": "Mandatory duty persists without feasible own maneuver",
+      "steps": 1,
+      "nativeCase": "BlueDogRegressionNavigationAssess2::case029"
+    },
+    {
+      "analysis": "InlandNavigationExperiment::Assess",
+      "scenario": "Emergency review coexists with mandatory action",
+      "steps": 1,
+      "nativeCase": "BlueDogRegressionNavigationAssess2::case030"
+    },
+    {
+      "analysis": "InlandNavigationExperiment::Assess",
+      "scenario": "Lost visual contact excludes sailing role",
+      "steps": 1,
+      "nativeCase": "BlueDogRegressionNavigationAssess2::case031"
+    },
+    {
+      "analysis": "InlandNavigationExperiment::Assess",
+      "scenario": "Restricted visibility without visual contact",
+      "steps": 1,
+      "nativeCase": "BlueDogRegressionNavigationAssess2::case032"
+    },
+    {
+      "analysis": "InlandNavigationExperiment::Assess",
+      "scenario": "Visual contact within restricted visibility retains in-sight branch",
+      "steps": 1,
+      "nativeCase": "BlueDogRegressionNavigationAssess2::case033"
+    },
+    {
+      "analysis": "InlandNavigationExperiment::Assess",
+      "scenario": "Unknown visibility context",
+      "steps": 1,
+      "nativeCase": "BlueDogRegressionNavigationAssess2::case034"
+    },
+    {
+      "analysis": "InlandNavigationExperiment::Assess",
+      "scenario": "Sail-power crossing now supported by Rule18",
+      "steps": 1,
+      "nativeCase": "BlueDogRegressionNavigationAssess2::case035"
+    },
+    {
+      "analysis": "InlandNavigationExperiment::Assess",
+      "scenario": "Power pair overtaking is covered",
+      "steps": 1,
+      "nativeCase": "BlueDogRegressionNavigationAssess2::case036"
+    },
+    {
+      "analysis": "InlandNavigationExperiment::Assess",
+      "scenario": "Unknown vessel status is not ordinary status",
+      "steps": 1,
+      "nativeCase": "BlueDogRegressionNavigationAssess2::case037"
+    },
+    {
+      "analysis": "InlandNavigationExperiment::Assess",
+      "scenario": "Exceptional vessel status outside scope",
+      "steps": 1,
+      "nativeCase": "BlueDogRegressionNavigationAssess2::case038"
+    },
+    {
+      "analysis": "InlandNavigationExperiment::Assess",
+      "scenario": "Special river or other unmodeled rule blocks pair advice",
+      "steps": 1,
+      "nativeCase": "BlueDogRegressionNavigationAssess2::case039"
+    },
+    {
+      "analysis": "InlandNavigationExperiment::Assess",
+      "scenario": "Unknown jurisdiction",
+      "steps": 1,
+      "nativeCase": "BlueDogRegressionNavigationAssess2::case040"
+    },
+    {
+      "analysis": "InlandNavigationExperiment::Assess",
+      "scenario": "Missing observations cannot start overtaking memory",
+      "steps": 1,
+      "nativeCase": "BlueDogRegressionNavigationAssess2::case041"
+    },
+    {
+      "analysis": "InlandNavigationExperiment::Assess",
+      "scenario": "Inadequate lookout does not erase known duty",
+      "steps": 1,
+      "nativeCase": "BlueDogRegressionNavigationAssess2::case042"
+    },
+    {
+      "analysis": "InlandNavigationExperiment::Assess",
+      "scenario": "Unreviewed safe speed blocks support",
+      "steps": 1,
+      "nativeCase": "BlueDogRegressionNavigationAssess2::case043"
+    },
+    {
+      "analysis": "InlandNavigationExperiment::Assess",
+      "scenario": "Channel duty coexists with stand-on",
+      "steps": 1,
+      "nativeCase": "BlueDogRegressionNavigationAssess2::case044"
+    },
+    {
+      "analysis": "InlandNavigationExperiment::Assess",
+      "scenario": "Channel duty remains without sight",
+      "steps": 1,
+      "nativeCase": "BlueDogRegressionNavigationAssess2::case045"
+    },
+    {
+      "analysis": "InlandNavigationExperiment::Assess",
+      "scenario": "Impeding crossing is prohibited even when stand-on",
+      "steps": 1,
+      "nativeCase": "BlueDogRegressionNavigationAssess2::case046"
+    },
+    {
+      "analysis": "InlandNavigationExperiment::Assess",
+      "scenario": "Unknown crossing effect is not crossing permission",
+      "steps": 1,
+      "nativeCase": "BlueDogRegressionNavigationAssess2::case047"
+    },
+    {
+      "analysis": "InlandNavigationExperiment::Assess",
+      "scenario": "Channel-confined target not inferred from size",
+      "steps": 1,
+      "nativeCase": "BlueDogRegressionNavigationAssess2::case048"
+    },
+    {
+      "analysis": "InlandNavigationExperiment::Assess",
+      "scenario": "Channel plan not reviewed",
+      "steps": 1,
+      "nativeCase": "BlueDogRegressionNavigationAssess2::case049"
+    },
+    {
+      "analysis": "InlandNavigationExperiment::Assess",
+      "scenario": "Proceed along starboard edge subject to safe and practicable review",
+      "steps": 1,
+      "nativeCase": "BlueDogRegressionNavigationAssess2::case050"
+    },
+    {
+      "analysis": "InlandNavigationExperiment::Assess",
+      "scenario": "Power vessel exactly 20m without crossing",
+      "steps": 1,
+      "nativeCase": "BlueDogRegressionNavigationAssess3::case051"
+    },
+    {
+      "analysis": "InlandNavigationExperiment::Assess",
+      "scenario": "Power vessel below 20m",
+      "steps": 1,
+      "nativeCase": "BlueDogRegressionNavigationAssess3::case052"
+    },
+    {
+      "analysis": "InlandNavigationExperiment::Assess",
+      "scenario": "Sailing vessel above 20m",
+      "steps": 1,
+      "nativeCase": "BlueDogRegressionNavigationAssess3::case053"
+    },
+    {
+      "analysis": "InlandNavigationExperiment::Assess",
+      "scenario": "Large power vessel crossing confined passage",
+      "steps": 1,
+      "nativeCase": "BlueDogRegressionNavigationAssess3::case054"
+    },
+    {
+      "analysis": "InlandNavigationExperiment::Assess",
+      "scenario": "Unknown type still has under-20m channel duty",
+      "steps": 1,
+      "nativeCase": "BlueDogRegressionNavigationAssess3::case055"
+    },
+    {
+      "analysis": "InlandNavigationExperiment::Assess",
+      "scenario": "Invalid bearing range preserves existing duty",
+      "steps": 1,
+      "nativeCase": "BlueDogRegressionNavigationAssess3::case056"
+    },
+    {
+      "analysis": "InlandNavigationExperiment::Assess",
+      "scenario": "Out of range degrees",
+      "steps": 1,
+      "nativeCase": "BlueDogRegressionNavigationAssess3::case057"
+    },
+    {
+      "analysis": "InlandNavigationExperiment::Assess",
+      "scenario": "Invalid length",
+      "steps": 1,
+      "nativeCase": "BlueDogRegressionNavigationAssess3::case058"
+    },
+    {
+      "analysis": "InlandNavigationExperiment::Assess",
+      "scenario": "Overtaking history through turn, lost sight and clearance",
+      "steps": 6,
+      "nativeCase": "BlueDogRegressionNavigationAssess3::case059"
+    },
+    {
+      "analysis": "InlandNavigationExperiment::Assess",
+      "scenario": "Stand-on escalation through nonresponse",
+      "steps": 3,
+      "nativeCase": "BlueDogRegressionNavigationAssess3::case060"
+    },
+    {
+      "analysis": "InlandNavigationExperiment::Assess",
+      "scenario": "Unreliable clearance cannot erase overtaking duty",
+      "steps": 1,
+      "nativeCase": "BlueDogRegressionNavigationAssess3::case061"
+    },
+    {
+      "analysis": "InlandNavigationExperiment::Assess",
+      "scenario": "Independently supported clearance may release duty without sight",
+      "steps": 1,
+      "nativeCase": "BlueDogRegressionNavigationAssess3::case062"
+    },
+    {
+      "analysis": "InlandNavigationExperiment::Assess",
+      "scenario": "Excluded fishing status cannot claim no channel duty",
+      "steps": 1,
+      "nativeCase": "BlueDogRegressionNavigationAssess3::case063"
+    },
+    {
+      "analysis": "InlandNavigationExperiment::Assess",
+      "scenario": "Special inland priority prevents an unconditional starboard-edge output",
+      "steps": 1,
+      "nativeCase": "BlueDogRegressionNavigationAssess3::case064"
+    },
+    {
+      "analysis": "InlandNavigationExperiment::Assess",
+      "scenario": "Sail gives way to fishing",
+      "steps": 1,
+      "nativeCase": "BlueDogRegressionNavigationAssess3::case065"
+    },
+    {
+      "analysis": "InlandNavigationExperiment::Assess",
+      "scenario": "Power gives way to sail",
+      "steps": 1,
+      "nativeCase": "BlueDogRegressionNavigationAssess3::case066"
+    },
+    {
+      "analysis": "InlandNavigationExperiment::Assess",
+      "scenario": "Sail gives way to NUC",
+      "steps": 1,
+      "nativeCase": "BlueDogRegressionNavigationAssess3::case067"
+    },
+    {
+      "analysis": "InlandNavigationExperiment::Assess",
+      "scenario": "Fishing gives way to RAM",
+      "steps": 1,
+      "nativeCase": "BlueDogRegressionNavigationAssess3::case068"
+    },
+    {
+      "analysis": "InlandNavigationExperiment::Assess",
+      "scenario": "NUC versus RAM has no invented ranking",
+      "steps": 1,
+      "nativeCase": "BlueDogRegressionNavigationAssess3::case069"
+    },
+    {
+      "analysis": "InlandNavigationExperiment::Assess",
+      "scenario": "Powered head-on",
+      "steps": 1,
+      "nativeCase": "BlueDogRegressionNavigationAssess3::case070"
+    },
+    {
+      "analysis": "InlandNavigationExperiment::Assess",
+      "scenario": "Head-on doubt presumed",
+      "steps": 1,
+      "nativeCase": "BlueDogRegressionNavigationAssess3::case071"
+    },
+    {
+      "analysis": "InlandNavigationExperiment::Assess",
+      "scenario": "Power crossing starboard target",
+      "steps": 1,
+      "nativeCase": "BlueDogRegressionNavigationAssess3::case072"
+    },
+    {
+      "analysis": "InlandNavigationExperiment::Assess",
+      "scenario": "Power crossing port target",
+      "steps": 1,
+      "nativeCase": "BlueDogRegressionNavigationAssess3::case073"
+    },
+    {
+      "analysis": "InlandNavigationExperiment::Assess",
+      "scenario": "River crossing yields to along-river",
+      "steps": 1,
+      "nativeCase": "BlueDogRegressionNavigationAssess3::case074"
+    },
+    {
+      "analysis": "InlandNavigationExperiment::Assess",
+      "scenario": "Rule17 optional port turn rejected",
+      "steps": 1,
+      "nativeCase": "BlueDogRegressionNavigationAssess3::case075"
+    },
+    {
+      "analysis": "InlandNavigationExperiment::Assess",
+      "scenario": "Crossing ahead rejected",
+      "steps": 1,
+      "nativeCase": "BlueDogRegressionNavigationAssess4::case076"
+    },
+    {
+      "analysis": "InlandNavigationExperiment::Assess",
+      "scenario": "Port-to-port agreement cannot allow port alteration",
+      "steps": 1,
+      "nativeCase": "BlueDogRegressionNavigationAssess4::case077"
+    },
+    {
+      "analysis": "InlandNavigationExperiment::Assess",
+      "scenario": "Head-on requires starboard alteration",
+      "steps": 1,
+      "nativeCase": "BlueDogRegressionNavigationAssess4::case078"
+    },
+    {
+      "analysis": "InlandNavigationExperiment::Assess",
+      "scenario": "Fishing channel duty survives Rule18 stand-on",
+      "steps": 1,
+      "nativeCase": "BlueDogRegressionNavigationAssess4::case079"
+    },
+    {
+      "analysis": "InlandExtended::General",
+      "scenario": "General: supported candidate",
+      "steps": 1,
+      "nativeCase": "BlueDogRegressionNavigationGeneral1::case001"
+    },
+    {
+      "analysis": "InlandExtended::General",
+      "scenario": "General: reject visualLookout",
+      "steps": 1,
+      "nativeCase": "BlueDogRegressionNavigationGeneral1::case002"
+    },
+    {
+      "analysis": "InlandExtended::General",
+      "scenario": "General: reject hearingLookout",
+      "steps": 1,
+      "nativeCase": "BlueDogRegressionNavigationGeneral1::case003"
+    },
+    {
+      "analysis": "InlandExtended::General",
+      "scenario": "General: reject trafficDensityReviewed",
+      "steps": 1,
+      "nativeCase": "BlueDogRegressionNavigationGeneral1::case004"
+    },
+    {
+      "analysis": "InlandExtended::General",
+      "scenario": "General: reject maneuverabilityReviewed",
+      "steps": 1,
+      "nativeCase": "BlueDogRegressionNavigationGeneral1::case005"
+    },
+    {
+      "analysis": "InlandExtended::General",
+      "scenario": "General: reject substantialAction",
+      "steps": 1,
+      "nativeCase": "BlueDogRegressionNavigationGeneral1::case006"
+    },
+    {
+      "analysis": "InlandExtended::General",
+      "scenario": "General: reject noNewCloseQuarters",
+      "steps": 1,
+      "nativeCase": "BlueDogRegressionNavigationGeneral1::case007"
+    },
+    {
+      "analysis": "InlandExtended::General",
+      "scenario": "General: reject effectivenessMonitored",
+      "steps": 1,
+      "nativeCase": "BlueDogRegressionNavigationGeneral1::case008"
+    },
+    {
+      "analysis": "InlandExtended::General",
+      "scenario": "General: reject factsKnown",
+      "steps": 1,
+      "nativeCase": "BlueDogRegressionNavigationGeneral1::case009"
+    },
+    {
+      "analysis": "InlandExtended::General",
+      "scenario": "General: doubt means risk",
+      "steps": 1,
+      "nativeCase": "BlueDogRegressionNavigationGeneral1::case010"
+    },
+    {
+      "analysis": "InlandExtended::General",
+      "scenario": "General: steady bearing overrides no-risk",
+      "steps": 1,
+      "nativeCase": "BlueDogRegressionNavigationGeneral1::case011"
+    },
+    {
+      "analysis": "InlandExtended::General",
+      "scenario": "General: tow bearing needs appraisal",
+      "steps": 1,
+      "nativeCase": "BlueDogRegressionNavigationGeneral1::case012"
+    },
+    {
+      "analysis": "InlandExtended::General",
+      "scenario": "General: radar not systematically used",
+      "steps": 1,
+      "nativeCase": "BlueDogRegressionNavigationGeneral1::case013"
+    },
+    {
+      "analysis": "InlandExtended::General",
+      "scenario": "General: danger alone grants no departure",
+      "steps": 1,
+      "nativeCase": "BlueDogRegressionNavigationGeneral1::case014"
+    },
+    {
+      "analysis": "InlandExtended::General",
+      "scenario": "General: necessary departure assessed",
+      "steps": 1,
+      "nativeCase": "BlueDogRegressionNavigationGeneral1::case015"
+    },
+    {
+      "analysis": "InlandExtended::ChannelsAndTSS",
+      "scenario": "ChannelsAndTSS: outside channel and TSS",
+      "steps": 1,
+      "nativeCase": "BlueDogRegressionNavigationChannelsAndTSS1::case001"
+    },
+    {
+      "analysis": "InlandExtended::ChannelsAndTSS",
+      "scenario": "ChannelsAndTSS: stand-on still owes nonimpediment",
+      "steps": 1,
+      "nativeCase": "BlueDogRegressionNavigationChannelsAndTSS1::case002"
+    },
+    {
+      "analysis": "InlandExtended::ChannelsAndTSS",
+      "scenario": "ChannelsAndTSS: fishing cannot impede channel user",
+      "steps": 1,
+      "nativeCase": "BlueDogRegressionNavigationChannelsAndTSS1::case003"
+    },
+    {
+      "analysis": "InlandExtended::ChannelsAndTSS",
+      "scenario": "ChannelsAndTSS: crossing impediment",
+      "steps": 1,
+      "nativeCase": "BlueDogRegressionNavigationChannelsAndTSS1::case004"
+    },
+    {
+      "analysis": "InlandExtended::ChannelsAndTSS",
+      "scenario": "ChannelsAndTSS: bend requires signal and caution",
+      "steps": 1,
+      "nativeCase": "BlueDogRegressionNavigationChannelsAndTSS1::case005"
+    },
+    {
+      "analysis": "InlandExtended::ChannelsAndTSS",
+      "scenario": "ChannelsAndTSS: practicable anchor avoidance",
+      "steps": 1,
+      "nativeCase": "BlueDogRegressionNavigationChannelsAndTSS1::case006"
+    },
+    {
+      "analysis": "InlandExtended::ChannelsAndTSS",
+      "scenario": "ChannelsAndTSS: wrong lane direction",
+      "steps": 1,
+      "nativeCase": "BlueDogRegressionNavigationChannelsAndTSS1::case007"
+    },
+    {
+      "analysis": "InlandExtended::ChannelsAndTSS",
+      "scenario": "ChannelsAndTSS: correct lane",
+      "steps": 1,
+      "nativeCase": "BlueDogRegressionNavigationChannelsAndTSS1::case008"
+    },
+    {
+      "analysis": "InlandExtended::ChannelsAndTSS",
+      "scenario": "ChannelsAndTSS: crossing must be justified and right angle",
+      "steps": 1,
+      "nativeCase": "BlueDogRegressionNavigationChannelsAndTSS1::case009"
+    },
+    {
+      "analysis": "InlandExtended::ChannelsAndTSS",
+      "scenario": "ChannelsAndTSS: small vessel lane nonimpediment",
+      "steps": 1,
+      "nativeCase": "BlueDogRegressionNavigationChannelsAndTSS1::case010"
+    },
+    {
+      "analysis": "InlandExtended::ChannelsAndTSS",
+      "scenario": "ChannelsAndTSS: inshore size boundary",
+      "steps": 1,
+      "nativeCase": "BlueDogRegressionNavigationChannelsAndTSS1::case011"
+    },
+    {
+      "analysis": "InlandExtended::ChannelsAndTSS",
+      "scenario": "ChannelsAndTSS: emergency separation entry",
+      "steps": 1,
+      "nativeCase": "BlueDogRegressionNavigationChannelsAndTSS1::case012"
+    },
+    {
+      "analysis": "InlandExtended::RestrictedVisibility",
+      "scenario": "RestrictedVisibility: radar forward port turn rejected",
+      "steps": 1,
+      "nativeCase": "BlueDogRegressionNavigationRestrictedVisibility1::case001"
+    },
+    {
+      "analysis": "InlandExtended::RestrictedVisibility",
+      "scenario": "RestrictedVisibility: overtaking exception",
+      "steps": 1,
+      "nativeCase": "BlueDogRegressionNavigationRestrictedVisibility1::case002"
+    },
+    {
+      "analysis": "InlandExtended::RestrictedVisibility",
+      "scenario": "RestrictedVisibility: abeam turn toward rejected",
+      "steps": 1,
+      "nativeCase": "BlueDogRegressionNavigationRestrictedVisibility1::case003"
+    },
+    {
+      "analysis": "InlandExtended::RestrictedVisibility",
+      "scenario": "RestrictedVisibility: fog signal forward requires minimum speed",
+      "steps": 1,
+      "nativeCase": "BlueDogRegressionNavigationRestrictedVisibility1::case004"
+    },
+    {
+      "analysis": "InlandExtended::RestrictedVisibility",
+      "scenario": "RestrictedVisibility: minimum speed and caution",
+      "steps": 1,
+      "nativeCase": "BlueDogRegressionNavigationRestrictedVisibility1::case005"
+    },
+    {
+      "analysis": "InlandExtended::RestrictedVisibility",
+      "scenario": "RestrictedVisibility: engine readiness",
+      "steps": 1,
+      "nativeCase": "BlueDogRegressionNavigationRestrictedVisibility1::case006"
+    },
+    {
+      "analysis": "InlandExtended::RestrictedVisibility",
+      "scenario": "RestrictedVisibility: visual encounter excluded from19",
+      "steps": 1,
+      "nativeCase": "BlueDogRegressionNavigationRestrictedVisibility1::case007"
+    },
+    {
+      "analysis": "InlandExtended::RestrictedVisibility",
+      "scenario": "RestrictedVisibility: unknown risk conservative",
+      "steps": 1,
+      "nativeCase": "BlueDogRegressionNavigationRestrictedVisibility1::case008"
+    },
+    {
+      "analysis": "InlandExtended::LightsAndShapes",
+      "scenario": "LightsAndShapes: day shapes",
+      "steps": 1,
+      "nativeCase": "BlueDogRegressionNavigationLightsAndShapes1::case001"
+    },
+    {
+      "analysis": "InlandExtended::LightsAndShapes",
+      "scenario": "LightsAndShapes: night lights",
+      "steps": 1,
+      "nativeCase": "BlueDogRegressionNavigationLightsAndShapes1::case002"
+    },
+    {
+      "analysis": "InlandExtended::LightsAndShapes",
+      "scenario": "LightsAndShapes: fog lights if carried",
+      "steps": 1,
+      "nativeCase": "BlueDogRegressionNavigationLightsAndShapes1::case003"
+    },
+    {
+      "analysis": "InlandExtended::LightsAndShapes",
+      "scenario": "LightsAndShapes: small sail fallback only impracticable",
+      "steps": 1,
+      "nativeCase": "BlueDogRegressionNavigationLightsAndShapes1::case004"
+    },
+    {
+      "analysis": "InlandExtended::LightsAndShapes",
+      "scenario": "LightsAndShapes: small sail fallback",
+      "steps": 1,
+      "nativeCase": "BlueDogRegressionNavigationLightsAndShapes1::case005"
+    },
+    {
+      "analysis": "InlandExtended::LightsAndShapes",
+      "scenario": "LightsAndShapes: 7m cannot use fallback",
+      "steps": 1,
+      "nativeCase": "BlueDogRegressionNavigationLightsAndShapes1::case006"
+    },
+    {
+      "analysis": "InlandExtended::LightsAndShapes",
+      "scenario": "LightsAndShapes: power12 boundary",
+      "steps": 1,
+      "nativeCase": "BlueDogRegressionNavigationLightsAndShapes1::case007"
+    },
+    {
+      "analysis": "InlandExtended::LightsAndShapes",
+      "scenario": "LightsAndShapes: powered sail cone12",
+      "steps": 1,
+      "nativeCase": "BlueDogRegressionNavigationLightsAndShapes1::case008"
+    },
+    {
+      "analysis": "InlandExtended::LightsAndShapes",
+      "scenario": "LightsAndShapes: no newbuild Rule28",
+      "steps": 1,
+      "nativeCase": "BlueDogRegressionNavigationLightsAndShapes1::case009"
+    },
+    {
+      "analysis": "InlandExtended::LightsAndShapes",
+      "scenario": "LightsAndShapes: small NUC optional exemption",
+      "steps": 1,
+      "nativeCase": "BlueDogRegressionNavigationLightsAndShapes1::case010"
+    },
+    {
+      "analysis": "InlandExtended::LightsAndShapes",
+      "scenario": "LightsAndShapes: diver cannot use small exemption",
+      "steps": 1,
+      "nativeCase": "BlueDogRegressionNavigationLightsAndShapes1::case011"
+    },
+    {
+      "analysis": "InlandExtended::LightsAndShapes",
+      "scenario": "LightsAndShapes: tow200 boundary",
+      "steps": 1,
+      "nativeCase": "BlueDogRegressionNavigationLightsAndShapes1::case012"
+    },
+    {
+      "analysis": "InlandExtended::LightsAndShapes",
+      "scenario": "LightsAndShapes: tow exceeds200",
+      "steps": 1,
+      "nativeCase": "BlueDogRegressionNavigationLightsAndShapes1::case013"
+    },
+    {
+      "analysis": "InlandExtended::LightsAndShapes",
+      "scenario": "LightsAndShapes: composite unit uses power",
+      "steps": 1,
+      "nativeCase": "BlueDogRegressionNavigationLightsAndShapes1::case014"
+    },
+    {
+      "analysis": "InlandExtended::LightsAndShapes",
+      "scenario": "LightsAndShapes: partial tow wide boundary",
+      "steps": 1,
+      "nativeCase": "BlueDogRegressionNavigationLightsAndShapes1::case015"
+    },
+    {
+      "analysis": "InlandExtended::LightsAndShapes",
+      "scenario": "LightsAndShapes: anchor small away exemption",
+      "steps": 1,
+      "nativeCase": "BlueDogRegressionNavigationLightsAndShapes1::case016"
+    },
+    {
+      "analysis": "InlandExtended::LightsAndShapes",
+      "scenario": "LightsAndShapes: anchor near navigation no exemption",
+      "steps": 1,
+      "nativeCase": "BlueDogRegressionNavigationLightsAndShapes1::case017"
+    },
+    {
+      "analysis": "InlandExtended::LightsAndShapes",
+      "scenario": "LightsAndShapes: aground small exemption not blanket anchor",
+      "steps": 1,
+      "nativeCase": "BlueDogRegressionNavigationLightsAndShapes1::case018"
+    },
+    {
+      "analysis": "InlandExtended::LightsAndShapes",
+      "scenario": "LightsAndShapes: ground12 extra",
+      "steps": 1,
+      "nativeCase": "BlueDogRegressionNavigationLightsAndShapes1::case019"
+    },
+    {
+      "analysis": "InlandExtended::LightsAndShapes",
+      "scenario": "LightsAndShapes: fishing gear",
+      "steps": 1,
+      "nativeCase": "BlueDogRegressionNavigationLightsAndShapes1::case020"
+    },
+    {
+      "analysis": "InlandExtended::LightsAndShapes",
+      "scenario": "LightsAndShapes: dredging obstruction",
+      "steps": 1,
+      "nativeCase": "BlueDogRegressionNavigationLightsAndShapes1::case021"
+    },
+    {
+      "analysis": "InlandExtended::LightsAndShapes",
+      "scenario": "LightsAndShapes: moored barge projects",
+      "steps": 1,
+      "nativeCase": "BlueDogRegressionNavigationLightsAndShapes1::case022"
+    },
+    {
+      "analysis": "InlandExtended::LightsAndShapes",
+      "scenario": "LightsAndShapes: sheltered barge",
+      "steps": 1,
+      "nativeCase": "BlueDogRegressionNavigationLightsAndShapes1::case023"
+    },
+    {
+      "analysis": "InlandExtended::LightsAndShapes",
+      "scenario": "LightsAndShapes: classified trawling",
+      "steps": 1,
+      "nativeCase": "BlueDogRegressionNavigationLightsAndShapes1::case024"
+    },
+    {
+      "analysis": "InlandExtended::LightsAndShapes",
+      "scenario": "LightsAndShapes: classified fishing",
+      "steps": 1,
+      "nativeCase": "BlueDogRegressionNavigationLightsAndShapes1::case025"
+    },
+    {
+      "analysis": "InlandExtended::LightsAndShapes",
+      "scenario": "LightsAndShapes: classified nuc",
+      "steps": 1,
+      "nativeCase": "BlueDogRegressionNavigationLightsAndShapes2::case026"
+    },
+    {
+      "analysis": "InlandExtended::LightsAndShapes",
+      "scenario": "LightsAndShapes: classified ram",
+      "steps": 1,
+      "nativeCase": "BlueDogRegressionNavigationLightsAndShapes2::case027"
+    },
+    {
+      "analysis": "InlandExtended::LightsAndShapes",
+      "scenario": "LightsAndShapes: classified diving",
+      "steps": 1,
+      "nativeCase": "BlueDogRegressionNavigationLightsAndShapes2::case028"
+    },
+    {
+      "analysis": "InlandExtended::LightsAndShapes",
+      "scenario": "LightsAndShapes: classified mineClearance",
+      "steps": 1,
+      "nativeCase": "BlueDogRegressionNavigationLightsAndShapes2::case029"
+    },
+    {
+      "analysis": "InlandExtended::LightsAndShapes",
+      "scenario": "LightsAndShapes: classified pilot",
+      "steps": 1,
+      "nativeCase": "BlueDogRegressionNavigationLightsAndShapes2::case030"
+    },
+    {
+      "analysis": "InlandExtended::LightsAndShapes",
+      "scenario": "LightsAndShapes: classified seaplane",
+      "steps": 1,
+      "nativeCase": "BlueDogRegressionNavigationLightsAndShapes2::case031"
+    },
+    {
+      "analysis": "InlandExtended::LightsAndShapes",
+      "scenario": "LightsAndShapes: classified wig",
+      "steps": 1,
+      "nativeCase": "BlueDogRegressionNavigationLightsAndShapes2::case032"
+    },
+    {
+      "analysis": "InlandExtended::LightsAndShapes",
+      "scenario": "LightsAndShapes: classified airCushion",
+      "steps": 1,
+      "nativeCase": "BlueDogRegressionNavigationLightsAndShapes2::case033"
+    },
+    {
+      "analysis": "InlandExtended::LightsAndShapes",
+      "scenario": "LightsAndShapes: classified rowing",
+      "steps": 1,
+      "nativeCase": "BlueDogRegressionNavigationLightsAndShapes2::case034"
+    },
+    {
+      "analysis": "InlandExtended::LightsAndShapes",
+      "scenario": "LightsAndShapes: classified pushed",
+      "steps": 1,
+      "nativeCase": "BlueDogRegressionNavigationLightsAndShapes2::case035"
+    },
+    {
+      "analysis": "InlandExtended::LightsAndShapes",
+      "scenario": "Motor sailing selects powered lights",
+      "steps": 1,
+      "nativeCase": "BlueDogRegressionNavigationLightsAndShapes2::case036"
+    },
+    {
+      "analysis": "InlandExtended::LightsAndShapes",
+      "scenario": "Restricted tow requires RAM supplement",
+      "steps": 1,
+      "nativeCase": "BlueDogRegressionNavigationLightsAndShapes2::case037"
+    },
+    {
+      "analysis": "InlandExtended::Signals",
+      "scenario": "Signals: small sound required",
+      "steps": 1,
+      "nativeCase": "BlueDogRegressionNavigationSignals1::case001"
+    },
+    {
+      "analysis": "InlandExtended::Signals",
+      "scenario": "Signals: equipment boundary 12",
+      "steps": 1,
+      "nativeCase": "BlueDogRegressionNavigationSignals1::case002"
+    },
+    {
+      "analysis": "InlandExtended::Signals",
+      "scenario": "Signals: equipment boundary 20",
+      "steps": 1,
+      "nativeCase": "BlueDogRegressionNavigationSignals1::case003"
+    },
+    {
+      "analysis": "InlandExtended::Signals",
+      "scenario": "Signals: equipment boundary 100",
+      "steps": 1,
+      "nativeCase": "BlueDogRegressionNavigationSignals1::case004"
+    },
+    {
+      "analysis": "InlandExtended::Signals",
+      "scenario": "Signals: sailing fog pattern",
+      "steps": 1,
+      "nativeCase": "BlueDogRegressionNavigationSignals1::case005"
+    },
+    {
+      "analysis": "InlandExtended::Signals",
+      "scenario": "Signals: small fog alternative",
+      "steps": 1,
+      "nativeCase": "BlueDogRegressionNavigationSignals1::case006"
+    },
+    {
+      "analysis": "InlandExtended::Signals",
+      "scenario": "Signals: power stopped fog",
+      "steps": 1,
+      "nativeCase": "BlueDogRegressionNavigationSignals1::case007"
+    },
+    {
+      "analysis": "InlandExtended::Signals",
+      "scenario": "Signals: anchor bell",
+      "steps": 1,
+      "nativeCase": "BlueDogRegressionNavigationSignals1::case008"
+    },
+    {
+      "analysis": "InlandExtended::Signals",
+      "scenario": "Signals: fog timer due exactly120",
+      "steps": 1,
+      "nativeCase": "BlueDogRegressionNavigationSignals1::case009"
+    },
+    {
+      "analysis": "InlandExtended::Signals",
+      "scenario": "Signals: danger not waived by radio",
+      "steps": 1,
+      "nativeCase": "BlueDogRegressionNavigationSignals1::case010"
+    },
+    {
+      "analysis": "InlandExtended::Signals",
+      "scenario": "Signals: inland port-to-port one blast",
+      "steps": 1,
+      "nativeCase": "BlueDogRegressionNavigationSignals1::case011"
+    },
+    {
+      "analysis": "InlandExtended::Signals",
+      "scenario": "Signals: overtake starboard one blast",
+      "steps": 1,
+      "nativeCase": "BlueDogRegressionNavigationSignals1::case012"
+    },
+    {
+      "analysis": "InlandExtended::Signals",
+      "scenario": "Signals: astern three blasts",
+      "steps": 1,
+      "nativeCase": "BlueDogRegressionNavigationSignals1::case013"
+    },
+    {
+      "analysis": "InlandExtended::Signals",
+      "scenario": "Signals: radio passage agreement",
+      "steps": 1,
+      "nativeCase": "BlueDogRegressionNavigationSignals1::case014"
+    },
+    {
+      "analysis": "InlandExtended::Signals",
+      "scenario": "Signals: bend long signal",
+      "steps": 1,
+      "nativeCase": "BlueDogRegressionNavigationSignals1::case015"
+    },
+    {
+      "analysis": "InlandExtended::Signals",
+      "scenario": "Signals: false distress rejected",
+      "steps": 1,
+      "nativeCase": "BlueDogRegressionNavigationSignals1::case016"
+    },
+    {
+      "analysis": "InlandExtended::Signals",
+      "scenario": "Signals: distress requires signal",
+      "steps": 1,
+      "nativeCase": "BlueDogRegressionNavigationSignals1::case017"
+    },
+    {
+      "analysis": "InlandExtended::Signals",
+      "scenario": "Signals: long blast under4 rejected",
+      "steps": 1,
+      "nativeCase": "BlueDogRegressionNavigationSignals1::case018"
+    },
+    {
+      "analysis": "InlandExtended::Signals",
+      "scenario": "Anchored dredger RAM fog pattern",
+      "steps": 1,
+      "nativeCase": "BlueDogRegressionNavigationSignals1::case019"
+    },
+    {
+      "analysis": "InlandExtended::LightFixture",
+      "scenario": "LightFixture: small masthead",
+      "steps": 1,
+      "nativeCase": "BlueDogRegressionNavigationLightFixture1::case001"
+    },
+    {
+      "analysis": "InlandExtended::LightFixture",
+      "scenario": "LightFixture: range boundary12",
+      "steps": 1,
+      "nativeCase": "BlueDogRegressionNavigationLightFixture1::case002"
+    },
+    {
+      "analysis": "InlandExtended::LightFixture",
+      "scenario": "LightFixture: range boundary20",
+      "steps": 1,
+      "nativeCase": "BlueDogRegressionNavigationLightFixture1::case003"
+    },
+    {
+      "analysis": "InlandExtended::LightFixture",
+      "scenario": "LightFixture: range boundary50",
+      "steps": 1,
+      "nativeCase": "BlueDogRegressionNavigationLightFixture1::case004"
+    },
+    {
+      "analysis": "InlandExtended::LightFixture",
+      "scenario": "LightFixture: port red range1",
+      "steps": 1,
+      "nativeCase": "BlueDogRegressionNavigationLightFixture1::case005"
+    },
+    {
+      "analysis": "InlandExtended::LightFixture",
+      "scenario": "LightFixture: starboard green",
+      "steps": 1,
+      "nativeCase": "BlueDogRegressionNavigationLightFixture1::case006"
+    },
+    {
+      "analysis": "InlandExtended::LightFixture",
+      "scenario": "LightFixture: wrong chromaticity",
+      "steps": 1,
+      "nativeCase": "BlueDogRegressionNavigationLightFixture1::case007"
+    },
+    {
+      "analysis": "InlandExtended::LightFixture",
+      "scenario": "LightFixture: yellow special flashing",
+      "steps": 1,
+      "nativeCase": "BlueDogRegressionNavigationLightFixture1::case008"
+    },
+    {
+      "analysis": "InlandExtended::LightFixture",
+      "scenario": "LightFixture: special flashing exceeds70",
+      "steps": 1,
+      "nativeCase": "BlueDogRegressionNavigationLightFixture1::case009"
+    },
+    {
+      "analysis": "InlandExtended::LightFixture",
+      "scenario": "LightFixture: sailing heel sector",
+      "steps": 1,
+      "nativeCase": "BlueDogRegressionNavigationLightFixture1::case010"
+    },
+    {
+      "analysis": "InlandExtended::Installation",
+      "scenario": "Installation: standard measured layout",
+      "steps": 1,
+      "nativeCase": "BlueDogRegressionNavigationInstallation1::case001"
+    },
+    {
+      "analysis": "InlandExtended::Installation",
+      "scenario": "Installation: power lower light separation",
+      "steps": 1,
+      "nativeCase": "BlueDogRegressionNavigationInstallation1::case002"
+    },
+    {
+      "analysis": "InlandExtended::Installation",
+      "scenario": "Installation: 12m masthead boundary",
+      "steps": 1,
+      "nativeCase": "BlueDogRegressionNavigationInstallation1::case003"
+    },
+    {
+      "analysis": "InlandExtended::Installation",
+      "scenario": "Installation: 20m broad vessel",
+      "steps": 1,
+      "nativeCase": "BlueDogRegressionNavigationInstallation1::case004"
+    },
+    {
+      "analysis": "InlandExtended::Installation",
+      "scenario": "Installation: small reduced shape reviewed",
+      "steps": 1,
+      "nativeCase": "BlueDogRegressionNavigationInstallation1::case005"
+    },
+    {
+      "analysis": "InlandExtended::Installation",
+      "scenario": "Installation: no automatic small shape scale",
+      "steps": 1,
+      "nativeCase": "BlueDogRegressionNavigationInstallation1::case006"
+    },
+    {
+      "analysis": "InlandExtended::SoundAppliance",
+      "scenario": "SoundAppliance: small fitted whistle",
+      "steps": 1,
+      "nativeCase": "BlueDogRegressionNavigationSoundAppliance1::case001"
+    },
+    {
+      "analysis": "InlandExtended::SoundAppliance",
+      "scenario": "SoundAppliance: listener too loud",
+      "steps": 1,
+      "nativeCase": "BlueDogRegressionNavigationSoundAppliance1::case002"
+    },
+    {
+      "analysis": "InlandExtended::SoundAppliance",
+      "scenario": "SoundAppliance: 20m stronger whistle needed",
+      "steps": 1,
+      "nativeCase": "BlueDogRegressionNavigationSoundAppliance1::case003"
+    },
+    {
+      "analysis": "InlandExtended::SoundAppliance",
+      "scenario": "SoundAppliance: 200m frequency range",
+      "steps": 1,
+      "nativeCase": "BlueDogRegressionNavigationSoundAppliance1::case004"
+    },
+    {
+      "analysis": "InlandExtended::SoundAppliance",
+      "scenario": "SoundAppliance: spaced whistles simultaneous prohibited",
+      "steps": 1,
+      "nativeCase": "BlueDogRegressionNavigationSoundAppliance1::case005"
+    },
+    {
+      "analysis": "InlandExtended::SoundAppliance",
+      "scenario": "SoundAppliance: weak bell rejected",
+      "steps": 1,
+      "nativeCase": "BlueDogRegressionNavigationSoundAppliance1::case006"
+    },
+    {
+      "analysis": "InlandExtended::ExemptionsAndSpecialCases",
+      "scenario": "ExemptionsAndSpecialCases: new small vessel no grandfathering",
+      "steps": 1,
+      "nativeCase": "BlueDogRegressionNavigationExemptionsAndSpecialCases1::case001"
+    },
+    {
+      "analysis": "InlandExtended::ExemptionsAndSpecialCases",
+      "scenario": "ExemptionsAndSpecialCases: qualifying old small vessel",
+      "steps": 1,
+      "nativeCase": "BlueDogRegressionNavigationExemptionsAndSpecialCases1::case002"
+    },
+    {
+      "analysis": "InlandExtended::ExemptionsAndSpecialCases",
+      "scenario": "ExemptionsAndSpecialCases: old keel alone insufficient",
+      "steps": 1,
+      "nativeCase": "BlueDogRegressionNavigationExemptionsAndSpecialCases1::case003"
+    },
+    {
+      "analysis": "InlandExtended::ExemptionsAndSpecialCases",
+      "scenario": "ExemptionsAndSpecialCases: self claimed certificate rejected",
+      "steps": 1,
+      "nativeCase": "BlueDogRegressionNavigationExemptionsAndSpecialCases1::case004"
+    },
+    {
+      "analysis": "InlandExtended::ExemptionsAndSpecialCases",
+      "scenario": "ExemptionsAndSpecialCases: valid certificate must be aboard",
+      "steps": 1,
+      "nativeCase": "BlueDogRegressionNavigationExemptionsAndSpecialCases1::case005"
+    },
+    {
+      "analysis": "InlandExtended::ExemptionsAndSpecialCases",
+      "scenario": "ExemptionsAndSpecialCases: blue light not for ordinary boat",
+      "steps": 1,
+      "nativeCase": "BlueDogRegressionNavigationExemptionsAndSpecialCases1::case006"
+    },
+    {
+      "analysis": "InlandExtended::ExemptionsAndSpecialCases",
+      "scenario": "ExemptionsAndSpecialCases: public safety no priority",
+      "steps": 1,
+      "nativeCase": "BlueDogRegressionNavigationExemptionsAndSpecialCases1::case007"
+    },
+    {
+      "analysis": "InlandExtended::ExemptionsAndSpecialCases",
+      "scenario": "ExemptionsAndSpecialCases: rope coupling not composite",
+      "steps": 1,
+      "nativeCase": "BlueDogRegressionNavigationExemptionsAndSpecialCases1::case008"
+    },
+    {
+      "analysis": "InlandExtended::ExemptionsAndSpecialCases",
+      "scenario": "ExemptionsAndSpecialCases: mechanical composite",
+      "steps": 1,
+      "nativeCase": "BlueDogRegressionNavigationExemptionsAndSpecialCases1::case009"
+    },
+    {
+      "analysis": "InlandExtended::ExemptionsAndSpecialCases",
+      "scenario": "ExemptionsAndSpecialCases: Columbia not automatically western river",
+      "steps": 1,
+      "nativeCase": "BlueDogRegressionNavigationExemptionsAndSpecialCases1::case010"
+    },
+    {
+      "analysis": "InlandExtended::ExemptionsAndSpecialCases",
+      "scenario": "ExemptionsAndSpecialCases: WIG surface power duties",
+      "steps": 1,
+      "nativeCase": "BlueDogRegressionNavigationExemptionsAndSpecialCases1::case011"
+    },
+    {
+      "analysis": "InlandExtended::CandidateAssessment",
+      "scenario": "Combined consistent assessment",
+      "steps": 1,
+      "nativeCase": "BlueDogRegressionNavigationCandidateAssessment1::case001"
+    },
+    {
+      "analysis": "InlandExtended::CandidateAssessment",
+      "scenario": "Combined rejects factsConsistent",
+      "steps": 1,
+      "nativeCase": "BlueDogRegressionNavigationCandidateAssessment1::case002"
+    },
+    {
+      "analysis": "InlandExtended::CandidateAssessment",
+      "scenario": "Combined rejects generalSupported",
+      "steps": 1,
+      "nativeCase": "BlueDogRegressionNavigationCandidateAssessment1::case003"
+    },
+    {
+      "analysis": "InlandExtended::CandidateAssessment",
+      "scenario": "Combined rejects pairwiseSupported",
+      "steps": 1,
+      "nativeCase": "BlueDogRegressionNavigationCandidateAssessment1::case004"
+    },
+    {
+      "analysis": "InlandExtended::CandidateAssessment",
+      "scenario": "Combined rejects restrictedVisibilitySupported",
+      "steps": 1,
+      "nativeCase": "BlueDogRegressionNavigationCandidateAssessment1::case005"
+    },
+    {
+      "analysis": "InlandExtended::CandidateAssessment",
+      "scenario": "Combined rejects channelSupported",
+      "steps": 1,
+      "nativeCase": "BlueDogRegressionNavigationCandidateAssessment1::case006"
+    },
+    {
+      "analysis": "InlandExtended::CandidateAssessment",
+      "scenario": "Combined rejects tssSupported",
+      "steps": 1,
+      "nativeCase": "BlueDogRegressionNavigationCandidateAssessment1::case007"
+    },
+    {
+      "analysis": "InlandExtended::CandidateAssessment",
+      "scenario": "Combined rejects signalsSupported",
+      "steps": 1,
+      "nativeCase": "BlueDogRegressionNavigationCandidateAssessment1::case008"
+    },
+    {
+      "analysis": "InlandExtended::CandidateAssessment",
+      "scenario": "Combined rejects displaySupported",
+      "steps": 1,
+      "nativeCase": "BlueDogRegressionNavigationCandidateAssessment1::case009"
+    },
+    {
+      "analysis": "InlandExtended::CandidateAssessment",
+      "scenario": "Combined rejects fixturesSupported",
+      "steps": 1,
+      "nativeCase": "BlueDogRegressionNavigationCandidateAssessment1::case010"
+    },
+    {
+      "analysis": "InlandExtended::CandidateAssessment",
+      "scenario": "Combined rejects installationSupported",
+      "steps": 1,
+      "nativeCase": "BlueDogRegressionNavigationCandidateAssessment1::case011"
+    },
+    {
+      "analysis": "InlandExtended::CandidateAssessment",
+      "scenario": "Combined rejects soundSupported",
+      "steps": 1,
+      "nativeCase": "BlueDogRegressionNavigationCandidateAssessment1::case012"
+    },
+    {
+      "analysis": "InlandExtended::CandidateAssessment",
+      "scenario": "Combined rejects specialCasesSupported",
+      "steps": 1,
+      "nativeCase": "BlueDogRegressionNavigationCandidateAssessment1::case013"
+    },
+    {
+      "analysis": "InlandExtended::CandidateAssessment",
+      "scenario": "Combined rejects additionalApplicableClausesReviewed",
+      "steps": 1,
+      "nativeCase": "BlueDogRegressionNavigationCandidateAssessment1::case014"
+    },
+    {
+      "analysis": "InlandExtended::CandidateAssessment",
+      "scenario": "Nonvisual restricted uses19 instead of pair role",
+      "steps": 1,
+      "nativeCase": "BlueDogRegressionNavigationCandidateAssessment1::case015"
+    },
+    {
+      "analysis": "InlandExtended::CandidateAssessment",
+      "scenario": "Nonvisual clear-weather unsupported",
+      "steps": 1,
+      "nativeCase": "BlueDogRegressionNavigationCandidateAssessment1::case016"
+    },
+    {
+      "analysis": "InlandExtended::CandidateAssessment",
+      "scenario": "Combined rejects specialDisplaysSupported",
+      "steps": 1,
+      "nativeCase": "BlueDogRegressionNavigationCandidateAssessment1::case017"
+    },
+    {
+      "analysis": "InlandExtended::CandidateAssessment",
+      "scenario": "Combined rejects passageProtocolSupported",
+      "steps": 1,
+      "nativeCase": "BlueDogRegressionNavigationCandidateAssessment1::case018"
+    },
+    {
+      "analysis": "InlandExtended::CandidateAssessment",
+      "scenario": "Combined rejects distressCatalogSupported",
+      "steps": 1,
+      "nativeCase": "BlueDogRegressionNavigationCandidateAssessment1::case019"
+    },
+    {
+      "analysis": "InlandExtended::SpecialDisplays",
+      "scenario": "Special display baseline",
+      "steps": 1,
+      "nativeCase": "BlueDogRegressionNavigationSpecialDisplays1::case001"
+    },
+    {
+      "analysis": "InlandExtended::SpecialDisplays",
+      "scenario": "Red-over-green conflicts with combined sailing lantern",
+      "steps": 1,
+      "nativeCase": "BlueDogRegressionNavigationSpecialDisplays1::case002"
+    },
+    {
+      "analysis": "InlandExtended::SpecialDisplays",
+      "scenario": "Great Lakes alternative requires location",
+      "steps": 1,
+      "nativeCase": "BlueDogRegressionNavigationSpecialDisplays1::case003"
+    },
+    {
+      "analysis": "InlandExtended::SpecialDisplays",
+      "scenario": "Great Lakes alternate approved context",
+      "steps": 1,
+      "nativeCase": "BlueDogRegressionNavigationSpecialDisplays1::case004"
+    },
+    {
+      "analysis": "InlandExtended::SpecialDisplays",
+      "scenario": "Trawler shooting nets",
+      "steps": 1,
+      "nativeCase": "BlueDogRegressionNavigationSpecialDisplays1::case005"
+    },
+    {
+      "analysis": "InlandExtended::SpecialDisplays",
+      "scenario": "Purse seine optional signal restricted",
+      "steps": 1,
+      "nativeCase": "BlueDogRegressionNavigationSpecialDisplays1::case006"
+    },
+    {
+      "analysis": "InlandExtended::SpecialDisplays",
+      "scenario": "Purse seine hampered signal",
+      "steps": 1,
+      "nativeCase": "BlueDogRegressionNavigationSpecialDisplays1::case007"
+    },
+    {
+      "analysis": "InlandExtended::SpecialDisplays",
+      "scenario": "Tow impossible still needs indication",
+      "steps": 1,
+      "nativeCase": "BlueDogRegressionNavigationSpecialDisplays1::case008"
+    },
+    {
+      "analysis": "InlandExtended::SpecialDisplays",
+      "scenario": "Bridge lowering only necessary",
+      "steps": 1,
+      "nativeCase": "BlueDogRegressionNavigationSpecialDisplays1::case009"
+    },
+    {
+      "analysis": "InlandExtended::PassageProtocol",
+      "scenario": "Unagreed passage needs precaution",
+      "steps": 1,
+      "nativeCase": "BlueDogRegressionNavigationPassageProtocol1::case001"
+    },
+    {
+      "analysis": "InlandExtended::PassageProtocol",
+      "scenario": "Cannot start unagreed passage",
+      "steps": 1,
+      "nativeCase": "BlueDogRegressionNavigationPassageProtocol1::case002"
+    },
+    {
+      "analysis": "InlandExtended::PassageProtocol",
+      "scenario": "Radio agreement retained",
+      "steps": 1,
+      "nativeCase": "BlueDogRegressionNavigationPassageProtocol1::case003"
+    },
+    {
+      "analysis": "InlandExtended::PassageProtocol",
+      "scenario": "Doubt overrides old agreement",
+      "steps": 1,
+      "nativeCase": "BlueDogRegressionNavigationPassageProtocol1::case004"
+    },
+    {
+      "analysis": "InlandExtended::PassageProtocol",
+      "scenario": "Downbound must propose and signal",
+      "steps": 1,
+      "nativeCase": "BlueDogRegressionNavigationPassageProtocol1::case005"
+    },
+    {
+      "analysis": "InlandExtended::PassageProtocol",
+      "scenario": "Upbound must hold",
+      "steps": 1,
+      "nativeCase": "BlueDogRegressionNavigationPassageProtocol1::case006"
+    },
+    {
+      "analysis": "InlandExtended::PassageProtocol",
+      "scenario": "Resolved encounter releases agreement",
+      "steps": 1,
+      "nativeCase": "BlueDogRegressionNavigationPassageProtocol1::case007"
+    },
+    {
+      "analysis": "InlandExtended::PassageProtocol",
+      "scenario": "Restore lowered lights after bridge",
+      "steps": 1,
+      "nativeCase": "BlueDogRegressionNavigationPassageProtocol1::case008"
+    },
+    {
+      "analysis": "InlandExtended::PassageProtocol",
+      "scenario": "Agreement needs transmitted and received evidence",
+      "steps": 1,
+      "nativeCase": "BlueDogRegressionNavigationPassageProtocol1::case009"
+    },
+    {
+      "analysis": "InlandExtended::PassageProtocol",
+      "scenario": "Exchanged agreement accepted",
+      "steps": 1,
+      "nativeCase": "BlueDogRegressionNavigationPassageProtocol1::case010"
+    },
+    {
+      "analysis": "InlandExtended::DistressCatalog",
+      "scenario": "SOS recognized",
+      "steps": 1,
+      "nativeCase": "BlueDogRegressionNavigationDistressCatalog1::case001"
+    },
+    {
+      "analysis": "InlandExtended::DistressCatalog",
+      "scenario": "SOS not recreational signal",
+      "steps": 1,
+      "nativeCase": "BlueDogRegressionNavigationDistressCatalog1::case002"
+    },
+    {
+      "analysis": "InlandExtended::DistressCatalog",
+      "scenario": "SOS for distress",
+      "steps": 1,
+      "nativeCase": "BlueDogRegressionNavigationDistressCatalog1::case003"
+    },
+    {
+      "analysis": "InlandExtended::DistressCatalog",
+      "scenario": "Unknown signal rejected",
+      "steps": 1,
+      "nativeCase": "BlueDogRegressionNavigationDistressCatalog1::case004"
+    },
+    {
+      "analysis": "InlandExtended::DistressCatalog",
+      "scenario": "white distress frequency ceiling",
+      "steps": 1,
+      "nativeCase": "BlueDogRegressionNavigationDistressCatalog1::case005"
+    },
+    {
+      "analysis": "InlandExtended::DistressCatalog",
+      "scenario": "radio equipment required",
+      "steps": 1,
+      "nativeCase": "BlueDogRegressionNavigationDistressCatalog1::case006"
+    },
+    {
+      "analysis": "InlandExtended::DistressCatalog",
+      "scenario": "canvas supplemental only",
+      "steps": 1,
+      "nativeCase": "BlueDogRegressionNavigationDistressCatalog1::case007"
+    }
+  ]
+}

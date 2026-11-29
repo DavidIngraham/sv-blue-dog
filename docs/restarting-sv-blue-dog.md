@@ -56,17 +56,19 @@ The applet lets you explore and save a proposed configuration. It does not run t
 
 ## The boat I intend to build
 
-**IC-01 is my current working candidate.** I intend to refine a boat at this scale into the first physical build. It gives the whole system a concrete starting point while rig, sensors, processors and recovery hardware remain open choices.
+**IC-01 is my working candidate for a boat with independent onboard recovery.** I intend to refine a boat at this scale into the first physical build. The model identifies concrete processor, camera, signaling, storage and recovery assemblies, with engineering estimates for their mass and demand. The rig remains an open comparison, and the selected equipment still needs installation and physical qualification.
 
-| Configuration | Purpose | Dimensions and mass | Battery capacity |
-| --- | --- | --- | --- |
-| Earlier sizing reference | Explore nominal sailing and energy feasibility | 1.2 m overall length, 0.26 m beam, 10.3 kg | 440 Wh |
-| IC-01 | Bring sensing, sailing, energy and independent recovery into one candidate | 1.2 m overall length, 0.42 m beam, 20.1 kg | 1,300 Wh main + 60 Wh recovery |
+NR-01 explores a different allocation: team members with a kayak recover the boat. The challenge requires recovery means but permits either approach. NR-01 removes the recovery-only hardware; it still needs safety functions, flotation, component retention and a credible retrieval plan.
 
-That change in scale tells an important part of the story. The lighter reference has only about 4 Wh of calculated energy headroom. Credible sensing and a separately powered recovery system add electrical demand and equipment mass; supporting them changes the battery, hull and sailing solution together. IC-01 has about 102 Wh of main-pack headroom under its declared passage assumptions. The [candidate results](results.md) explain the calculation and the alternatives still worth investigating.
+| Configuration | Recovery allocation | Retained hull dimensions | Modeled mass | Battery capacity |
+| --- | --- | --- | --- | --- |
+| IC-01 | Independent onboard recovery | 1.2 m length, 0.42 m beam | 25.61 kg | 2,004.48 Wh main + 250.56 Wh recovery |
+| NR-01 | Team retrieval by kayak | Same | 20.62 kg | 2,004.48 Wh main |
 
-Local simulations exercise IC-01 sailing, avoiding encounters and recovering after failures. They give me a candidate to investigate, with the full Gorge voyage and physical boat still ahead. The [current assessment](current-assessment.md#integrated-simulation-evidence) records the outcomes and their limits.
+These masses include the selected equipment estimates. Their common geometry is a starting point, not a completed installation layout or a sailing result at these masses. Sensing and recovery add demand and weight; supporting them changes the battery, hull and sailing solution together. The [candidate results](results.md) distinguish current accounting from configuration-specific sailing evidence and the solar comparison.
 
-The next decisions depend on measurements: which rig works best across both tacks, what the sensing installation actually consumes, how the boat maneuvers, and whether its independent recovery path works after a casualty. I will use component experiments and progressively integrated trials to turn IC-01 into a buildable design. The [current assessment](current-assessment.md) identifies which evidence would change those decisions.
+Local simulations exercise archived IC-01 configurations sailing, avoiding encounters and recovering after failures. They identify useful behaviors and uncertainties, while full-course performance for the selected installation and the physical boat remain ahead. The [current assessment](current-assessment.md#integrated-simulation-evidence) records what those results support.
+
+The next decisions depend on measurements: which rig works best across both tacks, what the sensing installation actually consumes, how the boat maneuvers, and whether the allocated recovery means works after a casualty. I will use component experiments and progressively integrated trials to turn the candidate into a buildable design. The [current assessment](current-assessment.md) identifies which evidence would change those decisions.
 
 **Next:** [Mission, context and architecture](architecture.md) · [Series guide](index.md)

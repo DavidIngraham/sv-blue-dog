@@ -1,0 +1,122 @@
+{
+  "BlueDogRegressionAdditionalCases": {
+    "source": "models/vehicle/verification/regression/additional-cases.sysml",
+    "reason": "Copied predicate truth tables, literal equation results, inventory/status expectations or archived outcome snapshots. Production definitions and immutable evidence remain authoritative."
+  },
+  "BlueDogRegressionBudgetAndNumericalCases": {
+    "source": "models/vehicle/verification/regression/budget-and-numerical-cases.sysml",
+    "reason": "Copied predicate truth tables, literal equation results, inventory/status expectations or archived outcome snapshots. Production definitions and immutable evidence remain authoritative."
+  },
+  "BlueDogRegressionEquipmentAccounting": {
+    "source": "models/vehicle/verification/regression/equipment-accounting.sysml",
+    "reason": "Copied predicate truth tables, literal equation results, inventory/status expectations or archived outcome snapshots. Production definitions and immutable evidence remain authoritative."
+  },
+  "BlueDogRegressionRetainedScreens": {
+    "source": "models/vehicle/verification/regression/retained-screen-cases.sysml",
+    "reason": "Copied predicate truth tables, literal equation results, inventory/status expectations or archived outcome snapshots. Production definitions and immutable evidence remain authoritative."
+  },
+  "BlueDogRegressionRiskAssessments": {
+    "source": "models/vehicle/verification/regression/risk-assessment-cases.sysml",
+    "reason": "Copied predicate truth tables, literal equation results, inventory/status expectations or archived outcome snapshots. Production definitions and immutable evidence remain authoritative."
+  },
+  "BlueDogRegressionCourseExposure": {
+    "source": "models/vehicle/verification/regression/course-and-exposure.sysml",
+    "reason": "Copied predicate truth tables, literal equation results, inventory/status expectations or archived outcome snapshots. Production definitions and immutable evidence remain authoritative."
+  },
+  "BlueDogRegressionEncounterFeasibility": {
+    "source": "models/vehicle/verification/regression/encounter-feasibility-cases.sysml",
+    "reason": "Copied predicate truth tables, literal equation results, inventory/status expectations or archived outcome snapshots. Production definitions and immutable evidence remain authoritative."
+  },
+  "BlueDogRegressionConceptEnergy": {
+    "source": "models/vehicle/verification/regression/concept-energy-cases.sysml",
+    "reason": "Copied predicate truth tables, literal equation results, inventory/status expectations or archived outcome snapshots. Production definitions and immutable evidence remain authoritative."
+  },
+  "BlueDogRegressionRouteReferences": {
+    "source": "models/vehicle/verification/regression/route-reference-cases.sysml",
+    "reason": "Copied predicate truth tables, literal equation results, inventory/status expectations or archived outcome snapshots. Production definitions and immutable evidence remain authoritative."
+  },
+  "BlueDogRegressionSurfacePhysics": {
+    "source": "models/vehicle/verification/regression/surface-physics-cases.sysml",
+    "reason": "Copied predicate truth tables, literal equation results, inventory/status expectations or archived outcome snapshots. Production definitions and immutable evidence remain authoritative."
+  },
+  "BlueDogRegressionWeather": {
+    "source": "models/vehicle/verification/regression/weather-cases.sysml",
+    "reason": "Copied predicate truth tables, literal equation results, inventory/status expectations or archived outcome snapshots. Production definitions and immutable evidence remain authoritative."
+  },
+  "BlueDogRegressionManeuverClassification": {
+    "source": "models/vehicle/verification/regression/maneuver-classification.sysml",
+    "reason": "Copied predicate truth tables, literal equation results, inventory/status expectations or archived outcome snapshots. Production definitions and immutable evidence remain authoritative."
+  },
+  "BlueDogRegressionMissionObservations": {
+    "source": "models/vehicle/verification/regression/mission-observation-cases.sysml",
+    "reason": "Copied predicate truth tables, literal equation results, inventory/status expectations or archived outcome snapshots. Production definitions and immutable evidence remain authoritative."
+  },
+  "BlueDogRegressionFailureReadiness": {
+    "source": "models/vehicle/verification/regression/failure-readiness-cases.sysml",
+    "reason": "Copied predicate truth tables, literal equation results, inventory/status expectations or archived outcome snapshots. Production definitions and immutable evidence remain authoritative."
+  },
+  "BlueDogRegressionAvoidanceFailures": {
+    "source": "models/vehicle/verification/regression/avoidance-failure-cases.sysml",
+    "reason": "Copied predicate truth tables, literal equation results, inventory/status expectations or archived outcome snapshots. Production definitions and immutable evidence remain authoritative."
+  },
+  "BlueDogRegressionEvidenceEligibility": {
+    "source": "models/vehicle/verification/regression/evidence-eligibility.sysml",
+    "reason": "Copied predicate truth tables, literal equation results, inventory/status expectations or archived outcome snapshots. Production definitions and immutable evidence remain authoritative."
+  },
+  "BlueDogRegressionInterfaceCases": {
+    "source": "models/vehicle/verification/regression/interface-cases.sysml",
+    "reason": "Copied predicate truth tables, literal equation results, inventory/status expectations or archived outcome snapshots. Production definitions and immutable evidence remain authoritative."
+  },
+  "BlueDogRegressionConsumerSequenceCases": {
+    "source": "models/vehicle/verification/regression/consumer-sequence-cases.sysml",
+    "reason": "Copied predicate truth tables, literal equation results, inventory/status expectations or archived outcome snapshots. Production definitions and immutable evidence remain authoritative."
+  },
+  "BlueDogRegressionStructuralAcceptance": {
+    "source": "models/vehicle/verification/regression/structural-acceptance.sysml",
+    "reason": "Copied predicate truth tables, literal equation results, inventory/status expectations or archived outcome snapshots. Production definitions and immutable evidence remain authoritative."
+  },
+  "BlueDogRegressionArchiveBaselineRecovery": {
+    "source": "models/vehicle/verification/regression/archive-baseline-recovery.sysml",
+    "reason": "Copied predicate truth tables, literal equation results, inventory/status expectations or archived outcome snapshots. Production definitions and immutable evidence remain authoritative."
+  },
+  "BlueDogRegressionArchiveBaselineReplay": {
+    "source": "models/vehicle/verification/regression/archive-baseline-replay.sysml",
+    "reason": "Copied predicate truth tables, literal equation results, inventory/status expectations or archived outcome snapshots. Production definitions and immutable evidence remain authoritative."
+  },
+  "BlueDogRegressionArchiveBaselineSearch": {
+    "source": "models/vehicle/verification/regression/archive-baseline-search.sysml",
+    "reason": "Copied predicate truth tables, literal equation results, inventory/status expectations or archived outcome snapshots. Production definitions and immutable evidence remain authoritative."
+  },
+  "BlueDogRegressionArchiveBingenRecovery": {
+    "source": "models/vehicle/verification/regression/archive-bingen-recovery.sysml",
+    "reason": "Copied predicate truth tables, literal equation results, inventory/status expectations or archived outcome snapshots. Production definitions and immutable evidence remain authoritative."
+  },
+  "BlueDogRegressionArchiveBingenReplay": {
+    "source": "models/vehicle/verification/regression/archive-bingen-replay.sysml",
+    "reason": "Copied predicate truth tables, literal equation results, inventory/status expectations or archived outcome snapshots. Production definitions and immutable evidence remain authoritative."
+  },
+  "BlueDogRegressionArchiveBingenSearch": {
+    "source": "models/vehicle/verification/regression/archive-bingen-search.sysml",
+    "reason": "Copied predicate truth tables, literal equation results, inventory/status expectations or archived outcome snapshots. Production definitions and immutable evidence remain authoritative."
+  },
+  "BlueDogRegressionArchiveChecks": {
+    "source": "models/vehicle/verification/regression/archive-checks.sysml",
+    "reason": "Copied predicate truth tables, literal equation results, inventory/status expectations or archived outcome snapshots. Production definitions and immutable evidence remain authoritative."
+  },
+  "BlueDogRegressionArchiveContinuation": {
+    "source": "models/vehicle/verification/regression/archive-continuation.sysml",
+    "reason": "Copied predicate truth tables, literal equation results, inventory/status expectations or archived outcome snapshots. Production definitions and immutable evidence remain authoritative."
+  },
+  "BlueDogRegressionArchiveConvergence": {
+    "source": "models/vehicle/verification/regression/archive-convergence.sysml",
+    "reason": "Copied predicate truth tables, literal equation results, inventory/status expectations or archived outcome snapshots. Production definitions and immutable evidence remain authoritative."
+  },
+  "BlueDogRegressionArchiveNavigation": {
+    "source": "models/vehicle/verification/regression/archive-navigation.sysml",
+    "reason": "Copied predicate truth tables, literal equation results, inventory/status expectations or archived outcome snapshots. Production definitions and immutable evidence remain authoritative."
+  },
+  "BlueDogRegressionArchiveSRR": {
+    "source": "models/vehicle/verification/regression/archive-srr.sysml",
+    "reason": "Copied predicate truth tables, literal equation results, inventory/status expectations or archived outcome snapshots. Production definitions and immutable evidence remain authoritative."
+  }
+}

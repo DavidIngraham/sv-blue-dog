@@ -17,7 +17,7 @@ geometry or a substitute for the review.
 
 ```sh
 .tools/uv run python experiments/inland-navigation/run.py
-.tools/uv run pytest -q experiments/inland-navigation/test_navigation.py tests/test_navigation_integration.py
+.tools/uv run pytest -q experiments/inland-navigation/test_navigation.py tests/tooling/evidence/test_navigation_integration.py
 .tools/uv run python -m tools.boat_analysis.mission.navigation_study
 ```
 
@@ -26,15 +26,25 @@ response escalation. [`inland-obligations.sysml`](../../models/libraries/navigat
 traffic separation, restricted visibility, lights/shapes, signals, selected
 annex calculations, special display alternatives, bounded passage agreement,
 distress-signal families, exemption eligibility and combined candidate assessment.
-`run.py` discovers input types through the native API, transports fixtures and
-wires native outputs into the native combined assessment. Navigation equations
-are not implemented in Python. Required inputs have no model defaults.
+The [composition model](../../models/vehicle/verification/regression/navigation/composition.sysml)
+binds assessed observations and native domain results into consistency and combined
+candidate assessments. `run.py` discovers native fixture inputs and invokes the
+shared case runner. Production rule inputs remain required; synthetic fixtures
+provide explicit observations for each model-validation scenario.
 
-`cases.json` and `extended-cases.json` are fully specified synthetic assessed
-facts with independently authored expectations. `results.json` records their
-native outputs and source hashes. These are software regression cases, not
-physical encounters. Additional pytest cases check missing inputs, native
-missing-input rejection and composition across domains.
+The [native regression packages](../../models/vehicle/verification/regression/navigation/)
+contain fully specified synthetic assessed facts and independently authored expectations.
+The 248 original catalog scenarios, including multi-step memory histories, execute
+through the shared native-case runner. The experiment command writes a current JUnit
+receipt under `build/analysis`, identifying individual cases, source fingerprints and
+the pinned runtime. `results.json` retains its historical configuration and source
+hashes; it is not overwritten as current evidence. These are model-validation cases,
+not physical encounters. Python checks native argument transport and missing-input
+rejection. Nine native composition scenarios exercise channel failures, inconsistent
+visibility, discarded collision risk, passage-agreement evidence, lookout failure
+and powered signals while sailing under engine power. Eleven native controller
+cases check response permission and heading-change interpretation. These checks
+do not extend the controller's declared integration scope.
 
 ## What changed in the expanded scope
 
@@ -150,7 +160,7 @@ changed duties, inadequate facts or a newly conflicting segment. Independent
 traffic truth still scores actual contact and clearance; it cannot supply unseen
 observations or veto a command secretly.
 
-The [controller policy](../../models/blue-dog.sysml) declares
+The [controller policy](../../models/vehicle/behavior/mission-policy.sysml) declares
 2-degree/0.05 m/s hold tolerances, a 15-degree substantial-turn hypothesis,
 10-degree bearing uncertainty and a twice-protected-envelope clearance-release
 hypothesis. These are not statutory thresholds or accepted physical criteria.

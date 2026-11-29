@@ -6,8 +6,8 @@ total budget. It is not full acceptance.
 
 ```sh
 uv run python -m tools.testing
-uv run python -m tools.testing tests/test_oosem_audit.py --budget-seconds 60
-uv run python -m tools.testing tests/test_protocol_values.py::test_name --list
+uv run python -m tools.testing tests/tooling/runtime/test_oosem_audit.py --budget-seconds 60
+uv run python -m tools.testing tests/tooling/runtime/test_protocol_values.py::test_name --list
 ```
 
 Use a real node ID from pytest collection in place of `test_name`. Files,
@@ -18,13 +18,17 @@ selection without executing fixtures. Fast-suite membership is explicit in
 | Mode | Scope |
 | --- | --- |
 | `--suite fast` | Listed low-cost modules; excludes live-service and publication checks |
-| `--suite model` | Application inventory without tests using the full-site fixture |
-| `--suite publication` | Tests using that fixture, selected through pytest's actual fixture graph |
+| `--suite model` | `tests/model`: native consistency, identified configurations and model-defined objectives |
+| `--suite tooling` | `tests/tooling`, reusable package tests and the navigation adapter |
+| `--suite publication` | All `tests/tooling/publishing` checks; full-site consumers share one build |
 | `--suite acceptance` | Complete configured application inventory, with isolated native services |
 
-Every invocation has a wall-clock budget: 120 seconds for fast checks and 1,800
-seconds otherwise. `--budget-seconds` overrides it; `--module-timeout` defaults to
-300 seconds. A timeout, interruption or incomplete selection is never reported
+Every invocation has a wall-clock budget declared in `tools/test-suites.json`:
+120 seconds for fast checks, 900 for model, 3,600 for tooling/acceptance, and 1,800
+for publication/focused runs. `--budget-seconds` overrides it. Modules normally
+have 300 seconds; the external implementation benchmarks share a 1,200-second
+module budget based on their observed subprocess cost. `--module-timeout`
+overrides the configured module budget. A timeout, interruption or incomplete selection is never reported
 as passing acceptance. `--keep-going` explicitly opts into collecting further
 failures. Full acceptance remains the CI/release gate; package and installed-wheel
 checks are separate CI stages. Do not automatically run the full inventory after
@@ -36,7 +40,11 @@ its scope, selected tests, completed modules, timing, site-build count and wheth
 the selected tests finished. Cancellation terminates the owned subprocess tree
 and records partial results as interrupted.
 
-The 12 modules that read the published site now share **one fresh build per run**.
+The runner supplies the checkout's pinned `OPENSYSML_BINARY` to child processes,
+including reusable package tests, so compiler discovery does not silently skip
+those tests. Native C compiler selection remains explicit through `CC`.
+
+Modules that read the published site share **one fresh build per run**.
 This is a run-scoped artifact, not a cache of earlier acceptance. Source and
 compiler fingerprints must remain unchanged, and generated output hashes are
 checked before reuse and at completion. A failed or interrupted site build is
@@ -47,7 +55,33 @@ Read-only native ABI tests also share one immutable compiled fixture. The test
 that changes C source gets its own copy and compilation; concurrency, output-copy
 and stale-build checks remain intact. Numerical production caching is unchanged.
 
+## Ownership and current validation status
+
+[The test ownership guide](tests/README.md) separates engineering model execution
+from software checks. Native `Case` metadata selects either the model or tooling
+suite. Native `Fixture` metadata supplies inputs for adapter parity; fixtures have
+no copied engineering verdicts. Historical projections are checked for fidelity
+and provenance, not required to reproduce old outcomes under current equations.
+
+The separation editing pass is complete. David approved the validation phase on
+2026-11-28. Execution records, rather than formatting or authoring receipts,
+establish which checks have passed; see `build/test-results/` for individual runs.
+
 ## Generated output maintenance
+
+On Windows, the pinned native exporter requires a GNU-compatible C compiler;
+MSVC cannot compile its generated C. Set `CC` to the compiler executable and put
+its directory on the process `PATH` before preparation or tests. For the installed
+private toolchain in this workspace:
+
+```powershell
+$env:CC = "$env:USERPROFILE/.cache/bluedog/toolchains/w64devkit-2.10.0/w64devkit/bin/gcc.exe"
+$env:PATH = (Split-Path $env:CC) + ';' + $env:PATH
+```
+
+This changes only the current shell environment. Native-adapter tests run on
+Windows too; a missing or incompatible compiler is an environment failure rather
+than a passing or silently skipped model check.
 
 `build/` is ignored because it contains generated output, not maintained source.
 Put reusable scripts in `tools/`, package tests beside their package, and retained

@@ -1,0 +1,265 @@
+[
+  {
+    "source": "models/vehicle/verification/regression/class-detection.sysml",
+    "targets": [
+      "BlueDogRegressionClassDetection"
+    ],
+    "applied": true
+  },
+  {
+    "source": "models/vehicle/verification/regression/recovery-trade.sysml",
+    "targets": [
+      "BlueDogRegressionRecoveryTrade"
+    ],
+    "applied": true
+  },
+  {
+    "source": "models/vehicle/verification/regression/reliability.sysml",
+    "targets": [
+      "BlueDogRegressionReliability"
+    ],
+    "applied": true
+  },
+  {
+    "source": "models/vehicle/verification/regression/sailing.sysml",
+    "targets": [
+      "BlueDogRegressionSailing"
+    ],
+    "applied": true
+  },
+  {
+    "source": "models/vehicle/verification/regression/safety-disposition-cases.sysml",
+    "targets": [
+      "BlueDogRegressionSafetyDisposition"
+    ],
+    "applied": true
+  },
+  {
+    "source": "models/vehicle/verification/regression/location-traffic-cases.sysml",
+    "targets": [
+      "BlueDogRegressionLocationTraffic"
+    ],
+    "applied": true
+  },
+  {
+    "source": "models/vehicle/verification/regression/energy-accounting-cases.sysml",
+    "targets": [
+      "BlueDogRegressionEnergyAccounting"
+    ],
+    "applied": true
+  },
+  {
+    "source": "models/vehicle/verification/regression/integrated-evidence-cases.sysml",
+    "targets": [
+      "BlueDogRegressionIntegratedEvidence"
+    ],
+    "applied": true
+  },
+  {
+    "source": "models/vehicle/verification/regression/archive-checks.sysml",
+    "targets": [
+      "BlueDogRegressionArchiveChecks"
+    ],
+    "applied": true
+  },
+  {
+    "source": "models/vehicle/verification/regression/navigation/assess-1.sysml",
+    "targets": [
+      "BlueDogRegressionNavigationAssess1"
+    ],
+    "applied": true
+  },
+  {
+    "source": "models/vehicle/verification/regression/navigation/assess-2.sysml",
+    "targets": [
+      "BlueDogRegressionNavigationAssess2"
+    ],
+    "applied": true
+  },
+  {
+    "source": "models/vehicle/verification/regression/navigation/assess-3.sysml",
+    "targets": [
+      "BlueDogRegressionNavigationAssess3"
+    ],
+    "applied": true
+  },
+  {
+    "source": "models/vehicle/verification/regression/navigation/assess-4.sysml",
+    "targets": [
+      "BlueDogRegressionNavigationAssess4"
+    ],
+    "applied": true
+  },
+  {
+    "source": "models/vehicle/verification/regression/navigation/candidate-assessment-1.sysml",
+    "targets": [
+      "BlueDogRegressionNavigationCandidateAssessment1"
+    ],
+    "applied": true
+  },
+  {
+    "source": "models/vehicle/verification/regression/navigation/channels-and-t-s-s-1.sysml",
+    "targets": [
+      "BlueDogRegressionNavigationChannelsAndTSS1"
+    ],
+    "applied": true
+  },
+  {
+    "source": "models/vehicle/verification/regression/navigation/composition.sysml",
+    "targets": [
+      "BlueDogRegressionNavigationComposition"
+    ],
+    "applied": true
+  },
+  {
+    "source": "models/vehicle/verification/regression/navigation/controller-cases.sysml",
+    "targets": [
+      "BlueDogRegressionNavigationController"
+    ],
+    "applied": true
+  },
+  {
+    "source": "models/vehicle/verification/regression/navigation/distress-catalog-1.sysml",
+    "targets": [
+      "BlueDogRegressionNavigationDistressCatalog1"
+    ],
+    "applied": true
+  },
+  {
+    "source": "models/vehicle/verification/regression/navigation/exemptions-and-special-cases-1.sysml",
+    "targets": [
+      "BlueDogRegressionNavigationExemptionsAndSpecialCases1"
+    ],
+    "applied": true
+  },
+  {
+    "source": "models/vehicle/verification/regression/navigation/general-1.sysml",
+    "targets": [
+      "BlueDogRegressionNavigationGeneral1"
+    ],
+    "applied": true
+  },
+  {
+    "source": "models/vehicle/verification/regression/navigation/installation-1.sysml",
+    "targets": [
+      "BlueDogRegressionNavigationInstallation1"
+    ],
+    "applied": true
+  },
+  {
+    "source": "models/vehicle/verification/regression/navigation/light-fixture-1.sysml",
+    "targets": [
+      "BlueDogRegressionNavigationLightFixture1"
+    ],
+    "applied": true
+  },
+  {
+    "source": "models/vehicle/verification/regression/navigation/lights-and-shapes-1.sysml",
+    "targets": [
+      "BlueDogRegressionNavigationLightsAndShapes1"
+    ],
+    "applied": true
+  },
+  {
+    "source": "models/vehicle/verification/regression/navigation/lights-and-shapes-2.sysml",
+    "targets": [
+      "BlueDogRegressionNavigationLightsAndShapes2"
+    ],
+    "applied": true
+  },
+  {
+    "source": "models/vehicle/verification/regression/navigation/passage-protocol-1.sysml",
+    "targets": [
+      "BlueDogRegressionNavigationPassageProtocol1"
+    ],
+    "applied": true
+  },
+  {
+    "source": "models/vehicle/verification/regression/navigation/restricted-visibility-1.sysml",
+    "targets": [
+      "BlueDogRegressionNavigationRestrictedVisibility1"
+    ],
+    "applied": true
+  },
+  {
+    "source": "models/vehicle/verification/regression/navigation/signals-1.sysml",
+    "targets": [
+      "BlueDogRegressionNavigationSignals1"
+    ],
+    "applied": true
+  },
+  {
+    "source": "models/vehicle/verification/regression/navigation/sound-appliance-1.sysml",
+    "targets": [
+      "BlueDogRegressionNavigationSoundAppliance1"
+    ],
+    "applied": true
+  },
+  {
+    "source": "models/vehicle/verification/regression/navigation/special-displays-1.sysml",
+    "targets": [
+      "BlueDogRegressionNavigationSpecialDisplays1"
+    ],
+    "applied": true
+  },
+  {
+    "source": "models/vehicle/verification/regression/mission-observation-cases.sysml",
+    "targets": [
+      "BlueDogRegressionMissionObservations::completion",
+      "BlueDogRegressionMissionObservations::executionStopped",
+      "BlueDogRegressionMissionObservations::horizon",
+      "BlueDogRegressionMissionObservations::intervention",
+      "BlueDogRegressionMissionObservations::motorUse",
+      "BlueDogRegressionMissionObservations::safetyAbort",
+      "BlueDogRegressionMissionObservations::safetyBeforeDisqualification",
+      "BlueDogRegressionMissionObservations::unfinished",
+      "BlueDogRegressionMissionObservations::unprotectedReserve"
+    ],
+    "applied": true
+  },
+  {
+    "source": "models/vehicle/verification/regression/encounter-envelope.sysml",
+    "targets": [
+      "BlueDogRegressionEncounterEnvelope::achievedTurnTime",
+      "BlueDogRegressionEncounterEnvelope::assessmentPhaseOnce",
+      "BlueDogRegressionEncounterEnvelope::deliveryChargedOnce",
+      "BlueDogRegressionEncounterEnvelope::headOn",
+      "BlueDogRegressionEncounterEnvelope::nominal",
+      "BlueDogRegressionEncounterEnvelope::occupiedAtDelivery",
+      "BlueDogRegressionEncounterEnvelope::occupiedAtEntry",
+      "BlueDogRegressionEncounterEnvelope::occupiedBeforeAcquisition",
+      "BlueDogRegressionEncounterEnvelope::overtakingDirection",
+      "BlueDogRegressionEncounterEnvelope::sharedCurrentInvariant",
+      "BlueDogRegressionEncounterEnvelope::stationaryTarget",
+      "BlueDogRegressionEncounterEnvelope::unsupported_avoidanceS",
+      "BlueDogRegressionEncounterEnvelope::unsupported_deliveryS",
+      "BlueDogRegressionEncounterEnvelope::unsupported_motionBoundAvailable",
+      "BlueDogRegressionEncounterEnvelope::unsupported_observationBoundAvailable",
+      "BlueDogRegressionEncounterEnvelope::unsupported_occupiedS",
+      "BlueDogRegressionEncounterEnvelope::unsupported_separationM",
+      "BlueDogRegressionEncounterEnvelope::weedNotTrafficComparison",
+      "BlueDogRegressionEncounterEnvelope::zeroRelativeMotionKeepsClearance"
+    ],
+    "applied": true
+  },
+  {
+    "source": "models/vehicle/verification/regression/weather-observation-cases.sysml",
+    "targets": [
+      "BlueDogRegressionWeatherObservations::east",
+      "BlueDogRegressionWeatherObservations::eastLower",
+      "BlueDogRegressionWeatherObservations::eastUpper",
+      "BlueDogRegressionWeatherObservations::invalidDirection",
+      "BlueDogRegressionWeatherObservations::justBelowLightThreshold",
+      "BlueDogRegressionWeatherObservations::lightUnknownDirection",
+      "BlueDogRegressionWeatherObservations::missingDirection",
+      "BlueDogRegressionWeatherObservations::missingSpeed",
+      "BlueDogRegressionWeatherObservations::north",
+      "BlueDogRegressionWeatherObservations::outsideEast",
+      "BlueDogRegressionWeatherObservations::outsideWest",
+      "BlueDogRegressionWeatherObservations::west",
+      "BlueDogRegressionWeatherObservations::westLower",
+      "BlueDogRegressionWeatherObservations::westUpper"
+    ],
+    "applied": true
+  }
+]

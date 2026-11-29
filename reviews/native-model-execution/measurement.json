@@ -1,0 +1,377 @@
+{
+  "basis": "Working tree after earlier native adapter migration; existing uncommitted changes retained",
+  "runtimeRevision": "df402e904b2d227aef4718b908adcf3630241706",
+  "modelHash": "fe4b92a9790d61efb2df2434f1bcd0dba3edba9231b56c473ee1bfddb26d85e4",
+  "nativeCases": 404,
+  "nativeFamilies": {
+    "AdditionalCases": 25,
+    "Appendages": 5,
+    "BehaviorCases": 40,
+    "BudgetAndNumericalCases": 20,
+    "ClassDetection": 40,
+    "ConsumerSequenceCases": 6,
+    "EncounterEnvelope": 19,
+    "Energy": 18,
+    "EvidenceEligibility": 23,
+    "ExecutableRequirements": 77,
+    "InterfaceCases": 18,
+    "RecoveryTrade": 9,
+    "ReferenceBenchmarks": 2,
+    "Reliability": 20,
+    "SailTrade": 9,
+    "Sailing": 32,
+    "StructuralAcceptance": 41
+  },
+  "pythonLinesRemoved": 1048,
+  "removedPythonModules": [
+    "tests/test_acoustic_equipment.py",
+    "tests/test_appendage_credibility.py",
+    "tests/test_class_specific_detection.py",
+    "tests/test_energy.py",
+    "tests/test_executable_requirements.py",
+    "tests/test_recovery_trade.py",
+    "tests/test_sail_trade.py",
+    "tests/test_sailing_performance.py"
+  ],
+  "changes": [
+    {
+      "path": "models/blue-dog.sysml",
+      "before": 13768,
+      "after": 17667,
+      "sha256": "4f2834563b40338fd22289ca118167ddf061ae3f450adffcb921ed07b9921692"
+    },
+    {
+      "path": "tests/native_diagnostics.py",
+      "before": 33,
+      "after": 60,
+      "sha256": "a6426279fac9084bbe3ee951e50316edab6711e6f7d043ae5ced573b212d61df",
+      "removedTestFunctions": [],
+      "addedTestFunctions": []
+    },
+    {
+      "path": "tests/native_regressions.py",
+      "before": 0,
+      "after": 50,
+      "sha256": "c4b61bcd1a9fbca09bfb444efa04067669ea2714a871b6179c7835e22e44cbe3",
+      "removedTestFunctions": [],
+      "addedTestFunctions": []
+    },
+    {
+      "path": "tests/test_acoustic_equipment.py",
+      "before": 26,
+      "after": 0,
+      "sha256": null,
+      "removedTestFunctions": [
+        "test_catalogue_specs_never_supply_observation_or_recovery_acceptance",
+        "test_recorder_allowance_includes_nominal_phantom_supply_once_and_keeps_partial_budget"
+      ],
+      "addedTestFunctions": []
+    },
+    {
+      "path": "tests/test_analysis_credibility.py",
+      "before": 137,
+      "after": 229,
+      "sha256": "1f5e28a632166df962092525b24a9d4f98174828e07a590144a9b7efe0e0ca4e",
+      "removedTestFunctions": [
+        "test_each_proposed_use_precondition_is_required"
+      ],
+      "addedTestFunctions": []
+    },
+    {
+      "path": "tests/test_appendage_credibility.py",
+      "before": 60,
+      "after": 0,
+      "sha256": null,
+      "removedTestFunctions": [
+        "test_native_geometry_boundaries_and_independent_oracle",
+        "test_rudder_torque_arm_matches_modeled_stock"
+      ],
+      "addedTestFunctions": []
+    },
+    {
+      "path": "tests/test_behavior_contracts.py",
+      "before": 139,
+      "after": 159,
+      "sha256": "2f3fa98cee4d417157b64145ba17dddb9594ec81473c5a96785a0b7079053d86",
+      "removedTestFunctions": [
+        "test_each_recovery_barrier_independently_inhibits_motor",
+        "test_each_sailing_barrier_independently_prevents_actuation",
+        "test_native_expired_context_blocks_otherwise_nominal_sailing",
+        "test_native_observation_action_reuses_the_interface_predicate",
+        "test_recovery_authority_does_not_imply_motor_permission",
+        "test_restart_never_recovers_qualification_without_a_consistent_record"
+      ],
+      "addedTestFunctions": []
+    },
+    {
+      "path": "tests/test_candidate_energy_budget.py",
+      "before": 36,
+      "after": 44,
+      "sha256": "543b16a3dbb116b0ee63c0dbe84c9313aedebaef446c3e71efe9fa87d28211d7",
+      "removedTestFunctions": [],
+      "addedTestFunctions": []
+    },
+    {
+      "path": "tests/test_class_specific_detection.py",
+      "before": 103,
+      "after": 0,
+      "sha256": null,
+      "removedTestFunctions": [
+        "test_consequence_cannot_discount_kinematic_distance",
+        "test_current_class_summary_keeps_historical_numbers_separate",
+        "test_missing_or_inadequate_evidence_cannot_accept",
+        "test_reviewed_criteria_can_precede_response_evidence",
+        "test_sensor_timing_alone_cannot_establish_response_reliability",
+        "test_supplied_consistent_reviews_have_no_hidden_750_floor",
+        "test_unclassified_requires_declared_conservative_plausible_class_review",
+        "test_unreviewed_response_criterion_cannot_publish_reviewed_distance",
+        "test_wind_sports_require_the_same_supported_allocation_inputs"
+      ],
+      "addedTestFunctions": []
+    },
+    {
+      "path": "tests/test_configuration_budgets.py",
+      "before": 260,
+      "after": 194,
+      "sha256": "b0b13f0b264e38b0338506e3ce72000e1967e5b0316ffa88ac7df64d6b2ca166",
+      "removedTestFunctions": [
+        "test_empty_peak_is_not_zero_or_ready_even_with_synthetic_review_flags",
+        "test_missing_installation_identity_cannot_be_reconciled"
+      ],
+      "addedTestFunctions": []
+    },
+    {
+      "path": "tests/test_current_sizing.py",
+      "before": 195,
+      "after": 160,
+      "sha256": "cb14a14ed9aa7dba765b44d6e160fc3c94546e5833880208ebcdb45e12dcda70",
+      "removedTestFunctions": [
+        "test_native_screen_boundaries_do_not_accept_evidence"
+      ],
+      "addedTestFunctions": []
+    },
+    {
+      "path": "tests/test_encounter_envelope.py",
+      "before": 138,
+      "after": 84,
+      "sha256": "6d3d602f2a7561e53773687edeef4aa80a981ddab7950d133e3aaabf07fb657c",
+      "removedTestFunctions": [
+        "test_achieved_turn_time_replaces_fifteen_second_hypothesis",
+        "test_assessment_phase_is_charged_once_after_release",
+        "test_occupied_interval_epoch_and_overlap",
+        "test_original_criteria_and_archived_budget_are_unchanged",
+        "test_relative_motion_geometries_and_common_current",
+        "test_slow_or_stationary_target_preserves_historical_comparison",
+        "test_unknown_or_invalid_bound_cannot_produce_a_finite_pass"
+      ],
+      "addedTestFunctions": []
+    },
+    {
+      "path": "tests/test_energy.py",
+      "before": 219,
+      "after": 0,
+      "sha256": null,
+      "removedTestFunctions": [
+        "test_charge_rate_limit_cannot_hide_behind_available_solar",
+        "test_enabled_zero_resource_still_counts_against_campaign",
+        "test_finite_campaign_can_consume_charge_without_being_repeatable",
+        "test_harvest_window_overlap_is_counted_in_each_day",
+        "test_invalid_input_does_not_pass",
+        "test_invalid_inputs_cannot_be_verified_even_with_evidence_flag",
+        "test_missing_input_does_not_pass",
+        "test_mode_change_and_component_growth_are_rolled_up",
+        "test_no_harvest_exhausts_storage",
+        "test_overnight_failure_despite_recovered_final_energy",
+        "test_peak_supply_is_independent_of_average_energy",
+        "test_rollup_and_synthetic_campaign",
+        "test_surviving_finite_run_does_not_establish_repeatability",
+        "test_verification_requires_evidence_and_numerical_success"
+      ],
+      "addedTestFunctions": []
+    },
+    {
+      "path": "tests/test_executable_requirements.py",
+      "before": 229,
+      "after": 0,
+      "sha256": null,
+      "removedTestFunctions": [
+        "test_capsize_deadlines",
+        "test_challenge_motor_invariant",
+        "test_launch_energy_gate_and_input_validity",
+        "test_launch_energy_valid_start",
+        "test_missing_observations_cannot_pass",
+        "test_navigation_availability_counts_missing_epochs",
+        "test_print_job_boundaries_and_units",
+        "test_print_job_out_of_bounds",
+        "test_recovery_energy_boundary",
+        "test_reset_deadline",
+        "test_sustained_energy_atomic_criteria_boundaries"
+      ],
+      "addedTestFunctions": []
+    },
+    {
+      "path": "tests/test_interface_contracts.py",
+      "before": 95,
+      "after": 96,
+      "sha256": "f88432ff0c6f59333cdfd3ae0f7c99ee0a7509a5e74c70247b38340eab51d555",
+      "removedTestFunctions": [
+        "test_native_command_applicability",
+        "test_native_observation_acceptance"
+      ],
+      "addedTestFunctions": []
+    },
+    {
+      "path": "tests/test_mission_logic.py",
+      "before": 292,
+      "after": 210,
+      "sha256": "6b07d12bba56aa54bef1371fef1db3161b5226d1ffff25d8f646a83eeea9cecd",
+      "removedTestFunctions": [
+        "test_abort_latch_survives_restored_inputs_and_run_reset",
+        "test_inverted_permissions_are_native_and_fail_closed",
+        "test_low_reserve_capsize_and_communications_outage_latch_once",
+        "test_native_capsize_observation_policy",
+        "test_navigation_degradation_requires_confirmed_backup_safety",
+        "test_supervisor_precedence_and_traffic_mode"
+      ],
+      "addedTestFunctions": []
+    },
+    {
+      "path": "tests/test_model_regression_runner.py",
+      "before": 0,
+      "after": 102,
+      "sha256": "32c8640e3f9c6e2a0f3627614f54a93dab4be03147539cb9273f5865e5971816",
+      "removedTestFunctions": [],
+      "addedTestFunctions": [
+        "test_empty_native_inventory_is_rejected",
+        "test_new_nested_cases_are_discovered_and_unsupported_kinds_rejected",
+        "test_production_geometry_mutation_is_detected_by_model_owned_expectation",
+        "test_removed_objective_cannot_be_a_successful_regression",
+        "test_unrelated_failure_cannot_satisfy_expected_missing_input"
+      ]
+    },
+    {
+      "path": "tests/test_model_regressions.py",
+      "before": 0,
+      "after": 65,
+      "sha256": "e83954cc9f82c540c3bb714d6f5debd122f1246d4816628dbc6a872730efa19f",
+      "removedTestFunctions": [],
+      "addedTestFunctions": [
+        "test_model_regression"
+      ]
+    },
+    {
+      "path": "tests/test_named_configuration.py",
+      "before": 167,
+      "after": 104,
+      "sha256": "caa8f7af54a8748e1674ee25097c8d0ec0b1da2bfdeb775dd446248a1c7843ff",
+      "removedTestFunctions": [
+        "test_ic01_recovery_screen_rejects_an_alternate_configuration",
+        "test_native_recovery_cases_distinguish_reserve_and_route_limits",
+        "test_recovery_screen_rejects_negative_exposure"
+      ],
+      "addedTestFunctions": []
+    },
+    {
+      "path": "tests/test_recovery_trade.py",
+      "before": 92,
+      "after": 0,
+      "sha256": null,
+      "removedTestFunctions": [
+        "test_example_outputs_and_unproven_gates",
+        "test_insufficient_reserve_fails_objective",
+        "test_invalid_inputs_are_not_accepted",
+        "test_static_reference_and_diameter_sensitivity"
+      ],
+      "addedTestFunctions": []
+    },
+    {
+      "path": "tests/test_reliability.py",
+      "before": 183,
+      "after": 16,
+      "sha256": "b786054feb662f134ddca301c0a27aea06149ecca226fde999d98bd03798ab1f",
+      "removedTestFunctions": [
+        "test_accepted_but_short_test_is_a_verification_failure",
+        "test_accepted_synthetic_fixture_exercises_pass_path",
+        "test_binding_duration_is_independent_of_provisional_reliability",
+        "test_common_cause_rate_is_included",
+        "test_dfmea_starter_stays_open_and_has_real_links",
+        "test_duration_cannot_pass_an_accepted_profile_beyond_qualified_exposure",
+        "test_failures_invalidate_zero_failure_demonstration",
+        "test_holds_increase_exposure_and_tighten_budget",
+        "test_invalid_profile_cannot_pass",
+        "test_positive_but_inadequate_progress_fails",
+        "test_slow_progress_is_allowed_with_sufficient_qualified_exposure",
+        "test_synthetic_exposure_and_evidence_gate"
+      ],
+      "addedTestFunctions": [
+        "test_rendered_dfmea_trace_links"
+      ]
+    },
+    {
+      "path": "tests/test_sail_trade.py",
+      "before": 56,
+      "after": 0,
+      "sha256": null,
+      "removedTestFunctions": [
+        "test_published_assessments_do_not_reject_unknown_candidates",
+        "test_soft_sail_can_qualify_or_fail_from_actual_gates"
+      ],
+      "addedTestFunctions": []
+    },
+    {
+      "path": "tests/test_sailing_performance.py",
+      "before": 211,
+      "after": 0,
+      "sha256": null,
+      "removedTestFunctions": [
+        "test_coupled_polar_legs_change_cruise_exposure",
+        "test_current_reduces_or_increases_demand_without_being_derated",
+        "test_hull_length_changes_reference_not_predicted_speed",
+        "test_invalid_inputs_or_nonforward_heading_cannot_pass",
+        "test_offshore_probe_is_duration_driven_and_unaccepted",
+        "test_one_evidence_flag_does_not_support_the_claim",
+        "test_progress_allocation_has_no_artificial_half_meter_per_second_floor",
+        "test_shorter_time_budget_and_leeway_raise_upwind_demand",
+        "test_speed_either_side_of_the_inverse_boundary",
+        "test_tacking_gybing_and_current_are_not_conflated",
+        "test_time_allocations_cannot_overbook_the_mission",
+        "test_upstream_polar_demand_and_hull_screen",
+        "test_wind_strength_changes_required_ratio_not_a_predicted_polar"
+      ],
+      "addedTestFunctions": []
+    },
+    {
+      "path": "tests/test_search_discovery.py",
+      "before": 67,
+      "after": 108,
+      "sha256": "c54bdf6b34fceaee8f30c8e79a910e69a2771e779cc9b75bbbbfff6c4758a41e",
+      "removedTestFunctions": [],
+      "addedTestFunctions": [
+        "test_search_feasibility_uses_model_screen_and_default"
+      ]
+    },
+    {
+      "path": "tests/test_structural_acceptance.py",
+      "before": 62,
+      "after": 35,
+      "sha256": "8974706a7aae121dfa492cd9c74d2ead2901c9fbcfc0a4c8bfa1510db4d9d469",
+      "removedTestFunctions": [
+        "test_aged_capacity_is_compared_with_design_credit",
+        "test_design_specific_acceptance",
+        "test_functional_limit_replaces_assumed_screen",
+        "test_lower_material_properties_are_allowed_but_overcredit_is_not"
+      ],
+      "addedTestFunctions": []
+    },
+    {
+      "path": "tests/test_verification_evidence.py",
+      "before": 110,
+      "after": 146,
+      "sha256": "876d83088a0d6eaeaa350977104591191f9fef6000a81b4587d0ed7525f201f5",
+      "removedTestFunctions": [
+        "test_incomplete_or_failed_evidence_cannot_support_affirmative_acceptance"
+      ],
+      "addedTestFunctions": []
+    }
+  ]
+}

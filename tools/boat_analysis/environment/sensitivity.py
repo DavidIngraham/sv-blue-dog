@@ -19,7 +19,7 @@ def run():
         "energy",
         "combined",
     ]
-    rows = [analysis_values("BlueDog::Analyses::Weather::" + name) for name in names]
+    rows = [analysis_values("BlueDogAnalysisWeather::" + name) for name in names]
     if len(rows) != len(names):
         raise ValueError("Incomplete native weather assessment")
     record = dict(zip(names, rows))
@@ -77,7 +77,12 @@ def run():
     path = ROOT / "docs/figures/weather-performance-sensitivity.svg"
     fig.savefig(path, metadata={"Date": None})
     path.write_text(
-        "\n".join(line.rstrip() for line in path.read_text().splitlines()) + "\n"
+        "\n".join(
+            line.rstrip() for line in path.read_text(encoding="utf-8").splitlines()
+        )
+        + "\n",
+        encoding="utf-8",
+        newline="\n",
     )
     plt.close(fig)
 

@@ -15,6 +15,7 @@ from pathlib import Path
 import numpy as np
 from scipy.optimize import minimize
 from .search import Problem
+from .installation import require_installation
 from ..evidence.records import source_hashes, input_path, digest
 from ..model.runtime import ROOT
 
@@ -39,15 +40,18 @@ def nondominated(rows, objectives):
     ]
 
 
-def solve(caps, seeds, budget=60, problem_factory=Problem):
+def solve(caps, seeds, budget=60, problem_factory=Problem, *, allocation_study=False):
     """Solve candidate designs under overall-length caps and return a Pareto frontier.
 
     Reuse seeds between caps without introducing a preference score. Results compare
     coarse mass and conditional passage time, not qualified mission performance."""
+    require_installation(allocation_study=allocation_study)
     rows = []
     warm_seed = None
     for cap in sorted(set(caps), reverse=True):
         problem = problem_factory(overall_length_limit_m=cap)
+        problem.allocation_study = allocation_study
+        problem.admit_search()
         starting_points = seeds or [
             warm_seed if warm_seed is not None else problem.initial()
         ]
@@ -117,6 +121,9 @@ def solve(caps, seeds, budget=60, problem_factory=Problem):
                             seed=seed_index,
                             objective=objective,
                             feasible=False,
+                            installationAssessment=problem.installation_assessment(
+                                False
+                            ),
                             solverConverged=bool(result.success),
                             message=str(result.message),
                             invalidGeometry=evaluated["invalidGeometry"],
@@ -130,6 +137,9 @@ def solve(caps, seeds, budget=60, problem_factory=Problem):
                         seed=seed_index,
                         objective=objective,
                         feasible=problem.feasible(chosen),
+                        installationAssessment=problem.installation_assessment(
+                            problem.feasible(chosen)
+                        ),
                         solverConverged=bool(result.success),
                         message=str(result.message),
                         iterations=int(result.nit),
@@ -151,12 +161,21 @@ def solve(caps, seeds, budget=60, problem_factory=Problem):
                         **metrics(chosen),
                     )
                 )
+    objectives = ("overallLengthM", "massKg", "conditionalPassageHours")
+    allocation_frontier = nondominated(rows, objectives)
     frontier = nondominated(
-        rows, ("overallLengthM", "massKg", "conditionalPassageHours")
+        [
+            row
+            for row in rows
+            if row["installationAssessment"]["installationScreenPassed"]
+        ],
+        objectives,
     )
     return dict(
         candidates=rows,
         frontier=frontier,
+        allocationFrontier=allocation_frontier,
+        allocationStudy=allocation_study,
         qualified=False,
         scope="Local monohull concept alternatives; conditional steady passage, no calibrated mission probability. Cost and construction effort require BOM/process estimates. Hull length and all other design parameters remain free under the swept overall-length cap.",
     )
@@ -172,6 +191,11 @@ def main():
     )
     parser.add_argument(
         "--output", type=Path, default=ROOT / "build/analysis/design-frontier.json"
+    )
+    parser.add_argument(
+        "--allocation-study",
+        action="store_true",
+        help="Keep conditional alternatives separate from installation-screened alternatives",
     )
     args = parser.parse_args()
     if args.budget < 1:
@@ -195,7 +219,9 @@ def main():
     revision = subprocess.check_output(
         ["git", "rev-parse", "HEAD"], cwd=ROOT, text=True
     ).strip()
-    report = solve(args.caps, seeds, args.budget)
+    report = solve(
+        args.caps, seeds, args.budget, allocation_study=args.allocation_study
+    )
     report["sourceHashes"] = hashes
     report["sourceRevision"] = revision
     report["runtime"] = {
@@ -218,7 +244,7 @@ def main():
     args.output.parent.mkdir(parents=True, exist_ok=True)
     args.output.write_text(json.dumps(report, indent=2) + "\n")
     print(
-        f"{len(report['frontier'])} nondominated feasible alternatives from {len(report['candidates'])} solves; not vessel qualification"
+        f"{len(report['frontier'])} nondominated fixed-equipment-screened alternatives from {len(report['candidates'])} solves; not vessel qualification"
     )
 
 

@@ -7,6 +7,7 @@ import numpy as np
 from scipy.optimize import least_squares, minimize
 
 from .search import Problem
+from .installation import require_installation
 from ..evidence.records import CURRENT, run_record, output_path, source_hashes, validate
 from ..model.runtime import ROOT
 
@@ -170,6 +171,8 @@ def run(
     budget=60,
     extensions=2,
     seed_run="2026-10-12-appendage-credibility",
+    *,
+    allocation_study=False,
 ):
     """Reduce fixed hull length through bounded feasibility solves and save progress.
 
@@ -178,7 +181,10 @@ def run(
     criteria. The smallest retained point is not proof of a global minimum."""
     if not 0 < minimum_step <= step or budget < 1 or extensions < 0:
         raise ValueError("Invalid continuation settings")
+    require_installation(allocation_study=allocation_study)
     p = Problem()
+    p.allocation_study = allocation_study
+    p.admit_search()
     p.checkpoint_path = ROOT / ".tools/continuation-progress.json"
     seed_directory = ROOT / "evidence/runs" / seed_run
     saved = run_record(seed_directory, "sizing-continuation.json")
@@ -229,6 +235,7 @@ def run(
     def save():
         validate(hashes)
         report.update(
+            installationAssessment=p.installation_assessment(p.feasible(accepted)),
             smallestFeasibleLengthM=length,
             smallestFeasibleZ=accepted.tolist(),
             bestInfeasible=best_infeasible,

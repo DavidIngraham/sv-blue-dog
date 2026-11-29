@@ -11,6 +11,7 @@ import re
 import subprocess
 import tempfile
 from collections import Counter
+from weakref import WeakKeyDictionary
 
 from tools.boat_analysis.model.install import RELEASE, REVISION, binary_path
 
@@ -23,6 +24,7 @@ def model_files():
 
 
 MODELS = model_files()
+_model_snapshots = WeakKeyDictionary()
 
 
 def source_files(models=None):
@@ -39,15 +41,23 @@ def native(*arguments, models=None, commands=None):
     """Run the pinned CLI over explicit sources and return its UTF-8 stdout.
 
     models defaults to the project input set with versioned dependencies. commands
-    optionally supplies REPL input; a failed process raises RuntimeError."""
+    optionally supplies REPL input; a failed process raises RuntimeError. Local
+    source paths are relative to the fixed working directory to keep whole-site
+    model/view batches within Windows command-line length limits."""
+    from .external_tools import tool_environment
+
     files = source_files(models)
+    paths = [
+        path.relative_to(ROOT) if path.is_relative_to(ROOT) else path for path in files
+    ]
     result = subprocess.run(
-        [str(binary_path()), *map(str, files), *map(str, arguments)],
+        [str(binary_path()), *map(str, paths), *map(str, arguments)],
         capture_output=True,
         text=True,
         encoding="utf-8",
         cwd=ROOT,
         input=commands,
+        env={**os.environ, **tool_environment()},
     )
     if result.returncode:
         raise RuntimeError(
@@ -75,9 +85,22 @@ def native_value(text):
 def connection():
     """Let the upstream client own its private service and typed wire protocol."""
     import opensysml
+    from .external_tools import tool_environment
 
-    previous = os.environ.get("OPENSYSML_BINARY")
-    os.environ["OPENSYSML_BINARY"] = str(binary_path("sysml-grpc"))
+    executable = binary_path("sysml-grpc")
+    identity = subprocess.check_output([str(executable), "-version"], text=True)
+    if (
+        f"commit: {REVISION}" not in identity.splitlines()
+        or f"sysml-grpc version {RELEASE}" not in identity.splitlines()
+        or opensysml.__version__ != RELEASE.removeprefix("v")
+    ):
+        raise RuntimeError(
+            f"OpenSysML client/service differs from pin {RELEASE} {REVISION}: "
+            f"client {opensysml.__version__}; {identity}"
+        )
+    environment = {**tool_environment(), "OPENSYSML_BINARY": str(executable)}
+    previous = {key: os.environ.get(key) for key in environment}
+    os.environ.update(environment)
     try:
         client = opensysml.connect(
             version=RELEASE,
@@ -88,10 +111,11 @@ def connection():
             ),
         )
     finally:
-        if previous is None:
-            os.environ.pop("OPENSYSML_BINARY", None)
-        else:
-            os.environ["OPENSYSML_BINARY"] = previous
+        for key, value in previous.items():
+            if value is None:
+                os.environ.pop(key, None)
+            else:
+                os.environ[key] = value
     atexit.register(client.close)
     return client
 
@@ -114,12 +138,27 @@ def source_snapshots(sources):
 
 def parse_model(sources, **kwargs):
     """Parse a source snapshot with explicit, versioned project dependencies."""
-    return connection().parse_sources(source_snapshots(sources), **kwargs)
+    snapshot = source_snapshots(sources)
+    model = connection().parse_sources(snapshot, **kwargs)
+    _model_snapshots[model] = snapshot
+    return model
 
 
 @lru_cache(maxsize=4)
 def _loaded_model(snapshot):
-    return connection().parse_sources(snapshot, strict=True)
+    model = connection().parse_sources(snapshot, strict=True)
+    _model_snapshots[model] = snapshot
+    return model
+
+
+def model_snapshot(model):
+    """Return the immutable native parse inputs captured for this model handle."""
+    try:
+        return _model_snapshots[model]
+    except KeyError as error:
+        raise ValueError(
+            "No source snapshot was recorded for this native model"
+        ) from error
 
 
 def load_model(models=None):
@@ -225,7 +264,13 @@ def analysis_values(name, models=None):
 
 
 def record_analyses(names, output, models=None):
-    """Write a standalone native AnalysisRecords snapshot, without editing inputs."""
+    """Record selected cases into a standalone native AnalysisRecords snapshot.
+
+    Preserve source documents and failed objective verdicts. Refuse skipped or
+    incomplete record batches before replacing output. The companion fingerprints
+    the captured inputs and the service used; recording does not accept evidence.
+    """
+    names = tuple(names)
     output = Path(output).resolve()
     files = source_files(models)
     if output in {Path(path).resolve() for path in files}:
@@ -237,61 +282,43 @@ def record_analyses(names, output, models=None):
         not re.fullmatch(r"[A-Za-z_]\w*(?:::[A-Za-z_]\w*)+", name) for name in names
     ):
         raise ValueError("Use qualified analysis case names")
-    # The native REPL preserves source notation when saving a multi-file session.
-    # API-JSON roundtrips cannot currently preserve all Blue Dog annotations.
+    from opensysml.errors import OpenSysMLError
+
+    # Recording returns changed/new documents, not necessarily a complete model.
+    # Retain every original source and overlay native edits by document identity.
+    input_snapshot = tuple(
+        (str(path), path.read_text(encoding="utf-8")) for path in files
+    )
+    snapshot = dict(input_snapshot)
+    model = connection().parse_sources(input_snapshot, strict=True)
+    source_model_hash = model.hash
+    records = []
+    for name in names:
+        try:
+            recording = model.record_run(name, into="BlueDogRecordedEvidence")
+        except OpenSysMLError as error:
+            raise RuntimeError(
+                f"Native service did not record {name}: {error}"
+            ) from error
+        if recording.skipped or not recording.records or not recording.documents:
+            raise RuntimeError(
+                f"Native service did not record {name}: {recording.reasons}"
+            )
+        records.extend(recording.records)
+        snapshot.update(
+            (document.name, document.content) for document in recording.documents
+        )
+        model = connection().parse_sources(tuple(snapshot.items()), strict=True)
+    if len(records) != len(set(records)):
+        raise RuntimeError("Native service reused an analysis record identity")
     with tempfile.TemporaryDirectory(dir=output.parent) as directory:
         staged = Path(directory) / "evidence.sysml"
-        commands = "".join(
-            f"%record {name} into BlueDogRecordedEvidence\n" for name in names
-        )
-        commands += f"%save {json.dumps(staged.as_posix())}\n"
-        native(models=files, commands=commands)
-        if not staged.is_file():
-            raise RuntimeError("Native session did not save its analysis evidence")
-        model = load_model((staged,))
-
-        # Native %record emits a direct AnalysisRun specialization for each case.
-        # Its nested VerdictRecord parts are evidence, but are not analysis runs.
-        # Use resolved native type facts; a caseName-looking attribute is not a type.
-        def equals(property_name, values):
-            return {
-                "@type": "PrimitiveConstraint",
-                "operator": "=",
-                "property": property_name,
-                "value": values,
-            }
-
-        run_types = model.query(
-            where={
-                "@type": "CompositeConstraint",
-                "operator": "and",
-                "constraint": [
-                    equals("@type", ["PartDefinition"]),
-                    equals("general", ["AnalysisRecords::AnalysisRun"]),
-                ],
-            }
-        )
-        records = model.query(
-            where={
-                "@type": "CompositeConstraint",
-                "operator": "and",
-                "constraint": [
-                    equals("@type", ["PartUsage"]),
-                    equals("owner", ["BlueDogRecordedEvidence"]),
-                    equals(
-                        "type",
-                        [
-                            "AnalysisRecords::AnalysisRun",
-                            *(row.id for row in run_types),
-                        ],
-                    ),
-                ],
-            }
-        )
-        recorded = Counter(model.instantiate(record.id).caseName for record in records)
+        staged.write_text("\n".join(snapshot.values()) + "\n", encoding="utf-8")
+        reloaded = load_model((staged,))
+        recorded = Counter(reloaded.instantiate(record).caseName for record in records)
         if recorded != Counter(names):
             raise RuntimeError(
-                f"Native session did not record the requested cases: {dict(recorded)}"
+                f"Native service did not record the requested cases: {dict(recorded)}"
             )
         staged.replace(output)
     # The native AnalysisRecords snapshot remains authoritative for case results.
@@ -302,14 +329,14 @@ def record_analyses(names, output, models=None):
     ).hexdigest()
     provenance = dict(
         runtimeRevision=REVISION,
-        modelHash=load_model(files).hash,
+        modelHash=source_model_hash,
         recordedModelSha256=hashlib.sha256(output.read_bytes()).hexdigest(),
         cases=list(names),
         sourceHashes={
             str(
                 Path(p).relative_to(ROOT) if Path(p).is_relative_to(ROOT) else Path(p)
-            ): fingerprint(p)
-            for p in files
+            ): hashlib.sha256(text.encode("utf-8")).hexdigest()
+            for p, text in input_snapshot
         },
         driverHashes={
             str(p.relative_to(ROOT)): fingerprint(p)
@@ -320,7 +347,10 @@ def record_analyses(names, output, models=None):
                 ROOT / "uv.lock",
             )
         },
-        executableSha256=hashlib.sha256(binary_path().read_bytes()).hexdigest(),
+        executableCommand="sysml-grpc",
+        executableSha256=hashlib.sha256(
+            binary_path("sysml-grpc").read_bytes()
+        ).hexdigest(),
         interpretation="Native execution record; applicability, validation and acceptance require separate evidence.",
     )
     companion = output.with_suffix(output.suffix + ".provenance.json")

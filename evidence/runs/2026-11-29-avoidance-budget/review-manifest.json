@@ -1,0 +1,67 @@
+{
+  "createdUtc": "2026-11-29T15:48:43.704017+00:00",
+  "runtimeRevision": "df402e904b2d227aef4718b908adcf3630241706",
+  "adoptedModelHash": "b41664b210e6df358f9a243e4c2fedcbbef7d30175041fd061bc41faeac67064",
+  "qualified": false,
+  "scope": "Conditional shared-computer power allocation, fixed-hull battery trials, upright geometry and held-passage energy sensitivity. Source snapshots preserve the dirty working tree used for computation.",
+  "validation": {
+    "adoptedInputsMatchReplay": true,
+    "challengeProfileScreenPass": true,
+    "nativeAccountingPass": true,
+    "strictIC01AppendagePass": false,
+    "fullAcceptanceRun": false,
+    "requiredPreparationCompleted": true,
+    "sourceSnapshotsVerified": true,
+    "documentationLinksPassed": true,
+    "reviewScriptsRuffPassed": true,
+    "renderedArticles": [
+      "results",
+      "energy",
+      "current-assessment",
+      "architecture",
+      "reference/sensing-configurations"
+    ]
+  },
+  "files": {
+    "adoption.json": {
+      "sha256": "c487b1d7fc05c553b2cd30f88a8de0f0dbdadfde9002bc2feae63f65ec26e098",
+      "bytes": 29791
+    },
+    "battery1450.json": {
+      "sha256": "7dc51c2c5f0d7345d909a54554d60d00b8abcddfab9736d81e2258aa26fa4584",
+      "bytes": 208571
+    },
+    "battery1500-domain-failure.json": {
+      "sha256": "b5329e90ad8b067d35701e69fb921c6297b2db2e42baf20ae530acb96aa35080",
+      "bytes": 209297
+    },
+    "before.json": {
+      "sha256": "927f47b1dda53a75628776faa7b69eeb4180ecf422d5222f9fa8e9fd96fbd321",
+      "bytes": 44651
+    },
+    "ic01-adopted.sysml": {
+      "sha256": "616c592ee04ae825aef395c35041e473056ca57ed8cb154caec7e4912672d8ef",
+      "bytes": 5102
+    },
+    "ic01-before.sysml": {
+      "sha256": "47e6fe3c0724065b28d115f1d1f4d7f05f42c01ba34739c3d73d7306b5a7c8d2",
+      "bytes": 4387
+    },
+    "README.md": {
+      "sha256": "8e7ebaae5faeb9a242e42a67636af9fbe8919cb594c10193d20c32562122c816",
+      "bytes": 2331
+    },
+    "trial1450-sources.zip": {
+      "sha256": "03ed7e2cb02d9705616289eb01623dce9c0591a3240b4caed7c6c3795f5395d1",
+      "bytes": 953549
+    },
+    "trial1500-sources.zip": {
+      "sha256": "47a755625a78a9e018799725cf412beb7b351a7da775da1cd80068db09f416ba",
+      "bytes": 690364
+    },
+    "upright.json": {
+      "sha256": "3a3804c02b3279dda4d8d0195725ba253dcaa016e48eebc3fa712e7aa27401c0",
+      "bytes": 35359
+    }
+  }
+}

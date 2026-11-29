@@ -17,7 +17,7 @@ from tools.boat_analysis.model.runtime import ROOT, analysis_values
 
 def course_inputs():
     """Read gate geometry and route-planning allowances from the native model."""
-    return analysis_values("BlueDog::Mission::Course::GateGeometry")
+    return analysis_values("BlueDogMission::Course::GateGeometry")
 
 
 def chart_domains(features, settings, frame=LocalFrame()):

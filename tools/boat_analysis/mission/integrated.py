@@ -62,7 +62,7 @@ def scenarios(record):
         ]
     )
     p = {
-        **analysis_values("BlueDog::Analyses::EncounterFeasibility::Inputs"),
+        **analysis_values("BlueDogAnalysisEncounterFeasibility::Inputs"),
         **record["allocation"],
     }
     inputs = record["inputs"]
@@ -188,7 +188,7 @@ def scenarios(record):
     exposure = record["replay"]["concept"]["passageHours"]
     bank = scalar_calculation(
         load_model(),
-        "BlueDog::Analyses::IntegratedCandidate::RecoveryBankAfterExposure",
+        "BlueDogAnalysisIntegratedCandidate::RecoveryBankAfterExposure",
         arguments=[exposure],
     )
     coverage = []
@@ -229,6 +229,10 @@ def scenarios(record):
     ]
     report = dict(
         identifier=p["identifier"],
+        sensingScenario=p["sensingScenarioId"],
+        sensingCapabilityAccepted=p["sensingCapabilityAccepted"],
+        harvestCondition=p["harvestConditionId"],
+        mainReservePolicy=p["mainReservePolicyId"],
         sizing=record,
         missions=rows,
         casualties=casualties,
@@ -245,7 +249,7 @@ def scenarios(record):
         ),
         physicalQualification=False,
         assumptions=[
-            "Historical 15 October sensing hypothesis, not current class-specific acceptance: allocated 750 m craft/low-target and 40 m weed acquisition by day/night, 1 s latency, 10 percent independent misses, 5 m position error and 8 W additional bus demand are simultaneous hypotheses, not measured equipment performance.",
+            p["sensingScenarioScope"],
             "Separate recovery power, thrust, control and observations survive the injected primary-path fault; common environmental damage remains unqualified.",
             "Primary guidance adds the native 10 m relative-position allowance as a recovery-handoff buffer. Backup routes use delivered tracks and retain the current destination when its predicted route remains clear; otherwise they select an available alternative. Recovery uses point-mass current compensation, not measured finite-turn dynamics.",
             "Recovery approaches, upright/inverted authority and retention are hypotheses; approach arrival is not physical capture. Primary sailing load shuts down on abort.",

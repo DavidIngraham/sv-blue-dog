@@ -15,12 +15,9 @@ from tools.boat_analysis.evidence.records import digest
 
 def prepare():
     """Write model-declared sensitivity inputs and their source provenance."""
-    extra = [
-        ROOT / "models" / n
-        for n in ["blue-dog.sysml", "blue-dog.sysml", "blue-dog.sysml"]
-    ]
+    extra = [ROOT / "models" / n for n in ["analyses/sizing.sysml"]]
     values = analysis_values(
-        "BlueDog::Analyses::Sizing::Uncertainty::Inputs", models=MODELS + tuple(extra)
+        "BlueDogAnalysisSizing::Uncertainty::Inputs", models=MODELS + tuple(extra)
     )
     r = {
         "sourceHashes": source_hashes([__file__]),

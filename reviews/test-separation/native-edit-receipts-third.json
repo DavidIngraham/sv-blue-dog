@@ -1,0 +1,406 @@
+[
+  {
+    "source": "models/vehicle/verification/regression/energy.sysml",
+    "targets": [
+      "BlueDogRegressionEnergy"
+    ],
+    "applied": true
+  },
+  {
+    "source": "models/vehicle/verification/regression/operation-force-cases.sysml",
+    "targets": [
+      "BlueDogRegressionOperationForces"
+    ],
+    "applied": true
+  },
+  {
+    "source": "models/vehicle/verification/regression/operation-reference-cases.sysml",
+    "targets": [
+      "BlueDogRegressionOperationReferences::directMomentIndependentOfLiftCredit",
+      "BlueDogRegressionOperationReferences::invalidWingDuty",
+      "BlueDogRegressionOperationReferences::lockedDriveAndMotionEfficiency",
+      "BlueDogRegressionOperationReferences::mastReferenceConservesYaw"
+    ],
+    "applied": true
+  },
+  {
+    "source": "models/vehicle/verification/regression/measurement-cases.sysml",
+    "targets": [
+      "BlueDogRegressionMeasurements::aboveAllocation",
+      "BlueDogRegressionMeasurements::allocationBoundary",
+      "BlueDogRegressionMeasurements::negativeReplacement",
+      "BlueDogRegressionMeasurements::scopeNotNeededWithoutReplacement",
+      "BlueDogRegressionMeasurements::zeroReplacement"
+    ],
+    "applied": true
+  },
+  {
+    "source": "models/vehicle/verification/regression/maneuver-provider-cases.sysml",
+    "targets": [
+      "BlueDogRegressionManeuverProvider::commandedInsteadOfAchieved",
+      "BlueDogRegressionManeuverProvider::missingAngles",
+      "BlueDogRegressionManeuverProvider::missingSpeeds",
+      "BlueDogRegressionManeuverProvider::referenceObservations",
+      "BlueDogRegressionManeuverProvider::wrongProviderSpeed"
+    ],
+    "applied": true
+  },
+  {
+    "source": "models/vehicle/verification/regression/resistance-reference-cases.sysml",
+    "targets": [
+      "BlueDogRegressionResistanceReferences::densityScaling",
+      "BlueDogRegressionResistanceReferences::froudeInterpolation",
+      "BlueDogRegressionResistanceReferences::geometricSimilarity",
+      "BlueDogRegressionResistanceReferences::speedOutsideEvidenceDomain"
+    ],
+    "applied": true
+  },
+  {
+    "source": "models/vehicle/verification/regression/command-state-cases.sysml",
+    "targets": [
+      "BlueDogRegressionCommandState::achievedCompletion::expected",
+      "BlueDogRegressionCommandState::cancelAfterAchievement::expected",
+      "BlueDogRegressionCommandState::cancelAtDelivery::expected",
+      "BlueDogRegressionCommandState::cancelAtDeliveryPersists::expected",
+      "BlueDogRegressionCommandState::cancelBeforeDeliveryPersists::expected",
+      "BlueDogRegressionCommandState::cancelLegacyClock::expected",
+      "BlueDogRegressionCommandState::cancelPending::expected",
+      "BlueDogRegressionCommandState::cancelTurning::expected",
+      "BlueDogRegressionCommandState::cancelledCannotComplete::expected",
+      "BlueDogRegressionCommandState::dynamicDeliveryKeepsHeading::expected",
+      "BlueDogRegressionCommandState::firstCompletionPersists::expected",
+      "BlueDogRegressionCommandState::interruptedCannotComplete::expected",
+      "BlueDogRegressionCommandState::interruptionSurvivesRestoration::expected",
+      "BlueDogRegressionCommandState::turningBeyondMinimumTime::expected"
+    ],
+    "fixtureIds": [
+      "BlueDogRegressionCommandState::achievedCompletion",
+      "BlueDogRegressionCommandState::cancelAfterAchievement",
+      "BlueDogRegressionCommandState::cancelAtDelivery",
+      "BlueDogRegressionCommandState::cancelAtDeliveryPersists",
+      "BlueDogRegressionCommandState::cancelBeforeDeliveryPersists",
+      "BlueDogRegressionCommandState::cancelLegacyClock",
+      "BlueDogRegressionCommandState::cancelPending",
+      "BlueDogRegressionCommandState::cancelTurning",
+      "BlueDogRegressionCommandState::cancelledCannotComplete",
+      "BlueDogRegressionCommandState::dynamicDeliveryKeepsHeading",
+      "BlueDogRegressionCommandState::firstCompletionPersists",
+      "BlueDogRegressionCommandState::interruptedCannotComplete",
+      "BlueDogRegressionCommandState::interruptionSurvivesRestoration",
+      "BlueDogRegressionCommandState::turningBeyondMinimumTime"
+    ],
+    "applied": true
+  },
+  {
+    "source": "models/vehicle/verification/regression/command-timing-cases.sysml",
+    "targets": [
+      "BlueDogRegressionCommandTiming::awaitDelivery::expected",
+      "BlueDogRegressionCommandTiming::beforeDeliveryTolerance::expected",
+      "BlueDogRegressionCommandTiming::beforeReleaseTolerance::expected",
+      "BlueDogRegressionCommandTiming::deliveryAtDeadline::expected",
+      "BlueDogRegressionCommandTiming::emptyClock::expected",
+      "BlueDogRegressionCommandTiming::insideDeliveryTolerance::expected",
+      "BlueDogRegressionCommandTiming::insideReleaseTolerance::expected",
+      "BlueDogRegressionCommandTiming::maneuverCannotRestart::expected",
+      "BlueDogRegressionCommandTiming::nonturnDelivery::expected",
+      "BlueDogRegressionCommandTiming::releasedAtEnd::expected",
+      "BlueDogRegressionCommandTiming::selectFromRest::expected"
+    ],
+    "fixtureIds": [
+      "BlueDogRegressionCommandTiming::awaitDelivery",
+      "BlueDogRegressionCommandTiming::beforeDeliveryTolerance",
+      "BlueDogRegressionCommandTiming::beforeReleaseTolerance",
+      "BlueDogRegressionCommandTiming::deliveryAtDeadline",
+      "BlueDogRegressionCommandTiming::emptyClock",
+      "BlueDogRegressionCommandTiming::insideDeliveryTolerance",
+      "BlueDogRegressionCommandTiming::insideReleaseTolerance",
+      "BlueDogRegressionCommandTiming::maneuverCannotRestart",
+      "BlueDogRegressionCommandTiming::nonturnDelivery",
+      "BlueDogRegressionCommandTiming::releasedAtEnd",
+      "BlueDogRegressionCommandTiming::selectFromRest"
+    ],
+    "applied": true
+  },
+  {
+    "source": "models/vehicle/verification/regression/maneuver-domains.sysml",
+    "targets": [
+      "BlueDogRegressionManeuverDomains::excessRetention::expected",
+      "BlueDogRegressionManeuverDomains::excessRudder::expected",
+      "BlueDogRegressionManeuverDomains::negativeInterval::expected",
+      "BlueDogRegressionManeuverDomains::negativeRetention::expected",
+      "BlueDogRegressionManeuverDomains::negativeRudder::expected",
+      "BlueDogRegressionManeuverDomains::negativeSpeed::expected",
+      "BlueDogRegressionManeuverDomains::negativeSteerSpeed::expected",
+      "BlueDogRegressionManeuverDomains::negativeTargetSpeed::expected",
+      "BlueDogRegressionManeuverDomains::unknownKind::expected",
+      "BlueDogRegressionManeuverDomains::unorderedAuthority::expected",
+      "BlueDogRegressionManeuverDomains::zeroAcceleration::expected",
+      "BlueDogRegressionManeuverDomains::zeroDeceleration::expected",
+      "BlueDogRegressionManeuverDomains::zeroInterval::expected",
+      "BlueDogRegressionManeuverDomains::zeroYawLimit::expected"
+    ],
+    "fixtureIds": [
+      "BlueDogRegressionManeuverDomains::excessRetention",
+      "BlueDogRegressionManeuverDomains::excessRudder",
+      "BlueDogRegressionManeuverDomains::negativeInterval",
+      "BlueDogRegressionManeuverDomains::negativeRetention",
+      "BlueDogRegressionManeuverDomains::negativeRudder",
+      "BlueDogRegressionManeuverDomains::negativeSpeed",
+      "BlueDogRegressionManeuverDomains::negativeSteerSpeed",
+      "BlueDogRegressionManeuverDomains::negativeTargetSpeed",
+      "BlueDogRegressionManeuverDomains::unknownKind",
+      "BlueDogRegressionManeuverDomains::unorderedAuthority",
+      "BlueDogRegressionManeuverDomains::zeroAcceleration",
+      "BlueDogRegressionManeuverDomains::zeroDeceleration",
+      "BlueDogRegressionManeuverDomains::zeroInterval",
+      "BlueDogRegressionManeuverDomains::zeroYawLimit"
+    ],
+    "applied": true
+  },
+  {
+    "source": "models/vehicle/verification/regression/maneuver-sequences.sysml",
+    "targets": [
+      "BlueDogRegressionManeuverSequences::coarseCompletion::expected",
+      "BlueDogRegressionManeuverSequences::failedRudder::expected",
+      "BlueDogRegressionManeuverSequences::fineCompletion::expected",
+      "BlueDogRegressionManeuverSequences::gybeRetention::expected",
+      "BlueDogRegressionManeuverSequences::lowWaterAuthority::expected",
+      "BlueDogRegressionManeuverSequences::recoveryRetention::expected",
+      "BlueDogRegressionManeuverSequences::stoppedHull::expected",
+      "BlueDogRegressionManeuverSequences::tackRetention::expected",
+      "BlueDogRegressionManeuverSequences::turnRetention::expected",
+      "BlueDogRegressionManeuverSequences::unfinishedTurn::expected"
+    ],
+    "fixtureIds": [
+      "BlueDogRegressionManeuverSequences::coarseCompletion",
+      "BlueDogRegressionManeuverSequences::failedRudder",
+      "BlueDogRegressionManeuverSequences::fineCompletion",
+      "BlueDogRegressionManeuverSequences::gybeRetention",
+      "BlueDogRegressionManeuverSequences::lowWaterAuthority",
+      "BlueDogRegressionManeuverSequences::recoveryRetention",
+      "BlueDogRegressionManeuverSequences::stoppedHull",
+      "BlueDogRegressionManeuverSequences::tackRetention",
+      "BlueDogRegressionManeuverSequences::turnRetention",
+      "BlueDogRegressionManeuverSequences::unfinishedTurn"
+    ],
+    "applied": true
+  },
+  {
+    "source": "models/vehicle/verification/regression/mass-bookkeeping-cases.sysml",
+    "targets": [
+      "BlueDogRegressionMassBookkeeping::ballastIncrement::expected",
+      "BlueDogRegressionMassBookkeeping::batteryIncrement::expected",
+      "BlueDogRegressionMassBookkeeping::legacyReference::expected",
+      "BlueDogRegressionMassBookkeeping::relocateElevatedEquipment::expected",
+      "BlueDogRegressionMassBookkeeping::removeElevatedEquipment::expected",
+      "BlueDogRegressionMassBookkeeping::totalMassAccounting::expected",
+      "BlueDogRegressionMassBookkeeping::wingGlassIncrement::expected",
+      "BlueDogRegressionMassBookkeeping::Inputs::legacyExpected",
+      "BlueDogRegressionMassBookkeeping::ballastIncrement::baseline",
+      "BlueDogRegressionMassBookkeeping::batteryIncrement::baseline",
+      "BlueDogRegressionMassBookkeeping::legacyReference::baseline",
+      "BlueDogRegressionMassBookkeeping::relocateElevatedEquipment::baseline",
+      "BlueDogRegressionMassBookkeeping::removeElevatedEquipment::baseline",
+      "BlueDogRegressionMassBookkeeping::totalMassAccounting::baseline",
+      "BlueDogRegressionMassBookkeeping::wingGlassIncrement::baseline"
+    ],
+    "fixtureIds": [
+      "BlueDogRegressionMassBookkeeping::ballastIncrement",
+      "BlueDogRegressionMassBookkeeping::batteryIncrement",
+      "BlueDogRegressionMassBookkeeping::legacyReference",
+      "BlueDogRegressionMassBookkeeping::relocateElevatedEquipment",
+      "BlueDogRegressionMassBookkeeping::removeElevatedEquipment",
+      "BlueDogRegressionMassBookkeeping::totalMassAccounting",
+      "BlueDogRegressionMassBookkeeping::wingGlassIncrement"
+    ],
+    "applied": true
+  },
+  {
+    "source": "models/vehicle/verification/regression/recovery-integration-fixtures.sysml",
+    "targets": [
+      "BlueDogRegressionRecoveryIntegration::adverseCurrentAtAuthority::expected",
+      "BlueDogRegressionRecoveryIntegration::compensableCurrent::expected",
+      "BlueDogRegressionRecoveryIntegration::crossCurrentAtAuthority::expected"
+    ],
+    "fixtureIds": [
+      "BlueDogRegressionRecoveryIntegration::adverseCurrentAtAuthority",
+      "BlueDogRegressionRecoveryIntegration::compensableCurrent",
+      "BlueDogRegressionRecoveryIntegration::crossCurrentAtAuthority"
+    ],
+    "applied": true
+  },
+  {
+    "source": "models/vehicle/verification/regression/structural-sensitivity-cases.sysml",
+    "targets": [
+      "BlueDogRegressionStructuralSensitivity::MaterialResponse::expected",
+      "BlueDogRegressionStructuralSensitivity::DeckArea::expected",
+      "BlueDogRegressionStructuralSensitivity::FiniteSection::expected"
+    ],
+    "fixtureIds": [
+      "BlueDogRegressionStructuralSensitivity::deckArea",
+      "BlueDogRegressionStructuralSensitivity::finiteSection",
+      "BlueDogRegressionStructuralSensitivity::materialResponse"
+    ],
+    "applied": true
+  },
+  {
+    "source": "models/vehicle/verification/regression/behavior-cases.sysml",
+    "targets": [
+      "BlueDogRegressionBehaviorCases::abortPersistsAfterRestoration",
+      "BlueDogRegressionBehaviorCases::authorityDoesNotBypass_disqualificationStored",
+      "BlueDogRegressionBehaviorCases::authorityDoesNotBypass_qualificationStateKnown",
+      "BlueDogRegressionBehaviorCases::capsizeObservation0",
+      "BlueDogRegressionBehaviorCases::capsizeObservation1",
+      "BlueDogRegressionBehaviorCases::capsizeObservation2",
+      "BlueDogRegressionBehaviorCases::capsizeObservation3",
+      "BlueDogRegressionBehaviorCases::capsizeObservation4",
+      "BlueDogRegressionBehaviorCases::compoundReserveCapsizeLinkLoss",
+      "BlueDogRegressionBehaviorCases::recoveryBarrier_commandApplicable",
+      "BlueDogRegressionBehaviorCases::recoveryBarrier_disqualificationStored::expected",
+      "BlueDogRegressionBehaviorCases::recoveryBarrier_inhibitActive",
+      "BlueDogRegressionBehaviorCases::recoveryBarrier_qualificationStateKnown",
+      "BlueDogRegressionBehaviorCases::recoveryBarrier_qualifying",
+      "BlueDogRegressionBehaviorCases::recoveryBarrier_recoveryAuthorized",
+      "BlueDogRegressionBehaviorCases::recoveryBarrier_recoveryPathAvailable",
+      "BlueDogRegressionBehaviorCases::recoveryBarrier_recoveryRequested",
+      "BlueDogRegressionBehaviorCases::recoveryNominal",
+      "BlueDogRegressionBehaviorCases::restartAndNewAttemptDiffer",
+      "BlueDogRegressionBehaviorCases::restartFallbackPersists",
+      "BlueDogRegressionBehaviorCases::restoreQualification0::expected",
+      "BlueDogRegressionBehaviorCases::restoreQualification1::expected",
+      "BlueDogRegressionBehaviorCases::restoreQualification2::expected",
+      "BlueDogRegressionBehaviorCases::restoreQualification3::expected",
+      "BlueDogRegressionBehaviorCases::restoreQualification4::expected",
+      "BlueDogRegressionBehaviorCases::restoreQualification5::expected",
+      "BlueDogRegressionBehaviorCases::restoreQualification6::expected",
+      "BlueDogRegressionBehaviorCases::restoreQualification7::expected",
+      "BlueDogRegressionBehaviorCases::sailingBarrier_abortLatched",
+      "BlueDogRegressionBehaviorCases::sailingBarrier_capsized",
+      "BlueDogRegressionBehaviorCases::sailingBarrier_commandApplicable",
+      "BlueDogRegressionBehaviorCases::sailingBarrier_navigationUsable",
+      "BlueDogRegressionBehaviorCases::sailingBarrier_permissionApplicable",
+      "BlueDogRegressionBehaviorCases::sailingBarrier_qualificationLost",
+      "BlueDogRegressionBehaviorCases::sailingBarrier_requiredSafetyConfirmed",
+      "BlueDogRegressionBehaviorCases::sailingBarrier_sailingPermitted",
+      "BlueDogRegressionBehaviorCases::sailingBarrier_windUsable",
+      "BlueDogRegressionBehaviorCases::sailingNominal",
+      "BlueDogRegressionBehaviorCases::staleObservationBlocksActuation",
+      "BlueDogRegressionBehaviorCases::supervisorPrecedence"
+    ],
+    "fixtureIds": [
+      "BlueDogRegressionBehaviorCases::recoveryBarrier_disqualificationStored",
+      "BlueDogRegressionBehaviorCases::restoreQualification0",
+      "BlueDogRegressionBehaviorCases::restoreQualification1",
+      "BlueDogRegressionBehaviorCases::restoreQualification2",
+      "BlueDogRegressionBehaviorCases::restoreQualification3",
+      "BlueDogRegressionBehaviorCases::restoreQualification4",
+      "BlueDogRegressionBehaviorCases::restoreQualification5",
+      "BlueDogRegressionBehaviorCases::restoreQualification6",
+      "BlueDogRegressionBehaviorCases::restoreQualification7"
+    ],
+    "applied": true
+  },
+  {
+    "source": "models/vehicle/verification/regression/weather-observation-cases.sysml",
+    "targets": [
+      "BlueDogRegressionWeatherObservations::Inputs::expectedClasses"
+    ],
+    "applied": true
+  },
+  {
+    "source": "models/vehicle/verification/structure-queries.sysml",
+    "targets": [
+      "BlueDogAudit::ImpactExamples::capsizeDerivation::regression",
+      "BlueDogAudit::ImpactExamples::emergencySatisfaction::regression",
+      "BlueDogAudit::ImpactExamples::qualificationSatisfaction::regression",
+      "BlueDogAudit::ImpactExamples::qualificationVerification::regression",
+      "BlueDogAudit::ImpactExamples::recoveryVerification::regression",
+      "BlueDogAudit::ImpactExamples::supervisionAllocation::regression"
+    ],
+    "applied": true
+  },
+  {
+    "source": "models/vehicle/verification/regression/surface-state-cases.sysml",
+    "targets": [
+      "BlueDogRegressionSurfaceState::calm",
+      "BlueDogRegressionSurfaceState::constantDirection::expected",
+      "BlueDogRegressionSurfaceState::emptyActors",
+      "BlueDogRegressionSurfaceState::emptyWeather::expected",
+      "BlueDogRegressionSurfaceState::hiddenComponentsPersist",
+      "BlueDogRegressionSurfaceState::invalidGrowth",
+      "BlueDogRegressionSurfaceState::misalignedActors",
+      "BlueDogRegressionSurfaceState::misalignedWeather",
+      "BlueDogRegressionSurfaceState::reversal::expected",
+      "BlueDogRegressionSurfaceState::unpoweredActor",
+      "BlueDogRegressionSurfaceState::wakeAfterEnd",
+      "BlueDogRegressionSurfaceState::wakeAfterExpiry",
+      "BlueDogRegressionSurfaceState::wakeAtActorCenter",
+      "BlueDogRegressionSurfaceState::wakeAtEnd::expected",
+      "BlueDogRegressionSurfaceState::wakeAtExpiry",
+      "BlueDogRegressionSurfaceState::wakeAtRadius",
+      "BlueDogRegressionSurfaceState::wakeAtStart::expected",
+      "BlueDogRegressionSurfaceState::wakeBeforeExpiry",
+      "BlueDogRegressionSurfaceState::wakeOutsideRadius"
+    ],
+    "fixtureIds": [
+      "BlueDogRegressionSurfaceState::constantDirection",
+      "BlueDogRegressionSurfaceState::emptyWeather",
+      "BlueDogRegressionSurfaceState::reversal",
+      "BlueDogRegressionSurfaceState::wakeAtEnd",
+      "BlueDogRegressionSurfaceState::wakeAtStart"
+    ],
+    "applied": true
+  },
+  {
+    "source": "models/vehicle/verification/regression/maneuver-scheduling.sysml",
+    "targets": [
+      "BlueDogRegressionManeuverScheduling::slowTurnStillOccupied::expected"
+    ],
+    "fixtureIds": [
+      "BlueDogRegressionManeuverScheduling::slowTurnStillOccupied"
+    ],
+    "applied": true
+  },
+  {
+    "source": "models/vehicle/verification/regression/energy-accounting-cases.sysml",
+    "targets": [
+      "BlueDogRegressionEnergyAccounting::aboveChargeCap",
+      "BlueDogRegressionEnergyAccounting::absentIndependentBank",
+      "BlueDogRegressionEnergyAccounting::atChargeCap",
+      "BlueDogRegressionEnergyAccounting::belowChargeCap",
+      "BlueDogRegressionEnergyAccounting::candidateDischarge",
+      "BlueDogRegressionEnergyAccounting::candidateHarvest",
+      "BlueDogRegressionEnergyAccounting::candidateInterval::expected",
+      "BlueDogRegressionEnergyAccounting::conceptualDark",
+      "BlueDogRegressionEnergyAccounting::conceptualHarvest",
+      "BlueDogRegressionEnergyAccounting::conceptualInterval::expected",
+      "BlueDogRegressionEnergyAccounting::harvestInhibited",
+      "BlueDogRegressionEnergyAccounting::independentBankFloor",
+      "BlueDogRegressionEnergyAccounting::independentPowerLoss",
+      "BlueDogRegressionEnergyAccounting::mainCapacityLimit",
+      "BlueDogRegressionEnergyAccounting::mainExhaustionVisible",
+      "BlueDogRegressionEnergyAccounting::mainReserveAbove",
+      "BlueDogRegressionEnergyAccounting::mainReserveEquality",
+      "BlueDogRegressionEnergyAccounting::maneuverExhaustionVisible",
+      "BlueDogRegressionEnergyAccounting::recoveryReserveAbove",
+      "BlueDogRegressionEnergyAccounting::recoveryReserveEquality",
+      "BlueDogRegressionEnergyAccounting::sharedPowerLoss",
+      "BlueDogRegressionEnergyAccounting::standbyWithdrawal",
+      "BlueDogRegressionEnergyAccounting::unplannedDriftDemand",
+      "BlueDogRegressionEnergyAccounting::zeroInterval",
+      "BlueDogRegressionEnergyAccounting::zeroNetBus"
+    ],
+    "fixtureIds": [
+      "BlueDogRegressionEnergyAccounting::candidateInterval",
+      "BlueDogRegressionEnergyAccounting::conceptualInterval"
+    ],
+    "applied": true
+  },
+  {
+    "source": "models/vehicle/verification/regression/sail-trade.sysml",
+    "targets": [
+      "BlueDogRegressionSailTrade"
+    ],
+    "applied": true
+  }
+]

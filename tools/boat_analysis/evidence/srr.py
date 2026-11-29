@@ -39,9 +39,9 @@ def run(budget=10, battery_wh=None, beam_m=None):
         "analyses": {},
     }
     for name in (
-        "BlueDog::Analyses::EnvironmentReview::FetchSensitivity",
-        "BlueDog::Analyses::EncounterReview::Acquisition",
-        "BlueDog::Analyses::RecoveryRisk::Sensitivity",
+        "BlueDogAnalysisEnvironmentReview::FetchSensitivity",
+        "BlueDogAnalysisEncounterReview::Acquisition",
+        "BlueDogAnalysisRecoveryRisk::Sensitivity",
     ):
         report["analyses"][name] = analysis_values(name)
     course, water, groups, gates, route = build()

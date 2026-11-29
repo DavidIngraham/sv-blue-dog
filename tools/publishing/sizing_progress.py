@@ -52,7 +52,12 @@ def render(run, preview=False):
         },
     )
     output.write_text(
-        "\n".join(line.rstrip() for line in output.read_text().splitlines()) + "\n"
+        "\n".join(
+            line.rstrip() for line in output.read_text(encoding="utf-8").splitlines()
+        )
+        + "\n",
+        encoding="utf-8",
+        newline="\n",
     )
     if preview:
         fig.savefig(ROOT / ".tools/finite-passage-sizing.png", dpi=130)

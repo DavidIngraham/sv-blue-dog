@@ -1,0 +1,65 @@
+{
+  "reviewed": "2026-11-29",
+  "status": "Supplier descriptions and dated price bases; no Blue Dog physical acceptance",
+  "benchmarkBasis": "../2026-11-28-compute/sources.json",
+  "sources": [
+    {
+      "id": "camera-hardware",
+      "url": "https://www.raspberrypi.com/documentation/accessories/camera.html",
+      "scope": "Supplier specs: IMX708 4608x2592; standard/wide horizontal FoV 66/102 deg; 4 g bare module. Not installed optical calibration."
+    },
+    {
+      "id": "camera-modes",
+      "url": "https://www.raspberrypi.com/documentation/computers/compute-module.html",
+      "scope": "Published IMX708 mode listing: 4608x2592 14.35 fps, 2304x1296 56.03 fps. Not two-camera sustained pipeline evidence."
+    },
+    {
+      "id": "capture-control",
+      "url": "https://www.raspberrypi.com/documentation/accessories/camera-software.html",
+      "scope": "libcamera/Picamera2 controls, exposure/gain/focus, timing and camera software interfaces. Verify delivered OS/sensor modes."
+    },
+    {
+      "id": "camera-prices",
+      "url": "https://www.raspberrypi.com/news/new-autofocus-camera-modules/",
+      "scope": "Manufacturer price basis: standard USD25, Wide USD35; a published reference, not delivered quote."
+    },
+    {
+      "id": "pi5-price",
+      "url": "https://www.raspberrypi.com/news/price-increases-for-2gb-raspberry-pi-4-and-raspberry-pi-5/",
+      "scope": "2026-10-01 manufacturer notice: Pi5 2GB USD77.50; memory sufficiency unresolved."
+    },
+    {
+      "id": "pi5-interfaces",
+      "url": "https://www.raspberrypi.com/products/raspberry-pi-5/",
+      "scope": "Two interchangeable camera/display connectors; PCIe connection for accelerator. Not four simultaneous CSI camera ports."
+    },
+    {
+      "id": "hailo-hat",
+      "url": "https://www.raspberrypi.com/products/ai-hat/",
+      "scope": "13 TOPS Hailo-8L HAT+ starts at USD70. 0-50C ambient module operating range; installed cooling needs assessment."
+    },
+    {
+      "id": "rubik-interfaces",
+      "url": "https://www.thundercomm.com/rubik-pi-3/en/docs/rubik-pi-3-user-manual/1.1.2/peripherals-and-interfaces/",
+      "scope": "Two camera connectors and 1GbE. OS/runtime and simultaneous camera behavior must be verified."
+    },
+    {
+      "id": "rubik-camera-support",
+      "url": "https://www.thundercomm.com/rubik-pi-3/en/docs/peripheral-compatibility-list/",
+      "scope": "Lists standard Camera Module3 SC0872, explicitly not Wide/NoIR. Standard-camera support is not proof of complete workload throughput."
+    },
+    {
+      "id": "rubik-launch-price",
+      "url": "https://www.thundercomm.com/rubik-pi-3-ces-2025/",
+      "scope": "Manufacturer indexed 2025-01-07 launch announcement: USD179. Live page/store timed out; current purchase price not confirmed."
+    }
+  ],
+  "unmeasured": [
+    "Camera and node power targets",
+    "0.2 s non-sampling latency",
+    "three-frame confirmation/two-miss scenario applicability",
+    "IMU residuals and boat rotation",
+    "marine accuracy, class range and track continuity",
+    "installation mass/cost/thermal and independent recovery"
+  ]
+}

@@ -1,7 +1,7 @@
 package BlueDogWindDocuments {
     private import DocumentQueries::*;
     calc def Configurations :> Query {
-        Project(source = Named(qualifiedName = ("BlueDog::Configurations::WindEquipment::testbed", "BlueDog::Configurations::WindEquipment::challenge")), columns = (
+        Project(source = Named(qualifiedName = ("BlueDogConfigurationWindEquipment::testbed", "BlueDogConfigurationWindEquipment::challenge")), columns = (
             Column(name = "Configuration", path = "name"),
             Column(name = "Sensor", path = "product"),
             Column(name = "Interface", path = "dataInterface"),
@@ -17,15 +17,10 @@ package BlueDogWindDocuments {
 
 package BlueDogDocuments {
     private import DocumentQueries::*;
-    calc def ModelElements :> Query {
-        Descendants(source = Named(qualifiedName = ("GorgeChallenge", "BlueDog::Goals", "BlueDog::Requirements", "BlueDog::Requirements::Structure")))
-    }
-    calc def Requirements :> Query {
-        Project(source = WhereType(source = ModelElements(), type = "RequirementDefinition"),
-            columns = (Column(name = "ID", path = "shortName"), Column(name = "Requirement", path = "name"), Column(name = "Status", path = "workStatus.status"), Column(name = "Statement", path = "documentation")))
-    }
+    calc def ModelElements specializes DocumentQueries::Query { BlueDogAudit::GoverningElements() }
+    calc def Requirements :> DocumentQueries::Query { BlueDogRequirementDocuments::Requirements() }
     calc def DeferredRequirements :> Query {
-        Project(source = WhereMetadata(source = WhereType(source = ModelElements(), type = "RequirementDefinition"), 'metadata' = "BlueDog::Mission::Scope::Applicability"),
+        Project(source = WhereMetadata(source = WhereType(source = ModelElements(), type = "RequirementDefinition"), 'metadata' = "BlueDogMission::Scope::Applicability"),
             columns = (Column(name = "ID", path = "shortName"), Column(name = "Requirement", path = "name")))
     }
     part def FutureMissionRequirements :> Document {
@@ -33,28 +28,10 @@ package BlueDogDocuments {
         part entries : Table { calc rows : DeferredRequirements; }
     }
     // Metadata belongs to authored end features, not resolved connector endpoints.
-    calc def Derivations :> Query {
-        Project(source = WhereType(source = ModelElements(), type = "ConnectionUsage"),
-            columns = (
-            Column(name = "Original", cell = { in row : KerML::Kernel::Connector;
-            WhereMetadata(source = row.ownedEndFeature, 'metadata' = "RequirementDerivation::OriginalRequirementMetadata")->ControlFunctions::collect { in e : KerML::Core::Feature; e.ownedReferenceSubsetting.referencedFeature } }),
-            Column(name = "Derived", cell = { in row : KerML::Kernel::Connector;
-            WhereMetadata(source = row.ownedEndFeature, 'metadata' = "RequirementDerivation::DerivedRequirementMetadata")->ControlFunctions::collect { in e : KerML::Core::Feature; e.ownedReferenceSubsetting.referencedFeature } }),
-            Column(name = "Status", path = "workStatus.status"), Column(name = "Rationale", path = "rationale.text")))
-    }
-    calc def UseCaseLinks :> Query {
-        Project(source = WhereType(source = Descendants(source = Named(qualifiedName = "BlueDog::Mission::UseCases")), type = "UseCaseUsage"),
-            properties = ("name", "documentation"),
-            columns = (Column(name = "Requirement", cell = { in row : SysML::UseCaseUsage;
-            row.objectiveRequirement.ownedSubsetting.subsettedFeature })))
-    }
+    calc def Derivations :> DocumentQueries::Query { BlueDogRequirementDocuments::Derivations() }
+    calc def UseCaseLinks :> DocumentQueries::Query { BlueDogRequirementDocuments::UseCaseLinks() }
 
-    calc def SatisfactionLinks :> Query {
-        Project(source = WhereType(source = Descendants(source = Named(qualifiedName = "BlueDog::Requirements")), type = "RequirementUsage"),
-            properties = ("name"),
-            columns = (Column(name = "Design element", cell = { in row : SysML::RequirementUsage;
-            RelatedElements(source = row, relationshipKind = "satisfaction", direction = "incoming", maxDepth = 1) })))
-    }
+    calc def SatisfactionLinks :> DocumentQueries::Query { BlueDogRequirementDocuments::SatisfactionLinks() }
     part def Traceability :> Document {
         attribute redefines title = "Use-case and architecture traceability";
         part caution : Paragraph { attribute redefines text = "Use-case objectives subset the referenced requirements. Satisfy relationships express candidate engineering assertions, not responsibility allocations or verified compliance; their criteria and evidence remain open."; }
@@ -86,7 +63,7 @@ package BlueDogDocuments {
     }
 
     calc def EnergyLoads :> Query {
-        Project(source = WhereType(source = Descendants(source = Named(qualifiedName = "BlueDog::Configurations::Examples::Energy::sailing"), maxDepth = 1), type = "PartUsage"),
+        Project(source = WhereType(source = Descendants(source = Named(qualifiedName = "BlueDogConfigurationExamples::Energy::sailing"), maxDepth = 1), type = "PartUsage"),
             columns = (Column(name = "Load", path = "label"),
             Column(name = "Active power", path = "activePower"), Column(name = "Idle power", path = "idlePower"),
             Column(name = "Active fraction", path = "activeFraction"), Column(name = "Conversion efficiency", path = "conversionEfficiency"),
@@ -94,7 +71,7 @@ package BlueDogDocuments {
             Column(name = "Average bus power", path = "averagePower"), Column(name = "Peak bus power", path = "peakPower")))
     }
     calc def EnergyTotals :> Query {
-        Project(source = Named(qualifiedName = "BlueDog::Configurations::Examples::Energy::sailing"),
+        Project(source = Named(qualifiedName = "BlueDogConfigurationExamples::Energy::sailing"),
             columns = (Column(name = "Budget", path = "name"), Column(name = "Average demand", path = "averagePower"), Column(name = "Coincident peak", path = "peakPower")))
     }
     part def EnergyBudget :> Document {
@@ -106,37 +83,12 @@ package BlueDogDocuments {
         part totals : Table { calc rows : EnergyTotals; }
     }
 
-    calc def RequirementDefinitions :> Query {
-        WhereType(source = ModelElements(), type = "RequirementDefinition")
-    }
-    calc def Conditions :> Query {
-        WhereText(source = Project(source = RequirementDefinitions(),
-            columns = (Column(name = "ID", path = "shortName"), Column(name = "Requirement", path = "name"),
-            Column(name = "Text", cell = { in row : KerML::Root::Element;
-            row.ownedElement->ControlFunctions::select { in e : KerML::Root::Element; e.declaredName == "conditions" }->ControlFunctions::collect { in c : KerML::Root::Comment; c.body } }))),
-            columns = ("Text"), operator = "!=", value = "")
-    }
-    calc def Notes :> Query {
-        WhereText(source = Project(source = RequirementDefinitions(),
-            columns = (Column(name = "ID", path = "shortName"), Column(name = "Requirement", path = "name"),
-            Column(name = "Text", cell = { in row : KerML::Root::Element;
-            row.ownedElement->ControlFunctions::select { in e : KerML::Root::Element; e.declaredName == "notes" }->ControlFunctions::collect { in c : KerML::Root::Comment; c.body } }))),
-            columns = ("Text"), operator = "!=", value = "")
-    }
-    calc def RationaleRows :> Query {
-        Project(source = WhereMetadata(source = RequirementDefinitions(), 'metadata' = "ModelingMetadata::Rationale"),
-            columns = (Column(name = "ID", path = "shortName"), Column(name = "Requirement", path = "name"), Column(name = "Text", path = "rationale.text")))
-    }
-    calc def IssueRows :> Query {
-        Project(source = WhereMetadata(source = RequirementDefinitions(), 'metadata' = "ModelingMetadata::Issue"),
-            columns = (Column(name = "ID", path = "shortName"), Column(name = "Requirement", path = "name"), Column(name = "Text", path = "issue.text")))
-    }
-    calc def VerificationSpecifications :> Query {
-        Project(source = WhereType(source = Descendants(source = Named(qualifiedName = ("BlueDog::Verification::Requirements", "BlueDog::Analyses::Reliability", "BlueDog::Verification::Challenge"))), type = "VerificationCaseDefinition"),
-            properties = ("shortName", "name", "documentation"),
-            columns = (Column(name = "Verifies", cell = { in row : SysML::VerificationCaseDefinition;
-            RelatedElements(source = row, relationshipKind = "verification", direction = "outgoing", maxDepth = 1) })))
-    }
+    calc def RequirementDefinitions :> DocumentQueries::Query { BlueDogRequirementDocuments::RequirementDefinitions() }
+    calc def Conditions :> DocumentQueries::Query { BlueDogRequirementDocuments::Conditions() }
+    calc def Notes :> DocumentQueries::Query { BlueDogRequirementDocuments::Notes() }
+    calc def RationaleRows :> DocumentQueries::Query { BlueDogRequirementDocuments::RationaleRows() }
+    calc def IssueRows :> DocumentQueries::Query { BlueDogRequirementDocuments::IssueRows() }
+    calc def VerificationSpecifications :> DocumentQueries::Query { BlueDogRequirementDocuments::VerificationSpecifications() }
     part def RequirementContext :> Document {
         attribute redefines title = "Requirement context and verification specifications";
         part intro : Paragraph { attribute redefines text = "Requirement statements are in the register and focused views. Qualification conditions below are normative definitions and test applicability; they are not optional rationale. Notes and rationale explain scope and decisions. Verification specifications describe planned evidence collection and return inconclusive until implemented with accepted evidence. No physical compliance is asserted."; }
@@ -174,21 +126,14 @@ package BlueDogDocuments {
         part process : Paragraph { part link : Link { attribute redefines text = "Design process and model sources"; attribute redefines target = "index.md"; } }
     }
 
-    calc def RefinementDependencies :> Query {
-        WhereMetadata(source = WhereType(source = ModelElements(), type = "Dependency"), 'metadata' = "ModelingMetadata::Refinement")
-    }
+    calc def RefinementDependencies specializes DocumentQueries::Query { BlueDogAudit::GoverningRefinements() }
     calc def RefinementLinks :> Query {
         Project(source = RefinementDependencies(), columns = (
             Column(name = "Refining element", cell = { in row : KerML::Root::Dependency; row.client }),
             Column(name = "Refined element", cell = { in row : KerML::Root::Dependency; row.supplier }),
             Column(name = "Rationale", path = "rationale.text")))
     }
-    calc def DesignBasisLinks :> Query {
-        Project(source = Except(source = WhereType(source = ModelElements(), type = "Dependency"), exclude = RefinementDependencies()), columns = (
-            Column(name = "Dependent requirement", cell = { in row : KerML::Root::Dependency; row.client }),
-            Column(name = "Design basis", cell = { in row : KerML::Root::Dependency; row.supplier }),
-            Column(name = "Rationale", path = "rationale.text")))
-    }
+    calc def DesignBasisLinks specializes DocumentQueries::Query { DocumentQueries::Project(source = BlueDogAudit::GoverningDesignBasis(), columns = (DocumentQueries::Column(name = "Dependent requirement", cell = { in row : KerML::Root::Dependency; row.client }), DocumentQueries::Column(name = "Design basis", cell = { in row : KerML::Root::Dependency; row.supplier }), DocumentQueries::Column(name = "Rationale", path = "rationale.text"))) }
     part def RelationshipRegister :> Document {
         attribute redefines title = "Refinements and design-basis dependencies";
         part meaning : Paragraph { attribute redefines text = "Refinement points from a more precise representation to the element it clarifies. Plain dependency points from a dependent design obligation to its basis; it makes no satisfaction implication. These are model relationships, not completed evidence."; }
@@ -206,7 +151,7 @@ package BlueDogDocuments {
 package BlueDogEvidenceDocuments {
     private import DocumentQueries::*;
     calc def Cases :> Query {
-        Named(qualifiedName = ("BlueDog::Evidence::CurrentSizing::nominal", "BlueDog::Evidence::CurrentSizing::construction", "BlueDog::Evidence::CurrentSizing::aerodynamic", "BlueDog::Evidence::CurrentSizing::hydrodynamic", "BlueDog::Evidence::CurrentSizing::energy", "BlueDog::Evidence::CurrentSizing::combined"))
+        Named(qualifiedName = ("BlueDogEvidenceCurrentSizing::nominal", "BlueDogEvidenceCurrentSizing::construction", "BlueDogEvidenceCurrentSizing::aerodynamic", "BlueDogEvidenceCurrentSizing::hydrodynamic", "BlueDogEvidenceCurrentSizing::energy", "BlueDogEvidenceCurrentSizing::combined"))
     }
     calc def Outcomes :> Query {
         Project(source = Cases(), columns = (
@@ -219,7 +164,7 @@ package BlueDogEvidenceDocuments {
             Column(name = "Evidence accepted", path = "evidenceAccepted")))
     }
     calc def Dimensions :> Query {
-        Project(source = Named(qualifiedName = "BlueDog::Evidence::CurrentSizing::candidate"), columns = (
+        Project(source = Named(qualifiedName = "BlueDogEvidenceCurrentSizing::candidate"), columns = (
             Column(name = "Length (m)", path = "length_m"),
             Column(name = "Beam (m)", path = "beam_m"),
             Column(name = "Wing area (m2)", path = "sail_m2"),
@@ -227,7 +172,7 @@ package BlueDogEvidenceDocuments {
             Column(name = "Battery (Wh)", path = "battery_Wh")))
     }
     calc def Search :> Query {
-        Project(source = Named(qualifiedName = "BlueDog::Evidence::CurrentSizing::searchAssessment"), columns = (
+        Project(source = Named(qualifiedName = "BlueDogEvidenceCurrentSizing::searchAssessment"), columns = (
             Column(name = "Search status", path = "solverStatus"),
             Column(name = "Coarse feasible", path = "coarseFeasible"),
             Column(name = "Mass (kg)", path = "massKg"),
@@ -242,15 +187,15 @@ package BlueDogEvidenceDocuments {
             Column(name = "Mass (kg)", path = "massKg")))
     }
     calc def LimitingScreens :> Query {
-        Project(source = Named(qualifiedName = ("BlueDog::Evidence::CurrentSizing::searchConstraint0", "BlueDog::Evidence::CurrentSizing::searchConstraint1", "BlueDog::Evidence::CurrentSizing::searchConstraint2", "BlueDog::Evidence::CurrentSizing::searchConstraint3", "BlueDog::Evidence::CurrentSizing::searchConstraint4", "BlueDog::Evidence::CurrentSizing::searchConstraint5")), columns = (
+        Project(source = Named(qualifiedName = ("BlueDogEvidenceCurrentSizing::searchConstraint0", "BlueDogEvidenceCurrentSizing::searchConstraint1", "BlueDogEvidenceCurrentSizing::searchConstraint2", "BlueDogEvidenceCurrentSizing::searchConstraint3", "BlueDogEvidenceCurrentSizing::searchConstraint4", "BlueDogEvidenceCurrentSizing::searchConstraint5")), columns = (
             Column(name = "Lowest search screens", path = "label"), Column(name = "Normalized margin", path = "margin")))
     }
     calc def ActiveBounds :> Query {
-        Project(source = Named(qualifiedName = "BlueDog::Evidence::CurrentSizing::searchAssessment"), columns = (
+        Project(source = Named(qualifiedName = "BlueDogEvidenceCurrentSizing::searchAssessment"), columns = (
             Column(name = "Active design brackets (not frozen variables)", path = "activeBounds")))
     }
     calc def Convergence :> Query {
-        Project(source = Named(qualifiedName = ("BlueDog::Evidence::CurrentSizing::convergence0", "BlueDog::Evidence::CurrentSizing::convergence1", "BlueDog::Evidence::CurrentSizing::convergence2", "BlueDog::Evidence::CurrentSizing::convergence3", "BlueDog::Evidence::CurrentSizing::convergence4", "BlueDog::Evidence::CurrentSizing::convergence5")), columns = (
+        Project(source = Named(qualifiedName = ("BlueDogEvidenceCurrentSizing::convergence0", "BlueDogEvidenceCurrentSizing::convergence1", "BlueDogEvidenceCurrentSizing::convergence2", "BlueDogEvidenceCurrentSizing::convergence3", "BlueDogEvidenceCurrentSizing::convergence4", "BlueDogEvidenceCurrentSizing::convergence5")), columns = (
             Column(name = "Numerical increment", path = "label"),
             Column(name = "Max change CL", path = "CLtot"),
             Column(name = "Max change CDi", path = "CDi"),
@@ -263,14 +208,14 @@ package BlueDogEvidenceDocuments {
         part coarse : Table { calc rows : CoarseGrid; }
     }
     calc def CoarseGrid :> Query {
-        Project(source = Named(qualifiedName = ("BlueDog::Evidence::CurrentSizing::coarseGrid0", "BlueDog::Evidence::CurrentSizing::coarseGrid1", "BlueDog::Evidence::CurrentSizing::coarseGrid2")), columns = (
+        Project(source = Named(qualifiedName = ("BlueDogEvidenceCurrentSizing::coarseGrid0", "BlueDogEvidenceCurrentSizing::coarseGrid1", "BlueDogEvidenceCurrentSizing::coarseGrid2")), columns = (
             Column(name = "Coarse grid versus finest case", path = "label"),
             Column(name = "Max change CL", path = "CLtot"),
             Column(name = "Max change CDi", path = "CDi"),
             Column(name = "Max change CMy", path = "CMytot")))
     }
     calc def Ingress :> Query {
-        Project(source = Named(qualifiedName = ("BlueDog::Evidence::CurrentSizing::ingress0", "BlueDog::Evidence::CurrentSizing::ingress1", "BlueDog::Evidence::CurrentSizing::ingress2", "BlueDog::Evidence::CurrentSizing::ingress3", "BlueDog::Evidence::CurrentSizing::ingress4", "BlueDog::Evidence::CurrentSizing::ingress5")), columns = (
+        Project(source = Named(qualifiedName = ("BlueDogEvidenceCurrentSizing::ingress0", "BlueDogEvidenceCurrentSizing::ingress1", "BlueDogEvidenceCurrentSizing::ingress2", "BlueDogEvidenceCurrentSizing::ingress3", "BlueDogEvidenceCurrentSizing::ingress4", "BlueDogEvidenceCurrentSizing::ingress5")), columns = (
             Column(name = "Wing state and water density", path = "label"),
             Column(name = "Min sampled restoring (Nm)", path = "minimumRestoringNm"),
             Column(name = "Missing pitch roots", path = "missingPitchRoots"),
@@ -298,16 +243,16 @@ package BlueDogEvidenceDocuments {
 
 package BlueDogSailTradeDocuments {
     private import DocumentQueries::*;
-    calc def Candidates :> Query { Named(qualifiedName = ("BlueDog::Analyses::SailTrade::tailWing", "BlueDog::Analyses::SailTrade::camberedWing", "BlueDog::Analyses::SailTrade::softSail")) }
+    calc def Candidates :> Query { Named(qualifiedName = ("BlueDogAnalysisSailTrade::tailWing", "BlueDogAnalysisSailTrade::camberedWing", "BlueDogAnalysisSailTrade::softSail")) }
     calc def Concepts :> Query { Project(source = Candidates(), columns = (Column(name = "Candidate", path = "label"), Column(name = "Definition", path = "concept"))) }
     calc def Durability :> Query { Project(source = Candidates(), columns = (Column(name = "Candidate", path = "label"), Column(name = "Durability and reliability", path = "durability"), Column(name = "Energy", path = "energy"))) }
     calc def Recovery :> Query { Project(source = Candidates(), columns = (Column(name = "Candidate", path = "label"), Column(name = "Sailing performance", path = "sailing"), Column(name = "Recovery geometry", path = "recovery"))) }
     calc def Manufacturing :> Query { Project(source = Candidates(), columns = (Column(name = "Candidate", path = "label"), Column(name = "Construction", path = "manufacturing"), Column(name = "Next evidence", path = "nextEvidence"))) }
-    calc def Results :> Query { Project(source = Named(qualifiedName = ("BlueDog::Analyses::SailTrade::tailAssessment", "BlueDog::Analyses::SailTrade::camberAssessment", "BlueDog::Analyses::SailTrade::softAssessment")), columns = (Column(name = "Candidate", path = "candidateName"), Column(name = "Development decision", path = "developmentDecision"), Column(name = "Declared mandatory evidence", path = "requirementVerdict"), Column(name = "Provisional reliability study", path = "reliabilityStudyDisposition"))) }
-    calc def Traces :> Query { Project(source = WhereType(source = Descendants(source = Named(qualifiedName = "BlueDog::Analyses::SailTrade")), type = "Dependency"), columns = (Column(name = "Analysis element", cell = { in row : KerML::Root::Dependency; row.client }), Column(name = "Requirement / architecture", cell = { in row : KerML::Root::Dependency; row.supplier }))) }
+    calc def Results :> Query { Project(source = Named(qualifiedName = ("BlueDogAnalysisSailTrade::tailAssessment", "BlueDogAnalysisSailTrade::camberAssessment", "BlueDogAnalysisSailTrade::softAssessment")), columns = (Column(name = "Candidate", path = "candidateName"), Column(name = "Development decision", path = "developmentDecision"), Column(name = "Declared mandatory evidence", path = "requirementVerdict"), Column(name = "Provisional reliability study", path = "reliabilityStudyDisposition"))) }
+    calc def Traces :> Query { Project(source = WhereType(source = Descendants(source = Named(qualifiedName = "BlueDogAnalysisSailTrade")), type = "Dependency"), columns = (Column(name = "Analysis element", cell = { in row : KerML::Root::Dependency; row.client }), Column(name = "Requirement / architecture", cell = { in row : KerML::Root::Dependency; row.supplier }))) }
     part def Report :> Document {
         attribute redefines title = "Sail architecture trade study";
-        part scope : Paragraph { attribute redefines text = "Equal comparison of three rig concepts for the finite Gorge mission. All candidate evidence remains unknown. Six declared mandatory groups and a separate provisional reliability study organize this comparison; they are not a complete system acceptance argument. No numeric reliability rates or arbitrary weighted scores are assigned. No rig is selected or mission-qualified. Sources and decision rationale are linked in BlueDog::Evidence::Sources and BlueDog::Decisions::Design."; }
+        part scope : Paragraph { attribute redefines text = "Equal comparison of three rig concepts for the finite Gorge mission. All candidate evidence remains unknown. Six declared mandatory groups and a separate provisional reliability study organize this comparison; they are not a complete system acceptance argument. No numeric reliability rates or arbitrary weighted scores are assigned. No rig is selected or mission-qualified. Sources and decision rationale are linked in BlueDogEvidenceSources and BlueDogDecisions::Design."; }
         part decision : Section { attribute redefines title = "Native analysis conclusion"; part rows : Table { calc rows : Results; } }
         part concepts : Section { attribute redefines title = "Candidate definitions"; part rows : Table { calc rows : Concepts; } }
         part durability : Section { attribute redefines title = "Durability and energy"; part rows : Table { calc rows : Durability; } }
@@ -324,7 +269,7 @@ package BlueDogSailTradeDocuments {
 package BlueDogReliabilityDocuments {
     private import DocumentQueries::*;
     calc def Modes :> Query {
-        WhereType(source = Descendants(source = Named(qualifiedName = "BlueDog::Analyses::Safety::DFMEA::starter")),
+        WhereType(source = Descendants(source = Named(qualifiedName = "BlueDogAnalysisSafetyDFMEA::starter")),
             type = "FailureAnalysis::ReviewRow")
     }
     calc def Functions :> Query {
@@ -345,7 +290,7 @@ package BlueDogReliabilityDocuments {
             Column(name = "Action evidence accepted", path = "actionEvidenceAccepted"), Column(name = "Evidence", path = "evidenceReference")))
     }
     calc def Traces :> Query {
-        Project(source = WhereType(source = Descendants(source = Named(qualifiedName = "BlueDog::Analyses::Safety::DFMEA")), type = "Dependency"),
+        Project(source = WhereType(source = Descendants(source = Named(qualifiedName = "BlueDogAnalysisSafetyDFMEA")), type = "Dependency"),
             columns = (Column(name = "From", cell = { in row : KerML::Root::Dependency; row.client }),
             Column(name = "To", cell = { in row : KerML::Root::Dependency; row.supplier })))
     }
@@ -364,7 +309,7 @@ package BlueDogReliabilityDocuments {
 package BlueDogWeatherDocuments {
     private import DocumentQueries::*;
     calc def Cases :> Query {
-        Named(qualifiedName = ("BlueDog::Evidence::WindObservations::KDLS_warm", "BlueDog::Evidence::WindObservations::KDLS_winter", "BlueDog::Evidence::WindObservations::KTTD_warm", "BlueDog::Evidence::WindObservations::KTTD_winter"))
+        Named(qualifiedName = ("BlueDogEvidenceWindObservations::KDLS_warm", "BlueDogEvidenceWindObservations::KDLS_winter", "BlueDogEvidenceWindObservations::KTTD_warm", "BlueDogEvidenceWindObservations::KTTD_winter"))
     }
     calc def Counts :> Query {
         Project(source = Cases(), columns = (
@@ -394,14 +339,14 @@ package BlueDogWeatherDocuments {
 package BlueDogContinuationDocuments {
     private import DocumentQueries::*;
     calc def Stages :> Query {
-        Project(source = Named(qualifiedName = ("BlueDog::Evidence::SizingContinuation::stage0", "BlueDog::Evidence::SizingContinuation::stage1", "BlueDog::Evidence::SizingContinuation::stage2", "BlueDog::Evidence::SizingContinuation::stage3", "BlueDog::Evidence::SizingContinuation::stage4")), columns = (
+        Project(source = Named(qualifiedName = ("BlueDogEvidenceSizingContinuation::stage0", "BlueDogEvidenceSizingContinuation::stage1", "BlueDogEvidenceSizingContinuation::stage2", "BlueDogEvidenceSizingContinuation::stage3", "BlueDogEvidenceSizingContinuation::stage4")), columns = (
             Column(name = "Hull length (m)", path = "lengthM"),
             Column(name = "Coarse feasible", path = "feasible"),
             Column(name = "Max equilibrium residual", path = "maximumResidual"),
             Column(name = "Lowest margin", path = "minimumMargin")))
     }
     calc def Dimensions :> Query {
-        Project(source = Named(qualifiedName = "BlueDog::Evidence::SizingContinuation::candidate"), columns = (
+        Project(source = Named(qualifiedName = "BlueDogEvidenceSizingContinuation::candidate"), columns = (
             Column(name = "Length (m)", path = "length_m"),
             Column(name = "Beam (m)", path = "beam_m"),
             Column(name = "Wing area (m2)", path = "sail_m2"),
@@ -409,7 +354,7 @@ package BlueDogContinuationDocuments {
             Column(name = "Battery (Wh)", path = "battery_Wh")))
     }
     calc def Assessment :> Query {
-        Project(source = Named(qualifiedName = "BlueDog::Evidence::SizingContinuation::assessment"), columns = (
+        Project(source = Named(qualifiedName = "BlueDogEvidenceSizingContinuation::assessment"), columns = (
             Column(name = "Mass (kg)", path = "massKg"),
             Column(name = "Coarse westerly time (h)", path = "westerlyHours"),
             Column(name = "Rudder chord (m)", path = "rudderChordM"),
@@ -428,7 +373,7 @@ package BlueDogContinuationDocuments {
 package BlueDogFinitePassageDocuments {
     private import DocumentQueries::*;
     calc def Stages :> Query {
-        Project(source = Named(qualifiedName = ("BlueDog::Evidence::FinitePassageSizing::stage0", "BlueDog::Evidence::FinitePassageSizing::stage1", "BlueDog::Evidence::FinitePassageSizing::stage2", "BlueDog::Evidence::FinitePassageSizing::stage3")), columns = (
+        Project(source = Named(qualifiedName = ("BlueDogEvidenceFinitePassageSizing::stage0", "BlueDogEvidenceFinitePassageSizing::stage1", "BlueDogEvidenceFinitePassageSizing::stage2", "BlueDogEvidenceFinitePassageSizing::stage3")), columns = (
             Column(name = "Hull length (m)", path = "lengthM"),
             Column(name = "Mass (kg)", path = "massKg"),
             Column(name = "Battery (Wh)", path = "batteryWh"),
@@ -444,7 +389,7 @@ package BlueDogFinitePassageDocuments {
 package BlueDogSRRDocuments {
     private import DocumentQueries::*;
     calc def EnvironmentProposalRows :> Query {
-        Project(source = Named(qualifiedName = ("BlueDog::Analyses::EnvironmentReview::proposed")), columns = (
+        Project(source = Named(qualifiedName = ("BlueDogAnalysisEnvironmentReview::proposed")), columns = (
             Column(name = "Wind upper m/s", path = "operationalWindUpperMps"),
             Column(name = "Gust upper m/s", path = "operationalGustUpperMps"),
             Column(name = "Significant wave height m", path = "operationalWaveHeightM"),
@@ -460,7 +405,7 @@ package BlueDogSRRDocuments {
 package BlueDogRecoverySiteDocuments {
     private import DocumentQueries::*;
     calc def Candidates :> Query {
-        Project(source = Named(qualifiedName = ("BlueDog::Analyses::RecoverySiteReview::bingen", "BlueDog::Analyses::RecoverySiteReview::stevenson", "BlueDog::Analyses::RecoverySiteReview::springCreek", "BlueDog::Analyses::RecoverySiteReview::viento", "BlueDog::Analyses::RecoverySiteReview::homeValley", "BlueDog::Analyses::RecoverySiteReview::drano")), columns = (
+        Project(source = Named(qualifiedName = ("BlueDogAnalysisRecoverySiteReview::bingen", "BlueDogAnalysisRecoverySiteReview::stevenson", "BlueDogAnalysisRecoverySiteReview::springCreek", "BlueDogAnalysisRecoverySiteReview::viento", "BlueDogAnalysisRecoverySiteReview::homeValley", "BlueDogAnalysisRecoverySiteReview::drano")), columns = (
             Column(name = "Candidate", path = "site"),
             Column(name = "Access evidence", path = "evidence"),
             Column(name = "Before routing", path = "outstanding"),
@@ -476,7 +421,7 @@ package BlueDogRecoverySiteDocuments {
 package BlueDogSRRFrontierDocuments {
     private import DocumentQueries::*;
     calc def Alternatives :> Query {
-        Project(source = Named(qualifiedName = ("BlueDog::Evidence::SRRFrontier::point0", "BlueDog::Evidence::SRRFrontier::point1", "BlueDog::Evidence::SRRFrontier::point2", "BlueDog::Evidence::SRRFrontier::point3", "BlueDog::Evidence::SRRFrontier::point4", "BlueDog::Evidence::SRRFrontier::point5")), columns = (
+        Project(source = Named(qualifiedName = ("BlueDogEvidenceSRRFrontier::point0", "BlueDogEvidenceSRRFrontier::point1", "BlueDogEvidenceSRRFrontier::point2", "BlueDogEvidenceSRRFrontier::point3", "BlueDogEvidenceSRRFrontier::point4", "BlueDogEvidenceSRRFrontier::point5")), columns = (
             Column(name = "Length cap (m)", path = "capM"),
             Column(name = "Objective", path = "optimizationObjective"),
             Column(name = "Coarse feasible", path = "feasible"),
@@ -489,7 +434,7 @@ package BlueDogSRRFrontierDocuments {
         part alternatives : Table { calc rows : Alternatives; }
     }
     calc def Replay :> Query {
-        Project(source = Named(qualifiedName = "BlueDog::Evidence::SRRFrontier::retainedSeedReplay"), columns = (
+        Project(source = Named(qualifiedName = "BlueDogEvidenceSRRFrontier::retainedSeedReplay"), columns = (
             Column(name = "Mass (kg)", path = "massKg"),
             Column(name = "Westerly passage (h)", path = "westerlyHours"),
             Column(name = "Voyage energy margin", path = "voyageEnergyMargin"),
@@ -505,7 +450,7 @@ package BlueDogSRRFrontierDocuments {
 package BlueDogSRRReadinessDocuments {
     private import DocumentQueries::*;
     calc def EncounterRows :> Query {
-        Project(source = Named(qualifiedName = "BlueDog::Analyses::EncounterReview::criteria"), columns = (
+        Project(source = Named(qualifiedName = "BlueDogAnalysisEncounterReview::criteria"), columns = (
             Column(name = "Acquisition range m", path = "rangeAllocationM"),
             Column(name = "Acquisition s", path = "acquisitionSeconds"),
             Column(name = "Assessment s", path = "assessmentSeconds"),
@@ -518,7 +463,7 @@ package BlueDogSRRReadinessDocuments {
         part budget : Table { calc rows : EncounterRows; }
     }
     calc def SiteDecisionRows :> Query {
-        Project(source = Named(qualifiedName = "BlueDog::Analyses::RecoverySiteReview::selection"), columns = (
+        Project(source = Named(qualifiedName = "BlueDogAnalysisRecoverySiteReview::selection"), columns = (
             Column(name = "Endpoints", path = "primarySites"),
             Column(name = "Intermediate coverage", path = "intermediateSites"),
             Column(name = "Coverage acceptance", path = "coverageDecision")))
@@ -532,7 +477,7 @@ package BlueDogSRRReadinessDocuments {
 package BlueDogSRRCurrentDocuments {
     private import DocumentQueries::*;
     calc def CandidateRows :> Query {
-        Project(source = Named(qualifiedName = "BlueDog::Evidence::SRRCurrent::candidate"), columns = (
+        Project(source = Named(qualifiedName = "BlueDogEvidenceSRRCurrent::candidate"), columns = (
             Column(name = "Battery Wh", path = "batteryWh"),
             Column(name = "Mass kg", path = "massKg"),
             Column(name = "Passage h", path = "westerlyPassageHours"),
@@ -549,7 +494,7 @@ package BlueDogSRRCurrentDocuments {
 package BlueDogRequirementBasisDocuments {
     private import DocumentQueries::*;
     calc def Decisions :> Query {
-        Project(source = Named(qualifiedName = ("BlueDog::Requirements::Basis::materials", "BlueDog::Requirements::Basis::structuralScreens", "BlueDog::Requirements::Basis::manufactureAndSites", "BlueDog::Requirements::Basis::aging", "BlueDog::Requirements::Basis::retainedAllocations", "BlueDog::Requirements::Basis::recoveryStrategy")), columns = (
+        Project(source = Named(qualifiedName = ("BlueDogRequirementsBasis::materials", "BlueDogRequirementsBasis::structuralScreens", "BlueDogRequirementsBasis::manufactureAndSites", "BlueDogRequirementsBasis::aging", "BlueDogRequirementsBasis::retainedAllocations", "BlueDogRequirementsBasis::recoveryStrategy")), columns = (
             Column(name = "Current design basis", path = "disposition"),
             Column(name = "Evidence needed", path = "evidenceNeeded")))
     }
@@ -557,20 +502,14 @@ package BlueDogRequirementBasisDocuments {
         attribute redefines title = "Requirements and provisional design basis";
         part decisions : Table { calc rows : Decisions; }
     }
-    calc def AllocationClosureRows :> Query {
-        Project(source = WhereType(source = WhereType(source = Descendants(source = Named(qualifiedName = "BlueDog::Requirements::Basis")), type = "MetadataUsage"), type = "BlueDog::Requirements::Basis::AllocationDecision"), columns = (
-            Column(name = "Record", path = "name"), Column(name = "Source", path = "source"),
-            Column(name = "Applicability", path = "applicability"), Column(name = "Value justification", path = "valueJustification"),
-            Column(name = "Margin basis", path = "marginBasis"), Column(name = "Evidence needed", path = "evidenceNeeded"),
-            Column(name = "Owner", path = "owner"), Column(name = "Closure action", path = "closureAction"), Column(name = "Accepted", path = "accepted")))
-    }
+    calc def AllocationClosureRows :> DocumentQueries::Query { BlueDogDecisionQueries::AllocationReviews() }
     calc def ProcessRows :> Query {
-        Project(source = WhereType(source = WhereType(source = Descendants(source = Named(qualifiedName = "BlueDog::Requirements::Basis")), type = "MetadataUsage"), type = "BlueDog::Requirements::Basis::ProcessObligation"), columns = (
+        Project(source = WhereType(source = WhereType(source = Descendants(source = Named(qualifiedName = ("BlueDogRequirementsBasis", "BlueDogOperationalAllocations", "BlueDogEnvironmentalAllocations"))), type = "MetadataUsage"), type = "BlueDogRequirementsBasis::ProcessObligation"), columns = (
             Column(name = "Record", path = "name"), Column(name = "Responsible role", path = "responsibleRole"),
             Column(name = "Output", path = "output"), Column(name = "Acceptance", path = "acceptance")))
     }
     calc def EngineeringDecisionRows :> Query {
-        Project(source = WhereType(source = Descendants(source = Named(qualifiedName = "BlueDog::Decisions::OpenQuestions")), type = "EngineeringDecisions::DecisionRecord"), columns = (
+        Project(source = WhereType(source = Descendants(source = Named(qualifiedName = "BlueDogDecisions::OpenQuestions")), type = "EngineeringDecisions::DecisionRecord"), columns = (
             Column(name = "ID", path = "shortName"), Column(name = "Question", path = "question"),
             Column(name = "Evidence needed", path = "evidenceNeeded"), Column(name = "Owner", path = "owner"), Column(name = "Accepted", path = "accepted")))
     }
@@ -595,7 +534,7 @@ package BlueDogRequirementBasisDocuments {
 package BlueDogRiskDocuments {
     private import DocumentQueries::*;
     calc def PrioritiesRows :> Query {
-        Project(source = Named(qualifiedName = ("BlueDog::Analyses::DevelopmentRisks::traffic", "BlueDog::Analyses::DevelopmentRisks::recovery", "BlueDog::Analyses::DevelopmentRisks::structure", "BlueDog::Analyses::DevelopmentRisks::wing", "BlueDog::Analyses::DevelopmentRisks::energy", "BlueDog::Analyses::DevelopmentRisks::mission")), columns = (
+        Project(source = Named(qualifiedName = ("BlueDogAnalysisDevelopmentRisks::traffic", "BlueDogAnalysisDevelopmentRisks::recovery", "BlueDogAnalysisDevelopmentRisks::structure", "BlueDogAnalysisDevelopmentRisks::wing", "BlueDogAnalysisDevelopmentRisks::energy", "BlueDogAnalysisDevelopmentRisks::mission")), columns = (
             Column(name = "ID", path = "risk.identifier"),
             Column(name = "Risk kind", path = "risk.riskKind"),
             Column(name = "Work priority", path = "risk.priority"),
@@ -608,7 +547,7 @@ package BlueDogRiskDocuments {
         part rows : Table { calc values : PrioritiesRows; }
     }
     calc def AssessmentRows :> Query {
-        Project(source = Named(qualifiedName = ("BlueDog::Analyses::DevelopmentRisks::traffic", "BlueDog::Analyses::DevelopmentRisks::recovery", "BlueDog::Analyses::DevelopmentRisks::structure", "BlueDog::Analyses::DevelopmentRisks::wing", "BlueDog::Analyses::DevelopmentRisks::energy", "BlueDog::Analyses::DevelopmentRisks::mission")), columns = (
+        Project(source = Named(qualifiedName = ("BlueDogAnalysisDevelopmentRisks::traffic", "BlueDogAnalysisDevelopmentRisks::recovery", "BlueDogAnalysisDevelopmentRisks::structure", "BlueDogAnalysisDevelopmentRisks::wing", "BlueDogAnalysisDevelopmentRisks::energy", "BlueDogAnalysisDevelopmentRisks::mission")), columns = (
             Column(name = "ID", path = "risk.identifier"),
             Column(name = "Risk kind", path = "risk.riskKind"),
             Column(name = "Likelihood class", path = "risk.likelihoodClass"),
@@ -622,7 +561,7 @@ package BlueDogRiskDocuments {
         part rows : Table { calc values : AssessmentRows; }
     }
     calc def ActionsRows :> Query {
-        Project(source = Named(qualifiedName = ("BlueDog::Analyses::DevelopmentRisks::traffic", "BlueDog::Analyses::DevelopmentRisks::recovery", "BlueDog::Analyses::DevelopmentRisks::structure", "BlueDog::Analyses::DevelopmentRisks::wing", "BlueDog::Analyses::DevelopmentRisks::energy", "BlueDog::Analyses::DevelopmentRisks::mission")), columns = (
+        Project(source = Named(qualifiedName = ("BlueDogAnalysisDevelopmentRisks::traffic", "BlueDogAnalysisDevelopmentRisks::recovery", "BlueDogAnalysisDevelopmentRisks::structure", "BlueDogAnalysisDevelopmentRisks::wing", "BlueDogAnalysisDevelopmentRisks::energy", "BlueDogAnalysisDevelopmentRisks::mission")), columns = (
             Column(name = "ID", path = "risk.identifier"),
             Column(name = "Risk kind", path = "risk.riskKind"),
             Column(name = "Evidence gap", path = "risk.uncertainty"),
@@ -640,7 +579,7 @@ package BlueDogRiskDocuments {
 package BlueDogRiskPlot {
     private import DocumentQueries::*;
     calc def Rows :> Query {
-        Project(source = WhereMetadata(source = Descendants(source = Named(qualifiedName = "BlueDog::Analyses::DevelopmentRisks")), 'metadata' = "RiskMetadata::Risk"), columns = (
+        Project(source = WhereMetadata(source = Descendants(source = Named(qualifiedName = "BlueDogAnalysisDevelopmentRisks")), 'metadata' = "RiskMetadata::Risk"), columns = (
             Column(name = "ID", path = "risk.identifier"),
             Column(name = "Risk kind", path = "risk.riskKind"),
             Column(name = "Area", path = "name"),
@@ -672,21 +611,21 @@ package BlueDogRiskPlot {
 package BlueDogCandidateEnergyDocuments {
     private import DocumentQueries::*;
     calc def Loads :> Query {
-        Project(source = Named(qualifiedName = ("BlueDog::Analyses::CandidateEnergy::electronics", "BlueDog::Analyses::CandidateEnergy::wind", "BlueDog::Analyses::CandidateEnergy::wing", "BlueDog::Analyses::CandidateEnergy::rudder", "BlueDog::Analyses::CandidateEnergy::totals")), columns = (
+        Project(source = Named(qualifiedName = ("BlueDogAnalysisCandidateEnergy::electronics", "BlueDogAnalysisCandidateEnergy::wind", "BlueDogAnalysisCandidateEnergy::wing", "BlueDogAnalysisCandidateEnergy::rudder", "BlueDogAnalysisCandidateEnergy::totals")), columns = (
             Column(name = "Load", path = "label"), Column(name = "Average bus W", path = "averageBusW"),
             Column(name = "Peak bus W", path = "peakBusW"), Column(name = "Bus Wh", path = "busWh"),
             Column(name = "Battery Wh", path = "batteryWh")))
     }
     calc def Storage :> Query {
-        Project(source = Named(qualifiedName = ("BlueDog::Analyses::CandidateEnergy::nominal", "BlueDog::Analyses::CandidateEnergy::usable", "BlueDog::Analyses::CandidateEnergy::departure")), columns = (
+        Project(source = Named(qualifiedName = ("BlueDogAnalysisCandidateEnergy::nominal", "BlueDogAnalysisCandidateEnergy::usable", "BlueDogAnalysisCandidateEnergy::departure")), columns = (
             Column(name = "Storage", path = "label"), Column(name = "Wh", path = "energyWh"), Column(name = "Basis", path = "basis")))
     }
     calc def Ledger :> Query {
-        Project(source = Named(qualifiedName = ("BlueDog::Analyses::CandidateEnergy::sailing", "BlueDog::Analyses::CandidateEnergy::losses", "BlueDog::Analyses::CandidateEnergy::selfDischarge", "BlueDog::Analyses::CandidateEnergy::reserve", "BlueDog::Analyses::CandidateEnergy::required", "BlueDog::Analyses::CandidateEnergy::headroom")), columns = (
+        Project(source = Named(qualifiedName = ("BlueDogAnalysisCandidateEnergy::sailing", "BlueDogAnalysisCandidateEnergy::losses", "BlueDogAnalysisCandidateEnergy::selfDischarge", "BlueDogAnalysisCandidateEnergy::reserve", "BlueDogAnalysisCandidateEnergy::required", "BlueDogAnalysisCandidateEnergy::headroom")), columns = (
             Column(name = "Energy account", path = "label"), Column(name = "Wh", path = "energyWh"), Column(name = "Basis", path = "basis")))
     }
     calc def Gaps :> Query {
-        Project(source = Named(qualifiedName = ("BlueDog::Analyses::CandidateEnergy::compute", "BlueDog::Analyses::CandidateEnergy::navigation", "BlueDog::Analyses::CandidateEnergy::traffic", "BlueDog::Analyses::CandidateEnergy::communications", "BlueDog::Analyses::CandidateEnergy::housekeeping", "BlueDog::Analyses::CandidateEnergy::recoveryHardware")), columns = (
+        Project(source = Named(qualifiedName = ("BlueDogAnalysisCandidateEnergy::compute", "BlueDogAnalysisCandidateEnergy::navigation", "BlueDogAnalysisCandidateEnergy::traffic", "BlueDogAnalysisCandidateEnergy::communications", "BlueDogAnalysisCandidateEnergy::housekeeping", "BlueDogAnalysisCandidateEnergy::recoveryHardware")), columns = (
             Column(name = "Function", path = "function"), Column(name = "Current accounting", path = "allowance"), Column(name = "Needed to establish installed budget", path = "evidenceNeeded")))
     }
     part def Budget :> Document {
@@ -704,11 +643,11 @@ package BlueDogCandidateEnergyDocuments {
 package BlueDogEncounterStudyDocuments {
     private import DocumentQueries::*;
     calc def Ranges :> Query {
-        Project(source = Named(qualifiedName = ("BlueDog::Analyses::EncounterFeasibility::target1", "BlueDog::Analyses::EncounterFeasibility::target2", "BlueDog::Analyses::EncounterFeasibility::target3", "BlueDog::Analyses::EncounterFeasibility::target4", "BlueDog::Analyses::EncounterFeasibility::target5", "BlueDog::Analyses::EncounterFeasibility::target6")), columns = (
+        Project(source = Named(qualifiedName = ("BlueDogAnalysisEncounterFeasibility::target1", "BlueDogAnalysisEncounterFeasibility::target2", "BlueDogAnalysisEncounterFeasibility::target3", "BlueDogAnalysisEncounterFeasibility::target4", "BlueDogAnalysisEncounterFeasibility::target5", "BlueDogAnalysisEncounterFeasibility::target6")), columns = (
             Column(name = "Target", path = "target"), Column(name = "15 s maneuver: required m", path = "baselineM"), Column(name = "30 s maneuver: required m", path = "slowerM")))
     }
     calc def Stacks :> Query {
-        Project(source = Named(qualifiedName = ("BlueDog::Analyses::EncounterFeasibility::stack1", "BlueDog::Analyses::EncounterFeasibility::stack2", "BlueDog::Analyses::EncounterFeasibility::stack3", "BlueDog::Analyses::EncounterFeasibility::stack4")), columns = (
+        Project(source = Named(qualifiedName = ("BlueDogAnalysisEncounterFeasibility::stack1", "BlueDogAnalysisEncounterFeasibility::stack2", "BlueDogAnalysisEncounterFeasibility::stack3", "BlueDogAnalysisEncounterFeasibility::stack4")), columns = (
             Column(name = "Hypothesis", path = "label"), Column(name = "Craft m", path = "craftM"), Column(name = "Low target m", path = "lowM"), Column(name = "Weeds m", path = "weedM"), Column(name = "Extra bus W", path = "additionalW"), Column(name = "Remaining Wh", path = "headroomWh")))
     }
     part def Detection :> Document {
@@ -724,113 +663,72 @@ package BlueDogEncounterStudyDocuments {
 package BlueDogClassDetectionDocuments {
     doc /* Historical nine-row sensitivity; current policy also includes three wind-sport classes without inherited numerical allocations.*/
     private import DocumentQueries::*;
-    calc def Rows :> Query { Project(source=Named(qualifiedName=("BlueDog::Analyses::ClassDetection::classRow1","BlueDog::Analyses::ClassDetection::classRow2","BlueDog::Analyses::ClassDetection::classRow3","BlueDog::Analyses::ClassDetection::classRow4","BlueDog::Analyses::ClassDetection::classRow5","BlueDog::Analyses::ClassDetection::classRow6","BlueDog::Analyses::ClassDetection::classRow7","BlueDog::Analyses::ClassDetection::classRow8","BlueDog::Analyses::ClassDetection::classRow9")),columns=(Column(name="Target",path="target"),Column(name="Illustrative target speed (m/s)",path="targetSpeedMps"),Column(name="Illustrative head-on distance (m)",path="illustrativeDistanceM"),Column(name="Allocation accepted",path="allocationAccepted"))) }
+    calc def Rows :> Query { Project(source=Named(qualifiedName=("BlueDogAnalysisClassDetection::classRow1","BlueDogAnalysisClassDetection::classRow2","BlueDogAnalysisClassDetection::classRow3","BlueDogAnalysisClassDetection::classRow4","BlueDogAnalysisClassDetection::classRow5","BlueDogAnalysisClassDetection::classRow6","BlueDogAnalysisClassDetection::classRow7","BlueDogAnalysisClassDetection::classRow8","BlueDogAnalysisClassDetection::classRow9")),columns=(Column(name="Target",path="target"),Column(name="Illustrative target speed (m/s)",path="targetSpeedMps"),Column(name="Illustrative head-on distance (m)",path="illustrativeDistanceM"),Column(name="Allocation accepted",path="allocationAccepted"))) }
     part def Summary :> Document { attribute redefines title="Class-specific response sensitivity: unaccepted illustrative inputs"; part cases : Table { calc rows : Rows; } }
 }
 
 package BlueDogLocationTrafficDocuments {
     private import DocumentQueries::*;
-    calc def Sectors :> Query { Project(source=Named(qualifiedName=("BlueDog::Analyses::LocationTraffic::bingen","BlueDog::Analyses::LocationTraffic::bridge","BlueDog::Analyses::LocationTraffic::hoodRiver","BlueDog::Analyses::LocationTraffic::hatchery","BlueDog::Analyses::LocationTraffic::viento","BlueDog::Analyses::LocationTraffic::homeValley","BlueDog::Analyses::LocationTraffic::stevenson","BlueDog::Analyses::LocationTraffic::connecting")),columns=(Column(name="Location",path="location"),Column(name="Conflict to assess",path="hazards"),Column(name="Next investigation",path="nextInvestigation"))) }
+    calc def Sectors :> Query { Project(source=Named(qualifiedName=("BlueDogAnalysisLocationTraffic::bingen","BlueDogAnalysisLocationTraffic::bridge","BlueDogAnalysisLocationTraffic::hoodRiver","BlueDogAnalysisLocationTraffic::hatchery","BlueDogAnalysisLocationTraffic::viento","BlueDogAnalysisLocationTraffic::homeValley","BlueDogAnalysisLocationTraffic::stevenson","BlueDogAnalysisLocationTraffic::connecting")),columns=(Column(name="Location",path="location"),Column(name="Conflict to assess",path="hazards"),Column(name="Next investigation",path="nextInvestigation"))) }
     part def Locations :> Document { attribute redefines title="Traffic assessment sectors: survey priorities, not accepted windows"; part sectors : Table { calc rows : Sectors; } }
-    calc def Hazards :> Query { Project(source=Named(qualifiedName=("BlueDog::Analyses::LocationTraffic::windsurfCrossing","BlueDog::Analyses::LocationTraffic::wingfoilTurn","BlueDog::Analyses::LocationTraffic::kiteSweep","BlueDog::Analyses::LocationTraffic::fallenRider","BlueDog::Analyses::LocationTraffic::groupEncounter","BlueDog::Analyses::LocationTraffic::windowOverrun")),columns=(Column(name="Case",path="scenario"),Column(name="Occupied extent",path="extent"),Column(name="Required challenge",path="criterion"))) }
+    calc def Hazards :> Query { Project(source=Named(qualifiedName=("BlueDogAnalysisLocationTraffic::windsurfCrossing","BlueDogAnalysisLocationTraffic::wingfoilTurn","BlueDogAnalysisLocationTraffic::kiteSweep","BlueDogAnalysisLocationTraffic::fallenRider","BlueDogAnalysisLocationTraffic::groupEncounter","BlueDogAnalysisLocationTraffic::windowOverrun")),columns=(Column(name="Case",path="scenario"),Column(name="Occupied extent",path="extent"),Column(name="Required challenge",path="criterion"))) }
     part def Cases :> Document { attribute redefines title="Wind-sport and traffic-window hazard cases"; part hazards : Table { calc rows : Hazards; } }
 }
 
 package BlueDogAvoidanceDocuments { private import DocumentQueries::*;
     calc def functionalRows :> FailureAnalysisViews::ReviewRows {
-        in :>> reviewName = "BlueDog::Analyses::Safety::AvoidanceFailures::functional";
+        in :>> reviewName = "BlueDogAnalysisSafetyAvoidanceFailures::functional";
     }
     part def functional :> Document { attribute redefines title = ""; part rows : Table { calc rows : functionalRows; } }
     calc def conceptsRows :> FailureAnalysisViews::ReviewRows {
-        in :>> reviewName = "BlueDog::Analyses::Safety::AvoidanceFailures::concepts";
+        in :>> reviewName = "BlueDogAnalysisSafetyAvoidanceFailures::concepts";
     }
     part def concepts :> Document { attribute redefines title = ""; part rows : Table { calc rows : conceptsRows; } }
 }
 
 package BlueDogFailureViews { private import FailureAnalysisDiagrams::*; private import DocumentQueries::*;
     view SystemTreeView : FaultTreeView {
-        expose BlueDog::Analyses::Safety::AvoidanceFailures::Exposure::encounterDemand;
-        expose BlueDog::Analyses::Safety::AvoidanceFailures::Exposure::OR_primaryUnavailable;
-        expose BlueDog::Analyses::Safety::AvoidanceFailures::Exposure::OR_recoveryUnavailable;
-        expose BlueDog::Analyses::Safety::AvoidanceFailures::Exposure::AND_safeSeparationUnsupported;
-        expose BlueDog::Analyses::Safety::AvoidanceFailures::Exposure::sharedPowerLoss;
-        expose BlueDog::Analyses::Safety::AvoidanceFailures::Exposure::sharedComputeLoss;
-        expose BlueDog::Analyses::Safety::AvoidanceFailures::Exposure::AND_safeSeparationUnsupported_0;
-        expose BlueDog::Analyses::Safety::AvoidanceFailures::Exposure::AND_safeSeparationUnsupported_1;
-        expose BlueDog::Analyses::Safety::AvoidanceFailures::Exposure::AND_safeSeparationUnsupported_2;
-        expose BlueDog::Analyses::Safety::AvoidanceFailures::Exposure::OR_primaryUnavailable_4;
-        expose BlueDog::Analyses::Safety::AvoidanceFailures::Exposure::OR_primaryUnavailable_5;
-        expose BlueDog::Analyses::Safety::AvoidanceFailures::Exposure::OR_recoveryUnavailable_4;
-        expose BlueDog::Analyses::Safety::AvoidanceFailures::Exposure::OR_recoveryUnavailable_5;
+        expose BlueDogAnalysisSafetyAvoidanceFailures::Exposure::encounterDemand;
+        expose BlueDogAnalysisSafetyAvoidanceFailures::Exposure::OR_primaryUnavailable;
+        expose BlueDogAnalysisSafetyAvoidanceFailures::Exposure::OR_recoveryUnavailable;
+        expose BlueDogAnalysisSafetyAvoidanceFailures::Exposure::AND_safeSeparationUnsupported;
+        expose BlueDogAnalysisSafetyAvoidanceFailures::Exposure::sharedPowerLoss;
+        expose BlueDogAnalysisSafetyAvoidanceFailures::Exposure::sharedComputeLoss;
+        expose BlueDogAnalysisSafetyAvoidanceFailures::Exposure::AND_safeSeparationUnsupported_0;
+        expose BlueDogAnalysisSafetyAvoidanceFailures::Exposure::AND_safeSeparationUnsupported_1;
+        expose BlueDogAnalysisSafetyAvoidanceFailures::Exposure::AND_safeSeparationUnsupported_2;
+        expose BlueDogAnalysisSafetyAvoidanceFailures::Exposure::OR_primaryUnavailable_4;
+        expose BlueDogAnalysisSafetyAvoidanceFailures::Exposure::OR_primaryUnavailable_5;
+        expose BlueDogAnalysisSafetyAvoidanceFailures::Exposure::OR_recoveryUnavailable_4;
+        expose BlueDogAnalysisSafetyAvoidanceFailures::Exposure::OR_recoveryUnavailable_5;
     }
     part def SystemTree :> Document { attribute redefines title = ""; part diagram : Image { attribute redefines location = "failure-analysis:BlueDogFailureViews::SystemTreeView"; } }
     view PrimaryTreeView : FaultTreeView {
-        expose BlueDog::Analyses::Safety::AvoidanceFailures::Exposure::OR_observationUnavailable;
-        expose BlueDog::Analyses::Safety::AvoidanceFailures::Exposure::OR_assessmentWrong;
-        expose BlueDog::Analyses::Safety::AvoidanceFailures::Exposure::OR_commandUnsafe;
-        expose BlueDog::Analyses::Safety::AvoidanceFailures::Exposure::OR_maneuverUnavailable;
-        expose BlueDog::Analyses::Safety::AvoidanceFailures::Exposure::OR_primaryUnavailable;
-        expose BlueDog::Analyses::Safety::AvoidanceFailures::Exposure::OR_primaryUnavailable_0;
-        expose BlueDog::Analyses::Safety::AvoidanceFailures::Exposure::OR_primaryUnavailable_1;
-        expose BlueDog::Analyses::Safety::AvoidanceFailures::Exposure::OR_primaryUnavailable_2;
-        expose BlueDog::Analyses::Safety::AvoidanceFailures::Exposure::OR_primaryUnavailable_3;
+        expose BlueDogAnalysisSafetyAvoidanceFailures::Exposure::OR_observationUnavailable;
+        expose BlueDogAnalysisSafetyAvoidanceFailures::Exposure::OR_assessmentWrong;
+        expose BlueDogAnalysisSafetyAvoidanceFailures::Exposure::OR_commandUnsafe;
+        expose BlueDogAnalysisSafetyAvoidanceFailures::Exposure::OR_maneuverUnavailable;
+        expose BlueDogAnalysisSafetyAvoidanceFailures::Exposure::OR_primaryUnavailable;
+        expose BlueDogAnalysisSafetyAvoidanceFailures::Exposure::OR_primaryUnavailable_0;
+        expose BlueDogAnalysisSafetyAvoidanceFailures::Exposure::OR_primaryUnavailable_1;
+        expose BlueDogAnalysisSafetyAvoidanceFailures::Exposure::OR_primaryUnavailable_2;
+        expose BlueDogAnalysisSafetyAvoidanceFailures::Exposure::OR_primaryUnavailable_3;
     }
     part def PrimaryTree :> Document { attribute redefines title = ""; part diagram : Image { attribute redefines location = "failure-analysis:BlueDogFailureViews::PrimaryTreeView"; } }
     view ScannerTreeView : FaultTreeView {
-        expose BlueDog::Analyses::Safety::AvoidanceFailures::scannerJam;
-        expose BlueDog::Analyses::Safety::AvoidanceFailures::scannerRevisit;
-        expose BlueDog::Analyses::Safety::AvoidanceFailures::scannerCable;
-        expose BlueDog::Analyses::Safety::AvoidanceFailures::wetOptics;
-        expose BlueDog::Analyses::Safety::AvoidanceFailures::sharedHub;
-        expose BlueDog::Analyses::Safety::AvoidanceFailures::OR_scannerObservationUnavailable;
-        expose BlueDog::Analyses::Safety::AvoidanceFailures::OR_scannerObservationUnavailable_0;
-        expose BlueDog::Analyses::Safety::AvoidanceFailures::OR_scannerObservationUnavailable_1;
-        expose BlueDog::Analyses::Safety::AvoidanceFailures::OR_scannerObservationUnavailable_2;
-        expose BlueDog::Analyses::Safety::AvoidanceFailures::OR_scannerObservationUnavailable_3;
-        expose BlueDog::Analyses::Safety::AvoidanceFailures::OR_scannerObservationUnavailable_4;
+        expose BlueDogAnalysisSafetyAvoidanceFailures::scannerJam;
+        expose BlueDogAnalysisSafetyAvoidanceFailures::scannerRevisit;
+        expose BlueDogAnalysisSafetyAvoidanceFailures::scannerCable;
+        expose BlueDogAnalysisSafetyAvoidanceFailures::wetOptics;
+        expose BlueDogAnalysisSafetyAvoidanceFailures::sharedHub;
+        expose BlueDogAnalysisSafetyAvoidanceFailures::OR_scannerObservationUnavailable;
+        expose BlueDogAnalysisSafetyAvoidanceFailures::OR_scannerObservationUnavailable_0;
+        expose BlueDogAnalysisSafetyAvoidanceFailures::OR_scannerObservationUnavailable_1;
+        expose BlueDogAnalysisSafetyAvoidanceFailures::OR_scannerObservationUnavailable_2;
+        expose BlueDogAnalysisSafetyAvoidanceFailures::OR_scannerObservationUnavailable_3;
+        expose BlueDogAnalysisSafetyAvoidanceFailures::OR_scannerObservationUnavailable_4;
     }
     part def ScannerTree :> Document { attribute redefines title = ""; part diagram : Image { attribute redefines location = "failure-analysis:BlueDogFailureViews::ScannerTreeView"; } }
-}
-
-package BlueDogArchitectureAudit {
-    private import DocumentQueries::*;
-    calc def Responsibilities :> Query {
-        Project(source = WhereType(source = Descendants(source = Named(qualifiedName = "BlueDog::Architecture::Logical::LogicalVessel")), type = "PartUsage"), columns = (
-            Column(name = "Logical responsibility", path = "name"),
-            Column(name = "Implementation", cell = { in row : KerML::Root::Element;
-                RelatedElements(source = row, relationshipKind = "allocation", direction = "outgoing", maxDepth = 1) })))
-    }
-    calc def LogicalExchanges :> Query {
-        Project(source = WhereType(source = Descendants(source = Named(qualifiedName = "BlueDog::Architecture::Logical::LogicalVessel")), type = "FlowUsage"), columns = (
-            Column(name = "Logical exchange", path = "name"),
-            Column(name = "Implementation", cell = { in row : KerML::Root::Element;
-                RelatedElements(source = row, relationshipKind = "allocation", direction = "outgoing", maxDepth = 1) })))
-    }
-    calc def ScenarioActions :> Query {
-        Project(source = WhereType(source = Descendants(source = Named(qualifiedName = "BlueDog::Method::Scenarios")), type = "ActionUsage"), columns = (
-            Column(name = "Responsible element", cell = { in row : KerML::Root::Element;
-                RelatedElements(source = row, relationshipKind = "allocation", direction = "outgoing", maxDepth = 1) }),
-            Column(name = "Definition", cell = { in row : KerML::Root::Element;
-                RelatedElements(source = row, relationshipKind = "typing", direction = "outgoing", maxDepth = 1) })))
-    }
-    calc def Mappings :> Query {
-        Project(source = WhereType(source = Descendants(source = Named(qualifiedName = "BlueDog::Architecture::Correspondence")), type = "AllocationUsage"), columns = (
-            Column(name = "Scope", path = "scope"),
-            Column(name = "Configuration", path = "configuration"),
-            Column(name = "Path", path = "path"),
-            Column(name = "Mapping definition", cell = { in row : KerML::Root::Element;
-                RelatedElements(source = row, relationshipKind = "typing", direction = "outgoing", maxDepth = 1) })))
-    }
-    calc def Candidate :> Query {
-        Project(source = Named(qualifiedName = "BlueDog::Architecture::Physical::ic01"), columns = (
-            Column(name = "Configuration", path = "configuration"),
-            Column(name = "Integration assumptions", path = "integration")))
-    }
-    calc def OpenDecisions :> Query {
-        Project(source = Named(qualifiedName = "BlueDog::Architecture::Correspondence"), columns = (
-            Column(name = "Interface decisions", path = "interfaceDecisions.text"),
-            Column(name = "Context limits", path = "contextLimits.text")))
-    }
 }
 
 package BlueDogArchitectureDocuments {
@@ -847,30 +745,9 @@ package BlueDogArchitectureDocuments {
 
 package BlueDogVerificationDocuments {
     private import DocumentQueries::*;
-    calc def Plans :> Query {
-        in roots : ScalarValues::String [1..*] ordered default = (
-            "BlueDog::Verification::Requirements", "BlueDog::Verification::Challenge", "BlueDog::Verification::Planning", "BlueDog::Analyses::Energy", "BlueDog::Analyses::Reliability");
-        Project(source = WhereType(source = Descendants(source = Named(qualifiedName = roots)),
-            type = "VerificationCaseDefinition"), columns = (
-            Column(name = "Case", path = "name"),
-            Column(name = "Planned methods", path = "VerificationCases::VerificationMethod::kind"),
-            Column(name = "Objectives", cell = { in row : SysML::VerificationCaseDefinition;
-                RelatedElements(source = row, relationshipKind = "verification", direction = "outgoing", maxDepth = 1) })))
-    }
-    calc def PlannedVerdicts :> Query {
-        Project(source = WhereType(source = Descendants(source = Named(qualifiedName = (
-            "BlueDog::Verification::Requirements", "BlueDog::Verification::Challenge", "BlueDog::Verification::Planning"))),
-            type = "VerificationCaseDefinition"), columns = (
-            Column(name = "Case", path = "name"), Column(name = "Declared plan result", path = "verdict")))
-    }
-    calc def IntegrationConfigurations :> Query {
-        Project(source = Named(qualifiedName = ("BlueDog::Verification::Planning::interfaceBench",
-            "BlueDog::Verification::Planning::recoveryUseTrial")), columns = (
-            Column(name = "Plan", path = "name"), Column(name = "Planned design", path = "plannedDesign"),
-            Column(name = "Planned assembly", path = "plannedAssembly"), Column(name = "Purpose", path = "purpose"),
-            Column(name = "Actual article", path = "articleIdentity"), Column(name = "Released procedure", path = "procedureIdentity"),
-            Column(name = "Instruments", path = "instrumentConfiguration")))
-    }
+    calc def Plans specializes DocumentQueries::Query { in attribute roots : ScalarValues::String [1..*] ordered default = ("BlueDogVerificationRequirements", "BlueDogVerificationChallenge", "BlueDogVerificationPlanning", "BlueDogAnalysisEnergy", "BlueDogAnalysisReliability"); BlueDogVerificationQueries::Plans(roots = roots) }
+    calc def PlannedVerdicts specializes DocumentQueries::Query { BlueDogVerificationQueries::PlannedVerdicts() }
+    calc def IntegrationConfigurations specializes DocumentQueries::Query { BlueDogVerificationQueries::IntegrationConfigurations() }
     part def MethodRegister :> Document {
         attribute redefines title = "Planned verification methods and objectives";
         part context : Paragraph { attribute redefines text = "Methods identify planned assessment work. This register executes no verification and accepts no evidence. Numerical verification definitions require an identified subject and inputs before producing results."; }
@@ -882,192 +759,33 @@ package BlueDogVerificationDocuments {
     }
 }
 
-package BlueDogSafetyDocuments {
-    private import DocumentQueries::*;
-    calc def Hazards :> Query {
-        Project(source = WhereType(source = Descendants(source = Named(qualifiedName = "BlueDog::Analyses::Safety::gorge")),
-            type = "BlueDog::Analyses::Safety::HazardRecord"), columns = (
-            Column(name = "ID", path = "identifier"), Column(name = "Condition", path = "condition"),
-            Column(name = "Potential mishap", path = "potentialMishap"), Column(name = "Modes", path = "modes"),
-            Column(name = "Owner role", path = "ownerRole"), Column(name = "Configuration", path = "configuration"),
-            Column(name = "Control intent", path = "controlIntent")))
-    }
-    calc def Basis :> Query {
-        Project(source = WhereType(source = Descendants(source = Named(qualifiedName = "BlueDog::Analyses::Safety"), maxDepth = 1),
-            type = "Dependency"), columns = (
-            Column(name = "Link", path = "name"),
-            Column(name = "Client", cell = { in row : KerML::Root::Dependency; row.client }),
-            Column(name = "Supporting element", cell = { in row : KerML::Root::Dependency; row.supplier }),
-            Column(name = "Rationale", path = "rationale.text")))
-    }
-    calc def Dispositions :> Query {
-        Project(source = WhereType(source = Descendants(source = Named(qualifiedName = "BlueDog::Analyses::Safety::gorge")),
-            type = "BlueDog::Analyses::Safety::HazardRecord"), columns = (
-            Column(name = "ID", path = "identifier"),
-            Column(name = "Implementation evidence", path = "implementationEvidenceAccepted"),
-            Column(name = "Effectiveness evidence", path = "effectivenessEvidenceAccepted"),
-            Column(name = "Residual-risk assessment", path = "residualRiskAssessmentAccepted"),
-            Column(name = "Risk disposition", path = "riskDispositionAccepted"),
-            Column(name = "Control evidence record", path = "controlEvidenceRecord"),
-            Column(name = "Acceptance record", path = "acceptanceRecord"),
-            Column(name = "Acceptance authority", path = "acceptanceAuthority"),
-            Column(name = "Closed preconditions", path = "closed")))
-    }
-    calc def FailureModes :> Query {
-        Project(source = WhereType(source = Descendants(source = Named(qualifiedName = "BlueDog::Analyses::Safety::DFMEA::starter")),
-            type = "FailureAnalysis::ReviewRow"), columns = (
-            Column(name = "ID", path = "identifier"), Column(name = "Safety critical", path = "safetyCritical"),
-            Column(name = "Owner role", path = "ownerRole"), Column(name = "Disposition accepted", path = "dispositionAccepted"),
-            Column(name = "Action evidence accepted", path = "actionEvidenceAccepted")))
-    }
-    part def HazardRegister :> Document {
-        attribute redefines title = "Initial Gorge hazard and control basis";
-        part hazards : Table { calc rows : Hazards; }
-        part links : Table { calc rows : Basis; }
-    }
-    part def DispositionRegister :> Document {
-        attribute redefines title = "Hazard evidence and disposition status";
-        part dispositions : Table { calc rows : Dispositions; }
-    }
-}
 
-package BlueDogConfigurationDocuments {
-    private import DocumentQueries::*;
-    calc def Contexts :> Query {
-        Project(source = WhereType(source = WhereType(source = Descendants(source = Named(qualifiedName = "BlueDog::Configurations::Management")),
-            type = "PartUsage"), type = "BlueDog::Configurations::Management::ContextRecord"), columns = (
-            Column(name = "ID", path = "identifier"), Column(name = "Role", path = "role"),
-            Column(name = "Represented subject", path = "representedSubject"),
-            Column(name = "Intended use", path = "intendedUse"), Column(name = "Revision basis", path = "revisionBasis")))
-    }
-    calc def Installation :> Query {
-        Project(source = Named(qualifiedName = "BlueDog::Configurations::Management::ic01Installation"), columns = (
-            Column(name = "Planned design", path = "design"), Column(name = "Planned assembly", path = "assembly"),
-            Column(name = "Actual article", path = "articleId"), Column(name = "Hardware revision", path = "hardwareRevision"),
-            Column(name = "Software/data revision", path = "softwareDataRevision"), Column(name = "Procedure revision", path = "procedureRevision"),
-            Column(name = "Reconciliation record", path = "reconciliationRecord"),
-            Column(name = "Reconciled", path = "configurationReconciled")))
-    }
-    calc def Scopes :> Query {
-        Project(source = WhereType(source = Descendants(source = Named(qualifiedName = "BlueDog::Configurations::Management::ic01")),
-            type = "BlueDog::Configurations::Management::ResourceScope"), columns = (
-            Column(name = "Scope", path = "label"), Column(name = "Quantity kind", path = "quantityKind"),
-            Column(name = "Configuration", path = "configuration"), Column(name = "Boundary", path = "boundary"),
-            Column(name = "Mode", path = "mode"), Column(name = "Owner role", path = "ownerRole"),
-            Column(name = "Basis", path = "basis"), Column(name = "Closure evidence", path = "closureEvidenceNeeded"),
-            Column(name = "Ready preconditions", path = "ready")))
-    }
-    calc def Allocations :> Query {
-        Project(source = WhereType(source = Descendants(source = Named(qualifiedName = "BlueDog::Configurations::Management::ic01")),
-            type = "BlueDog::Configurations::Management::ResourceScope"), columns = (
-            Column(name = "Scope", path = "label"), Column(name = "Mass allowance", path = "massAllocation"),
-            Column(name = "Average/active power allowance", path = "averagePowerAllocation"), Column(name = "Peak bound", path = "peakPowerBound"),
-            Column(name = "Nameplate energy", path = "nameplateEnergy"), Column(name = "Departure energy", path = "departureEnergy"),
-            Column(name = "Acquisition latency", path = "acquisitionLatency"), Column(name = "Assessment latency", path = "assessmentLatency"),
-            Column(name = "Command latency", path = "commandLatency"), Column(name = "Maneuver duration", path = "maneuverDuration"),
-            Column(name = "Whole-vessel mass estimate", path = "massEstimate")))
-    }
-    part def ConfigurationRegister :> Document {
-        attribute redefines title = "Configuration contexts and planned installation";
-        part contexts : Table { calc rows : Contexts; }
-        part installation : Table { calc rows : Installation; }
-    }
-    part def BudgetRegister :> Document {
-        attribute redefines title = "IC-01 accounting scopes and allocated quantities";
-        part scopes : Table { calc rows : Scopes; }
-        part values : Table { calc rows : Allocations; }
-    }
-}
+
+
 
 package BlueDogAnalysisDocuments {
     private import DocumentQueries::*;
     calc def Uses :> Query {
-        Project(source = WhereType(source = Descendants(source = Named(qualifiedName =
-            ("BlueDog", "MarineEnergy", "InlandExtended", "InlandNavigationExperiment"))),
-            type = ("AnalysisCaseDefinition", "AnalysisCaseUsage")), columns = (
-            Column(name = "Analysis", path = "qualifiedName"),
-            Column(name = "Category", path = "BlueDog::Analyses::AnalysisCredibility::UseIntent::category"),
-            Column(name = "Intended use", path = "BlueDog::Analyses::AnalysisCredibility::UseIntent::intendedUse"),
-            Column(name = "Domain", path = "BlueDog::Analyses::AnalysisCredibility::UseIntent::domain"),
-            Column(name = "Excluded interpretations", path = "BlueDog::Analyses::AnalysisCredibility::UseIntent::excludedUses"),
-            Column(name = "Needed evidence", path = "BlueDog::Analyses::AnalysisCredibility::UseIntent::evidenceNeeded")))
+        in packageNames : ScalarValues::String[1..*];
+        BlueDogAnalysisQueries::Uses(packageNames = packageNames)
     }
     part def UseRegister :> Document {
         attribute redefines title = "Analysis purposes, domains and limitations";
-        part uses : Table { calc rows : Uses; }
+        part uses : Table { calc rows : Uses { in packageNames = ("BlueDog", "BlueDogMission", "BlueDogRequirements", "BlueDogArchitecture", "BlueDogBehavior", "BlueDogConfigurations", "BlueDogDecisions", "BlueDogMethod", "BlueDogGoals", "BlueDogArchitectureContracts", "BlueDogArchitectureCorrespondence", "BlueDogArchitectureInterfaces", "BlueDogArchitectureLogical", "BlueDogArchitecturePhysical", "BlueDogAnalysisAerodynamicPolicy", "BlueDogAnalysisAnalysisCredibility", "BlueDogAnalysisCandidateEnergy", "BlueDogAnalysisClassDetection", "BlueDogAnalysisDevelopmentRisks", "BlueDogAnalysisEncounterEnvelope", "BlueDogAnalysisEncounterFeasibility", "BlueDogAnalysisEncounterReview", "BlueDogAnalysisEnergy", "BlueDogAnalysisEnvironmentReview", "BlueDogAnalysisHydrostatics", "BlueDogAnalysisIntegratedCandidate", "BlueDogAnalysisLocationTraffic", "BlueDogAnalysisManeuverDynamics", "BlueDogAnalysisMissionSimulation", "BlueDogAnalysisOperating", "BlueDogAnalysisPassageExposure", "BlueDogAnalysisRecoveryPropulsionTrade", "BlueDogAnalysisRecoveryRisk", "BlueDogAnalysisRecoverySiteReview", "BlueDogAnalysisReliability", "BlueDogAnalysisSafety", "BlueDogAnalysisSailTrade", "BlueDogAnalysisSailing", "BlueDogAnalysisSizing", "BlueDogAnalysisStructuralBasis", "BlueDogAnalysisSurfaceEnvironment", "BlueDogAnalysisWavePerformance", "BlueDogAnalysisWeather", "BlueDogAnalysisWingActuator", "BlueDogAnalysisWingHeel", "BlueDogAnalysisAppendages", "BlueDogConfigurationAcousticEquipment", "BlueDogConfigurationExamples", "BlueDogConfigurationIC01", "BlueDogConfigurationManagement", "BlueDogConfigurationOperatingEnvironment", "BlueDogConfigurationSensingEquipment", "BlueDogConfigurationStudyPlan", "BlueDogConfigurationWindEquipment", "BlueDogVerificationChallenge", "BlueDogVerificationPlanning", "BlueDogVerificationRequirements", "BlueDogVerificationSatisfaction", "BlueDogEvidenceCurrentSizing", "BlueDogEvidenceFinitePassageSizing", "BlueDogEvidenceRecordedSizing", "BlueDogEvidenceSRRCurrent", "BlueDogEvidenceSRRFrontier", "BlueDogEvidenceSizingContinuation", "BlueDogEvidenceSources", "BlueDogEvidenceWindObservations", "BlueDogAnalysisSafetyAvoidanceFailures", "BlueDogAnalysisSafetyDFMEA", "BlueDogRequirementsStructure", "BlueDogRequirementsBasis", "BlueDogRequirementsEnvironment", "BlueDogRequirementsOperation", "BlueDogRequirementsHandling", "BlueDogRequirementsSafety", "BlueDogRequirementsCommunications", "BlueDogRequirementsSurvival", "BlueDogRequirementsEnergy", "BlueDogRequirementsPerformance", "BlueDogRequirementsWind", "BlueDogOperationalAllocations", "BlueDogEnvironmentalAllocations", "MarineEnergy", "InlandExtended", "InlandNavigationExperiment"); } }
     }
 }
 
 package BlueDogDecisionDocuments {
     private import DocumentQueries::*;
-    calc def BasisRecords :> Query {
-        Project(source = WhereType(source = WhereType(source = Descendants(source = Named(qualifiedName = "BlueDog::Requirements::Basis")),
-            type = "ItemUsage"), type = "EngineeringDecisions::DecisionRecord"), columns = (
-            Column(name = "Record", path = "qualifiedName"),
-            Column(name = "Recorded disposition", path = "disposition"),
-            Column(name = "Needed evidence", path = "evidenceNeeded")))
-    }
-    calc def RecordStates :> Query {
-        Project(source = WhereType(source = Descendants(source = Named(qualifiedName =
-            ("BlueDog::Decisions::Design", "BlueDog::Decisions::OpenQuestions", "BlueDog::Requirements::Basis"))),
-            type = "EngineeringDecisions::DecisionRecord"), columns = (
-            Column(name = "Record", path = "qualifiedName"), Column(name = "Record state", path = "recordState"),
-            Column(name = "Recorded disposition", path = "disposition"), Column(name = "Question", path = "question"),
-            Column(name = "Needed evidence", path = "evidenceNeeded")))
-    }
-    calc def WorkingRecords :> Query {
-        Project(source = WhereType(source = WhereType(source = Descendants(source = Named(qualifiedName = "BlueDog::Decisions::Design")), type = "ItemUsage"), type = "EngineeringDecisions::DecisionRecord"), columns = (
-            Column(name = "Record", path = "qualifiedName"),
-            Column(name = "Kind", path = "BlueDog::Decisions::Context::Context::kind"),
-            Column(name = "Question", path = "BlueDog::Decisions::Context::Context::decisionQuestion"),
-            Column(name = "Scope", path = "BlueDog::Decisions::Context::Context::scope"),
-            Column(name = "Responsible role", path = "BlueDog::Decisions::Context::Context::ownerRole"),
-            Column(name = "Mandatory basis", path = "BlueDog::Decisions::Context::Context::criteriaBasis"),
-            Column(name = "Comparison basis", path = "BlueDog::Decisions::Context::Context::comparisonBasis"),
-            Column(name = "Reopening trigger", path = "BlueDog::Decisions::Context::Context::reopenTrigger"),
-            Column(name = "Recorded disposition", path = "disposition"),
-            Column(name = "Needed evidence", path = "evidenceNeeded"),
-            Column(name = "Actual disposition record", path = "BlueDog::Decisions::Context::Context::dispositionRecord"),
-            Column(name = "Actual authority", path = "BlueDog::Decisions::Context::Context::authorityIdentity"),
-            Column(name = "Actual decision date", path = "BlueDog::Decisions::Context::Context::decisionDate"),
-            Column(name = "Implementation evidence", path = "BlueDog::Decisions::Context::Context::implementationEvidence")))
-    }
-    calc def OpenRecords :> Query {
-        Project(source = WhereType(source = WhereType(source = Descendants(source = Named(qualifiedName = "BlueDog::Decisions::OpenQuestions")), type = "ItemUsage"), type = "EngineeringDecisions::DecisionRecord"), columns = (
-            Column(name = "Record", path = "qualifiedName"),
-            Column(name = "Kind", path = "BlueDog::Decisions::Context::Context::kind"),
-            Column(name = "Question", path = "question"),
-            Column(name = "Scope", path = "BlueDog::Decisions::Context::Context::scope"),
-            Column(name = "Responsible role", path = "owner"),
-            Column(name = "Mandatory basis", path = "BlueDog::Decisions::Context::Context::criteriaBasis"),
-            Column(name = "Comparison basis", path = "BlueDog::Decisions::Context::Context::comparisonBasis"),
-            Column(name = "Reopening trigger", path = "BlueDog::Decisions::Context::Context::reopenTrigger"),
-            Column(name = "Needed evidence", path = "evidenceNeeded"),
-            Column(name = "Actual disposition record", path = "BlueDog::Decisions::Context::Context::dispositionRecord"),
-            Column(name = "Actual authority", path = "BlueDog::Decisions::Context::Context::authorityIdentity"),
-            Column(name = "Actual decision date", path = "BlueDog::Decisions::Context::Context::decisionDate"),
-            Column(name = "Implementation evidence", path = "BlueDog::Decisions::Context::Context::implementationEvidence"),
-            Column(name = "Open-question acceptance", path = "accepted")))
-    }
-    calc def Criteria :> Query {
-        Project(source = WhereType(source = WhereType(source = Descendants(source = Named(qualifiedName = "BlueDog::Decisions::TradeCriteria")),
-            type = "PartUsage"), type = "BlueDog::Decisions::TradeCriteria::Criterion"), columns = (
-            Column(name = "Evidence-vector position", path = "position"), Column(name = "Criterion", path = "label"),
-            Column(name = "Class", path = "kind"), Column(name = "Applicability", path = "scope"),
-            Column(name = "Evidence needed", path = "evidenceNeeded")))
-    }
-    calc def Basis :> Query {
-        Project(source = WhereType(source = Descendants(source = Named(qualifiedName = "BlueDog::Decisions::TradeCriteria")), type = "Dependency"), columns = (
-            Column(name = "Criterion", cell = { in row : KerML::Root::Dependency; row.client }),
-            Column(name = "Supporting requirement", cell = { in row : KerML::Root::Dependency; row.supplier })))
-    }
+    calc def BasisRecords :> DocumentQueries::Query { BlueDogDecisionQueries::BasisRecords() }
+    calc def RecordStates :> DocumentQueries::Query { BlueDogDecisionQueries::RecordStates() }
+    calc def WorkingRecords :> DocumentQueries::Query { BlueDogDecisionQueries::WorkingRecords() }
+    calc def OpenRecords :> DocumentQueries::Query { BlueDogDecisionQueries::OpenRecords() }
+    calc def Criteria :> DocumentQueries::Query { BlueDogDecisionQueries::Criteria() }
+    calc def Basis :> DocumentQueries::Query { BlueDogDecisionQueries::Basis() }
 
 
-    calc def DesignBasis :> Query {
-        Project(source = WhereType(source = Descendants(source = Named(qualifiedName = "BlueDog::Decisions::Design")), type = "Dependency"), columns = (
-            Column(name = "Decision", cell = { in row : KerML::Root::Dependency; row.client }),
-            Column(name = "Supporting element", cell = { in row : KerML::Root::Dependency; row.supplier })))
-    }
+    calc def DesignBasis :> DocumentQueries::Query { BlueDogDecisionQueries::DesignBasis() }
     part def DecisionRegister :> Document {
         attribute redefines title = "Decision questions, dispositions and reopening conditions";
         part interpretation : Paragraph {

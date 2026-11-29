@@ -9,7 +9,7 @@ from dataclasses import asdict
 import hashlib
 import json
 from pathlib import Path
-from .runtime import ROOT, connection, model_files
+from .runtime import ROOT, model_files
 from .install import REVISION
 
 
@@ -22,58 +22,43 @@ def native_verification_audit(sources=None):
     sources = (
         tuple(sources)
         if sources is not None
-        else tuple((str(p), p.read_text()) for p in model_files())
+        else tuple((str(p), p.read_text(encoding="utf-8")) for p in model_files())
     )
-    query_file = ROOT / "tools/publishing/reference.sysml"
+    query_file = ROOT / "models/vehicle/verification/planning-queries.sysml"
     sources = source_snapshots(sources)
-    m = parse_model((*sources, (str(query_file), query_file.read_text())), strict=True)
+    m = parse_model(sources, strict=True)
     roots = sorted({child.id for root in project_roots(m) for child in root.children()})
-    definitions = {
-        r.id
-        for r in m.query(
-            scope=roots,
-            select=[],
-            where={
-                "@type": "PrimitiveConstraint",
-                "property": "@type",
-                "operator": "=",
-                "value": ["VerificationCaseDefinition"],
-            },
-        )
-    }
     tables = dict(
         Plans=m.run_document_query(
-            "BlueDogVerificationDocuments::Plans", {"roots": roots}
+            "BlueDogVerificationQueries::Plans", {"roots": roots}
         ),
         PlannedVerdicts=m.run_document_query(
-            "BlueDogVerificationDocuments::PlannedVerdicts"
+            "BlueDogVerificationQueries::PlannedVerdicts"
         ),
         IntegrationConfigurations=m.run_document_query(
-            "BlueDogVerificationDocuments::IntegrationConfigurations"
+            "BlueDogVerificationQueries::IntegrationConfigurations"
         ),
     )
     errors = []
-    expected_methods = {
-        "VerificationCases::VerificationMethodKind::" + kind
-        for kind in ("inspect", "analyze", "demo", "test")
-    }
-    planned = {row.element.id for row in tables["Plans"]}
-    for name in sorted(definitions - planned):
-        errors.append("V01 Unlisted verification definition: " + name)
-    for row in tables["Plans"]:
-        methods = row.cells[1]
-        if not methods:
-            errors.append("V04 Missing planned method: " + row.element.id)
-        if any(method.id not in expected_methods for method in methods):
-            errors.append("V04 Unsupported planned method: " + row.element.id)
-        if not row.cells[2]:
-            errors.append("V01 Missing verification objective: " + row.element.id)
+    messages = (
+        "V04 Missing planned method",
+        "V01 Missing verification objective",
+    )
+    checks = m.run_document_query(
+        "BlueDogVerificationQueries::PlanChecks", {"roots": roots}
+    )
+    if not checks.columns or not checks.rows:
+        raise ValueError("Native verification checks returned no objectives")
+    for row in checks:
+        for message, cell in zip(messages, row.cells, strict=True):
+            if len(cell) != 1 or type(cell[0]) is not bool:
+                raise ValueError(
+                    "Unevaluated native verification check: " + row.element.id
+                )
+            if not cell[0]:
+                errors.append(message + ": " + row.element.id)
     open_evidence = []
     for row in tables["IntegrationConfigurations"]:
-        if [r.id for r in row.cells[1]] != ["BlueDog::Configurations::IC01::design"]:
-            errors.append("V02 Wrong planned design: " + row.element.id)
-        if [r.id for r in row.cells[2]] != ["BlueDog::Architecture::Physical::ic01"]:
-            errors.append("V02 Wrong planned assembly: " + row.element.id)
         open_evidence.append(
             dict(
                 plan=row.element.id,
@@ -94,7 +79,7 @@ def native_verification_audit(sources=None):
             for p, t in sources
         },
         auditSources={
-            str(p.relative_to(ROOT)): hashlib.sha256(p.read_text().encode()).hexdigest()
+            str(p.relative_to(ROOT)): hashlib.sha256(p.read_bytes()).hexdigest()
             for p in (
                 query_file,
                 Path(__file__),
@@ -104,7 +89,7 @@ def native_verification_audit(sources=None):
         diagnostics=[str(d) for d in m.diagnostics],
         errors=errors,
         summary=dict(
-            verificationDefinitions=len(definitions),
+            verificationDefinitions=len(tables["Plans"].rows),
             withPlannedMethods=sum(bool(r.cells[1]) for r in tables["Plans"]),
             declaredPlanResults=len(tables["PlannedVerdicts"].rows),
             integrationPlans=len(open_evidence),

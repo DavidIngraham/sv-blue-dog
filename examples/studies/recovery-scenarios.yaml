@@ -3,9 +3,9 @@ name: Explicit hypothetical recovery exposures
 groups:
   - name: recovery
     select:
-      id: BlueDog::Analyses::IntegratedCandidate::RecoveryScreen
+      id: BlueDogAnalysisIntegratedCandidate::RecoveryScreen
     subject:
-      id: BlueDog::Configurations::IC01::design
+      id: BlueDogConfigurationIC01::design
     scenarios:
       - name: bounded_reach
         arguments:

@@ -2,7 +2,7 @@
 
 **Supplier review: 16 October 2026.** I would investigate acoustics as a complement to the [optical installations](sensing-configurations.md). A passive array could cue attention toward a noisy vessel. Active forward-looking sonar could measure distance to an underwater reflector without needing that object to make noise. Neither is an installed avoidance system, and neither removes the need to observe small surface craft.
 
-The [native equipment record](../../models/blue-dog.sysml) retains component specifications and unresolved performance gates. The [source register](../../evidence/sensing/2026-10-16-acoustics/sources.json) distinguishes supplier evidence from installation assumptions. The [equipment model](../../models/blue-dog.sysml) records those facts and calculates the provisional budgets. No sensing simulation or demonstrated detection distance has changed.
+The [native equipment record](../../models/configurations/acoustic-equipment.sysml) retains component specifications and unresolved performance gates. The [source register](../../evidence/sensing/2026-10-16-acoustics/sources.json) distinguishes supplier evidence from installation assumptions. The [equipment model](../../models/configurations/acoustic-equipment.sysml) records those facts and calculates the provisional budgets. No sensing simulation or demonstrated detection distance has changed.
 
 ## Three concrete alternatives
 
@@ -52,7 +52,7 @@ These are proposed standalone acoustic packages, excluding optics and independen
 
 For passive listening I would explore **1.5-3 W for recorder plus powered heads**, **3-6 W for the Pi**, and 90% conversion efficiency: approximately **5-10 W at the battery**. This is an exploratory project scenario, not a supplier range or measured bound. Phantom power is included once in recorder load. At their stated maximums, either active sonar alone exceeds 8 W before host demand: that matters to electrical sizing, but does not establish the duty-averaged mission load. ECHO's 5-25 W range does not identify the selected operating mode. Reducing ping duty changes observation gaps as well as power; average demand remains unmeasured.
 
-Adding the bare 450FS or ECHO to SC-02's provisional 849.3 g optical package gives **1,289.3 g or 1,599.3 g** before sonar mounting or recovery. Those addition cases already exceed 1.2 kg. Sharing the Pi may avoid a second host, but does not remove cables, mounts, regulators or the whole optical support allowance. Any combined installation needs an itemized reconciliation of shared parts and workloads.
+The historical comparison adding the bare 450FS or ECHO to SC-02's provisional 849.3 g optical package gives **1,289.3 g or 1,599.3 g** before sonar mounting or recovery. Those addition cases already exceed 1.2 kg. SC-02 is excluded from current candidate development. The current [SC-04/05/06 optical architectures](sensing-configurations.md) need their own installed mass and shared-host reconciliation; the old single-Pi allowance cannot be transferred. Sharing processing does not remove cables, mounts, regulators or simultaneous-workload demand.
 
 ## Inversion and the first useful experiment
 

@@ -13,7 +13,8 @@ The [running OOSEM maturity assessment](docs/current-assessment.md) connects eac
 - `docs/`: authored method and journey pages with inline SysML views.
 - `tools/publishing/`: native-view orchestration and website generation.
 - `evidence/`: immutable recorded runs with provenance.
-- `tests/`: model semantics and numerical/software regression checks.
+- `tests/model/`: native model consistency and engineering objectives.
+- `tests/tooling/`: runtime adapters, external numerical methods, evidence and publishing checks.
 - [CAD](cad/): the earlier manufacturing and wing-sail prototype, distinct from the challenge vessel.
 
 ## Work locally
@@ -39,7 +40,7 @@ in `packages/sysml-python`.
 
 Failure Analysis 0.1.0 is an explicit package under `libraries/failure-analysis`;
 its companion extracts, validates and renders fault trees. All profiles now use
-the same stock runtime. See [migration details](docs/failure-analysis-migration.md).
+the same stock runtime. See [failure-analysis tooling](docs/failure-analysis-migration.md).
 
 The complete upstream pin, Git tree, archive checksum and toolchain are recorded
 in `tools/boat_analysis/model/opensysml.json`. Install before `uv sync`; the
@@ -59,3 +60,9 @@ See [modeling conventions](models/README.md), [publishing](docs/reference/author
 [v0.13.0 baseline receipt](reviews/opensysml-v0130/README.md).
 
 Generated pages belong in build artifacts. The model owns design facts; documentation explains how we reason about them. Current sizing uses explicit conservative aerodynamic assumptions and refined scenario replay; VSPAERO supplies exploratory finite-wing trends. Recorded outcomes are conditional evidence, not a qualified vessel design.
+
+Sizing search admission is model-owned in `models/analyses/search-installation.sysml`.
+`solve`, `continue-sizing`, the frontier command and the NR-01 search reject open
+installations before numerical iteration. Use `--allocation-study` for an explicit
+conditional study; this does not waive mismatched budget inputs or establish an
+installation-screened result. Legacy reference inputs have no selected equipment fit.

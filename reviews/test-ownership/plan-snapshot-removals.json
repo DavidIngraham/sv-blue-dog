@@ -1,0 +1,10 @@
+{
+  "BlueDogRegressionVerificationPlans": [
+    "plannedVerdicts",
+    "integrationSubjects"
+  ],
+  "BlueDogVerificationQueries": [
+    "PlannedVerdictChecks",
+    "IntegrationChecks"
+  ]
+}

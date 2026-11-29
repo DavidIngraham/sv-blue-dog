@@ -171,14 +171,14 @@ def compatible_stages(directory, seen=None):
     return stages
 
 
-def model_source(directory, package="BlueDog::Evidence::SizingContinuation"):
+def model_source(directory, package="BlueDogEvidenceSizingContinuation"):
     """Generate the named SysML evidence package from a verified continuation archive."""
     package = projection_package(package)
     directory = Path(directory)
     record = run_record(directory, "sizing-continuation.json")
     stages = (
         record["attempts"]
-        if package == "BlueDog::Evidence::SizingContinuation"
+        if package == "BlueDogEvidenceSizingContinuation"
         else compatible_stages(directory)
     )
     lines = [
@@ -195,7 +195,7 @@ def model_source(directory, package="BlueDog::Evidence::SizingContinuation"):
         "        attribute qualified : Boolean = false;",
         "    }",
     ]
-    if package != "BlueDog::Evidence::SizingContinuation":
+    if package != "BlueDogEvidenceSizingContinuation":
         lines += [
             f'    attribute evidenceManifest : String = "evidence/runs/{directory.name}/manifest.json";'
         ]
@@ -231,7 +231,7 @@ def model_source(directory, package="BlueDog::Evidence::SizingContinuation"):
         ]
         lines += [
             "    }",
-            "    dependency basis from candidate to BlueDog::Decisions::Design::sizingBaseline;",
+            "    dependency basis from candidate to BlueDogDecisions::Design::sizingBaseline;",
         ]
         if "mass" in chosen:
             lines += [
@@ -250,10 +250,10 @@ def model_source(directory, package="BlueDog::Evidence::SizingContinuation"):
             lines += [f"        attribute {name} : Real = {value};"]
         lines += [
             "    }",
-            "    dependency energyBasis from passage to BlueDog::Analyses::Sizing::Credibility::passagePolicy;",
+            "    dependency energyBasis from passage to BlueDogAnalysisSizing::Credibility::passagePolicy;",
         ]
     if (
-        package != "BlueDog::Evidence::SizingContinuation"
+        package != "BlueDogEvidenceSizingContinuation"
         and (directory / "concept-credibility.json").exists()
     ):
         review = run_record(directory, "concept-credibility.json")
@@ -280,11 +280,11 @@ def model_source(directory, package="BlueDog::Evidence::SizingContinuation"):
             + [f"        attribute {k} : Real = {v};" for k, v in values.items()]
             + [
                 "    }",
-                "    dependency recoveryBasis from validation to BlueDog::Requirements::selfRighting;",
+                "    dependency recoveryBasis from validation to BlueDogRequirementsEnvironment::selfRighting;",
             ]
         )
     if (
-        package != "BlueDog::Evidence::SizingContinuation"
+        package != "BlueDogEvidenceSizingContinuation"
         and (directory / "mission-candidate.json").exists()
     ):
         mission = run_record(directory, "mission-candidate.json")
@@ -305,7 +305,7 @@ def model_source(directory, package="BlueDog::Evidence::SizingContinuation"):
             + [f"        attribute {k} : Real = {v};" for k, v in values.items()]
             + [
                 "    }",
-                "    dependency missionBasis from mission to BlueDog::Analyses::MissionSimulation::MissionOutcome;",
+                "    dependency missionBasis from mission to BlueDogAnalysisMissionSimulation::MissionOutcome;",
             ]
         )
     lines += ["}"]
@@ -320,7 +320,7 @@ if __name__ == "__main__":
     parser.add_argument("--revision")
     parser.add_argument("--snapshot", action="store_true")
     parser.add_argument("--extra", action="append", default=[])
-    parser.add_argument("--package", default="BlueDog::Evidence::SizingContinuation")
+    parser.add_argument("--package", default="BlueDogEvidenceSizingContinuation")
     parser.add_argument(
         "--output",
         help="Legacy model projection path redirects to its canonical section; an output outside models exports a standalone leaf package",
@@ -341,12 +341,15 @@ if __name__ == "__main__":
     section = next(
         (key for key, package in SECTIONS.items() if package == args.package), None
     )
-    destination = (ROOT / args.output).resolve() if args.output else projection_path()
+    if section is None and not args.output:
+        parser.error("A standalone package requires --output outside models")
+    canonical_path = projection_path(section) if section is not None else None
+    destination = (ROOT / args.output).resolve() if args.output else canonical_path
     legacy = {
         ROOT / "models/evidence/sizing-continuation.sysml": "sizing-continuation",
         ROOT / "models/evidence/finite-passage-sizing.sysml": "finite-passage-sizing",
     }
-    if destination == projection_path() and section not in (
+    if destination == canonical_path and section not in (
         "sizing-continuation",
         "finite-passage-sizing",
     ):
@@ -356,7 +359,7 @@ if __name__ == "__main__":
     if destination in legacy and legacy[destination] != section:
         parser.error("--output projection identity disagrees with --package")
     try:
-        if destination == projection_path() or destination in legacy:
+        if destination == canonical_path or destination in legacy:
             if args.check:
                 check_projection(section, content)
             else:
@@ -364,7 +367,7 @@ if __name__ == "__main__":
         else:
             if destination.is_relative_to(ROOT / "models"):
                 parser.error(
-                    "Active project projections belong in models/blue-dog.sysml; standalone exports must be outside models"
+                    "Active projections use their declared models/evidence source; standalone exports must be outside models"
                 )
             if args.check:
                 if destination.read_text() != content:

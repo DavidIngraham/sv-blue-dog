@@ -12,12 +12,26 @@ def pytest_configure(config):
         "markers", "publication: reads a fully rendered project site"
     )
     config.addinivalue_line("markers", "integration: requires a live native service")
+    config.addinivalue_line(
+        "markers", "model: validates the engineering model through native objectives"
+    )
+    config.addinivalue_line(
+        "markers",
+        "tooling: checks adapters, numerical software, evidence or publishing",
+    )
 
 
 @pytest.hookimpl(tryfirst=True)
 def pytest_collection_modifyitems(items):
     """Mark tests that consume the rendered-site fixture, including indirect uses."""
+    root = Path(__file__).resolve().parents[1]
     for item in items:
+        relative = item.path.relative_to(root).as_posix()
+        item.add_marker(
+            pytest.mark.model
+            if relative.startswith("tests/model/")
+            else pytest.mark.tooling
+        )
         if "rendered_site" in item.fixturenames:
             item.add_marker(pytest.mark.publication)
 

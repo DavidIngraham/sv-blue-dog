@@ -1,0 +1,72 @@
+{
+  "purposeEdits": [
+    {
+      "source": "models/vehicle/verification/regression/command-state-cases.sysml",
+      "applied": true
+    },
+    {
+      "source": "models/vehicle/verification/regression/command-timing-cases.sysml",
+      "applied": true
+    },
+    {
+      "source": "models/vehicle/verification/regression/maneuver-domains.sysml",
+      "applied": true
+    },
+    {
+      "source": "models/vehicle/verification/regression/maneuver-sequences.sysml",
+      "applied": true
+    },
+    {
+      "source": "models/vehicle/verification/regression/mass-bookkeeping-cases.sysml",
+      "applied": true
+    },
+    {
+      "source": "models/vehicle/verification/regression/recovery-integration-fixtures.sysml",
+      "applied": true
+    },
+    {
+      "source": "models/vehicle/verification/regression/structural-sensitivity-cases.sysml",
+      "applied": true
+    },
+    {
+      "source": "models/vehicle/verification/regression/behavior-cases.sysml",
+      "applied": true
+    },
+    {
+      "source": "models/vehicle/verification/regression/surface-state-cases.sysml",
+      "applied": true
+    },
+    {
+      "source": "models/vehicle/verification/regression/maneuver-scheduling.sysml",
+      "applied": true
+    },
+    {
+      "source": "models/vehicle/verification/regression/energy-accounting-cases.sysml",
+      "applied": true
+    }
+  ],
+  "finalRemoval": {
+    "applied": true,
+    "changes": [
+      {
+        "edits": [
+          {
+            "newText": "",
+            "range": {
+              "end": {
+                "column": 1,
+                "line": 28
+              },
+              "start": {
+                "column": 1,
+                "line": 15
+              }
+            }
+          }
+        ],
+        "path": "vehicle/verification/regression/resistance-reference-cases.sysml"
+      }
+    ],
+    "version": 0
+  }
+}

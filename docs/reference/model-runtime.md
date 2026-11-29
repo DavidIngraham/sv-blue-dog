@@ -8,8 +8,8 @@ For repeatable model analyses, I can save a standalone model snapshot with OpenS
 
 ```sh
 uv run python -m tools.boat_analysis.cli record \
-  --case BlueDog::Analyses::EnvironmentReview::FetchSensitivity \
-  --case BlueDog::Analyses::EncounterReview::Acquisition \
+  --case BlueDogAnalysisEnvironmentReview::FetchSensitivity \
+  --case BlueDogAnalysisEncounterReview::Acquisition \
   --output build/analysis/review.sysml
 ```
 
@@ -34,7 +34,7 @@ uv run python -m tools.boat_analysis.cli study examples/studies/sail-trade.yaml 
 
 ## Run the named integration candidate
 
-[IC-01](../../models/blue-dog.sysml) owns the complete sizing design and its provisional integration assumptions, with design provenance in the immutable 15 October integration archive. The sizing adapter reads the model configuration and defaults to initial operating guesses from the 13 October SRR-readiness archive's `refinedReplay`; an explicitly supplied warm-start file can replace those guesses. Design values come from the named configuration, while warm starts supply numerical initial guesses.
+[IC-01](../../models/configurations/ic01.sysml) owns the complete sizing design and its provisional integration assumptions, with design provenance in the immutable 15 October integration archive. The sizing adapter reads the model configuration and defaults to initial operating guesses from the 13 October SRR-readiness archive's `refinedReplay`; an explicitly supplied warm-start file can replace those guesses. Design values come from the named configuration, while warm starts supply numerical initial guesses.
 
 ```sh
 uv run python -m tools.boat_analysis.mission.demonstration \
@@ -50,9 +50,23 @@ The audit uses native queries for every governing requirement, derivation, depen
 
 Use the locked environment and the pinned engine identified in [model conventions](../../models/README.md). An already synchronized environment can run the same commands with `.venv/bin/python` in place of `uv run python`. For MCP execution, select the same checkout and pinned revision used by the CLI and Python client.
 
-SysML owns the equations. Python assembles geometry, chooses operating cases and coordinates the optimizer. All native calculations use the reusable library’s [execution backend](../../packages/sysml-python/sysml_python/backends/native.py). Mass, operating performance, structural margins, passage feasibility, route screening, surface/wave helpers, recovery segments, hull resistance and hydrostatics have declarative exports. Preparation reads argument order, Real types, dimensions and named output tuples from OpenSysML's API element export. Application wiring supplies friendly argument aliases and selects model-exported defaults; the generated interface supplies vector widths and output labels.
+## Native execution and the compiled numerical path
 
-Mass, operating performance, structural margins, passage feasibility and route screening use declarative exports in [pyproject.toml](../../pyproject.toml). The [reusable SysML/Python library](../../packages/sysml-python/README.md) discovers their vector dimensions, delegates input-record generation to OpenSysML, evaluates model-owned defaults and compiles declared input checks. It still generates calculation-result wrappers for named return tuples. Surface and wave providers assemble external geometry and quadrature around generated calculations; the shared backend compiles those calculations. Named model results can be copied to arrays for NumPy operations. Geometry and interpreter reference experiments remain project-owned in the [reference preparation](../../tools/boat_analysis/model/preparation.py). Hydrostatic meshes use the same explicit batch API; the project sums the returned tetrahedron moments. Generated code and manifests remain build artifacts; fingerprints cover model and runtime sources.
+OpenSysML can evaluate calculations, execute actions, run analysis cases and query the model directly. Those operations use the pinned native runtime through its Python client, CLI or MCP service; they do not require generating C or invoking a C compiler for each model operation. Ordinary requirement queries, configuration accounting, supervisory decisions and analysis objectives use that path.
+
+The numerical optimizer has a different workload: repeated mass, force, structural and energy evaluations while SciPy adjusts a design and its operating states. Selected calculations are exported from SysML to C and built as shared libraries for that workload. The compiler is needed when preparing or rebuilding those exports, not to interpret every SysML analysis. The [declarative export configuration](../../pyproject.toml) identifies the compiled subset; it is not the inventory of everything OpenSysML can execute.
+
+| Responsibility | Implementation and source of authority |
+| --- | --- |
+| Requirements, configurations, equations, policy and objectives | Authored SysML in separate OOSEM packages |
+| Parsing, semantic queries, ordinary analysis/action execution and model rendering | Pinned OpenSysML native runtime and public APIs |
+| Repeated numerical calculation evaluation | C generated from selected SysML calculations, compiled through the reusable adapter |
+| Numerical search and physical geometry | Python/SciPy optimization, mesh construction, quadrature, interpolation and integration |
+| Aerodynamic evidence | OpenVSP geometry and VSPAERO solves, with source/settings provenance |
+| Model validation and software checks | Native objectives orchestrated by pytest; separate tests for Python algorithms, adapters and publication |
+| Articles and interactive views | Markdown and publishing adapters reading model/evidence outputs |
+
+Preparation reads the native calculation contracts, model-owned defaults, dimensions and named results. The [SysML/Python library](../../packages/sysml-python/README.md) generates records and wrappers and delegates compilation to its backend. Mass, operating performance, structural margins, passage feasibility, route screening, surface/wave helpers, recovery segments, resistance and hydrostatics have compiled exports. Python supplies mesh geometry and numerical reductions around those equations. Generated sources, wrappers and manifests are build artifacts, not separately authored engineering definitions.
 
 OpenSysML generates frozen, slotted dataclass snapshots from `MarineDesign` for operating state, aerodynamic coefficients, hydrostatic inputs, appendage loads, mass properties and passage conditions, alongside `Design` and `Parameters`. These input records expose named fields and `to_mapping()`; NumPy conversion uses `as_array(record)` and `from_array(RecordType, values)` from `sysml_python.records`. The model declares the numerical field order; the boundary packs by field name, including for batches. Mass dictionaries are also packed by name, so insertion order cannot alter the physics. The surface-wind provider uses the same packing contract. Optimizer coordinates, mesh geometry and low-level numerical arrays remain arrays; these records describe quantities exchanged between domain calculations.
 
@@ -76,7 +90,7 @@ The C wrapper calls the same generated calculation for each row and copies its o
 
 Wing-strip load integration uses this path. Independent operating-condition sweeps can use it too. A nonlinear solver's next trial still depends on the previous result, and a mission trajectory still advances chronologically; batching does not remove those dependencies. Parallel studies can use separate worker processes, each with its own native state. The runtime itself does not create workers. Solves and mission operations use an execution session: model and generated-source fingerprints are checked before the first calculation and before the operation returns. Nested calculations share the snapshot, while numerical input checks still run on each call. Source edits invalidate the operation at exit. This avoids checking every source file for every wind strip or recovery segment.
 
-Adding a supported calculation to the declarative library requires its SysML definition and an export declaration. It does not require a handwritten adapter or preparation function. The contract reader supports Real scalars, fixed vectors, and unbounded vectors whose size comes from a model-exported default. Unsupported schemas fail preparation. Physical preconditions are explicitly connected to their calculation; the generator does not infer engineering meaning. Hydrostatics uses the shared native batch loop, with mesh assembly and reduction in project geometry code. Resistance-domain screening is a project-owned policy over generated, named model results; it contains no compiler or ABI setup.
+Adding a calculation to the compiled numerical subset requires its SysML definition and an export declaration; ordinary native execution does not require that export. It does not require a handwritten adapter or preparation function. The contract reader supports Real scalars, fixed vectors, and unbounded vectors whose size comes from a model-exported default. Unsupported schemas fail preparation. Physical preconditions are explicitly connected to their calculation; the generator does not infer engineering meaning. Hydrostatics uses the shared native batch loop, with mesh assembly and reduction in project geometry code. Resistance-domain screening is a project-owned policy over generated, named model results; it contains no compiler or ABI setup.
 
 
 [Modeling method](../methods/modeling.md) · [Contributor guide](authoring.md)
@@ -91,7 +105,7 @@ uv run python -m tools.boat_analysis.model.architecture_audit --output build/arc
 
 The [architecture article](../architecture.md#logical-responsibilities-and-the-candidate-boat) renders the same native queries as tables. Coverage includes all current scenario steps and logical exchanges; it does not establish correct controller scheduling, installed transport, authority arbitration or physical independence. Unresolved interfaces remain in the correspondence model. The audit does not reclassify historical analyses as IC-01 studies.
 
-The [mission supervisor](../../models/blue-dog.sysml) executes through OpenSysML's native action API. `HandleEvent` determines the response to an observation or intervention. `SupervisoryCycle` determines sailing, gate-scoring and harvest permissions, operating mode, persistent abort and qualification state, and whether an abort alert is attempted or queued. `RecoveryAuthority` permits recovery after primary steering or power loss only when an explicitly independent, powered path is supplied. `FallbackPolicy` decides whether the available, permitted recovery path can be attempted or the vessel must continue drifting. Dependencies connect these actions to the logical scenarios. Supervisor and capsize decisions are allocated to logical supervision; recovery authority and fallback decisions are allocated to logical recovery management. Named candidate mappings distinguish the primary supervisor's sailing permissions from the recovery controller's qualification restrictions and fallback authority. Primary-loss startup, peer timeout and authority arbitration still need implementation and evidence.
+The [mission supervisor](../../models/vehicle/behavior/mission-policy.sysml) executes through OpenSysML's native action API. `HandleEvent` determines the response to an observation or intervention. `SupervisoryCycle` determines sailing, gate-scoring and harvest permissions, operating mode, persistent abort and qualification state, and whether an abort alert is attempted or queued. `RecoveryAuthority` permits recovery after primary steering or power loss only when an explicitly independent, powered path is supplied. `FallbackPolicy` decides whether the available, permitted recovery path can be attempted or the vessel must continue drifting. Dependencies connect these actions to the logical scenarios. Supervisor and capsize decisions are allocated to logical supervision; recovery authority and fallback decisions are allocated to logical recovery management. Named candidate mappings distinguish the primary supervisor's sailing permissions from the recovery controller's qualification restrictions and fallback authority. Primary-loss startup, peer timeout and authority arbitration still need implementation and evidence.
 
 Python supplies observations, computes chart and traffic geometry, ranks feasible headings and integrates motion and energy. It dispatches the action outputs to those mechanisms. The supervisor's traffic mode identifies a predicted encounter; avoidance geometry and maneuver selection remain conceptual Python calculations. This is a partial executable logical architecture, not a complete autopilot or a verified sensing system.
 
@@ -110,7 +124,7 @@ Each result includes `logic_trace`, with the action name, simulation time, input
 
 Run the original conceptual campaign with `uv run python -m tools.boat_analysis.mission.campaign --count 32`, or add `--candidate build/analysis/sizing-continuation.json` for a freshly checked sizing result. It records the model inputs, source hashes, seeds, generated traffic counts, gate events and chronological histories. The numerical horizon can be extended without turning incomplete observations into failures.
 
-Forecast-service loss and forecast invalidity are separate scenario events. A service outage alone preserves the qualifying attempt; a forecast declared no longer applicable triggers autonomous recovery. A manually supplied weather update disqualifies the attempt. These cases exercise mission policy; they do not yet validate a forecast-applicability estimator or an operational weather-service integration.
+Forecast-service loss and forecast invalidity are separate scenario events. A service outage alone preserves the qualifying attempt; a forecast declared no longer applicable triggers safety abort and the selected recovery response. IC-01 requests onboard recovery; NR-01 requests team retrieval. The existing continuous recovery simulator models the onboard path and does not simulate a kayak interception. A manually supplied weather update disqualifies the attempt. These cases exercise mission policy; they do not yet validate a forecast-applicability estimator or an operational weather-service integration.
 
 
 ## Reproducing the IC-01 integration
@@ -128,7 +142,7 @@ For installed sensing inputs, the [measurement format and importer](sensing-meas
 
 ## Consumer gates and qualification restoration
 
-`BlueDog::Behavior::Contracts` supplies partial native action contracts for observation usability, sailing actuation, recovery motor enable and qualification restoration. Observation assessment reuses the typed interface predicate. Applicability, authority, physical availability and durable-record inputs require established evidence; the actions do not infer them from connectivity. `MissionLogic.restore_qualification` executes the native restoration policy and records its inputs and result. It preserves a live disqualification and applies the nonqualifying fallback to an invalid record. This API restores qualification only, without claiming a complete watchdog/storage implementation or deadline verification.
+`BlueDogBehavior::Contracts` supplies partial native action contracts for observation usability, sailing actuation, recovery motor enable and qualification restoration. Observation assessment reuses the typed interface predicate. Applicability, authority, physical availability and durable-record inputs require established evidence; the actions do not infer them from connectivity. `MissionLogic.restore_qualification` executes the native restoration policy and records its inputs and result. It preserves a live disqualification and applies the nonqualifying fallback to an invalid record. This API restores qualification only, without claiming a complete watchdog/storage implementation or deadline verification.
 
 The recovery scenario explicitly orders durable disqualification acknowledgment before actuation. The post-actuation record describes observed execution disposition, not a predicted shore arrival. Native regressions test each motor barrier, unknown state, missing acknowledgment, expired command/permission and fault restoration. The conceptual simulator still supplies scalar observations and does not implement the candidate message serialization, storage protocol or hardware interlocks.
 
@@ -143,8 +157,7 @@ This native audit inventories project verification definitions, method metadata,
 Audit the initial Gorge hazard argument with
 `python -m tools.boat_analysis.model.safety_audit --output /tmp/safety-audit.json`.
 It groups native-resolved contributor/control/verification endpoints and executes
-the native FMEA and hazard review preconditions. Six unresolved hazard records
-are expected. Neither the inventory nor review flags accept risk or prove control
+the native FMEA and hazard review preconditions. The report identifies unresolved hazard records from the current model. Neither the inventory nor review flags accept risk or prove control
 effectiveness; acceptance records and actual authority remain separate inputs.
 
 ## Configuration and accounting audit
@@ -177,9 +190,9 @@ fingerprints. Compare its recorded-model digest before interpreting the companio
 ### Decision and trade applicability
 
 Run `python -m tools.boat_analysis.model.decision_audit --output build/analysis/decision-audit.json`
-for the native inventory of 20 decision-record items, 80 allocation/procedure review
+for the native inventory of decision records, allocation/procedure review
 annotations and declared rig criterion basis. It checks item kinds, record states,
-metadata inheritance and register coverage, including the six retained design-basis
+metadata inheritance and register coverage, including the declared design-basis
 records. It executes the three existing unknown-evidence assessments, not physical
 verification or a weighted hardware downselect. The seven-entry legacy evidence
 vector retains its order: entries1-6 are declared mandatory groups; entry7 is the
@@ -187,8 +200,18 @@ provisional reliability study. `qualified` is retained as a compatibility name f
 `declaredMandatoryGatesMet`, not physical qualification. Inspect study disposition
 separately and establish evidence adequacy and full system acceptance before use.
 
-Native TradeStudies examples in the decision skill use synthetic numbers solely
-to check scalar selection, ties and missing inputs. A native selectedAlternative
-may be the first among equals; inspect every evaluation/error/tie and assess
-admissibility before interpreting it as a recommendation. No production rig scores,
-weights, accepted reliability rates or actual selection are supplied by those examples.
+A native trade-study selection must be interpreted with its applicability, supplied evidence, errors and ties. A selected alternative is not a physical qualification or permission to treat missing evidence as an accepted score.
+
+## Aerodynamic evidence loop
+
+The [heel sweep](../../tools/boat_analysis/aerodynamics/vsp/heel_sweep.py) reads `BlueDogAnalysisWingHeel::sweepInputs`; the [convergence study](../../tools/boat_analysis/aerodynamics/vsp/convergence.py) reads `BlueDogAnalysisAerodynamicPolicy::convergenceInputs`. Python builds the geometry and invokes the external OpenVSP/VSPAERO binaries, then records settings, outputs and source hashes. The boat analysis consumes the resulting aerodynamic data within its declared validity bounds.
+
+The [main polar-grid driver](../../tools/boat_analysis/aerodynamics/vsp/polar_grid.py) still declares its aspect-ratio, camber and forward/reverse sampling in Python. Its sweep ranges are not generated from the candidate search domain. The [direct candidate check](../../tools/boat_analysis/aerodynamics/vsp/check_candidate.py) reads a current sizing-result record and compares its aspect/camber point with the grid. Thus the feedback loop exists but is only partly model-driven: changed candidate coverage can require a separately configured external sweep and evidence review. Publication renders retained aerodynamic results and does not launch VSPAERO.
+
+## Test ownership and iteration
+
+`tests/model` discovers and executes model-owned objectives and native consistency queries. It does not maintain a Python list of expected boat budgets or relationships. `tests/tooling` checks numerical algorithms, protocol/record transport, integration, provenance and publication; synthetic native fixtures can supply inputs without duplicating production equations or acceptance limits. A native requirement verdict and a successful adapter test answer different questions.
+
+`python -m tools.testing` selects the bounded fast suite. Use `--suite model` for model checks, `--suite publication` for publishing checks, or explicit test selections for a focused integration change. `--suite acceptance` is the full CI/release gate. After model, runtime or dependency changes, prepare once and run affected checks; prose-only edits need publication and documentation validation. Keep shared preparation, tests and publishing serial. Reuse immutable model loads for independent evaluations, while preserving fresh call inputs and isolated source-mutation checks.
+
+The [testing guide](../../TESTING.md) describes suite budgets and timing receipts. Build and test caches are tied to source and toolchain identity; cached output is not evidence for changed inputs.

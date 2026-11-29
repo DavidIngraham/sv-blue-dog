@@ -5,6 +5,7 @@ A candidate is not accepted as verified until finer, free-pitch replay succeeds.
 """
 
 from sysml_python import execution_session
+from .installation import assess_installation, require_installation
 from tools.boat_analysis.evidence.records import (
     input_record,
     input_path,
@@ -21,7 +22,7 @@ from tools.boat_analysis.model.vessel import CoupledModel
 from tools.boat_analysis.generated import AppendageLoads, Design, OperatingState
 from tools.boat_analysis.generated import structure, concept, Passage, route
 from tools.boat_analysis.model.hydrostatic_mesh import equilibrium
-from tools.boat_analysis.model.runtime import ROOT
+from tools.boat_analysis.model.runtime import ROOT, load_model, scalar_calculation
 from tools.boat_analysis.evidence.records import digest, validate
 
 
@@ -38,6 +39,8 @@ class Problem:
     ):
         if route_profile not in ("challenge", "all-season"):
             raise ValueError("Unknown route profile")
+        self.installation_context = "Reference"
+        self.allocation_study = False
         self.route_profile = route_profile
         self.resolution = resolution
         # Numerical allowance for coarse fixed-pitch versus refined free-pitch VMG.
@@ -149,6 +152,27 @@ class Problem:
         self.derivatives = None
         self.design_cache = None
         self.checkpoint_path = ROOT / ".tools/coupled-search-progress.json"
+
+    def installation_assessment(self, numerical_pass=False):
+        """Bind actual solver budget inputs to the declared native equipment context."""
+        return assess_installation(
+            self.installation_context,
+            allocation_study=self.allocation_study,
+            numerical_pass=numerical_pass,
+            parameters=dict(
+                zip(self.parameter_names, self.model.parameters, strict=True)
+            ),
+        )
+
+    def admit_search(self):
+        """Reject unmatched or unclosed equipment before iterative numerical work."""
+        return require_installation(
+            self.installation_context,
+            allocation_study=self.allocation_study,
+            parameters=dict(
+                zip(self.parameter_names, self.model.parameters, strict=True)
+            ),
+        )
 
     def design_data(self, x):
         """Cache mass, geometry, upright equilibrium, and coarse righting screens for a design."""
@@ -460,19 +484,36 @@ class Problem:
         x[self.design_index["rudder_glass_kg_m2"]] = 0.6
         return np.clip((np.r_[x, states] - self.lo) / self.span, 1e-5, 1 - 1e-5)
 
-    def feasible(self, z, tolerance=1e-4):
-        """Check that equality errors and negative margins lie within the supplied tolerance."""
+    def feasible(self, z, tolerance=None):
+        """Ask the model to screen numerical extrema; an omitted tolerance uses its declared default."""
         r = self.evaluate(z)
-        return bool(np.abs(r["eq"]).max() < tolerance and r["ineq"].min() > -tolerance)
+        arguments = [float(np.abs(r["eq"]).max()), float(r["ineq"].min())]
+        if tolerance is not None:
+            arguments.append(tolerance)
+        return scalar_calculation(
+            load_model(),
+            "BlueDogAnalysisSizing::NumericalScreens::CoarseFeasible",
+            arguments=arguments,
+        )
 
 
-def run(budget, resume=False, resolution=12, route_profile="challenge"):
+def run(
+    budget,
+    resume=False,
+    resolution=12,
+    route_profile="challenge",
+    *,
+    allocation_study=False,
+):
     """Search for a coarse feasible design and write the sizing report and checkpoints.
 
     budget bounds optimizer effort, not wall-clock time. resume reuses a compatible
     checkpoint; resolution controls geometry sampling. Reported coarse feasibility
     still requires refined replay before engineering acceptance."""
+    require_installation(allocation_study=allocation_study)
     p = Problem(resolution, route_profile)
+    p.allocation_study = allocation_study
+    p.admit_search()
     initial = p.initial()
     checkpoint_hash = None
     if resume:
@@ -517,7 +558,7 @@ def run(budget, resume=False, resolution=12, route_profile="challenge"):
         **p.model.c["sourceHashes"],
         **p.model.operating_contract["sourceHashes"],
         **source_hashes(sources),
-        "models/blue-dog.sysml": digest(ROOT / "models/blue-dog.sysml"),
+        "models/analyses/sizing.sysml": digest(ROOT / "models/analyses/sizing.sysml"),
     }
 
     if np.abs(p.evaluate(initial)["eq"]).max() > 1e-4:
@@ -680,6 +721,7 @@ def run(budget, resume=False, resolution=12, route_profile="challenge"):
         "maxEquilibriumResidual": float(np.abs(r["eq"]).max()),
         "minimumMargin": float(r["ineq"].min()),
         "coarseFeasible": p.feasible(best),
+        "installationAssessment": p.installation_assessment(p.feasible(best)),
         "optimizerMessage": message,
         "feasibilityRestorationMessage": repair_message,
         "lastOptimizerAttempt": last_attempt,
@@ -723,5 +765,16 @@ if __name__ == "__main__":
     parser.add_argument(
         "--route-profile", choices=["challenge", "all-season"], default="challenge"
     )
+    parser.add_argument(
+        "--allocation-study",
+        action="store_true",
+        help="Allow conditional sizing with open installation records",
+    )
     args = parser.parse_args()
-    run(args.budget, args.resume, args.resolution, args.route_profile)
+    run(
+        args.budget,
+        args.resume,
+        args.resolution,
+        args.route_profile,
+        allocation_study=args.allocation_study,
+    )

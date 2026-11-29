@@ -1,0 +1,110 @@
+def compose_candidate(model, frames, assurance):
+    """Wire native results into the native conjunction; no rule decisions here.
+
+    This experiment checks one fixture/installation case. Complete installed
+    equipment coverage remains an explicit applicability/evidence assessment.
+    """
+    results = {name: assess(model, inputs, name) for name, inputs in frames.items()}
+    mapping = {
+        "generalSupported": ("InlandExtended::General", "assessmentSupported"),
+        "pairwiseSupported": (
+            "InlandNavigationExperiment::Assess",
+            "selectionSupported",
+        ),
+        "restrictedVisibilitySupported": (
+            "InlandExtended::RestrictedVisibility",
+            "candidateSupported",
+        ),
+        "channelSupported": ("InlandExtended::ChannelsAndTSS", "channelSupported"),
+        "tssSupported": ("InlandExtended::ChannelsAndTSS", "tssSupported"),
+        "signalsSupported": ("InlandExtended::Signals", "candidateSupported"),
+        "displaySupported": (
+            "InlandExtended::LightsAndShapes",
+            "displayEvidenceSupported",
+        ),
+        "fixturesSupported": ("InlandExtended::LightFixture", "fixtureSupported"),
+        "installationSupported": (
+            "InlandExtended::Installation",
+            "installationSupported",
+        ),
+        "soundSupported": ("InlandExtended::SoundAppliance", "equipmentSupported"),
+        "specialCasesSupported": (
+            "InlandExtended::ExemptionsAndSpecialCases",
+            "assessmentSupported",
+        ),
+    }
+    mapping.update(
+        specialDisplaysSupported=(
+            "InlandExtended::SpecialDisplays",
+            "displayAlternativeSupported",
+        ),
+        passageProtocolSupported=(
+            "InlandExtended::PassageProtocol",
+            "protocolSupported",
+        ),
+        distressCatalogSupported=("InlandExtended::DistressCatalog", "useSupported"),
+    )
+    inputs = {key: results[name][output] for key, (name, output) in mapping.items()}
+    if set(assurance) != {"additionalApplicableClausesReviewed"}:
+        raise ValueError(
+            "Assurance may only supply additionalApplicableClausesReviewed"
+        )
+    inputs.update(assurance)
+    core = frames["InlandNavigationExperiment::Assess"]
+    channel = frames["InlandExtended::ChannelsAndTSS"]
+    visibility = frames["InlandExtended::RestrictedVisibility"]
+    lights = frames["InlandExtended::LightsAndShapes"]
+    signals = frames["InlandExtended::Signals"]
+    protocol = frames["InlandExtended::PassageProtocol"]
+    signal_result = results["InlandExtended::Signals"]
+    shared = dict(
+        signalExchangeRequired=signal_result["maneuverSignalRequired"]
+        or signal_result["answerSameSignalRequired"]
+        or signal_result["precautionUntilAgreementRequired"],
+        protocolExchangeRequired=protocol["requiredExchange"],
+        signalAgreement=signals["passingAgreementReached"],
+        protocolAgreement=results["InlandExtended::PassageProtocol"][
+            "currentAgreement"
+        ],
+        coreAgreement=core["passageAgreement"],
+        coreLengthM=core["ownLengthM"],
+        channelLengthM=channel["lengthM"],
+        lightLengthM=lights["lengthM"],
+        fixtureLengthM=frames["InlandExtended::LightFixture"]["lengthM"],
+        installationLengthM=frames["InlandExtended::Installation"]["lengthM"],
+        soundLengthM=frames["InlandExtended::SoundAppliance"]["lengthM"],
+        signalLengthM=signals["lengthM"],
+        specialLengthM=frames["InlandExtended::ExemptionsAndSpecialCases"]["lengthM"],
+        coreSight=core["inSight"],
+        visibilitySight=visibility["inSight"],
+        signalSight=signals["inSight"],
+        coreRisk=core["riskOfCollision"],
+        generalRisk=frames["InlandExtended::General"]["riskAssessment"],
+        visibilityRisk=visibility["risk"],
+        coreChannel=core["channelContext"],
+        channel=channel["channel"],
+        coreConfined=core["otherConfinedToChannel"],
+        confined=channel["otherConfined"],
+        coreCrossing=core["crossingChannel"],
+        crossing=channel["crossingChannel"],
+        coreNavigatingChannel=core["otherNavigatingChannel"],
+        navigatingChannel=channel["otherNavigatingChannel"],
+        coreKind=core["ownKind"],
+        lightMode=lights["mode"],
+        signalMode=signals["mode"],
+        sailAlsoPowered=lights["sailAlsoPowered"],
+        generalRiskPresent=results["InlandExtended::General"]["rule7RiskPresent"],
+        coreRestricted=core["restrictedVisibility"],
+        lightRestricted=lights["restrictedVisibility"],
+        signalRestricted=signals["restrictedVisibility"],
+        visibilityRestricted=visibility["inOrNearRestricted"],
+    )
+    consistency = assess(model, shared, "InlandExtended::SnapshotConsistency")
+    results["InlandExtended::SnapshotConsistency"] = consistency
+    inputs["factsConsistent"] = consistency["consistent"]
+    inputs["inSight"] = visibility["inSight"]
+    inputs["inOrNearRestricted"] = visibility["inOrNearRestricted"]
+    results["InlandExtended::CandidateAssessment"] = assess(
+        model, inputs, "InlandExtended::CandidateAssessment"
+    )
+    return results

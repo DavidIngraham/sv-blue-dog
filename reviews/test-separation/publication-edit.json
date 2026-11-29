@@ -1,0 +1,23 @@
+{
+  "status": "authoring only; not executed or rendered",
+  "removedScopes": [
+    "BlueDogRegression",
+    "BlueDogRegressionAdditionalCases",
+    "BlueDogRegressionAppendages",
+    "BlueDogRegressionBehaviorCases",
+    "BlueDogRegressionBudgetAndNumericalCases",
+    "BlueDogRegressionClassDetection",
+    "BlueDogRegressionConsumerSequenceCases",
+    "BlueDogRegressionEncounterEnvelope",
+    "BlueDogRegressionEnergy",
+    "BlueDogRegressionEvidenceEligibility",
+    "BlueDogRegressionExecutableRequirements",
+    "BlueDogRegressionInterfaceCases",
+    "BlueDogRegressionRecoveryTrade",
+    "BlueDogRegressionReferenceBenchmarks",
+    "BlueDogRegressionReliability",
+    "BlueDogRegressionSailTrade",
+    "BlueDogRegressionSailing",
+    "BlueDogRegressionStructuralAcceptance"
+  ]
+}

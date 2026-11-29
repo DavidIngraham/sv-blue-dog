@@ -6,9 +6,37 @@ These studies use the archived 1.4 m and approximately 2 m configurations, not I
 
 The environmental replay starts from the archived boat dimensions and re-solves its sailing controls. Wind is explicitly referenced to 10 m above mean water. Eight strips along the wing use a neutral logarithmic profile; each strip samples its own apparent wind, incidence, polar coefficients, force and moment. Local incidence outside the saved aerodynamic grid makes the operating state unsupported. This is a first shear approximation using finite-wing coefficients locally, not a new lifting-line solution or a measured Gorge wind profile.
 
-The [surface-environment model](../../models/blue-dog.sysml) owns roughness, reference height, effective fetch and wake assumptions. Its dependencies link the calculation to progress, wind, wave, current and recovery requirements. The [reusable library](../../models/libraries/analysis.sysml) owns the executable wind and wave arithmetic. The neutral profile follows the [NREL wind-height discussion](https://www.nrel.gov/docs/fy21osti/78412.pdf); fetch growth uses the [SMB deep-water equations](https://cosefm.cee.wisc.edu/CEE514_Coastal_Engineering/Online_Solver/Wind_Waves.html).
+The [surface-environment model](../../models/analyses/surface-environment.sysml) owns roughness, reference height, effective fetch and wake assumptions. Its dependencies link the calculation to progress, wind, wave, current and recovery requirements. The [reusable library](../../models/libraries/marine/surface.sysml) owns the executable wind and wave arithmetic. The neutral profile follows the [NREL wind-height discussion](https://www.nrel.gov/docs/fy21osti/78412.pdf); fetch growth uses the [SMB deep-water equations](https://cosefm.cee.wisc.edu/CEE514_Coastal_Engineering/Online_Solver/Wind_Waves.html).
 
 Wind seas retain energy after a wind reversal, so opposing wave trains can coexist. Effective fetch is a declared scenario input, not a chart-derived distance or an observed wave forecast. Nearby powered traffic triggers a short wake encounter. The wave-current screen applies deep-water dispersion and action-flux transport as an entry-from-still-water sensitivity; it does not claim that a spatially uniform current causes shoaling. The directional resistance coefficient remains uncalibrated. The mission provider translates added resistance into a speed sensitivity using a local quadratic resistance approximation and no surfing credit.
+
+The current [executable environmental history](../../models/analyses/surface-execution.sysml)
+retains directional components between hourly observations, including components
+too small to report. A returning wind can build on that retained state. The same
+package owns wake eligibility and lifetime: an eligible nearby actor creates one
+wake, which expires at its declared end time and cannot retrigger during the same
+encounter. Geometry supplies range and radial propagation direction. These remain
+synthetic environmental hypotheses; they do not establish an observed wave spectrum
+or a measured wake envelope, and do not alter the archived results below.
+
+The [numerical consistency cases](../../models/vehicle/verification/regression/surface-numerics-cases.sysml)
+declare the operating fixtures and acceptance limits in SysML. They compare uniform
+flow with the upright force calculation, refine strip integration, impose heave and
+roll, and approach the zero-wave limit. External providers perform polar lookup,
+quadrature and point geometry; native objectives judge their returned observations.
+The [fixtures](../../models/vehicle/verification/regression/surface-numerics-fixtures.sysml)
+combine referenced design dimensions with explicitly synthetic mass and hydro data.
+Their prescribed zero-motion response is a numerical limit, not a measured vessel
+response or evidence of equilibrium.
+
+The [environmental fixtures](../../models/vehicle/verification/regression/environment-fixtures.sysml)
+also declare cache nodes, support flags, query sequences and short missions. Their
+[native objectives](../../models/vehicle/verification/regression/environment-cases.sysml)
+check unsupported wind brackets, wave-cache bounds, one-shot wake speed effects and
+mission clearance observations. A separate prescribed-provider hypothesis reports
+zero retained speed to check that a wave-aware performance cache supplies its own
+speed and electrical demand without a second resistance penalty. This checks the
+consumer's use of observations; it does not calibrate the resistance model.
 
 The replay reports sea height, added resistance, retained speed, wave-model coverage, and possible deck/wing contact or appendage exposure. A phase-resolved motion screen moves the vessel in heave, pitch and roll and compares its points with the local water surface. The wing samples wind at its changing height above **mean water**. Translation and rotational point velocity change apparent wind; rotation also changes incidence and force direction. This avoids subtracting a crest from the clearance of a boat that rises with it.
 
@@ -73,7 +101,7 @@ flowchart TD
     cache --> voyage["Same course, weather and traffic seeds"]
 ```
 
-The [wave-performance policy](../../models/blue-dog.sysml) owns the test waves and acceptance screens. The [reusable equations](../../models/libraries/analysis.sysml) have no project-specific requirement dependencies. Capytaine's [problem setup](https://capytaine.org/stable/user_manual/problem_setup.html) and [response inputs](https://capytaine.org/stable/user_manual/hydrostatics.html) define the external solver boundary.
+The [wave-performance policy](../../models/analyses/wave-performance.sysml) owns the test waves and acceptance screens. The [reusable equations](../../models/libraries/marine/wave-performance.sysml) have no project-specific requirement dependencies. Capytaine's [problem setup](https://capytaine.org/stable/user_manual/problem_setup.html) and [response inputs](https://capytaine.org/stable/user_manual/hydrostatics.html) define the external solver boundary.
 
 This is a linear-response engineering model. Equipment is represented by allocated point masses; structural skin and ribs have distributed inertia. Additional viscous damping is a declared 5% hypothesis. The reference wetted geometry is upright, and the wing inertia uses reference trim. Mean pitch remains constrained as in the preceding operating model; its hydrostatic bias is recorded rather than treated as a solved sailing-pitch equilibrium. The existing uncalibrated mean wave-resistance allowance is applied once inside the sailing balance; first-order radiation/diffraction does not replace it with a validated second-order drift calculation. The mission engine does not apply a second speed penalty.
 

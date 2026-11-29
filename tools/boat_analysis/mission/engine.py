@@ -25,7 +25,7 @@ from tools.boat_analysis.model.runtime import (
 
 def mission_inputs():
     """Read mission-simulation defaults from the native model."""
-    return analysis_values("BlueDog::Analyses::MissionSimulation::Inputs")
+    return analysis_values("BlueDogAnalysisMissionSimulation::Inputs")
 
 
 @dataclass(frozen=True)
@@ -85,7 +85,7 @@ def evaluate_outcome(*facts):
         raise TypeError("MissionOutcome facts must be Boolean")
     return scalar_calculation(
         load_model(),
-        "BlueDog::Analyses::MissionSimulation::MissionOutcome",
+        "BlueDogAnalysisMissionSimulation::MissionOutcome",
         arguments=[bool(fact) for fact in facts],
     )
 
@@ -115,6 +115,7 @@ def simulate(
     observations=None,
     recovery_observations=None,
     navigation=None,
+    surface_effects=None,
 ):
     """Execute legacy kinematics unless inputs['maneuverDynamics'] is supplied.
 
@@ -124,6 +125,9 @@ def simulate(
     previous target. Achieved headings query the same candidate/wave speed
     provider as the controller; maneuver loss is applied to that speed demand.
     Heading forecasts and powered recovery remain kinematic approximations.
+    Optional surface_effects supplies a WaveEffects-compatible observation provider;
+    the caller must identify its configuration and intended use. The normal path
+    constructs WaveEffects from surfaceEnvironment. Each run owns its provider.
     """
     if navigation is not None and observations is None:
         raise ValueError(
@@ -161,9 +165,7 @@ def simulate(
         inputs.get("commandLatencySeconds", 0.0), maneuver_time, dynamics=dynamics
     )
     continue_after_abort = inputs.get("continueAfterAbort", True)
-    capacity, stored, reserve, load, maneuver_wh, solar, charging, discharge = inputs[
-        "energy"
-    ]
+    capacity, stored, reserve, load, maneuver_wh, _, _, discharge = inputs["energy"]
     recovery_bank = inputs.get("recoveryBatteryWh")
     bank_standby = inputs.get("recoveryStandbyW", 0.0)
     if recovery_bank is not None and (
@@ -185,7 +187,7 @@ def simulate(
         wave_performance = WavePerformance(inputs["wavePerformance"])
         performance = wave_performance
     outside_coverage = 0.0
-    wave_effects = None
+    wave_effects = surface_effects
     wave_summary = dict(
         maximumSignificantHeightM=0.0,
         maximumAddedResistanceN=0.0,
@@ -223,8 +225,11 @@ def simulate(
         raise ValueError("Invalid mission time or energy inputs")
     if not water.covers(route):
         raise ValueError("Reference route lies outside permitted analysis domain")
+    from .energy import EnergyAccounting
+
+    energy_accounting = EnergyAccounting(inputs)
     weather = weather or WeatherHistory(inputs["weather"], hours, seed, stochastic)
-    if "surfaceEnvironment" in inputs:
+    if "surfaceEnvironment" in inputs and wave_effects is None:
         from tools.boat_analysis.environment.surface import WaveEffects
 
         wave_effects = WaveEffects(inputs, weather, traffic)
@@ -305,9 +310,8 @@ def simulate(
         if dynamics is not None:
             observed.timing_trace.append(
                 dict(
-                    maneuverModel="bounded-rate-hypothesis",
+                    **dynamics.scope,
                     coefficients=dynamics.coefficients,
-                    physicalValidation=False,
                     steps=dynamics.trace,
                 )
             )
@@ -407,14 +411,11 @@ def simulate(
             independent_active = recovery_bank is not None and inputs.get(
                 "independentRecovery", False
             )
-            essential = (
-                0.0
-                if cause == "power_loss" and not independent_active
-                else (
-                    recovery_planner.capability.essential_w
-                    if recovery_planner
-                    else load / discharge
-                )
+            essential = energy_accounting.essential_power(
+                cause,
+                independent_active,
+                recovery_planner.capability.essential_w if recovery_planner else None,
+                load,
             )
             drift_started = seconds
             drift = execute_drift(
@@ -441,8 +442,8 @@ def simulate(
             )
             minimum = min(minimum, stored)
             if recovery_bank is not None:
-                recovery_bank = max(
-                    0.0, recovery_bank - (seconds - drift_started) * essential / 3600
+                recovery_bank = energy_accounting.withdraw(
+                    recovery_bank, essential, seconds - drift_started
                 )
             consequence_summary = asdict(drift)
             if recovery_bank is not None:
@@ -639,7 +640,7 @@ def simulate(
         if supervisor["abortLatchedNext"]:
             return abort("required_safety_unconfirmed", decision=supervisor)
         if command_clock.advance(seconds):
-            stored -= maneuver_wh
+            stored = energy_accounting.maneuver(stored, maneuver_wh)
             minimum = min(minimum, stored)
         heading = command_clock.heading
         contacts = (
@@ -656,16 +657,15 @@ def simulate(
                 return abort("no_modeled_recovery_route")
             if recovery_bank is None:
                 reserve = plan.reserve_wh
-            elif (
-                recovery_bank <= plan.reserve_wh + bank_standby * control_period / 3600
+            elif energy_accounting.recovery_reserve_threatened(
+                recovery_bank, plan.reserve_wh, bank_standby, control_period
             ):
                 return abort(
                     "independent_recovery_reserve_trigger", reserve_threatened=True
                 )
-            decision_allowance = (
-                load / discharge
-            ) * control_period / 3600 + maneuver_wh
-            if stored <= reserve + decision_allowance:
+            if energy_accounting.main_reserve_threatened(
+                stored, reserve, load, control_period, maneuver_wh
+            ):
                 reserve_protected = stored >= reserve
                 return abort("course_recovery_reserve_trigger", reserve_threatened=True)
         if wave_effects is not None:
@@ -935,7 +935,7 @@ def simulate(
                 kind = maneuver_kind(dynamics.heading, proposed, wind_angle)
             command_clock.select(seconds, proposed, turn[choice], kind=kind)
             if command_clock.advance(seconds):
-                stored -= maneuver_wh
+                stored = energy_accounting.maneuver(stored, maneuver_wh)
                 minimum = min(minimum, stored)
             heading = command_clock.heading
         elif (
@@ -1193,24 +1193,15 @@ def simulate(
         position = endpoint
         if performance and not performance.covered(state.wind_mps):
             outside_coverage += interval
-        if "storage" in inputs:
-            bus = (
-                solar * state.solar_fraction if supervisor["harvestPermitted"] else 0.0
-            ) - load
-            net = (
-                min(bus * charging, inputs["storage"]["maxChargeW"])
-                if bus >= 0
-                else bus / discharge
-            ) - inputs["storage"]["selfDischargeW"]
-        else:
-            net = (
-                solar * state.solar_fraction * charging
-                if supervisor["harvestPermitted"]
-                else 0.0
-            ) - load / discharge
-        stored = min(capacity, stored + net * interval / 3600)
-        if recovery_bank is not None:
-            recovery_bank = max(0.0, recovery_bank - bank_standby * interval / 3600)
+        stored, recovery_bank = energy_accounting.advance(
+            stored,
+            load,
+            state.solar_fraction,
+            supervisor["harvestPermitted"],
+            interval,
+            recovery_bank,
+            bank_standby,
+        )
         minimum = min(minimum, stored)
         seconds += interval
         distance += float(np.linalg.norm(position - previous))

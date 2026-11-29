@@ -1,0 +1,75 @@
+{
+  "validationEnvironment": "Existing isolated WSL Ubuntu-24.04 checkout; pinned native OpenSysML v0.13.0 df402e904b2d227aef4718b908adcf3630241706",
+  "preparation": "Passed after final model changes",
+  "nativeCases": 404,
+  "result": "All native cases, runner controls and affected integration checks passed across focused reruns. Earlier failures are preserved in their original receipts and resolved by the final/search receipts.",
+  "scopedPublication": "4 passed; current native analysis/configuration/verification pages and DFMEA trace links",
+  "fullPublication": {
+    "status": "blocked",
+    "log": "build/analysis/native-model-execution-publication.log",
+    "reason": "Pre-existing archived geometry source changed: tools/boat_analysis/geometry/laminate.py",
+    "geometrySourceChangedByTask": false
+  },
+  "fullAcceptance": "Not run; CI/release gate",
+  "ruff": "130 tools files formatted; tools and new runner/review public interfaces pass pinned Ruff 0.17.6 checks",
+  "runs": [
+    {
+      "receipt": "build/analysis/native-model-execution-focused.xml",
+      "name": "pytest",
+      "errors": "1",
+      "failures": "6",
+      "skipped": "0",
+      "tests": "518",
+      "time": "316.393",
+      "timestamp": "2026-11-27T15:00:39.808836-08:00",
+      "hostname": "dmi-thinkpad",
+      "failedCases": [
+        "test_new_nested_cases_are_discovered_and_unsupported_kinds_rejected[analysis]",
+        "test_empty_native_inventory_is_rejected",
+        "test_current_replay_has_all_scenarios_and_native_reviews_match_evidence",
+        "test_all_top_level_design_parameter_parts_have_context_and_no_acceptance",
+        "test_native_use_inventory_covers_definitions_and_configured_usages",
+        "test_new_nested_typed_analysis_is_registered_without_a_package_list_edit",
+        "test_all_project_definitions_have_methods_and_objectives_without_execution"
+      ]
+    },
+    {
+      "receipt": "build/analysis/native-model-execution-final.xml",
+      "name": "pytest",
+      "errors": "0",
+      "failures": "1",
+      "skipped": "0",
+      "tests": "419",
+      "time": "67.241",
+      "timestamp": "2026-11-27T15:10:45.482777-08:00",
+      "hostname": "dmi-thinkpad",
+      "failedCases": [
+        "test_search_feasibility_uses_model_screen_and_default"
+      ]
+    },
+    {
+      "receipt": "build/analysis/native-model-execution-search.xml",
+      "name": "pytest",
+      "errors": "0",
+      "failures": "0",
+      "skipped": "0",
+      "tests": "1",
+      "time": "3.844",
+      "timestamp": "2026-11-27T15:12:32.510127-08:00",
+      "hostname": "dmi-thinkpad",
+      "failedCases": []
+    },
+    {
+      "receipt": "build/analysis/native-model-execution-publication-scoped.xml",
+      "name": "pytest",
+      "errors": "0",
+      "failures": "0",
+      "skipped": "0",
+      "tests": "4",
+      "time": "97.176",
+      "timestamp": "2026-11-27T15:14:48.696920-08:00",
+      "hostname": "dmi-thinkpad",
+      "failedCases": []
+    }
+  ]
+}

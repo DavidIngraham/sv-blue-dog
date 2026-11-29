@@ -27,8 +27,7 @@ def run():
         "tools/boat_analysis/optimization/recovery.py",
         "tools/boat_analysis/model/vessel.py",
         "tools/boat_analysis/geometry/vessel.py",
-        "models/blue-dog.sysml",
-        "models/blue-dog.sysml",
+        "models/analyses/recovery-propulsion-trade.sysml",
     ]
     hashes = source_hashes(sources)
     for density in model.operating_contract["recoveryDensities"]:

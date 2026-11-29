@@ -15,12 +15,13 @@ def diagram_nodes(body):
     return packages | native | saved
 
 
-def basis_links(report):
-    """Extract qualified plain-dependency endpoint pairs from the native rendered register."""
-    section = report.split("## Plain dependency", 1)[-1]
+def basis_links(model):
+    """Read qualified plain-dependency endpoints from the native document query."""
     return [
-        (a.strip(), b.strip())
-        for a, b in re.findall(r"^\| ([\w:]+) \| ([\w:]+) \|", section, re.M)
+        (client.id, supplier.id)
+        for row in model.run_document_query("BlueDogDocuments::DesignBasisLinks")
+        for client in row.cells[0]
+        for supplier in row.cells[1]
     ]
 
 
@@ -63,22 +64,20 @@ def include_basis(diagram, links, labels=None, identities=(), native_nodes=None)
             qualified = canonical(qualified)
             if not qualified.startswith(
                 (
-                    "BlueDog::Requirements::",
-                    "BlueDog::Goals::",
+                    "BlueDogRequirements",
+                    "BlueDogGoals::",
                     "GorgeChallenge::",
-                    "BlueDog::Requirements::Structure::",
                     "BlueDog::DesignIntent",
                 )
             ):
                 continue
-            name = qualified.rsplit("::", 1)[-1]
-            if name in names:
-                raise ValueError("Ambiguous requirement name: " + name)
-            names[name] = node
+            if qualified in names:
+                raise ValueError("Duplicate requirement identity: " + qualified)
+            names[qualified] = node
         edges = [
-            f'  {names[a]} -.->|"dependency"| {names[b]}'
+            f'  {names[canonical(a)]} -.->|"dependency"| {names[canonical(b)]}'
             for a, b in links
-            if a in names and b in names
+            if canonical(a) in names and canonical(b) in names
         ]
         identities = (
             [f"%% source-node {node} {qualified}" for node, qualified in drawn.items()]

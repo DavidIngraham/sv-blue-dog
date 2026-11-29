@@ -38,7 +38,7 @@ class MissionLogic:
             or type(persisted_qualification_lost) is not bool
         ):
             raise TypeError("Qualification restoration inputs must be Boolean")
-        action = "BlueDog::Behavior::Contracts::RestoreQualification"
+        action = "BlueDogBehavior::Contracts::RestoreQualification"
         inputs = dict(
             recordValid=record_valid,
             persistedQualificationLost=persisted_qualification_lost,
@@ -53,7 +53,7 @@ class MissionLogic:
 
     def recovery_authority(self, seconds, event_kind, ordinary, independent):
         """Ask the native supervisor whether the current recovery action is permitted."""
-        action = "BlueDog::Behavior::MissionLogic::RecoveryAuthority"
+        action = "BlueDogBehavior::MissionLogic::RecoveryAuthority"
         inputs = dict(
             eventKind=event_kind,
             ordinaryPermission=bool(ordinary),
@@ -67,7 +67,7 @@ class MissionLogic:
 
     def fallback(self, seconds, available, permitted):
         """Evaluate fallback availability/permission through the model and record the trace."""
-        action = "BlueDog::Behavior::MissionLogic::FallbackPolicy"
+        action = "BlueDogBehavior::MissionLogic::FallbackPolicy"
         inputs = dict(
             recoveryAvailable=bool(available), recoveryPermitted=bool(permitted)
         )
@@ -79,7 +79,7 @@ class MissionLogic:
 
     def event(self, kind, seconds):
         """Apply a named scenario event to native supervisor state and record its outputs."""
-        action = "BlueDog::Behavior::MissionLogic::HandleEvent"
+        action = "BlueDogBehavior::MissionLogic::HandleEvent"
         inputs = {"eventKind": kind, "qualificationLost": self.qualification_lost}
         result = self._execute(action, inputs)
         directive = result["directive"]
@@ -104,7 +104,7 @@ class MissionLogic:
 
     def capsize(self, seconds, currently_capsized, upright_observed, safety_confirmed):
         """Advance native capsize logic using current observations and safety confirmation."""
-        action = "BlueDog::Behavior::MissionLogic::CapsizeDisposition"
+        action = "BlueDogBehavior::MissionLogic::CapsizeDisposition"
         inputs = dict(
             currentlyCapsized=bool(currently_capsized),
             uprightRecoveryObserved=bool(upright_observed),
@@ -143,7 +143,7 @@ class MissionLogic:
             safety_confirmed = not capsized and navigation_valid
         if type(safety_confirmed) is not bool:
             raise TypeError("Required safety confirmation must be Boolean")
-        action = "BlueDog::Behavior::MissionLogic::SupervisoryCycle"
+        action = "BlueDogBehavior::MissionLogic::SupervisoryCycle"
         inputs = dict(
             windValid=bool(wind_valid),
             trafficConflict=bool(traffic_conflict),

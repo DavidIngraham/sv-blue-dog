@@ -40,7 +40,7 @@ def inflow(heel, awa, nominal_alpha):
 
 def settings():
     """Read the native heel-sweep sampling policy."""
-    return analysis_values("BlueDog::Analyses::WingHeel::sweepInputs")
+    return analysis_values("BlueDogAnalysisWingHeel::sweepInputs")
 
 
 def run():
@@ -50,7 +50,7 @@ def run():
         Path(__file__).relative_to(ROOT).as_posix(),
         "tools/boat_analysis/aerodynamics/vsp/reference_vsp.py",
         "tools/boat_analysis/aerodynamics/vsp/vsp_runtime.py",
-        "models/blue-dog.sysml",
+        "models/analyses/wing-heel.sysml",
     ]
     hashes = {name: digest(ROOT / name) for name in source_paths}
     work = ROOT / ".tools/wing-heel"

@@ -1,0 +1,1182 @@
+{
+  "head": "fed3dfe934e40aabf6e0f75f087990619a686a0b",
+  "basis": "Working tree after earlier native adapter migration; existing uncommitted changes retained",
+  "files": [
+    {
+      "path": "tests/test_acoustic_equipment.py",
+      "lines": 26,
+      "sha256": "e2c776181b4d73d2529cdd1c2858040e5fcf6751f9d4d946f9c7089e4404dc6c",
+      "tests": [
+        "test_recorder_allowance_includes_nominal_phantom_supply_once_and_keeps_partial_budget",
+        "test_catalogue_specs_never_supply_observation_or_recovery_acceptance"
+      ]
+    },
+    {
+      "path": "tests/test_aerodynamic_figures.py",
+      "lines": 17,
+      "sha256": "e19683711177c53a1a4217d18d1c1fee05725929be19562dbb5b7166b493af96",
+      "tests": [
+        "test_gallery_assets_and_sample_provenance"
+      ]
+    },
+    {
+      "path": "tests/test_analysis_credibility.py",
+      "lines": 137,
+      "sha256": "b1425a3a10889e9d006bdea2ec327f71cfb3d68a1b273840f0de68933b1e77ca",
+      "tests": [
+        "test_both_access_paths_check_both_fingerprints",
+        "test_no_fingerprints_is_not_a_current_result",
+        "test_missing_current_record_never_implicitly_uses_archive",
+        "test_explicit_historical_roles_use_manifest_checked_reader",
+        "test_role_cannot_disguise_current_results_or_wrong_kind",
+        "test_current_valid_record_and_path_agree",
+        "test_native_use_inventory_covers_definitions_and_configured_usages",
+        "test_native_inventory_detects_missing_scope_or_use",
+        "test_new_nested_typed_analysis_is_registered_without_a_package_list_edit",
+        "test_each_proposed_use_precondition_is_required",
+        "test_review_preconditions_dont_require_a_passing_design_result",
+        "test_registered_reference_role_preserves_unchanged_geometry_consumers",
+        "test_use_limitations_are_published_as_native_content"
+      ]
+    },
+    {
+      "path": "tests/test_appendage_credibility.py",
+      "lines": 60,
+      "sha256": "be3d1816867f5aaccf03be4276371fae39c51d1e2e68fc7db34f3ec4b685238e",
+      "tests": [
+        "test_native_geometry_boundaries_and_independent_oracle",
+        "test_rudder_torque_arm_matches_modeled_stock"
+      ]
+    },
+    {
+      "path": "tests/test_architecture_quality.py",
+      "lines": 84,
+      "sha256": "8ce37143f2ea76297b45d141aea12be417af3f8282a8fbfb353b242730509d6f",
+      "tests": [
+        "test_scenarios_responsibilities_and_exchanges_have_native_correspondences",
+        "test_missing_recovery_scenario_owner_is_detected",
+        "test_missing_propulsion_responsibility_allocation_is_detected",
+        "test_missing_recovery_command_mapping_is_detected",
+        "test_archived_design_cannot_become_the_candidate_mapping_subject",
+        "test_operator_cannot_replace_candidate_propulsion_allocation",
+        "test_scope_is_required_for_shared_implementation_claims",
+        "test_rendered_architecture_tables_identify_both_sides"
+      ]
+    },
+    {
+      "path": "tests/test_avoidance_failures.py",
+      "lines": 97,
+      "sha256": "e238c0be04df644a7ae8a3abe4f28da513d9b6788ebf6bceb6178287b61f45ff",
+      "tests": [
+        "test_encounter_demand_and_complete_response_paths",
+        "test_open_actions_cannot_be_mistaken_for_accepted_safeguards",
+        "test_shared_cause_is_one_native_node_with_two_response_connections",
+        "test_native_tables_resolve_event_references_and_diagrams_preserve_connectors",
+        "test_unassessed_exposure_does_not_default_to_safe"
+      ]
+    },
+    {
+      "path": "tests/test_behavior_contracts.py",
+      "lines": 139,
+      "sha256": "0a6582f9ca6a68dc470c2926afe3b64dd78f71f72b43dabee266fd04d887b924",
+      "tests": [
+        "test_each_sailing_barrier_independently_prevents_actuation",
+        "test_each_recovery_barrier_independently_inhibits_motor",
+        "test_recovery_authority_does_not_imply_motor_permission",
+        "test_restart_never_recovers_qualification_without_a_consistent_record",
+        "test_restored_observations_cannot_undo_restart_fallback",
+        "test_valid_restart_and_new_attempt_are_distinct_operations",
+        "test_unknown_restoration_is_not_coerced_to_valid",
+        "test_native_expired_context_blocks_otherwise_nominal_sailing",
+        "test_native_observation_action_reuses_the_interface_predicate",
+        "test_missing_durability_acknowledgment_cannot_enable_motor",
+        "test_removing_durability_barrier_changes_the_native_outcome",
+        "test_native_gate_parameters_are_required",
+        "test_native_recovery_graph_acknowledges_storage_before_actuation"
+      ]
+    },
+    {
+      "path": "tests/test_candidate_energy_budget.py",
+      "lines": 36,
+      "sha256": "e5f51d2ea4ee47e840d36873cfc3a11054126516e980fab4767bebacab047098",
+      "tests": [
+        "test_candidate_budget_reconciles_with_archived_replay",
+        "test_candidate_budget_projection_is_reproducible",
+        "test_candidate_budget_is_the_primary_published_budget"
+      ]
+    },
+    {
+      "path": "tests/test_challenge_baseline.py",
+      "lines": 22,
+      "sha256": "c9225cff1a7577ef3c92c8f061f3065d3435d1c42a87af6d243d2dd8c0e019ee",
+      "tests": [
+        "test_overall_length",
+        "test_missing_length_does_not_pass"
+      ]
+    },
+    {
+      "path": "tests/test_class_specific_detection.py",
+      "lines": 103,
+      "sha256": "b4387f7dff4137f4b4720a81b8ab0d6a4477f2346974ef575ebf0ba0d738cb32",
+      "tests": [
+        "test_current_class_summary_keeps_historical_numbers_separate",
+        "test_supplied_consistent_reviews_have_no_hidden_750_floor",
+        "test_consequence_cannot_discount_kinematic_distance",
+        "test_missing_or_inadequate_evidence_cannot_accept",
+        "test_unclassified_requires_declared_conservative_plausible_class_review",
+        "test_sensor_timing_alone_cannot_establish_response_reliability",
+        "test_unreviewed_response_criterion_cannot_publish_reviewed_distance",
+        "test_reviewed_criteria_can_precede_response_evidence",
+        "test_wind_sports_require_the_same_supported_allocation_inputs"
+      ]
+    },
+    {
+      "path": "tests/test_concept_mission.py",
+      "lines": 50,
+      "sha256": "373d5d5e433d5c91c9b9c193452d51d39aed8e67ffb862ffb144337b28c5585e",
+      "tests": [
+        "test_velocity_envelope_interpolation_and_no_extrapolation",
+        "test_native_passage_energy_and_packaging_oracle",
+        "test_candidate_storage_uses_net_bus_power_and_reports_missing_coverage"
+      ]
+    },
+    {
+      "path": "tests/test_configuration_budgets.py",
+      "lines": 260,
+      "sha256": "a6f2d25626f47001cc1da4b5fa58801dbb3c83886f7a0815bb710df79c52c83d",
+      "tests": [
+        "test_all_top_level_design_parameter_parts_have_context_and_no_acceptance",
+        "test_historical_bingen_and_440wh_replay_are_different_subjects",
+        "test_substitution_double_counting_and_invalid_demand_are_detected",
+        "test_native_owner_contract_rejects_each_detached_account",
+        "test_new_unclassified_top_level_design_is_detected",
+        "test_new_unclassified_design_in_deep_namespace_is_detected",
+        "test_missing_installation_identity_cannot_be_reconciled",
+        "test_empty_peak_is_not_zero_or_ready_even_with_synthetic_review_flags",
+        "test_changed_bank_owner_updates_only_its_own_accounts",
+        "test_rendered_configuration_budget_scopes_preserve_unknowns"
+      ]
+    },
+    {
+      "path": "tests/test_continuation.py",
+      "lines": 124,
+      "sha256": "960f6917aee1eb6c84b67286f44dcf964632f91b4c5dc7dce09a6146214a6ea0",
+      "tests": [
+        "test_length_is_fixed_while_other_variable_finds_equilibrium",
+        "test_incompatible_capacity_is_not_reported_as_feasible",
+        "test_length_outside_model_bounds_rejected",
+        "test_archived_campaign_and_model_projection_agree",
+        "test_retained_target_is_rejected_by_current_geometry_policy",
+        "test_restored_baseline_retains_its_geometry_screen_evidence",
+        "test_finite_passage_projection_preserves_interrupted_status_and_lineage",
+        "test_larger_archived_baseline_is_ineligible_under_current_challenge"
+      ]
+    },
+    {
+      "path": "tests/test_coupled_evidence.py",
+      "lines": 89,
+      "sha256": "6176fe8e0189a753213f62ec382732d20cda2849956030fdc61f261bc028757b",
+      "tests": [
+        "test_coupled_search_preserves_balance_and_explicit_nonqualification",
+        "test_all_declared_sensitivities_are_recorded",
+        "test_water_ingress_sensitivity_covers_both_media_and_locked_rig_positions",
+        "test_missing_pitch_samples_have_full_range_diagnostic",
+        "test_replay_enforces_energy_before_using_a_diagnostic"
+      ]
+    },
+    {
+      "path": "tests/test_coupled_operation.py",
+      "lines": 275,
+      "sha256": "9e01a9c4c152915e22843bfeef69987ba7daf356000a603782d509be9592143e",
+      "tests": [
+        "test_wetted_surface_excludes_waterplane_cap",
+        "test_ballast_volume_and_nonoverlap",
+        "test_compiled_operation_matches_interpreter",
+        "test_direct_aerodynamic_moment_is_independent_of_lift_credit",
+        "test_mast_reference_shift_conserves_total_yaw",
+        "test_locked_drive_saves_holding_power_without_free_motion",
+        "test_route_tack_weights_cancel_crosswind_velocity",
+        "test_coupled_geometry_mass_and_hydrostatics_share_wing_pose",
+        "test_structural_stiffness_and_strength_respond_to_material_evidence",
+        "test_generated_interfaces_use_native_numeric_sequences",
+        "test_native_hull_resistance_is_in_force_balance_and_domain_outputs",
+        "test_loaded_waterline_does_not_move_hardware_lever_arms",
+        "test_shared_search_jacobian_preserves_both_constraint_blocks",
+        "test_panel_fit_uses_actual_deck_area",
+        "test_design_cache_preserves_state_dependent_results",
+        "test_finite_search_keeps_peak_but_removes_daily_energy_constraints",
+        "test_route_assigns_easterly_upstream_to_windward",
+        "test_native_structure_uses_finite_inertia_and_section_modulus",
+        "test_search_derivative_does_not_cross_a_polar_interpolation_breakpoint"
+      ]
+    },
+    {
+      "path": "tests/test_coupled_sizing.py",
+      "lines": 97,
+      "sha256": "31bed46a07462fbc0e1adda0369049a02e83a5e0aebd804fefc615e5fac35d72",
+      "tests": [
+        "test_box_metrics_are_independent_of_tetrahedral_internal_faces",
+        "test_square_skin_section_matches_closed_form_and_rotation",
+        "test_shape_scaling_and_degenerate_foil_tip_cells",
+        "test_native_mass_derivatives_and_centroid_bookkeeping",
+        "test_polar_nodes_provenance_and_no_extrapolation",
+        "test_mass_reference_provenance"
+      ]
+    },
+    {
+      "path": "tests/test_course.py",
+      "lines": 92,
+      "sha256": "e629d8707aa5bbe8e4ba473ec1865076812b9a512d4bce3740acf910bba65c2d",
+      "tests": [
+        "test_finite_directed_gate_crossing",
+        "test_frame_round_trip_and_offset",
+        "test_model_gate_segments_clear_charted_land_and_restrictions",
+        "test_long_passage_has_no_gorge_deadline",
+        "test_sizing_and_replay_share_chart_reference_distance"
+      ]
+    },
+    {
+      "path": "tests/test_course_map.py",
+      "lines": 39,
+      "sha256": "7304de00db08e0d8dd40d7107c9c26e0f04c2ff94fef3a503c97a59486910b86",
+      "tests": [
+        "test_rendered_tracks_retain_model_coordinates",
+        "test_satellite_overlay_uses_returned_extent_and_north_up"
+      ]
+    },
+    {
+      "path": "tests/test_course_recovery.py",
+      "lines": 114,
+      "sha256": "28f2796050e26579d6f1b3431a0efeabef1eb52b744b3478becbe26204d7adef",
+      "tests": [
+        "test_current_compensation_and_energy",
+        "test_reserve_varies_with_position_and_current",
+        "test_capsized_performance_is_explicit",
+        "test_recovery_stops_when_current_changes_beyond_authority",
+        "test_capsize_recovers_without_communications_and_disqualifies",
+        "test_refuge_does_not_autonomously_resume",
+        "test_no_recovery_model_cannot_claim_recovery",
+        "test_recovery_collision_is_not_hidden_by_failed_detector",
+        "test_dynamic_reserve_triggers_before_exhaustion",
+        "test_forecast_invalidity_aborts_even_without_monitoring_link",
+        "test_weather_service_outage_alone_does_not_abort",
+        "test_manual_weather_update_disqualifies"
+      ]
+    },
+    {
+      "path": "tests/test_current_sizing.py",
+      "lines": 195,
+      "sha256": "6d715469add4599263a61774c02517a38c0881c7862e7bb57f0f166c3e7370d5",
+      "tests": [
+        "test_current_sources_and_projection_are_reproducible",
+        "test_full_search_keeps_design_free_and_controls_in_declared_domain",
+        "test_current_replay_has_all_scenarios_and_native_reviews_match_evidence",
+        "test_native_screen_boundaries_do_not_accept_evidence",
+        "test_convergence_flags_recompute_from_recorded_coefficients",
+        "test_current_recovery_covers_ingress_media_and_missing_pitch_samples"
+      ]
+    },
+    {
+      "path": "tests/test_decision_management.py",
+      "lines": 259,
+      "sha256": "449e10f3f654568d2a8c67f4a024dc24e1a8f1faf18f7fdfba77e9fa420df03c",
+      "tests": [
+        "test_native_decision_scope_and_current_evidence_are_explicit",
+        "test_native_audit_detects_scope_or_criterion_corruption",
+        "test_native_audit_detects_changed_duration_basis",
+        "test_new_unclassified_working_decision_is_detected",
+        "test_acceptance_flag_without_actual_disposition_identity_is_detected",
+        "test_retained_basis_state_is_checked_without_reclassifying_its_content",
+        "test_record_outside_register_scopes_is_not_silently_omitted",
+        "test_native_tie_is_reported_and_first_selection_is_order_dependent",
+        "test_native_preference_reverses_with_supplied_metric",
+        "test_native_missing_metric_is_visible_not_zero",
+        "test_native_supplied_admitted_subset_is_the_only_selection_pool",
+        "test_decision_and_criterion_registers_are_published"
+      ]
+    },
+    {
+      "path": "tests/test_declarative_studies.py",
+      "lines": 358,
+      "sha256": "fab240026caf5f5b8491ad467aa907c74ecb8d3e771678d16adbb91574fc538e",
+      "tests": [
+        "test_defaults_are_explicit_and_native_values_preserve_their_types",
+        "test_invalid_root_configuration_fails_before_model_loading",
+        "test_only_explicit_scalar_assumptions_are_allowed",
+        "test_external_assumptions_require_rationale_and_reject_executable_fields",
+        "test_duplicate_yaml_keys_are_not_silently_overwritten",
+        "test_selectors_cannot_silently_broaden_or_pick_first",
+        "test_missing_and_ambiguous_matches_report_selector_path",
+        "test_discovered_cases_are_ordered_by_native_id_and_repeated_runs_are_stable",
+        "test_new_model_case_is_discovered_without_a_python_registry_edit",
+        "test_subject_binding_uses_an_identified_model_configuration_and_records_assumptions",
+        "test_missing_unknown_or_wrongly_typed_inputs_cannot_pass",
+        "test_failed_native_objectives_are_retained_distinctly_from_execution_errors",
+        "test_nonfinite_external_assumptions_fail_with_argument_path",
+        "test_scalar_bindings_cannot_masquerade_as_native_dimensional_values",
+        "test_argument_keys_cannot_collapse_into_an_overwritten_binding",
+        "test_yaml_cannot_invoke_python_or_hide_bindings_in_merges",
+        "test_preloaded_configuration_cannot_execute_after_its_source_changes",
+        "test_injected_stale_snapshot_cannot_claim_current_disk_provenance",
+        "test_native_trade_evaluations_export_without_losing_tie_or_selection_semantics",
+        "test_nested_unrepresentable_output_is_execution_error_with_retained_native_report"
+      ]
+    },
+    {
+      "path": "tests/test_design_boundary.py",
+      "lines": 58,
+      "sha256": "6e9059b4e6a0cc878399e1c83888343b37c12b580c9cc08a3fc50a39f7d3bb36",
+      "tests": [
+        "test_records_preserve_model_vectors_and_reject_drift",
+        "test_configuration_accepts_record_without_numerical_change",
+        "test_mass_kernel_accepts_both_typed_inputs",
+        "test_ballast_density_invalidates_geometry_cache"
+      ]
+    },
+    {
+      "path": "tests/test_design_explorer.py",
+      "lines": 32,
+      "sha256": "f1d37aaf112f0d5673368e35f33328461b03dc8de0ee29f97b551588a4f37fa0",
+      "tests": [
+        "test_native_contract_export"
+      ]
+    },
+    {
+      "path": "tests/test_design_frontier.py",
+      "lines": 47,
+      "sha256": "cfbd61d20b7c6466bc335a65d937ea86a845cab9d22677321450e7ff932192b3",
+      "tests": [
+        "test_frontier_preserves_mass_speed_trade_and_rejects_dominated",
+        "test_equal_metrics_do_not_silently_discard_different_concepts",
+        "test_feasible_iterates_survive_infeasible_termination_and_seed_next_objective"
+      ]
+    },
+    {
+      "path": "tests/test_development_risks.py",
+      "lines": 41,
+      "sha256": "1e354d0ea53777681e1e1aea92f5ad52dc1835b06a9f876ba544b4073d0fe857",
+      "tests": [
+        "test_risk_actions_are_published_from_model",
+        "test_standard_risk_metadata_and_unknown_probability",
+        "test_assessment_basis_and_evidence_are_published"
+      ]
+    },
+    {
+      "path": "tests/test_documentation.py",
+      "lines": 60,
+      "sha256": "db321599d7fdfa6201d3af3d029a38f6d6a68ba9c9e8778b5e4f53c2165c20bf",
+      "tests": [
+        "test_repository_markdown_links_resolve",
+        "test_generated_index_links_every_focused_requirement_page",
+        "test_rendered_internal_links_and_fragments_resolve"
+      ]
+    },
+    {
+      "path": "tests/test_encounter_continuation.py",
+      "lines": 86,
+      "sha256": "ff32dc8e3caabb23d4ad51c0085f7c06449d26a925b07a76666079472851546e",
+      "tests": [
+        "test_delivery_and_maneuver_cannot_restart_at_fast_assessment",
+        "test_depleted_energy_does_not_stop_drift_before_shore",
+        "test_drift_continues_after_clearance_to_collision",
+        "test_common_cause_continues_to_declared_horizon",
+        "test_measurement_accounting_excludes_declared_shared_base",
+        "test_measurement_rejects_excess_replacement",
+        "test_native_timing_requirement",
+        "test_completed_recovery_result_uses_standard_json"
+      ]
+    },
+    {
+      "path": "tests/test_encounter_envelope.py",
+      "lines": 138,
+      "sha256": "e104be2f41ea3dfbfdf2b1a7050bb741d701d2a478a2653cd5c707a1481ca0ab",
+      "tests": [
+        "test_original_criteria_and_archived_budget_are_unchanged",
+        "test_occupied_interval_epoch_and_overlap",
+        "test_assessment_phase_is_charged_once_after_release",
+        "test_relative_motion_geometries_and_common_current",
+        "test_slow_or_stationary_target_preserves_historical_comparison",
+        "test_achieved_turn_time_replaces_fifteen_second_hypothesis",
+        "test_unknown_or_invalid_bound_cannot_produce_a_finite_pass",
+        "test_interleaved_inputs_do_not_leak_between_native_evaluations",
+        "test_missing_inputs_cannot_reuse_previous_response_bound",
+        "test_summary_native_cli_client_parity"
+      ]
+    },
+    {
+      "path": "tests/test_energy.py",
+      "lines": 219,
+      "sha256": "7e44222f1a9de02af6a28b8047afb31222ddf85d48739918d3ac44faec08d342",
+      "tests": [
+        "test_rollup_and_synthetic_campaign",
+        "test_overnight_failure_despite_recovered_final_energy",
+        "test_no_harvest_exhausts_storage",
+        "test_finite_campaign_can_consume_charge_without_being_repeatable",
+        "test_charge_rate_limit_cannot_hide_behind_available_solar",
+        "test_peak_supply_is_independent_of_average_energy",
+        "test_enabled_zero_resource_still_counts_against_campaign",
+        "test_invalid_input_does_not_pass",
+        "test_missing_input_does_not_pass",
+        "test_mode_change_and_component_growth_are_rolled_up",
+        "test_surviving_finite_run_does_not_establish_repeatability",
+        "test_verification_requires_evidence_and_numerical_success",
+        "test_invalid_inputs_cannot_be_verified_even_with_evidence_flag",
+        "test_harvest_window_overlap_is_counted_in_each_day"
+      ]
+    },
+    {
+      "path": "tests/test_executable_requirements.py",
+      "lines": 229,
+      "sha256": "b18a79c8d090d9f1e16b6891a5fef5d02c13a1bfef0449cf0bd9305d8bee8fa9",
+      "tests": [
+        "test_print_job_out_of_bounds",
+        "test_print_job_boundaries_and_units",
+        "test_reset_deadline",
+        "test_recovery_energy_boundary",
+        "test_capsize_deadlines",
+        "test_navigation_availability_counts_missing_epochs",
+        "test_launch_energy_valid_start",
+        "test_launch_energy_gate_and_input_validity",
+        "test_challenge_motor_invariant",
+        "test_missing_observations_cannot_pass",
+        "test_sustained_energy_atomic_criteria_boundaries"
+      ]
+    },
+    {
+      "path": "tests/test_failure_companion.py",
+      "lines": 116,
+      "sha256": "b8c20473f1ff825782880ac8372e56bed2b2ed5046b436f1998991dd9c266364",
+      "tests": [
+        "test_portable_trees",
+        "test_invalid_trees_fail_closed",
+        "test_real_review_on_stock",
+        "test_real_trees_on_stock",
+        "test_versioned_archive_runs_the_real_report_on_stock",
+        "test_reusable_review_query_and_false_readiness",
+        "test_empty_verification_results_do_not_clear_a_critical_mode",
+        "test_cli_extracts_native_shared_cause_identities",
+        "test_cli_refuses_a_cycle_without_emitting_a_drawing"
+      ]
+    },
+    {
+      "path": "tests/test_finite_sections.py",
+      "lines": 60,
+      "sha256": "4ae3a9efeb5551c9333c0be9abb5eeae082be0929e358a66ca6d5ed68f29618e",
+      "tests": [
+        "test_rectangular_skin_matches_exact_closed_form",
+        "test_circular_annulus_matches_closed_form",
+        "test_concavity_is_not_filled_by_a_convex_envelope",
+        "test_thin_limit_and_solid_saturation",
+        "test_actual_cad_and_foil_sections_cannot_exceed_their_solid_inertia",
+        "test_invalid_thickness_is_rejected"
+      ]
+    },
+    {
+      "path": "tests/test_geometry_export.py",
+      "lines": 39,
+      "sha256": "36e23bf43dfdcb1c1bb23e51c8352538e0196c6a01e8a8fda5bbf3117677ceb3",
+      "tests": [
+        "test_tetrahedron_exterior_is_closed_outward_and_volume_preserving",
+        "test_shared_internal_face_is_removed",
+        "test_candidate_glb_matches_analysis_volumes_and_dimensions"
+      ]
+    },
+    {
+      "path": "tests/test_hull_resistance.py",
+      "lines": 104,
+      "sha256": "cdbbb05140ed160077e2e6d7e30368271c0f3b45aa167dc8069c8cd4106f92d4",
+      "tests": [
+        "test_published_equation_and_coefficient_row",
+        "test_native_interpreter_parity",
+        "test_froude_interpolation_and_geometric_similarity",
+        "test_domain_extrapolation_is_rejected",
+        "test_upright_hull_features_for_rectangular_prism",
+        "test_geometry_audit_preserves_out_of_domain_findings",
+        "test_fullness_changes_prismatic_coefficient_without_changing_midship",
+        "test_deck_area_follows_fullness_geometry"
+      ]
+    },
+    {
+      "path": "tests/test_hydrostatics.py",
+      "lines": 155,
+      "sha256": "a00a424ead9078f3debe555fe37611ab778576e612ff3443cc873cc7ccf86885",
+      "tests": [
+        "test_clipping_matches_independent_convex_hull_for_all_wet_counts",
+        "test_vertex_plane_and_vertex_permutation_invariance",
+        "test_box_displacement_translation_and_small_angle_metacentric_height",
+        "test_pitch_and_roll_are_distinct_and_sink_is_rejected",
+        "test_free_pitch_solves_offset_cg_and_reports_inverted_instability",
+        "test_geometry_changes_with_wing_camber_and_trim_without_changing_volume",
+        "test_native_actuator_accounting_keeps_idle_and_movement_losses",
+        "test_mesh_batch_matches_independent_sum_and_checks_inputs"
+      ]
+    },
+    {
+      "path": "tests/test_inline_views.py",
+      "lines": 92,
+      "sha256": "d1efa903f32c9719621fc812da490a0795990704ef67e0bac0405199e496cebb",
+      "tests": [
+        "test_view_blocks_cannot_redeclare_requirements",
+        "test_native_publication_adds_context_and_formats_only_report_tables",
+        "test_reference_disclosure_preserves_heading_anchor",
+        "test_bad_view_options_fail",
+        "test_inline_view_resolves_actual_refinement_and_statements",
+        "test_unresolved_model_reference_fails_build",
+        "test_ordinary_code_fence_is_preserved",
+        "test_rebuild_removes_stale_pages_and_exports_blog_markdown",
+        "test_failed_build_preserves_last_complete_site"
+      ]
+    },
+    {
+      "path": "tests/test_integrated_candidate.py",
+      "lines": 134,
+      "sha256": "85fc907965bdbf2b6de55713bdde1a4a668208907f0e84eeafc25a509a9fac94",
+      "tests": [
+        "test_backup_activation_has_no_retrospective_tracks",
+        "test_handoff_allowance_affects_observations_without_changing_truth",
+        "test_independent_recovery_uses_its_own_bank",
+        "test_shared_fault_does_not_receive_independent_authority",
+        "test_empty_recovery_bank_cannot_mask_primary_power_failure",
+        "test_sailing_accounts_for_recovery_standby_separately",
+        "test_backup_observations_stop_an_obstructed_recovery",
+        "test_backup_observations_select_an_unobstructed_alternative_approach",
+        "test_native_closure_rejects_each_unclosed_loop",
+        "test_prediction_horizon_and_gate_capture_at_fast_update",
+        "test_integrated_acceptance_cannot_count_an_unresolved_run_as_safe",
+        "test_integrated_acceptance_rejects_unsupported_performance_and_truth_violations",
+        "test_parallel_operating_worker_binds_the_complete_candidate"
+      ]
+    },
+    {
+      "path": "tests/test_interface_contracts.py",
+      "lines": 95,
+      "sha256": "58ac17da73ed560ff8e15b0da07a5dbfd5a0e4372c4c4cde5306d2e8a6a0e4aa",
+      "tests": [
+        "test_observation_timestamps_and_validity_are_explicit",
+        "test_command_context_does_not_supply_default_authority_or_times",
+        "test_native_observation_acceptance",
+        "test_native_command_applicability",
+        "test_missing_freshness_criterion_is_not_success",
+        "test_future_time_guard_is_observable_in_native_negative_control"
+      ]
+    },
+    {
+      "path": "tests/test_location_traffic.py",
+      "lines": 64,
+      "sha256": "03981bc0feb8ee1666ac52bb7f90926a19b3d317f14e093e6e22653b29dd5f9f",
+      "tests": [
+        "test_conditional_exposure_is_not_launch_authorization",
+        "test_missing_scope_or_time_support_is_not_zero_exposure",
+        "test_low_exposure_never_waives_acceptance",
+        "test_delay_can_invalidate_previously_supported_window",
+        "test_hazard_and_verification_cases_remain_explicit"
+      ]
+    },
+    {
+      "path": "tests/test_maneuver_dynamics.py",
+      "lines": 165,
+      "sha256": "60fff7f08ac01291ba59ae1dfe7e6c57feeaede55bb025102cafe2ca118c99a0",
+      "tests": [
+        "test_command_delivery_does_not_teleport_heading_or_finish_a_slow_turn",
+        "test_each_maneuver_loses_speed_with_bounded_deceleration",
+        "test_rudder_authority_uses_water_speed_not_current_and_zero_rudder_cannot_turn",
+        "test_turn_trajectory_converges_under_time_refinement",
+        "test_hazard_appearing_during_turn_is_scored_without_preempting_it",
+        "test_shortest_turn_classification_includes_both_tacks_and_gybes",
+        "test_engine_option_records_actual_bounded_steps_and_keeps_legacy_explicit",
+        "test_unknown_or_nonphysical_coefficient_is_rejected",
+        "test_engine_calm_current_does_not_create_rudder_authority",
+        "test_engine_uses_candidate_provider_at_the_achieved_heading",
+        "test_capsize_does_not_relabel_interrupted_turn_as_completed",
+        "test_cancelled_pending_command_is_never_applied_or_completed"
+      ]
+    },
+    {
+      "path": "tests/test_marine_libraries.py",
+      "lines": 23,
+      "sha256": "7e6ee06ac5d63442dc48ade2f10cf188bf29795a20011008c64934b7339731b0",
+      "tests": [
+        "test_libraries_validate_without_blue_dog",
+        "test_another_boat_can_use_actuation_without_vehicle_requirements"
+      ]
+    },
+    {
+      "path": "tests/test_mission_execution.py",
+      "lines": 174,
+      "sha256": "a10bfd4dd67472914d3e127d7f4a03679e89913dc0a3130e3379ff0ef4f03267",
+      "tests": [
+        "test_mission_crosses_all_gates_in_order",
+        "test_monitoring_outage_does_not_require_intervention",
+        "test_intervention_disqualifies_attempt",
+        "test_horizon_is_censoring_not_deadline_failure",
+        "test_no_harvesting_can_complete_finite_mission",
+        "test_reserve_depletion_stops_mission",
+        "test_fast_crossing_traffic_cannot_tunnel_between_samples",
+        "test_same_crossing_at_different_times_is_not_collision",
+        "test_full_tow_footprint_is_used",
+        "test_native_acceptance_precedence",
+        "test_continuous_encounter_geometry",
+        "test_stationary_non_ais_fisherman_is_obstacle_for_declared_duration",
+        "test_terminal_history_records_reserve_stop",
+        "test_wind_sensor_outage_does_not_create_station_keeping",
+        "test_blocked_traffic_domain_stops_instead_of_inventing_safe_control",
+        "test_integration_refinement_preserves_fixed_controller_behavior",
+        "test_intervention_is_applied_at_its_time_between_integration_samples",
+        "test_instant_maneuver_charge_updates_terminal_history_at_same_timestamp",
+        "test_port_rounding_requires_north_west_south_checkpoints"
+      ]
+    },
+    {
+      "path": "tests/test_mission_logic.py",
+      "lines": 292,
+      "sha256": "062dbc538320489eb4a1bbc6c9b3888e7c5b18862446eaa4b11d222560d280c4",
+      "tests": [
+        "test_abort_latch_survives_restored_inputs_and_run_reset",
+        "test_supervisor_precedence_and_traffic_mode",
+        "test_unknown_event_fails_explicitly",
+        "test_wind_loss_and_expiry_drive_executed_motion",
+        "test_model_policy_change_changes_simulator_behavior",
+        "test_native_capsize_observation_policy",
+        "test_unassisted_righting_preserves_attempt_but_never_sails_inverted",
+        "test_righting_cannot_erase_disqualifying_event",
+        "test_unobserved_righting_never_resumes_or_counts_drift_gate_crossings",
+        "test_righting_without_safety_confirmation_aborts",
+        "test_righting_without_capsize_is_invalid",
+        "test_inverted_permissions_are_native_and_fail_closed",
+        "test_navigation_degradation_requires_confirmed_backup_safety",
+        "test_event_qualification_persists_in_native_adapter_outside_engine",
+        "test_low_reserve_capsize_and_communications_outage_latch_once",
+        "test_safe_capsize_and_navigation_outage_resume_without_hidden_sailing",
+        "test_navigation_loss_without_backup_confirmation_aborts_during_capsize",
+        "test_reserve_exhaustion_during_safe_inversion_ends_attempt_with_queued_alert",
+        "test_simultaneous_navigation_observations_cannot_erase_safety_loss"
+      ]
+    },
+    {
+      "path": "tests/test_model_contracts.py",
+      "lines": 105,
+      "sha256": "ffbad30958f4685f1fea02a1c349ddc4462360580e9e50e3862254ce534a6472",
+      "tests": [
+        "test_schema_follows_model_names_order_and_dimensions",
+        "test_unsupported_schema_fails_preparation",
+        "test_mass_scalar_batch_defaults_and_typed_records",
+        "test_mass_preconditions_apply_to_scalar_and_batch",
+        "test_generated_widths_and_finite_checks_cover_both_apis",
+        "test_stale_precondition_code_is_rejected"
+      ]
+    },
+    {
+      "path": "tests/test_named_configuration.py",
+      "lines": 167,
+      "sha256": "e189b0b609332740bbd531119dad15d96700128a695f166fe484637995e9c06a",
+      "tests": [
+        "test_named_ic01_preserves_the_complete_archived_design",
+        "test_named_design_can_load_without_reading_archived_results",
+        "test_native_recovery_cases_distinguish_reserve_and_route_limits",
+        "test_configuration_mutation_changes_native_inputs_and_recovery_result",
+        "test_recovery_screen_rejects_negative_exposure",
+        "test_ic01_recovery_screen_rejects_an_alternate_configuration",
+        "test_named_demonstration_links_native_arithmetic_to_recovery_policy"
+      ]
+    },
+    {
+      "path": "tests/test_namespace_structure.py",
+      "lines": 50,
+      "sha256": "c5fa0885458a9758957880013335dce92b707ef35be3cf5fbf9ab9827d20fcdd",
+      "tests": [
+        "test_boat_and_independent_challenge_have_separate_native_roots",
+        "test_engineering_areas_are_owned_packages_with_canonical_identities",
+        "test_real_studies_bind_canonical_owned_elements_without_alias_facades"
+      ]
+    },
+    {
+      "path": "tests/test_native_kernel.py",
+      "lines": 42,
+      "sha256": "e34ea383e5f7dc69d64c16a78c8c038caab4f0e9642a655171fa38f2f999efba",
+      "tests": [
+        "test_real_operation_batch_matches_scalar",
+        "test_real_surface_output_types",
+        "test_generated_runtime_recovers_after_a_failed_row"
+      ]
+    },
+    {
+      "path": "tests/test_navigation_campaign.py",
+      "lines": 28,
+      "sha256": "aeedeec323d8ed0ce6cbf43b1149699abd3b3627ecf9cdb8a5abf7356f9ee3c4",
+      "tests": [
+        "test_navigation_replay_retains_native_provenance_and_frozen_scope",
+        "test_summary_keeps_adverse_controls_and_refusal_separate_from_steering"
+      ]
+    },
+    {
+      "path": "tests/test_navigation_integration.py",
+      "lines": 168,
+      "sha256": "42cb8f9a30bae27ac933a649c55628a258d5d189fc9320054f50adb15ef73186",
+      "tests": [
+        "test_stand_on_holds_until_assessed_escalation",
+        "test_unknown_observed_status_cannot_approve_candidate",
+        "test_overtaking_memory_survives_track_loss_and_releases_on_observed_clearance",
+        "test_unknown_clearance_does_not_erase_overtaking_memory",
+        "test_navigation_metadata_is_explicit_and_delayed_with_observation",
+        "test_navigation_cannot_use_truth_or_rescue_an_unseen_target",
+        "test_unobserved_future_turn_cannot_change_navigation_decision",
+        "test_committed_turn_does_not_need_a_second_heading_change",
+        "test_independent_channel_duty_is_not_skipped_when_pair_is_clear",
+        "test_replay_hashes_include_native_decisions",
+        "test_depower_is_not_a_substantial_heading_change",
+        "test_empty_scene_has_identical_candidate_grid_in_both_modes",
+        "test_new_target_during_drift_is_not_hidden_by_safe_eventual_heading",
+        "test_approval_cannot_carry_a_skipped_pair_into_a_new_command",
+        "test_new_candidate_segment_conflict_is_checked_even_when_holding_is_clear"
+      ]
+    },
+    {
+      "path": "tests/test_oosem_audit.py",
+      "lines": 81,
+      "sha256": "7932fa13a6bf73cd45069667ac9288d57955411343b8925b81583ceeca2e7be6",
+      "tests": [
+        "test_current_coverage_distinguishes_plans_studies_and_future_scope",
+        "test_removing_a_current_verification_objective_is_detected",
+        "test_unregistered_evidence_is_rejected",
+        "test_explicit_current_mission_annotation_does_not_hide_missing_verification",
+        "test_manifest_input_artifact_change_is_rejected",
+        "test_challenge_dependencies_stay_independent_and_blue_dog_adopts_them"
+      ]
+    },
+    {
+      "path": "tests/test_passage_exposure.py",
+      "lines": 29,
+      "sha256": "e7d5b1ce17b643b275d37c6f6c1f7a977e91478c055c2a969c740393943ed3d5",
+      "tests": [
+        "test_equal_survival_contours_and_faster_example",
+        "test_gorge_does_not_inherit_future_mission_constraints"
+      ]
+    },
+    {
+      "path": "tests/test_perception.py",
+      "lines": 112,
+      "sha256": "677e9678fc0ac0bc2e55ba268218a90370e226738683b9eaac6d42d72789ce6d",
+      "tests": [
+        "test_latency_expiry_and_dropout",
+        "test_no_future_track_or_future_appearance_leaks",
+        "test_range_cooperation_and_weeds_are_separate",
+        "test_total_misses_cannot_be_rescued_by_truth_guard",
+        "test_seeded_observations_are_repeatable",
+        "test_native_distance_and_energy_sensitivities",
+        "test_common_cause_loss_does_not_invent_backup",
+        "test_invalid_envelope_rejected",
+        "test_night_reduces_noncooperative_range_and_position_error_is_bounded",
+        "test_unseen_weed_contact_is_independently_scored",
+        "test_reports_publish_model_ranges_and_provisional_stack_energy"
+      ]
+    },
+    {
+      "path": "tests/test_projection_sections.py",
+      "lines": 96,
+      "sha256": "2832d17be8609e9d98d77d10bfb9f421edc27df0989d3fe122fff7d6a35048e0",
+      "tests": [
+        "test_each_declared_projection_updates_only_its_own_bytes",
+        "test_missing_duplicate_reversed_or_overlapping_markers_cannot_overwrite_model",
+        "test_projection_content_cannot_inject_section_boundaries",
+        "test_freshness_check_reports_section_without_modifying_canonical_document",
+        "test_unknown_section_and_damaged_indentation_are_explicit",
+        "test_generator_package_arguments_preserve_legacy_identity_without_qualified_declarations"
+      ]
+    },
+    {
+      "path": "tests/test_protocol_values.py",
+      "lines": 39,
+      "sha256": "fca2e808e299dfbd760259940ed80ea798b865be20812a0585539641722d6776",
+      "tests": [
+        "test_scalar_boundary_preserves_explicit_single_element_vectors_and_native_reply",
+        "test_scalar_boundary_rejects_zero_and_multiple_values",
+        "test_scalar_calculation_keeps_false",
+        "test_scalar_calculation_rejects_non_scalar_cardinality"
+      ]
+    },
+    {
+      "path": "tests/test_recorded_evidence.py",
+      "lines": 102,
+      "sha256": "dc66ddf58d370edf942d4e94c6e662501107d070916f8f88764b05fa4b269ab4",
+      "tests": [
+        "test_recorded_sources_match_original_revision",
+        "test_archived_candidate_is_not_relabelled_as_verified",
+        "test_model_projection_matches_immutable_evidence",
+        "test_native_record_review_distinguishes_nominal_and_adverse_cases",
+        "test_archive_preserves_dependencies_and_rejects_changed_sources"
+      ]
+    },
+    {
+      "path": "tests/test_recovery_trade.py",
+      "lines": 92,
+      "sha256": "c33ac0d7406d1d62b128271aeacd50a92001ac2f881997caef15d876c51a7695",
+      "tests": [
+        "test_example_outputs_and_unproven_gates",
+        "test_insufficient_reserve_fails_objective",
+        "test_invalid_inputs_are_not_accepted",
+        "test_static_reference_and_diameter_sensitivity"
+      ]
+    },
+    {
+      "path": "tests/test_relationship_semantics.py",
+      "lines": 241,
+      "sha256": "47f70d329b9e684664b4a3471339ebf882ffe27acaee992692ef5bc47b200ce8",
+      "tests": [
+        "test_mixed_compact_and_native_diagram_identities",
+        "test_common_namespace_labels_resolve_through_unique_native_identities",
+        "test_formal_refinements_are_distinct_from_design_dependencies",
+        "test_semantic_diagrams_are_small_connected_native_views",
+        "test_authored_pages_contain_views_not_copied_diagrams",
+        "test_requirement_context_does_not_repeat_authoritative_statements",
+        "test_construction_views_show_model_basis_and_qualification",
+        "test_typed_native_nodes_disambiguate_identical_display_suffixes"
+      ]
+    },
+    {
+      "path": "tests/test_reliability.py",
+      "lines": 183,
+      "sha256": "3a74137748716c939109d684cea5faa65c56bac9ab1a34233a33419558464a8e",
+      "tests": [
+        "test_synthetic_exposure_and_evidence_gate",
+        "test_holds_increase_exposure_and_tighten_budget",
+        "test_invalid_profile_cannot_pass",
+        "test_positive_but_inadequate_progress_fails",
+        "test_common_cause_rate_is_included",
+        "test_failures_invalidate_zero_failure_demonstration",
+        "test_accepted_but_short_test_is_a_verification_failure",
+        "test_accepted_synthetic_fixture_exercises_pass_path",
+        "test_dfmea_starter_stays_open_and_has_real_links",
+        "test_slow_progress_is_allowed_with_sufficient_qualified_exposure",
+        "test_binding_duration_is_independent_of_provisional_reliability",
+        "test_duration_cannot_pass_an_accepted_profile_beyond_qualified_exposure"
+      ]
+    },
+    {
+      "path": "tests/test_requirement_quality.py",
+      "lines": 39,
+      "sha256": "0b20817a9d28c43d9e8eb2d706742c1e628d97c5dab7f91f4f18dfe7b51792ec",
+      "tests": [
+        "test_new_process_and_disturbance_outcomes_have_direct_objectives",
+        "test_open_allocations_and_procedure_choices_have_reviewable_closure_records"
+      ]
+    },
+    {
+      "path": "tests/test_requirements.py",
+      "lines": 378,
+      "sha256": "a8cefb7972c1b4b22e89cfef3ed802fc412fea464221ccb9805269af6a1ce28f",
+      "tests": [
+        "test_native_validation",
+        "test_native_inventory_discovers_nested_same_named_requirements",
+        "test_challenge_is_standalone",
+        "test_standalone_challenge_rejects_a_boat_dependency",
+        "test_diagram_preserves_expected_derivations",
+        "test_use_case_and_satisfaction_traceability",
+        "test_mission_drivers_do_not_entail_owner_constraints",
+        "test_register_preserves_ids_status_and_relationships",
+        "test_focused_views_cover_all_derivations",
+        "test_statements_exclude_supporting_material",
+        "test_planned_verification_cannot_report_a_pass",
+        "test_oosem_scenarios_render_declared_behavior",
+        "test_oosem_context_exposes_mission_participants"
+      ]
+    },
+    {
+      "path": "tests/test_risk_cube.py",
+      "lines": 41,
+      "sha256": "829fd647ad0217470dcce52739190599a7ee4fa95cfd62bc2259ae5dff31d694",
+      "tests": [
+        "test_ordinal_classes_do_not_accept_numeric_probabilities",
+        "test_native_risks_have_explicit_qualitative_assessments",
+        "test_render_places_assessed_and_retains_unknown",
+        "test_risk_kinds_have_separate_cubes"
+      ]
+    },
+    {
+      "path": "tests/test_routing.py",
+      "lines": 55,
+      "sha256": "1b8fe3d23f73013ddc350aa6807bb7f1899760a378f37c85b8e3086cebb1af0d",
+      "tests": [
+        "test_route_goes_around_island_without_shortcutting",
+        "test_disconnected_water_is_not_bridged",
+        "test_gate_on_land_is_rejected",
+        "test_current_rounding_and_return_remain_chart_clear",
+        "test_commercial_encounters_exclude_archived_reaches_outside_course",
+        "test_both_legs_use_the_selected_bridge_span"
+      ]
+    },
+    {
+      "path": "tests/test_safety_reliability.py",
+      "lines": 84,
+      "sha256": "7f2e407e499e673f60ece49adede96cb6c2dc78e907891a1428db71f224b88bf",
+      "tests": [
+        "test_initial_hazards_have_controls_plans_and_critical_contributors",
+        "test_wrong_configuration_is_detected",
+        "test_missing_hazard_argument_link_is_detected",
+        "test_incomplete_synthetic_disposition_cannot_close",
+        "test_complete_synthetic_disposition_exercises_native_precondition_only",
+        "test_unreviewed_rate_model_cannot_become_supported",
+        "test_rendered_hazards_keep_evidence_and_acceptance_open"
+      ]
+    },
+    {
+      "path": "tests/test_sail_trade.py",
+      "lines": 56,
+      "sha256": "4f9c4a71bd88d67c97cdc15eaa7279865f27c1c056d86da8b7f5b8e4d47551c6",
+      "tests": [
+        "test_published_assessments_do_not_reject_unknown_candidates",
+        "test_soft_sail_can_qualify_or_fail_from_actual_gates"
+      ]
+    },
+    {
+      "path": "tests/test_sailing_performance.py",
+      "lines": 211,
+      "sha256": "85b4ce6d16bea5ee0e839b4ae8f8932b5451bda52b2acc873e60590719e87926",
+      "tests": [
+        "test_upstream_polar_demand_and_hull_screen",
+        "test_speed_either_side_of_the_inverse_boundary",
+        "test_tacking_gybing_and_current_are_not_conflated",
+        "test_shorter_time_budget_and_leeway_raise_upwind_demand",
+        "test_current_reduces_or_increases_demand_without_being_derated",
+        "test_hull_length_changes_reference_not_predicted_speed",
+        "test_wind_strength_changes_required_ratio_not_a_predicted_polar",
+        "test_invalid_inputs_or_nonforward_heading_cannot_pass",
+        "test_one_evidence_flag_does_not_support_the_claim",
+        "test_coupled_polar_legs_change_cruise_exposure",
+        "test_time_allocations_cannot_overbook_the_mission",
+        "test_offshore_probe_is_duration_driven_and_unaccepted",
+        "test_progress_allocation_has_no_artificial_half_meter_per_second_floor"
+      ]
+    },
+    {
+      "path": "tests/test_search_discovery.py",
+      "lines": 67,
+      "sha256": "626110d1ed0af832a2853b0ca1afd5de21560da5c335377b7dea820a68933d7b",
+      "tests": [
+        "test_reordered_native_parameters_retain_density_and_gravity",
+        "test_search_rejects_bounds_without_a_native_field",
+        "test_search_rejects_duplicate_native_parameter_names",
+        "test_search_cannot_infer_an_empty_operating_coverage"
+      ]
+    },
+    {
+      "path": "tests/test_shared_analysis_namespace.py",
+      "lines": 49,
+      "sha256": "ebc279e86b58bac3784996b90ddb9e7bb76e2e4aa0d807961b525bb1616304a5",
+      "tests": [
+        "test_only_calculation_libraries_share_analysis_and_mixed_roots_stay_separate",
+        "test_shared_analysis_document_is_standalone_and_executes_native_calculations",
+        "test_new_domain_calculation_is_discovered_and_runs_without_python_dispatch_edits"
+      ]
+    },
+    {
+      "path": "tests/test_srr_basis.py",
+      "lines": 28,
+      "sha256": "60ab5c3d9b62c1443f28c15931bc15f7df131c767d75b75b5d20adc6fa5783e5",
+      "tests": [
+        "test_encounter_ranges_cover_latency_and_closure",
+        "test_recovery_risk_sensitivity_is_not_a_measured_probability"
+      ]
+    },
+    {
+      "path": "tests/test_srr_current.py",
+      "lines": 19,
+      "sha256": "fc62b87e65489432ce2e4e7902696d32119b4de92da673cf40c75648bdbdb45a",
+      "tests": [
+        "test_current_candidate_has_positive_energy_and_passes_refined_screens"
+      ]
+    },
+    {
+      "path": "tests/test_structural_acceptance.py",
+      "lines": 62,
+      "sha256": "64bdfed6825acdab7477969833b283d488772af32d04cbfb9f64a65bd2e87232",
+      "tests": [
+        "test_lower_material_properties_are_allowed_but_overcredit_is_not",
+        "test_functional_limit_replaces_assumed_screen",
+        "test_design_specific_acceptance",
+        "test_aged_capacity_is_compared_with_design_credit",
+        "test_shared_inputs_do_not_leak",
+        "test_shared_evaluation_matches_cli"
+      ]
+    },
+    {
+      "path": "tests/test_study_cli.py",
+      "lines": 63,
+      "sha256": "7036ac858ea3d0b59937ea8fe91d18e0b082734d2838d2acdd5e8b056bf70fa7",
+      "tests": [
+        "test_schema_command_uses_the_pydantic_schema_without_native_execution",
+        "test_cli_invalid_config_includes_path_and_has_no_native_side_effects",
+        "test_cli_writes_retained_report_and_exits_nonzero_for_failed_objectives",
+        "test_cli_does_not_overwrite_the_study_file"
+      ]
+    },
+    {
+      "path": "tests/test_surface_environment.py",
+      "lines": 173,
+      "sha256": "fbffd45a72d3ee12e51f3a639dc352392eae365ddb417f01acc3b647fb1c71f3",
+      "tests": [
+        "test_log_profile_reference_height_and_near_surface",
+        "test_strip_force_direction_and_moment",
+        "test_calm_and_opposing_current_wave_limits",
+        "test_fetch_growth_and_persistent_reversal",
+        "test_uniform_strip_provider_matches_legacy_upright_loads",
+        "test_quadrature_refinement_and_shear_reduce_drive",
+        "test_unsupported_wind_bracket_is_not_interpolated",
+        "test_wake_is_triggered_once_and_expires",
+        "test_mission_executes_scalar_wave_adjusted_speed",
+        "test_motion_point_velocity_matches_finite_difference",
+        "test_wave_following_cancels_center_clearance_but_not_wind_height",
+        "test_harmonic_velocity_signed_encounter",
+        "test_zero_motion_preserves_strip_solution"
+      ]
+    },
+    {
+      "path": "tests/test_testing.py",
+      "lines": 126,
+      "sha256": "5eb46a4fefa730d51b4f40a65117ac10852fe6170e554a26b7c259aacc730bf3",
+      "tests": [
+        "test_publication_is_built_once_per_run",
+        "test_publication_rejects_input_changes_and_output_damage",
+        "test_failed_build_is_not_repeated_by_each_module",
+        "test_changes_during_build_are_not_accepted",
+        "test_timeout_terminates_owned_command",
+        "test_selector_keeps_node_and_rejects_escape",
+        "test_run_records_incomplete_coverage_after_first_failure",
+        "test_interrupt_is_explicit_and_keeps_partial_results",
+        "test_timeout_also_stops_descendant_ignoring_termination"
+      ]
+    },
+    {
+      "path": "tests/test_trajectories.py",
+      "lines": 23,
+      "sha256": "216b4be003678cf66b0b58108f7d6c74839a1c532436a1dbf18318bdff9ed82b",
+      "tests": [
+        "test_seed_reproduces_history_and_longer_run_preserves_prefix",
+        "test_deterministic_history_has_day_night_and_nonnegative_conditions"
+      ]
+    },
+    {
+      "path": "tests/test_typed_operating.py",
+      "lines": 88,
+      "sha256": "714d2fad26d8da1b3548df049ac0f65aab7cce9d21197f5f2e1e27a48589b3f6",
+      "tests": [
+        "test_named_calls_and_shuffled_mass_match_vectors",
+        "test_typed_batch_scalar_parity_and_empty",
+        "test_typed_surface_provider_matches_vector_provider",
+        "test_record_orders_match_physics_contract",
+        "test_empty_batch_keeps_shape_validation",
+        "test_coupled_state_and_mass_record_api"
+      ]
+    },
+    {
+      "path": "tests/test_upstream_client.py",
+      "lines": 298,
+      "sha256": "304cadd10dee5614386ec26f3803c8036f03b1df099fe258c9b0f2535aea24ee",
+      "tests": [
+        "test_private_service_rejects_an_identity_outside_the_pin",
+        "test_typed_analysis_and_cli_agree_on_example_objective",
+        "test_typed_inconclusive_verification_matches_nonpassing_cli",
+        "test_typed_analysis_preserves_strings_and_reloads_edits",
+        "test_failed_analysis_is_not_accepted_as_input",
+        "test_numerical_boundary_converts_rationals_without_rewriting_text",
+        "test_mission_classifier_accepts_numpy_booleans_and_rejects_truthy_strings",
+        "test_native_analysis_records_reload_with_case_and_output",
+        "test_missing_record_does_not_replace_existing_evidence",
+        "test_partial_record_batch_preserves_previous_snapshot_and_companion",
+        "test_record_provenance_identifies_captured_input_when_file_changes",
+        "test_repeated_record_requests_keep_distinct_native_run_identities",
+        "test_native_records_distinguish_runs_from_nested_verdicts_and_unrelated_parts"
+      ]
+    },
+    {
+      "path": "tests/test_verification_evidence.py",
+      "lines": 110,
+      "sha256": "32af0bface664d73239bde7791852ca83ec16dc728948e3738db4c61e8f47165",
+      "tests": [
+        "test_all_project_definitions_have_methods_and_objectives_without_execution",
+        "test_nested_unplanned_verification_is_not_lost_beneath_namespace_containers",
+        "test_method_choices_distinguish_inspection_analysis_and_user_demonstration",
+        "test_numerical_eligibility_never_changes_planned_verdicts",
+        "test_incomplete_or_failed_evidence_cannot_support_affirmative_acceptance",
+        "test_missing_evidence_review_input_is_not_success",
+        "test_missing_method_annotation_is_detected",
+        "test_archived_design_cannot_substitute_for_planned_ic01_test_article",
+        "test_removing_uncertainty_precondition_changes_native_eligibility",
+        "test_rendered_verification_tables_preserve_plan_and_execution_distinction"
+      ]
+    },
+    {
+      "path": "tests/test_wave_performance.py",
+      "lines": 146,
+      "sha256": "fe4a673e664434b229b8ce31c35d7be4d545a1f86669a54f8d1d208697b2706d",
+      "tests": [
+        "test_uniform_tetrahedron_moments",
+        "test_native_wave_kinematics_and_damped_oscillator",
+        "test_foil_limits_and_steady_force_oracle",
+        "test_wave_cache_interpolates_and_never_crosses_unsupported_nodes",
+        "test_mission_wave_cache_supplies_power_without_second_speed_penalty",
+        "test_motion_about_offset_origin_has_correct_point_velocity",
+        "test_capytaine_long_wave_heave_follows_surface",
+        "test_small_wave_limit_recovers_steady_balance_and_power",
+        "test_stored_wind_coordinate_matches_cartesian_lift_and_roll_velocity"
+      ]
+    },
+    {
+      "path": "tests/test_weather.py",
+      "lines": 123,
+      "sha256": "7d6bf57f18faa4c1c834e44d3832ad0651ea2a90062d50b14c3c18307d626cf8",
+      "tests": [
+        "test_from_direction_and_missing_wind",
+        "test_window_selection_does_not_peek_and_gaps_are_not_success",
+        "test_frozen_archive_matches_native_projection",
+        "test_native_probability_does_not_average_failed_duration",
+        "test_profiles_keep_safety_constraints_and_report_east"
+      ]
+    },
+    {
+      "path": "tests/test_wind_sensing.py",
+      "lines": 164,
+      "sha256": "b375b340dfdaa455a8f21e8655b9c8a7cee3b4d49131495fdf68fc5d6f6fb0ff",
+      "tests": [
+        "test_native_sensor_budgets",
+        "test_plain_dependencies_are_not_relabelled_as_derivations",
+        "test_compact_labels_retain_native_identity",
+        "test_wind_thread_reaches_current_mission_root",
+        "test_all_requirement_views_include_their_upstream_context",
+        "test_same_named_requirements_keep_their_native_ids",
+        "test_native_common_namespace_elision_keeps_basis_edges"
+      ]
+    },
+    {
+      "path": "tests/test_wing_analysis.py",
+      "lines": 35,
+      "sha256": "249f12427ce9c6d05176fef8365eb4337f6b1ccd050494706bcfb79d6b4fd7aa",
+      "tests": [
+        "test_wing_geometry_preserves_missing_data_and_source_identity",
+        "test_reference_runs_are_finite_consistent_and_not_qualified"
+      ]
+    },
+    {
+      "path": "tests/test_wing_heel.py",
+      "lines": 57,
+      "sha256": "325bdf986c55d298eef86643830636dabb77458dafaef547b7967afe97aa3ca3",
+      "tests": [
+        "test_upright_incidence_recovers_original_sweep",
+        "test_beam_wind_heel_is_spanwise_flow_not_a_cosine_rescale",
+        "test_rotation_preserves_wind_and_force_norms",
+        "test_archived_heel_run_has_complete_cases_and_reproducible_source"
+      ]
+    },
+    {
+      "path": "models/blue-dog.sysml",
+      "lines": 13768,
+      "sha256": "b4f155c966052ba96f20ce368806678ca12c6a94311702f987bf09aab8c23733"
+    },
+    {
+      "path": "tests/native_diagnostics.py",
+      "lines": 33,
+      "sha256": "145a5eb2079fa375602f9678d06210c35d8a92245fc2da972f2e8b5bf8b6c5dc",
+      "tests": [],
+      "basisSource": "Unchanged at goal start; recovered from the recorded HEAD"
+    }
+  ]
+}

@@ -17,13 +17,13 @@ package Page_practicality_construction {
     private import DiagramLayout::*;
     view thread : GeneralView {
         expose BlueDog::DesignIntent;
-        expose BlueDog::Requirements::desktopManufacture;
-        expose BlueDog::Requirements::Structure::hybridConstruction;
-        expose BlueDog::Requirements::Structure::printTileEnvelope;
+        expose BlueDogRequirements::desktopManufacture;
+        expose BlueDogRequirementsStructure::hybridConstruction;
+        expose BlueDogRequirementsStructure::printTileEnvelope;
         metadata Layout about BlueDog::DesignIntent { x = 0; y = 0; }
-        metadata Layout about BlueDog::Requirements::desktopManufacture { x = 400; y = 0; }
-        metadata Layout about BlueDog::Requirements::Structure::hybridConstruction { x = 800; y = 0; }
-        metadata Layout about BlueDog::Requirements::Structure::printTileEnvelope { x = 0; y = 400; }
+        metadata Layout about BlueDogRequirements::desktopManufacture { x = 400; y = 0; }
+        metadata Layout about BlueDogRequirementsStructure::hybridConstruction { x = 800; y = 0; }
+        metadata Layout about BlueDogRequirementsStructure::printTileEnvelope { x = 0; y = 400; }
     }
 }
 ```
@@ -36,10 +36,10 @@ package Page_practicality_printEnvelope {
     private import DiagramLayout::*;
     view thread : GeneralView {
         filter @SysML::RequirementUsage;
-        expose BlueDog::Requirements::desktopManufacture;
-        expose BlueDog::Requirements::Structure::printTileEnvelope;
-        metadata Layout about BlueDog::Requirements::desktopManufacture { x = 0; y = 0; }
-        metadata Layout about BlueDog::Requirements::Structure::printTileEnvelope { x = 0; y = 300; }
+        expose BlueDogRequirements::desktopManufacture;
+        expose BlueDogRequirementsStructure::printTileEnvelope;
+        metadata Layout about BlueDogRequirements::desktopManufacture { x = 0; y = 0; }
+        metadata Layout about BlueDogRequirementsStructure::printTileEnvelope { x = 0; y = 300; }
     }
 }
 ```
@@ -61,37 +61,37 @@ package Page_practicality_materials {
         expose GorgeChallenge::transGorgeChallenge;
         expose GorgeChallenge::courseCompletion;
         expose GorgeChallenge::sailingPropulsion;
-        expose BlueDog::Requirements::roundTrip;
-        expose BlueDog::Requirements::environmentalEnvelope;
-        expose BlueDog::Requirements::marineDurability;
-        expose BlueDog::Requirements::wetMechanicalIntegrity;
-        expose BlueDog::Requirements::Structure::structuralIntegrity;
-        expose BlueDog::Requirements::Structure::wetCouponStrength;
-        expose BlueDog::Requirements::Structure::wetCouponStiffness;
-        expose BlueDog::Requirements::Structure::bondProof;
-        expose BlueDog::Requirements::Structure::bendingStrength;
-        expose BlueDog::Requirements::Structure::appendageDeflection;
-        expose BlueDog::Requirements::Structure::hullDeflection;
-        expose BlueDog::Requirements::Structure::panelStrength;
-        expose BlueDog::Requirements::Structure::panelDeflection;
-        expose BlueDog::Requirements::Structure::rootProofLoad;
+        expose BlueDogRequirements::roundTrip;
+        expose BlueDogRequirements::environmentalEnvelope;
+        expose BlueDogRequirements::marineDurability;
+        expose BlueDogRequirementsEnvironment::wetMechanicalIntegrity;
+        expose BlueDogRequirementsStructure::structuralIntegrity;
+        expose BlueDogRequirementsStructure::wetCouponStrength;
+        expose BlueDogRequirementsStructure::wetCouponStiffness;
+        expose BlueDogRequirementsStructure::bondProof;
+        expose BlueDogRequirementsStructure::bendingStrength;
+        expose BlueDogRequirementsStructure::appendageDeflection;
+        expose BlueDogRequirementsStructure::hullDeflection;
+        expose BlueDogRequirementsStructure::panelStrength;
+        expose BlueDogRequirementsStructure::panelDeflection;
+        expose BlueDogRequirementsStructure::rootProofLoad;
         metadata Layout about GorgeChallenge::transGorgeChallenge { x = 0; y = 0; }
         metadata Layout about GorgeChallenge::courseCompletion { x = 320; y = 0; }
         metadata Layout about GorgeChallenge::sailingPropulsion { x = 640; y = 0; }
-        metadata Layout about BlueDog::Requirements::roundTrip { x = 960; y = 0; }
-        metadata Layout about BlueDog::Requirements::environmentalEnvelope { x = 0; y = 400; }
-        metadata Layout about BlueDog::Requirements::marineDurability { x = 320; y = 400; }
-        metadata Layout about BlueDog::Requirements::wetMechanicalIntegrity { x = 640; y = 400; }
-        metadata Layout about BlueDog::Requirements::Structure::structuralIntegrity { x = 960; y = 400; }
-        metadata Layout about BlueDog::Requirements::Structure::wetCouponStrength { x = 0; y = 800; }
-        metadata Layout about BlueDog::Requirements::Structure::wetCouponStiffness { x = 320; y = 800; }
-        metadata Layout about BlueDog::Requirements::Structure::bondProof { x = 640; y = 800; }
-        metadata Layout about BlueDog::Requirements::Structure::bendingStrength { x = 960; y = 800; }
-        metadata Layout about BlueDog::Requirements::Structure::appendageDeflection { x = 0; y = 1200; }
-        metadata Layout about BlueDog::Requirements::Structure::hullDeflection { x = 320; y = 1200; }
-        metadata Layout about BlueDog::Requirements::Structure::panelStrength { x = 640; y = 1200; }
-        metadata Layout about BlueDog::Requirements::Structure::panelDeflection { x = 960; y = 1200; }
-        metadata Layout about BlueDog::Requirements::Structure::rootProofLoad { x = 0; y = 1600; }
+        metadata Layout about BlueDogRequirements::roundTrip { x = 960; y = 0; }
+        metadata Layout about BlueDogRequirements::environmentalEnvelope { x = 0; y = 400; }
+        metadata Layout about BlueDogRequirements::marineDurability { x = 320; y = 400; }
+        metadata Layout about BlueDogRequirementsEnvironment::wetMechanicalIntegrity { x = 640; y = 400; }
+        metadata Layout about BlueDogRequirementsStructure::structuralIntegrity { x = 960; y = 400; }
+        metadata Layout about BlueDogRequirementsStructure::wetCouponStrength { x = 0; y = 800; }
+        metadata Layout about BlueDogRequirementsStructure::wetCouponStiffness { x = 320; y = 800; }
+        metadata Layout about BlueDogRequirementsStructure::bondProof { x = 640; y = 800; }
+        metadata Layout about BlueDogRequirementsStructure::bendingStrength { x = 960; y = 800; }
+        metadata Layout about BlueDogRequirementsStructure::appendageDeflection { x = 0; y = 1200; }
+        metadata Layout about BlueDogRequirementsStructure::hullDeflection { x = 320; y = 1200; }
+        metadata Layout about BlueDogRequirementsStructure::panelStrength { x = 640; y = 1200; }
+        metadata Layout about BlueDogRequirementsStructure::panelDeflection { x = 960; y = 1200; }
+        metadata Layout about BlueDogRequirementsStructure::rootProofLoad { x = 0; y = 1600; }
     }
 }
 ```
@@ -115,20 +115,20 @@ package Page_practicality_23 {
     private import DiagramLayout::*;
     view thread : GeneralView {
         filter @SysML::RequirementUsage;
-        expose BlueDog::Requirements::liftMass;
-        expose BlueDog::Requirements::packDuration;
-        expose BlueDog::Requirements::setupDuration;
-        expose BlueDog::Requirements::soloLaunch;
-        expose BlueDog::Requirements::soloRetrieval;
-        expose BlueDog::Requirements::soloTransport;
-        expose BlueDog::Requirements::transportability;
-        metadata Layout about BlueDog::Requirements::liftMass { x = 0; y = 0; }
-        metadata Layout about BlueDog::Requirements::packDuration { x = 320; y = 0; }
-        metadata Layout about BlueDog::Requirements::setupDuration { x = 640; y = 0; }
-        metadata Layout about BlueDog::Requirements::soloLaunch { x = 960; y = 0; }
-        metadata Layout about BlueDog::Requirements::soloRetrieval { x = 0; y = 400; }
-        metadata Layout about BlueDog::Requirements::soloTransport { x = 320; y = 400; }
-        metadata Layout about BlueDog::Requirements::transportability { x = 640; y = 400; }
+        expose BlueDogRequirementsHandling::liftMass;
+        expose BlueDogRequirementsHandling::packDuration;
+        expose BlueDogRequirementsHandling::setupDuration;
+        expose BlueDogRequirementsHandling::soloLaunch;
+        expose BlueDogRequirementsHandling::soloRetrieval;
+        expose BlueDogRequirementsHandling::soloTransport;
+        expose BlueDogRequirements::transportability;
+        metadata Layout about BlueDogRequirementsHandling::liftMass { x = 0; y = 0; }
+        metadata Layout about BlueDogRequirementsHandling::packDuration { x = 320; y = 0; }
+        metadata Layout about BlueDogRequirementsHandling::setupDuration { x = 640; y = 0; }
+        metadata Layout about BlueDogRequirementsHandling::soloLaunch { x = 960; y = 0; }
+        metadata Layout about BlueDogRequirementsHandling::soloRetrieval { x = 0; y = 400; }
+        metadata Layout about BlueDogRequirementsHandling::soloTransport { x = 320; y = 400; }
+        metadata Layout about BlueDogRequirements::transportability { x = 640; y = 400; }
     }
 }
 ```
@@ -149,16 +149,16 @@ package Page_practicality_24 {
     private import DiagramLayout::*;
     view thread : GeneralView {
         filter @SysML::RequirementUsage;
-        expose BlueDog::Requirements::nondestructiveService;
-        expose BlueDog::Requirements::postServiceActuation;
-        expose BlueDog::Requirements::postServiceSealing;
-        expose BlueDog::Requirements::replacementDuration;
-        expose BlueDog::Requirements::serviceability;
-        metadata Layout about BlueDog::Requirements::nondestructiveService { x = 0; y = 0; }
-        metadata Layout about BlueDog::Requirements::postServiceActuation { x = 320; y = 0; }
-        metadata Layout about BlueDog::Requirements::postServiceSealing { x = 640; y = 0; }
-        metadata Layout about BlueDog::Requirements::replacementDuration { x = 960; y = 0; }
-        metadata Layout about BlueDog::Requirements::serviceability { x = 0; y = 400; }
+        expose BlueDogRequirementsHandling::nondestructiveService;
+        expose BlueDogRequirementsHandling::postServiceActuation;
+        expose BlueDogRequirementsHandling::postServiceSealing;
+        expose BlueDogRequirementsHandling::replacementDuration;
+        expose BlueDogRequirements::serviceability;
+        metadata Layout about BlueDogRequirementsHandling::nondestructiveService { x = 0; y = 0; }
+        metadata Layout about BlueDogRequirementsHandling::postServiceActuation { x = 320; y = 0; }
+        metadata Layout about BlueDogRequirementsHandling::postServiceSealing { x = 640; y = 0; }
+        metadata Layout about BlueDogRequirementsHandling::replacementDuration { x = 960; y = 0; }
+        metadata Layout about BlueDogRequirements::serviceability { x = 0; y = 400; }
     }
 }
 ```

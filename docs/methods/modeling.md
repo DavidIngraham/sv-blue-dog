@@ -15,9 +15,9 @@ package Page_methods_modeling_0 {
     view course : GeneralView {
         filter @SysML::RequirementUsage;
         expose GorgeChallenge::courseCompletion;
-        expose BlueDog::Requirements::roundTrip;
+        expose BlueDogRequirements::roundTrip;
         metadata Layout about GorgeChallenge::courseCompletion { x = 0; y = 0; }
-        metadata Layout about BlueDog::Requirements::roundTrip { x = 0; y = 200; }
+        metadata Layout about BlueDogRequirements::roundTrip { x = 0; y = 200; }
     }
 }
 ```
@@ -28,16 +28,16 @@ Architecture satisfaction links assert that their subject satisfies the referenc
 
 The Markdown source owns this explanation and the scope of each view. The imported SysML owns the requirements, relationships and rationale. The publisher validates temporary view definitions and generates the completed page without editing this source.
 
-Read the normative conditions and supporting metadata in the [vehicle requirements](../../models/blue-dog.sysml), [independent challenge](../../models/blue-dog.sysml), and [verification plans](../../models/blue-dog.sysml). The [design decisions](../../models/blue-dog.sysml) and [source evidence](../../models/blue-dog.sysml) preserve the rationale behind the analysis choices.
+Read the normative conditions and supporting metadata in the [vehicle requirements](../../models/vehicle/requirements/mission.sysml), [independent challenge](../../models/gorge-challenge.sysml), and [verification plans](../../models/vehicle/verification/planning.sysml). The [design decisions](../../models/vehicle/decisions/design.sysml) and [source evidence](../../models/evidence/sources.sysml) preserve the rationale behind the analysis choices.
 
 
 ## Requirements versus design assumptions
 
-A challenge obligation motivates a function; it does not uniquely determine a material modulus, laminate thickness or sensor accuracy. I keep explicit owner constraints, functional acceptance, provisional performance allocations and selected strategies distinct with [requirement-basis metadata](../../models/blue-dog.sysml). Each numerical allocation has an attached review annotation identifying its source, applicability, owner, needed measurements, margin basis and closure action. An unrecorded value-selection justification remains open; retaining a limit does not accept it. Assessment and release obligations identify the responsible role and work product. The two provisional reliability objectives are explicitly marked as studies, so their numerical comparisons cannot silently become binding mission obligations. A dependency records a selected design basis; a derivation records an implied obligation under explicit conditions.
+A challenge obligation motivates a function; it does not uniquely determine a material modulus, laminate thickness or sensor accuracy. I keep explicit owner constraints, functional acceptance, provisional performance allocations and selected strategies distinct with [requirement-basis metadata](../../models/vehicle/requirements/basis.sysml). Each numerical allocation has an attached review annotation identifying its source, applicability, owner, needed measurements, margin basis and closure action. An unrecorded value-selection justification remains open; retaining a limit does not accept it. Assessment and release obligations identify the responsible role and work product. The two provisional reliability objectives are explicitly marked as studies, so their numerical comparisons cannot silently become binding mission obligations. A dependency records a selected design basis; a derivation records an implied obligation under explicit conditions.
 
 Engineering decision records use a shared [item definition](../../models/libraries/decision-records.sysml). SysML items can represent identifiable information acted on over time; parts represent systems or components that can perform actions. The decision register includes working policies, baselines, preferences, mixed design-basis statements and unresolved questions. Its record states describe existing content without claiming approval or implementation. Value-allocation and procedure-choice reviews remain metadata on the requirements and procedures they concern. The element choice follows [SysML 2.0 Part 1, §7.10](https://www.omg.org/spec/SysML/2.0/Language/PDF); the record content is project tailoring.
 
-The material and geometric constants used in preliminary sizing live in the [structural analysis basis](../../models/blue-dog.sysml). They let me explore a candidate before measurements exist. Qualification instead checks supported material bounds and applicable load, functional and site limits. Missing evidence cannot produce a passing executable requirement. Lower measured stiffness or strength means revisiting the geometry or reinforcement, not rejecting a material for missing an assumed property.
+The material and geometric constants used in preliminary sizing live in the [structural analysis basis](../../models/analyses/structural-basis.sysml). They let me explore a candidate before measurements exist. Qualification instead checks supported material bounds and applicable load, functional and site limits. Missing evidence cannot produce a passing executable requirement. Lower measured stiffness or strength means revisiting the geometry or reinforcement, not rejecting a material for missing an assumed property.
 
 ```sysml-report BlueDogRequirementBasisDocuments::Summary
 ```
@@ -77,9 +77,51 @@ The [contributor guide](../reference/authoring.md) explains how to reproduce the
 site. The [runtime reference](../reference/model-runtime.md) covers calculation
 records, generated interfaces and numerical execution.
 
+## From the model to a design decision
+
+The model is the source for engineering definitions and configured assumptions. External measurements and simulations are evidence with their own provenance; importing them does not make them physical truth or an accepted requirement result.
+
+```mermaid
+flowchart TB
+    accTitle: Model execution, numerical search and external evidence
+    accDescr: SysML defines the engineering question and policy. OpenSysML executes native analyses and exports selected numerical calculations. Python performs search and geometry using those calculations. External aerodynamic evidence feeds the numerical analysis. Recorded results and measurements inform a reviewed model or configuration change.
+    subgraph model["Authored SysML model"]
+      config["Requirements, configurations, equations and analysis objectives"]
+    end
+    subgraph native["OpenSysML runtime"]
+      api["Queries, analyses, actions and verification"]
+      export["Export selected numerical calculations"]
+    end
+    subgraph numerical["Numerical tooling"]
+      compiled["Generated C + host compiler: shared libraries"]
+      search["Python: SciPy search, geometry and integration"]
+    end
+    subgraph external["External evidence"]
+      aero["OpenVSP / VSPAERO"]
+      measured["Component and vessel measurements"]
+    end
+    config --> api
+    config --> export --> compiled
+    compiled <--> search
+    api -->|"Configuration, admission and objectives"| search
+    config -.->|"Some sweep settings; grid coverage remains partly Python-owned"| aero
+    aero -->|"Aerodynamic data with provenance"| search
+    search --> results["Recorded results, domain limits and candidate comparisons"]
+    api --> results
+    measured --> review["Engineering review of assumptions and decisions"]
+    results --> review
+    review -->|"Explicit configuration or model change"| config
+```
+
+OpenSysML does not need a generated C library to run an ordinary calculation or analysis. Compilation serves repeated numerical evaluations in optimization and simulation. Python owns the numerical search and geometry algorithms; it obtains the engineering equations and applicable criteria from the model. The current external aerodynamic loop is partial: heel/convergence settings are model-owned, while the main polar-grid ranges remain in the Python driver.
+
+Constraint enforcement occurs at several boundaries. Native model checks resolve definitions and relationships. Fixed-equipment admission checks the selected configuration before search. Numerical input checks and feasibility margins constrain each evaluated design. A native verification objective assesses its supplied subject and evidence. Passing an earlier boundary does not imply passing the later ones, and none alone qualifies the physical boat.
+
+Recovery illustrates why allocation matters. The challenge requires a team recovery means, not autonomous shore travel. IC-01 assigns recovery to onboard equipment; NR-01 assigns retrieval to team members with a kayak. Their onboard energy obligations therefore differ, while safety abort and persistent disqualification remain common. The [recovery allocation](../../models/configurations/recovery-allocation.sysml) and native responses express that distinction without another Python rule set.
+
 ## Native OOSEM roles
 
-The architecture uses the pinned [OpenSysML OOSEM library](https://github.com/Open-MBEE/OpenSysML/blob/df402e904b2d227aef4718b908adcf3630241706/docs/project/oosem-library.md) for system context, actors, logical responsibilities, hardware, nodes and logical scenarios. This is an OpenSysML method library expressed in SysML, not a separate Blue Dog workflow engine. The [method model](../../models/blue-dog.sysml) holds package classifications, scenario refinements and allocations; diagrams import that model through native `LogicalScenarioView` definitions.
+The architecture uses the pinned [OpenSysML OOSEM library](https://github.com/Open-MBEE/OpenSysML/blob/df402e904b2d227aef4718b908adcf3630241706/docs/project/oosem-library.md) for system context, actors, logical responsibilities, hardware, nodes and logical scenarios. This is an OpenSysML method library expressed in SysML, not a separate Blue Dog workflow engine. The [method model](../../models/vehicle/architecture/operational-scenarios.sysml) holds package classifications, scenario refinements and allocations; diagrams import that model through native `LogicalScenarioView` definitions.
 
 I connect each function's use case to a logical scenario, allocate its actions to responsibilities, then describe the candidate physical realization and its verification evidence. Typed items describe information crossing action boundaries. Model links identify intended scope; the executable subset is described separately from behavior awaiting implementation.
 
@@ -95,7 +137,7 @@ events in a `FaultTreeView`. A new DFMEA review owns its rows; the reusable
 `ReviewRows` query selects those rows by type. Neither needs project-specific
 Python diagram or table code.
 
-The [redundant-power example](../../tests/fixtures/failure-analysis/review-example.sysml)
+The [redundant-power example](../../tests/tooling/fixtures/failure-analysis/review-example.sysml)
 shows the same definitions applied outside Blue Dog. The
 [library guide](../../libraries/failure-analysis/README.md)
 describes the supported qualitative subset and rendering limits. The reusable

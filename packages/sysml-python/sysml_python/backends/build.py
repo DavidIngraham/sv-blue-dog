@@ -16,6 +16,23 @@ from mesonbuild.coredata import version as meson_version
 from ..provenance import digest
 
 
+WINDOWS_COMPAT = b"""/* POSIX allocation boundary required by the native exporter.
+   Windows CRTs do not provide strndup. This adds no model evaluation logic. */
+#include <stdlib.h>
+#include <string.h>
+static inline char *sysml_python_strndup(const char *source, size_t maximum) {
+    size_t length = 0;
+    while (length < maximum && source[length]) ++length;
+    char *copy = (char *)malloc(length + 1);
+    if (!copy) return NULL;
+    memcpy(copy, source, length);
+    copy[length] = '\\0';
+    return copy;
+}
+#define strndup sysml_python_strndup
+"""
+
+
 def _run(*args):
     command = [sys.executable, '-m', 'mesonbuild.mesonmain', *map(str, args)]
     env = os.environ.copy()
@@ -80,6 +97,11 @@ def build_libraries(sources, *, dependencies=()):
     identity = _toolchain(_environment())
     recipe = ["project('sysml_kernels', 'c', default_options: ['c_std=gnu11,c11', 'optimization=2', 'debug=false'])",
               "cc = meson.get_compiler('c')", "math = cc.find_library('m', required: false)"]
+    if os.name == "nt":
+        contents["sysml_python_windows.h"] = WINDOWS_COMPAT
+        recipe.append(
+            "add_project_arguments('-include', meson.current_source_dir() / 'sysml_python_windows.h', language: 'c')"
+        )
     for i, source in enumerate(sources):
         if "'" in source.name or '\n' in source.name:
             raise ValueError('Unsupported native source filename')

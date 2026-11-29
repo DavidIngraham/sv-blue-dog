@@ -20,7 +20,7 @@ DOFS = ("Heave", "Roll", "Pitch")
 
 def policy_inputs():
     """Read the native wave-performance policy and sampling settings."""
-    return analysis_values("BlueDog::Analyses::WavePerformance::Inputs")
+    return analysis_values("BlueDogAnalysisWavePerformance::Inputs")
 
 
 def mesh_part(tetrahedra, name, resolution):

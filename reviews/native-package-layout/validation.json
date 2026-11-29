@@ -1,0 +1,378 @@
+{
+  "date": "2026-11-27",
+  "scope": "Independent native packages in the existing OOSEM folders; references, queries, adapters, evidence generators and current documentation updated.",
+  "runtime": {
+    "release": "v0.13.0",
+    "revision": "df402e904b2d227aef4718b908adcf3630241706",
+    "validationEnvironment": "Existing WSL Ubuntu-24.04 validation mirror; final model bytes equal the Windows checkout",
+    "desktopMcpRevision": "develop-62b904178",
+    "mcpMismatchDisposition": "Used matching pinned private MCP, CLI and Python service."
+  },
+  "layout": {
+    "sourceFiles": 120,
+    "rootPackages": 120,
+    "largestLines": 899,
+    "medianLines": 117.5,
+    "formerProjectLines": 17667,
+    "sourceAssemblyRequired": false
+  },
+  "nativeValidation": {
+    "errors": 0,
+    "reviewedWeatherWarnings": 7,
+    "modelHash": "8ffc8494ee4656f0c4a2969a2e23bbc8362686372cba4b844453f7f0d59f38bb",
+    "baselineCases": 404,
+    "mappedInventoryMatches": true,
+    "executedCasesPassed": 404
+  },
+  "preparation": {
+    "status": "passed",
+    "receipt": "build/analysis/native-package-layout-final-prepare.log",
+    "note": "Regenerated numerical working results after the final preparation-driver cleanup."
+  },
+  "finalDistinctTestOutcomes": {
+    "passed": 610,
+    "unresolved": [
+      {
+        "module": "tests.test_architecture_quality",
+        "case": "test_rendered_architecture_tables_identify_both_sides",
+        "status": "error"
+      }
+    ]
+  },
+  "integrationNotes": [
+    "The combined integration run was interrupted under memory pressure; completed results are retained. Remaining checks and corrections ran in isolated module processes.",
+    "Initial native edit controls failed because the pinned Python editor targets the first document. Native ownership now selects that document; all six controls pass.",
+    "Initial numerical checks rejected stale working results after driver cleanup. Final preparation and all 22 numerical/projection-boundary checks pass."
+  ],
+  "scopedPublication": {
+    "status": "passed",
+    "assertions": 19,
+    "receipt": "build/analysis/native-package-layout-publication.xml",
+    "scope": "Current authored pages, native views, registers, upstream requirement context and expected relationships. Excludes global archived geometry assets and redirect validation."
+  },
+  "fullPublication": {
+    "status": "blocked",
+    "reason": "Archived geometry source changed: tools/boat_analysis/geometry/laminate.py",
+    "preExisting": true,
+    "geometrySourcesAndArchivedEvidenceChanged": false,
+    "receipt": "build/analysis/native-package-layout-integration.log",
+    "priorReceipt": "reviews/native-model-execution/validation.json"
+  },
+  "fullAcceptance": "Not run; CI/release gate.",
+  "formatting": "Pinned Ruff 0.17.6: all 130 maintained tools files formatted; tools and this review pass lint.",
+  "sourceLinks": "No missing SysML targets in current model/documentation links.",
+  "checks": [
+    {
+      "check": "numerical",
+      "exitCode": 0,
+      "seconds": 33.989
+    },
+    {
+      "check": "recorded-projection",
+      "exitCode": 0,
+      "seconds": 0.115
+    },
+    {
+      "check": "current-projection",
+      "exitCode": 0,
+      "seconds": 0.115
+    },
+    {
+      "check": "continuation-projection",
+      "exitCode": 0,
+      "seconds": 0.086
+    },
+    {
+      "check": "finite-projection",
+      "exitCode": 0,
+      "seconds": 0.1
+    },
+    {
+      "check": "readiness-projection",
+      "exitCode": 0,
+      "seconds": 1.938
+    },
+    {
+      "check": "frontier-projection",
+      "exitCode": 0,
+      "seconds": 0.106
+    },
+    {
+      "check": "wind-projection",
+      "exitCode": 0,
+      "seconds": 7.342
+    },
+    {
+      "check": "course-map",
+      "exitCode": 0,
+      "seconds": 8.201
+    }
+  ],
+  "runs": [
+    {
+      "receipt": "build/analysis/native-package-layout-core.xml",
+      "tests": 426,
+      "failures": 5,
+      "errors": 0,
+      "seconds": 29.793
+    },
+    {
+      "receipt": "build/analysis/native-package-layout-edit-controls.xml",
+      "tests": 6,
+      "failures": 0,
+      "errors": 0,
+      "seconds": 75.331
+    },
+    {
+      "receipt": "build/analysis/native-package-layout-integration.xml",
+      "tests": 53,
+      "failures": 3,
+      "errors": 1,
+      "seconds": 822.708
+    },
+    {
+      "receipt": "build/analysis/native-package-layout-isolated/20261127-163340-13xe4_l4/tests__test_analysis_credibility.xml",
+      "tests": 22,
+      "failures": 0,
+      "errors": 0,
+      "seconds": 59.818
+    },
+    {
+      "receipt": "build/analysis/native-package-layout-isolated/20261127-163340-13xe4_l4/tests__test_configuration_budgets.xml",
+      "tests": 4,
+      "failures": 0,
+      "errors": 0,
+      "seconds": 80.062
+    },
+    {
+      "receipt": "build/analysis/native-package-layout-isolated/20261127-163340-13xe4_l4/tests__test_decision_management.xml",
+      "tests": 14,
+      "failures": 0,
+      "errors": 0,
+      "seconds": 106.811
+    },
+    {
+      "receipt": "build/analysis/native-package-layout-isolated/20261127-163340-13xe4_l4/tests__test_hydrostatics.xml",
+      "tests": 8,
+      "failures": 0,
+      "errors": 0,
+      "seconds": 24.361
+    },
+    {
+      "receipt": "build/analysis/native-package-layout-isolated/20261127-163340-13xe4_l4/tests__test_interface_contracts.xml",
+      "tests": 4,
+      "failures": 0,
+      "errors": 0,
+      "seconds": 15.487
+    },
+    {
+      "receipt": "build/analysis/native-package-layout-isolated/20261127-163340-13xe4_l4/tests__test_marine_libraries.xml",
+      "tests": 2,
+      "failures": 0,
+      "errors": 0,
+      "seconds": 0.67
+    },
+    {
+      "receipt": "build/analysis/native-package-layout-isolated/20261127-163340-13xe4_l4/tests__test_model_contracts.xml",
+      "tests": 9,
+      "failures": 0,
+      "errors": 7,
+      "seconds": 0.951
+    },
+    {
+      "receipt": "build/analysis/native-package-layout-isolated/20261127-163340-13xe4_l4/tests__test_named_configuration.xml",
+      "tests": 4,
+      "failures": 0,
+      "errors": 0,
+      "seconds": 63.706
+    },
+    {
+      "receipt": "build/analysis/native-package-layout-isolated/20261127-163340-13xe4_l4/tests__test_native_kernel.xml",
+      "tests": 5,
+      "failures": 1,
+      "errors": 0,
+      "seconds": 48.191
+    },
+    {
+      "receipt": "build/analysis/native-package-layout-isolated/20261127-163340-13xe4_l4/tests__test_oosem_audit.xml",
+      "tests": 1,
+      "failures": 0,
+      "errors": 0,
+      "seconds": 5.601
+    },
+    {
+      "receipt": "build/analysis/native-package-layout-isolated/20261127-163340-13xe4_l4/tests__test_requirements.xml",
+      "tests": 2,
+      "failures": 0,
+      "errors": 0,
+      "seconds": 29.355
+    },
+    {
+      "receipt": "build/analysis/native-package-layout-isolated/20261127-163340-13xe4_l4/tests__test_safety_reliability.xml",
+      "tests": 17,
+      "failures": 0,
+      "errors": 0,
+      "seconds": 166.995
+    },
+    {
+      "receipt": "build/analysis/native-package-layout-isolated/20261127-163340-13xe4_l4/tests__test_search_discovery.xml",
+      "tests": 8,
+      "failures": 0,
+      "errors": 0,
+      "seconds": 6.017
+    },
+    {
+      "receipt": "build/analysis/native-package-layout-isolated/20261127-163340-13xe4_l4/tests__test_typed_operating.xml",
+      "tests": 6,
+      "failures": 0,
+      "errors": 6,
+      "seconds": 0.284
+    },
+    {
+      "receipt": "build/analysis/native-package-layout-isolated/20261127-163340-13xe4_l4/tests__test_verification_evidence.xml",
+      "tests": 8,
+      "failures": 0,
+      "errors": 0,
+      "seconds": 58.358
+    },
+    {
+      "receipt": "build/analysis/native-package-layout-numerical.xml",
+      "tests": 22,
+      "failures": 0,
+      "errors": 0,
+      "seconds": 33.418
+    },
+    {
+      "receipt": "build/analysis/native-package-layout-publication.xml",
+      "tests": 19,
+      "failures": 0,
+      "errors": 0,
+      "seconds": 213.861
+    }
+  ],
+  "modelSourceHashes": {
+    "libraries/failure-analysis/FailureAnalysis.sysml": "0de74977bb67b9493f900ce8a3e37235c46490425351052d4d3ef6dfe55dc6bb",
+    "libraries/failure-analysis/FailureViews.sysml": "bf8d5272af74571782402cb33045efdc88ccbdc31b65d94c9001bc75d2820308",
+    "libraries/failure-analysis/ReviewRows.sysml": "0486366512ebd6c0e2395c876c7e36e4a235d7336ffbed8c9fcb46abf1809740",
+    "models/analyses/aerodynamic-policy.sysml": "b5a06cd9421a9d40085574e851fbbfb06ec83016266737cb82b2d42c17af96fa",
+    "models/analyses/analysis-credibility.sysml": "583fb44faaed0792f67565968f29467deaa39a54093b89431559f8cd9f27e7d9",
+    "models/analyses/appendages.sysml": "70fb104abd707e317be750c0801b98955bdd21a9af3dc816fdde4b3096b1aae2",
+    "models/analyses/candidate-energy.sysml": "f909e5e567ce5a8d22003e1f97b0741800e024e031c5a687bb858451a8f558a8",
+    "models/analyses/class-detection.sysml": "b6ea463236a31e94113e37a80bf754bb505507b11f3905023860ebb174dd00a5",
+    "models/analyses/development-risks.sysml": "195854957c358baca3cc84bcecb7b3987f10d03c8f5a32f7121c79c40feb1446",
+    "models/analyses/encounter-envelope.sysml": "4f503b7ed994f5cb6f77b1278e632b68bbe4bc26dae7d2d227bd0c96bbccf019",
+    "models/analyses/encounter-feasibility.sysml": "fbc48aad1680c6a823cf80050e20af905c899f1172d22aa25b151b42189a471e",
+    "models/analyses/encounter-review.sysml": "2513df1ef918fd161b5242f1ec2fa63b612a0a62f97210fd14fe59ae4ce15ac2",
+    "models/analyses/energy.sysml": "b0ff00570f7168e58ca664b59d8676434768474de9398831cdc5a07b70981eef",
+    "models/analyses/environment-review.sysml": "1dd5dc08ad5d4a4606f285b44f7f2d2994708799fc61f69cd13dbbd3f1a5031d",
+    "models/analyses/hydrostatics.sysml": "cd0bcc5216efb8ae366c36288b4905df5ad44eca2137d31705092e91492f333d",
+    "models/analyses/integrated-candidate.sysml": "1ddf4027ee899f0fc7b29d1bb0e1b19ef8fd2320ef833cdb2e121bfe19451f80",
+    "models/analyses/location-traffic.sysml": "6a5c975012d0ddaf7882a9d7bae0eb657115e139d0213b1ea6a76d49bed1e6be",
+    "models/analyses/maneuver-dynamics.sysml": "797fc6a8956f6d51f5711e61b4e8c92298b3d3d5548ea760e983f8645bb60cbc",
+    "models/analyses/mission-simulation.sysml": "8f131a504c608c9c254892e512ba04af14389e09e509ddd31355142a20149dd8",
+    "models/analyses/operating.sysml": "b33a5b6340efc7e6d0e7847f07920ad59fca0313544cdaa19ca9537fb2ed4257",
+    "models/analyses/passage-exposure.sysml": "8af822f1d4b63071e4d13a719a46457c09dec3197914ffde1c8407f5c0c00246",
+    "models/analyses/recovery-propulsion-trade.sysml": "540edefc0771b1ba6df646b53a60d4413fc37b9492993853de0254340074b9a4",
+    "models/analyses/recovery-risk.sysml": "40e931247e59cdb33c2c674a0fe5c3c05b5c6d9ca9052eee4c72aba2f4bcc4dc",
+    "models/analyses/recovery-site-review.sysml": "690e8e18e409adc4a8274f06820cba174c2e83f7d344931a06be085b9c4b4a06",
+    "models/analyses/reliability.sysml": "93d29092725f816a7543269eff9becec45780125680feba0f62342740c6d1307",
+    "models/analyses/safety.sysml": "d39bec8b2a096cde7bd1127628f8ba8ff2bcd1ae49ce18abad05f9a5f5922602",
+    "models/analyses/safety/avoidance-failures.sysml": "5a009c208c4c97e0cb3eea3cfc8b8c9c5aaa4c3c1515dde3c4619cf945e5a01a",
+    "models/analyses/safety/dfmea.sysml": "fbec2cb12e94881d52c72efa8e2a26fb5b55ce4ad2573d0662313a557a6d55a3",
+    "models/analyses/sail-trade.sysml": "1a4d6a47588ef1aa3a41f959721a59fdf6b05da4c1490cf1ebaf6009e828ced7",
+    "models/analyses/sailing.sysml": "e5bb53a0cf40b645525c3aa7a9f420ae00e7919c1f77296dffae86f6735b1421",
+    "models/analyses/sizing.sysml": "a49aa26959842dfeb9060d77508aee9ef5afd94efca9d225c3fed4b809907aef",
+    "models/analyses/structural-basis.sysml": "5a5027dfa9d1e7b000922a35eaed93184e515ce8148ea4db02ec64704ee7180a",
+    "models/analyses/surface-environment.sysml": "3e9144624ee471583f5628e6e7f5b76549a86520abee536c8f5ac0e9bbba253b",
+    "models/analyses/wave-performance.sysml": "e6eb52061dd88c28cc1ec1e45a51c233d614ae96751ba9d9b0fcd68cc0d25684",
+    "models/analyses/weather.sysml": "aceefd560112bc2db50f8584dde778d5a455119ac403e6ce514e8976fb5bcac1",
+    "models/analyses/wing-actuator.sysml": "8f739437e7268aa7cbc1903ab1f791ff689af1eedb8815c504c4d3e0f31867db",
+    "models/analyses/wing-heel.sysml": "d10a45ab1d1bf61458f1de7a7d6f3e0281f9effd9f0e843ecf2ce98498d51c72",
+    "models/configurations/acoustic-equipment.sysml": "cbf2026d7ec24c6ab2e30317eabb57ca5fea2b481257ebe9cee8be308cf7afed",
+    "models/configurations/common.sysml": "25844f96b09367557e1555a48cbe716c4b49b202fee09d87806fbae1aa310ab9",
+    "models/configurations/examples.sysml": "547d92d858df932eff6e1c7004c230967d1ac5ef5e8559b915f08641af4b870a",
+    "models/configurations/ic01.sysml": "47e6fe3c0724065b28d115f1d1f4d7f05f42c01ba34739c3d73d7306b5a7c8d2",
+    "models/configurations/management.sysml": "71b4d34ab5d44f63c68aee76955a29ab5d2e1c08ee731046ee7386e6f523216b",
+    "models/configurations/operating-environment.sysml": "2fca77bbb97d2d6544cf051014b890d6c04f69eec28e0ccce73238f865fd54a8",
+    "models/configurations/sensing-equipment.sysml": "a98e6dc1fa5f776932a2bb96932cebe44211118d4004afa660001fabe7bbd212",
+    "models/configurations/study-plan.sysml": "94d023f45a47d93d3c980d4f39e701eb4123e07cacadb914846ebdf5c9d4ccb6",
+    "models/configurations/wind-equipment.sysml": "362dfdfb0a28907cdbb7190ca5c0a81574afff9918a6152eba5963764d0420f2",
+    "models/evidence/current-sizing.sysml": "1dd429326cc94e915d851c30f9d3577e6516bf9240800a368a5a7453e1d47fb8",
+    "models/evidence/finite-passage-sizing.sysml": "eb657f1086a2cf49554e95892854ab31f08e26fedd28302e72083806021c03e2",
+    "models/evidence/recorded-sizing.sysml": "d73a76dc41740d442ac8abcb6c456ba5c163d2ca9f1f7ee8566c602d5c5e3990",
+    "models/evidence/sizing-continuation.sysml": "ccaa45825f7023aa690107c2c95abf0ec57e20c47792326166adfe11e365e3d9",
+    "models/evidence/sources.sysml": "df8b09c7b41b53da2983e4f14f87f2b9ef7b65f934d3493a0abcacdda41ea3a0",
+    "models/evidence/srrcurrent.sysml": "a38b91b18c08a31a94923969c9761e3dc51fc6ff667521ee0e9dfd7f553b4fde",
+    "models/evidence/srrfrontier.sysml": "092ba2e07cbb9618b412e7f1f823f1ae7308068b55e36f36531b0870c9c491aa",
+    "models/evidence/wind-observations.sysml": "10959dc1f2a38315e427c74c5ff352989c1e59d4e4194fa45ab5e93ee65172d5",
+    "models/gorge-challenge.sysml": "abd0ad9d39cb5b334170c7239862d1e770b521831e56b9f4fa3453c584c54fe9",
+    "models/libraries/decision-records.sysml": "93102a19a7e9c69cd35544bf7f4815657164803fd1bbe9af6d6689ad613f52f3",
+    "models/libraries/energy/actuation.sysml": "936557fba739b0e8a39e31da31f84ccbdfcce6fdd983900c7c7943f665bd111f",
+    "models/libraries/energy/budget.sysml": "6b2f8c827db736130e1f343652d7d45695a4c4b18d5b4e7ac07f3d7a444ca365",
+    "models/libraries/marine/appendages.sysml": "a3aef0e5c8af6563c3b30a17e80687ea0c945ef0f8af860e831c7b038625bf8f",
+    "models/libraries/marine/concept.sysml": "b8b91d7a87fdfe40474e2ca79b18fc94afbb0f0bda587099ed22ed7815126edd",
+    "models/libraries/marine/course.sysml": "d413b3c31cb46a1db159eff15b4ce51638d8a9d003d7a539b683d673b5a0e8c0",
+    "models/libraries/marine/design.sysml": "e39ba68e330e539167b298338b5bb20a98c3edb049d9a405a06df307640ef057",
+    "models/libraries/marine/hydrostatics.sysml": "01addeefcaee10265ce31971bb51bb6e9762ae8e70766756ba9c28360f1cd52e",
+    "models/libraries/marine/propulsion.sysml": "ebb3ab5f3a5b070a82d4a366d7741fb8d1a18ae2665e5dd0c4469910c829f544",
+    "models/libraries/marine/recovery.sysml": "c95f75943e74a5daf65531c5c088f3a416689cbcc2d2e13d9fb660eb56990a86",
+    "models/libraries/marine/resistance.sysml": "e5707f2a3fc0ebd22e7dd3f1b7b4fda5a7331e4258ffa688d0faaff6a2579409",
+    "models/libraries/marine/sailing.sysml": "5b4e679ceb628b28e528e7e89fcd2b1f6e91ead283d4079aaf1f1a3e23e0dc6b",
+    "models/libraries/marine/surface.sysml": "38104cff0154ac96bc5048aae57a90ae3b4cec5ed53fa0ce22ea1ca7b040a330",
+    "models/libraries/marine/wave-performance.sysml": "7bc8bf00f37011a1517eb8aaa2b993107972d5b43a35436ad8eda4863928b1e3",
+    "models/libraries/marine/weather.sysml": "21907bf1aa29e3fc0e093e9c391027c87a28f9116ea891f1f285e27fe0ef3e28",
+    "models/libraries/mechanics/mass.sysml": "6bc07b8d2c122a85bb8a242d1ddb7b97e20f46ea6af54ffd2481120242ca0556",
+    "models/libraries/mechanics/structures.sysml": "0b78f0729b4006679d37c40247d305c7a058f87bda687cd7b664c521aa5d5a07",
+    "models/libraries/navigation/inland-obligations.sysml": "8954be8c0904583cb977609428ed23734c59cd05aacf57ee82a8669c8e39da16",
+    "models/libraries/navigation/inland-pair.sysml": "e0bb4518cbc1063a31ae63b5f8d3dbca4c06eb864c7a745199c45e47231de326",
+    "models/libraries/reliability.sysml": "0f39973c4347a5caf7d3de9517a55ba4a765dc2054ffe6c51ada258b34237179",
+    "models/missions/goals.sysml": "6ab707ac9af6ffee2be87d67d51a6907a90234aa445b75f8d7e1b9143d42fdb4",
+    "models/missions/mission.sysml": "40ea59144acdca1cbf2edd44164baaf5247e42d2f60575e3ad18ee6970173bfe",
+    "models/project.sysml": "01388930e7d16dbd8646e28609b83840cc01b9fd6af55c25ab72c424570ed3d0",
+    "models/vehicle/architecture/contracts.sysml": "3d904f13b22638917f42d33ff04c3fb19dff6e92c56b22b133d02a302868caee",
+    "models/vehicle/architecture/correspondence.sysml": "f0ff9f7c6d7895ad04f22803fd903e5877ab3421dd6d53c8a0cd24da6496e01d",
+    "models/vehicle/architecture/interfaces.sysml": "3e025fb7eaacfb213dbb44f58f455e3265ba694d5694380db4f8ed95e93a7f5b",
+    "models/vehicle/architecture/logical.sysml": "244a25173da9f44228da765d5b021bea1931f4df5c65406a74cb037b32d14665",
+    "models/vehicle/architecture/operational-scenarios.sysml": "70486e38bafbf183f48fdcbcb095bbf41b7b1087ccf05cd6274981611306f7eb",
+    "models/vehicle/architecture/physical.sysml": "5483b0dd47dc659dfe5fc4c2d09101c0ae7d7ef8f5f8eb82f860f5b1aa02d6e9",
+    "models/vehicle/architecture/system.sysml": "83f4092018b0f214403baf895681bd151564770b9c007cb9a25424df7375d248",
+    "models/vehicle/behavior/mission-policy.sysml": "40fbbf8d055186ceaf3c7b697699c65f8c26b9e7f3af170cff1dd0ed74207961",
+    "models/vehicle/decisions/design.sysml": "afb7b14aae76ff291c1feae4133281d7d01a3b8ecea40b8f425c68f7168c8aea",
+    "models/vehicle/requirements/basis.sysml": "5487b9719c2d63197c8d8d0b701a6886022a31c105bb83daa32d8fec46298e2f",
+    "models/vehicle/requirements/communications.sysml": "fefc346efe26edef61698e34e7bb663d16a1c04de630eca8796409a40ef9f486",
+    "models/vehicle/requirements/energy.sysml": "4c66c2278cfeed26d8c412be67bb28c30788b6073f7fadf9e7425f3e86d9636e",
+    "models/vehicle/requirements/environment.sysml": "44ac10340eef284d5823beb2f883c8ea21b9e2520272df40b57ea04db5138d14",
+    "models/vehicle/requirements/environmental-allocations.sysml": "5a274e4a7b92041ed3fc845c7d7f1203e40eb1a46c674a75c6a7837e3d520728",
+    "models/vehicle/requirements/handling.sysml": "3daa06a5fb41f739eb2487cad5a79ba675f8ba8a3c68c444e9c44520d5f0650a",
+    "models/vehicle/requirements/mission.sysml": "1582b9e16a31bd2bb2cff3d28f66ed9ab0cc0371033191156fd8ee8c0e23416a",
+    "models/vehicle/requirements/operation.sysml": "72455b945226640f54c9de60365bbc1bd00c6cd13c092eb7b55d1f64f8fc91e3",
+    "models/vehicle/requirements/operational-allocations.sysml": "27d37d06eb142fb80fafaa3e858525d56305b5fac5921e566b0230f3824c7aab",
+    "models/vehicle/requirements/performance.sysml": "66d6ec52a640f8d0f7193860fa2a2897659ef660933a24b3124e6be697021822",
+    "models/vehicle/requirements/safety.sysml": "7c15961773026963bf44e9134a25e60ba94e5a5f2c7b6811557e54ecf5060399",
+    "models/vehicle/requirements/structure.sysml": "93fc3e5103930f0470267a492a60605a7a902d318d32eb0c6a9bc1d27c6d5ba4",
+    "models/vehicle/requirements/survival.sysml": "fe449b38492ca94db1b293ce21e1f1efbe0bd96b3a91739e7e32200bdc7ce86e",
+    "models/vehicle/requirements/wind.sysml": "fe7242cfec4cc2a3730538beae241c871383435bc060c5bb101f425e34d966d6",
+    "models/vehicle/verification/challenge.sysml": "03d46a223d7fe68536788442992404c813c09906d754438bdb7cf7f8b6f9fb2a",
+    "models/vehicle/verification/planning.sysml": "9dc1289ddf7dba47284541371f86a8e6b77a31f5a862ec473d495832a00b9287",
+    "models/vehicle/verification/regression/additional-cases.sysml": "d72765edf3a8cf1bb019c3426042499bf8783faef723e832407ae8d4a6357a55",
+    "models/vehicle/verification/regression/appendages.sysml": "d53668d51c946a8eb4558475899343e1c6380cc0faae99219b9863c354aa35e0",
+    "models/vehicle/verification/regression/behavior-cases.sysml": "883efc47406176eb038aa16d35866a18a4b128d20316fcd213c6aced9c08ca9b",
+    "models/vehicle/verification/regression/budget-and-numerical-cases.sysml": "b5f517695e15c3389aa6c595510859528f2594f5ddfdfd90e8e52177217ce45c",
+    "models/vehicle/verification/regression/class-detection.sysml": "65efbad2cf2336e1f52f8b370a945d0d59e57b84b3dc83a933f754f2015a3f84",
+    "models/vehicle/verification/regression/consumer-sequence-cases.sysml": "f221a974f34007c3bcdb044a343bfd2d6e53cb7e17e3d28c5facbe49796a612b",
+    "models/vehicle/verification/regression/contracts.sysml": "bf1f15b0ec5136aa403b89520a2279f459d3dca19c7312f4a9ebb9f0f9a3e182",
+    "models/vehicle/verification/regression/encounter-envelope.sysml": "4f7eaa4df8dc9e702f68ef5951331ea33c6094eccfeaf163408576a50c73c8bc",
+    "models/vehicle/verification/regression/energy.sysml": "ae7a15da6895195a95a131f8f5f824b3bf56791383d710ee1d14f723a4d07562",
+    "models/vehicle/verification/regression/evidence-eligibility.sysml": "4fc694ee537b0414866485a0345549157c8a7bb61432aafde413009d93655e2a",
+    "models/vehicle/verification/regression/executable-requirements.sysml": "0bb88cd7c7594976c753f8e0813a838f2abf82648d683322b3570a5d431aecc6",
+    "models/vehicle/verification/regression/interface-cases.sysml": "d1404d68eb4ae0042a3c4dcaab5bf3d67b59b10925e280f85635a1313420213b",
+    "models/vehicle/verification/regression/recovery-trade.sysml": "11633f5fd876b61dad1379fa8cd3e560ecf8ec1b1a89b7d54868150b6915eccb",
+    "models/vehicle/verification/regression/reference-benchmarks.sysml": "475bd17b785fe874e99910bc0dc7d87948f58f55b14005d45a3e9104186dfba3",
+    "models/vehicle/verification/regression/reliability.sysml": "aa69c0e358193d251250d0945f7fd0c190219ae2d934581019fcbf33f746ec0a",
+    "models/vehicle/verification/regression/sail-trade.sysml": "aee807520d6d96cb029be2813afb42f63d476da0634e70cbe42e05024cfa0f64",
+    "models/vehicle/verification/regression/sailing.sysml": "8c1c3f390ee21142974efb28eee619b88fb8856981735095f2781a733783f8ae",
+    "models/vehicle/verification/regression/structural-acceptance.sysml": "bfaa930b9801b3b0d4cda418b0241e4006d1dc09a51b23044f86a8cfc17efc98",
+    "models/vehicle/verification/requirements.sysml": "44edcd3e71f16fb77005571626eba9136221632b109f86473853b6eb01c49e33",
+    "models/vehicle/verification/satisfaction.sysml": "6c929bc57a7f74b25df3fabd63746158dc37d86113564c078560b915dee83a8a"
+  }
+}

@@ -34,9 +34,9 @@ def expanded(result):
 
 def run():
     """Execute bounded continuation/casualty cases and write their virtual evidence report."""
-    p = analysis_values("BlueDog::Analyses::EncounterFeasibility::Inputs")
+    p = analysis_values("BlueDogAnalysisEncounterFeasibility::Inputs")
     m = load_model()
-    budget = analysis_values("BlueDog::Analyses::CandidateEnergy::Reconciliation")
+    budget = analysis_values("BlueDogAnalysisCandidateEnergy::Reconciliation")
     base = mission_inputs()
     base["energy"][:4] = [
         p["usableBatteryWh"],
@@ -139,7 +139,7 @@ def run():
         for latency in p["latency"][:2]:
             distance = scalar_calculation(
                 m,
-                "BlueDog::Analyses::EncounterFeasibility::RequiredRange",
+                "BlueDogAnalysisEncounterFeasibility::RequiredRange",
                 arguments=[
                     18,
                     p["acquisition"],
@@ -152,7 +152,7 @@ def run():
                 ],
             )
             verdict = m.verify_requirement(
-                "BlueDog::Analyses::EncounterFeasibility::TimingCriterion",
+                "BlueDogAnalysisEncounterFeasibility::TimingCriterion",
                 named_arguments={
                     "assessmentPeriodS": control,
                     "commandLatencyS": p["commandLatencyS"],

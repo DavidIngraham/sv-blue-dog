@@ -11,13 +11,6 @@ import subprocess
 from tools.boat_analysis.model.install import REVISION
 from tools.boat_analysis.model.runtime import ROOT, connection, model_files
 
-GOVERNING = (
-    "GorgeChallenge",
-    "BlueDog::Goals",
-    "BlueDog::Requirements",
-    "BlueDog::Requirements::Structure",
-)
-
 
 def native_audit(sources=None):
     """Audit requirement coverage and relationships from native semantic queries.
@@ -34,51 +27,27 @@ def native_audit(sources=None):
     roots = sorted(
         {child.id for root in project_roots(model) for child in root.children()}
     )
-    audit_file = Path(__file__).with_suffix(".sysml")
-    audit = parse_model(
-        (*sources, (str(audit_file), audit_file.read_text())), strict=True
-    )
-    deferred = {
-        row.element.id for row in audit.run_document_query("BlueDogAudit::Deferred")
+    audit_file = ROOT / "models/vehicle/verification/structure-queries.sysml"
+    audit = model
+    classifications = {
+        row.element.id: row.cells
+        for row in audit.run_document_query("BlueDogAudit::CoverageClassification")
     }
-    studies = {
-        row.element.id
-        for row in audit.run_document_query("BlueDogAudit::StudyObjectives")
-    }
-    definitions = {
-        row.id: row.properties
-        for row in model.query(
-            scope=list(GOVERNING),
-            select=["shortName", "name"],
-            where={
-                "@type": "PrimitiveConstraint",
-                "property": "@type",
-                "operator": "=",
-                "value": ["RequirementDefinition"],
-            },
-        )
+    identifiers = {
+        row.element.id: list(row.cells[0])
+        for row in audit.run_document_query("BlueDogAudit::RequirementIDs")
     }
     coverage = []
     for row in audit.run_document_query("BlueDogAudit::Coverage"):
-        # WhereType includes satisfaction usages; these are assertions, not new obligations.
-        if row.element.type != "RequirementUsage":
-            continue
         types = [value.id for value in row.cells[1]]
+        future, study = classifications[row.element.id]
         coverage.append(
             dict(
                 requirement=row.element.id,
                 definitions=types,
-                ids=[
-                    definitions[value].get("shortName", "")
-                    for value in types
-                    if value in definitions
-                ],
-                applicability="future_only"
-                if any(value in deferred for value in types)
-                else "current_gorge",
-                classification="study_objective"
-                if any(value in studies for value in types)
-                else "requirement",
+                ids=identifiers[row.element.id],
+                applicability="future_only" if future == (True,) else "current_gorge",
+                classification="study_objective" if study == (True,) else "requirement",
                 verification=[value.id for value in row.cells[2]],
                 satisfaction=[value.id for value in row.cells[3]],
                 executedByAudit=False,
@@ -105,46 +74,34 @@ def native_audit(sources=None):
             "refinement" if row["element"]["id"] in refinements else "dependency"
         )
     errors = []
-    for row in coverage:
-        if row["applicability"] == "current_gorge" and not row["verification"]:
-            errors.append(
-                "Missing current verification objective: " + row["requirement"]
-            )
-        if not row["definitions"]:
-            errors.append("Untyped governing requirement: " + row["requirement"])
-    for row in derivations:
-        original, derived = row["cells"][:2]
-        if len(original) != 1 or not derived:
-            errors.append("Invalid derivation arity: " + row["element"]["id"])
-        if any(value["type"] != "RequirementUsage" for value in (*original, *derived)):
-            errors.append("Non-requirement derivation end: " + row["element"]["id"])
-        if {value["id"] for value in original} & {value["id"] for value in derived}:
-            errors.append("Self-derivation: " + row["element"]["id"])
-    impacts = []
-    for element, relationship, direction in (
-        ("GorgeChallenge::capsizeRecovery", "derivation", "incoming"),
-        ("BlueDog::Requirements::recoveryEnergy", "verification", "incoming"),
+    for name, messages in (
         (
-            "BlueDog::Requirements::capsizeQualificationRetention",
-            "verification",
-            "incoming",
+            "CoverageChecks",
+            ("Untyped governing requirement", "Missing current verification objective"),
         ),
         (
-            "BlueDog::Requirements::capsizeQualificationRetention",
-            "satisfaction",
-            "incoming",
-        ),
-        ("BlueDog::Requirements::emergencyControl", "satisfaction", "incoming"),
-        (
-            "BlueDog::Architecture::Logical::LogicalVessel::supervision",
-            "allocation",
-            "outgoing",
+            "DerivationChecks",
+            (
+                "Invalid derivation arity",
+                "Non-requirement derivation end",
+                "Self-derivation",
+            ),
         ),
     ):
+        for row in audit.run_document_query("BlueDogAudit::" + name):
+            for message, cell in zip(messages, row.cells, strict=True):
+                if cell != (True,):
+                    errors.append(message + ": " + row.element.id)
+    impacts = []
+    for request in audit.run_document_query("BlueDogAudit::ImpactRequests"):
+        element, relationship, direction, depth = (cell[0] for cell in request.cells)
         rows = audit.run_document_query(
             "BlueDogAudit::Impact",
             dict(
-                element=element, relationship=relationship, direction=direction, depth=2
+                element=element,
+                relationship=relationship,
+                direction=direction,
+                depth=depth,
             ),
         )
         impacts.append(
@@ -152,7 +109,7 @@ def native_audit(sources=None):
                 element=element,
                 relationship=relationship,
                 direction=direction,
-                depth=2,
+                depth=depth,
                 results=[row.element.id for row in rows],
             )
         )

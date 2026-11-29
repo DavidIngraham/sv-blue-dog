@@ -7,11 +7,12 @@ Mermaid renderer run in Node for publishing and in the browser for SysPresent.
 from dataclasses import dataclass
 import json
 from pathlib import Path
-import select
+from queue import Empty, Queue
 import shutil
 import subprocess
 import tempfile
 import time
+from threading import Thread
 from types import SimpleNamespace
 
 from opensysml.element_properties import ElementIdentity
@@ -127,8 +128,20 @@ def render(model, view_name, reference_flags, direction="BT"):
             stdout=subprocess.PIPE,
             stderr=errors,
             text=True,
+            encoding="utf-8",
             bufsize=1,
         )
+        incoming = Queue()
+
+        def read_lines():
+            try:
+                for line in process.stdout:
+                    incoming.put(line)
+            finally:
+                incoming.put(None)
+
+        reader = Thread(target=read_lines, daemon=True)
+        reader.start()
 
         def send(value):
             process.stdin.write(json.dumps(value) + "\n")
@@ -142,11 +155,12 @@ def render(model, view_name, reference_flags, direction="BT"):
             )
             deadline = time.monotonic() + 180
             while time.monotonic() < deadline:
-                if not select.select([process.stdout], [], [], 1)[0]:
+                try:
+                    line = incoming.get(timeout=1)
+                except Empty:
                     if process.poll() is not None:
                         break
                     continue
-                line = process.stdout.readline()
                 if not line:
                     break
                 message = json.loads(line)
@@ -178,3 +192,5 @@ def render(model, view_name, reference_flags, direction="BT"):
                 process.wait()
             if not process.stdin.closed:
                 process.stdin.close()
+            reader.join(timeout=5)
+            process.stdout.close()

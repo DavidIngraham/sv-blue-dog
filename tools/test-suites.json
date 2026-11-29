@@ -1,15 +1,22 @@
 {
+  "suiteBudgetsSeconds": {
+    "fast": 120,
+    "model": 900,
+    "tooling": 3600,
+    "publication": 1800,
+    "acceptance": 3600,
+    "focused": 1800
+  },
+  "moduleBudgetsSeconds": {
+    "tests/tooling/analysis/test_native_benchmarks.py": 1200
+  },
   "fast": [
-    "tests/test_acoustic_equipment.py",
-    "tests/test_class_specific_detection.py",
-    "tests/test_coupled_evidence.py",
-    "tests/test_design_explorer.py",
-    "tests/test_design_frontier.py",
-    "tests/test_finite_sections.py",
-    "tests/test_marine_libraries.py",
-    "tests/test_projection_sections.py",
-    "tests/test_protocol_values.py",
-    "tests/test_testing.py",
-    "packages/opensysml-python-extensions/tests/test_dataclasses.py"
+    "tests/tooling/analysis/test_concept_mission.py",
+    "tests/tooling/analysis/test_coupled_evidence.py",
+    "tests/tooling/analysis/test_design_frontier.py",
+    "tests/tooling/analysis/test_finite_sections.py",
+    "tests/tooling/evidence/test_projection_sections.py",
+    "tests/tooling/runtime/test_protocol_values.py",
+    "tests/tooling/runtime/test_testing.py"
   ]
 }

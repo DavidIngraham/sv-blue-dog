@@ -10,7 +10,7 @@ from ..generated import Design, Parameters, MassResult, OperationResult
 
 def prepare_mass():
     """Write the native mass contract and geometry-based reference output with hashes."""
-    c = analysis_values("BlueDog::Analyses::Sizing::Inputs")
+    c = analysis_values("BlueDogAnalysisSizing::Inputs")
     c["sourceHashes"] = source_hashes([])
     (ROOT / ".tools/coupled-contract.json").write_text(json.dumps(c, indent=2) + "\n")
     from tools.boat_analysis.geometry.vessel import build_geometry, ballast_geometry
@@ -25,7 +25,7 @@ def prepare_mass():
     values = numerical_value(
         load_model()
         .calc(
-            "BlueDog::Analyses::Sizing::MassProperties",
+            "BlueDogAnalysisSizing::MassProperties",
             arguments=[
                 c["referenceDesign"],
                 c["parameterValues"],
@@ -36,8 +36,7 @@ def prepare_mass():
         .value
     )
     sources = [
-        "models/blue-dog.sysml",
-        "models/blue-dog.sysml",
+        "models/analyses/sizing.sysml",
         "tools/boat_analysis/geometry/vessel.py",
         "packages/sysml-python/sysml_python/execution.py",
         "build/analysis/wing-geometry.json",
@@ -59,15 +58,15 @@ def prepare_mass():
 
 def prepare_operating():
     """Write the operating contract from native environment, structure, and policy inputs."""
-    inputs = analysis_values("BlueDog::Configurations::OperatingEnvironment::Inputs")
+    inputs = analysis_values("BlueDogConfigurationOperatingEnvironment::Inputs")
     c = {"sourceHashes": source_hashes([]), "environment": inputs["parameterValues"]}
-    c.update(analysis_values("BlueDog::Analyses::Operating::Inputs"))
+    c.update(analysis_values("BlueDogAnalysisOperating::Inputs"))
     c["structure"] = c["structureValues"]
     c["conceptPolicy"] = next(
-        iter(analysis_values("BlueDog::Analyses::Sizing::Credibility::Inputs").values())
+        iter(analysis_values("BlueDogAnalysisSizing::Credibility::Inputs").values())
     )
     c["conceptSensitivity"] = analysis_values(
-        "BlueDog::Analyses::Sizing::Credibility::SensitivityInputs"
+        "BlueDogAnalysisSizing::Credibility::SensitivityInputs"
     )
     (ROOT / ".tools/coupled-operation-contract.json").write_text(
         json.dumps(c, indent=2) + "\n"
@@ -83,9 +82,7 @@ def prepare_operating():
         [0, 0, 1, 2, 0.6, 0.15, 0.071973, 0.85, 1.05, 1.1, 0.55, 0.727],
     ]
     values = numerical_value(
-        load_model()
-        .calc("BlueDog::Analyses::Operating::Evaluate", arguments=inputs)
-        .value
+        load_model().calc("BlueDogAnalysisOperating::Evaluate", arguments=inputs).value
     )
     record = {
         "sourceHashes": c["sourceHashes"],

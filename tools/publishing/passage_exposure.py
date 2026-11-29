@@ -8,7 +8,7 @@ from tools.boat_analysis.model.runtime import ROOT, analysis_values
 
 def render():
     """Write native constant-hazard passage contours without estimating candidate failure rates."""
-    values = analysis_values("BlueDog::Analyses::PassageExposure::Contours")
+    values = analysis_values("BlueDogAnalysisPassageExposure::Contours")
     import matplotlib
 
     matplotlib.use("Agg")
@@ -57,8 +57,12 @@ def render():
     target = ROOT / "docs/figures/passage-reliability.svg"
     fig.savefig(target, bbox_inches="tight", metadata={"Date": None})
     target.write_text(
-        "\n".join(line.rstrip() for line in target.read_text().splitlines()) + "\n",
+        "\n".join(
+            line.rstrip() for line in target.read_text(encoding="utf-8").splitlines()
+        )
+        + "\n",
         encoding="utf-8",
+        newline="\n",
     )
     plt.close(fig)
     return target

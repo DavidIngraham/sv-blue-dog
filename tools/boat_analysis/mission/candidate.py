@@ -86,7 +86,7 @@ def configure(inputs, problem, result):
         q[22],
         max(r["averagePower"] for r in rows),
         inputs["energy"][4],
-        d["panel_m2"] * q[10] * q[11] * q[12] * parameters[11],
+        rows[0]["harvestPower"],
         q[13],
         q[14],
     ]

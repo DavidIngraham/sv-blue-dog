@@ -7,8 +7,10 @@ The current comparison uses overall-length caps with separate mass and condition
 After installing the pinned environment and preparing the model, run:
 
 ```sh
-uv run python -m tools.boat_analysis.optimization.frontier --caps 0.8 1.0 1.2
+uv run python -m tools.boat_analysis.optimization.frontier --caps 0.8 1.0 1.2 --allocation-study
 ```
+
+The generic frontier starts from the numerical reference, which has no identified fixed-equipment installation. `--allocation-study` therefore reports conditional alternatives separately; it does not make them installation-screened or qualified. Named IC-01 and NR-01 studies bind their own equipment contexts and must pass the native admission and parameter-consistency checks.
 
 ## Diagnostic continuation
 
@@ -18,25 +20,25 @@ Feasibility restoration precedes the local size search. Derivatives respect inte
 
 ## Prepare the environment and reproduce diagnostic runs
 
-Use the package-free uv environment from the repository root. Native compiled execution uses Linux/GCC, including WSL. Keep Windows and Linux virtual environments separate.
+Use the locked environment from the repository root. The compiled numerical adapter uses Meson and a compatible host C compiler; it runs on Linux or Windows with an appropriate toolchain. `CC` can select the compiler. OpenVSP has a separate Windows/Python environment. Keep Windows and Linux virtual environments separate; use the Linux filesystem for substantial WSL runs.
 
 ```sh
 python tools/boat_analysis/model/install.py
 uv sync --locked
 uv run python -m tools.boat_analysis.cli validate
 uv run python -m tools.boat_analysis.cli prepare
-uv run python -m tools.boat_analysis.cli continue-sizing --target 1.2
+uv run python -m tools.boat_analysis.cli continue-sizing --target 1.2 --allocation-study
 uv run python -m tools.boat_analysis.mission.campaign --count 32 --candidate build/analysis/sizing-continuation.json
 uv run python -m tools.boat_analysis.optimization.credibility build/analysis/sizing-continuation.json
 # The original unconstrained-length search remains available:
-uv run python -m tools.boat_analysis.cli solve
+uv run python -m tools.boat_analysis.cli solve --allocation-study
 uv run python -m tools.boat_analysis.cli replay
 uv run python -m tools.boat_analysis.cli recovery
 uv run python -m tools.boat_analysis.cli pitch
 uv run python -m tools.boat_analysis.cli audit
 ```
 
-Continuation writes `build/analysis/sizing-continuation.json` and leaves the replay candidate untouched; a continuation result must be selected explicitly before refined replay. Preparation exports model inputs and compiles native calculations. Solving writes a candidate; replay and recovery are separate assessments. Outputs go to ignored `build/analysis`, not to authored documentation. Accepted records are archived without overwriting earlier runs and projected into named model instances for publication. The current run is identified on the [results page](../results.md).
+Continuation writes `build/analysis/sizing-continuation.json` and leaves the replay candidate untouched; a continuation result must be selected explicitly before refined replay. Preparation exports model inputs and compiles native calculations. Solving writes a candidate; replay and recovery are separate assessments. Outputs go to ignored `build/analysis`, not to authored documentation. Accepted records are archived without overwriting earlier runs and projected into named model instances for publication. The [results page](../results.md) distinguishes current candidate accounting from the configurations of the available sailing records.
 
 Replay holds the selected geometry fixed and re-solves controls for six hypotheses: the conservative primary case (stored as `nominal`), construction, additional aerodynamic degradation, hydrodynamic degradation, energy degradation, and their combination. These scenarios test sensitivity; they are neither probabilities nor demonstrated worst cases. An operating failure or pitch-unstable recovery sample remains visible even if the coarse sizing screen passed.
 
@@ -67,4 +69,6 @@ Run the grid only when its CAD, coverage or solver settings change; it is substa
 
 The geometry exporter extracts oriented exterior surfaces from the same tetrahedra used for buoyancy and geometric metrics. Named hull, wing, keel, rudder and ballast components are exported in metres as GLB. A neutral-pose calculation supplies mass, center of gravity and the fixed-pitch upright waterline. Exported volume and bounds must agree with the analysis geometry; the mesh carries no invented internal equipment or manufacturing detail.
 
-`uv run python -m tools.publishing.concepts --figures docs/figures` regenerates the archived starting and smallest accepted concepts, metadata and equal-scale fixed views. The model publishing workflow supplies the mesh assets; the existing blog renders the interactive comparison inside the sizing article. Each accepted continuation stage exports its own mesh and metadata outside the optimizer's evaluation loop. Source hashes identify the candidate and exporter; changing the geometry basis requires a new analysis record.
+`uv run python -m tools.publishing.concepts --figures docs/figures` exports the current IC-01 configuration from SysML, including its allocated parameters, calculated mass and waterline, mesh metadata and fixed views. The illustration records current model, runtime and geometry-source fingerprints. It does not reproduce an archived acceptance result or establish physical qualification. An explicit `--run` selects a historical continuation; that export refuses changed geometry sources rather than presenting a new calculation as the original result.
+
+The aerodynamic loop is partly model-driven. Heel and convergence settings come from native analysis cases. The main response-grid aspect/camber ranges remain declared in its Python driver; the direct candidate check reads a current sizing-result record. Changed search coverage needs a deliberate grid-domain review and, where necessary, a new external sweep. See the [runtime boundary](model-runtime.md#aerodynamic-evidence-loop).

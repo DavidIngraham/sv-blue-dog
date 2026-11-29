@@ -1,0 +1,2914 @@
+{
+  "examples/thermal/tests/test_thermal.py::test_model_default_and_explicit_override": {
+    "owner": "tooling",
+    "category": "runtime",
+    "line": 16,
+    "purpose": "model default and explicit override",
+    "status": "retained; execution not validated"
+  },
+  "examples/thermal/tests/test_thermal.py::test_shared_resistance_and_per_case_current": {
+    "owner": "tooling",
+    "category": "runtime",
+    "line": 21,
+    "purpose": "shared resistance and per case current",
+    "status": "retained; execution not validated"
+  },
+  "examples/thermal/tests/test_thermal.py::test_invalid_inputs_are_rejected": {
+    "owner": "tooling",
+    "category": "runtime",
+    "line": 27,
+    "purpose": "invalid inputs are rejected",
+    "status": "retained; execution not validated"
+  },
+  "examples/thermal/tests/test_thermal.py::test_model_physical_check_applies_to_overrides": {
+    "owner": "tooling",
+    "category": "runtime",
+    "line": 32,
+    "purpose": "model physical check applies to overrides",
+    "status": "retained; execution not validated"
+  },
+  "experiments/inland-navigation/test_navigation.py::test_missing_input_is_not_defaulted": {
+    "owner": "tooling",
+    "category": "runtime",
+    "line": 13,
+    "purpose": "missing input is not defaulted",
+    "status": "retained; execution not validated"
+  },
+  "experiments/inland-navigation/test_navigation.py::test_native_interface_matches_transport_schema": {
+    "owner": "tooling",
+    "category": "runtime",
+    "line": 20,
+    "purpose": "native interface matches transport schema",
+    "status": "retained; execution not validated"
+  },
+  "experiments/inland-navigation/test_navigation.py::test_reusable_rule_sources_are_loaded_once": {
+    "owner": "tooling",
+    "category": "runtime",
+    "line": 24,
+    "purpose": "reusable rule sources are loaded once",
+    "status": "retained; execution not validated"
+  },
+  "experiments/inland-navigation/test_navigation.py::test_extended_interface_and_missing_input": {
+    "owner": "tooling",
+    "category": "runtime",
+    "line": 39,
+    "purpose": "extended interface and missing input",
+    "status": "retained; execution not validated"
+  },
+  "experiments/inland-navigation/test_navigation.py::test_native_required_input_is_not_defaulted": {
+    "owner": "tooling",
+    "category": "runtime",
+    "line": 47,
+    "purpose": "native required input is not defaulted",
+    "status": "retained; execution not validated"
+  },
+  "packages/sysml-python/tests/test_project.py::test_typed_scalar_batch_and_no_implicit_broadcast": {
+    "owner": "tooling",
+    "category": "runtime",
+    "line": 35,
+    "purpose": "typed scalar batch and no implicit broadcast",
+    "status": "retained; execution not validated"
+  },
+  "packages/sysml-python/tests/test_project.py::test_stale_source_rejected_and_reprepare_reloads": {
+    "owner": "tooling",
+    "category": "runtime",
+    "line": 45,
+    "purpose": "stale source rejected and reprepare reloads",
+    "status": "retained; execution not validated"
+  },
+  "packages/sysml-python/tests/test_project.py::test_model_default_is_bound_before_native_execution": {
+    "owner": "tooling",
+    "category": "runtime",
+    "line": 55,
+    "purpose": "model default is bound before native execution",
+    "status": "retained; execution not validated"
+  },
+  "packages/sysml-python/tests/test_project.py::test_source_hash_cache_detects_same_size_rewrite": {
+    "owner": "tooling",
+    "category": "runtime",
+    "line": 69,
+    "purpose": "source hash cache detects same size rewrite",
+    "status": "retained; execution not validated"
+  },
+  "packages/sysml-python/tests/test_project.py::test_independent_records_checks_and_batches": {
+    "owner": "tooling",
+    "category": "runtime",
+    "line": 89,
+    "purpose": "independent records checks and batches",
+    "status": "retained; execution not validated"
+  },
+  "packages/sysml-python/tests/test_project.py::test_single_named_vector_return_and_array_copy": {
+    "owner": "tooling",
+    "category": "runtime",
+    "line": 143,
+    "purpose": "single named vector return and array copy",
+    "status": "retained; execution not validated"
+  },
+  "packages/sysml-python/tests/test_project.py::test_execution_session_checks_before_use_and_after_nested_work": {
+    "owner": "tooling",
+    "category": "runtime",
+    "line": 160,
+    "purpose": "execution session checks before use and after nested work",
+    "status": "retained; execution not validated"
+  },
+  "packages/sysml-python/tests/test_project.py::test_execution_session_decorator_and_exception_cleanup": {
+    "owner": "tooling",
+    "category": "runtime",
+    "line": 177,
+    "purpose": "execution session decorator and exception cleanup",
+    "status": "retained; execution not validated"
+  },
+  "packages/sysml-python/tests/test_project.py::test_prepared_project_is_relocatable": {
+    "owner": "tooling",
+    "category": "runtime",
+    "line": 193,
+    "purpose": "prepared project is relocatable",
+    "status": "retained; execution not validated"
+  },
+  "packages/sysml-python/tests/test_project.py::test_configuration_and_source_discovery_are_checked": {
+    "owner": "tooling",
+    "category": "runtime",
+    "line": 207,
+    "purpose": "configuration and source discovery are checked",
+    "status": "retained; execution not validated"
+  },
+  "packages/sysml-python/tests/test_project.py::test_execution_report_records_actual_build_and_failed_session": {
+    "owner": "tooling",
+    "category": "runtime",
+    "line": 223,
+    "purpose": "execution report records actual build and failed session",
+    "status": "retained; execution not validated"
+  },
+  "packages/sysml-python/tests/test_project.py::test_generated_batch_signature_is_statically_named": {
+    "owner": "tooling",
+    "category": "runtime",
+    "line": 252,
+    "purpose": "generated batch signature is statically named",
+    "status": "retained; execution not validated"
+  },
+  "packages/sysml-python/tests/test_project.py::test_unsupported_record_schemas_fail_explicitly": {
+    "owner": "tooling",
+    "category": "runtime",
+    "line": 271,
+    "purpose": "unsupported record schemas fail explicitly",
+    "status": "retained; execution not validated"
+  },
+  "packages/sysml-python/tests/test_project.py::test_snapshot_field_can_use_mapping_method_name": {
+    "owner": "tooling",
+    "category": "runtime",
+    "line": 280,
+    "purpose": "snapshot field can use mapping method name",
+    "status": "retained; execution not validated"
+  },
+  "packages/sysml-python/tests/test_project.py::test_source_aliases_preserve_resolved_discovery_semantics": {
+    "owner": "tooling",
+    "category": "runtime",
+    "line": 297,
+    "purpose": "source aliases preserve resolved discovery semantics",
+    "status": "retained; execution not validated"
+  },
+  "packages/sysml-python/tests/test_project.py::test_real_scalar_with_compiler_numeric_union": {
+    "owner": "tooling",
+    "category": "runtime",
+    "line": 307,
+    "purpose": "real scalar with compiler numeric union",
+    "status": "retained; execution not validated"
+  },
+  "packages/sysml-python/tests/test_project.py::test_existing_user_package_is_not_overwritten": {
+    "owner": "tooling",
+    "category": "runtime",
+    "line": 320,
+    "purpose": "existing user package is not overwritten",
+    "status": "retained; execution not validated"
+  },
+  "packages/sysml-python/tests/test_project.py::test_constant_calculation_without_inputs": {
+    "owner": "tooling",
+    "category": "runtime",
+    "line": 329,
+    "purpose": "constant calculation without inputs",
+    "status": "retained; execution not validated"
+  },
+  "packages/sysml-python/tests/test_project.py::test_record_defaults_preserve_model_order_and_named_overrides": {
+    "owner": "tooling",
+    "category": "runtime",
+    "line": 342,
+    "purpose": "record defaults preserve model order and named overrides",
+    "status": "retained; execution not validated"
+  },
+  "packages/sysml-python/tests/test_project.py::test_extension_source_change_invalidates_prepared_contract": {
+    "owner": "tooling",
+    "category": "runtime",
+    "line": 361,
+    "purpose": "extension source change invalidates prepared contract",
+    "status": "retained; execution not validated"
+  },
+  "packages/sysml-python/tests/test_native.py::test_batch_copy_strides_chunks_and_scalar_equivalence": {
+    "owner": "tooling",
+    "category": "runtime",
+    "line": 29,
+    "purpose": "batch copy strides chunks and scalar equivalence",
+    "status": "retained; execution not validated"
+  },
+  "packages/sysml-python/tests/test_native.py::test_batch_error_index_and_recovery": {
+    "owner": "tooling",
+    "category": "runtime",
+    "line": 43,
+    "purpose": "batch error index and recovery",
+    "status": "retained; execution not validated"
+  },
+  "packages/sysml-python/tests/test_native.py::test_empty_and_invalid_batches": {
+    "owner": "tooling",
+    "category": "runtime",
+    "line": 54,
+    "purpose": "empty and invalid batches",
+    "status": "retained; execution not validated"
+  },
+  "packages/sysml-python/tests/test_native.py::test_instances_share_lock_and_copy_outputs": {
+    "owner": "tooling",
+    "category": "runtime",
+    "line": 65,
+    "purpose": "instances share lock and copy outputs",
+    "status": "retained; execution not validated"
+  },
+  "packages/sysml-python/tests/test_native.py::test_output_abi_mismatch_is_checked": {
+    "owner": "tooling",
+    "category": "runtime",
+    "line": 78,
+    "purpose": "output abi mismatch is checked",
+    "status": "retained; execution not validated"
+  },
+  "packages/sysml-python/tests/test_native.py::test_nonfinite_output_is_never_accepted": {
+    "owner": "tooling",
+    "category": "runtime",
+    "line": 86,
+    "purpose": "nonfinite output is never accepted",
+    "status": "retained; execution not validated"
+  },
+  "packages/sysml-python/tests/test_native.py::test_source_change_invalidates_compiled_cache": {
+    "owner": "tooling",
+    "category": "runtime",
+    "line": 95,
+    "purpose": "source change invalidates compiled cache",
+    "status": "retained; execution not validated"
+  },
+  "packages/sysml-python/tests/test_native.py::test_group_build_cache_and_isolated_state": {
+    "owner": "tooling",
+    "category": "runtime",
+    "line": 106,
+    "purpose": "group build cache and isolated state",
+    "status": "retained; execution not validated"
+  },
+  "packages/sysml-python/tests/test_native.py::test_meson_diagnostic_includes_compiler_error": {
+    "owner": "tooling",
+    "category": "runtime",
+    "line": 136,
+    "purpose": "meson diagnostic includes compiler error",
+    "status": "retained; execution not validated"
+  },
+  "packages/sysml-python/tests/test_native.py::test_native_string_copy_boundary": {
+    "owner": "tooling",
+    "category": "runtime",
+    "line": 145,
+    "purpose": "Compiled string allocation preserves bounds, termination and independent storage.\n\nOn Windows this exercises the CRT compatibility shim; on POSIX the same\ncontract is supplied by libc. No engineering scenario or verdict is modeled.",
+    "status": "retained; execution not validated"
+  },
+  "packages/sysml-python/tests/test_native.py::test_conflicting_source_names_rejected": {
+    "owner": "tooling",
+    "category": "runtime",
+    "line": 178,
+    "purpose": "conflicting source names rejected",
+    "status": "retained; execution not validated"
+  },
+  "packages/sysml-python/tests/test_native.py::test_concurrent_processes_publish_one_snapshot": {
+    "owner": "tooling",
+    "category": "runtime",
+    "line": 188,
+    "purpose": "concurrent processes publish one snapshot",
+    "status": "retained; execution not validated"
+  },
+  "packages/sysml-python/tests/test_discovery.py::test_native_discovery_keeps_declaration_and_return_order_without_export": {
+    "owner": "tooling",
+    "category": "runtime",
+    "line": 29,
+    "purpose": "native discovery keeps declaration and return order without export",
+    "status": "retained; execution not validated"
+  },
+  "packages/sysml-python/tests/test_discovery.py::test_native_discovery_refuses_unsupported_interfaces": {
+    "owner": "tooling",
+    "category": "runtime",
+    "line": 48,
+    "purpose": "native discovery refuses unsupported interfaces",
+    "status": "retained; execution not validated"
+  },
+  "packages/sysml-python/tests/test_discovery.py::test_missing_definition_is_an_explicit_schema_error": {
+    "owner": "tooling",
+    "category": "runtime",
+    "line": 55,
+    "purpose": "missing definition is an explicit schema error",
+    "status": "retained; execution not validated"
+  },
+  "packages/sysml-python/tests/test_discovery.py::test_analysis_defaults_use_typed_values_without_cli_text": {
+    "owner": "tooling",
+    "category": "runtime",
+    "line": 60,
+    "purpose": "analysis defaults use typed values without cli text",
+    "status": "retained; execution not validated"
+  },
+  "tests/tooling/runtime/test_verification_evidence.py::test_all_project_definitions_have_methods_and_objectives_without_execution": {
+    "owner": "tooling",
+    "category": "runtime",
+    "line": 21,
+    "purpose": "Serialize the native plan tables without turning plans into executions.",
+    "status": "retained; execution not validated"
+  },
+  "tests/tooling/runtime/test_verification_evidence.py::test_nested_unplanned_verification_is_not_lost_beneath_namespace_containers": {
+    "owner": "tooling",
+    "category": "runtime",
+    "line": 58,
+    "purpose": "Add an unplanned nested definition and compare discovery before and after.",
+    "status": "retained; execution not validated"
+  },
+  "tests/tooling/runtime/test_verification_evidence.py::test_missing_method_annotation_is_detected": {
+    "owner": "tooling",
+    "category": "runtime",
+    "line": 78,
+    "purpose": "Delete the method annotation while preserving its verification definition.",
+    "status": "retained; execution not validated"
+  },
+  "tests/tooling/runtime/test_upstream_client.py::test_private_service_rejects_an_identity_outside_the_pin": {
+    "owner": "tooling",
+    "category": "runtime",
+    "line": 17,
+    "purpose": "Reject a mismatched client or service before opening a connection.",
+    "status": "retained; execution not validated"
+  },
+  "tests/tooling/runtime/test_upstream_client.py::test_typed_analysis_and_cli_agree_on_example_objective": {
+    "owner": "tooling",
+    "category": "runtime",
+    "line": 61,
+    "purpose": "Preserve native output values and success status through the CLI boundary.",
+    "status": "retained; execution not validated"
+  },
+  "tests/tooling/runtime/test_upstream_client.py::test_typed_inconclusive_verification_matches_nonpassing_cli": {
+    "owner": "tooling",
+    "category": "runtime",
+    "line": 84,
+    "purpose": "A synthetic inconclusive result preserves the CLI's nonpassing status.",
+    "status": "retained; execution not validated"
+  },
+  "tests/tooling/runtime/test_upstream_client.py::test_typed_analysis_preserves_strings_and_reloads_edits": {
+    "owner": "tooling",
+    "category": "runtime",
+    "line": 104,
+    "purpose": "Reload same-size source changes even when timestamps have not advanced.",
+    "status": "retained; execution not validated"
+  },
+  "tests/tooling/runtime/test_upstream_client.py::test_failed_analysis_is_not_accepted_as_input": {
+    "owner": "tooling",
+    "category": "runtime",
+    "line": 125,
+    "purpose": "Keep a failed native objective from supplying downstream numerical inputs.",
+    "status": "retained; execution not validated"
+  },
+  "tests/tooling/runtime/test_upstream_client.py::test_numerical_boundary_converts_rationals_without_rewriting_text": {
+    "owner": "tooling",
+    "category": "runtime",
+    "line": 135,
+    "purpose": "Convert exact numbers at the numerical boundary while preserving labels.",
+    "status": "retained; execution not validated"
+  },
+  "tests/tooling/runtime/test_upstream_client.py::test_mission_classifier_accepts_numpy_booleans_and_rejects_truthy_strings": {
+    "owner": "tooling",
+    "category": "runtime",
+    "line": 145,
+    "purpose": "Accept numerical Boolean scalars without coercing non-Boolean strings.",
+    "status": "retained; execution not validated"
+  },
+  "tests/tooling/runtime/test_upstream_client.py::test_native_analysis_records_reload_with_case_and_output": {
+    "owner": "tooling",
+    "category": "runtime",
+    "line": 156,
+    "purpose": "Round-trip native records with their captured source and runtime identity.",
+    "status": "retained; execution not validated"
+  },
+  "tests/tooling/runtime/test_upstream_client.py::test_missing_record_does_not_replace_existing_evidence": {
+    "owner": "tooling",
+    "category": "runtime",
+    "line": 195,
+    "purpose": "Preserve previous evidence when native recording produces no requested run.",
+    "status": "retained; execution not validated"
+  },
+  "tests/tooling/runtime/test_upstream_client.py::test_partial_record_batch_preserves_previous_snapshot_and_companion": {
+    "owner": "tooling",
+    "category": "runtime",
+    "line": 208,
+    "purpose": "Reject a partially recorded batch before replacing evidence or provenance.",
+    "status": "retained; execution not validated"
+  },
+  "tests/tooling/runtime/test_upstream_client.py::test_record_provenance_identifies_captured_input_when_file_changes": {
+    "owner": "tooling",
+    "category": "runtime",
+    "line": 224,
+    "purpose": "Fingerprint the executed snapshot when a source changes during recording.",
+    "status": "retained; execution not validated"
+  },
+  "tests/tooling/runtime/test_upstream_client.py::test_repeated_record_requests_keep_distinct_native_run_identities": {
+    "owner": "tooling",
+    "category": "runtime",
+    "line": 259,
+    "purpose": "Preserve separate run identities for repeated requests of the same case.",
+    "status": "retained; execution not validated"
+  },
+  "tests/tooling/runtime/test_upstream_client.py::test_native_records_distinguish_runs_from_nested_verdicts_and_unrelated_parts": {
+    "owner": "tooling",
+    "category": "runtime",
+    "line": 273,
+    "purpose": "Keep recorded subjects and verdicts distinct from unrelated authored parts.",
+    "status": "retained; execution not validated"
+  },
+  "tests/tooling/runtime/test_typed_operating.py::test_named_calls_and_shuffled_mass_match_vectors": {
+    "owner": "tooling",
+    "category": "runtime",
+    "line": 53,
+    "purpose": "named calls and shuffled mass match vectors",
+    "status": "retained; execution not validated"
+  },
+  "tests/tooling/runtime/test_typed_operating.py::test_typed_batch_scalar_parity_and_empty": {
+    "owner": "tooling",
+    "category": "runtime",
+    "line": 73,
+    "purpose": "typed batch scalar parity and empty",
+    "status": "retained; execution not validated"
+  },
+  "tests/tooling/runtime/test_typed_operating.py::test_typed_surface_provider_matches_vector_provider": {
+    "owner": "tooling",
+    "category": "runtime",
+    "line": 88,
+    "purpose": "typed surface provider matches vector provider",
+    "status": "retained; execution not validated"
+  },
+  "tests/tooling/runtime/test_typed_operating.py::test_record_orders_match_physics_contract": {
+    "owner": "tooling",
+    "category": "runtime",
+    "line": 97,
+    "purpose": "record orders match physics contract",
+    "status": "retained; execution not validated"
+  },
+  "tests/tooling/runtime/test_typed_operating.py::test_empty_batch_keeps_shape_validation": {
+    "owner": "tooling",
+    "category": "runtime",
+    "line": 111,
+    "purpose": "empty batch keeps shape validation",
+    "status": "retained; execution not validated"
+  },
+  "tests/tooling/runtime/test_typed_operating.py::test_coupled_state_and_mass_record_api": {
+    "owner": "tooling",
+    "category": "runtime",
+    "line": 120,
+    "purpose": "coupled state and mass record api",
+    "status": "retained; execution not validated"
+  },
+  "tests/tooling/runtime/test_testing.py::test_publication_is_built_once_per_run": {
+    "owner": "tooling",
+    "category": "runtime",
+    "line": 13,
+    "purpose": "publication is built once per run",
+    "status": "retained; execution not validated"
+  },
+  "tests/tooling/runtime/test_testing.py::test_publication_rejects_input_changes_and_output_damage": {
+    "owner": "tooling",
+    "category": "runtime",
+    "line": 33,
+    "purpose": "publication rejects input changes and output damage",
+    "status": "retained; execution not validated"
+  },
+  "tests/tooling/runtime/test_testing.py::test_failed_build_is_not_repeated_by_each_module": {
+    "owner": "tooling",
+    "category": "runtime",
+    "line": 46,
+    "purpose": "failed build is not repeated by each module",
+    "status": "retained; execution not validated"
+  },
+  "tests/tooling/runtime/test_testing.py::test_changes_during_build_are_not_accepted": {
+    "owner": "tooling",
+    "category": "runtime",
+    "line": 60,
+    "purpose": "changes during build are not accepted",
+    "status": "retained; execution not validated"
+  },
+  "tests/tooling/runtime/test_testing.py::test_timeout_terminates_owned_command": {
+    "owner": "tooling",
+    "category": "runtime",
+    "line": 73,
+    "purpose": "timeout terminates owned command",
+    "status": "retained; execution not validated"
+  },
+  "tests/tooling/runtime/test_testing.py::test_selector_keeps_node_and_rejects_escape": {
+    "owner": "tooling",
+    "category": "runtime",
+    "line": 84,
+    "purpose": "selector keeps node and rejects escape",
+    "status": "retained; execution not validated"
+  },
+  "tests/tooling/runtime/test_testing.py::test_run_records_incomplete_coverage_after_first_failure": {
+    "owner": "tooling",
+    "category": "runtime",
+    "line": 96,
+    "purpose": "run records incomplete coverage after first failure",
+    "status": "retained; execution not validated"
+  },
+  "tests/tooling/runtime/test_testing.py::test_interrupt_is_explicit_and_keeps_partial_results": {
+    "owner": "tooling",
+    "category": "runtime",
+    "line": 129,
+    "purpose": "interrupt is explicit and keeps partial results",
+    "status": "retained; execution not validated"
+  },
+  "tests/tooling/runtime/test_testing.py::test_timeout_also_stops_descendant_ignoring_termination": {
+    "owner": "tooling",
+    "category": "runtime",
+    "line": 149,
+    "purpose": "timeout also stops descendant ignoring termination",
+    "status": "retained; execution not validated"
+  },
+  "tests/tooling/runtime/test_study_cli.py::test_schema_command_uses_the_pydantic_schema_without_native_execution": {
+    "owner": "tooling",
+    "category": "runtime",
+    "line": 12,
+    "purpose": "schema command uses the pydantic schema without native execution",
+    "status": "retained; execution not validated"
+  },
+  "tests/tooling/runtime/test_study_cli.py::test_cli_invalid_config_includes_path_and_has_no_native_side_effects": {
+    "owner": "tooling",
+    "category": "runtime",
+    "line": 32,
+    "purpose": "cli invalid config includes path and has no native side effects",
+    "status": "retained; execution not validated"
+  },
+  "tests/tooling/runtime/test_study_cli.py::test_cli_writes_retained_report_and_exits_nonzero_for_failed_objectives": {
+    "owner": "tooling",
+    "category": "runtime",
+    "line": 52,
+    "purpose": "cli writes retained report and exits nonzero for failed objectives",
+    "status": "retained; execution not validated"
+  },
+  "tests/tooling/runtime/test_study_cli.py::test_cli_does_not_overwrite_the_study_file": {
+    "owner": "tooling",
+    "category": "runtime",
+    "line": 79,
+    "purpose": "cli does not overwrite the study file",
+    "status": "retained; execution not validated"
+  },
+  "tests/tooling/runtime/test_shared_analysis_namespace.py::test_new_calculation_file_executes_without_python_dispatch_edits": {
+    "owner": "tooling",
+    "category": "runtime",
+    "line": 6,
+    "purpose": "new calculation file executes without python dispatch edits",
+    "status": "retained; execution not validated"
+  },
+  "tests/tooling/runtime/test_search_discovery.py::test_reordered_native_parameters_retain_density_and_gravity": {
+    "owner": "tooling",
+    "category": "runtime",
+    "line": 46,
+    "purpose": "reordered native parameters retain density and gravity",
+    "status": "retained; execution not validated"
+  },
+  "tests/tooling/runtime/test_search_discovery.py::test_search_rejects_bounds_without_a_native_field": {
+    "owner": "tooling",
+    "category": "runtime",
+    "line": 65,
+    "purpose": "search rejects bounds without a native field",
+    "status": "retained; execution not validated"
+  },
+  "tests/tooling/runtime/test_search_discovery.py::test_search_rejects_duplicate_native_parameter_names": {
+    "owner": "tooling",
+    "category": "runtime",
+    "line": 73,
+    "purpose": "search rejects duplicate native parameter names",
+    "status": "retained; execution not validated"
+  },
+  "tests/tooling/runtime/test_search_discovery.py::test_search_cannot_infer_an_empty_operating_coverage": {
+    "owner": "tooling",
+    "category": "runtime",
+    "line": 81,
+    "purpose": "search cannot infer an empty operating coverage",
+    "status": "retained; execution not validated"
+  },
+  "tests/tooling/runtime/test_safety_reliability.py::test_initial_hazards_have_controls_plans_and_critical_contributors": {
+    "owner": "tooling",
+    "category": "runtime",
+    "line": 21,
+    "purpose": "Preserve native hazard links and executed review outputs in reports.",
+    "status": "retained; execution not validated"
+  },
+  "tests/tooling/runtime/test_safety_reliability.py::test_missing_hazard_argument_link_is_detected": {
+    "owner": "tooling",
+    "category": "runtime",
+    "line": 60,
+    "purpose": "Remove natively discovered support links and require a missing-category finding.",
+    "status": "retained; execution not validated"
+  },
+  "tests/tooling/runtime/test_protocol_values.py::test_scalar_boundary_preserves_explicit_single_element_vectors_and_native_reply": {
+    "owner": "tooling",
+    "category": "runtime",
+    "line": 22,
+    "purpose": "scalar boundary preserves explicit single element vectors and native reply",
+    "status": "retained; execution not validated"
+  },
+  "tests/tooling/runtime/test_protocol_values.py::test_scalar_boundary_rejects_zero_and_multiple_values": {
+    "owner": "tooling",
+    "category": "runtime",
+    "line": 33,
+    "purpose": "scalar boundary rejects zero and multiple values",
+    "status": "retained; execution not validated"
+  },
+  "tests/tooling/runtime/test_protocol_values.py::test_scalar_calculation_keeps_false": {
+    "owner": "tooling",
+    "category": "runtime",
+    "line": 39,
+    "purpose": "scalar calculation keeps false",
+    "status": "retained; execution not validated"
+  },
+  "tests/tooling/runtime/test_protocol_values.py::test_scalar_calculation_rejects_non_scalar_cardinality": {
+    "owner": "tooling",
+    "category": "runtime",
+    "line": 45,
+    "purpose": "scalar calculation rejects non scalar cardinality",
+    "status": "retained; execution not validated"
+  },
+  "tests/tooling/runtime/test_oosem_audit.py::test_current_coverage_distinguishes_plans_studies_and_future_scope": {
+    "owner": "tooling",
+    "category": "runtime",
+    "line": 19,
+    "purpose": "Reporting preserves native classifications without claiming execution.",
+    "status": "retained; execution not validated"
+  },
+  "tests/tooling/runtime/test_oosem_audit.py::test_removing_a_current_verification_objective_is_detected": {
+    "owner": "tooling",
+    "category": "runtime",
+    "line": 59,
+    "purpose": "Delete a real objective and require the unchanged native audit to find it.",
+    "status": "retained; execution not validated"
+  },
+  "tests/tooling/runtime/test_oosem_audit.py::test_native_derivation_predicates_detect_corrupted_ends": {
+    "owner": "tooling",
+    "category": "runtime",
+    "line": 84,
+    "purpose": "Mutate real connector ends; unchanged native predicates must diagnose them.",
+    "status": "retained; execution not validated"
+  },
+  "tests/tooling/runtime/test_oosem_audit.py::test_unregistered_evidence_is_rejected": {
+    "owner": "tooling",
+    "category": "runtime",
+    "line": 94,
+    "purpose": "An unmanifested JSON artifact must fail archive integrity checks.",
+    "status": "retained; execution not validated"
+  },
+  "tests/tooling/runtime/test_oosem_audit.py::test_explicit_current_mission_annotation_does_not_hide_missing_verification": {
+    "owner": "tooling",
+    "category": "runtime",
+    "line": 107,
+    "purpose": "Change applicability and require the newly current objective gap to surface.",
+    "status": "retained; execution not validated"
+  },
+  "tests/tooling/runtime/test_oosem_audit.py::test_manifest_input_artifact_change_is_rejected": {
+    "owner": "tooling",
+    "category": "runtime",
+    "line": 129,
+    "purpose": "Allow line-ending normalization but reject altered archived input content.",
+    "status": "retained; execution not validated"
+  },
+  "tests/tooling/runtime/test_native_surface_numerics.py::test_surface_typed_records_preserve_array_transport": {
+    "owner": "tooling",
+    "category": "runtime",
+    "line": 19,
+    "purpose": "Both adapter representations preserve the same model-owned observation.",
+    "status": "retained; execution not validated"
+  },
+  "tests/tooling/runtime/test_native_surface_numerics.py::test_prescribed_response_rejects_truncated_columns": {
+    "owner": "tooling",
+    "category": "runtime",
+    "line": 30,
+    "purpose": "An incomplete response cannot silently lose a cycle sample.",
+    "status": "retained; execution not validated"
+  },
+  "tests/tooling/runtime/test_native_surface_numerics.py::test_prescribed_response_returns_fresh_pose_arrays": {
+    "owner": "tooling",
+    "category": "runtime",
+    "line": 40,
+    "purpose": "Mutating one consumer's pose cannot corrupt subsequent integration calls.",
+    "status": "retained; execution not validated"
+  },
+  "tests/tooling/runtime/test_native_surface_numerics.py::test_surface_protocol_rejects_malformed_identity": {
+    "owner": "tooling",
+    "category": "runtime",
+    "line": 53,
+    "purpose": "A non-string scenario fails without returning numerical observations.",
+    "status": "retained; execution not validated"
+  },
+  "tests/tooling/runtime/test_native_surface.py::test_sea_columns_cannot_truncate": {
+    "owner": "tooling",
+    "category": "runtime",
+    "line": 16,
+    "purpose": "Malformed native response columns cannot silently drop hourly components.",
+    "status": "retained; execution not validated"
+  },
+  "tests/tooling/runtime/test_native_surface.py::test_sea_history_binds_fresh_native_observations": {
+    "owner": "tooling",
+    "category": "runtime",
+    "line": 26,
+    "purpose": "Separate histories bind their own weather, leaving recurrence to SysML.",
+    "status": "retained; execution not validated"
+  },
+  "tests/tooling/runtime/test_native_surface.py::test_surface_native_scheduling_and_interleaving": {
+    "owner": "tooling",
+    "category": "runtime",
+    "line": 64,
+    "purpose": "Native histories remain isolated under declared and reverse scheduling.",
+    "status": "retained; execution not validated"
+  },
+  "tests/tooling/runtime/test_native_recovery_tool.py::test_alternative_site_columns_cannot_truncate": {
+    "owner": "tooling",
+    "category": "runtime",
+    "line": 24,
+    "purpose": "Missing coordinates or evidence may not silently discard an alternative.",
+    "status": "retained; execution not validated"
+  },
+  "tests/tooling/runtime/test_native_recovery_tool.py::test_recovery_site_forms_are_unambiguous": {
+    "owner": "tooling",
+    "category": "runtime",
+    "line": 36,
+    "purpose": "The scalar compatibility form must not override an ordered site roster.",
+    "status": "retained; execution not validated"
+  },
+  "tests/tooling/runtime/test_native_recovery_tool.py::test_drift_boundary_rejects_incomplete_geometry": {
+    "owner": "tooling",
+    "category": "runtime",
+    "line": 51,
+    "purpose": "An incomplete native geometry column must fail before consequence integration.",
+    "status": "retained; execution not validated"
+  },
+  "tests/tooling/runtime/test_native_recovery_tool.py::test_drift_performance_propagates_source_identity_failure": {
+    "owner": "tooling",
+    "category": "runtime",
+    "line": 65,
+    "purpose": "A native drift performance must reject observations for a different snapshot.",
+    "status": "retained; execution not validated"
+  },
+  "tests/tooling/runtime/test_native_recovery_tool.py::test_recovery_boundary_rejects_malformed_current_columns": {
+    "owner": "tooling",
+    "category": "runtime",
+    "line": 83,
+    "purpose": "Native scenario mutations must not become truncated or reordered observations.",
+    "status": "retained; execution not validated"
+  },
+  "tests/tooling/runtime/test_native_recovery_tool.py::test_recovery_boundary_rejects_current_before_first_observation": {
+    "owner": "tooling",
+    "category": "runtime",
+    "line": 99,
+    "purpose": "A numerical caller cannot silently reuse the last sample before the first time.",
+    "status": "retained; execution not validated"
+  },
+  "tests/tooling/runtime/test_native_recovery_tool.py::test_recovery_boundary_rejects_partial_inverted_capability": {
+    "owner": "tooling",
+    "category": "runtime",
+    "line": 109,
+    "purpose": "One missing inverted value is a malformed wire shape, not absent capability.",
+    "status": "retained; execution not validated"
+  },
+  "tests/tooling/runtime/test_native_recovery_tool.py::test_recovery_performance_propagates_source_identity_failure": {
+    "owner": "tooling",
+    "category": "runtime",
+    "line": 127,
+    "purpose": "Native route planning must surface an external snapshot mismatch as failure.",
+    "status": "retained; execution not validated"
+  },
+  "tests/tooling/runtime/test_native_recovery_tool.py::test_external_recovery_protocol_rejects_malformed_requests": {
+    "owner": "tooling",
+    "category": "runtime",
+    "line": 142,
+    "purpose": "Both entry points reject malformed requests without producing observations.",
+    "status": "retained; execution not validated"
+  },
+  "tests/tooling/runtime/test_native_perception_tool.py::test_activation_call_columns_cannot_hide_extra_times": {
+    "owner": "tooling",
+    "category": "runtime",
+    "line": 15,
+    "purpose": "A scalar call represented as an optional column cannot ignore a second row.",
+    "status": "retained; execution not validated"
+  },
+  "tests/tooling/runtime/test_native_perception_tool.py::test_observation_boundary_rejects_incomplete_schedule": {
+    "owner": "tooling",
+    "category": "runtime",
+    "line": 40,
+    "purpose": "Malformed native columns must fail before sampling or resolving truth.",
+    "status": "retained; execution not validated"
+  },
+  "tests/tooling/runtime/test_native_perception_tool.py::test_observation_boundary_rejects_incomplete_dropout": {
+    "owner": "tooling",
+    "category": "runtime",
+    "line": 61,
+    "purpose": "The external adapter must not truncate a flattened native interval column.",
+    "status": "retained; execution not validated"
+  },
+  "tests/tooling/runtime/test_native_perception_tool.py::test_observation_boundary_rejects_changed_actor_identity": {
+    "owner": "tooling",
+    "category": "runtime",
+    "line": 71,
+    "purpose": "Index-based contact state cannot be reused after a truth roster changes.",
+    "status": "retained; execution not validated"
+  },
+  "tests/tooling/runtime/test_native_perception_tool.py::test_observation_performance_propagates_source_identity_failure": {
+    "owner": "tooling",
+    "category": "runtime",
+    "line": 91,
+    "purpose": "A native observation performance must reject a different source identity.",
+    "status": "retained; execution not validated"
+  },
+  "tests/tooling/runtime/test_native_perception_tool.py::test_observation_protocol_rejects_malformed_identity": {
+    "owner": "tooling",
+    "category": "runtime",
+    "line": 106,
+    "purpose": "Invalid request identities must yield errors without starting a sampler.",
+    "status": "retained; execution not validated"
+  },
+  "tests/tooling/runtime/test_native_navigation_tool.py::test_session_rejects_truncated_events": {
+    "owner": "tooling",
+    "category": "runtime",
+    "line": 44,
+    "purpose": "No missing observation may silently shorten a persistent session.",
+    "status": "retained; execution not validated"
+  },
+  "tests/tooling/runtime/test_native_navigation_tool.py::test_session_rejects_incomplete_geometry": {
+    "owner": "tooling",
+    "category": "runtime",
+    "line": 53,
+    "purpose": "Partial coordinate pairs must not reach the geometry library.",
+    "status": "retained; execution not validated"
+  },
+  "tests/tooling/runtime/test_native_navigation_tool.py::test_session_rejects_invalid_segment_transport": {
+    "owner": "tooling",
+    "category": "runtime",
+    "line": 61,
+    "purpose": "Parallel duration and velocity columns cannot silently truncate.",
+    "status": "retained; execution not validated"
+  },
+  "tests/tooling/runtime/test_native_navigation_tool.py::test_selection_indices_cannot_wrap": {
+    "owner": "tooling",
+    "category": "runtime",
+    "line": 70,
+    "purpose": "A zero native index cannot select Python's last entry.",
+    "status": "retained; execution not validated"
+  },
+  "tests/tooling/runtime/test_native_navigation_tool.py::test_sessions_are_isolated_and_preserve_sources": {
+    "owner": "tooling",
+    "category": "runtime",
+    "line": 78,
+    "purpose": "Persisted memory belongs to one session and source data remain immutable.",
+    "status": "retained; execution not validated"
+  },
+  "tests/tooling/runtime/test_native_navigation_tool.py::test_navigation_requires_matching_snapshot": {
+    "owner": "tooling",
+    "category": "runtime",
+    "line": 91,
+    "purpose": "The external session cannot substitute a different model identity.",
+    "status": "retained; execution not validated"
+  },
+  "tests/tooling/runtime/test_native_navigation_tool.py::test_named_sampling_requires_a_provider": {
+    "owner": "tooling",
+    "category": "runtime",
+    "line": 105,
+    "purpose": "A named sensor configuration must not silently become direct truth.",
+    "status": "retained; execution not validated"
+  },
+  "tests/tooling/runtime/test_native_navigation_tool.py::test_configured_sampling_has_fresh_state": {
+    "owner": "tooling",
+    "category": "runtime",
+    "line": 114,
+    "purpose": "Two calls receive independent mutable sampling state and identical inputs.",
+    "status": "retained; execution not validated"
+  },
+  "tests/tooling/runtime/test_native_navigation_tool.py::test_navigation_context_rejects_scene_fields": {
+    "owner": "tooling",
+    "category": "runtime",
+    "line": 129,
+    "purpose": "A complete scene cannot accidentally masquerade as a context allocation.",
+    "status": "retained; execution not validated"
+  },
+  "tests/tooling/runtime/test_native_navigation_tool.py::test_mission_navigation_requires_observation_provider": {
+    "owner": "tooling",
+    "category": "runtime",
+    "line": 137,
+    "purpose": "Removing the model's provider must not let navigation consume truth.",
+    "status": "retained; execution not validated"
+  },
+  "tests/tooling/runtime/test_native_mission_tool.py::test_candidate_performance_columns_cannot_truncate": {
+    "owner": "tooling",
+    "category": "runtime",
+    "line": 19,
+    "purpose": "Malformed native columns may not drop wind samples or velocity-hull nodes.",
+    "status": "retained; execution not validated"
+  },
+  "tests/tooling/runtime/test_native_mission_tool.py::test_summary_columns_distinguish_absence_from_zero": {
+    "owner": "tooling",
+    "category": "runtime",
+    "line": 34,
+    "purpose": "Optional observations preserve null versus a measured zero on the wire.",
+    "status": "retained; execution not validated"
+  },
+  "tests/tooling/runtime/test_native_mission_tool.py::test_summary_schema_cannot_silently_omit_accounting": {
+    "owner": "tooling",
+    "category": "runtime",
+    "line": 60,
+    "purpose": "Complete energy parity must reject removed or newly introduced fields.",
+    "status": "retained; execution not validated"
+  },
+  "tests/tooling/runtime/test_native_mission_tool.py::test_timing_columns_preserve_sparse_actual_event_identity": {
+    "owner": "tooling",
+    "category": "runtime",
+    "line": 75,
+    "purpose": "Planned timestamps cannot become achieved events or shift sparse record indices.",
+    "status": "retained; execution not validated"
+  },
+  "tests/tooling/runtime/test_native_mission_tool.py::test_scheduled_command_columns_preserve_record_identity": {
+    "owner": "tooling",
+    "category": "runtime",
+    "line": 99,
+    "purpose": "Planned times remain separate from achieved events and retain source indices.",
+    "status": "retained; execution not validated"
+  },
+  "tests/tooling/runtime/test_native_mission_tool.py::test_backup_provider_is_fresh_and_separate": {
+    "owner": "tooling",
+    "category": "runtime",
+    "line": 124,
+    "purpose": "Primary and backup sampling state cannot alias across roles or calls.",
+    "status": "retained; execution not validated"
+  },
+  "tests/tooling/runtime/test_native_mission_tool.py::test_scene_boundary_rejects_misaligned_native_columns": {
+    "owner": "tooling",
+    "category": "runtime",
+    "line": 160,
+    "purpose": "Malformed native arrays must fail before constructing a simulator scene.",
+    "status": "retained; execution not validated"
+  },
+  "tests/tooling/runtime/test_native_mission_tool.py::test_external_snapshot_identifies_the_calling_model": {
+    "owner": "tooling",
+    "category": "runtime",
+    "line": 177,
+    "purpose": "The complete prepared snapshot must round-trip to the caller's native hash.",
+    "status": "retained; execution not validated"
+  },
+  "tests/tooling/runtime/test_native_mission_tool.py::test_external_snapshot_rejects_different_execution_inputs": {
+    "owner": "tooling",
+    "category": "runtime",
+    "line": 189,
+    "purpose": "Identity, revision and complete-source mismatches must fail before integration.",
+    "status": "retained; execution not validated"
+  },
+  "tests/tooling/runtime/test_native_mission_tool.py::test_external_snapshot_rejects_unsaved_native_mutation": {
+    "owner": "tooling",
+    "category": "runtime",
+    "line": 213,
+    "purpose": "An in-memory case edit may not silently execute the older prepared disk model.",
+    "status": "retained; execution not validated"
+  },
+  "tests/tooling/runtime/test_native_mission_tool.py::test_native_performance_propagates_snapshot_failure": {
+    "owner": "tooling",
+    "category": "runtime",
+    "line": 234,
+    "purpose": "A child-tool source mismatch must fail its native analysis, not yield a verdict.",
+    "status": "retained; execution not validated"
+  },
+  "tests/tooling/runtime/test_native_mission_tool.py::test_native_performance_requires_explicit_execution_context": {
+    "owner": "tooling",
+    "category": "runtime",
+    "line": 246,
+    "purpose": "Missing provenance inputs may not be filled from ambient current defaults.",
+    "status": "retained; execution not validated"
+  },
+  "tests/tooling/runtime/test_native_mission_tool.py::test_native_performances_bind_fresh_scenarios_when_interleaved": {
+    "owner": "tooling",
+    "category": "runtime",
+    "line": 254,
+    "purpose": "Repeated calls separated by another scenario must return identical observations.",
+    "status": "retained; execution not validated"
+  },
+  "tests/tooling/runtime/test_native_mission_tool.py::test_external_protocol_never_manufactures_outputs_for_invalid_requests": {
+    "owner": "tooling",
+    "category": "runtime",
+    "line": 290,
+    "purpose": "Malformed or incomplete transport requests return explicit tool failure.",
+    "status": "retained; execution not validated"
+  },
+  "tests/tooling/runtime/test_native_measurement_tool.py::test_record_columns_cannot_truncate": {
+    "owner": "tooling",
+    "category": "runtime",
+    "line": 32,
+    "purpose": "A missing field cannot silently drop a power or observation row.",
+    "status": "retained; execution not validated"
+  },
+  "tests/tooling/runtime/test_native_measurement_tool.py::test_missing_decisions_round_trip_as_empty_cells": {
+    "owner": "tooling",
+    "category": "runtime",
+    "line": 41,
+    "purpose": "CSV transport preserves the native absence and detection ordering.",
+    "status": "retained; execution not validated"
+  },
+  "tests/tooling/runtime/test_native_measurement_tool.py::test_ingestion_hashes_exact_record_bytes": {
+    "owner": "tooling",
+    "category": "runtime",
+    "line": 59,
+    "purpose": "Recorded provenance names all three exact input artifacts.",
+    "status": "retained; execution not validated"
+  },
+  "tests/tooling/runtime/test_native_measurement_tool.py::test_nonfinite_csv_samples_fail": {
+    "owner": "tooling",
+    "category": "runtime",
+    "line": 77,
+    "purpose": "Nonfinite wire values must fail before native accounting receives them.",
+    "status": "retained; execution not validated"
+  },
+  "tests/tooling/runtime/test_native_measurement_tool.py::test_missing_detection_time_fails": {
+    "owner": "tooling",
+    "category": "runtime",
+    "line": 85,
+    "purpose": "A blank decision cell on a detected row cannot become a zero latency.",
+    "status": "retained; execution not validated"
+  },
+  "tests/tooling/runtime/test_native_maneuver_geometry_tool.py::test_trajectory_rejects_truncated_histories": {
+    "owner": "tooling",
+    "category": "runtime",
+    "line": 39,
+    "purpose": "A missing native row cannot silently shorten the integrated trajectory.",
+    "status": "retained; execution not validated"
+  },
+  "tests/tooling/runtime/test_native_maneuver_geometry_tool.py::test_trajectory_rejects_incomplete_geometry": {
+    "owner": "tooling",
+    "category": "runtime",
+    "line": 51,
+    "purpose": "An incomplete pair or footprint fails before entering geometric algorithms.",
+    "status": "retained; execution not validated"
+  },
+  "tests/tooling/runtime/test_native_maneuver_geometry_tool.py::test_contact_indices_cannot_wrap": {
+    "owner": "tooling",
+    "category": "runtime",
+    "line": 60,
+    "purpose": "A zero one-based index cannot select the last Python array entry.",
+    "status": "retained; execution not validated"
+  },
+  "tests/tooling/runtime/test_native_maneuver_geometry_tool.py::test_trajectory_rejects_nonfinite_geometry": {
+    "owner": "tooling",
+    "category": "runtime",
+    "line": 69,
+    "purpose": "Nonfinite coordinates cannot enter quadrature or Shapely.",
+    "status": "retained; execution not validated"
+  },
+  "tests/tooling/runtime/test_native_maneuver_geometry_tool.py::test_optional_observations_and_interleaving": {
+    "owner": "tooling",
+    "category": "runtime",
+    "line": 77,
+    "purpose": "Absent native events remain absent and unrelated calls cannot change results.",
+    "status": "retained; execution not validated"
+  },
+  "tests/tooling/runtime/test_native_maneuver_geometry_tool.py::test_maneuver_geometry_requires_matching_snapshot": {
+    "owner": "tooling",
+    "category": "runtime",
+    "line": 95,
+    "purpose": "A native external performance cannot substitute another source identity.",
+    "status": "retained; execution not validated"
+  },
+  "tests/tooling/runtime/test_native_kernel.py::test_real_operation_batch_matches_scalar": {
+    "owner": "tooling",
+    "category": "runtime",
+    "line": 7,
+    "purpose": "real operation batch matches scalar",
+    "status": "retained; execution not validated"
+  },
+  "tests/tooling/runtime/test_native_kernel.py::test_real_surface_output_types": {
+    "owner": "tooling",
+    "category": "runtime",
+    "line": 46,
+    "purpose": "real surface output types",
+    "status": "retained; execution not validated"
+  },
+  "tests/tooling/runtime/test_native_kernel.py::test_generated_runtime_recovers_after_a_failed_row": {
+    "owner": "tooling",
+    "category": "runtime",
+    "line": 60,
+    "purpose": "generated runtime recovers after a failed row",
+    "status": "retained; execution not validated"
+  },
+  "tests/tooling/runtime/test_native_geometry_tool.py::test_geometry_boundary_rejects_incomplete_arrays": {
+    "owner": "tooling",
+    "category": "runtime",
+    "line": 14,
+    "purpose": "Dropping a native value must fail instead of silently truncating geometry.",
+    "status": "retained; execution not validated"
+  },
+  "tests/tooling/runtime/test_native_geometry_tool.py::test_geometry_boundary_rejects_zero_time_interval": {
+    "owner": "tooling",
+    "category": "runtime",
+    "line": 27,
+    "purpose": "An empty numerical interval cannot enter division or extrapolation.",
+    "status": "retained; execution not validated"
+  },
+  "tests/tooling/runtime/test_native_geometry_tool.py::test_geometry_performance_propagates_source_identity_failure": {
+    "owner": "tooling",
+    "category": "runtime",
+    "line": 37,
+    "purpose": "The native performance must reject geometry for a different source identity.",
+    "status": "retained; execution not validated"
+  },
+  "tests/tooling/runtime/test_native_environment.py::test_wave_cache_columns_cannot_truncate": {
+    "owner": "tooling",
+    "category": "runtime",
+    "line": 28,
+    "purpose": "Incomplete native nodes must not silently alter the interpolation cache.",
+    "status": "retained; execution not validated"
+  },
+  "tests/tooling/runtime/test_native_environment.py::test_wind_validity_columns_must_align": {
+    "owner": "tooling",
+    "category": "runtime",
+    "line": 38,
+    "purpose": "A missing wind-validity flag cannot be supplied by the transport adapter.",
+    "status": "retained; execution not validated"
+  },
+  "tests/tooling/runtime/test_native_environment.py::test_prescribed_surface_is_fresh_and_binds_native_observations": {
+    "owner": "tooling",
+    "category": "runtime",
+    "line": 48,
+    "purpose": "Independent mission calls receive distinct fixed providers and fresh diagnostics.",
+    "status": "retained; execution not validated"
+  },
+  "tests/tooling/runtime/test_native_environment.py::test_wake_provider_preserves_scalar_and_array_shapes": {
+    "owner": "tooling",
+    "category": "runtime",
+    "line": 72,
+    "purpose": "Equivalent native query values preserve scalar/array numerical transport.",
+    "status": "retained; execution not validated"
+  },
+  "tests/tooling/runtime/test_native_environment.py::test_mission_surface_columns_preserve_actual_observations": {
+    "owner": "tooling",
+    "category": "runtime",
+    "line": 95,
+    "purpose": "Serialize raw mission observations and reject missing aggregate data.",
+    "status": "retained; execution not validated"
+  },
+  "tests/tooling/runtime/test_native_energy.py::test_energy_inputs_bind_freshly_and_preserve_optional_bank": {
+    "owner": "tooling",
+    "category": "runtime",
+    "line": 12,
+    "purpose": "Changing observations reaches the native action; absent banks stay absent.",
+    "status": "retained; execution not validated"
+  },
+  "tests/tooling/runtime/test_native_energy.py::test_missing_native_energy_outputs_fail": {
+    "owner": "tooling",
+    "category": "runtime",
+    "line": 50,
+    "purpose": "Missing native bank results cannot silently reuse the prior state.",
+    "status": "retained; execution not validated"
+  },
+  "tests/tooling/runtime/test_native_energy.py::test_native_interval_scheduling_and_interleaving": {
+    "owner": "tooling",
+    "category": "runtime",
+    "line": 71,
+    "purpose": "Fresh model-owned calls preserve results across schedules and interleaving.",
+    "status": "retained; execution not validated"
+  },
+  "tests/tooling/runtime/test_namespace_structure.py::test_real_studies_bind_native_elements_in_separate_packages": {
+    "owner": "tooling",
+    "category": "runtime",
+    "line": 9,
+    "purpose": "Resolve declared study selections across independently authored packages.",
+    "status": "retained; execution not validated"
+  },
+  "tests/tooling/runtime/test_namespace_structure.py::test_new_file_is_discovered_without_a_package_list": {
+    "owner": "tooling",
+    "category": "runtime",
+    "line": 23,
+    "purpose": "A new source imports existing policy and joins native case discovery.",
+    "status": "retained; execution not validated"
+  },
+  "tests/tooling/runtime/test_named_configuration.py::test_named_design_can_load_without_reading_archived_results": {
+    "owner": "tooling",
+    "category": "runtime",
+    "line": 14,
+    "purpose": "named design can load without reading archived results",
+    "status": "retained; execution not validated"
+  },
+  "tests/tooling/runtime/test_named_configuration.py::test_configuration_mutation_changes_native_inputs_and_recovery_result": {
+    "owner": "tooling",
+    "category": "runtime",
+    "line": 31,
+    "purpose": "configuration mutation changes native inputs and recovery result",
+    "status": "retained; execution not validated"
+  },
+  "tests/tooling/runtime/test_named_configuration.py::test_named_demonstration_links_native_arithmetic_to_recovery_policy": {
+    "owner": "tooling",
+    "category": "runtime",
+    "line": 75,
+    "purpose": "named demonstration links native arithmetic to recovery policy",
+    "status": "retained; execution not validated"
+  },
+  "tests/tooling/runtime/test_model_regression_runner.py::test_native_failed_objective_is_rejected": {
+    "owner": "tooling",
+    "category": "runtime",
+    "line": 58,
+    "purpose": "The runner must propagate a native failed verdict from a synthetic case.",
+    "status": "retained; execution not validated"
+  },
+  "tests/tooling/runtime/test_model_regression_runner.py::test_removed_objective_cannot_be_a_successful_regression": {
+    "owner": "tooling",
+    "category": "runtime",
+    "line": 71,
+    "purpose": "Executing a case without its acceptance objective must fail closed.",
+    "status": "retained; execution not validated"
+  },
+  "tests/tooling/runtime/test_model_regression_runner.py::test_unrelated_failure_cannot_satisfy_expected_missing_input": {
+    "owner": "tooling",
+    "category": "runtime",
+    "line": 85,
+    "purpose": "Missing-input expectations must identify the actual native failure.",
+    "status": "retained; execution not validated"
+  },
+  "tests/tooling/runtime/test_model_regression_runner.py::test_new_nested_cases_are_discovered_and_unsupported_kinds_rejected": {
+    "owner": "tooling",
+    "category": "runtime",
+    "line": 99,
+    "purpose": "Discovery must expose new nested cases and reject unsupported execution kinds.",
+    "status": "retained; execution not validated"
+  },
+  "tests/tooling/runtime/test_model_regression_runner.py::test_empty_native_inventory_is_rejected": {
+    "owner": "tooling",
+    "category": "runtime",
+    "line": 126,
+    "purpose": "A valid query returning no cases must never produce a green test run.",
+    "status": "retained; execution not validated"
+  },
+  "tests/tooling/runtime/test_model_regression_runner.py::test_query_cases_require_nonempty_singleton_boolean_objectives": {
+    "owner": "tooling",
+    "category": "runtime",
+    "line": 184,
+    "purpose": "Only evaluated Boolean query objectives can make structural cases pass.",
+    "status": "retained; execution not validated"
+  },
+  "tests/tooling/runtime/test_model_regression_runner.py::test_calculation_without_query_specialization_cannot_pass": {
+    "owner": "tooling",
+    "category": "runtime",
+    "line": 220,
+    "purpose": "The native query API must reject an ordinary annotated calculation.",
+    "status": "retained; execution not validated"
+  },
+  "tests/tooling/runtime/test_model_regression_runner.py::test_native_metadata_query_detects_missing_record_basis": {
+    "owner": "tooling",
+    "category": "runtime",
+    "line": 240,
+    "purpose": "The retained model completeness objective detects an empty rationale source.",
+    "status": "retained; execution not validated"
+  },
+  "tests/tooling/runtime/test_model_contracts.py::test_schema_follows_model_names_order_and_dimensions": {
+    "owner": "tooling",
+    "category": "runtime",
+    "line": 16,
+    "purpose": "schema follows model names order and dimensions",
+    "status": "retained; execution not validated"
+  },
+  "tests/tooling/runtime/test_model_contracts.py::test_unsupported_schema_fails_preparation": {
+    "owner": "tooling",
+    "category": "runtime",
+    "line": 31,
+    "purpose": "unsupported schema fails preparation",
+    "status": "retained; execution not validated"
+  },
+  "tests/tooling/runtime/test_model_contracts.py::test_mass_scalar_batch_defaults_and_typed_records": {
+    "owner": "tooling",
+    "category": "runtime",
+    "line": 63,
+    "purpose": "mass scalar batch defaults and typed records",
+    "status": "retained; execution not validated"
+  },
+  "tests/tooling/runtime/test_model_contracts.py::test_generated_widths_and_finite_checks_cover_both_apis": {
+    "owner": "tooling",
+    "category": "runtime",
+    "line": 81,
+    "purpose": "generated widths and finite checks cover both apis",
+    "status": "retained; execution not validated"
+  },
+  "tests/tooling/runtime/test_model_contracts.py::test_stale_precondition_code_is_rejected": {
+    "owner": "tooling",
+    "category": "runtime",
+    "line": 100,
+    "purpose": "stale precondition code is rejected",
+    "status": "retained; execution not validated"
+  },
+  "tests/tooling/runtime/test_mission_logic.py::test_full_supervisory_trace_is_json_serializable": {
+    "owner": "tooling",
+    "category": "runtime",
+    "line": 9,
+    "purpose": "The complete external trace must remain serializable, beyond projected columns.",
+    "status": "retained; execution not validated"
+  },
+  "tests/tooling/runtime/test_mission_logic.py::test_unknown_event_fails_explicitly": {
+    "owner": "tooling",
+    "category": "runtime",
+    "line": 22,
+    "purpose": "unknown event fails explicitly",
+    "status": "retained; execution not validated"
+  },
+  "tests/tooling/runtime/test_mission_logic.py::test_righting_without_capsize_is_invalid": {
+    "owner": "tooling",
+    "category": "runtime",
+    "line": 27,
+    "purpose": "Omitting the model scenario's preceding capsize must surface a native rejection.",
+    "status": "retained; execution not validated"
+  },
+  "tests/tooling/runtime/test_marine_libraries.py::test_another_boat_can_use_actuation_without_vehicle_requirements": {
+    "owner": "tooling",
+    "category": "runtime",
+    "line": 5,
+    "purpose": "another boat can use actuation without vehicle requirements",
+    "status": "retained; execution not validated"
+  },
+  "tests/tooling/runtime/test_maneuver_transport.py::test_sequence_state_matches_native_execution": {
+    "owner": "tooling",
+    "category": "runtime",
+    "line": 72,
+    "purpose": "The mutable API transports each native history row and completion observation.",
+    "status": "retained; execution not validated"
+  },
+  "tests/tooling/runtime/test_maneuver_transport.py::test_rejected_inputs_do_not_mutate_state": {
+    "owner": "tooling",
+    "category": "runtime",
+    "line": 109,
+    "purpose": "Native rejection reaches the API without recording or applying a partial step.",
+    "status": "retained; execution not validated"
+  },
+  "tests/tooling/runtime/test_maneuver_transport.py::test_missing_native_input_cannot_produce_motion": {
+    "owner": "tooling",
+    "category": "runtime",
+    "line": 134,
+    "purpose": "Missing observations must fail execution or be rejected before numerical motion.",
+    "status": "retained; execution not validated"
+  },
+  "tests/tooling/runtime/test_maneuver_transport.py::test_observation_cache_rebinds_heading_and_target": {
+    "owner": "tooling",
+    "category": "runtime",
+    "line": 151,
+    "purpose": "Interleaved achieved state and absent targets bypass a stale completion result.",
+    "status": "retained; execution not validated"
+  },
+  "tests/tooling/runtime/test_maneuver_transport.py::test_sequence_execution_has_explicit_order": {
+    "owner": "tooling",
+    "category": "runtime",
+    "line": 176,
+    "purpose": "Native step/record and delivery/motion dependencies are scheduler-independent.",
+    "status": "retained; execution not validated"
+  },
+  "tests/tooling/runtime/test_maneuver_transport.py::test_unknown_keys_and_nonfinite_values_fail_transport": {
+    "owner": "tooling",
+    "category": "runtime",
+    "line": 186,
+    "purpose": "Unsupported mapping keys and non-JSON numbers fail before native execution.",
+    "status": "retained; execution not validated"
+  },
+  "tests/tooling/runtime/test_maneuver_provider.py::test_native_maneuver_queries_external_provider": {
+    "owner": "tooling",
+    "category": "runtime",
+    "line": 18,
+    "purpose": "Submit measured adapter calls and trace fields to the native observation contract.",
+    "status": "retained; execution not validated"
+  },
+  "tests/tooling/runtime/test_integrated_candidate.py::test_recorded_consequence_fields_bind_without_reinterpreting_native_verdict": {
+    "owner": "tooling",
+    "category": "runtime",
+    "line": 10,
+    "purpose": "The adapter preserves record fields, optional flags and the native result.",
+    "status": "retained; execution not validated"
+  },
+  "tests/tooling/runtime/test_integrated_candidate.py::test_parallel_operating_worker_binds_the_complete_candidate": {
+    "owner": "tooling",
+    "category": "runtime",
+    "line": 49,
+    "purpose": "Each worker receives the complete parameter vector and a fresh model.",
+    "status": "retained; execution not validated"
+  },
+  "tests/tooling/runtime/test_encounter_envelope.py::test_interleaved_inputs_do_not_leak_between_native_evaluations": {
+    "owner": "tooling",
+    "category": "runtime",
+    "line": 34,
+    "purpose": "interleaved inputs do not leak between native evaluations",
+    "status": "retained; execution not validated"
+  },
+  "tests/tooling/runtime/test_encounter_envelope.py::test_missing_inputs_cannot_reuse_previous_response_bound": {
+    "owner": "tooling",
+    "category": "runtime",
+    "line": 41,
+    "purpose": "missing inputs cannot reuse previous response bound",
+    "status": "retained; execution not validated"
+  },
+  "tests/tooling/runtime/test_encounter_envelope.py::test_summary_native_cli_client_parity": {
+    "owner": "tooling",
+    "category": "runtime",
+    "line": 53,
+    "purpose": "summary native cli client parity",
+    "status": "retained; execution not validated"
+  },
+  "tests/tooling/runtime/test_encounter_continuation.py::test_completed_recovery_result_uses_standard_json": {
+    "owner": "tooling",
+    "category": "runtime",
+    "line": 15,
+    "purpose": "Preserve recovery and consequence payloads through strict JSON serialization.",
+    "status": "retained; execution not validated"
+  },
+  "tests/tooling/runtime/test_design_boundary.py::test_records_preserve_model_vectors_and_reject_drift": {
+    "owner": "tooling",
+    "category": "runtime",
+    "line": 13,
+    "purpose": "records preserve model vectors and reject drift",
+    "status": "retained; execution not validated"
+  },
+  "tests/tooling/runtime/test_design_boundary.py::test_configuration_accepts_record_without_numerical_change": {
+    "owner": "tooling",
+    "category": "runtime",
+    "line": 34,
+    "purpose": "configuration accepts record without numerical change",
+    "status": "retained; execution not validated"
+  },
+  "tests/tooling/runtime/test_design_boundary.py::test_mass_kernel_accepts_both_typed_inputs": {
+    "owner": "tooling",
+    "category": "runtime",
+    "line": 45,
+    "purpose": "mass kernel accepts both typed inputs",
+    "status": "retained; execution not validated"
+  },
+  "tests/tooling/runtime/test_design_boundary.py::test_ballast_density_invalidates_geometry_cache": {
+    "owner": "tooling",
+    "category": "runtime",
+    "line": 59,
+    "purpose": "ballast density invalidates geometry cache",
+    "status": "retained; execution not validated"
+  },
+  "tests/tooling/runtime/test_declarative_studies.py::test_defaults_are_explicit_and_native_values_preserve_their_types": {
+    "owner": "tooling",
+    "category": "runtime",
+    "line": 41,
+    "purpose": "defaults are explicit and native values preserve their types",
+    "status": "retained; execution not validated"
+  },
+  "tests/tooling/runtime/test_declarative_studies.py::test_invalid_root_configuration_fails_before_model_loading": {
+    "owner": "tooling",
+    "category": "runtime",
+    "line": 67,
+    "purpose": "invalid root configuration fails before model loading",
+    "status": "retained; execution not validated"
+  },
+  "tests/tooling/runtime/test_declarative_studies.py::test_only_explicit_scalar_assumptions_are_allowed": {
+    "owner": "tooling",
+    "category": "runtime",
+    "line": 84,
+    "purpose": "only explicit scalar assumptions are allowed",
+    "status": "retained; execution not validated"
+  },
+  "tests/tooling/runtime/test_declarative_studies.py::test_external_assumptions_require_rationale_and_reject_executable_fields": {
+    "owner": "tooling",
+    "category": "runtime",
+    "line": 117,
+    "purpose": "external assumptions require rationale and reject executable fields",
+    "status": "retained; execution not validated"
+  },
+  "tests/tooling/runtime/test_declarative_studies.py::test_duplicate_yaml_keys_are_not_silently_overwritten": {
+    "owner": "tooling",
+    "category": "runtime",
+    "line": 142,
+    "purpose": "duplicate yaml keys are not silently overwritten",
+    "status": "retained; execution not validated"
+  },
+  "tests/tooling/runtime/test_declarative_studies.py::test_selectors_cannot_silently_broaden_or_pick_first": {
+    "owner": "tooling",
+    "category": "runtime",
+    "line": 162,
+    "purpose": "selectors cannot silently broaden or pick first",
+    "status": "retained; execution not validated"
+  },
+  "tests/tooling/runtime/test_declarative_studies.py::test_missing_and_ambiguous_matches_report_selector_path": {
+    "owner": "tooling",
+    "category": "runtime",
+    "line": 167,
+    "purpose": "missing and ambiguous matches report selector path",
+    "status": "retained; execution not validated"
+  },
+  "tests/tooling/runtime/test_declarative_studies.py::test_discovered_cases_are_ordered_by_native_id_and_repeated_runs_are_stable": {
+    "owner": "tooling",
+    "category": "runtime",
+    "line": 185,
+    "purpose": "discovered cases are ordered by native id and repeated runs are stable",
+    "status": "retained; execution not validated"
+  },
+  "tests/tooling/runtime/test_declarative_studies.py::test_new_model_case_is_discovered_without_a_python_registry_edit": {
+    "owner": "tooling",
+    "category": "runtime",
+    "line": 218,
+    "purpose": "new model case is discovered without a python registry edit",
+    "status": "retained; execution not validated"
+  },
+  "tests/tooling/runtime/test_declarative_studies.py::test_subject_binding_uses_an_identified_model_configuration_and_records_assumptions": {
+    "owner": "tooling",
+    "category": "runtime",
+    "line": 254,
+    "purpose": "subject binding uses an identified model configuration and records assumptions",
+    "status": "retained; execution not validated"
+  },
+  "tests/tooling/runtime/test_declarative_studies.py::test_missing_unknown_or_wrongly_typed_inputs_cannot_pass": {
+    "owner": "tooling",
+    "category": "runtime",
+    "line": 302,
+    "purpose": "missing unknown or wrongly typed inputs cannot pass",
+    "status": "retained; execution not validated"
+  },
+  "tests/tooling/runtime/test_declarative_studies.py::test_failed_native_objectives_are_retained_distinctly_from_execution_errors": {
+    "owner": "tooling",
+    "category": "runtime",
+    "line": 323,
+    "purpose": "failed native objectives are retained distinctly from execution errors",
+    "status": "retained; execution not validated"
+  },
+  "tests/tooling/runtime/test_declarative_studies.py::test_nonfinite_external_assumptions_fail_with_argument_path": {
+    "owner": "tooling",
+    "category": "runtime",
+    "line": 356,
+    "purpose": "nonfinite external assumptions fail with argument path",
+    "status": "retained; execution not validated"
+  },
+  "tests/tooling/runtime/test_declarative_studies.py::test_scalar_bindings_cannot_masquerade_as_native_dimensional_values": {
+    "owner": "tooling",
+    "category": "runtime",
+    "line": 371,
+    "purpose": "scalar bindings cannot masquerade as native dimensional values",
+    "status": "retained; execution not validated"
+  },
+  "tests/tooling/runtime/test_declarative_studies.py::test_argument_keys_cannot_collapse_into_an_overwritten_binding": {
+    "owner": "tooling",
+    "category": "runtime",
+    "line": 400,
+    "purpose": "argument keys cannot collapse into an overwritten binding",
+    "status": "retained; execution not validated"
+  },
+  "tests/tooling/runtime/test_declarative_studies.py::test_yaml_cannot_invoke_python_or_hide_bindings_in_merges": {
+    "owner": "tooling",
+    "category": "runtime",
+    "line": 440,
+    "purpose": "yaml cannot invoke python or hide bindings in merges",
+    "status": "retained; execution not validated"
+  },
+  "tests/tooling/runtime/test_declarative_studies.py::test_preloaded_configuration_cannot_execute_after_its_source_changes": {
+    "owner": "tooling",
+    "category": "runtime",
+    "line": 451,
+    "purpose": "preloaded configuration cannot execute after its source changes",
+    "status": "retained; execution not validated"
+  },
+  "tests/tooling/runtime/test_declarative_studies.py::test_injected_stale_snapshot_cannot_claim_current_disk_provenance": {
+    "owner": "tooling",
+    "category": "runtime",
+    "line": 473,
+    "purpose": "injected stale snapshot cannot claim current disk provenance",
+    "status": "retained; execution not validated"
+  },
+  "tests/tooling/runtime/test_declarative_studies.py::test_native_trade_evaluations_export_without_losing_tie_or_selection_semantics": {
+    "owner": "tooling",
+    "category": "runtime",
+    "line": 488,
+    "purpose": "native trade evaluations export without losing tie or selection semantics",
+    "status": "retained; execution not validated"
+  },
+  "tests/tooling/runtime/test_declarative_studies.py::test_nested_unrepresentable_output_is_execution_error_with_retained_native_report": {
+    "owner": "tooling",
+    "category": "runtime",
+    "line": 509,
+    "purpose": "nested unrepresentable output is execution error with retained native report",
+    "status": "retained; execution not validated"
+  },
+  "tests/tooling/runtime/test_decision_management.py::test_native_decision_scope_and_current_evidence_are_explicit": {
+    "owner": "tooling",
+    "category": "runtime",
+    "line": 11,
+    "purpose": "Preserve canonical native table/assessment values in the audit report.",
+    "status": "retained; execution not validated"
+  },
+  "tests/tooling/runtime/test_decision_management.py::test_native_audit_detects_scope_or_criterion_corruption": {
+    "owner": "tooling",
+    "category": "runtime",
+    "line": 60,
+    "purpose": "Detect duplicate ordering positions and missing decision context natively.",
+    "status": "retained; execution not validated"
+  },
+  "tests/tooling/runtime/test_decision_management.py::test_new_unclassified_working_decision_is_detected": {
+    "owner": "tooling",
+    "category": "runtime",
+    "line": 69,
+    "purpose": "Reject a new working record without its required decision context.",
+    "status": "retained; execution not validated"
+  },
+  "tests/tooling/runtime/test_decision_management.py::test_acceptance_flag_without_actual_disposition_identity_is_detected": {
+    "owner": "tooling",
+    "category": "runtime",
+    "line": 79,
+    "purpose": "A source-level acceptance mutation cannot supply missing authority records.",
+    "status": "retained; execution not validated"
+  },
+  "tests/tooling/runtime/test_decision_management.py::test_record_outside_register_scopes_is_not_silently_omitted": {
+    "owner": "tooling",
+    "category": "runtime",
+    "line": 105,
+    "purpose": "Keep an added out-of-scope record visible to native inventory reconciliation.",
+    "status": "retained; execution not validated"
+  },
+  "tests/tooling/runtime/test_course_recovery.py::test_segment_adapter_preserves_native_values_and_infeasibility": {
+    "owner": "tooling",
+    "category": "runtime",
+    "line": 24,
+    "purpose": "Check geometry adapter and None translation against model-owned scenarios.",
+    "status": "retained; execution not validated"
+  },
+  "tests/tooling/runtime/test_configuration_budgets.py::test_all_top_level_design_parameter_parts_have_context_and_no_acceptance": {
+    "owner": "tooling",
+    "category": "runtime",
+    "line": 21,
+    "purpose": "Preserve native query and analysis results at the report boundary.",
+    "status": "retained; execution not validated"
+  },
+  "tests/tooling/runtime/test_configuration_budgets.py::test_native_accounting_consistency_findings_are_reported": {
+    "owner": "tooling",
+    "category": "runtime",
+    "line": 86,
+    "purpose": "Report native objectives for mixed configurations and invalid quantities.",
+    "status": "retained; execution not validated"
+  },
+  "tests/tooling/runtime/test_configuration_budgets.py::test_new_unclassified_top_level_design_is_detected": {
+    "owner": "tooling",
+    "category": "runtime",
+    "line": 94,
+    "purpose": "Discover an unclassified design added outside the existing catalog.",
+    "status": "retained; execution not validated"
+  },
+  "tests/tooling/runtime/test_configuration_budgets.py::test_new_unclassified_design_in_deep_namespace_is_detected": {
+    "owner": "tooling",
+    "category": "runtime",
+    "line": 105,
+    "purpose": "Keep completeness discovery independent of organizational namespace depth.",
+    "status": "retained; execution not validated"
+  },
+  "tests/tooling/runtime/test_command_transport.py::test_clock_transports_native_decisions": {
+    "owner": "tooling",
+    "category": "runtime",
+    "line": 124,
+    "purpose": "Preserve model-owned decisions through the existing stateful Python API.",
+    "status": "retained; execution not validated"
+  },
+  "tests/tooling/runtime/test_command_transport.py::test_clock_requires_achieved_heading_observation": {
+    "owner": "tooling",
+    "category": "runtime",
+    "line": 222,
+    "purpose": "A missing dynamic observation must fail instead of supplying completion.",
+    "status": "retained; execution not validated"
+  },
+  "tests/tooling/runtime/test_command_transport.py::test_composed_command_cases_have_explicit_execution_order": {
+    "owner": "tooling",
+    "category": "runtime",
+    "line": 232,
+    "purpose": "Dependent action outputs must not rely on the native scheduler's tie-break.",
+    "status": "retained; execution not validated"
+  },
+  "tests/tooling/runtime/test_command_transport.py::test_clock_rebinds_interleaved_observations": {
+    "owner": "tooling",
+    "category": "runtime",
+    "line": 254,
+    "purpose": "A changed observation at the same timestamp must bypass any stale decision.",
+    "status": "retained; execution not validated"
+  },
+  "tests/tooling/runtime/test_behavior_contracts.py::test_qualification_restoration_adapter_preserves_native_result_and_trace": {
+    "owner": "tooling",
+    "category": "runtime",
+    "line": 33,
+    "purpose": "Native fixtures and results must survive the Python latch/trace boundary.",
+    "status": "retained; execution not validated"
+  },
+  "tests/tooling/runtime/test_behavior_contracts.py::test_unknown_restoration_is_not_coerced_to_valid": {
+    "owner": "tooling",
+    "category": "runtime",
+    "line": 62,
+    "purpose": "Reject a missing Boolean observation at the Python API boundary.",
+    "status": "retained; execution not validated"
+  },
+  "tests/tooling/runtime/test_behavior_contracts.py::test_missing_durability_acknowledgment_cannot_enable_motor": {
+    "owner": "tooling",
+    "category": "runtime",
+    "line": 70,
+    "purpose": "Omitting a required native action input must surface an execution error.",
+    "status": "retained; execution not validated"
+  },
+  "tests/tooling/runtime/test_architecture_quality.py::test_missing_recovery_scenario_owner_is_detected": {
+    "owner": "tooling",
+    "category": "runtime",
+    "line": 20,
+    "purpose": "missing recovery scenario owner is detected",
+    "status": "retained; execution not validated"
+  },
+  "tests/tooling/runtime/test_architecture_quality.py::test_missing_propulsion_responsibility_allocation_is_detected": {
+    "owner": "tooling",
+    "category": "runtime",
+    "line": 32,
+    "purpose": "missing propulsion responsibility allocation is detected",
+    "status": "retained; execution not validated"
+  },
+  "tests/tooling/runtime/test_architecture_quality.py::test_missing_recovery_command_mapping_is_detected": {
+    "owner": "tooling",
+    "category": "runtime",
+    "line": 42,
+    "purpose": "missing recovery command mapping is detected",
+    "status": "retained; execution not validated"
+  },
+  "tests/tooling/runtime/test_architecture_quality.py::test_archived_design_cannot_become_the_candidate_mapping_subject": {
+    "owner": "tooling",
+    "category": "runtime",
+    "line": 53,
+    "purpose": "archived design cannot become the candidate mapping subject",
+    "status": "retained; execution not validated"
+  },
+  "tests/tooling/runtime/test_architecture_quality.py::test_operator_cannot_replace_candidate_propulsion_allocation": {
+    "owner": "tooling",
+    "category": "runtime",
+    "line": 68,
+    "purpose": "operator cannot replace candidate propulsion allocation",
+    "status": "retained; execution not validated"
+  },
+  "tests/tooling/runtime/test_architecture_quality.py::test_scope_is_required_for_shared_implementation_claims": {
+    "owner": "tooling",
+    "category": "runtime",
+    "line": 82,
+    "purpose": "scope is required for shared implementation claims",
+    "status": "retained; execution not validated"
+  },
+  "tests/tooling/runtime/test_analysis_credibility.py::test_both_access_paths_check_both_fingerprints": {
+    "owner": "tooling",
+    "category": "runtime",
+    "line": 31,
+    "purpose": "both access paths check both fingerprints",
+    "status": "retained; execution not validated"
+  },
+  "tests/tooling/runtime/test_analysis_credibility.py::test_no_fingerprints_is_not_a_current_result": {
+    "owner": "tooling",
+    "category": "runtime",
+    "line": 39,
+    "purpose": "no fingerprints is not a current result",
+    "status": "retained; execution not validated"
+  },
+  "tests/tooling/runtime/test_analysis_credibility.py::test_missing_current_record_never_implicitly_uses_archive": {
+    "owner": "tooling",
+    "category": "runtime",
+    "line": 46,
+    "purpose": "missing current record never implicitly uses archive",
+    "status": "retained; execution not validated"
+  },
+  "tests/tooling/runtime/test_analysis_credibility.py::test_explicit_historical_roles_use_manifest_checked_reader": {
+    "owner": "tooling",
+    "category": "runtime",
+    "line": 66,
+    "purpose": "explicit historical roles use manifest checked reader",
+    "status": "retained; execution not validated"
+  },
+  "tests/tooling/runtime/test_analysis_credibility.py::test_role_cannot_disguise_current_results_or_wrong_kind": {
+    "owner": "tooling",
+    "category": "runtime",
+    "line": 86,
+    "purpose": "role cannot disguise current results or wrong kind",
+    "status": "retained; execution not validated"
+  },
+  "tests/tooling/runtime/test_analysis_credibility.py::test_current_valid_record_and_path_agree": {
+    "owner": "tooling",
+    "category": "runtime",
+    "line": 91,
+    "purpose": "current valid record and path agree",
+    "status": "retained; execution not validated"
+  },
+  "tests/tooling/runtime/test_analysis_credibility.py::test_native_inventory_detects_missing_scope_or_use": {
+    "owner": "tooling",
+    "category": "runtime",
+    "line": 100,
+    "purpose": "native inventory detects missing scope or use",
+    "status": "retained; execution not validated"
+  },
+  "tests/tooling/runtime/test_analysis_credibility.py::test_new_nested_typed_analysis_is_registered_without_a_package_list_edit": {
+    "owner": "tooling",
+    "category": "runtime",
+    "line": 125,
+    "purpose": "new nested typed analysis is registered without a package list edit",
+    "status": "retained; execution not validated"
+  },
+  "tests/tooling/runtime/test_analysis_credibility.py::test_registered_reference_role_preserves_unchanged_geometry_consumers": {
+    "owner": "tooling",
+    "category": "runtime",
+    "line": 177,
+    "purpose": "registered reference role preserves unchanged geometry consumers",
+    "status": "retained; execution not validated"
+  },
+  "tests/tooling/publishing/test_wind_sensing.py::test_plain_dependencies_are_not_relabelled_as_derivations": {
+    "owner": "tooling",
+    "category": "publishing",
+    "line": 7,
+    "purpose": "plain dependencies are not relabelled as derivations",
+    "status": "retained; execution not validated"
+  },
+  "tests/tooling/publishing/test_wind_sensing.py::test_compact_labels_retain_native_identity": {
+    "owner": "tooling",
+    "category": "publishing",
+    "line": 18,
+    "purpose": "compact labels retain native identity",
+    "status": "retained; execution not validated"
+  },
+  "tests/tooling/publishing/test_wind_sensing.py::test_all_requirement_views_include_their_upstream_context": {
+    "owner": "tooling",
+    "category": "publishing",
+    "line": 25,
+    "purpose": "all requirement views include their upstream context",
+    "status": "retained; execution not validated"
+  },
+  "tests/tooling/publishing/test_wind_sensing.py::test_same_named_requirements_keep_their_native_ids": {
+    "owner": "tooling",
+    "category": "publishing",
+    "line": 88,
+    "purpose": "same named requirements keep their native ids",
+    "status": "retained; execution not validated"
+  },
+  "tests/tooling/publishing/test_wind_sensing.py::test_native_common_namespace_elision_keeps_basis_edges": {
+    "owner": "tooling",
+    "category": "publishing",
+    "line": 106,
+    "purpose": "native common namespace elision keeps basis edges",
+    "status": "retained; execution not validated"
+  },
+  "tests/tooling/publishing/test_risk_cube.py::test_ordinal_classes_do_not_accept_numeric_probabilities": {
+    "owner": "tooling",
+    "category": "publishing",
+    "line": 12,
+    "purpose": "ordinal classes do not accept numeric probabilities",
+    "status": "retained; execution not validated"
+  },
+  "tests/tooling/publishing/test_risk_cube.py::test_risk_export_preserves_native_columns": {
+    "owner": "tooling",
+    "category": "publishing",
+    "line": 22,
+    "purpose": "Check the Markdown export adapter against the complete native query rows.",
+    "status": "retained; execution not validated"
+  },
+  "tests/tooling/publishing/test_risk_cube.py::test_render_places_assessed_and_retains_unknown": {
+    "owner": "tooling",
+    "category": "publishing",
+    "line": 58,
+    "purpose": "render places assessed and retains unknown",
+    "status": "retained; execution not validated"
+  },
+  "tests/tooling/publishing/test_risk_cube.py::test_risk_kinds_have_separate_cubes": {
+    "owner": "tooling",
+    "category": "publishing",
+    "line": 82,
+    "purpose": "risk kinds have separate cubes",
+    "status": "retained; execution not validated"
+  },
+  "tests/tooling/publishing/test_requirements.py::test_native_inventory_discovers_nested_same_named_requirements": {
+    "owner": "tooling",
+    "category": "publishing",
+    "line": 54,
+    "purpose": "Add two isolated namesakes and require discovery of both complete identities.",
+    "status": "retained; execution not validated"
+  },
+  "tests/tooling/publishing/test_requirements.py::test_diagram_preserves_expected_derivations": {
+    "owner": "tooling",
+    "category": "publishing",
+    "line": 92,
+    "purpose": "Rendered derivation edges match native relationships without duplication.",
+    "status": "retained; execution not validated"
+  },
+  "tests/tooling/publishing/test_requirements.py::test_use_case_and_satisfaction_traceability": {
+    "owner": "tooling",
+    "category": "publishing",
+    "line": 109,
+    "purpose": "Compare native use-case/satisfaction rows and operation labels with rendering.",
+    "status": "retained; execution not validated"
+  },
+  "tests/tooling/publishing/test_requirements.py::test_register_preserves_ids_status_and_relationships": {
+    "owner": "tooling",
+    "category": "publishing",
+    "line": 134,
+    "purpose": "Preserve every native identifier, status and relationship cell in the register.",
+    "status": "retained; execution not validated"
+  },
+  "tests/tooling/publishing/test_requirements.py::test_focused_views_cover_all_derivations": {
+    "owner": "tooling",
+    "category": "publishing",
+    "line": 154,
+    "purpose": "Reconcile bounded article views with the native relationship inventory.",
+    "status": "retained; execution not validated"
+  },
+  "tests/tooling/publishing/test_requirements.py::test_statements_exclude_supporting_material": {
+    "owner": "tooling",
+    "category": "publishing",
+    "line": 188,
+    "purpose": "Keep all statement/context columns in their native document sections.",
+    "status": "retained; execution not validated"
+  },
+  "tests/tooling/publishing/test_requirements.py::test_oosem_scenarios_render_declared_behavior": {
+    "owner": "tooling",
+    "category": "publishing",
+    "line": 214,
+    "purpose": "Compare rendered action typings and control edges with native graph lowering.",
+    "status": "retained; execution not validated"
+  },
+  "tests/tooling/publishing/test_requirements.py::test_oosem_context_exposes_mission_participants": {
+    "owner": "tooling",
+    "category": "publishing",
+    "line": 242,
+    "purpose": "Preserve native participant typings in the rendered mission context.",
+    "status": "retained; execution not validated"
+  },
+  "tests/tooling/publishing/test_relationship_semantics.py::test_publication_queries_preserve_canonical_native_rows": {
+    "owner": "tooling",
+    "category": "publishing",
+    "line": 29,
+    "purpose": "Publishing aliases preserve the shared query's identities and projected cells.",
+    "status": "retained; execution not validated"
+  },
+  "tests/tooling/publishing/test_relationship_semantics.py::test_mixed_compact_and_native_diagram_identities": {
+    "owner": "tooling",
+    "category": "publishing",
+    "line": 41,
+    "purpose": "Resolve compact labels and native source annotations in the same diagram.",
+    "status": "retained; execution not validated"
+  },
+  "tests/tooling/publishing/test_relationship_semantics.py::test_common_namespace_labels_resolve_through_unique_native_identities": {
+    "owner": "tooling",
+    "category": "publishing",
+    "line": 55,
+    "purpose": "Resolve shortened labels only when the native identity is unambiguous.",
+    "status": "retained; execution not validated"
+  },
+  "tests/tooling/publishing/test_relationship_semantics.py::test_authored_pages_contain_views_not_copied_diagrams": {
+    "owner": "tooling",
+    "category": "publishing",
+    "line": 79,
+    "purpose": "Require native view fences and their rendered provenance in maintained pages.",
+    "status": "retained; execution not validated"
+  },
+  "tests/tooling/publishing/test_relationship_semantics.py::test_typed_native_nodes_disambiguate_identical_display_suffixes": {
+    "owner": "tooling",
+    "category": "publishing",
+    "line": 107,
+    "purpose": "Use native type identity to resolve equal display suffixes.",
+    "status": "retained; execution not validated"
+  },
+  "tests/tooling/publishing/test_perception.py::test_reports_publish_model_ranges_and_provisional_stack_energy": {
+    "owner": "tooling",
+    "category": "publishing",
+    "line": 4,
+    "purpose": "Render the actual article and compare displayed values with native outputs.",
+    "status": "retained; execution not validated"
+  },
+  "tests/tooling/publishing/test_inline_views.py::test_view_blocks_cannot_redeclare_requirements": {
+    "owner": "tooling",
+    "category": "publishing",
+    "line": 8,
+    "purpose": "view blocks cannot redeclare requirements",
+    "status": "retained; execution not validated"
+  },
+  "tests/tooling/publishing/test_inline_views.py::test_native_publication_adds_context_and_formats_only_report_tables": {
+    "owner": "tooling",
+    "category": "publishing",
+    "line": 13,
+    "purpose": "native publication adds context and formats only report tables",
+    "status": "retained; execution not validated"
+  },
+  "tests/tooling/publishing/test_inline_views.py::test_reference_disclosure_preserves_heading_anchor": {
+    "owner": "tooling",
+    "category": "publishing",
+    "line": 27,
+    "purpose": "reference disclosure preserves heading anchor",
+    "status": "retained; execution not validated"
+  },
+  "tests/tooling/publishing/test_inline_views.py::test_bad_view_options_fail": {
+    "owner": "tooling",
+    "category": "publishing",
+    "line": 37,
+    "purpose": "bad view options fail",
+    "status": "retained; execution not validated"
+  },
+  "tests/tooling/publishing/test_inline_views.py::test_inline_view_resolves_actual_refinement_and_statements": {
+    "owner": "tooling",
+    "category": "publishing",
+    "line": 42,
+    "purpose": "inline view resolves actual refinement and statements",
+    "status": "retained; execution not validated"
+  },
+  "tests/tooling/publishing/test_inline_views.py::test_unresolved_model_reference_fails_build": {
+    "owner": "tooling",
+    "category": "publishing",
+    "line": 51,
+    "purpose": "unresolved model reference fails build",
+    "status": "retained; execution not validated"
+  },
+  "tests/tooling/publishing/test_inline_views.py::test_ordinary_code_fence_is_preserved": {
+    "owner": "tooling",
+    "category": "publishing",
+    "line": 62,
+    "purpose": "ordinary code fence is preserved",
+    "status": "retained; execution not validated"
+  },
+  "tests/tooling/publishing/test_inline_views.py::test_rebuild_removes_stale_pages_and_exports_blog_markdown": {
+    "owner": "tooling",
+    "category": "publishing",
+    "line": 68,
+    "purpose": "rebuild removes stale pages and exports blog markdown",
+    "status": "retained; execution not validated"
+  },
+  "tests/tooling/publishing/test_inline_views.py::test_failed_build_preserves_last_complete_site": {
+    "owner": "tooling",
+    "category": "publishing",
+    "line": 83,
+    "purpose": "failed build preserves last complete site",
+    "status": "retained; execution not validated"
+  },
+  "tests/tooling/publishing/test_geometry_export.py::test_tetrahedron_exterior_is_closed_outward_and_volume_preserving": {
+    "owner": "tooling",
+    "category": "publishing",
+    "line": 9,
+    "purpose": "tetrahedron exterior is closed outward and volume preserving",
+    "status": "retained; execution not validated"
+  },
+  "tests/tooling/publishing/test_geometry_export.py::test_shared_internal_face_is_removed": {
+    "owner": "tooling",
+    "category": "publishing",
+    "line": 18,
+    "purpose": "shared internal face is removed",
+    "status": "retained; execution not validated"
+  },
+  "tests/tooling/publishing/test_geometry_export.py::test_candidate_glb_matches_analysis_volumes_and_dimensions": {
+    "owner": "tooling",
+    "category": "publishing",
+    "line": 32,
+    "purpose": "candidate glb matches analysis volumes and dimensions",
+    "status": "retained; execution not validated"
+  },
+  "tests/tooling/publishing/test_failure_companion.py::test_portable_trees": {
+    "owner": "tooling",
+    "category": "publishing",
+    "line": 22,
+    "purpose": "Render synthetic connector, alias and shared-node fixture shapes.",
+    "status": "retained; execution not validated"
+  },
+  "tests/tooling/publishing/test_failure_companion.py::test_invalid_trees_fail_closed": {
+    "owner": "tooling",
+    "category": "publishing",
+    "line": 59,
+    "purpose": "Reject invalid synthetic causal graphs with a specific diagnostic.",
+    "status": "retained; execution not validated"
+  },
+  "tests/tooling/publishing/test_failure_companion.py::test_versioned_archive_preserves_native_report": {
+    "owner": "tooling",
+    "category": "publishing",
+    "line": 65,
+    "purpose": "Bundling the library preserves native output for a synthetic report.",
+    "status": "retained; execution not validated"
+  },
+  "tests/tooling/publishing/test_failure_companion.py::test_reusable_review_query_and_image_rendering": {
+    "owner": "tooling",
+    "category": "publishing",
+    "line": 92,
+    "purpose": "Preserve native row values and render the referenced failure-tree image.",
+    "status": "retained; execution not validated"
+  },
+  "tests/tooling/publishing/test_failure_companion.py::test_cli_extracts_native_shared_cause_identities": {
+    "owner": "tooling",
+    "category": "publishing",
+    "line": 105,
+    "purpose": "Preserve one shared synthetic node's identity across CLI serialization.",
+    "status": "retained; execution not validated"
+  },
+  "tests/tooling/publishing/test_failure_companion.py::test_cli_refuses_a_cycle_without_emitting_a_drawing": {
+    "owner": "tooling",
+    "category": "publishing",
+    "line": 135,
+    "purpose": "Return the CLI error status and no partial drawing for a synthetic cycle.",
+    "status": "retained; execution not validated"
+  },
+  "tests/tooling/publishing/test_documentation.py::test_repository_markdown_links_resolve": {
+    "owner": "tooling",
+    "category": "publishing",
+    "line": 9,
+    "purpose": "repository markdown links resolve",
+    "status": "retained; execution not validated"
+  },
+  "tests/tooling/publishing/test_documentation.py::test_generated_index_links_every_focused_requirement_page": {
+    "owner": "tooling",
+    "category": "publishing",
+    "line": 29,
+    "purpose": "generated index links every focused requirement page",
+    "status": "retained; execution not validated"
+  },
+  "tests/tooling/publishing/test_documentation.py::test_rendered_internal_links_and_fragments_resolve": {
+    "owner": "tooling",
+    "category": "publishing",
+    "line": 37,
+    "purpose": "rendered internal links and fragments resolve",
+    "status": "retained; execution not validated"
+  },
+  "tests/tooling/publishing/test_development_risks.py::test_risk_actions_are_published_from_model": {
+    "owner": "tooling",
+    "category": "publishing",
+    "line": 24,
+    "purpose": "Keep published actions identical to their native rows.",
+    "status": "retained; execution not validated"
+  },
+  "tests/tooling/publishing/test_development_risks.py::test_standard_risk_metadata_and_unknown_probability": {
+    "owner": "tooling",
+    "category": "publishing",
+    "line": 29,
+    "purpose": "Find standard risk annotations and preserve absent probability cells.",
+    "status": "retained; execution not validated"
+  },
+  "tests/tooling/publishing/test_development_risks.py::test_assessment_basis_and_evidence_are_published": {
+    "owner": "tooling",
+    "category": "publishing",
+    "line": 60,
+    "purpose": "Keep assessment labels, basis and evidence identical to native values.",
+    "status": "retained; execution not validated"
+  },
+  "tests/tooling/publishing/test_design_explorer.py::test_native_contract_export": {
+    "owner": "tooling",
+    "category": "publishing",
+    "line": 10,
+    "purpose": "native contract export",
+    "status": "retained; execution not validated"
+  },
+  "tests/tooling/publishing/test_course_map.py::test_rendered_tracks_retain_model_coordinates": {
+    "owner": "tooling",
+    "category": "publishing",
+    "line": 13,
+    "purpose": "rendered tracks retain model coordinates",
+    "status": "retained; execution not validated"
+  },
+  "tests/tooling/publishing/test_course_map.py::test_satellite_overlay_uses_returned_extent_and_north_up": {
+    "owner": "tooling",
+    "category": "publishing",
+    "line": 44,
+    "purpose": "satellite overlay uses returned extent and north up",
+    "status": "retained; execution not validated"
+  },
+  "tests/tooling/publishing/test_candidate_energy_budget.py::test_candidate_budget_reconciles_with_archived_replay": {
+    "owner": "tooling",
+    "category": "publishing",
+    "line": 8,
+    "purpose": "candidate budget reconciles with archived replay",
+    "status": "retained; execution not validated"
+  },
+  "tests/tooling/publishing/test_candidate_energy_budget.py::test_candidate_budget_projection_is_reproducible": {
+    "owner": "tooling",
+    "category": "publishing",
+    "line": 25,
+    "purpose": "candidate budget projection is reproducible",
+    "status": "retained; execution not validated"
+  },
+  "tests/tooling/publishing/test_aerodynamic_figures.py::test_gallery_assets_and_sample_provenance": {
+    "owner": "tooling",
+    "category": "publishing",
+    "line": 9,
+    "purpose": "gallery assets and sample provenance",
+    "status": "retained; execution not validated"
+  },
+  "packages/opensysml-python-extensions/tests/test_dataclasses.py::test_frozen_independent_round_trip_and_validation": {
+    "owner": "tooling",
+    "category": "runtime",
+    "line": 52,
+    "purpose": "frozen independent round trip and validation",
+    "status": "retained; execution not validated"
+  },
+  "packages/opensysml-python-extensions/tests/test_dataclasses.py::test_optional_and_collection_are_detached_and_enforce_cardinality": {
+    "owner": "tooling",
+    "category": "runtime",
+    "line": 75,
+    "purpose": "optional and collection are detached and enforce cardinality",
+    "status": "retained; execution not validated"
+  },
+  "packages/opensysml-python-extensions/tests/test_dataclasses.py::test_inheritance_redefinition_and_evaluated_instance": {
+    "owner": "tooling",
+    "category": "runtime",
+    "line": 89,
+    "purpose": "inheritance redefinition and evaluated instance",
+    "status": "retained; execution not validated"
+  },
+  "packages/opensysml-python-extensions/tests/test_dataclasses.py::test_unsupported_types_are_explicit": {
+    "owner": "tooling",
+    "category": "runtime",
+    "line": 103,
+    "purpose": "unsupported types are explicit",
+    "status": "retained; execution not validated"
+  },
+  "packages/opensysml-python-extensions/tests/test_dataclasses.py::test_collisions_cycles_and_missing_bases_are_explicit": {
+    "owner": "tooling",
+    "category": "runtime",
+    "line": 108,
+    "purpose": "collisions cycles and missing bases are explicit",
+    "status": "retained; execution not validated"
+  },
+  "packages/opensysml-python-extensions/tests/test_dataclasses.py::test_deterministic_and_standard_library_only": {
+    "owner": "tooling",
+    "category": "runtime",
+    "line": 116,
+    "purpose": "deterministic and standard library only",
+    "status": "retained; execution not validated"
+  },
+  "packages/opensysml-python-extensions/tests/test_dataclasses.py::test_declaration_order_and_numeric_protocols": {
+    "owner": "tooling",
+    "category": "runtime",
+    "line": 122,
+    "purpose": "declaration order and numeric protocols",
+    "status": "retained; execution not validated"
+  },
+  "packages/opensysml-python-extensions/tests/test_dataclasses.py::test_live_declaration_order_defaults_and_multifile_inheritance": {
+    "owner": "tooling",
+    "category": "runtime",
+    "line": 130,
+    "purpose": "live declaration order defaults and multifile inheritance",
+    "status": "retained; execution not validated"
+  },
+  "packages/opensysml-python-extensions/tests/test_dataclasses.py::test_live_cli_generation_check_and_snapshot": {
+    "owner": "tooling",
+    "category": "runtime",
+    "line": 149,
+    "purpose": "live cli generation check and snapshot",
+    "status": "retained; execution not validated"
+  },
+  "tests/tooling/analysis/test_wing_heel.py::test_upright_incidence_recovers_original_sweep": {
+    "owner": "tooling",
+    "category": "analysis",
+    "line": 9,
+    "purpose": "upright incidence recovers original sweep",
+    "status": "retained; execution not validated"
+  },
+  "tests/tooling/analysis/test_wing_heel.py::test_beam_wind_heel_is_spanwise_flow_not_a_cosine_rescale": {
+    "owner": "tooling",
+    "category": "analysis",
+    "line": 14,
+    "purpose": "beam wind heel is spanwise flow not a cosine rescale",
+    "status": "retained; execution not validated"
+  },
+  "tests/tooling/analysis/test_wing_heel.py::test_rotation_preserves_wind_and_force_norms": {
+    "owner": "tooling",
+    "category": "analysis",
+    "line": 20,
+    "purpose": "rotation preserves wind and force norms",
+    "status": "retained; execution not validated"
+  },
+  "tests/tooling/analysis/test_wing_heel.py::test_archived_heel_run_has_complete_cases_and_reproducible_source": {
+    "owner": "tooling",
+    "category": "analysis",
+    "line": 33,
+    "purpose": "archived heel run has complete cases and reproducible source",
+    "status": "retained; execution not validated"
+  },
+  "tests/tooling/analysis/test_weather.py::test_archive_unit_conversion_and_native_classification_parity": {
+    "owner": "tooling",
+    "category": "analysis",
+    "line": 23,
+    "purpose": "ISD ingestion and the batch adapter preserve model-owned observations.",
+    "status": "retained; execution not validated"
+  },
+  "tests/tooling/analysis/test_weather.py::test_window_selection_does_not_peek_and_gaps_are_not_success": {
+    "owner": "tooling",
+    "category": "analysis",
+    "line": 50,
+    "purpose": "window selection does not peek and gaps are not success",
+    "status": "retained; execution not validated"
+  },
+  "tests/tooling/analysis/test_weather.py::test_frozen_archive_matches_native_projection": {
+    "owner": "tooling",
+    "category": "analysis",
+    "line": 64,
+    "purpose": "frozen archive matches native projection",
+    "status": "retained; execution not validated"
+  },
+  "tests/tooling/analysis/test_wave_performance.py::test_uniform_tetrahedron_moments": {
+    "owner": "tooling",
+    "category": "analysis",
+    "line": 12,
+    "purpose": "Check geometric integration against independent tetrahedron moments.",
+    "status": "retained; execution not validated"
+  },
+  "tests/tooling/analysis/test_wave_performance.py::test_motion_about_offset_origin_has_correct_point_velocity": {
+    "owner": "tooling",
+    "category": "analysis",
+    "line": 24,
+    "purpose": "Compare offset-origin point velocity with an independent finite difference.",
+    "status": "retained; execution not validated"
+  },
+  "tests/tooling/analysis/test_wave_performance.py::test_capytaine_long_wave_heave_follows_surface": {
+    "owner": "tooling",
+    "category": "analysis",
+    "line": 39,
+    "purpose": "Compare the hydrodynamic solver with the independent long-wave heave limit.",
+    "status": "retained; execution not validated"
+  },
+  "tests/tooling/analysis/test_trajectories.py::test_seed_reproduces_history_and_longer_run_preserves_prefix": {
+    "owner": "tooling",
+    "category": "analysis",
+    "line": 16,
+    "purpose": "seed reproduces history and longer run preserves prefix",
+    "status": "retained; execution not validated"
+  },
+  "tests/tooling/analysis/test_surface_environment.py::test_motion_point_velocity_matches_finite_difference": {
+    "owner": "tooling",
+    "category": "analysis",
+    "line": 13,
+    "purpose": "Check rigid-body point velocity against an independent finite difference.",
+    "status": "retained; execution not validated"
+  },
+  "tests/tooling/analysis/test_routing.py::test_route_goes_around_island_without_shortcutting": {
+    "owner": "tooling",
+    "category": "analysis",
+    "line": 7,
+    "purpose": "route goes around island without shortcutting",
+    "status": "retained; execution not validated"
+  },
+  "tests/tooling/analysis/test_routing.py::test_disconnected_water_is_not_bridged": {
+    "owner": "tooling",
+    "category": "analysis",
+    "line": 15,
+    "purpose": "disconnected water is not bridged",
+    "status": "retained; execution not validated"
+  },
+  "tests/tooling/analysis/test_routing.py::test_gate_on_land_is_rejected": {
+    "owner": "tooling",
+    "category": "analysis",
+    "line": 21,
+    "purpose": "gate on land is rejected",
+    "status": "retained; execution not validated"
+  },
+  "tests/tooling/analysis/test_routing.py::test_commercial_encounters_exclude_archived_reaches_outside_course": {
+    "owner": "tooling",
+    "category": "analysis",
+    "line": 26,
+    "purpose": "commercial encounters exclude archived reaches outside course",
+    "status": "retained; execution not validated"
+  },
+  "tests/tooling/analysis/test_perception.py::test_invalid_envelope_rejected": {
+    "owner": "tooling",
+    "category": "analysis",
+    "line": 19,
+    "purpose": "Reject nonphysical numeric API values, including NaN outside SysML Real.",
+    "status": "retained; execution not validated"
+  },
+  "tests/tooling/analysis/test_native_benchmarks.py::test_native_tool_benchmark": {
+    "owner": "tooling",
+    "category": "analysis",
+    "line": 26,
+    "purpose": "Retain native verdicts and reject incomplete execution.",
+    "status": "retained; execution not validated"
+  },
+  "tests/tooling/analysis/test_hydrostatics.py::test_clipping_matches_independent_convex_hull_for_all_wet_counts": {
+    "owner": "tooling",
+    "category": "analysis",
+    "line": 38,
+    "purpose": "clipping matches independent convex hull for all wet counts",
+    "status": "retained; execution not validated"
+  },
+  "tests/tooling/analysis/test_hydrostatics.py::test_vertex_plane_and_vertex_permutation_invariance": {
+    "owner": "tooling",
+    "category": "analysis",
+    "line": 54,
+    "purpose": "vertex plane and vertex permutation invariance",
+    "status": "retained; execution not validated"
+  },
+  "tests/tooling/analysis/test_hydrostatics.py::test_box_displacement_translation_and_small_angle_metacentric_height": {
+    "owner": "tooling",
+    "category": "analysis",
+    "line": 63,
+    "purpose": "box displacement translation and small angle metacentric height",
+    "status": "retained; execution not validated"
+  },
+  "tests/tooling/analysis/test_hydrostatics.py::test_pitch_and_roll_are_distinct_and_sink_is_rejected": {
+    "owner": "tooling",
+    "category": "analysis",
+    "line": 85,
+    "purpose": "pitch and roll are distinct and sink is rejected",
+    "status": "retained; execution not validated"
+  },
+  "tests/tooling/analysis/test_hydrostatics.py::test_free_pitch_solves_offset_cg_and_reports_inverted_instability": {
+    "owner": "tooling",
+    "category": "analysis",
+    "line": 96,
+    "purpose": "free pitch solves offset cg and reports inverted instability",
+    "status": "retained; execution not validated"
+  },
+  "tests/tooling/analysis/test_hydrostatics.py::test_geometry_changes_with_wing_camber_and_trim_without_changing_volume": {
+    "owner": "tooling",
+    "category": "analysis",
+    "line": 109,
+    "purpose": "geometry changes with wing camber and trim without changing volume",
+    "status": "retained; execution not validated"
+  },
+  "tests/tooling/analysis/test_hydrostatics.py::test_mesh_batch_matches_independent_sum_and_checks_inputs": {
+    "owner": "tooling",
+    "category": "analysis",
+    "line": 122,
+    "purpose": "mesh batch matches independent sum and checks inputs",
+    "status": "retained; execution not validated"
+  },
+  "tests/tooling/analysis/test_hull_resistance.py::test_upright_hull_features_for_rectangular_prism": {
+    "owner": "tooling",
+    "category": "analysis",
+    "line": 17,
+    "purpose": "upright hull features for rectangular prism",
+    "status": "retained; execution not validated"
+  },
+  "tests/tooling/analysis/test_hull_resistance.py::test_fullness_changes_prismatic_coefficient_without_changing_midship": {
+    "owner": "tooling",
+    "category": "analysis",
+    "line": 33,
+    "purpose": "fullness changes prismatic coefficient without changing midship",
+    "status": "retained; execution not validated"
+  },
+  "tests/tooling/analysis/test_hull_resistance.py::test_deck_area_follows_fullness_geometry": {
+    "owner": "tooling",
+    "category": "analysis",
+    "line": 53,
+    "purpose": "deck area follows fullness geometry",
+    "status": "retained; execution not validated"
+  },
+  "tests/tooling/analysis/test_hull_resistance.py::test_compiled_resistance_matches_fresh_native_calculation": {
+    "owner": "tooling",
+    "category": "analysis",
+    "line": 63,
+    "purpose": "Compare the compiled adapter with the current native equation, using shared inputs.",
+    "status": "retained; execution not validated"
+  },
+  "tests/tooling/analysis/test_hull_resistance.py::test_malformed_hull_input_is_rejected": {
+    "owner": "tooling",
+    "category": "analysis",
+    "line": 81,
+    "purpose": "Reject a truncated numerical record at the adapter boundary.",
+    "status": "retained; execution not validated"
+  },
+  "tests/tooling/analysis/test_finite_sections.py::test_rectangular_skin_matches_exact_closed_form": {
+    "owner": "tooling",
+    "category": "analysis",
+    "line": 10,
+    "purpose": "rectangular skin matches exact closed form",
+    "status": "retained; execution not validated"
+  },
+  "tests/tooling/analysis/test_finite_sections.py::test_circular_annulus_matches_closed_form": {
+    "owner": "tooling",
+    "category": "analysis",
+    "line": 28,
+    "purpose": "circular annulus matches closed form",
+    "status": "retained; execution not validated"
+  },
+  "tests/tooling/analysis/test_finite_sections.py::test_concavity_is_not_filled_by_a_convex_envelope": {
+    "owner": "tooling",
+    "category": "analysis",
+    "line": 37,
+    "purpose": "concavity is not filled by a convex envelope",
+    "status": "retained; execution not validated"
+  },
+  "tests/tooling/analysis/test_finite_sections.py::test_thin_limit_and_solid_saturation": {
+    "owner": "tooling",
+    "category": "analysis",
+    "line": 49,
+    "purpose": "thin limit and solid saturation",
+    "status": "retained; execution not validated"
+  },
+  "tests/tooling/analysis/test_finite_sections.py::test_actual_cad_and_foil_sections_cannot_exceed_their_solid_inertia": {
+    "owner": "tooling",
+    "category": "analysis",
+    "line": 61,
+    "purpose": "actual cad and foil sections cannot exceed their solid inertia",
+    "status": "retained; execution not validated"
+  },
+  "tests/tooling/analysis/test_finite_sections.py::test_invalid_thickness_is_rejected": {
+    "owner": "tooling",
+    "category": "analysis",
+    "line": 79,
+    "purpose": "invalid thickness is rejected",
+    "status": "retained; execution not validated"
+  },
+  "tests/tooling/analysis/test_design_frontier.py::test_frontier_preserves_mass_speed_trade_and_rejects_dominated": {
+    "owner": "tooling",
+    "category": "analysis",
+    "line": 6,
+    "purpose": "frontier preserves mass speed trade and rejects dominated",
+    "status": "retained; execution not validated"
+  },
+  "tests/tooling/analysis/test_design_frontier.py::test_equal_metrics_do_not_silently_discard_different_concepts": {
+    "owner": "tooling",
+    "category": "analysis",
+    "line": 18,
+    "purpose": "equal metrics do not silently discard different concepts",
+    "status": "retained; execution not validated"
+  },
+  "tests/tooling/analysis/test_design_frontier.py::test_feasible_iterates_survive_infeasible_termination_and_seed_next_objective": {
+    "owner": "tooling",
+    "category": "analysis",
+    "line": 23,
+    "purpose": "feasible iterates survive infeasible termination and seed next objective",
+    "status": "retained; execution not validated"
+  },
+  "tests/tooling/analysis/test_course.py::test_finite_directed_gate_crossing": {
+    "owner": "tooling",
+    "category": "analysis",
+    "line": 13,
+    "purpose": "finite directed gate crossing",
+    "status": "retained; execution not validated"
+  },
+  "tests/tooling/analysis/test_course.py::test_frame_round_trip_and_offset": {
+    "owner": "tooling",
+    "category": "analysis",
+    "line": 22,
+    "purpose": "frame round trip and offset",
+    "status": "retained; execution not validated"
+  },
+  "tests/tooling/analysis/test_coupled_sizing.py::test_box_metrics_are_independent_of_tetrahedral_internal_faces": {
+    "owner": "tooling",
+    "category": "analysis",
+    "line": 16,
+    "purpose": "box metrics are independent of tetrahedral internal faces",
+    "status": "retained; execution not validated"
+  },
+  "tests/tooling/analysis/test_coupled_sizing.py::test_square_skin_section_matches_closed_form_and_rotation": {
+    "owner": "tooling",
+    "category": "analysis",
+    "line": 24,
+    "purpose": "square skin section matches closed form and rotation",
+    "status": "retained; execution not validated"
+  },
+  "tests/tooling/analysis/test_coupled_sizing.py::test_shape_scaling_and_degenerate_foil_tip_cells": {
+    "owner": "tooling",
+    "category": "analysis",
+    "line": 43,
+    "purpose": "shape scaling and degenerate foil tip cells",
+    "status": "retained; execution not validated"
+  },
+  "tests/tooling/analysis/test_coupled_sizing.py::test_compiled_mass_matches_native_cases": {
+    "owner": "tooling",
+    "category": "analysis",
+    "line": 60,
+    "purpose": "Compare compiled transport with native inputs/results for every mass case.",
+    "status": "retained; execution not validated"
+  },
+  "tests/tooling/analysis/test_coupled_sizing.py::test_polar_nodes_provenance_and_no_extrapolation": {
+    "owner": "tooling",
+    "category": "analysis",
+    "line": 89,
+    "purpose": "polar nodes provenance and no extrapolation",
+    "status": "retained; execution not validated"
+  },
+  "tests/tooling/analysis/test_coupled_operation.py::test_wetted_surface_excludes_waterplane_cap": {
+    "owner": "tooling",
+    "category": "analysis",
+    "line": 12,
+    "purpose": "wetted surface excludes waterplane cap",
+    "status": "retained; execution not validated"
+  },
+  "tests/tooling/analysis/test_coupled_operation.py::test_ballast_volume_and_nonoverlap": {
+    "owner": "tooling",
+    "category": "analysis",
+    "line": 23,
+    "purpose": "ballast volume and nonoverlap",
+    "status": "retained; execution not validated"
+  },
+  "tests/tooling/analysis/test_coupled_operation.py::test_compiled_operation_matches_interpreter": {
+    "owner": "tooling",
+    "category": "analysis",
+    "line": 43,
+    "purpose": "compiled operation matches interpreter",
+    "status": "retained; execution not validated"
+  },
+  "tests/tooling/analysis/test_coupled_operation.py::test_coupled_geometry_mass_and_hydrostatics_share_wing_pose": {
+    "owner": "tooling",
+    "category": "analysis",
+    "line": 69,
+    "purpose": "coupled geometry mass and hydrostatics share wing pose",
+    "status": "retained; execution not validated"
+  },
+  "tests/tooling/analysis/test_coupled_operation.py::test_generated_interfaces_use_native_numeric_sequences": {
+    "owner": "tooling",
+    "category": "analysis",
+    "line": 85,
+    "purpose": "generated interfaces use native numeric sequences",
+    "status": "retained; execution not validated"
+  },
+  "tests/tooling/analysis/test_coupled_operation.py::test_compiled_structure_matches_native_calculation": {
+    "owner": "tooling",
+    "category": "analysis",
+    "line": 96,
+    "purpose": "Supply external geometry to native calculations and compare C transport.",
+    "status": "retained; execution not validated"
+  },
+  "tests/tooling/analysis/test_coupled_operation.py::test_shared_search_jacobian_preserves_both_constraint_blocks": {
+    "owner": "tooling",
+    "category": "analysis",
+    "line": 143,
+    "purpose": "shared search jacobian preserves both constraint blocks",
+    "status": "retained; execution not validated"
+  },
+  "tests/tooling/analysis/test_coupled_operation.py::test_design_cache_preserves_state_dependent_results": {
+    "owner": "tooling",
+    "category": "analysis",
+    "line": 167,
+    "purpose": "design cache preserves state dependent results",
+    "status": "retained; execution not validated"
+  },
+  "tests/tooling/analysis/test_coupled_operation.py::test_search_derivative_does_not_cross_a_polar_interpolation_breakpoint": {
+    "owner": "tooling",
+    "category": "analysis",
+    "line": 188,
+    "purpose": "search derivative does not cross a polar interpolation breakpoint",
+    "status": "retained; execution not validated"
+  },
+  "tests/tooling/analysis/test_coupled_evidence.py::test_replay_enforces_energy_before_using_a_diagnostic": {
+    "owner": "tooling",
+    "category": "analysis",
+    "line": 4,
+    "purpose": "Exercise constrained-first SciPy dispatch and retained diagnostic observations.",
+    "status": "retained; execution not validated"
+  },
+  "tests/tooling/analysis/test_continuation.py::test_length_is_fixed_while_other_variable_finds_equilibrium": {
+    "owner": "tooling",
+    "category": "analysis",
+    "line": 43,
+    "purpose": "Fix one coordinate while SciPy converges the remaining free coordinate.",
+    "status": "retained; execution not validated"
+  },
+  "tests/tooling/analysis/test_continuation.py::test_incompatible_capacity_is_not_reported_as_feasible": {
+    "owner": "tooling",
+    "category": "analysis",
+    "line": 52,
+    "purpose": "Reject a solved fixed-length problem that violates the toy capacity.",
+    "status": "retained; execution not validated"
+  },
+  "tests/tooling/analysis/test_continuation.py::test_length_outside_model_bounds_rejected": {
+    "owner": "tooling",
+    "category": "analysis",
+    "line": 60,
+    "purpose": "Reject a fixed coordinate outside the numerical search interval.",
+    "status": "retained; execution not validated"
+  },
+  "tests/tooling/analysis/test_continuation.py::test_archived_campaign_and_model_projection_agree": {
+    "owner": "tooling",
+    "category": "analysis",
+    "line": 66,
+    "purpose": "Verify immutable source integrity and original projection serialization.",
+    "status": "retained; execution not validated"
+  },
+  "tests/tooling/analysis/test_continuation.py::test_finite_passage_projection_preserves_interrupted_status_and_lineage": {
+    "owner": "tooling",
+    "category": "analysis",
+    "line": 77,
+    "purpose": "Verify source lineage and projection bytes; native cases own stage verdicts.",
+    "status": "retained; execution not validated"
+  },
+  "tests/tooling/analysis/test_concept_mission.py::test_velocity_envelope_interpolation_and_no_extrapolation": {
+    "owner": "tooling",
+    "category": "analysis",
+    "line": 8,
+    "purpose": "Analytic square hulls check directional interpolation and outside-grid refusal.",
+    "status": "retained; execution not validated"
+  },
+  "tests/tooling/evidence/test_wing_analysis.py::test_wing_geometry_preserves_missing_data_and_source_identity": {
+    "owner": "tooling",
+    "category": "evidence",
+    "line": 9,
+    "purpose": "wing geometry preserves missing data and source identity",
+    "status": "retained; execution not validated"
+  },
+  "tests/tooling/evidence/test_wing_analysis.py::test_reference_run_provenance_and_result_arrays": {
+    "owner": "tooling",
+    "category": "evidence",
+    "line": 28,
+    "purpose": "reference run provenance and result arrays",
+    "status": "retained; execution not validated"
+  },
+  "tests/tooling/evidence/test_recorded_evidence.py::test_recorded_sources_match_original_revision": {
+    "owner": "tooling",
+    "category": "evidence",
+    "line": 9,
+    "purpose": "Verify retained dependencies against their original Git objects.",
+    "status": "retained; execution not validated"
+  },
+  "tests/tooling/evidence/test_recorded_evidence.py::test_archived_candidate_is_not_relabelled_as_verified": {
+    "owner": "tooling",
+    "category": "evidence",
+    "line": 14,
+    "purpose": "Compare archived design/status transport; native objectives own acceptance.",
+    "status": "retained; execution not validated"
+  },
+  "tests/tooling/evidence/test_recorded_evidence.py::test_model_projection_matches_immutable_evidence": {
+    "owner": "tooling",
+    "category": "evidence",
+    "line": 29,
+    "purpose": "Require the retained projection to reproduce its immutable source record.",
+    "status": "retained; execution not validated"
+  },
+  "tests/tooling/evidence/test_recorded_evidence.py::test_archive_preserves_dependencies_and_rejects_changed_sources": {
+    "owner": "tooling",
+    "category": "evidence",
+    "line": 37,
+    "purpose": "Exercise archival integrity and overwrite refusal in an isolated repository.",
+    "status": "retained; execution not validated"
+  },
+  "tests/tooling/evidence/test_projection_sections.py::test_each_declared_projection_updates_only_its_own_bytes": {
+    "owner": "tooling",
+    "category": "evidence",
+    "line": 25,
+    "purpose": "each declared projection updates only its own bytes",
+    "status": "retained; execution not validated"
+  },
+  "tests/tooling/evidence/test_projection_sections.py::test_missing_duplicate_reversed_or_overlapping_markers_cannot_overwrite_model": {
+    "owner": "tooling",
+    "category": "evidence",
+    "line": 66,
+    "purpose": "missing duplicate reversed or overlapping markers cannot overwrite model",
+    "status": "retained; execution not validated"
+  },
+  "tests/tooling/evidence/test_projection_sections.py::test_projection_content_cannot_inject_section_boundaries": {
+    "owner": "tooling",
+    "category": "evidence",
+    "line": 80,
+    "purpose": "projection content cannot inject section boundaries",
+    "status": "retained; execution not validated"
+  },
+  "tests/tooling/evidence/test_projection_sections.py::test_freshness_check_reports_section_without_modifying_canonical_document": {
+    "owner": "tooling",
+    "category": "evidence",
+    "line": 89,
+    "purpose": "freshness check reports section without modifying canonical document",
+    "status": "retained; execution not validated"
+  },
+  "tests/tooling/evidence/test_projection_sections.py::test_unknown_section_is_explicit": {
+    "owner": "tooling",
+    "category": "evidence",
+    "line": 98,
+    "purpose": "unknown section is explicit",
+    "status": "retained; execution not validated"
+  },
+  "tests/tooling/evidence/test_projection_sections.py::test_generator_package_arguments_preserve_legacy_identity_without_qualified_declarations": {
+    "owner": "tooling",
+    "category": "evidence",
+    "line": 107,
+    "purpose": "generator package arguments preserve legacy identity without qualified declarations",
+    "status": "retained; execution not validated"
+  },
+  "tests/tooling/evidence/test_navigation_integration.py::test_replay_hashes_include_native_decisions": {
+    "owner": "tooling",
+    "category": "evidence",
+    "line": 4,
+    "purpose": "Recorded source identities must include the executed policy definitions.",
+    "status": "retained; execution not validated"
+  },
+  "tests/tooling/evidence/test_navigation_campaign.py::test_navigation_replay_retains_native_provenance_and_frozen_scope": {
+    "owner": "tooling",
+    "category": "evidence",
+    "line": 8,
+    "purpose": "Preserve original archive source identities and verify their Git bytes.",
+    "status": "retained; execution not validated"
+  },
+  "tests/tooling/evidence/test_current_sizing.py::test_current_sources_and_projection_are_reproducible": {
+    "owner": "tooling",
+    "category": "evidence",
+    "line": 11,
+    "purpose": "Preserve original source hashes and reproduce the retained projection.",
+    "status": "retained; execution not validated"
+  },
+  "tests/tooling/evidence/test_current_sizing.py::test_full_search_keeps_design_free_and_controls_in_declared_domain": {
+    "owner": "tooling",
+    "category": "evidence",
+    "line": 23,
+    "purpose": "Verify resumed optimizer bytes and seed transport; SysML owns the domain.",
+    "status": "retained; execution not validated"
+  },
+  "tests/tooling/evidence/test_current_sizing.py::test_current_replay_has_all_scenarios_and_native_reviews_match_evidence": {
+    "owner": "tooling",
+    "category": "evidence",
+    "line": 36,
+    "purpose": "Compare retained JSON fields with native projection values, without policy.",
+    "status": "retained; execution not validated"
+  },
+  "tests/tooling/evidence/test_archive_observation_transport.py::test_native_observations_preserve_archived_values": {
+    "owner": "tooling",
+    "category": "evidence",
+    "line": 16,
+    "purpose": "Compare native stored observations with manifest-validated source values.\n\nThis verifies schema/serialization only. Native regression cases independently\nevaluate residual limits, sensitivity coverage, readiness and qualification.\nEmpty optional observations must stay absent, never become zero defaults.",
+    "status": "retained; execution not validated"
+  },
+  "tests/tooling/evidence/test_archive_observation_transport.py::test_archive_source_revisions_and_bytes_remain_reproducible": {
+    "owner": "tooling",
+    "category": "evidence",
+    "line": 44,
+    "purpose": "Check archived inputs against their own original revisions, not current HEAD.",
+    "status": "retained; execution not validated"
+  },
+  "tests/model/test_structure.py::test_libraries_validate_without_blue_dog": {
+    "owner": "model",
+    "category": "model",
+    "line": 21,
+    "purpose": "libraries validate without blue dog",
+    "status": "retained; execution not validated"
+  },
+  "tests/model/test_structure.py::test_source_packages_are_unique_and_reasonably_sized": {
+    "owner": "model",
+    "category": "model",
+    "line": 26,
+    "purpose": "Enforce the repository's package layout and documented source-size limit.",
+    "status": "retained; execution not validated"
+  },
+  "tests/model/test_structure.py::test_native_validation": {
+    "owner": "model",
+    "category": "model",
+    "line": 52,
+    "purpose": "Require the CLI to report a diagnostically valid complete model.",
+    "status": "retained; execution not validated"
+  },
+  "tests/model/test_structure.py::test_challenge_is_standalone": {
+    "owner": "model",
+    "category": "model",
+    "line": 57,
+    "purpose": "Load the independent challenge without depending on the vessel model.",
+    "status": "retained; execution not validated"
+  },
+  "tests/model/test_structure.py::test_standalone_challenge_rejects_a_boat_dependency": {
+    "owner": "model",
+    "category": "model",
+    "line": 67,
+    "purpose": "Introduce an unavailable vessel reference and require native rejection.",
+    "status": "retained; execution not validated"
+  },
+  "tests/model/test_structure.py::test_calculation_libraries_execute_without_blue_dog": {
+    "owner": "model",
+    "category": "model",
+    "line": 81,
+    "purpose": "calculation libraries execute without blue dog",
+    "status": "retained; execution not validated"
+  },
+  "tests/model/test_structure.py::test_configured_verification_executions_preserve_declared_native_verdicts": {
+    "owner": "model",
+    "category": "model",
+    "line": 115,
+    "purpose": "Execute declared plans natively and preserve their typed verdict outputs.\n\nDiscovery uses the model's plan query. No wrapper cases or Python catalog\nprescribe which plans exist or require their verdict to stay inconclusive.",
+    "status": "retained; execution not validated"
+  },
+  "tests/model/test_geometry.py::test_model_gate_segments_clear_charted_land_and_restrictions": {
+    "owner": "model",
+    "category": "model",
+    "line": 15,
+    "purpose": "model gate segments clear charted land and restrictions",
+    "status": "retained; execution not validated"
+  },
+  "tests/model/test_geometry.py::test_current_rounding_and_return_remain_chart_clear": {
+    "owner": "model",
+    "category": "model",
+    "line": 41,
+    "purpose": "current rounding and return remain chart clear",
+    "status": "retained; execution not validated"
+  },
+  "tests/model/test_geometry.py::test_both_legs_use_the_selected_bridge_span": {
+    "owner": "model",
+    "category": "model",
+    "line": 55,
+    "purpose": "both legs use the selected bridge span",
+    "status": "retained; execution not validated"
+  },
+  "tests/model/test_execution.py::test_model_regression": {
+    "owner": "model",
+    "category": "model",
+    "line": 28,
+    "purpose": "Report one result for each model-owned regression case.",
+    "status": "retained; execution not validated"
+  },
+  "tests/model/test_consistency.py::test_native_use_inventory_covers_definitions_and_configured_usages": {
+    "owner": "model",
+    "category": "model",
+    "line": 15,
+    "purpose": "native use inventory covers definitions and configured usages",
+    "status": "retained; execution not validated"
+  },
+  "tests/model/test_consistency.py::test_scenarios_responsibilities_and_exchanges_have_native_correspondences": {
+    "owner": "model",
+    "category": "model",
+    "line": 22,
+    "purpose": "scenarios responsibilities and exchanges have native correspondences",
+    "status": "retained; execution not validated"
+  },
+  "tests/model/test_consistency.py::test_native_model_consistency": {
+    "owner": "model",
+    "category": "model",
+    "line": 41,
+    "purpose": "Require complete native findings; this does not accept physical evidence.",
+    "status": "retained; execution not validated"
+  }
+}

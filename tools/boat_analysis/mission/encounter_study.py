@@ -124,9 +124,9 @@ def run():
     ]
     hashes = source_hashes(paths)
     model = load_model()
-    p = analysis_values("BlueDog::Analyses::EncounterFeasibility::Inputs")
+    p = analysis_values("BlueDogAnalysisEncounterFeasibility::Inputs")
     base = mission_inputs()
-    budget = analysis_values("BlueDog::Analyses::CandidateEnergy::Reconciliation")
+    budget = analysis_values("BlueDogAnalysisCandidateEnergy::Reconciliation")
     base["energy"][:4] = [
         p["usableBatteryWh"],
         budget["departureWh"],
@@ -139,7 +139,7 @@ def run():
             for processing in p["processingSweep"]:
                 value = scalar_calculation(
                     model,
-                    "BlueDog::Analyses::EncounterFeasibility::RequiredRange",
+                    "BlueDogAnalysisEncounterFeasibility::RequiredRange",
                     arguments=[
                         speed + p["ownSpeed"],
                         p["acquisition"],
@@ -167,7 +167,7 @@ def run():
         remaining = float(
             scalar_calculation(
                 model,
-                "BlueDog::Analyses::EncounterFeasibility::EnergyScreen",
+                "BlueDogAnalysisEncounterFeasibility::EnergyScreen",
                 arguments=[extra],
             )
         )

@@ -1,0 +1,452 @@
+{
+  "date": "2026-11-27",
+  "sourceRevision": "fed3dfe934e40aabf6e0f75f087990619a686a0b",
+  "scope": "Test source audit and pinned API capability probes; not regression acceptance or physical evidence.",
+  "mcp": {
+    "root": "C:\\Users\\davin\\OneDrive\\Documentos\\Personal Projects\\SV Bluedog\\models",
+    "version": "develop-62b904178",
+    "usedForModelResults": false
+  },
+  "runtimeVersion": "sysml-grpc version v0.13.0\ncommit: df402e904b2d227aef4718b908adcf3630241706\nbuilt: unknown\n",
+  "runtimeSha256": "d04c1882ec3abf6665a9e438494ebe1b3c890ab86e208ad1b67bfb605ae303d9",
+  "clientAlignment": {
+    "archiveSha256": "ae83a234a2faf00b24254af2926685d915012b7d827cbb75d89b95c8dbf81fbf",
+    "clientPythonFilesCompared": 38,
+    "mismatches": [],
+    "clientPath": "/home/david/repos/sv-blue-dog-gorge-challenge/.venv/lib/python3.12/site-packages/opensysml"
+  },
+  "serverInfo": {
+    "version": "v0.13.0",
+    "capabilities": [
+      "action_body_statement_authoring",
+      "action_trace",
+      "apply_edits",
+      "authoring",
+      "big_int_values",
+      "case_evaluations",
+      "check",
+      "comment_authoring",
+      "compare_results",
+      "complex_values",
+      "connection_authoring",
+      "constraint_body_authoring",
+      "convert",
+      "convert_check_diagnostics",
+      "convert_compact",
+      "convert_documents",
+      "convert_inherited_members",
+      "convert_library_references",
+      "convert_library_stubs",
+      "coordinate_frame_values",
+      "diagnostic_codes",
+      "document_query",
+      "documentation_authoring",
+      "edit_documents",
+      "element_properties",
+      "engines",
+      "enum_values",
+      "evaluate_subject",
+      "export_graphs",
+      "feature_values",
+      "final_time",
+      "function_values",
+      "implicit_parameters",
+      "import_authoring",
+      "import_data",
+      "infinity_value",
+      "inline_document_query",
+      "inline_language",
+      "instance_paths",
+      "measurement_refs",
+      "member_modifiers",
+      "metadata_authoring",
+      "metadata_prefix_authoring",
+      "metaobject_values",
+      "migrate",
+      "order_dependence",
+      "oslc_query",
+      "parse_sources",
+      "parse_sources_affected",
+      "performer",
+      "query",
+      "query_order_by",
+      "query_result_view",
+      "rational_values",
+      "record_run",
+      "render_document",
+      "render_document_asciidoc",
+      "render_document_file_name",
+      "render_document_html",
+      "render_view",
+      "render_view_form",
+      "requirement_constraint_authoring",
+      "runs",
+      "satisfy_authoring",
+      "schedule",
+      "schedule_explore",
+      "self_check",
+      "sequence_authoring",
+      "set_values",
+      "state_action_authoring",
+      "state_trace",
+      "strict_conformance",
+      "structured_values",
+      "symbol_annotating_metadata",
+      "symbol_attributes",
+      "symbol_lookup_kind",
+      "symbol_member_direction",
+      "symbol_members",
+      "symbol_name_resolution",
+      "tensor_values",
+      "transition_authoring",
+      "type_facts",
+      "undetermined_value",
+      "unset_value",
+      "verdict_notes",
+      "verification",
+      "verification_arguments",
+      "verification_objective_authoring",
+      "verification_questions",
+      "verification_verdicts"
+    ],
+    "answered": true,
+    "origin": "/home/david/repos/sv-blue-dog-gorge-challenge/.tools/stock-v0.13.0-df402e904/sysml-grpc, started by this client"
+  },
+  "engines": "[EngineInfo(name='check', authority='bounded', answers=('outcomes', 'holds', 'sensitive'), bounds=('depth', 'states', 'deadline', 'steps', 'actionSteps', 'events', 'doSteps', 'elements', 'behaviors'), process='', process_found='', ready=True, unavailable='', kind='built-in', protocol='-', source='', command='', version='', served=True), EngineInfo(name='explore', authority='proved', answers=('outcomes',), bounds=('runs', 'depth'), process='', process_found='', ready=True, unavailable='', kind='built-in', protocol='-', source='', command='', version='', served=True), EngineInfo(name='run', authority='observed', answers=('evaluate',), bounds=('steps', 'elements'), process='', process_found='', ready=True, unavailable='', kind='built-in', protocol='-', source='', command='', version='', served=True), EngineInfo(name='smt', authority='proved', answers=('holds', 'sensitive'), bounds=('moves', 'unroll', 'slots', 'solver'), process='an SMT solver: the one OPENSYSML_SMT names, else z3 or cvc5 on PATH', process_found='z3 at /usr/bin/z3', ready=True, unavailable='', kind='built-in', protocol='-', source='', command='', version='', served=True), EngineInfo(name='solve', authority='proved', answers=('satisfiable', 'holds'), bounds=('runs', 'solver'), process='an SMT solver: the one OPENSYSML_SMT names, else z3 or cvc5 on PATH', process_found='z3 at /usr/bin/z3', ready=True, unavailable='', kind='built-in', protocol='-', source='', command='', version='', served=True), EngineInfo(name='sweep', authority='observed', answers=('sweep',), bounds=('runs',), process='', process_found='', ready=True, unavailable='', kind='built-in', protocol='-', source='', command='', version='', served=True), EngineInfo(name='tool:fmi', authority='observed', answers=('compute',), bounds=('tool',), process='the FMI runner OPENSYSML_FMI_RUNNER names', process_found='', ready=False, unavailable=\"OPENSYSML_FMI_RUNNER is not set: the fmi engine runs an FMU's native code through the runner that variable names\", kind='tool', protocol='fmi/1', source='', command='', version='', served=True)]",
+  "modelHash": "9ec6e2f91ca73137c264be818f6a1a43c3bcd1ee098515da605f22d8f66c18e5",
+  "sourceHashes": {
+    "models/blue-dog.sysml": "9b4edf033775f6548658dc10fe263fcdc3e80f9c6e66cc36b16ebf6e98d4ba47",
+    "models/gorge-challenge.sysml": "abd0ad9d39cb5b334170c7239862d1e770b521831e56b9f4fa3453c584c54fe9",
+    "models/libraries/analysis.sysml": "98065dc7f0298faffb538558fc960f030787a611632b0650b3706d1e748a37ff",
+    "models/libraries/decision-records.sysml": "93102a19a7e9c69cd35544bf7f4815657164803fd1bbe9af6d6689ad613f52f3",
+    "models/libraries/energy/budget.sysml": "6b2f8c827db736130e1f343652d7d45695a4c4b18d5b4e7ac07f3d7a444ca365",
+    "models/libraries/marine/design.sysml": "e39ba68e330e539167b298338b5bb20a98c3edb049d9a405a06df307640ef057",
+    "models/libraries/navigation/inland-obligations.sysml": "8954be8c0904583cb977609428ed23734c59cd05aacf57ee82a8669c8e39da16",
+    "models/libraries/navigation/inland-pair.sysml": "e0bb4518cbc1063a31ae63b5f8d3dbca4c06eb864c7a745199c45e47231de326",
+    "libraries/failure-analysis/FailureAnalysis.sysml": "0de74977bb67b9493f900ce8a3e37235c46490425351052d4d3ef6dfe55dc6bb",
+    "libraries/failure-analysis/FailureViews.sysml": "bf8d5272af74571782402cb33045efdc88ccbdc31b65d94c9001bc75d2820308",
+    "libraries/failure-analysis/ReviewRows.sysml": "0486366512ebd6c0e2395c876c7e36e4a235d7336ffbed8c9fcb46abf1809740",
+    "tools/boat_analysis/model/audit.sysml": "c8e7eeeb88fe00e819f495ae2f1227cdced316acbc842a82a91cd7b4cd1f5530",
+    "tools/publishing/reference.sysml": "4c07a8c08cd1b166b703c37d05849f9061abbc05811675e91e574ca539dcfa0d",
+    "tests/fixtures/shared-acceptance.sysml": "95e74769579c163ed0adb15fe0a84957edc91ed9d340510057ae177ded37a4e4"
+  },
+  "diagnostics": [
+    "/mnt/c/Users/davin/OneDrive/Documentos/Personal Projects/SV Bluedog/models/blue-dog.sysml:9201:25: warning: Duplicate of inherited member name 'result' from Case",
+    "/mnt/c/Users/davin/OneDrive/Documentos/Personal Projects/SV Bluedog/models/blue-dog.sysml:9214:64: warning: Duplicate of inherited member name 'result' from Case",
+    "/mnt/c/Users/davin/OneDrive/Documentos/Personal Projects/SV Bluedog/models/blue-dog.sysml:9215:69: warning: Duplicate of inherited member name 'result' from Case",
+    "/mnt/c/Users/davin/OneDrive/Documentos/Personal Projects/SV Bluedog/models/blue-dog.sysml:9216:68: warning: Duplicate of inherited member name 'result' from Case",
+    "/mnt/c/Users/davin/OneDrive/Documentos/Personal Projects/SV Bluedog/models/blue-dog.sysml:9217:69: warning: Duplicate of inherited member name 'result' from Case",
+    "/mnt/c/Users/davin/OneDrive/Documentos/Personal Projects/SV Bluedog/models/blue-dog.sysml:9218:63: warning: Duplicate of inherited member name 'result' from Case",
+    "/mnt/c/Users/davin/OneDrive/Documentos/Personal Projects/SV Bluedog/models/blue-dog.sysml:9219:65: warning: Duplicate of inherited member name 'result' from Case"
+  ],
+  "probeDriverSha256": "0c581b6849b1f69964672941aeea7f6bb1c7be8b2526c984da0f56f041292270",
+  "rawOutput": "build/analysis/test-logic-duplication/api-probes.json",
+  "rawOutputSha256": "88be24ca4156f3d2e278c8aaaec458386fbeb7798ce2f1655b7648b3c2574ec8",
+  "probesCompleted": 20,
+  "expectedOutcomesChecked": true,
+  "probeResults": {
+    "native_coverage": {
+      "completed": true,
+      "seconds": 0.13859721200424246,
+      "rowTypes": {
+        "RequirementUsage": 257,
+        "SatisfyRequirementUsage": 7
+      }
+    },
+    "native_derivations": {
+      "completed": true,
+      "seconds": 0.03781171899754554,
+      "rows": 67
+    },
+    "energy_typed_analysis": {
+      "completed": true,
+      "seconds": 0.2575628899940057,
+      "outputs": [
+        "inputsValid",
+        "campaignDuration",
+        "usableCapacity",
+        "protectedReserve",
+        "boundaryTimes",
+        "energyHistory",
+        "storageRates",
+        "reserveMargins",
+        "harvestHoursPerDay",
+        "consumedEnergy",
+        "harvestedBusEnergy",
+        "finalStoredEnergy",
+        "reserveProtected",
+        "repeatableBalance",
+        "peakSupported",
+        "campaignCovered",
+        "finiteCampaignFeasible",
+        "modeledEnergyFeasible",
+        "evidenceReady",
+        "finiteCampaignSupported",
+        "energyCaseSupported"
+      ]
+    },
+    "requirement_pass": {
+      "completed": true,
+      "seconds": 0.011496620005345903,
+      "nativeVerdict": {
+        "status": "holds",
+        "evaluated": true,
+        "holds": true,
+        "error": "",
+        "kind": "requirement",
+        "strength": "observed"
+      }
+    },
+    "requirement_missing": {
+      "completed": true,
+      "seconds": 0.0025018680025823414,
+      "nativeVerdict": {
+        "status": "undecided",
+        "evaluated": false,
+        "holds": false,
+        "error": "unbound parameter: requirement WetCouponStrength parameter \"creditedAllowablePa\" has no argument and no default",
+        "kind": "requirement",
+        "strength": "not covered"
+      }
+    },
+    "requirement_fail": {
+      "completed": true,
+      "seconds": 0.0023253890103660524,
+      "nativeVerdict": {
+        "status": "violated",
+        "evaluated": true,
+        "holds": false,
+        "error": "",
+        "kind": "requirement",
+        "strength": "witnessed"
+      }
+    },
+    "requirement_repeat_pass": {
+      "completed": true,
+      "seconds": 0.0033695879974402487,
+      "nativeVerdict": {
+        "status": "holds",
+        "evaluated": true,
+        "holds": true,
+        "error": "",
+        "kind": "requirement",
+        "strength": "observed"
+      }
+    },
+    "ordinary_attributes_as_arguments": {
+      "completed": true,
+      "seconds": 0.0024333850014954805,
+      "nativeVerdict": {
+        "status": "undecided",
+        "evaluated": false,
+        "holds": false,
+        "error": "unknown parameter: requirement WetCouponStrength has no input parameter \"creditedAllowablePa\"",
+        "kind": "requirement",
+        "strength": "not covered"
+      }
+    },
+    "inherited_members": {
+      "completed": true,
+      "seconds": 0.9801301889965544
+    },
+    "unsupported_property": {
+      "completed": true,
+      "seconds": 2.177937665997888,
+      "nativeResult": {
+        "name": "objective",
+        "defining_class": "",
+        "many": false,
+        "derived": false,
+        "values": [],
+        "unsupported": "VerificationCaseDefinition declares no property objective"
+      }
+    },
+    "native_property": {
+      "completed": true,
+      "seconds": 0.037188221991527826,
+      "nativeResult": {
+        "name": "subjectParameter",
+        "defining_class": "CaseDefinition",
+        "many": false,
+        "derived": true,
+        "values": [
+          {
+            "id": "BlueDog__Analyses__Energy__SustainedOperation__scenario",
+            "qualified_name": "BlueDog::Analyses::Energy::SustainedOperation::scenario",
+            "metaclass": "ReferenceUsage"
+          }
+        ],
+        "unsupported": ""
+      }
+    },
+    "planned_verification": {
+      "completed": true,
+      "seconds": 0.00462163299380336,
+      "verifications": [
+        {
+          "kind": "inconclusive"
+        }
+      ]
+    },
+    "parameterized_calculation": {
+      "completed": true,
+      "seconds": 0.0060063370037823915
+    },
+    "whole_object_validation": {
+      "completed": true,
+      "seconds": 0.006676948003587313
+    },
+    "bounded_behavior_check": {
+      "completed": true,
+      "seconds": 0.004113014991162345,
+      "nativeResult": {
+        "verdict": "holds",
+        "lines": [
+          "\u2713 Action Probe::Gate: no violation, exhaustive (2 states, 1 moves, depth 1)",
+          "  outcome: allowed = [false]; enabled = [false]"
+        ],
+        "search": {
+          "states": 2,
+          "moves": 1,
+          "max_depth": 1,
+          "bounds_hit": [],
+          "horizon": 0.0,
+          "horizon_set": false,
+          "mass_bounded": false,
+          "notes": [],
+          "scope": [],
+          "status": "no violation, exhaustive (2 states, 1 moves, depth 1)",
+          "coverage": {
+            "states": [],
+            "transitions": []
+          }
+        },
+        "violations": [],
+        "divergences": [],
+        "finals": [
+          {
+            "outcome": "allowed = [false]; enabled = [false]",
+            "values": {
+              "enabled": "[false]"
+            },
+            "witness": {
+              "schedule": "replay",
+              "draws": [],
+              "choices": [],
+              "inputs": [],
+              "file_name": "",
+              "file_content": ""
+            }
+          }
+        ],
+        "claim": "",
+        "free_inputs": [],
+        "assumptions": [],
+        "witness": null,
+        "contrast": null,
+        "standing": {
+          "engine": "check",
+          "strength": "bounded",
+          "bounds": [
+            {
+              "name": "depth",
+              "limit": 20,
+              "reached": false
+            },
+            {
+              "name": "states",
+              "limit": 100,
+              "reached": false
+            },
+            {
+              "name": "steps",
+              "limit": 10000000,
+              "reached": false
+            },
+            {
+              "name": "actionSteps",
+              "limit": 1000000,
+              "reached": false
+            },
+            {
+              "name": "events",
+              "limit": 1000000,
+              "reached": false
+            },
+            {
+              "name": "doSteps",
+              "limit": 5000000,
+              "reached": false
+            },
+            {
+              "name": "elements",
+              "limit": 1000000,
+              "reached": false
+            },
+            {
+              "name": "behaviors",
+              "limit": 1000000,
+              "reached": false
+            }
+          ]
+        },
+        "reason": ""
+      }
+    },
+    "reflective_self_check": {
+      "completed": true,
+      "seconds": 0.023431993002304807,
+      "nativeSummary": {
+        "status": "holds",
+        "elements": 17,
+        "checks": 174,
+        "violations": 0,
+        "unevaluated": 0,
+        "evaluation_errors": 0
+      }
+    },
+    "native_record_run": {
+      "completed": true,
+      "seconds": 0.680005453992635,
+      "records": [
+        "ProbeRecords::sample_run1"
+      ],
+      "documents": [
+        "ProbeRecords.sysml"
+      ],
+      "skipped": 0,
+      "contentLength": 0
+    },
+    "record_readback": {
+      "completed": true,
+      "seconds": 0.010678575999918394,
+      "caseName": "Probe::sample",
+      "x": [
+        42
+      ]
+    },
+    "source_preserving_edit": {
+      "completed": true,
+      "seconds": 0.004274746999726631
+    },
+    "custom_reflective_rule": {
+      "completed": true,
+      "seconds": 0.023028690993669443,
+      "nativeSummary": {
+        "status": "fails",
+        "elements": 17,
+        "checks": 175,
+        "violations": 1,
+        "unevaluated": 0,
+        "evaluation_errors": 0
+      }
+    }
+  },
+  "validation": {
+    "ruff": "0.17.6 format and check passed",
+    "fullAcceptanceRun": false,
+    "publicationBuildRun": false,
+    "reviewLocalLinks": "passed",
+    "reasonNoPublicationBuild": "Only unpublished review artifacts were added; no site input or engineering model changed."
+  }
+}

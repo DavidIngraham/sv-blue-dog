@@ -20,48 +20,37 @@ def native_safety_audit(sources=None):
         if sources is not None
         else tuple((str(p), p.read_text()) for p in model_files())
     )
-    q = ROOT / "tools/publishing/reference.sysml"
+    q = ROOT / "models/vehicle/verification/safety-queries.sysml"
     sources = source_snapshots(sources)
-    m = parse_model((*sources, (str(q), q.read_text())), strict=True)
+    m = parse_model(sources, strict=True)
     tables = {
         n: m.run_document_query("BlueDogSafetyDocuments::" + n)
         for n in ("Hazards", "Basis", "Dispositions", "FailureModes")
     }
-    hazards = {r.element.id: r for r in tables["Hazards"]}
-    modes = {r.element.id: r for r in tables["FailureModes"]}
+    support_table = m.run_document_query("BlueDogSafetyDocuments::Support")
     support = {
-        h: dict(contributors=[], controls=[], verificationPlans=[]) for h in hazards
+        row.element.id: {
+            category: [element.id for element in cell]
+            for category, cell in zip(support_table.columns, row.cells, strict=True)
+        }
+        for row in support_table
     }
     errors = []
-    for row in hazards.values():
-        if any(not c or c == ("",) for c in (*row.cells[:5], row.cells[6])):
-            errors.append("S01 Incomplete hazard context: " + row.element.id)
-        if [x.id for x in row.cells[5]] != ["BlueDog::Configurations::IC01::design"]:
-            errors.append("S01 Wrong hazard configuration: " + row.element.id)
-    for row in tables["Basis"]:
-        for client in row.cells[1]:
-            if client.id not in support:
-                continue
-            for supplier in row.cells[2]:
-                category = (
-                    "contributors"
-                    if supplier.id in modes
-                    else "controls"
-                    if supplier.type == "RequirementUsage"
-                    else "verificationPlans"
-                    if supplier.type == "VerificationCaseDefinition"
-                    else None
-                )
-                if category:
-                    support[client.id][category].append(supplier.id)
-    for h, links in support.items():
-        for category, values in links.items():
-            if not values:
-                errors.append("S02 Missing " + category + ": " + h)
-    mapped = {x for links in support.values() for x in links["contributors"]}
-    for name, row in modes.items():
-        if row.cells[1] == (True,) and name not in mapped:
-            errors.append("S02 Unmapped critical failure: " + name)
+    for query, messages in (
+        (
+            "HazardChecks",
+            ("S01 Incomplete hazard context",),
+        ),
+        (
+            "SupportChecks",
+            tuple("S02 Missing " + category for category in support_table.columns),
+        ),
+        ("CriticalCoverageChecks", ("S02 Unmapped critical failure",)),
+    ):
+        for row in m.run_document_query("BlueDogSafetyDocuments::" + query):
+            for message, cell in zip(messages, row.cells, strict=True):
+                if cell != (True,):
+                    errors.append(message + ": " + row.element.id)
     open_records = [
         dict(
             hazard=r.element.id,
@@ -76,13 +65,13 @@ def native_safety_audit(sources=None):
     ]
     safety = analysis_outputs(
         m,
-        "BlueDog::Analyses::Safety::SafetyReview",
-        subject="BlueDog::Analyses::Safety::gorge",
+        "BlueDogAnalysisSafety::SafetyReview",
+        subject="BlueDogAnalysisSafety::gorge",
     )
     fmea = analysis_outputs(
         m,
         "FailureAnalysis::DesignFailureReview",
-        subject="BlueDog::Analyses::Safety::DFMEA::starter",
+        subject="BlueDogAnalysisSafetyDFMEA::starter",
     )
     return dict(
         runtimeRevision=REVISION,

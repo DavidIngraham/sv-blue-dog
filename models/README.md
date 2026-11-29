@@ -9,30 +9,37 @@ under `GorgeChallenge`. Its rules do not depend on a boat design. Blue Dog adopt
 those rules through native references, while its course proposal, mission choice,
 allocated requirements, studies and verification cases remain project-owned.
 
-The project is one native `BlueDog` package in [blue-dog.sysml](blue-dog.sysml).
-Its packages express engineering ownership; file names and publication views do
-not define another hierarchy. Reusable calculation libraries share the independent `Analysis` root under
-`libraries/analysis.sysml`. Domain schemas, component types and mixed libraries
-remain separate; none depends on `BlueDog`.
+The challenge requires a team recovery means, with onboard autonomous recovery
+optional. [Recovery allocations](configurations/recovery-allocation.sysml) bind
+IC-01/IC-02/IC-03 to their onboard strategy and NR-01 to
+[team-member kayak retrieval](missions/team-recovery.sysml). C-013/C-018/C-023
+remain shared; R-005/R-001/R-002 apply to onboard recovery. A declared allocation
+or passed native policy case is not accepted physical recovery evidence.
 
-| Native scope | Responsibility |
+The project uses separate native packages in cohesive source files. Each root
+package is declared once. The folders follow OOSEM engineering responsibilities;
+imports and explicit references connect the packages without an assembly step.
+The small [project description](project.sysml) records the project and owner intent.
+
+| Source folder | Responsibility and representative package |
 | --- | --- |
-| `GorgeChallenge` | Independent entry and qualification rules, derivations and vessel length limit |
-| `BlueDog::Mission` | Blue Dog course proposal, mission applicability and use cases |
-| `BlueDog::Requirements` | System obligations, allocation basis and structural requirements |
-| `BlueDog::Architecture` | System composition/context, logical and candidate physical architecture, interfaces and correspondences |
-| `BlueDog::Behavior` | Executable mission policy, navigation and behavior contracts |
-| `BlueDog::Analyses` | Project analysis cases and bindings to reusable calculations |
-| `BlueDog::Configurations` | Named candidate inputs, shared assumptions, equipment and explicitly illustrative examples |
-| `BlueDog::Decisions` | Working dispositions, open questions, context and trade criteria |
-| `BlueDog::Verification` | Verification definitions, plans and satisfaction assertions |
-| `BlueDog::Evidence` | Source evidence and generated projections of recorded results |
-| `BlueDog::Method`, `BlueDog::Goals`, `BlueDog::DesignIntent` | Method/scenario roles, goals and design intent |
-| `Analysis::Marine`, `Analysis::Mechanics`, `Analysis::Energy`, `Analysis::Reliability` | Reusable calculation-only kernels, organized by domain |
-| `MarineDesign`, `MarineEnergy`, `InlandExtended`, `InlandNavigationExperiment`, `EngineeringDecisions` | Design/physical/domain types, mixed rule assessments and engineering information schemas |
+| `missions/` | Mission context, course, scenarios and goals: `BlueDogMission`, `BlueDogGoals` |
+| `vehicle/requirements/` | Requirements by subject, their basis and allocations: `BlueDogRequirementsEnvironment` |
+| `vehicle/architecture/` | Composition, logical/physical architecture, interfaces and correspondences: `BlueDogArchitectureLogical` |
+| `vehicle/behavior/` | Executable mission and consumer policy: `BlueDogBehavior` |
+| `vehicle/decisions/` | Working choices, open questions and trade criteria: `BlueDogDecisions` |
+| `analyses/` | One engineering study per package: `BlueDogAnalysisAppendages` |
+| `configurations/` | Candidate, equipment and illustrative inputs: `BlueDogConfigurationIC01` |
+| `vehicle/verification/` | Verification plans, definitions and satisfaction assertions |
+| `vehicle/verification/regression/` | Model-owned executable scenarios: `BlueDogRegressionMissionTool` |
+| `evidence/` | Source evidence and separately generated recorded-result projections |
+| `libraries/` | Reusable calculations and domain schemas independent of Blue Dog |
 
-See [namespace ownership and source maintenance](../docs/reference/namespace-structure.md)
-for the hierarchy, extension rules and generated-section boundaries.
+Keep source files below 1,000 lines, usually below 500. Split a growing package
+by engineering responsibility, not by arbitrary line count. New files declare
+new root packages; do not reopen an existing root across files. Preserve model
+relationships when moving definitions and update their consumers together.
+See [namespace ownership and source maintenance](../docs/reference/namespace-structure.md).
 
 ## Conventions
 
@@ -52,28 +59,231 @@ Use `verify` for verification objectives and `satisfy` for design satisfaction a
 
 Reusable library interfaces expose named design properties. Numerical adapters currently use documented SI scalar conventions and vector conversion calculations; this is not full dimensional type checking.
 
-View definitions belong in the [authored Markdown](../docs/reference/authoring.md). Native document queries supporting publication live under `tools/publishing/`. Generated diagrams and pages are build outputs, not hand-maintained copies of the model.
+View definitions belong in the [authored Markdown](../docs/reference/authoring.md).
+Shared engineering inventories and checks live with the verification model;
+publication-specific formatting queries live under `tools/publishing/`.
+The [requirement document queries](vehicle/verification/requirement-document-queries.sysml)
+provide shared register, context and traceability rows. Publication checks compare
+rendered tables and diagrams with native results. They do not prescribe a second
+catalog of requirement identities, relationship endpoints or scenario action order.
+The [decision queries](vehicle/verification/decision-queries.sysml) and
+[checks](vehicle/verification/decision-checks.sysml) own register membership,
+context completeness, criterion applicability and acceptance-record identity.
+The indexed native API supplies the complete record inventory, including records
+outside the published scopes. The [trade assessment](analyses/sail-trade.sysml)
+executes the criterion register's classifications and positions.
+Supplied evidence and the declared criterion register determine the native trade result; tests do not prescribe a second evidence-eligibility truth table.
+Generated diagrams and pages are build outputs, not hand-maintained copies of the model.
+
+Executable regression scenarios live in separate `BlueDogRegression…` packages.
+Shared case metadata and the native discovery query live in
+[regression/contracts.sysml](vehicle/verification/regression/contracts.sysml).
+Annotate justified engineering objectives with `Case` (the default `suite = "model"`).
+Annotate external implementation benchmarks with `Case` and `suite = "tooling"`.
+The native `Cases` query routes them to separate Python entry points. Input variants
+used only to compare adapters with fresh native results carry `Fixture` metadata
+and are discovered by `Fixtures`; they contain no copied expected outputs.
+The model owns its inputs,
+production assessment bindings, justified criteria and expected failure.
+Analysis cases need explicit, nonempty objectives. A deliberate missing-input
+case must declare the expected native error; an unrelated failure cannot pass it.
+Structural cases specialize `DocumentQueries::Query` and return named Boolean
+columns. Every selected row must contain one evaluated `true` value per column;
+empty rows, empty columns, missing values and non-Boolean values fail. Use a
+native completeness relationship when required by an engineering objective;
+do not freeze the current catalog size as a substitute for that objective. These
+queries check model structure, not physical verification. The
+[requirement queries](vehicle/verification/regression/requirement-queries.sysml)
+check allocation and process closure information. The authoritative model defines
+verification objectives and their relationships; tests must not duplicate those
+declarations as expected identities or require evidence status to remain unchanged.
+Use native `WhereFeature` for modeled feature values, including metadata values;
+query meta-properties such as `declaredName` describe the model element itself.
+An absent meta-property is not a substitute for an evaluated feature value.
+Shared [structural queries](vehicle/verification/structure-queries.sysml) own
+governing scope, current/future and study classification, derivation checks and
+configured impact requests. [Planning queries](vehicle/verification/planning-queries.sysml)
+own verification-method and objective checks and report declared plan subjects. Audit reports and
+publication reuse these model queries. Native relationship kinds distinguish
+formal refinement from a supporting dependency. Verification definitions are
+discovered through the plan query and executed directly with OpenSysML; there is
+no separate catalog of wrappers prescribing their verdicts. An impact query's
+literal default inputs are its configuration; the audit
+reads those inputs natively rather than maintaining a second example catalog.
+Shared [configuration queries](vehicle/verification/configuration-queries.sysml)
+and [safety queries](vehicle/verification/safety-queries.sysml) own subject
+identity, context completeness, hazard support and current critical-mode coverage.
+Reports and publication use the same queries. The
+[management cases](vehicle/verification/regression/management-cases.sysml)
+check structural consistency. Native accounting, hazard and failure analyses
+report the supplied configuration and evidence; tests do not require missing
+records or unresolved dispositions to stay unchanged. Historical sizing subjects
+remain separate from IC-01.
+
+Historical solver observations are stored in separate provenance-tagged packages
+under `evidence/validation/`. Their source JSON, outcomes and hashes remain immutable.
+Python checks lossless transport and source integrity. Current equations must not
+be forced to reproduce historical outcomes, and historical feasibility does not
+establish feasibility of the current design.
+
+Use independent typed fixture instances, rather than subsetting one example
+instance to represent alternative configurations. State sequences execute native
+actions and explicitly bind each step's observations and prior state.
+
+Keep numerical reference expectations independent of the production expression.
+The maneuver component separates its existing bounded dynamics from
+[input admission and heading decisions](analyses/maneuver-execution.sysml) and
+[native repeated execution](analyses/maneuver-sequence.sysml). Repeated actions
+bind fresh state inside the loop and explicitly order computation before recording.
+An absent completion is an empty optional sequence. External trajectory integration
+must preserve this absence rather than invent a completion time.
+The [maneuver geometry interface](vehicle/verification/regression/maneuver-geometry-tool.sysml)
+identifies a configured native history analysis by name because the pinned tool
+bridge accepts only scalar inputs. The adapter invokes that analysis through the
+native API, integrates its returned histories and calls the established contact
+algorithm. Each history analysis directly owns its production sequence action.
+Position arrays include the initial sample; velocity and motion arrays contain
+one row per step. Contact indices are one-based. An empty contact
+array means no query was requested, whereas `(false)` is an observed no-contact
+result. Native cases own currents, actor geometry, timing and acceptance bounds.
+These external implementation benchmarks belong to the tooling suite; synthetic
+evidence flags do not qualify a boat or accept an installation. Python retains numerical solvers, independent
+numerical algorithms, transport, provenance, persistence and simulator integration
+checks where they exercise a distinct boundary. It discovers and reports native
+cases without recreating their engineering criteria.
+
+The [integrated candidate fixtures](vehicle/verification/regression/integrated/fixtures.sysml)
+retain a separate synthetic bank, backup sensing and recovery approaches. Mission
+and recovery tools bind fresh providers by native configuration identity. Ordered
+alternative sites carry parallel names, coordinates and access/approach references;
+the external planner returns its selected destination. Scheduled command timestamps
+remain separate from achieved completion events. The model owns the independent
+bank, standby, blockage, alternate-route and guidance objectives; Python performs
+the continuous simulation and transports its observations.
+
+The [mission energy package](analyses/mission-energy.sysml) owns interval storage,
+reserve triggers, essential casualty demand and discrete maneuver withdrawals.
+Its configured-candidate rate calls the same typed `MarineEnergy::StoragePowerRate`
+used by the library's `StorageRate` interface. Conceptual-vessel harvest retains
+its distinct declared convention. The [accounting cases](vehicle/verification/regression/energy-accounting-cases.sysml)
+own numerical boundaries and absent-bank behavior; the [mission energy case](vehicle/verification/regression/mission-energy-cases.sysml)
+binds storage and performance configurations by identity. Python integrates motion
+and supplies intervals and observations, without reproducing the energy equations.
+
+The [environmental execution package](analyses/surface-execution.sysml) owns hourly
+sea recurrence, retained component state and wake creation/expiry. Its
+[state cases](vehicle/verification/regression/surface-state-cases.sysml) own the
+synthetic weather and actor boundaries. Hourly row counts partition the reported
+height, period and direction columns; an empty hour remains covered. Python
+retains geometric ranges, radial directions and numerical wave/strip integration.
+
+The [surface numerical fixtures](vehicle/verification/regression/surface-numerics-fixtures.sysml)
+own synthetic operating states, quadrature settings and prescribed response rows.
+Their [native objectives](vehicle/verification/regression/surface-numerics-cases.sysml)
+compare unjudged provider observations through a separate stock tool interface.
+Keep requested field names and tolerances in those cases. The response fixture is
+explicitly prescribed; it must not masquerade as a hydrodynamic solution. Python
+retains record conversion, polar interpolation, numerical integration and geometry.
+
+[Environmental fixtures](vehicle/verification/regression/environment-fixtures.sysml)
+own cache nodes, support flags, weather/actor observations and query sequences.
+[Environmental objectives](vehicle/verification/regression/environment-cases.sysml)
+judge raw numerical cache/wake results and short mission results. Optional mission
+configuration identities bind surface settings, wave performance and a prescribed
+observation provider separately. A prescribed provider is an explicit hypothesis,
+not a replacement claim for hydrodynamic physics. Sparse clearance indices preserve
+missing observations; an absent surface summary never becomes measured zero.
+
+The [measurement accounting package](analyses/measurement-accounting.sysml)
+owns replacement admission and the explicit historical screening configuration.
+[Synthetic measurement cohorts](vehicle/verification/regression/measurement-fixtures.sysml)
+use typed power and observation columns; decision times contain detected frames
+only. The external boundary writes CSV/JSON, validates record integrity and
+calculates trapezoidal averages and quantiles. Native cases own expected statistics
+and rejection conditions. Missing latency remains an empty sequence. Ingestion
+does not select hardware or establish physical qualification.
+
+The [observed-navigation session cases](vehicle/verification/regression/navigation/integration-cases.sysml)
+bind ordered contact observations, unknown facts, candidate trajectories and
+independent permission/memory objectives. The external boundary constructs geometry
+and exercises the production navigation adapter, whose rule assessments execute
+natively. Session arrays preserve event order even when timestamps repeat; allowed
+outputs are ordered by event, then candidate. Candidate selection indices are
+one-based. Explicit memory injection tests stale approval and does not define a
+clearance rule. Missing contact, unknown facts and absent piecewise forecasts remain
+distinct inputs. Each external call starts a fresh session.
+The [navigation observation cases](vehicle/verification/regression/navigation/observation-cases.sysml)
+also separate sampling time from assessment time. Warmup samples initialize the
+provider; delivered fact counts partition lexically ordered name/value columns.
+Absent facts stay unknown. The [navigation mission cases](vehicle/verification/regression/navigation/mission-cases.sysml)
+compare every history and energy-summary field between independently configured
+missions. Empty optional energy columns retain absence, distinct from measured zero.
+The external boundary rejects an energy-summary schema change so comparisons
+cannot silently omit a new accounting field.
+
+Short-course simulation cases use the stock `AnalysisTooling::ToolExecution`
+boundary in [mission-tool.sysml](vehicle/verification/regression/mission-tool.sysml).
+SysML supplies vessel inputs, route and gate coordinates, disturbance schedules
+and objectives. Python constructs geometry and integrates motion, then returns
+unjudged observations. `Case.requiresExecutionContext` asks the generic runner for
+the calling model's source hash and a complete source snapshot; it supplies no
+engineering defaults. The external adapter rejects a different runtime revision,
+stale sources or an unsaved model mutation. Save and prepare a changed scenario
+before external numerical execution. The pinned Python client configures an
+owner-controlled tool registry outside the model workspace when it starts its
+native service. A separately started MCP or CLI service needs that registry at
+startup to execute these external performances.
+Mission fixtures may identify a native maneuver configuration by name. Its analysis
+exports initial heading, speed, rudder fraction and hypothesis coefficients. The
+simulator returns raw maneuver histories and sparse command status/event columns;
+one-based record indices preserve which command each actual event describes.
+An absent actual completion has no event row. A legacy scheduled completion never
+becomes an achieved completion merely by passing through the external boundary.
+[Recovery performances](vehicle/verification/regression/recovery-tool.sysml) use the
+same protocol for route planning and numerical recovery integration. Their native
+cases compose returned reserves into mission energy inputs and compare results;
+the adapter supplies no acceptance bounds. An unavailable route returns an explicit
+absence flag and empty measurement sequences, never a zero-energy reserve.
+[Continuous traffic encounters](vehicle/verification/regression/traffic-geometry-cases.sysml)
+own actor tracks, footprints, observation times and collision expectations. Their
+[geometry tool](vehicle/verification/regression/traffic-tool.sysml) returns physical
+intersection and clearance observations from the external geometry algorithm;
+native objectives compare them. Encounter rows are ordered by observation time,
+then actor, then candidate endpoint.
+[Perception schedules](vehicle/verification/regression/perception-observation-cases.sysml)
+own sensor hypotheses, outages, acquisition times, truth configurations and independent
+objectives. Their [tool contract](vehicle/verification/regression/perception-tool.sysml)
+returns sampled contacts and trace columns; random sampling and geometric projection
+remain external. Contact counts partition the returned rows by observation. Mission
+fixtures select the same named sensor configurations through `observationConfiguration`;
+an empty identity explicitly selects the legacy truth-observation baseline.
+[Drift consequences](vehicle/verification/regression/drift-consequence-cases.sysml)
+own post-abort horizons, initial energy, current observations, contact scenarios and
+time-step comparisons. Their [integration contract](vehicle/verification/regression/drift-tool.sysml)
+returns termination, contact and energy observations without assigning a verdict.
+Mission results expose consequence termination separately from qualification and
+recovery outcomes; an absent consequence summary remains an empty sequence.
 
 ### OOSEM
 
-Use native OOSEM roles and views for context, logical responsibilities, physical elements and scenarios. `BlueDog::Method` records package roles, scenario-to-use-case refinements and allocations. Keep logical sequences distinct from executable controllers and physical test evidence. Requirement package classification does not require inventing direct parent derivations for every requirement. The running OOSEM maturity assessment distinguishes model coverage from supporting virtual and physical evidence.
+Use native OOSEM roles and views for context, logical responsibilities, physical elements and scenarios. `BlueDogMethod` records package roles, scenario-to-use-case refinements and allocations. Keep logical sequences distinct from executable controllers and physical test evidence. Requirement package classification does not require inventing direct parent derivations for every requirement. The running OOSEM maturity assessment distinguishes model coverage from supporting virtual and physical evidence.
 
 ### Engineering layers and ownership
 
 | Layer | Authoritative model | Meaning |
 | --- | --- | --- |
-| Mission and external context | `GorgeChallenge`, `BlueDog::Mission`, `BlueDog::Architecture::MissionContext` | Independent challenge rules, boat mission choice, external actors and current/future applicability |
-| System obligations and design basis | `BlueDog::Requirements`, `BlueDog::Decisions` | Obligations, owner constraints, provisional allocations and selected strategies remain distinct |
-| Operational interactions | `BlueDog::Mission::UseCases`, `BlueDog::Method::Scenarios` | Actor objectives and typed observations, commands, permissions and records |
-| Logical architecture | `BlueDog::Architecture::Logical` | Responsibilities independent of processors, products and buses |
-| Candidate physical architecture | `BlueDog::Architecture::Physical` | Proposed realization and interfaces; separate parts do not prove fault independence |
-| Executable policy | `BlueDog::Behavior::MissionLogic`, `BlueDog::Analyses::MissionSimulation` | Explicit observations drive decisions, latches and assessment; no physical autopilot claim |
-| Configuration and analysis | `BlueDog::Configurations::IC01`, `BlueDog::Analyses`, independent libraries | Complete named candidate inputs, project bindings and reusable domain calculations |
-| Evidence | `BlueDog::Evidence`, `evidence/runs/` | Configuration-specific recorded outcomes and immutable source provenance |
+| Mission and external context | `GorgeChallenge`, `BlueDogMission`, `BlueDogArchitecture::MissionContext` | Independent challenge rules, boat mission choice, external actors and current/future applicability |
+| System obligations and design basis | `BlueDogRequirements`, `BlueDogDecisions` | Obligations, owner constraints, provisional allocations and selected strategies remain distinct |
+| Operational interactions | `BlueDogMission::UseCases`, `BlueDogMethod::Scenarios` | Actor objectives and typed observations, commands, permissions and records |
+| Logical architecture | `BlueDogArchitectureLogical` | Responsibilities independent of processors, products and buses |
+| Candidate physical architecture | `BlueDogArchitecturePhysical` | Proposed realization and interfaces; separate parts do not prove fault independence |
+| Executable policy | `BlueDogBehavior::MissionLogic`, `BlueDogAnalysisMissionSimulation` | Explicit observations drive decisions, latches and assessment; no physical autopilot claim |
+| Configuration and analysis | `BlueDogConfigurationIC01`, `BlueDogAnalysis…`, independent libraries | Complete named candidate inputs, project bindings and reusable domain calculations |
+| Evidence | `BlueDogEvidence…`, `evidence/runs/` | Configuration-specific recorded outcomes and immutable source provenance |
 
-The subsystem tree directly in `BlueDog::Architecture` is the system responsibility/context boundary. It includes useful hardware concepts; it is not the deployed assembly. Its `Logical` and `Physical` packages carry the more precise interfaces and allocations. Package containment does not replace component composition or an allocation relationship.
+The subsystem tree directly in `BlueDogArchitecture` is the system responsibility/context boundary. It includes useful hardware concepts; it is not the deployed assembly. The `BlueDogArchitectureLogical` and `BlueDogArchitecturePhysical` packages carry the more precise interfaces and allocations. Package containment does not replace component composition or an allocation relationship.
 
-Keep abstraction, component decomposition and configuration separate. A logical responsibility may span several candidate elements; several responsibilities may share a controller. [Architecture correspondences](blue-dog.sysml) map the context responsibilities into logical responsibilities and record each IC-01 implementation contribution, path and named configuration. Primary/recovery labels distinguish implementation paths; they do not select a mode, settle conflicting authority or demonstrate fault independence.
+Keep abstraction, component decomposition and configuration separate. A logical responsibility may span several candidate elements; several responsibilities may share a controller. [Architecture correspondences](vehicle/architecture/correspondence.sysml) map the context responsibilities into logical responsibilities and record each IC-01 implementation contribution, path and named configuration. Primary/recovery labels distinguish implementation paths; they do not select a mode, settle conflicting authority or demonstrate fault independence.
 
 Logical flows have stable names so candidate exchange allocations can identify their implementation transfers. Use a scoped internal-exchange allocation when coallocated responsibilities interact inside one controller; this records an implementation obligation without asserting an executed software call or measured latency. Preserve payload meaning through any transformation and identify unresolved timing, encoding, freshness, supply and fault contracts. Recovery management plans and commands; recovery actuation executes permitted propulsion. Physical shore capture and human pickup remain separate obligations.
 
@@ -83,9 +293,9 @@ For an engineering change, follow the affected path from mission need and operat
 
 ### Configuration, execution and evidence
 
-Named configurations own design values and capability assumptions. For the IC-01 candidate, [BlueDog::Configurations::IC01](blue-dog.sysml) defines `design` and `integration`; [design decisions](blue-dog.sysml) record candidate and trade status. Project analyses bind a named subject and its assumptions to reusable calculations. An analysis must identify its subject, applicability and input provenance, and reject unsupported subjects rather than silently mixing configurations. Archived solutions can supply numerical initial guesses, but cannot silently supply current design values. Preserve exact recorded design values when establishing a baseline; extra decimal places do not imply measurement precision.
+Named configurations own design values and capability assumptions. For the IC-01 candidate, [BlueDogConfigurationIC01](configurations/ic01.sysml) defines `design` and `integration`; [design decisions](vehicle/decisions/design.sysml) record candidate and trade status. Project analyses bind a named subject and its assumptions to reusable calculations. An analysis must identify its subject, applicability and input provenance, and reject unsupported subjects rather than silently mixing configurations. Archived solutions can supply numerical initial guesses, but cannot silently supply current design values. Preserve exact recorded design values when establishing a baseline; extra decimal places do not imply measurement precision.
 
-Maintain the distinction between descriptive scenarios, executed supervisory decisions, conditional numerical feasibility and accepted physical evidence. Required observations that are missing must not silently become confirmed capability. Qualification and recovery obligations belong in the [mission](blue-dog.sysml) and [vehicle requirements](blue-dog.sysml); [mission logic](blue-dog.sysml) implements supervisory policy. State transitions, persistence and reset conditions must agree with those obligations. Test both fault entry and restoration, including interacting faults and event ordering where relevant, rather than inferring policy from a successful nominal run.
+Maintain the distinction between descriptive scenarios, executed supervisory decisions, conditional numerical feasibility and accepted physical evidence. Required observations that are missing must not silently become confirmed capability. Qualification and recovery obligations belong in the [mission](missions/mission.sysml) and [vehicle requirements](vehicle/requirements/mission.sysml); [mission logic](vehicle/behavior/mission-policy.sysml) implements supervisory policy. State transitions, persistence and reset conditions must agree with those obligations. Test both fault entry and restoration, including interacting faults and event ordering where relevant, rather than inferring policy from a successful nominal run.
 
 Report native pass, fail, inconclusive and error outcomes without collapsing missing input into success. Not-applicable is a separate scope decision (for example, future ocean requirements during a Gorge review), not a fabricated fifth native verdict. Analysis completion with a `reserveFits=false` output means the calculation ran; it does not mean the recovery route passed.
 
@@ -103,13 +313,22 @@ Keep OpenSysML pinned at the revision in the installer, lockfile and README. Its
 
 Before relying on an MCP result, confirm the server's workspace and runtime revision match the checkout under review. Use the matching pinned CLI/client if they differ, and record the mismatch with the validation result. A successful check against a different checkout or runtime is not a regression result for this model.
 
-Candidate interface payload context and parameterized applicability predicates live in `BlueDog::Architecture::Interfaces`. They preserve the distinction between producer validity, consumer freshness, configuration/frame applicability and current command authority. No default freshness bound, synchronized clock or controller arbitration is implied. IF-01 through IF-05 record the outstanding engineering decisions; schema completion is not transport implementation or integration acceptance.
+Candidate interface payload context and parameterized applicability predicates live in `BlueDogArchitectureInterfaces`. They preserve the distinction between producer validity, consumer freshness, configuration/frame applicability and current command authority. No default freshness bound, synchronized clock or controller arbitration is implied. IF-01 through IF-05 record the outstanding engineering decisions; schema completion is not transport implementation or integration acceptance.
 
-`BlueDog::Behavior::Contracts` holds partial executable consumer and qualification-restoration actions. Keep producer validity separate from consumer usability, and command applicability separate from current operational permission. Recovery enable respects known nonqualifying state and a durable disqualification acknowledgment; the outcome record follows actual actuation disposition. Required timing, storage atomicity, scheduling and physical implementation remain explicit open issues, not consequences of an allocation. New-attempt initialization and watchdog restoration are different operations.
+`BlueDogBehavior::Contracts` holds partial executable consumer and qualification-restoration actions. Keep producer validity separate from consumer usability, and command applicability separate from current operational permission. Recovery enable respects known nonqualifying state and a durable disqualification acknowledgment; the outcome record follows actual actuation disposition. Required timing, storage atomicity, scheduling and physical implementation remain explicit open issues, not consequences of an allocation. New-attempt initialization and watchdog restoration are different operations.
 
-Verification methods use native `VerificationCases::VerificationMethod` metadata. They describe planned assessment work; they do not execute it or accept evidence. `BlueDog::Verification::Planning` separates intended IC-01 test configuration from actual article/procedure/instrument identity and records interface/durability integration plus recovery-use validation. Eligibility for an affirmative evidence claim is distinct from an acceptance decision. Numerical verification definitions require bound subjects and retain their native verdict logic; do not invent default inputs to populate a report.
+`BlueDogCommandScheduling` owns conceptual delivery, maneuver lockout, achieved
+completion and cancellation decisions. Its typed action consumes explicit state
+and presence flags; Python stores pending commands and trace records and supplies
+dynamic observations. Numerical clock tolerance is distinct from physical timing
+allowance. Native boundary and persistence cases reside in separate command
+fixture, timing and state packages under `vehicle/verification/regression`.
+This guidance allocation does not implement actuation permission, hardware
+arbitration, synchronized clocks or durable command storage.
 
-`BlueDog::Analyses::Safety` owns the initial Gorge hazard/control argument. Hazard
+Verification methods use native `VerificationCases::VerificationMethod` metadata. They describe planned assessment work; they do not execute it or accept evidence. `BlueDogVerificationPlanning` separates intended IC-01 test configuration from actual article/procedure/instrument identity and records interface/durability integration plus recovery-use validation. Eligibility for an affirmative evidence claim is distinct from an acceptance decision. Numerical verification definitions require bound subjects and retain their native verdict logic; do not invent default inputs to populate a report.
+
+`BlueDogAnalysisSafety` owns the initial Gorge hazard/control argument. Hazard
 records identify configuration, modes, mishap, ownership and proposed controls;
 native dependencies identify contributors, controlling requirements and planned
 verification. Closure requires implementation/effectiveness and residual-risk
@@ -119,7 +338,7 @@ explicit and do not import a military risk matrix as project policy. Reliability
 rate aggregation also requires an explicit function partition, dependence treatment
 and common-cause coverage basis.
 
-`BlueDog::Configurations::Management` identifies study/input contexts, the intended
+`BlueDogConfigurationManagement` identifies study/input contexts, the intended
 IC-01 installation and resource-accounting scopes. Native references preserve the
 difference between current candidate, archived projection, numerical bracket,
 shared assumptions and synthetic example. Source/model hashes identify a run;
@@ -129,7 +348,7 @@ Do not add parents and children, replaced equipment, capacity states or main/rec
 accounts without their declared aggregation rules. Missing quantities stay unset,
 and required peaks/identity records cannot be replaced with zero or review flags.
 
-`BlueDog::Analyses::AnalysisCredibility` attaches intended-use/domain/limitation metadata to
+`BlueDogAnalysisAnalysisCredibility` attaches intended-use/domain/limitation metadata to
 analysis definitions and configured/nested usages without changing archived results.
 Its proposed-use precondition accepts supplied review assertions only. Review effort
 and validation adequacy depend on the intended use; an infeasible design can be the
@@ -140,7 +359,7 @@ Engineering decision information uses the project-defined
 `libraries/decision-records.sysml`, following SysML 2.0 Part 1 §7.10. A record is
 information acted on over time, not a physical component or an executable decision
 node. The U01–U06 identifiers identify the retained open questions under
-`BlueDog::Decisions::OpenQuestions`. Record state
+`BlueDogDecisions::OpenQuestions`. Record state
 distinguishes retained working dispositions from open questions; it does not assert
 formal approval, implementation or evidence acceptance. Preserve mixed constraints,
 assumptions and strategy statements until their content is separately reviewed.
@@ -148,16 +367,34 @@ The native register includes eight design dispositions, six requirement-basis
 records and six open questions.
 
 Requirement-value and procedure-choice reviews remain metadata attached to their
-subjects. `BlueDog::Requirements::Basis::AllocationDecision` specializes the shared
+subjects. `BlueDogRequirementsBasis::AllocationDecision` specializes the shared
 `EngineeringDecisions::AllocationReview` metadata definition; its 80 existing
 annotations retain their content, subject identities and acceptance flags. They
 are review obligations, not 80 newly accepted decisions or executable branches.
 
-`BlueDog::Decisions::Context` adds scope, decision kind, responsibility,
+`BlueDogDecisions::Context` adds scope, decision kind, responsibility,
 criterion/comparison basis and reopening conditions to existing dispositions and
 open questions. Actual record/authority/date/implementation identities stay absent
 until known. Preserve the original question and owner on open-question items;
-metadata context does not accept evidence. `BlueDog::Decisions::TradeCriteria` distinguishes
+metadata context does not accept evidence. `BlueDogDecisions::TradeCriteria` distinguishes
 six declared mandatory rig evidence groups from the provisional reliability study.
 These groups are not exhaustive system acceptance. Native trade selection, an
 engineering recommendation and an authorized actual decision are different records.
+
+IC-01 is the no-solar integration reference. IC-03 is the solar-equipped comparison
+with the same storage, explicit support allocations and separate illuminated and
+zero-harvest conditions. IC-02 retains its older pack/PV geometry-screen identity.
+`configurations/equipment.sysml` owns disjoint equipment allowances;
+`configurations/energy-policy.sysml` identifies the retained main contingency and
+resource scenarios. `analyses/configuration-mass.sysml` binds current values to
+fingerprinted external shape metrics and rejects a mismatched shape. Its result
+uses selected fixed-equipment/pack estimates with conditional structure/rig/drive inputs, not weighed hardware or new sailing evidence.
+`analyses/installation-closure.sysml` separately requires paired mass and mode-power
+estimates for selected active equipment, including support, coverage and peak limits.
+Explicit passive applicability permits mass-only brackets and storage; it cannot hide active demand.
+The selected component inventories live in `configurations/installation-shared.sysml`,
+`installation-recovery.sysml` and `installation-storage.sysml`; native mass uses
+selected estimates rather than allocation ceilings.
+`analyses/configuration-energy.sysml` owns the bounded chronological comparison;
+its assumptions and results cannot be silently used as accepted route/weather
+credit. Integrated simulation records carry the synthetic sensing scenario ID.

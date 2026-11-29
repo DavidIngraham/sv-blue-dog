@@ -1,47 +1,72 @@
-# IC-01: the candidate and its sizing results
+# Design candidates and their sizing evidence
 
 **OOSEM:** Trades, optimization and analysis · [Current assessment](current-assessment.md)
 
-**IC-01 is the working basis for my first physical boat.** I expect to refine it before construction. Its purpose is to carry sensing, guidance, sailing energy and independent recovery together, rather than size a sailing hull first and add those functions later. Its [allocation](../models/blue-dog.sysml) includes sensing/compute demand and recovery equipment in a fresh coupled evaluation. The [virtual acceptance requirement](current-assessment.md#integrated-simulation-evidence) combines those sizing results with representative mission and casualty simulations. It does not select catalog hardware or establish physical qualification.
+**IC-01 is my reference design for sizing the first physical boat.** Its [selected equipment](../models/configurations/installation-shared.sysml) uses one C6490 primary processor and four active camera sectors, with a second physical orientation bank. The selected assemblies produce **17.05 W nighttime / 13.71 W daylight** electronics estimates. Its batteries are a **2,004.48 Wh main pack** and **250.56 Wh independent recovery pack**. The native whole-vessel estimate is **25.61 kg**, at unchanged dimensions; NR-01 allocates retrieval to team members with a kayak, omits all onboard recovery-only equipment and is **20.62 kg**. Both fixed-equipment budgets close against engineering estimates. Custom carrier/driver development, installation layout, actual power and physical qualification remain open. Earlier mission and sailing results retain their original configurations.
 
 The [navigation-rule replay](encounter-feasibility.md#navigation-assessments-in-the-ic-01-replay)
-uses this configuration unchanged. It produces earlier aborts when encounter
+retains the earlier 1,300 Wh configuration. It produces earlier aborts when encounter
 assessments are missing, with no improvement in completion or accepted steering
 choices. Its small energy reductions come from abandoned attempts, not greater
 endurance. No new hardware load or sizing optimum is inferred from that study.
 
-## Carry sensing and recovery in the same boat
+New geometry searches require native fixed-equipment admission. Explicit allocation studies retain their numerical results, but the installed frontier excludes them unless the named equipment closes and the numerical screens pass. Existing archived studies retain their original scope.
 
-The earlier 440 Wh reference could satisfy its nominal sailing screen, but left only about 4 Wh beyond the allocated voyage energy. It could not absorb the additional sensing loads I was investigating. IC-01 makes those functions explicit and carries an independent recovery system. Their mass and demand feed back into hull sizing and passage time.
+## Current candidate configurations
 
-| Quantity | Earlier sizing reference | IC-01 working candidate |
-| --- | --- | --- |
-| Overall swept length | 1.2 m | 1.2 m |
-| Hull beam | 0.26 m | 0.42 m |
-| Modeled mass | 10.3 kg | 20.1 kg |
-| Main / separate recovery storage | 440 Wh / none | 1,300 Wh / 60 Wh |
-| Conditional westerly passage | 33.9 h | 38.9 h |
-| Main energy headroom after allocated reserve | 4 Wh | 102 Wh |
-| Role | Earlier nominal sizing reference | Integrated capability allocation for refinement |
+IC-01 and NR-01 share the primary observation and safety installation. IC-01 carries independent onboard recovery; NR-01 relies on team members with a kayak. The challenge permits both allocations. Mass, demand and recovery responsibility must stay bound to the same configuration when comparing their geometry and passage performance.
 
-These are separate coupled configurations. The comparison shows how the allocated functions affect mass, energy and passage time; it does not isolate battery size as the cause or represent a measured hardware retrofit. IC-01 still needs a selected sensing installation, rig comparison, installation design and physical evidence. The [physical sensing shortlist](reference/sensing-configurations.md) identifies three primary layouts to investigate, with power, ranging and independent-recovery gaps that may change the next sizing result.
+| Quantity | IC-01 | NR-01 | IC-03 |
+| --- | --- | --- | --- |
+| Retained hull length / beam | 1.2 m / 0.42 m | Same | Same |
+| Modeled whole-vessel mass | 25.61 kg | 20.62 kg | 26.21 kg |
+| Main storage | 2,004.48 Wh | 2,004.48 Wh | 2,004.48 Wh |
+| Independent recovery storage | 250.56 Wh | None | 250.56 Wh |
+| Recovery allocation | Independent onboard installation | Team members with a kayak | Independent onboard installation |
+| Solar installation | None | None | 0.20 m² panel plus support |
+| Current evidence | Fixed-equipment and energy accounting | Fixed-equipment and energy accounting | Mass and solar/no-sun energy comparison |
 
-## Integrated candidate sizing
+These configurations retain the same sizing geometry. No coupled sailing result is available for these selected equipment masses. Equipment placement and the complete installed swept envelope, including propulsors and signaling hardware, still need assessment against the length limit. IC-02 is a separate appendage-geometry comparison, described in the [current assessment](current-assessment.md); it is not the selected-pack comparison shown here.
 
-The [IC-01 calculation](../evidence/runs/2026-10-15-integrated-candidate/integrated-sizing.json) finds a balanced sailing solution for eight cases: two wind speeds, 5 and 8 m/s; sailing toward or away from the wind; and wind arriving from either side of the boat. In each case, the calculated forces and turning moments balance and the declared limits on loads, energy and geometry pass. These are steady sailing cases, not eight complete voyages.
+The [equipment and energy assessment](energy.md) explains the hardware, demand, recovery independence and remaining uncertainties. NR-01 and IC-01 share 3.917 kg of fixed equipment; IC-01 adds 4.990 kg of recovery hardware and storage. The substantial difference follows from independent sensing and steering, rather than just a small motor.
 
-The model predicts a westerly passage of about **39 hours**, with about **102 Wh** beyond the main pack's allocated voyage demand and reserve. A feasible result can be retained even if a later attempt to maximize speed reaches its iteration limit. I therefore use this as a working design, without claiming its speed or size is optimal.
+## No-solar and solar configurations
 
-| Quantity | IC-01 nominal result |
+IC-01 and NR-01 carry no PV. IC-03 retains IC-01's current battery/equipment and adds 0.20 m² PV plus support, reaching **26.21 kg**. Its harvest credit remains scenario-specific. IC-02 retains its separate geometry-comparison configuration. The native mass cases use current values with fingerprinted shape metrics; changing geometry requires regenerated metrics.
+
+Neither fixed-equipment budget closure nor energy headroom establishes physical installation fit. The common equipment CG placeholder, unselected sailing drives/rig and unverified propulsor placement remain limits. Earlier resistance-domain, righting and passage results must be reassessed for these masses before a current sailing claim.
+
+## Configuration-specific sailing evidence
+
+The retained [PV-equipped IC-01 replay](../evidence/runs/2026-11-29-avoidance-budget/battery1450.json) finds balanced, feasible operating solutions for eight cases: two wind speeds, 5 and 8 m/s; sailing toward or away from the wind; and wind arriving from either side of the boat. Its challenge-profile energy, installation-volume, structural and sampled static-righting screens pass under the existing numerical tolerance. The separate strict appendage objective still reports the retained keel aspect-ratio boundary at approximately −2.2 × 10⁻¹²; this is not complete requirement satisfaction. These are steady sailing cases, not eight complete voyages.
+
+The solved controls give a conditional westerly passage of **35.4 hours**, with **111 Wh** beyond allocated demand and reserve. This local solution uses different controls from the historical replay; the apparent speed improvement must not be attributed to adding battery mass. A [held-exposure comparison](../evidence/runs/2026-11-29-avoidance-budget/upright.json) uses the prior 38.9-hour passage and the revised maximum average load. It still leaves **34.6 Wh**, so the storage allocation does not depend on credit for the shorter solved passage in that record.
+
+| Quantity | Retained 0.05 m² PV-equipped IC-01 result |
 | --- | --- |
 | Overall swept length / hull beam | 1.2 m / 0.42 m |
-| Total modeled mass | 20.1 kg |
+| Total modeled mass | 21.13 kg |
 | Wing area | 0.4 m² |
-| Main / independent recovery battery | 1,300 Wh / 60 Wh nameplate |
-| Maximum sampled average / peak sailing bus load | 12.9 W / 15.6 W |
-| Conditional westerly passage / energy exposure allowance | 38.9 h / 54.6 h |
-| Main-pack departure / required energy | 936 Wh / 834 Wh |
-| Main-pack headroom after allocated reserve | 102 Wh |
+| Main / independent recovery battery | 1,450 Wh / 60 Wh nameplate |
+| Maximum sampled average / peak sailing bus load | 15.81 W / 18.04 W |
+| Conditional westerly passage / energy exposure allowance | 35.4 h / 50.3 h |
+| Main-pack departure / required energy | 1,044 Wh / 932.9 Wh |
+| Main-pack headroom after allocated reserve | 111.1 Wh; 34.6 Wh at the prior exposure |
+
+The hull remains **1.2 m long and 0.42 m wide**, with the same depth, deck height,
+0.4 m² sail and appendages. Relative to the preserved IC-01 design, the larger
+pack adds **1.07 kg** and **0.75 litres**. Upright, prescribed-zero-heel hydrostatics
+place the waterline **3.2 mm higher**, with pitch changing by about 0.02 degrees.
+Battery installation volume is 7.25 litres; the volume screen retains about
+3.12 litres after the modeled battery and equipment allocations. This is not a
+pack layout, sealing or access demonstration.
+
+A 1,500 Wh comparison had positive energy headroom but exceeded the resistance
+model's supported displacement-to-waterline-length ratio. It is retained as a
+[failed domain trial](../evidence/runs/2026-11-29-avoidance-budget/battery1500-domain-failure.json),
+not accepted by relaxing the limit. The 1,450 Wh choice is a feasible local
+allocation under the stated assumptions, not a minimum-battery or minimum-hull
+optimum. The record uses its own camera-interface and equipment assumptions. It does not establish feasibility of the selected installation in the table above.
 
 The energy allowance includes the existing 25% passage multiplier and six-hour delay, with no harvest credit. The 15 kg handling limit applies to individual modeled assemblies, not total vessel mass; those assembly screens pass. Structural, installation-volume and sampled static righting screens also pass under their provisional material and geometry assumptions. Resistance-domain checks are necessary bounds, not experimental validation of every hull within them. Neither these screens nor the larger energy margin establish real sensing, dynamic capsize recovery or full-course safety.
 
@@ -72,7 +97,7 @@ The archived search has not yet produced a useful spread of feasible alternative
 
 The bounded local study examines 1.2, 1.0 and 0.8 m overall-length caps. It retains feasible accepted iterates even if a later solver step fails. An unresolved search is not proof that a smaller boat is impossible. These are local monohull alternatives; they do not establish a global optimum or compare every hull architecture.
 
-There is no minimum sailing-speed floor, 72-hour challenge deadline or daily energy-neutrality requirement. Stored energy is sized for a finite passage and protected recovery. The passage multiplier and delay allowance remain provisional design allocations in [the concept policy](../models/blue-dog.sysml).
+There is no minimum sailing-speed floor, 72-hour challenge deadline or daily energy-neutrality requirement. Stored energy is sized for a finite passage and protected recovery. The passage multiplier and delay allowance remain provisional design allocations in [the concept policy](../models/analyses/sizing.sysml).
 
 In the archived search configuration, both coarse-feasible outputs remained effectively the same 1.2 m seed: their masses differ by less than 0.1 g and their conditional passage times by about 2.4 minutes. This bounded run has not yet produced a useful spread of design choices. The 1.0 and 0.8 m searches remain unresolved; infeasible terminal points are listed for diagnosis, not offered as alternatives.
 
@@ -100,12 +125,12 @@ This replay applies to the retained seed, not automatically to every frontier al
 
 ## What needs to improve before selecting a boat
 
-The useful next work is to replace IC-01's sensing and recovery allocations with credible installed equipment, test sensitivity to construction and foil assumptions, and compare eligible alternatives on the same chronological mission scenarios. Physical measurements of laminate stiffness, joints, actuator loads and wing behavior are still needed to establish model credibility.
+The useful next work is to place and qualify the selected equipment, measure complete-system demand, test sensitivity to construction and foil assumptions, and compare the candidates on the same chronological mission scenarios. Physical measurements of laminate stiffness, joints, actuator loads and wing behavior are still needed to establish model credibility.
 
-Cost and construction effort need a bill of materials and process estimates. Recovery needs assessed shore approaches and casualty capabilities. Until those inputs exist, a mass-versus-time plot represents only part of the design decision.
+Cost and construction effort need a bill of materials and process estimates. Recovery needs assessed onboard approaches and casualty capabilities for IC-01, and demonstrated kayak access, locating and retrieval for NR-01. Until those inputs exist, a mass-versus-time plot represents only part of the design decision.
 
 The [current assessment](current-assessment.md) connects these findings to the requirements and remaining evidence. A solver pass does not qualify a vessel for an unattended trial.
 
-[Archived run and source provenance](../evidence/runs/2026-10-13-srr-frontier/manifest.json) · [Generated model evidence](../models/blue-dog.sysml)
+[Archived run and source provenance](../evidence/runs/2026-10-13-srr-frontier/manifest.json) · [Generated model evidence](../models/evidence/srrfrontier.sysml)
 
 **Next:** [Coupled sizing method](sizing.md) · [Series guide](index.md)

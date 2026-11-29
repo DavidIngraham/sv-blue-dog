@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="1" skipped="0" tests="2" time="6.247" timestamp="2026-11-29T08:38:07.077394-08:00" hostname="dmi-thinkpad"><testcase classname="tests.model.test_consistency" name="test_native_model_consistency[configuration_audit]" time="5.048" /><testcase classname="tests.model.test_consistency" name="test_native_use_inventory_covers_definitions_and_configured_usages" time="1.030"><failure message="AssertionError: assert not ['A05 Missing use or limitation: BlueDogAnalysisPerceptionArchitecture::ArchitectureScreen', 'A05 Missing use or limit...ionArchitecture::Timing', 'A05 Missing use or limitation: BlueDogAnalysisPerceptionArchitecture::OpticsAndMotion', ...]">def test_native_use_inventory_covers_definitions_and_configured_usages():
+        """Require the model-owned analysis-use checks to produce no findings."""
+        r = native_credibility_audit()
+&gt;       assert not r["errors"]
+E       AssertionError: assert not ['A05 Missing use or limitation: BlueDogAnalysisPerceptionArchitecture::ArchitectureScreen', 'A05 Missing use or limit...ionArchitecture::Timing', 'A05 Missing use or limitation: BlueDogAnalysisPerceptionArchitecture::OpticsAndMotion', ...]
+
+tests\model\test_consistency.py:18: AssertionError</failure></testcase></testsuite></testsuites>

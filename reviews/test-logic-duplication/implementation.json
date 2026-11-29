@@ -1,0 +1,783 @@
+{
+  "baseline": "fed3dfe934e40aabf6e0f75f087990619a686a0b",
+  "date": "2026-11-27",
+  "status": "migration complete; full publication blocked by baseline provenance conflict",
+  "environment": {
+    "workspace": "C:\\Users\\davin\\OneDrive\\Documentos\\Personal Projects\\SV Bluedog",
+    "validationCopy": "/home/david/bluedog-validation-native",
+    "lockedEnvironment": true,
+    "release": "v0.13.0",
+    "runtimeRevision": "df402e904b2d227aef4718b908adcf3630241706",
+    "serviceSha256": "d04c1882ec3abf6665a9e438494ebe1b3c890ab86e208ad1b67bfb605ae303d9",
+    "sourceArchiveSha256": "ae83a234a2faf00b24254af2926685d915012b7d827cbb75d89b95c8dbf81fbf",
+    "desktopMCP": "develop-62b904178: mismatch; not used for model validation"
+  },
+  "preparation": "Completed after final model/runtime changes in the locked Linux validation environment",
+  "runs": [
+    {
+      "path": "build/analysis/test-logic-duplication/receipts/native-adapter-tests/20261127-131110-7xkte4a4/summary.json",
+      "suite": "model",
+      "status": "failed",
+      "budgetSeconds": 1800,
+      "selectedTests": 66,
+      "modules": [
+        {
+          "module": "tests/test_upstream_client.py",
+          "status": "passed",
+          "exitCode": 0,
+          "seconds": 16.573,
+          "tests": 4,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0
+        },
+        {
+          "module": "tests/test_decision_management.py",
+          "status": "failed",
+          "exitCode": 1,
+          "seconds": 32.689,
+          "tests": 14,
+          "failures": 3,
+          "errors": 0,
+          "skipped": 0
+        },
+        {
+          "module": "tests/test_named_configuration.py",
+          "status": "passed",
+          "exitCode": 0,
+          "seconds": 19.838,
+          "tests": 7,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0
+        },
+        {
+          "module": "tests/test_mission_logic.py",
+          "status": "passed",
+          "exitCode": 0,
+          "seconds": 4.429,
+          "tests": 30,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0
+        },
+        {
+          "module": "tests/test_weather.py",
+          "status": "passed",
+          "exitCode": 0,
+          "seconds": 42.801,
+          "tests": 5,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0
+        },
+        {
+          "module": "tests/test_appendage_credibility.py",
+          "status": "passed",
+          "exitCode": 0,
+          "seconds": 1.871,
+          "tests": 2,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0
+        },
+        {
+          "module": "tests/test_srr_basis.py",
+          "status": "passed",
+          "exitCode": 0,
+          "seconds": 1.719,
+          "tests": 2,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0
+        },
+        {
+          "module": "tests/test_passage_exposure.py",
+          "status": "passed",
+          "exitCode": 0,
+          "seconds": 3.977,
+          "tests": 2,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0
+        }
+      ],
+      "publicationBuilds": 0,
+      "selectionComplete": true,
+      "seconds": 125.139,
+      "selectedModules": 8
+    },
+    {
+      "path": "build/analysis/test-logic-duplication/receipts/native-final-focused/20261127-132531-r2qozjwo/summary.json",
+      "suite": "focused",
+      "status": "passed",
+      "budgetSeconds": 1800,
+      "selectedTests": 36,
+      "modules": [
+        {
+          "module": "tests/test_upstream_client.py",
+          "status": "passed",
+          "exitCode": 0,
+          "seconds": 21.193,
+          "tests": 17,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0
+        },
+        {
+          "module": "tests/test_course.py",
+          "status": "passed",
+          "exitCode": 0,
+          "seconds": 7.042,
+          "tests": 5,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0
+        },
+        {
+          "module": "tests/test_recorded_evidence.py",
+          "status": "passed",
+          "exitCode": 0,
+          "seconds": 2.273,
+          "tests": 5,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0
+        },
+        {
+          "module": "tests/test_hydrostatics.py",
+          "status": "passed",
+          "exitCode": 0,
+          "seconds": 18.779,
+          "tests": 8,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0
+        },
+        {
+          "module": "tests/test_requirements.py",
+          "status": "passed",
+          "exitCode": 0,
+          "seconds": 3.426,
+          "tests": 1,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0
+        }
+      ],
+      "publicationBuilds": 0,
+      "selectionComplete": true,
+      "seconds": 53.59,
+      "selectedModules": 5
+    },
+    {
+      "path": "build/analysis/test-logic-duplication/receipts/native-integrated-tests/20261127-131717-rh_ig4qn/summary.json",
+      "suite": "model",
+      "status": "passed",
+      "budgetSeconds": 1800,
+      "selectedTests": 164,
+      "modules": [
+        {
+          "module": "tests/test_energy.py",
+          "status": "passed",
+          "exitCode": 0,
+          "seconds": 48.337,
+          "tests": 16,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0
+        },
+        {
+          "module": "tests/test_reliability.py",
+          "status": "passed",
+          "exitCode": 0,
+          "seconds": 58.132,
+          "tests": 20,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0
+        },
+        {
+          "module": "tests/test_sailing_performance.py",
+          "status": "passed",
+          "exitCode": 0,
+          "seconds": 79.273,
+          "tests": 28,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0
+        },
+        {
+          "module": "tests/test_recovery_trade.py",
+          "status": "passed",
+          "exitCode": 0,
+          "seconds": 19.235,
+          "tests": 7,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0
+        },
+        {
+          "module": "tests/test_sail_trade.py",
+          "status": "passed",
+          "exitCode": 0,
+          "seconds": 22.212,
+          "tests": 6,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0
+        },
+        {
+          "module": "tests/test_requirements.py",
+          "status": "passed",
+          "exitCode": 0,
+          "seconds": 36.852,
+          "tests": 20,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0
+        },
+        {
+          "module": "tests/test_relationship_semantics.py",
+          "status": "passed",
+          "exitCode": 0,
+          "seconds": 8.146,
+          "tests": 4,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0
+        },
+        {
+          "module": "tests/test_wind_sensing.py",
+          "status": "passed",
+          "exitCode": 0,
+          "seconds": 1.67,
+          "tests": 5,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0
+        },
+        {
+          "module": "tests/test_behavior_contracts.py",
+          "status": "passed",
+          "exitCode": 0,
+          "seconds": 3.182,
+          "tests": 36,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0
+        },
+        {
+          "module": "tests/test_structural_acceptance.py",
+          "status": "passed",
+          "exitCode": 0,
+          "seconds": 8.093,
+          "tests": 16,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0
+        },
+        {
+          "module": "tests/test_oosem_audit.py",
+          "status": "passed",
+          "exitCode": 0,
+          "seconds": 12.712,
+          "tests": 6,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0
+        }
+      ],
+      "publicationBuilds": 0,
+      "selectionComplete": true,
+      "seconds": 298.332,
+      "selectedModules": 11
+    },
+    {
+      "path": "build/analysis/test-logic-duplication/receipts/native-policy-record-tests/20261127-130649-9mdra_cy/summary.json",
+      "suite": "model",
+      "status": "failed",
+      "budgetSeconds": 1800,
+      "selectedTests": 58,
+      "modules": [
+        {
+          "module": "tests/test_configuration_budgets.py",
+          "status": "passed",
+          "exitCode": 0,
+          "seconds": 133.29,
+          "tests": 29,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0
+        },
+        {
+          "module": "tests/test_current_sizing.py",
+          "status": "passed",
+          "exitCode": 0,
+          "seconds": 23.413,
+          "tests": 13,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0
+        },
+        {
+          "module": "tests/test_upstream_client.py",
+          "status": "failed",
+          "exitCode": 1,
+          "seconds": 20.793,
+          "tests": 16,
+          "failures": 4,
+          "errors": 0,
+          "skipped": 0
+        }
+      ],
+      "publicationBuilds": 0,
+      "selectionComplete": true,
+      "seconds": 178.117,
+      "selectedModules": 3
+    },
+    {
+      "path": "build/analysis/test-logic-duplication/receipts/native-publication-tests/20261127-132716-h1sd5nts/summary.json",
+      "suite": "publication",
+      "status": "failed",
+      "budgetSeconds": 1800.0,
+      "selectedTests": 21,
+      "modules": [
+        {
+          "module": "tests/test_analysis_credibility.py",
+          "status": "failed",
+          "exitCode": 1,
+          "seconds": 48.587,
+          "tests": 1,
+          "failures": 0,
+          "errors": 1,
+          "skipped": 0
+        },
+        {
+          "module": "tests/test_architecture_quality.py",
+          "status": "failed",
+          "exitCode": 1,
+          "seconds": 0.617,
+          "tests": 1,
+          "failures": 0,
+          "errors": 1,
+          "skipped": 0
+        },
+        {
+          "module": "tests/test_candidate_energy_budget.py",
+          "status": "failed",
+          "exitCode": 1,
+          "seconds": 0.516,
+          "tests": 1,
+          "failures": 0,
+          "errors": 1,
+          "skipped": 0
+        },
+        {
+          "module": "tests/test_configuration_budgets.py",
+          "status": "failed",
+          "exitCode": 1,
+          "seconds": 0.516,
+          "tests": 1,
+          "failures": 0,
+          "errors": 1,
+          "skipped": 0
+        },
+        {
+          "module": "tests/test_decision_management.py",
+          "status": "failed",
+          "exitCode": 1,
+          "seconds": 0.516,
+          "tests": 1,
+          "failures": 0,
+          "errors": 1,
+          "skipped": 0
+        },
+        {
+          "module": "tests/test_documentation.py",
+          "status": "failed",
+          "exitCode": 1,
+          "seconds": 0.516,
+          "tests": 1,
+          "failures": 0,
+          "errors": 1,
+          "skipped": 0
+        },
+        {
+          "module": "tests/test_perception.py",
+          "status": "failed",
+          "exitCode": 1,
+          "seconds": 0.717,
+          "tests": 1,
+          "failures": 0,
+          "errors": 1,
+          "skipped": 0
+        },
+        {
+          "module": "tests/test_relationship_semantics.py",
+          "status": "failed",
+          "exitCode": 1,
+          "seconds": 0.516,
+          "tests": 9,
+          "failures": 0,
+          "errors": 9,
+          "skipped": 0
+        },
+        {
+          "module": "tests/test_requirements.py",
+          "status": "failed",
+          "exitCode": 1,
+          "seconds": 1.017,
+          "tests": 1,
+          "failures": 0,
+          "errors": 1,
+          "skipped": 0
+        },
+        {
+          "module": "tests/test_safety_reliability.py",
+          "status": "failed",
+          "exitCode": 1,
+          "seconds": 0.516,
+          "tests": 1,
+          "failures": 0,
+          "errors": 1,
+          "skipped": 0
+        },
+        {
+          "module": "tests/test_verification_evidence.py",
+          "status": "failed",
+          "exitCode": 1,
+          "seconds": 0.668,
+          "tests": 1,
+          "failures": 0,
+          "errors": 1,
+          "skipped": 0
+        },
+        {
+          "module": "tests/test_wind_sensing.py",
+          "status": "failed",
+          "exitCode": 1,
+          "seconds": 0.516,
+          "tests": 2,
+          "failures": 0,
+          "errors": 2,
+          "skipped": 0
+        }
+      ],
+      "publicationBuilds": 1,
+      "selectionComplete": false,
+      "seconds": 59.49,
+      "selectedModules": 12,
+      "publication": {
+        "status": "failed",
+        "inputs": "2db86f56c4f33bc6349ac775004d3ef96f5246f4dcd5f1066517071b9f4f26e9",
+        "builds": 1,
+        "seconds": 47.968
+      },
+      "error": "Publication build failed earlier in this run; see site-build.log"
+    },
+    {
+      "path": "build/analysis/test-logic-duplication/receipts/native-trade-final/20261127-131433-86lm6qe3/summary.json",
+      "suite": "focused",
+      "status": "passed",
+      "budgetSeconds": 1800,
+      "selectedTests": 2,
+      "modules": [
+        {
+          "module": "tests/test_decision_management.py",
+          "status": "passed",
+          "exitCode": 0,
+          "seconds": 0.667,
+          "tests": 2,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0
+        }
+      ],
+      "publicationBuilds": 0,
+      "selectionComplete": true,
+      "seconds": 0.934,
+      "selectedModules": 1
+    },
+    {
+      "path": "build/analysis/test-logic-duplication/receipts/native-trade-followup/20261127-131337-nxltdeuf/summary.json",
+      "suite": "focused",
+      "status": "failed",
+      "budgetSeconds": 1800,
+      "selectedTests": 3,
+      "modules": [
+        {
+          "module": "tests/test_decision_management.py",
+          "status": "failed",
+          "exitCode": 1,
+          "seconds": 0.617,
+          "tests": 2,
+          "failures": 1,
+          "errors": 0,
+          "skipped": 0
+        }
+      ],
+      "publicationBuilds": 0,
+      "selectionComplete": false,
+      "seconds": 0.884,
+      "selectedModules": 1
+    }
+  ],
+  "scopedPublication": {
+    "name": "pytest",
+    "errors": "0",
+    "failures": "0",
+    "skipped": "0",
+    "tests": "14",
+    "time": "48.145",
+    "timestamp": "2026-11-27T13:33:36.407692-08:00",
+    "hostname": "dmi-thinkpad"
+  },
+  "corrections": {
+    "cliParity": "Four CLI calls needed explicit instantiation; all corrected cases passed in final 17-test upstream-client selection",
+    "trade": "Three failures corrected: native editor cannot target anonymous pool property; missing metric has UNSET partial result and AnalysisRunError. Tie passed in followup, missing and subset passed in final followup."
+  },
+  "behaviorPilot": {
+    "bounds": {
+      "depth": 8,
+      "states": 32,
+      "timeout": 5
+    },
+    "adoption": "Retain execution and persistence tests: the bounded property is evaluated before motorEnable exists; no bounded safety proof is claimed.",
+    "driverSha256": "65d6f9534510b70c86866f4641a1745713f914c208939a87c954f3cfa5ae5900",
+    "sourceHashes": {
+      "/home/david/bluedog-validation-native/models/blue-dog.sysml": "b4f155c966052ba96f20ce368806678ca12c6a94311702f987bf09aab8c23733",
+      "/home/david/bluedog-validation-native/models/gorge-challenge.sysml": "abd0ad9d39cb5b334170c7239862d1e770b521831e56b9f4fa3453c584c54fe9",
+      "/home/david/bluedog-validation-native/models/libraries/analysis.sysml": "98065dc7f0298faffb538558fc960f030787a611632b0650b3706d1e748a37ff",
+      "/home/david/bluedog-validation-native/models/libraries/decision-records.sysml": "93102a19a7e9c69cd35544bf7f4815657164803fd1bbe9af6d6689ad613f52f3",
+      "/home/david/bluedog-validation-native/models/libraries/energy/budget.sysml": "6b2f8c827db736130e1f343652d7d45695a4c4b18d5b4e7ac07f3d7a444ca365",
+      "/home/david/bluedog-validation-native/models/libraries/marine/design.sysml": "e39ba68e330e539167b298338b5bb20a98c3edb049d9a405a06df307640ef057",
+      "/home/david/bluedog-validation-native/models/libraries/navigation/inland-obligations.sysml": "8954be8c0904583cb977609428ed23734c59cd05aacf57ee82a8669c8e39da16",
+      "/home/david/bluedog-validation-native/models/libraries/navigation/inland-pair.sysml": "e0bb4518cbc1063a31ae63b5f8d3dbca4c06eb864c7a745199c45e47231de326",
+      "/home/david/bluedog-validation-native/libraries/failure-analysis/FailureAnalysis.sysml": "0de74977bb67b9493f900ce8a3e37235c46490425351052d4d3ef6dfe55dc6bb",
+      "/home/david/bluedog-validation-native/libraries/failure-analysis/FailureViews.sysml": "bf8d5272af74571782402cb33045efdc88ccbdc31b65d94c9001bc75d2820308",
+      "/home/david/bluedog-validation-native/libraries/failure-analysis/ReviewRows.sysml": "0486366512ebd6c0e2395c876c7e36e4a235d7336ffbed8c9fcb46abf1809740",
+      "/home/david/bluedog-validation-native/tests/fixtures/shared-acceptance.sysml": "95e74769579c163ed0adb15fe0a84957edc91ed9d340510057ae177ded37a4e4",
+      "native-behavior-pilot.sysml": "445170aa0830183425a400c4ce69021519600390d9513aa6c92df513f0bb56ab"
+    },
+    "outcomes": {
+      "production": {
+        "boundedVerdict": "fails",
+        "search": {
+          "states": 1,
+          "moves": 0,
+          "max_depth": 0,
+          "bounds_hit": [],
+          "horizon": 0.0,
+          "horizon_set": false,
+          "mass_bounded": false,
+          "notes": [],
+          "scope": [],
+          "status": "violation (1 states, 0 moves, depth 0)",
+          "coverage": {
+            "states": [],
+            "transitions": []
+          }
+        },
+        "motorEnable": false,
+        "requirement": {
+          "bounds": [
+            {
+              "name": "steps",
+              "limit": 10000000,
+              "reached": false
+            },
+            {
+              "name": "elements",
+              "limit": 1000000,
+              "reached": false
+            }
+          ],
+          "condition": "",
+          "diagnostics": [],
+          "element_id": "SharedAcceptanceTests::MotorQualificationInvariant",
+          "engine": "run",
+          "error": "",
+          "evaluated": true,
+          "holds": true,
+          "instances": [],
+          "kind": "requirement",
+          "question": "evaluate",
+          "standing": {
+            "engine": "run",
+            "strength": "observed",
+            "bounds": [
+              {
+                "name": "steps",
+                "limit": 10000000,
+                "reached": false
+              },
+              {
+                "name": "elements",
+                "limit": 1000000,
+                "reached": false
+              }
+            ]
+          },
+          "status": "holds",
+          "strength": "observed",
+          "verifications": []
+        }
+      },
+      "missing_qualification_guard": {
+        "boundedVerdict": "fails",
+        "search": {
+          "states": 1,
+          "moves": 0,
+          "max_depth": 0,
+          "bounds_hit": [],
+          "horizon": 0.0,
+          "horizon_set": false,
+          "mass_bounded": false,
+          "notes": [],
+          "scope": [],
+          "status": "violation (1 states, 0 moves, depth 0)",
+          "coverage": {
+            "states": [],
+            "transitions": []
+          }
+        },
+        "motorEnable": true,
+        "requirement": {
+          "bounds": [
+            {
+              "name": "steps",
+              "limit": 10000000,
+              "reached": false
+            },
+            {
+              "name": "elements",
+              "limit": 1000000,
+              "reached": false
+            }
+          ],
+          "condition": "not motorEnabled or qualificationStateKnown and not qualifying",
+          "diagnostics": [],
+          "element_id": "SharedAcceptanceTests::MotorQualificationInvariant",
+          "engine": "run",
+          "error": "",
+          "evaluated": true,
+          "holds": false,
+          "instances": [],
+          "kind": "requirement",
+          "question": "evaluate",
+          "standing": {
+            "engine": "run",
+            "strength": "witnessed",
+            "bounds": [
+              {
+                "name": "steps",
+                "limit": 10000000,
+                "reached": false
+              },
+              {
+                "name": "elements",
+                "limit": 1000000,
+                "reached": false
+              }
+            ]
+          },
+          "status": "violated",
+          "strength": "witnessed",
+          "verifications": []
+        }
+      }
+    }
+  },
+  "publicationLimitation": {
+    "error": "Archived geometry source changed: tools/boat_analysis/geometry/laminate.py",
+    "baselineAndCurrentSha256": "d5ae891950109dd5c0ec8f0d772a3f7b854c9e4efc120f1eb55a9c0ada0930c2",
+    "archiveExpectedSha256": "994a8fe663fdc9911292b987f1f69d29080ff257cf972e72065a2d4524c5527c",
+    "archive": "evidence/runs/2026-10-12-finite-passage/sizing-continuation.json",
+    "scopedExclusions": [
+      "Global historical study assets",
+      "Redirects"
+    ]
+  },
+  "loc": {
+    "sourceAndTests": {
+      "before": 18455,
+      "after": 18626,
+      "formattedBaseline": 19874,
+      "netRemoved": -171,
+      "normalizedNetRemoved": 1248
+    },
+    "documentation": {
+      "before": 469,
+      "after": 480,
+      "formattedBaseline": 469,
+      "netRemoved": -11,
+      "normalizedNetRemoved": -11
+    },
+    "python": {
+      "before": 3404,
+      "after": 4858,
+      "formattedBaseline": 4823,
+      "netRemoved": -1454,
+      "normalizedNetRemoved": -35
+    },
+    "sysml": {
+      "before": 13730,
+      "after": 13768,
+      "formattedBaseline": 13730,
+      "netRemoved": -38,
+      "normalizedNetRemoved": -38
+    },
+    "json": {
+      "before": 1321,
+      "after": 0,
+      "formattedBaseline": 1321,
+      "netRemoved": 1321,
+      "normalizedNetRemoved": 1321
+    }
+  },
+  "sourceHashes": {
+    "docs/current-assessment.md": "5815240d660045f8da3923ffc31ebcf1c3438799a27f0959da2b12fddd959487",
+    "docs/energy.md": "71b8f2a078cf4f474fca004df558cba989dfd4f11e4ce23d718036c5cc3d8089",
+    "models/blue-dog.sysml": "b4f155c966052ba96f20ce368806678ca12c6a94311702f987bf09aab8c23733",
+    "tests/atomic_requirements.json": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "tests/conftest.py": "e164ec73bc1652749dec46eb38c14c512dcc515b3d47314e453710ebcb97289b",
+    "tests/native_cases.py": "aa6fc631108a86f04b579521df82e3a51b69a28feef3dd6403f051ee9aa37618",
+    "tests/test_appendage_credibility.py": "be3d1816867f5aaccf03be4276371fae39c51d1e2e68fc7db34f3ec4b685238e",
+    "tests/test_configuration_budgets.py": "a6f2d25626f47001cc1da4b5fa58801dbb3c83886f7a0815bb710df79c52c83d",
+    "tests/test_course.py": "e629d8707aa5bbe8e4ba473ec1865076812b9a512d4bce3740acf910bba65c2d",
+    "tests/test_current_sizing.py": "6d715469add4599263a61774c02517a38c0881c7862e7bb57f0f166c3e7370d5",
+    "tests/test_decision_management.py": "449e10f3f654568d2a8c67f4a024dc24e1a8f1faf18f7fdfba77e9fa420df03c",
+    "tests/test_energy.py": "7e44222f1a9de02af6a28b8047afb31222ddf85d48739918d3ac44faec08d342",
+    "tests/test_executable_requirements.py": "b18a79c8d090d9f1e16b6891a5fef5d02c13a1bfef0449cf0bd9305d8bee8fa9",
+    "tests/test_hydrostatics.py": "a00a424ead9078f3debe555fe37611ab778576e612ff3443cc873cc7ccf86885",
+    "tests/test_mission_logic.py": "062dbc538320489eb4a1bbc6c9b3888e7c5b18862446eaa4b11d222560d280c4",
+    "tests/test_named_configuration.py": "e189b0b609332740bbd531119dad15d96700128a695f166fe484637995e9c06a",
+    "tests/test_passage_exposure.py": "e7d5b1ce17b643b275d37c6f6c1f7a977e91478c055c2a969c740393943ed3d5",
+    "tests/test_recorded_evidence.py": "dc66ddf58d370edf942d4e94c6e662501107d070916f8f88764b05fa4b269ab4",
+    "tests/test_recovery_trade.py": "c33ac0d7406d1d62b128271aeacd50a92001ac2f881997caef15d876c51a7695",
+    "tests/test_relationship_semantics.py": "47f70d329b9e684664b4a3471339ebf882ffe27acaee992692ef5bc47b200ce8",
+    "tests/test_reliability.py": "3a74137748716c939109d684cea5faa65c56bac9ab1a34233a33419558464a8e",
+    "tests/test_requirements.py": "a8cefb7972c1b4b22e89cfef3ed802fc412fea464221ccb9805269af6a1ce28f",
+    "tests/test_sail_trade.py": "4f9c4a71bd88d67c97cdc15eaa7279865f27c1c056d86da8b7f5b8e4d47551c6",
+    "tests/test_sailing_performance.py": "85b4ce6d16bea5ee0e839b4ae8f8932b5451bda52b2acc873e60590719e87926",
+    "tests/test_srr_basis.py": "60ab5c3d9b62c1443f28c15931bc15f7df131c767d75b75b5d20adc6fa5783e5",
+    "tests/test_upstream_client.py": "304cadd10dee5614386ec26f3803c8036f03b1df099fe258c9b0f2535aea24ee",
+    "tests/test_weather.py": "7d6bf57f18faa4c1c834e44d3832ad0651ea2a90062d50b14c3c18307d626cf8",
+    "tests/test_wind_sensing.py": "b375b340dfdaa455a8f21e8655b9c8a7cee3b4d49131495fdf68fc5d6f6fb0ff",
+    "tools/boat_analysis/model/configuration_audit.py": "98b50261dd8b99f7ab55056539099bdac6e3686c5265e7dff973c3a0772efbc4",
+    "tools/boat_analysis/model/runtime.py": "13cfa0979e288792266b30b37acff1b91d6603944451afb53d89d542c379548a",
+    "tools/publishing/relationships.py": "b3be47d90b3525f951605d7d4458fda4b88eeae33c9500de1214e6235999be44",
+    "tools/publishing/views.py": "f98a3c8f3bbc6d0998075f348ebdae35285c9b6316ee42e735f224f65c3be56a"
+  },
+  "review": [
+    "No original named test function removed",
+    "Hydrostatic oracle and seven numerical tests retain baseline AST",
+    "Pinned Ruff formatting/checks passed; test lint excludes D103",
+    "git diff --check passed",
+    "Historical evidence and dependency pins unchanged"
+  ],
+  "fullAcceptance": "Not run",
+  "deployment": "Not performed",
+  "physicalAcceptance": "Not asserted"
+}

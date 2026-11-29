@@ -1,0 +1,154 @@
+[
+  {
+    "source": "models/vehicle/verification/regression/behavior-cases.sysml",
+    "kind": "fixture"
+  },
+  {
+    "source": "models/vehicle/verification/regression/challenge-baseline.sysml",
+    "kind": "model"
+  },
+  {
+    "source": "models/vehicle/verification/regression/command-state-cases.sysml",
+    "kind": "fixture"
+  },
+  {
+    "source": "models/vehicle/verification/regression/command-timing-cases.sysml",
+    "kind": "fixture"
+  },
+  {
+    "source": "models/vehicle/verification/regression/decision-records.sysml",
+    "kind": "model"
+  },
+  {
+    "source": "models/vehicle/verification/regression/drift-consequence-cases.sysml",
+    "kind": "tooling"
+  },
+  {
+    "source": "models/vehicle/verification/regression/energy-accounting-cases.sysml",
+    "kind": "fixture"
+  },
+  {
+    "source": "models/vehicle/verification/regression/environment-cases.sysml",
+    "kind": "tooling"
+  },
+  {
+    "source": "models/vehicle/verification/regression/integrated/mission.sysml",
+    "kind": "tooling"
+  },
+  {
+    "source": "models/vehicle/verification/regression/integrated/perception.sysml",
+    "kind": "tooling"
+  },
+  {
+    "source": "models/vehicle/verification/regression/integrated/recovery.sysml",
+    "kind": "tooling"
+  },
+  {
+    "source": "models/vehicle/verification/regression/management-cases.sysml",
+    "kind": "model"
+  },
+  {
+    "source": "models/vehicle/verification/regression/maneuver-domains.sysml",
+    "kind": "fixture"
+  },
+  {
+    "source": "models/vehicle/verification/regression/maneuver-geometry-cases.sysml",
+    "kind": "tooling"
+  },
+  {
+    "source": "models/vehicle/verification/regression/maneuver-mission-cases.sysml",
+    "kind": "tooling"
+  },
+  {
+    "source": "models/vehicle/verification/regression/maneuver-scheduling.sysml",
+    "kind": "fixture"
+  },
+  {
+    "source": "models/vehicle/verification/regression/maneuver-sequences.sysml",
+    "kind": "fixture"
+  },
+  {
+    "source": "models/vehicle/verification/regression/mass-bookkeeping-cases.sysml",
+    "kind": "fixture"
+  },
+  {
+    "source": "models/vehicle/verification/regression/measurement-cases.sysml",
+    "kind": "tooling"
+  },
+  {
+    "source": "models/vehicle/verification/regression/mission-energy-cases.sysml",
+    "kind": "tooling"
+  },
+  {
+    "source": "models/vehicle/verification/regression/mission-execution-cases.sysml",
+    "kind": "tooling"
+  },
+  {
+    "source": "models/vehicle/verification/regression/mission-fault-cases.sysml",
+    "kind": "tooling"
+  },
+  {
+    "source": "models/vehicle/verification/regression/mission-geometry-cases.sysml",
+    "kind": "tooling"
+  },
+  {
+    "source": "models/vehicle/verification/regression/mission-observation-sequences.sysml",
+    "kind": "tooling"
+  },
+  {
+    "source": "models/vehicle/verification/regression/navigation/integration-cases.sysml",
+    "kind": "tooling"
+  },
+  {
+    "source": "models/vehicle/verification/regression/navigation/mission-cases.sysml",
+    "kind": "tooling"
+  },
+  {
+    "source": "models/vehicle/verification/regression/navigation/observation-cases.sysml",
+    "kind": "tooling"
+  },
+  {
+    "source": "models/vehicle/verification/regression/perception-mission-cases.sysml",
+    "kind": "tooling"
+  },
+  {
+    "source": "models/vehicle/verification/regression/perception-observation-cases.sysml",
+    "kind": "tooling"
+  },
+  {
+    "source": "models/vehicle/verification/regression/recovery-execution-cases.sysml",
+    "kind": "tooling"
+  },
+  {
+    "source": "models/vehicle/verification/regression/recovery-integration-fixtures.sysml",
+    "kind": "fixture"
+  },
+  {
+    "source": "models/vehicle/verification/regression/relationship-cases.sysml",
+    "kind": "model"
+  },
+  {
+    "source": "models/vehicle/verification/regression/requirement-queries.sysml",
+    "kind": "model"
+  },
+  {
+    "source": "models/vehicle/verification/regression/structural-sensitivity-cases.sysml",
+    "kind": "fixture"
+  },
+  {
+    "source": "models/vehicle/verification/regression/surface-numerics-cases.sysml",
+    "kind": "tooling"
+  },
+  {
+    "source": "models/vehicle/verification/regression/surface-state-cases.sysml",
+    "kind": "fixture"
+  },
+  {
+    "source": "models/vehicle/verification/regression/traffic-geometry-cases.sysml",
+    "kind": "tooling"
+  },
+  {
+    "source": "models/vehicle/verification/regression/verification-plan-cases.sysml",
+    "kind": "model"
+  }
+]

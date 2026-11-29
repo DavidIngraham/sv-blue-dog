@@ -9,28 +9,36 @@ from tools.boat_analysis.evidence.records import digest
 
 def prepare():
     """Compare generated hull-resistance results with native calculations and save the receipt."""
-    from tools.boat_analysis.model.runtime import load_model, numerical_value
+    from tools.boat_analysis.model.runtime import (
+        load_model,
+        numerical_value,
+        analysis_values,
+    )
 
-    model = ROOT / "models/libraries/analysis.sysml"
-    h = [2, 0.6, 0.15, 0.071973, 0.85, 1.05, 1.1, 0.55, 0.727]
-    speeds = [fn * (9.80665 * 2) ** 0.5 for fn in [0.15, 0.4, 0.425, 0.6, 0.65]]
+    model = ROOT / "models/libraries/marine/resistance.sysml"
+    fixture_name = "BlueDogRegressionResistanceReferences::Inputs"
+    fixture = analysis_values(fixture_name)
+    h, speeds = fixture["hull"], fixture["speeds"]
+    native_model = load_model()
     rows = [
         numerical_value(
-            load_model()
-            .calc(
-                "Analysis::Marine::Resistance::Evaluate",
-                arguments=[h, v, 1000.0, 9.80665],
-            )
-            .value
+            native_model.calc(
+                "MarineResistanceCalculations::Evaluate",
+                arguments=[h, v, fixture["density"], fixture["gravity"]],
+            ).value
         )
         for v in speeds
     ]
     hashes = {
-        "models/libraries/analysis.sysml": digest(model),
+        "models/libraries/marine/resistance.sysml": digest(model),
         "tools/boat_analysis/model/resistance.py": digest(
             ROOT / "tools/boat_analysis/model/resistance.py"
         ),
     }
+    fixture_path = (
+        ROOT / "models/vehicle/verification/regression/resistance-reference-cases.sysml"
+    )
+    hashes[fixture_path.relative_to(ROOT).as_posix()] = digest(fixture_path)
     from tools.boat_analysis.generated import HullResistanceResult
 
     names = tuple(HullResistanceResult.__dataclass_fields__)
@@ -38,8 +46,9 @@ def prepare():
         "sourceHashes": hashes,
         "scope": "Synthetic arithmetic fixtures, not measured resistance validation. Fn 0.65 deliberately exceeds the implementation coverage limit. The same native calculation is used by the coupled operating model.",
         "hull": h,
-        "density": 1000,
-        "gravity": 9.80665,
+        "fixture": fixture_name,
+        "density": fixture["density"],
+        "gravity": fixture["gravity"],
         "cases": [
             {"speed_m_s": v, "outputs": dict(zip(names, r))}
             for v, r in zip(speeds, rows)

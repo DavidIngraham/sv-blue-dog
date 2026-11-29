@@ -3,13 +3,18 @@
 import json
 import numpy as np
 from tools.boat_analysis.aerodynamics.vsp.polar_grid import run_case
-from tools.boat_analysis.model.runtime import ROOT, analysis_values
+from tools.boat_analysis.model.runtime import (
+    ROOT,
+    analysis_values,
+    load_model,
+    scalar_calculation,
+)
 from tools.boat_analysis.evidence.records import source_hashes, output_path
 
 
 def run():
     """Compare wake and mesh refinements and write numerical convergence diagnostics."""
-    c = analysis_values("BlueDog::Analyses::AerodynamicPolicy::convergenceInputs")
+    c = analysis_values("BlueDogAnalysisAerodynamicPolicy::convergenceInputs")
     hashes = source_hashes(
         [
             "tools/boat_analysis/aerodynamics/vsp/convergence.py",
@@ -62,8 +67,10 @@ def run():
                     "beta_deg": beta,
                     "comparison": label,
                     "maxAbsoluteDifference": dict(zip(keys, difference)),
-                    "passesScreen": bool(
-                        np.all(np.array(difference) <= c["absoluteTolerance"])
+                    "passesScreen": scalar_calculation(
+                        load_model(),
+                        "BlueDogAnalysisSizing::NumericalScreens::ConvergenceScreen",
+                        arguments=[difference, c["absoluteTolerance"]],
                     ),
                 }
             )

@@ -142,6 +142,39 @@ def test_meson_diagnostic_includes_compiler_error(tmp_path):
     assert not list((tmp_path/'.native').glob('*/receipt.json'))
 
 
+def test_native_string_copy_boundary(tmp_path):
+    """Compiled string allocation preserves bounds, termination and independent storage.
+
+    On Windows this exercises the CRT compatibility shim; on POSIX the same
+    contract is supplied by libc. No engineering scenario or verdict is modeled.
+    """
+    source = tmp_path / "string_copy.c"
+    source.write_text(
+        """#include <stdint.h>
+#include <math.h>
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+typedef double sysml_real;
+const char *sysml_error(void) { return "allocation failed"; }
+int sysml_run(sysml_real maximum, sysml_real *result) {
+    char original[] = "abc";
+    char *copy = strndup(original, (size_t)maximum);
+    if (!copy) return 1;
+    original[0] = 'x';
+    *result = strlen(copy);
+    if (*result && copy[0] != 'a') *result = -1;
+    free(copy);
+    return 0;
+}
+""",
+        encoding="utf-8",
+    )
+    kernel = NativeKernel(KernelSpec(source, ("maximum",), 1))
+    for maximum, expected in ((0, 0), (2, 2), (3, 3), (12, 3)):
+        assert kernel.evaluate(maximum)[0] == expected
+
+
 def test_conflicting_source_names_rejected(tmp_path):
     from sysml_python.backends.build import build_libraries
     a = tmp_path/'a'; a.mkdir()

@@ -26,9 +26,9 @@ def main():
     case = "FailureAnalysis::DesignFailureReview"
     reviews = {}
     for subject, counts in [
-        ("BlueDog::Analyses::Safety::DFMEA::starter", (15, 13)),
-        ("BlueDog::Analyses::Safety::AvoidanceFailures::functional", (17, 17)),
-        ("BlueDog::Analyses::Safety::AvoidanceFailures::concepts", (15, 15)),
+        ("BlueDogAnalysisSafetyDFMEA::starter", (15, 13)),
+        ("BlueDogAnalysisSafetyAvoidanceFailures::functional", (17, 17)),
+        ("BlueDogAnalysisSafetyAvoidanceFailures::concepts", (15, 15)),
     ]:
         values = scalar_outputs(
             model, case, model.run_analysis(case, subject=subject).outputs

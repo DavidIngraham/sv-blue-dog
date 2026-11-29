@@ -26,7 +26,7 @@ dev = [
 ]
 
 [tool.pytest.ini_options]
-testpaths = ["tests", "experiments/inland-navigation/test_navigation.py"]
+testpaths = ["tests/model", "tests/tooling", "experiments/inland-navigation/test_navigation.py"]
 pythonpath = ["."]
 addopts = "--strict-config --strict-markers"
 
@@ -36,8 +36,8 @@ generated_package = "tools.boat_analysis.generated"
 backend = "opensysml-c"
 
 [tool.sysml_python.exports.mass]
-definition = "Analysis::Mechanics::Mass::MassProperties"
-checks = "Analysis::Mechanics::Mass::InputChecks"
+definition = "MechanicsMassCalculations::MassProperties"
+checks = "MechanicsMassCalculations::InputChecks"
 output_record = "MarineDesign::MassProperties"
 
 [tool.sysml_python.exports.mass.aliases]
@@ -50,8 +50,8 @@ design = "MarineDesign::Design"
 parameters = "MarineDesign::Parameters"
 
 [tool.sysml_python.exports.mass.defaults]
-parameters = "BlueDog::Analyses::Sizing::Inputs.parameterValues"
-materials = "BlueDog::Analyses::Sizing::Inputs.materialValues"
+parameters = "BlueDogAnalysisSizing::Inputs.parameterValues"
+materials = "BlueDogAnalysisSizing::Inputs.materialValues"
 
 [tool.uv.sources]
 opensysml = { path = ".tools/stock-v0.13.0-df402e904/source/client/python" }
@@ -59,7 +59,7 @@ opensysml-python-extensions = { path = "packages/opensysml-python-extensions", e
 sysml-python-runtime = { path = "packages/sysml-python", editable = true }
 
 [tool.sysml_python.exports.structure]
-definition = "Analysis::Mechanics::Structures::DesignMargins"
+definition = "MechanicsStructuresCalculations::DesignMargins"
 [tool.sysml_python.exports.structure.aliases]
 d = "design"
 p = "parameters"
@@ -72,10 +72,10 @@ parameters = "MarineDesign::Parameters"
 mass = "MarineDesign::MassProperties"
 loads = "MarineDesign::AppendageLoads"
 [tool.sysml_python.exports.structure.defaults]
-structure = "BlueDog::Analyses::Operating::Inputs.structureValues"
+structure = "BlueDogAnalysisOperating::Inputs.structureValues"
 
 [tool.sysml_python.exports.concept]
-definition = "Analysis::Marine::Concept::Evaluate"
+definition = "MarineConceptCalculations::Evaluate"
 [tool.sysml_python.exports.concept.aliases]
 d = "design"
 m = "mass"
@@ -87,13 +87,13 @@ design = "MarineDesign::Design"
 mass = "MarineDesign::MassProperties"
 passage = "MarineDesign::Passage"
 [tool.sysml_python.exports.concept.defaults]
-environment = "BlueDog::Configurations::OperatingEnvironment::Inputs.parameterValues"
-policy = "BlueDog::Analyses::Sizing::Credibility::Inputs.values"
+environment = "BlueDogConfigurationOperatingEnvironment::Inputs.parameterValues"
+policy = "BlueDogAnalysisSizing::Credibility::Inputs.values"
 
 [tool.sysml_python.exports.operation]
-definition = "Analysis::Marine::Sailing::Evaluate"
-output_definition = "Analysis::Marine::Sailing::Core"
-checks = "Analysis::Marine::Sailing::InputChecks"
+definition = "MarineSailingCalculations::Evaluate"
+output_definition = "MarineSailingCalculations::Core"
+checks = "MarineSailingCalculations::InputChecks"
 [tool.sysml_python.exports.operation.aliases]
 d = "design"
 p = "parameters"
@@ -108,56 +108,59 @@ aero = "MarineDesign::AeroCoefficients"
 mass = "MarineDesign::MassProperties"
 hydro = "MarineDesign::HydroState"
 [tool.sysml_python.exports.operation.defaults]
-environment = "BlueDog::Configurations::OperatingEnvironment::Inputs.parameterValues"
+environment = "BlueDogConfigurationOperatingEnvironment::Inputs.parameterValues"
 
 [tool.sysml_python.exports.route]
-definition = "Analysis::Marine::Course::Route"
+definition = "MarineCourseCalculations::Route"
 [tool.sysml_python.exports.route.defaults]
-policy = "BlueDog::Analyses::Operating::Inputs.routeParameters"
+policy = "BlueDogAnalysisOperating::Inputs.routeParameters"
 
 [tool.sysml_python.exports.wind_sample]
-definition = "Analysis::Marine::Surface::WindSample"
+definition = "MarineSurfaceCalculations::WindSample"
+
+[tool.sysml_python.exports.weather_classification]
+definition = "MarineWeatherCalculations::WindObservationClassCode"
 
 [tool.sysml_python.exports.strip_load]
-definition = "Analysis::Marine::Surface::StripLoad"
+definition = "MarineSurfaceCalculations::StripLoad"
 
 [tool.sysml_python.exports.fetch_sea]
-definition = "Analysis::Marine::Surface::FetchSea"
+definition = "MarineSurfaceCalculations::FetchSea"
 
 [tool.sysml_python.exports.speed_retention]
-definition = "Analysis::Marine::Surface::SpeedRetention"
+definition = "MarineSurfaceCalculations::SpeedRetention"
 
 [tool.sysml_python.exports.wave_screen]
-definition = "Analysis::Marine::Surface::WaveScreen"
+definition = "MarineSurfaceCalculations::WaveScreen"
 
 [tool.sysml_python.exports.harmonic_response]
-definition = "Analysis::Marine::Surface::HarmonicResponse"
+definition = "MarineSurfaceCalculations::HarmonicResponse"
 
 [tool.sysml_python.exports.orbital_velocity]
-definition = "Analysis::Marine::WavePerformance::OrbitalVelocity"
+definition = "MarineWavePerformanceCalculations::OrbitalVelocity"
 
 [tool.sysml_python.exports.foil_load]
-definition = "Analysis::Marine::WavePerformance::FoilLoad"
+definition = "MarineWavePerformanceCalculations::FoilLoad"
 
 [tool.sysml_python.exports.impedance_term]
-definition = "Analysis::Marine::WavePerformance::ImpedanceTerm"
+definition = "MarineWavePerformanceCalculations::ImpedanceTerm"
 
 [tool.sysml_python.exports.balance_correction]
-definition = "Analysis::Marine::WavePerformance::BalanceCorrection"
+definition = "MarineWavePerformanceCalculations::BalanceCorrection"
 
 [tool.sysml_python.exports.wave_actuation]
-definition = "Analysis::Marine::WavePerformance::Actuation"
+definition = "MarineWavePerformanceCalculations::Actuation"
 
 [tool.sysml_python.exports.recovery_segment]
-definition = "Analysis::Marine::Recovery::Segment"
+definition = "MarineRecoveryCalculations::Segment"
 [tool.sysml_python.exports.wave_actuation.defaults]
-q = "BlueDog::Configurations::OperatingEnvironment::Inputs.parameterValues"
+q = "BlueDogConfigurationOperatingEnvironment::Inputs.parameterValues"
 
 [tool.sysml_python.exports.sailing_core]
-definition = "Analysis::Marine::Sailing::Core"
-checks = "Analysis::Marine::Sailing::InputChecks"
+definition = "MarineSailingCalculations::Core"
+checks = "MarineSailingCalculations::InputChecks"
 [tool.sysml_python.exports.sailing_core.defaults]
-q = "BlueDog::Configurations::OperatingEnvironment::Inputs.parameterValues"
+q = "BlueDogConfigurationOperatingEnvironment::Inputs.parameterValues"
 [tool.sysml_python.exports.sailing_core.records]
 d = "MarineDesign::Design"
 p = "MarineDesign::Parameters"
@@ -167,19 +170,19 @@ massData = "MarineDesign::MassProperties"
 hydro = "MarineDesign::HydroState"
 
 [tool.sysml_python.exports.hull_resistance]
-definition = "Analysis::Marine::Resistance::Evaluate"
-checks = "Analysis::Marine::Resistance::InputChecks"
+definition = "MarineResistanceCalculations::Evaluate"
+checks = "MarineResistanceCalculations::InputChecks"
 [tool.sysml_python.exports.hull_resistance.aliases]
 h = "hull"
 
 [tool.sysml_python.exports.wet_moment]
-definition = "Analysis::Marine::Hydrostatics::WetMoment"
+definition = "MarineHydrostaticsCalculations::WetMoment"
 [tool.sysml_python.exports.wet_moment.aliases]
 p = "vertices"
 
 [tool.sysml_python.exports.hydrostatic_balance]
-definition = "Analysis::Marine::Hydrostatics::Balance"
-checks = "Analysis::Marine::Hydrostatics::BalanceChecks"
+definition = "MarineHydrostaticsCalculations::Balance"
+checks = "MarineHydrostaticsCalculations::BalanceChecks"
 [tool.sysml_python.exports.hydrostatic_balance.aliases]
 centerOfGravity = "cg"
 massKg = "mass"
