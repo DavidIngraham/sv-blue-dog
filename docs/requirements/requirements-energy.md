@@ -1,5 +1,7 @@
 # Energy and recovery propulsion
 
+> **Gorge archive.** These are historical passage obligations. Use the [active SC-01 register](../requirements.md) for environmental monitoring.
+
 [Requirements overview](../requirements.md) · [Current assessment](../current-assessment.md)
 
 Energy is a mission capability: the boat needs enough usable storage and power delivery for the planned passage, while preserving its allocated recovery option. Low-energy behavior must protect navigation and collision avoidance before optional loads. IC-01 allocates a separate recovery battery; the [energy analysis](../energy.md) evaluates that design choice against these obligations.

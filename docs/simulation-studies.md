@@ -2,7 +2,13 @@
 
 **OOSEM:** Analysis and evidence · [Current assessment](current-assessment.md) · [Simulation methods](mission-simulation.md)
 
-The complementary [HAB and methane research study](ecological-sampling.md) uses literature and a bounded HAB dataset snapshot to identify sampling needs. Its methane extension compares mobile dissolved-gas maps, floating chambers and fixed stations, with no methane dataset reanalysis or numerical ranking. It is a qualitative scientific-system analysis, not an ecological simulation or evidence of a vessel payload's performance.
+The [HAB and methane research study](ecological-sampling.md) uses literature and a bounded HAB dataset snapshot to identify sampling needs. Its methane extension compares mobile dissolved-gas maps, floating chambers and fixed stations, with no methane dataset reanalysis or numerical ranking. It is a qualitative scientific-system analysis, not an ecological simulation or evidence of a vessel payload's performance.
+
+## SC-01 campaign screen
+
+The [active comparison](energy.md) asks whether either trial configuration can serve 56 planned windows in 14 days without replenishment. Both reach reserve in under five days. The calculation uses a constant daily allowance. It provides no prediction of arrival times, accepted observations or docking success.
+
+The [persistent reach](#persistent-river-monitoring), [dock cycles](#dock-supported-electric-and-motor-sailing) and [wave studies](#waves-apparent-wind-and-the-assistance-envelope) use their own synthetic trial inputs. The sailing experiments below isolate mechanisms. Their camera, battery and control assumptions do not describe the installed SC-01 boat.
 
 ## Can sailing control preserve sampling coverage?
 
@@ -311,6 +317,8 @@ The [offline decision study](../models/verification-system/water-speed-trade.sys
 The [reference log](energy.md#would-a-water-speed-instrument-save-energy) draws 60 Wh per day continuously. An instrument used only around departures might fit. If the boat needs manual service once a week but the log needs cleaning every three days, four scheduled visits in 28 days become twelve. I would [test a removable instrument](validation-plan.md#qualifying-the-firmware-simulation-environment) in local water before choosing a permanent installation.
 
 ## Sailing and recovery studies
+
+> [Historical passage studies](archive.md) follow. Their success criteria and configurations apply only to their original experiments.
 
 I use simulation to ask whether the boat's functions can work together over a voyage. Sailing performance affects exposure time; sensing consumes energy and determines when guidance can respond; a casualty changes both the available control and the route to safety. A useful result identifies the boat, conditions and assumptions behind that chain.
 

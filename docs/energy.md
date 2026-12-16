@@ -1,4 +1,62 @@
-# Power and energy budget for the Gorge candidate
+# Power and energy for repeated visits
+
+[Science mission](index.md) · [Gorge archive](archive.md)
+
+## How many visits can one charge support?
+
+The [SC-01 study](../models/science/budget.sysml) asks for four visits per day over 14 days. A 10 W instrument runs for five minutes at each visit. Those provisional settings give 56 scheduled opportunities. The instrument alone consumes about 3.33 Wh per day before warmup and maintenance.
+
+A removable 4S8P pack is a sizing probe. Its 501.12 Wh nameplate gives 350.78 Wh at the assumed 70% usable fraction. Ring-fencing 20% of that usable amount leaves **280.63 Wh** for planned work. Each actual leg also needs a conservative return estimate.
+
+| Case | Daily load | 14-day demand | Shortfall against one deployment |
+| --- | ---: | ---: | ---: |
+| Sailing | 59.71 Wh | 835.89 Wh | 555.27 Wh |
+| Add 40 W of motor assistance for 30 minutes per day | 79.71 Wh | 1,115.89 Wh | 835.27 Wh |
+
+Even perfect scheduling would require at least three full pack allocations under sail or four with that assistance, with very little margin. These are lower bounds. No credit is taken for a dock or solar panel. Signaling, payload warmup, bulk transfers, pack overhead, rotary losses and survival demand still need measurements. The screen cannot prove peak capability, a return route or a battery exchange interval.
+
+Measure power at the battery while recording instrument state and actuator commands. Then replay full sorties with missed docking, lost radio, wind shifts and service delays. The [bank supervisor](../cad/power/PS1/README.md) handles voltage recovery separately from the energy reserve.
+
+## How does the boat recover from a voltage dip?
+
+The [PS1 design](../cad/power/PS1/README.md) puts a small supervisor on each protected bank. Its [control contract](../models/vehicle/architecture/power-supervisor.sysml) separates supply qualification from the vessel controller’s permission to move. The [KiCad circuit](../cad/power/PS1/PS1.kicad_sch) clears drive permission in hardware. Restoring voltage leaves the latch off until the controller grants a fresh start. The proposed 20 mW standby target per island must fit inside the existing support allowance.
+
+A motor start or a radio burst may pull a supply below the regulator’s operating range while the battery still has enough energy for the voyage. Once the load drops out, the voltage rises. Restarting on that rebound can repeat the failure. [Analog Devices explains the effect of supply resistance on lockout](https://www.analog.com/en/resources/analog-dialogue/articles/2021/02/18/14/04/adding-hysteresis-for-smooth-undervoltage-and-overvoltage-lockout.html).
+
+I would qualify each load rail against the removable trial pack. Average pack voltage can mask a weak cell group. The [PS1 controller](../models/vehicle/architecture/power-supervisor.sysml) needs independent evidence of acceptable rail voltage and battery status.
+
+| Event | Proposed response |
+| --- | --- |
+| A cell or rail reaches its falling threshold, protection trips or observations expire | Inhibit affected loads immediately. Keep independent protection active. Record the cause and block firmware activation. |
+| Voltage rebounds after shedding the load | Stay inhibited. Require both cell and rail to reach their higher release limits continuously under a representative test load. A gap or dip restarts the timer. |
+| The supply passes the test | Restore the controller and safety observations first. Reconcile the update journal and control ownership, then restore required services in stages. Check the rail after each step. Defer batch transfers and optional loads. |
+| A stage collapses or the controller resets | Drop qualification. Retain failed starts across resets. Lock out automatic retries at the configured limit until local inspection and recommissioning. Check the independent bank separately. |
+
+A qualified rail grants no permission to move. The controller must still evaluate return and reserve energy and require fresh authority. The archived reserve thresholds are available for comparison only.
+
+To choose the voltage gap I need synchronized traces at the weakest cell group, pack terminals and load inputs during starts, radio bursts and drive faults. A rebound must survive the next load step. Test repeated failures under intermittent charging.
+
+### How can one person change a pack?
+
+The proposed modes apply to the whole vessel. A controller restart cannot cancel local service selection. [TI’s BQ76922 manual, chapter 7](https://www.ti.com/lit/ug/sluucg7/sluucg7.pdf#page=63) distinguishes chip sleep and shutdown behavior. Neither proves that a service connector is isolated from other supplies.
+
+| Mode | Allowed activity and exit condition |
+| --- | --- |
+| Storage | Disconnect discretionary loads and inhibit motion. Measure standing drain and verify a local wake path. |
+| Isolated exchange | Between attempts, hold local isolation and verify no energy at the accessible interface from either pack, charger, solar or service leads. The removed pack remains live internally. No hot swap. |
+| Charge only | Permit protected charging within cell and temperature limits in dry conditions. Inhibit motion and exchange. |
+| Powered diagnostics | Supply only the intended service circuits with limited current. Prevent backfeed and keep drives inhibited. |
+| Recommissioning | Require local release. Check pack identity, polarity, retention, seals and protection. Qualify the rails in stages before a controlled actuator check. |
+| Operation | Apply normal authority, reserve and fault rules. An ordinary brownout can recover autonomously within the retry budget. |
+
+I would time the complete exchange against [SC-008](requirements.md), including isolation, seal inspection, local release and reinstatement with hand tools.
+
+## Archived passage study
+
+<details>
+<summary>Historical configurations, calculations and engineering references</summary>
+
+The [Gorge baseline](archive.md) below retains its original study assumptions. References to a current candidate, required voyage or qualification apply within that historical context only. Use the [SC-01 register](requirements.md) for the active mission.
 
 **OOSEM:** Trades, optimization and analysis · [Current assessment](current-assessment.md)
 
@@ -142,40 +200,6 @@ The active pair is budgeted at **100 W**, with a **120 W pair peak cap** that mu
 The independent 250.56 Wh pack starts with **180.40 Wh** under the existing usable/departure policy. Standby draws 0.05 W at the bus, or 0.0756 W from storage after the same discharge/self-loss policy used for the main bank. After 55 hours it retains **176.25 Wh**. The retained half-hour motor/two-hour essential-load comparison, with 1.2 uncertainty and the separate arrival allowance, leaves **42.00 Wh**. Recovery planning uses 111.11 W motor and 27.32 W essential **stored-energy withdrawal**, distinct from the 100 W and 24.57 W load-bus estimates. Losses are applied once and self-discharge is not added to both loads. This is a planning exposure, not a qualified worst-course recovery route. Existing recovery speeds remain unvalidated hypotheses.
 
 NR-01 carries none of this recovery-only equipment, standby demand or recovery storage. Its kayak, crew and retrieval equipment are external team resources with an unassessed team budget. Its primary safety-hold reserve uses two hours of the complete restricted-visibility primary load, losses and uncertainty. That duration must be checked against the team plan; it is not an accepted kayak response guarantee. IC-01's current main reserve protects at least the same hold and retains the modeled main-bank contingency floor. Neither calculation credits transferring energy from the main bank after its failure.
-
-## How does the boat recover from a voltage dip?
-
-The [PS1 design](../cad/power/PS1/README.md) puts a small supervisor on each protected bank. Its [control contract](../models/vehicle/architecture/power-supervisor.sysml) separates supply qualification from the vessel controller’s permission to move. The [KiCad circuit](../cad/power/PS1/PS1.kicad_sch) clears drive permission in hardware. Restoring voltage leaves the latch off until the controller grants a fresh start. The proposed 20 mW standby target per island must fit inside the existing support allowance.
-
-A motor start or a radio burst may pull a supply below the regulator’s operating range while the battery still has enough energy for the voyage. Once the load drops out, the voltage rises. Restarting on that rebound can repeat the failure. [Analog Devices explains the effect of supply resistance on lockout](https://www.analog.com/en/resources/analog-dialogue/articles/2021/02/18/14/04/adding-hysteresis-for-smooth-undervoltage-and-overvoltage-lockout.html).
-
-I would qualify each load rail against its own bank. NR-01 has the main 4S32P pack. IC-01 adds a separate 4S4P recovery pack. Neither a healthy main bus nor an average cell voltage can establish that the weakest cell on the recovery bank will support a start. The [pack model](../models/configurations/installation-storage.sysml) uses 10 V for the four-cell series string in a peak-power calculation. That value sets no operating trip point.
-
-| Event | Proposed response |
-| --- | --- |
-| A cell or rail reaches its falling threshold, protection trips or observations expire | Inhibit affected loads immediately. Keep independent protection active. Record the cause and block firmware activation. |
-| Voltage rebounds after shedding the load | Stay inhibited. Require both cell and rail to reach their higher release limits continuously under a representative test load. A gap or dip restarts the timer. |
-| The supply passes the test | Restore the controller and safety observations first. Reconcile the update journal and control ownership, then restore required services in stages. Check the rail after each step. Defer batch transfers and optional loads. |
-| A stage collapses or the controller resets | Drop qualification. Retain failed starts across resets. Lock out automatic retries at the configured limit until local inspection and recommissioning. Check the independent bank separately. |
-
-A qualified rail grants no permission to move. The [energy requirements](requirements/requirements-energy.md) still require low-energy entry within five seconds at or below protected reserve and exit only after ten continuous minutes above 120% of reserve. Voltage recovery cannot clear that flag. A missed navigation or telemetry deadline during a power fault still counts against the applicable requirement.
-
-To choose the voltage gap I need simultaneous traces of the weakest cell, pack terminals and point-of-load inputs during cold starts, radio bursts, actuator stalls and staged recovery. I would measure rebound, ripple, sensing error and startup sag for each bank at end of service life. The rising threshold must leave enough margin to survive the next load step. Dwell and retry limits also need testing with a weak or intermittent charger. The [verification plan](../models/vehicle/verification/requirements.sysml) includes loss of both banks and failure during an update.
-
-### How can one person change a pack?
-
-The proposed modes apply to the whole vessel. A controller restart cannot cancel local service selection. [TI’s BQ76922 manual, chapter 7](https://www.ti.com/lit/ug/sluucg7/sluucg7.pdf#page=63) distinguishes chip sleep and shutdown behavior. Neither proves that a service connector is isolated from other supplies.
-
-| Mode | Allowed activity and exit condition |
-| --- | --- |
-| Storage | Disconnect discretionary loads and inhibit motion. Measure standing drain and verify a local wake path. |
-| Isolated exchange | Between attempts, hold local isolation and verify no energy at the accessible interface from either pack, charger, solar or service leads. The removed pack remains live internally. No hot swap. |
-| Charge only | Permit protected charging within cell and temperature limits in dry conditions. Inhibit motion and exchange. |
-| Powered diagnostics | Supply only the intended service circuits with limited current. Prevent backfeed and keep drives inhibited. |
-| Recommissioning | Require local release. Check pack identity, polarity, retention, seals and protection. Qualify the rails in stages before a controlled actuator check. |
-| Operation | Apply normal authority, reserve and fault rules. An ordinary brownout can recover autonomously within the retry budget. |
-
-I would time the complete exchange including isolation and reinstatement against the [30-minute replacement requirement](requirements/requirements-practicality.md). The demonstration needs one operator with hand tools, intact bonded joints and a check of sealing and actuator travel. Repeat for each installed bank.
 
 ## Solar credit and weather availability
 
@@ -366,3 +390,5 @@ Individual response-stage allowances also need scheduling, occupied-actuator and
 achieved-motion evidence before they establish a whole-path timing bound.
 
 **Next:** [Sailing the challenge before building the boat](mission-simulation.md) · [Series guide](index.md)
+
+</details>

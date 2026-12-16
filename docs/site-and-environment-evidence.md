@@ -1,4 +1,17 @@
-# Course, recovery sites and environmental evidence
+# Selecting a monitoring reach
+
+[Science mission](index.md) · [Gorge archive](archive.md)
+
+## Where should the reference and retrieval team be?
+
+No pilot site is selected. Choose a reach with the scientific user and reference partner, then establish access on both planned and contingency routes. Observe local traffic including non-AIS craft, current and seasonal conditions at the times the schedule requires. Demonstrate recovery before increasing exposure. The [operating conditions](operating-constraints.md) must reflect that reach. A former course marker does not determine an observation station.
+
+## Archived passage study
+
+<details>
+<summary>Historical configurations, calculations and engineering references</summary>
+
+The [Gorge baseline](archive.md) below retains its original study assumptions. References to a current candidate, required voyage or qualification apply within that historical context only. Use the [SC-01 register](requirements.md) for the active mission.
 
 **OOSEM:** Requirements, analysis and evidence · [Current assessment](current-assessment.md)
 
@@ -8,8 +21,8 @@ This reference records where the boat would sail and recover, the environmental 
 
 | Subject | Authoritative source | Assessment focus |
 | --- | --- | --- |
-| Challenge | [Challenge model](../models/gorge-challenge.sysml) | Course, size, autonomy, traffic and recovery obligations |
-| Verification | [Challenge cases](../models/vehicle/verification/challenge.sysml), [vehicle cases](../models/vehicle/verification/requirements.sysml) | Methods and missing allocations, not completed verdicts |
+| Challenge | [Challenge model](../models/archive/gorge/gorge-challenge.sysml) | Course, size, autonomy, traffic and recovery obligations |
+| Verification | [Challenge cases](../models/archive/gorge/challenge.sysml), [vehicle cases](../models/vehicle/verification/requirements.sysml) | Methods and missing allocations, not completed verdicts |
 | Recovery | [Native physics](../models/libraries/marine/surface.sysml), [planner](../tools/boat_analysis/mission/recovery.py), [mission engine](../tools/boat_analysis/mission/engine.py) | Current authority, route feasibility, reserve and casualty capability |
 | Environmental basis | [Environmental analysis](../models/analyses/surface-environment.sysml) | Evidence applicability, coupled exposure and unaccepted margins |
 | Design | [Sizing method](sizing.md), [results](results.md) | Eligible local alternatives, refined replay and remaining evidence gaps |
@@ -178,5 +191,7 @@ uv run python -m tools.boat_analysis.mission.campaign --count 32 --output build/
 ```
 
 Recovery fixtures use synthetic sites and loads to check current compensation, exposure-dependent reserve, unavailable authority, capsized performance and continuing consequences. Field surveys and casualty demonstrations must establish transfer to actual shore approaches.
+
+</details>
 
 </details>

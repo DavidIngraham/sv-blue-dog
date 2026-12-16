@@ -2,6 +2,8 @@
 
 [Series guide](../index.md) · [Modeling method](../methods/modeling.md)
 
+For the current campaign, run `uv run python -m tools.boat_analysis.cli science`. The [SC-01 source list](../../models/science/sources.json) defines the standalone run. The complete publication also loads [historical studies](../archive.md) so readers can trace their original assumptions.
+
 How can I explain the project without maintaining a second, drifting copy of the design? I write the story in Markdown and import small views of the real SysML model. This supports the [connected engineering record](../current-assessment.md): readers and agents can follow a decision back to its requirements, assumptions and evidence.
 
 The [modeling method](../methods/modeling.md#from-the-model-to-a-design-decision) diagrams the execution boundaries. SysML owns engineering definitions; OpenSysML executes ordinary model operations and exports selected numerical calculations. Python coordinates numerical search, geometry and external evidence. The publisher consumes those definitions and recorded results to explain the current project.
@@ -14,7 +16,7 @@ Markdown describes methods and design reasoning. Engineering definitions, assump
 
 ## Inline views
 
-The geographic course map uses NOAA ENC depth-area polygons and the chart-constrained model reference paths, projected together without decorative track offsets. Regenerate it with `uv run python -m tools.publishing.course_map`. Focused satellite/aerial views use `uv run python -m tools.publishing.course_satellite`; source pixels, checksums, credits and the returned EPSG:3857 image extents are retained in `tools/publishing/data/course-imagery`. The overlay uses the returned image extent, including any server aspect-ratio adjustment. Normal builds use these archived images; `--refresh-imagery` explicitly requests new context images from Esri World Imagery. The [challenge model](../../models/gorge-challenge.sysml) owns the gates and course definition.
+The geographic course map uses NOAA ENC depth-area polygons and the chart-constrained model reference paths, projected together without decorative track offsets. Regenerate it with `uv run python -m tools.publishing.course_map`. Focused satellite/aerial views use `uv run python -m tools.publishing.course_satellite`; source pixels, checksums, credits and the returned EPSG:3857 image extents are retained in `tools/publishing/data/course-imagery`. The overlay uses the returned image extent, including any server aspect-ratio adjustment. Normal builds use these archived images; `--refresh-imagery` explicitly requests new context images from Esri World Imagery. The [challenge model](../../models/archive/gorge/gorge-challenge.sysml) owns the gates and course definition.
 
 Use a fenced `sysml-view Package::viewName direction=BT` block containing a uniquely named package, imports, and a scoped view. Expose existing model elements and provide layout metadata to keep the diagram focused. Do not declare requirements or calculations in a documentation fence. For a view exposing requirement usages, add `statements=true` to include their authoritative statements below the diagram. Omit that option for mixed architecture/verification views. See [the modeling method](../methods/modeling.md) for a working example.
 

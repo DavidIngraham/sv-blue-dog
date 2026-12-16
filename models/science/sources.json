@@ -1,0 +1,21 @@
+[
+  "project.sysml",
+  "missions/goals.sysml",
+  "missions/hab-science.sysml",
+  "missions/methane-science.sysml",
+  "missions/persistent-monitoring.sysml",
+  "missions/dock-monitoring.sysml",
+  "missions/wave-monitoring.sysml",
+  "configurations/hab-study.sysml",
+  "configurations/methane-study.sysml",
+  "configurations/ais.sysml",
+  "configurations/installation-storage.sysml",
+  "vehicle/architecture/power-supervisor.sysml",
+  "evidence/hab-literature.sysml",
+  "evidence/methane-literature.sysml",
+  "analyses/hab-data-gaps.sysml",
+  "analyses/methane-monitoring.sysml",
+  "science/mission.sysml",
+  "science/requirements.sysml",
+  "science/budget.sysml"
+]

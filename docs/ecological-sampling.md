@@ -1,8 +1,8 @@
-# Which ecological measurements should the Gorge Challenge enable?
+# Which ecological measurements should Blue Dog deliver?
 
 **OOSEM:** Mission needs · Scientific system architecture · Analysis and validation · [Current assessment](current-assessment.md)
 
-I want the Gorge Challenge to encourage affordable measurements that help explain the Columbia River ecosystem. The long-term mission is **persistent river monitoring for weeks**: remain within an observation area or repeat transects through changing conditions. Harmful algal blooms and reservoir methane pose a common engineering question: **what useful observations can the platform deliver throughout that deployment?** Paired water sampling and repeated dissolved-gas mapping remain candidate tasks. Sailing, powered movement and fixed stations must earn their place through coverage, reference measurements and full campaign cost.
+I want to make affordable measurements that help explain the Columbia River ecosystem. The active mission is **persistent river monitoring for weeks**: remain within an observation area or repeat transects through changing conditions. Harmful algal blooms and reservoir methane pose a common engineering question: **what useful observations can the platform deliver throughout that deployment?** Paired water sampling and repeated dissolved-gas mapping remain candidate tasks. Sailing, powered movement and fixed stations must earn their place through coverage, reference measurements and full campaign cost.
 
 The [SysML study configuration](../models/configurations/hab-study.sysml) bounds this conclusion. It combines seven peer-reviewed sources with a small inventory of existing datasets, reviewed on 10 December 2026. It is a targeted research synthesis, not an exhaustive inventory of the Columbia basin. The [source register](../models/evidence/hab-literature.sysml) records what was inspected, geographic applicability and transfer limits. Regional evidence and studies from other water bodies motivate hypotheses to test locally.
 
@@ -114,13 +114,13 @@ My working comparison is whether wind assistance increases useful coverage enoug
 
 The wave-coupled transect campaigns give both concepts the same 56 provisionally observed surveys in 14 days. In the favorable aligned-wind case the rig saves about 2.96 kWh of shore energy; the weaker and oblique-wind savings are much smaller. No wider observation-eligibility region is demonstrated. Before adding a rig, I would need measured evidence that its energy or schedule benefit exceeds its installation, docking and maintenance burden. Short, steep waves remain outside the available prediction, so large-wave capability cannot justify that choice yet.
 
-For the complementary Gorge research track, I would score accepted spatial coverage and longest gaps over a common period, and disclose mobile propulsion energy, shore energy, dock downtime and human interventions. Dock cycles and motor assistance are candidate means to deliver that product. The current sailing-passage qualification remains separate.
+For SC-01, I would score accepted spatial coverage and longest gaps over a common period, and disclose mobile propulsion energy, shore energy, dock downtime and human interventions. Dock cycles and motor assistance are candidate means to deliver that product. The sailing passage is archived.
 
-## How this should shape the challenge
+## How this should shape the campaign
 
-I would begin with a **complementary science demonstration**, built around a shared data product and initially open to different propulsion methods. A HAB task would deliver traceable water samples and paired contact records; a methane task would deliver validated concentration maps or separately qualified flux observations. Each product needs its own reference method and quality criteria. Repeat visits, useful depth and position control, and pairing with fixed stations would address the identified gaps more directly than passage speed alone.
+I would begin with a **reference-supported pilot**, built around a shared data product and initially open to different propulsion methods. A HAB task would deliver traceable water samples and paired contact records; a methane task would deliver validated concentration maps or separately qualified flux observations. Each product needs its own reference method and quality criteria. Repeat visits, useful depth and position control, and pairing with fixed stations would address the identified gaps more directly than passage speed alone.
 
-The proposed persistent-observation task would report station-area coverage, the longest observation gap, completed scheduled transects, reserve protection, loss of station, servicing effort and cost per accepted product over weeks. Concentration and flux would be evaluated separately. I would compare the same environmental periods across concepts, including interruptions, before choosing scoring thresholds. The current scored sailing passage remains a separate demonstration while this research task is developed.
+The proposed persistent-observation task would report station-area coverage, the longest observation gap, completed scheduled transects, reserve protection, loss of station, servicing effort and cost per accepted product over weeks. Concentration and flux would be evaluated separately. I would compare the same environmental periods across concepts, including interruptions, before choosing scoring thresholds. The former sailing passage is [archived](archive.md).
 
 ```sysml-report BlueDogHABDocuments::Recommendations
 ```
@@ -129,7 +129,7 @@ For affordability, I would compare full campaign cost per quality-accepted match
 
 Bed-material work should begin with a field and laboratory partnership. A surface craft can contribute water and suspended-material samples, but attaching a bottom-contact device is a separate design decision with habitat, handling and safety consequences.
 
-The current [Gorge rules](../models/gorge-challenge.sysml) still govern qualification. The first scientific trials can be separate from the scored passage, or use an optional module demonstrated to be compatible with the sailing rules. Sampling must not silently assume permission to anchor, use a motor, intervene or remain at an inaccessible station. A subsequent rule proposal can use measured trial results to choose a useful and feasible science task.
+For [SC-01](architecture.md), sailing and motor assistance are alternatives. The site, permissions, recovery method, reference agreement and payload limits still need review before a field deployment.
 
 ## What would validate the proposed capability?
 

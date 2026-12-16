@@ -1,6 +1,29 @@
 # What the evidence supports, and what I need to learn next
 
-**Assessment: 16 December 2026** · [Candidate results](results.md) · [Simulation studies](simulation-studies.md)
+[Science mission](index.md) · [Gorge archive](archive.md)
+
+**16 December 2026 · SC-01 · engineering proposal**
+
+I am designing for repeated, reference-supported observations of Columbia River ecology. Harmful algal blooms are the first priority. Methane concentration and flux remain distinct research options. The [science mission](../models/science/mission.sysml) is the current design authority.
+
+| Engineering question | Evidence today | What would change the decision? |
+| --- | --- | --- |
+| Which product matters? | The [ecological review](ecological-sampling.md) identifies observation gaps. | Agree one product, site, reference and acceptance limits with a data user. |
+| What must the system do? | [Fourteen requirements](requirements.md) have modeled allocations and [planned checks](validation-plan.md). | Demonstrate the chain from scheduled visit to accepted record and retained gap. |
+| What hardware is needed? | A central sealed core, AIS-only watch, modular instrument and optional drive are allocated. | Measure installed mass, trim, righting and water ingress. Confirm non-AIS coverage before any launch. |
+| Can a campaign last weeks? | The [energy screen](energy.md) reaches reserve after 4.70 or 3.52 days without replenishment. | Measure load and return demand, then compare battery service, docking and generation on the same schedule. |
+| Can the science be trusted? | [Virtual studies](simulation-studies.md) count opportunities under synthetic conditions. | Use independent references, record every failed visit and compare full campaign costs. |
+
+**No deployment is authorized.** AIS cannot cover every hazard. The operator needs a reviewed reach, a credible means of covering non-reporting traffic and an independent retrieval plan. Neither the optional ESC nor the former camera studies close that gap.
+
+The next bench demonstration should synchronize the controller clock, reference log and instrument identity. Interrupt power mid-record and verify that the same scheduled visit cannot earn credit twice. Follow with a bounded, supervised water trial only after closing the operating conditions.
+
+## Archived passage study
+
+<details>
+<summary>Historical configurations, calculations and engineering references</summary>
+
+The [Gorge baseline](archive.md) below retains its original study assumptions. References to a current candidate, required voyage or qualification apply within that historical context only. Use the [SC-01 register](requirements.md) for the active mission.
 
 I selected the SARA-R510S-01B for LTE-M. The [service architecture](architecture.md#how-can-the-boat-update-its-own-communications-path) covers project code and field-updatable vendor images, including the updater itself. The [test plan](../models/vehicle/verification/requirements.sysml) is open. The fixed MAX-M10S vendor ROM stays in the inventory as exempt. I need a device-by-device inventory and independent restoration evidence, starting with a forced outage during a modem or gateway update. The [routine energy estimate](energy.md) retains provisional allowances.
 
@@ -72,15 +95,15 @@ The [control deployment](../models/vehicle/architecture/control-deployment.sysml
 
 The [planning hierarchy](architecture.md#planning-reaches-and-executing-maneuvers) separates reach planning, maneuver timing and feedback. I retain the conventional line follower as a comparison baseline. The bounded two-leg search improves some upwind runs and fails to finish all six nominal held-out jibes. [Control algorithm choices](../models/vehicle/decisions/planning.sysml) remain open pending maneuver measurements and combined memory and timing tests with full inertial navigation. No wave-timing benefit or calibrated probability is established.
 
-The [mission goal](../models/missions/goals.sysml) is affordable environmental sampling for measurements that cannot be conducted remotely, to help understand Columbia River system ecology, especially harmful algal blooms. The Gorge Challenge supports technology development toward that purpose. The [candidate sampling scenario](../models/missions/mission.sysml) is descriptive; no sampling payload, logical sampling responsibility, physical allocation or scientific acceptance criterion has been selected for IC-01 or NR-01. Current virtual studies and planned vessel trials do not establish ecological measurement quality or affordability. The next useful investigation is to choose one HAB or methane measurement use case with prospective data users: identify the contact measurement needed, compare mobile and fixed methods at full operating cost, and define independent references and quality criteria. [U06](../models/vehicle/decisions/design.sysml) tracks those unresolved choices.
+The [mission goal](../models/missions/goals.sysml) is affordable environmental sampling for measurements that cannot be conducted remotely, to help understand Columbia River system ecology, especially harmful algal blooms. The Gorge Challenge supports technology development toward that purpose. The [candidate sampling scenario](../models/archive/gorge/mission.sysml) is descriptive; no sampling payload, logical sampling responsibility, physical allocation or scientific acceptance criterion has been selected for IC-01 or NR-01. Current virtual studies and planned vessel trials do not establish ecological measurement quality or affordability. The next useful investigation is to choose one HAB or methane measurement use case with prospective data users: identify the contact measurement needed, compare mobile and fixed methods at full operating cost, and define independent references and quality criteria. [U06](../models/vehicle/decisions/design.sysml) tracks those unresolved choices.
 
 ## Current assessment
 
 The challenge is an unassisted sailing round trip from Bingen around buoy 16 near Stevenson and back. Every team must provide a recovery means. An onboard recovery system is optional when a separate team plan is provided; autonomous recovery is not required. Safety abort, capsize retrieval, flotation, retention, signaling and protected onboard energy apply to both recovery approaches. Intervention during the scored passage ends qualification.
 
-The [operating-plan allocations](../models/configurations/operations.sysml) exclude planned restricted-visibility operation while retaining night sailing. [Challenge operating assurance](../models/gorge-challenge.sysml) covers measurable limits, timely withdrawal, achieved response through retrieval, personnel readiness, command integrity, configuration evidence and external coordination. Native policy composes visibility/recovery readiness with persistent abort and the selected recovery response. It does not implement a camera visibility estimator, weather client, secure gateway or physical retrieval. Current candidate admission remains unsupported: visibility and forecast-validity limits, withdrawal/retrieval bounds, qualified personnel, security demonstrations and authority dispositions are unresolved.
+The [operating-plan allocations](../models/configurations/operations.sysml) exclude planned restricted-visibility operation while retaining night sailing. [Challenge operating assurance](../models/archive/gorge/gorge-challenge.sysml) covers measurable limits, timely withdrawal, achieved response through retrieval, personnel readiness, command integrity, configuration evidence and external coordination. Native policy composes visibility/recovery readiness with persistent abort and the selected recovery response. It does not implement a camera visibility estimator, weather client, secure gateway or physical retrieval. Current candidate admission remains unsupported: visibility and forecast-validity limits, withdrawal/retrieval bounds, qualified personnel, security demonstrations and authority dispositions are unresolved.
 
-The next useful operational investigation is a configuration-specific visibility and retrieval trial: establish detection uncertainty and withdrawal lead time, then measure safe recovery across representative course locations, including darkness and loss of vessel contact. NR-01 needs drift/interception evidence; IC-01 needs evidence that the independent recovery path remains usable under the triggering fault. The [verification objectives](../models/vehicle/verification/challenge.sysml) remain inconclusive pending accepted observations.
+The next useful operational investigation is a configuration-specific visibility and retrieval trial: establish detection uncertainty and withdrawal lead time, then measure safe recovery across representative course locations, including darkness and loss of vessel contact. NR-01 needs drift/interception evidence; IC-01 needs evidence that the independent recovery path remains usable under the triggering fault. The [verification objectives](../models/archive/gorge/challenge.sysml) remain inconclusive pending accepted observations.
 
 | Configuration | Recovery and energy choice | Current evidence |
 | --- | --- | --- |
@@ -210,5 +233,7 @@ A component result transfers to a candidate only when its installation and condi
 ### Model credibility
 
 [Modeling methods](methods/modeling.md) explain how requirements, assumptions, calculations and evidence stay connected. Dedicated stakeholder views and detailed physical interface definitions remain unfinished; drawing them does not substitute for the missing engineering evidence.
+
+</details>
 
 </details>

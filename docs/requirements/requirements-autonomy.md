@@ -1,5 +1,7 @@
 # Autonomous sailing, navigation and wind sensing
 
+> **Gorge archive.** These are historical passage obligations. Use the [active SC-01 register](../requirements.md) for environmental monitoring.
+
 [Requirements overview](../requirements.md) · [Current assessment](../current-assessment.md)
 
 The boat must make navigation and safety decisions onboard, using observations that are timely and valid. A restart must preserve qualification status and restrictions; losing shore communications must not remove its ability to act. The [mission supervisor](../mission-simulation.md#executable-supervisory-logic) exercises these decisions in simulation. Sensor quality and achieved control response need separate evidence.

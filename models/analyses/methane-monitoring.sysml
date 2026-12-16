@@ -94,8 +94,8 @@ package BlueDogMethaneMonitoring {
         attribute :>> nextEvidence = "Researchers identify useful sites/windows/products; audit archived data; compare incremental accepted spatial information against fixed-only and crewed/electric collection at full campaign cost.";
     }
     part scienceDemonstration : Recommendation {
-        attribute :>> proposal = "Propose a complementary, initially propulsion-neutral science trial with separate concentration and flux products; retain the sailing challenge's existing qualification.";
-        attribute :>> priority = "Proposed challenge direction, following paired pilot evidence.";
+        attribute :>> proposal = "Compare optional concentration and flux products independently against appropriate references.";
+        attribute :>> priority = "Optional science direction, following paired pilot evidence.";
         attribute :>> rationale = "Reward independently validated records, repeat spatial/event coverage, uncertainty and cost per accepted product; passage speed cannot substitute for science quality. Compare cost only within equivalent products and support.";
         attribute :>> nextEvidence = "Set product-specific quality criteria with data users, then publish shared protocol; measure failed/missing records, full staff/campaign costs and achieved coverage before choosing scores or mandatory rules.";
     }
@@ -114,5 +114,5 @@ package BlueDogMethaneMonitoring {
     dependency qualificationAction from instrumentQualification to BlueDogMethaneScience::validateReferences;
     dependency configured from pairedPilot to BlueDogMethaneStudy::review20261211;
     dependency goalContribution from pairedPilot to BlueDogGoals::environmentalSampling;
-    dependency challengeContext from scienceDemonstration to GorgeChallenge::transGorgeChallenge;
+    dependency challengeContext from scienceDemonstration to BlueDogScience::mission;
 }

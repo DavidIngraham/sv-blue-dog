@@ -114,7 +114,7 @@ package BlueDogHABGaps {
         attribute :>> nextEvidence = "Agreed usable-record definition and comparator; measured acquisition, maintenance, deployment, recovery, labor and laboratory costs; no weights or dollar target yet.";
     }
     part localAudit : Recommendation {
-        attribute :>> proposal = "Agree one Columbia ecological question with data users and audit existing site/time/depth/matrix holdings before setting a challenge sampling target.";
+        attribute :>> proposal = "Agree one Columbia ecological question with data users and audit existing site/time/depth/matrix holdings before setting a campaign sampling target.";
         attribute :>> priority = "Immediate prerequisite to specification.";
         attribute :>> rationale = "Observed release gaps and transferable method limitations do not establish the size or location of the basin-wide data deficit.";
         attribute :>> nextEvidence = "Station reconciliation and agency/tribal/utility dataset inventory; permissions and data stewardship; representative lab cost and sample logistics.";
@@ -135,13 +135,13 @@ package BlueDogHABGaps {
     dependency auditOwner from localAudit to BlueDogHABScience::defineStudy;
     dependency goalContribution from commonSamplingTask to BlueDogGoals::environmentalSampling;
     part challengeBoundary {
-        attribute disposition : String = "Recommend a complementary science demonstration with common data products and repeated pilot campaigns. Current scored sailing, safety, intervention and anchoring rules remain authoritative.";
-        attribute scheduling : String = "Begin with separate pre/post-race sampling trials or a demonstrably compatible optional module. No assumption that station holding, stopping, bottom contact or motor use is permitted during qualification.";
-        attribute allocationGap : String = "No payload selected or allocated to IC-01/NR-01. Intake, bottle retention, cleaning, preservation, depth control, mass/drag/power, safety and recovery effects require configuration-specific integration.";
+        attribute disposition : String = "Lead SC-01 with repeat observations compared to a defined reference. The science user owns product acceptance.";
+        attribute scheduling : String = "Review site, watch, access, environmental effects and retrieval before any operation. Do not assume station-holding or bottom-contact permission.";
+        attribute allocationGap : String = "SC-01 reserves a payload interface. Product, mass, drag, power, retention, service and recovery effects require measured integration.";
         attribute qualification : String = "Scientific usability and affordable operation need independent reference trials; a qualifying sailing passage does not close these objectives.";
         attribute ecologicalBoundary : String = "Occurrence and exposure observations can support ecology; causal biological effects require a separate endpoint-driven study beyond this first sampling task.";
     }
-    dependency challengeContext from challengeBoundary to GorgeChallenge::transGorgeChallenge;
+    dependency challengeContext from challengeBoundary to BlueDogScience::mission;
     dependency scienceArchitecture from challengeBoundary to BlueDogHABScience::observingSystem;
     dependency studyScope from challengeBoundary to BlueDogHABStudy::review20261210;
 }

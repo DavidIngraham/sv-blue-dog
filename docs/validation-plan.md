@@ -1,12 +1,17 @@
 # From virtual evidence to water trials
 
-**OOSEM:** Verification, validation and learning · [Current assessment](current-assessment.md)
+[Science mission](index.md) · [Gorge archive](archive.md)
 
-Which measurements could change the boat I build? IC-01 gives me a specific geometry, load budget and recovery architecture to challenge. I will start with experiments that could force a different sensor, propulsion system, rig or structure, then integrate the supported choices into the first boat.
+## What would establish a useful campaign?
 
-For the IC-01/IC-03 comparison, measure complete installed mass and bus demand, then establish route/season irradiance and sail/mast shadow histories. Exercise no-sun periods, charge saturation and support consumption before reducing battery capacity. Recheck resistance-domain applicability before expensive sailing solves. The synthetic sensing envelope is not a camera acceptance result, and the main-bank contingency is not a qualified backup power path.
+First, agree on a single observation product and its acceptance limits. Bench-test timestamps, depth and position metadata against an independent record. Drop observations, reboot during storage, repeat an upload and check that one scheduled slot can earn at most one credit. A deployment without any accepted match has undefined cost per accepted match.
 
-NR-01 needs a different recovery demonstration: team members must locate, intercept, secure and retrieve the loaded boat using a kayak, including capsize and unavailable vessel communications. Review personnel, kayak capacity, launch/access points, weather and darkness limits, and measured response time against flotation and the onboard safety hold. The [planned kayak verification](../models/vehicle/verification/challenge.sysml) remains inconclusive. IC-01 retains its separate onboard-recovery trials; a successful kayak retrieval does not qualify its motor path.
+Before a supervised pilot I need evidence for traffic coverage, recovery access, energy reserve, pack isolation and the loaded boat’s stability. Compare the mobile record with an independent reference. Include invalid data, missed launches and all service effort in the campaign report. Expand the reach or duration only when the prior conditions remain supported.
+
+```sysml-report BlueDogScienceRequirements::Checks
+```
+
+These procedures are planned. Software checks exercise model decisions. No physical or scientific acceptance follows from a software pass. [Review evidence status](current-assessment.md).
 
 ## Validating the sampling purpose
 
@@ -27,6 +32,21 @@ Published work supports these test mechanisms, not the study's numerical coeffic
 The longer-term [environmental sampling goal](../models/missions/goals.sysml) needs a separate validation argument: do the measurements answer a useful Columbia River ecological question at an affordable cost? I will compare a harmful-algal-bloom use case and the methane pilot with prospective data users. For methane, compare the incremental value of repeated mobile maps with fixed-only observations and conventional collection under the same spatial/event support. Local holdings, useful products and acceptance criteria remain to be agreed before choosing the first pilot.
 
 Before a sampling demonstration, I need an identified payload and vessel configuration, a protocol, measurement and sample-handling quality criteria, calibration and location/time/depth records as applicable, an independent reference method, and a full cost basis covering deployment, retrieval, servicing and analysis. There is no selected payload or executed scientific validation procedure yet. A successful Gorge passage establishes neither ecological data quality nor affordability.
+
+## Archived passage study
+
+<details>
+<summary>Historical configurations, calculations and engineering references</summary>
+
+The [Gorge baseline](archive.md) below retains its original study assumptions. References to a current candidate, required voyage or qualification apply within that historical context only. Use the [SC-01 register](requirements.md) for the active mission.
+
+**OOSEM:** Verification, validation and learning · [Current assessment](current-assessment.md)
+
+Which measurements could change the boat I build? IC-01 gives me a specific geometry, load budget and recovery architecture to challenge. I will start with experiments that could force a different sensor, propulsion system, rig or structure, then integrate the supported choices into the first boat.
+
+For the IC-01/IC-03 comparison, measure complete installed mass and bus demand, then establish route/season irradiance and sail/mast shadow histories. Exercise no-sun periods, charge saturation and support consumption before reducing battery capacity. Recheck resistance-domain applicability before expensive sailing solves. The synthetic sensing envelope is not a camera acceptance result, and the main-bank contingency is not a qualified backup power path.
+
+NR-01 needs a different recovery demonstration: team members must locate, intercept, secure and retrieve the loaded boat using a kayak, including capsize and unavailable vessel communications. Review personnel, kayak capacity, launch/access points, weather and darkness limits, and measured response time against flotation and the onboard safety hold. The [planned kayak verification](../models/archive/gorge/challenge.sysml) remains inconclusive. IC-01 retains its separate onboard-recovery trials; a successful kayak retrieval does not qualify its motor path.
 
 ## What I need to establish
 
@@ -249,3 +269,5 @@ recovery approach that becomes occupied. Both cases remain inconclusive. Softwar
 of the exposure arithmetic do not verify observed traffic or authorize launch.
 
 **Next:** [Current assessment and next investigations](current-assessment.md) · [Series guide](index.md)
+
+</details>

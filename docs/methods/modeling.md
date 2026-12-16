@@ -4,9 +4,9 @@
 
 I want to be able to follow a design decision back to the mission that caused it. This is how I use SysML to keep requirements, rationale, architecture and verification connected in the [current assessment](../current-assessment.md). It starts with mission intent and ends with links that make later design decisions and test results easier to interpret.
 
-I begin with the finite Gorge challenge, then make the vehicle’s obligations precise enough to evaluate. The longer-term environmental sampling goal needs its own scientific and affordability criteria before I can allocate payload requirements. A requirement statement states the obligation; its conditions identify the qualification context. Rationale explains why an obligation or design choice exists without becoming another acceptance criterion.
+For SC-01 I begin with a question about the river. If the boat visits a station but the reference instrument is offline, can I still compare the two sites? The [requirements](../requirements.md) keep the observation and its missing reference visible. The [verification plan](../validation-plan.md) identifies how I intend to check that behavior. A planned check tells me what evidence I still need.
 
-For example, the vehicle's ordered gate crossings refine the challenge's course-completion obligation. The statement and relationship below are read from the model at publication time.
+The [archived passage](../archive.md) gives a compact example of requirement refinement. Ordered gate crossings refine the challenge's course-completion obligation. The publisher reads the statement and relationship below from that model.
 
 ```sysml-view Page_methods_modeling_0::course direction=BT statements=true
 package Page_methods_modeling_0 {
@@ -28,7 +28,7 @@ Architecture satisfaction links assert that their subject satisfies the referenc
 
 The Markdown source owns this explanation and the scope of each view. The imported SysML owns the requirements, relationships and rationale. The publisher validates temporary view definitions and generates the completed page without editing this source.
 
-Read the normative conditions and supporting metadata in the [vehicle requirements](../../models/vehicle/requirements/mission.sysml), [independent challenge](../../models/gorge-challenge.sysml), and [verification plans](../../models/vehicle/verification/planning.sysml). The [design decisions](../../models/vehicle/decisions/design.sysml) and [source evidence](../../models/evidence/sources.sysml) preserve the rationale behind the analysis choices.
+Read the normative conditions and supporting metadata in the [vehicle requirements](../../models/vehicle/requirements/mission.sysml), [independent challenge](../../models/archive/gorge/gorge-challenge.sysml), and [verification plans](../../models/vehicle/verification/planning.sysml). The [design decisions](../../models/vehicle/decisions/design.sysml) and [source evidence](../../models/evidence/sources.sysml) preserve the rationale behind the analysis choices.
 
 
 ## Requirements versus design assumptions

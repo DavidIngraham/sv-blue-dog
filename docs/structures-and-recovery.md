@@ -1,5 +1,20 @@
 # Manufacturing, structure and recovery
 
+[Science mission](index.md) · [Gorge archive](archive.md)
+
+## Where does the science payload go?
+
+The removable pack and instrument need independent access without disturbing the sealed core or bonded wing. I would start with a low pack position, a repeatable instrument datum and a removable ballast surrogate. Check cable strain, accessible service clearances, full and empty payload states, changing trim and the actual location of the water surface relative to the sensor.
+
+Reweigh the complete assembly and test flotation, sealing, passive righting and retrieval with power removed. Retain the wing and rib studies as manufacturing evidence. Their mass distributions do not establish [SC-01](results.md) stability.
+
+## Archived passage study
+
+<details>
+<summary>Historical configurations, calculations and engineering references</summary>
+
+The [Gorge baseline](archive.md) below retains its original study assumptions. References to a current candidate, required voyage or qualification apply within that historical context only. Use the [SC-01 register](requirements.md) for the active mission.
+
 **OOSEM:** Candidate physical architectures · [Current assessment](current-assessment.md)
 
 Can I build a sufficiently stiff boat without making it too heavy, and will its shape and sealed volumes help it recover after an upset? These are coupled questions. More laminate adds stiffness and mass; where that mass sits changes stability. A sealed wing adds buoyancy when immersed, while a leaking wing may lose that buoyancy or carry trapped water. I need to evaluate the construction and recovery behavior together.
@@ -104,3 +119,5 @@ The model owns material assumptions, numerical allocations, practical handling c
 [Sizing method](sizing.md) · [Recorded numerical evidence](results.md)
 
 **Next:** [Comparing recovery propulsion](recovery-propulsion.md) · [Series guide](index.md)
+
+</details>

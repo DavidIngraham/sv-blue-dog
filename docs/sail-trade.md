@@ -1,5 +1,18 @@
 # Comparing sail architectures
 
+[Science mission](index.md) · [Gorge archive](archive.md)
+
+## Does the wing improve the campaign?
+
+A printed, glassed rigid wing is the SC-01 starting concept. Compare energy saved on repeat transects with heel, instrument movement, steering activity and time lost in calms. Include an assisted return, a no-wind start and a service interval. A sail that improves passage time may still reduce the number of usable observations. [Compare the study assumptions](simulation-studies.md).
+
+## Archived passage study
+
+<details>
+<summary>Historical configurations, calculations and engineering references</summary>
+
+The [Gorge baseline](archive.md) below retains its original study assumptions. References to a current candidate, required voyage or qualification apply within that historical context only. Use the [SC-01 register](requirements.md) for the active mission.
+
 **OOSEM:** Candidate physical architectures · [Current assessment](current-assessment.md)
 
 Which rig provides enough drive, manageable trim power and a workable recovery path? I am comparing a soft sail, a tail-controlled rigid wing and a directly rotated fixed-camber wing on equal terms for the finite Gorge mission. The comparison must include the complete installation: sail, controls, structure, electrical demand and behavior after a fault.
@@ -230,3 +243,5 @@ The [archived heel results](../evidence/runs/2026-10-11-heel/wing-heel-sweep.jso
 </details>
 
 **Next:** [Manufacturing, structure and recovery](structures-and-recovery.md) · [Series guide](index.md)
+
+</details>

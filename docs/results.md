@@ -1,4 +1,26 @@
-# Design candidates and their sizing evidence
+# SC-01 configuration and resource estimates
+
+[Science mission](index.md) · [Gorge archive](archive.md)
+
+## What fits in SC-01?
+
+The starting design uses a rigid wing, two sailing actuators, a central sealed enclosure, a removable battery and a replaceable instrument. A single propulsion channel is optional. The first comparison holds the scientific workload constant to see what assistance costs before crediting it with extra visits.
+
+| Planning case | Counted mass | Daily energy | Time to reserve |
+| --- | ---: | ---: | ---: |
+| Sail | 4.865 kg | 59.71 Wh | 4.70 days |
+| Optional motor, 30 minutes daily | 5.615 kg | 79.71 Wh | 3.52 days |
+
+These are [model estimates](../models/science/budget.sysml). Counted mass includes the trial pack, control and distribution allowance, navigation, communications, journal, AIS, instrument and optional drive kit. The hull, wing, ballast, steering, signaling and unallocated mounts are outside the subtotal. The displacement and self-righting margin remain unknown.
+
+Both cases need service or replenishment during the 14-day example. I would measure the motor’s effect on missed upstream visits and return capability before deciding whether the added mass and energy are worthwhile. [Follow the energy account](energy.md).
+
+## Archived passage study
+
+<details>
+<summary>Historical configurations, calculations and engineering references</summary>
+
+The [Gorge baseline](archive.md) below retains its original study assumptions. References to a current candidate, required voyage or qualification apply within that historical context only. Use the [SC-01 register](requirements.md) for the active mission.
 
 **OOSEM:** Trades, optimization and analysis · [Current assessment](current-assessment.md)
 
@@ -140,3 +162,5 @@ The [current assessment](current-assessment.md) connects these findings to the r
 [Archived run and source provenance](../evidence/runs/2026-10-13-srr-frontier/manifest.json) · [Generated model evidence](../models/evidence/srrfrontier.sysml)
 
 **Next:** [Coupled sizing method](sizing.md) · [Series guide](index.md)
+
+</details>

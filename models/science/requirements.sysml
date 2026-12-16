@@ -1,0 +1,183 @@
+package BlueDogScienceRequirements {
+    private import BlueDogScience::*;
+    private import DocumentQueries::*;
+    requirement def <'SC-001'> CampaignPlan {
+        doc /* Before release the investigator shall identify the reach, product, schedule, depth, tolerances, reference method and acceptance criteria. */
+    }
+    requirement campaignPlan : CampaignPlan;
+    dependency campaignPlanNeed from campaignPlan to mission;
+    satisfy campaignPlan by operations.investigator;
+    verification def <'V-SC-001'> VerifyCampaignPlan {
+        doc /* Reject absent user agreement, unmatched reference support and incomplete limits before scheduling. */
+        objective acceptance { verify BlueDogScienceRequirements::campaignPlan; }
+    }
+
+    requirement def <'SC-002'> ReachAdmission {
+        doc /* The operator shall withhold launch or suspend sampling when the reviewed operating envelope, non-AIS hazard coverage or retrieval support is unavailable. */
+    }
+    requirement reachAdmission : ReachAdmission;
+    dependency reachAdmissionNeed from reachAdmission to mission;
+    satisfy reachAdmission by operations.dutyOperator;
+    verification def <'V-SC-002'> VerifyReachAdmission {
+        doc /* Inject unseen traffic, lost watch, weather exceedance and link loss together. Demonstrate the site-specific abort and interception within energy and exposure bounds. */
+        objective acceptance { verify BlueDogScienceRequirements::reachAdmission; }
+    }
+
+    requirement def <'SC-003'> ScheduledCoverage {
+        doc /* The scheduler shall retain each planned window, including late, missed and rejected visits, across resets and service. */
+    }
+    requirement scheduledCoverage : ScheduledCoverage;
+    dependency scheduledCoverageNeed from scheduledCoverage to mission;
+    satisfy scheduledCoverage by vessel.core.vc1;
+    verification def <'V-SC-003'> VerifyScheduledCoverage {
+        doc /* Replay duplicate visits, outage, abort and relaunch. Compare scheduled coverage and longest gap including both campaign ends with an independent timeline. */
+        objective acceptance { verify BlueDogScienceRequirements::scheduledCoverage; }
+    }
+
+    requirement def <'SC-004'> ObservationIntegrity {
+        doc /* The observing system shall bind each observation to time, position, depth, instrument, calibration, product, reference and quality disposition. */
+    }
+    requirement observationIntegrity : ObservationIntegrity;
+    dependency observationIntegrityNeed from observationIntegrity to mission;
+    satisfy observationIntegrity by vessel.instrument;
+    verification def <'V-SC-004'> VerifyObservationIntegrity {
+        doc /* Remove each field, inject stale position and interrupt storage. Reconcile with independent records. Reject unmatched data from matched-window counts. */
+        objective acceptance { verify BlueDogScienceRequirements::observationIntegrity; }
+    }
+
+    requirement def <'SC-005'> ScientificYield {
+        doc /* Shore review shall count each accepted matched window once per product and report campaign energy, labour, full cost and gaps alongside yield. */
+    }
+    requirement scientificYield : ScientificYield;
+    dependency scientificYieldNeed from scientificYield to mission;
+    satisfy scientificYield by operations.shoreReview;
+    verification def <'V-SC-005'> VerifyScientificYield {
+        doc /* Compare equal products and reference support. Include failed sorties. For zero accepted windows report undefined unit cost and energy. */
+        objective acceptance { verify BlueDogScienceRequirements::scientificYield; }
+    }
+
+    requirement def <'SC-006'> ProtectedReturn {
+        doc /* The controller shall preserve a conservative return and recovery reserve before releasing each optional leg. */
+    }
+    requirement protectedReturn : ProtectedReturn;
+    dependency protectedReturnNeed from protectedReturn to mission;
+    satisfy protectedReturn by vessel.core.vc1;
+    verification def <'V-SC-006'> VerifyProtectedReturn {
+        doc /* Challenge equality, stale estimates, lost charging and increased current. Replay the full interval history including dock waits and restart. */
+        objective acceptance { verify BlueDogScienceRequirements::protectedReturn; }
+    }
+
+    requirement def <'SC-007'> Propulsion {
+        doc /* The core shall support an optional ESC and inhibit motor drive without a fitted, authorized and healthy propulsion path. */
+    }
+    requirement propulsion : Propulsion;
+    dependency propulsionNeed from propulsion to mission;
+    satisfy propulsion by vessel.core.pd1;
+    verification def <'V-SC-007'> VerifyPropulsion {
+        doc /* Exercise sail, assist and recovery, a frozen controller and an absent ESC. Demonstrate independent local isolation within one second and deliberate local reset before restart. */
+        objective acceptance { verify BlueDogScienceRequirements::propulsion; }
+    }
+
+    requirement def <'SC-008'> ServiceIsolation {
+        doc /* The vessel shall permit one operator to exchange a protected battery in 30 minutes with hand tools while preserving isolation, retention and sealing. */
+    }
+    requirement serviceIsolation : ServiceIsolation;
+    dependency serviceIsolationNeed from serviceIsolation to mission;
+    satisfy serviceIsolation by vessel;
+    verification def <'V-SC-008'> VerifyServiceIsolation {
+        doc /* Verify storage, isolated exchange, charge only, powered diagnosis, recommissioning and operation. Inject backfeed and reset during service. Test the seal and controlled travel after replacement. */
+        objective acceptance { verify BlueDogScienceRequirements::serviceIsolation; }
+    }
+
+    requirement def <'SC-009'> SupplyRecovery {
+        doc /* Each affected rail shall stay inhibited after a trip until higher release limits hold continuously under load and the retry budget permits staged restart. */
+    }
+    requirement supplyRecovery : SupplyRecovery;
+    dependency supplyRecoveryNeed from supplyRecovery to mission;
+    satisfy supplyRecovery by vessel.core.pd1.ps1;
+    verification def <'V-SC-009'> VerifySupplyRecovery {
+        doc /* Test weakest cell, rebound, stalled host, lost state and exhausted retries. Verify the local isolation latch survives reset. */
+        objective acceptance { verify BlueDogScienceRequirements::supplyRecovery; }
+    }
+
+    requirement def <'SC-010'> DataService {
+        doc /* The vessel shall report status every 30 seconds on a working link, preempt log batches for current traffic and resume retained transfers after outage. */
+    }
+    requirement dataService : DataService;
+    dependency dataServiceNeed from dataService to mission;
+    satisfy dataService by vessel.rotatingMast.gateway;
+    verification def <'V-SC-010'> VerifyDataService {
+        doc /* Test low-power reporting and log retrieval over the rotating joint with intermittent contacts, backlog and storage resets. Verify sequence completeness. */
+        objective acceptance { verify BlueDogScienceRequirements::dataService; }
+    }
+
+    requirement def <'SC-011'> FirmwareService {
+        doc /* The vessel shall support signed over-the-air replacement and local rollback of every project image and each vendor image supporting field updates. */
+    }
+    requirement firmwareService : FirmwareService;
+    dependency firmwareServiceNeed from firmwareService to mission;
+    satisfy firmwareService by vessel.core;
+    verification def <'V-SC-011'> VerifyFirmwareService {
+        doc /* Reconcile per-device revisions including boot stages and fitted options. Only documented unsupported vendor images are exempt. Interrupt each stage, lose LTE, force a failed trial and confirm independent recovery before reauthorization. */
+        objective acceptance { verify BlueDogScienceRequirements::firmwareService; }
+    }
+
+    requirement def <'SC-012'> DockCharging {
+        doc /* When dock charging is fitted the system shall accept charge only with confirmed capture, healthy supply, permissible dry pack conditions and inhibited motion. */
+    }
+    requirement dockCharging : DockCharging;
+    dependency dockChargingNeed from dockCharging to mission;
+    satisfy dockCharging by options.dock;
+    verification def <'V-SC-012'> VerifyDockCharging {
+        doc /* Break capture, interrupt supply and vary temperature. Verify no fictitious recharge and no release into an unsafe leg. */
+        objective acceptance { verify BlueDogScienceRequirements::dockCharging; }
+    }
+
+    requirement def <'SC-013'> Retrieval {
+        doc /* Each campaign shall have a demonstrated retrieval method for loss of control, link, drive or orientation without reliance on optional self-recovery. */
+    }
+    requirement retrieval : Retrieval;
+    dependency retrievalNeed from retrieval to mission;
+    satisfy retrieval by operations.retrievalTeam;
+    verification def <'V-SC-013'> VerifyRetrieval {
+        doc /* Demonstrate retrieval after inversion, failed steering and unpowered drift. Show the agreed response effort, access, personnel, interception and energy bounds. */
+        objective acceptance { verify BlueDogScienceRequirements::retrieval; }
+    }
+
+    requirement def <'SC-014'> Packaging {
+        doc /* One adult shall be able to transport, assemble, launch and retrieve the vessel and service the central sealed enclosure without damaging bonded structure. */
+    }
+    requirement packaging : Packaging;
+    dependency packagingNeed from packaging to mission;
+    satisfy packaging by vessel;
+    verification def <'V-SC-014'> VerifyPackaging {
+        doc /* Inspect the complete loaded article, hatch and battery access. Print structural segments within the 250 mm cube and demonstrate handling and sealing with the payload fitted. */
+        objective acceptance { verify BlueDogScienceRequirements::packaging; }
+    }
+
+    calc def Requirements :> Query {
+        WhereType(source = OwnedElements(source = Named(qualifiedName = "BlueDogScienceRequirements")), type = "RequirementUsage", exact = true)
+    }
+    calc def Coverage :> Query {
+        Project(source = Requirements(), columns = (
+            Column(name = "Requirement", path = "qualifiedName"),
+            Column(name = "Verification", cell = { in row : SysML::RequirementUsage; RelatedElements(source = row, relationshipKind = "verification", direction = "incoming", maxDepth = 1) }),
+            Column(name = "Satisfaction", cell = { in row : SysML::RequirementUsage; RelatedElements(source = row, relationshipKind = "satisfaction", direction = "incoming", maxDepth = 1) })))
+    }
+    calc def Register :> Query {
+        Project(source = WhereType(source = OwnedElements(source = Named(qualifiedName = "BlueDogScienceRequirements")), type = "RequirementDefinition", exact = true), columns = (
+            Column(name = "ID", path = "shortName"), Column(name = "Statement", path = "documentation")))
+    }
+    calc def Procedures :> Query {
+        Project(source = WhereType(source = OwnedElements(source = Named(qualifiedName = "BlueDogScienceRequirements")), type = "VerificationCaseDefinition", exact = true), columns = (
+            Column(name = "ID", path = "shortName"), Column(name = "Planned check", path = "documentation")))
+    }
+    part def Obligations :> Document {
+        attribute redefines title = "SC-01 system requirements";
+        part entries : Table { calc rows : Register; }
+    }
+    part def Checks :> Document {
+        attribute redefines title = "SC-01 verification plan";
+        part entries : Table { calc rows : Procedures; }
+    }
+}

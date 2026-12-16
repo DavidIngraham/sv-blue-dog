@@ -13,9 +13,12 @@ relationships remain explicit in the model.
 
 | Engineering responsibility | Source | Native identity |
 | --- | --- | --- |
-| Independent challenge | [gorge-challenge.sysml](../../models/gorge-challenge.sysml) | `GorgeChallenge` |
-| Boat mission and course | [missions/mission.sysml](../../models/missions/mission.sysml) | `BlueDogMission` |
-| System requirements | [vehicle/requirements/](../../models/vehicle/requirements/) | `BlueDogRequirements` and subject packages |
+| SC-01 campaign and vessel | [science/mission.sysml](../../models/science/mission.sysml) | `BlueDogScience` |
+| SC-01 obligations, allocations and planned checks | [science/requirements.sysml](../../models/science/requirements.sysml) | `BlueDogScienceRequirements` |
+| SC-01 campaign calculations | [science/budget.sysml](../../models/science/budget.sysml) | `BlueDogScienceBudget` |
+| Archived challenge | [gorge-challenge.sysml](../../models/archive/gorge/gorge-challenge.sysml) | `GorgeChallenge` |
+| Archived course | [archive/gorge/mission.sysml](../../models/archive/gorge/mission.sysml) | `BlueDogMission` |
+| Passage requirements | [vehicle/requirements/](../../models/vehicle/requirements/) | `BlueDogRequirements` and subject packages |
 | System composition | [vehicle/architecture/system.sysml](../../models/vehicle/architecture/system.sysml) | `BlueDogArchitecture` |
 | Logical responsibilities | [vehicle/architecture/logical.sysml](../../models/vehicle/architecture/logical.sysml) | `BlueDogArchitectureLogical` |
 | Candidate implementation | [vehicle/architecture/physical.sysml](../../models/vehicle/architecture/physical.sysml) | `BlueDogArchitecturePhysical` |

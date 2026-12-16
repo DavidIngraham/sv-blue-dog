@@ -1,4 +1,6 @@
 package BlueDogAudit {
+    doc /* Historical passage coverage, including its retained experiments.
+     * SC-01 uses BlueDogScienceRequirements::Coverage independently. */
     private import DocumentQueries::*;
     calc def GoverningElements :> Query {
         Descendants(source = Named(qualifiedName = ("GorgeChallenge", "BlueDogGoals", "BlueDogRequirements", "BlueDogRequirementsStructure", "BlueDogRequirementsEnvironment", "BlueDogRequirementsOperation", "BlueDogRequirementsHandling", "BlueDogRequirementsSafety", "BlueDogRequirementsCommunications", "BlueDogRequirementsSurvival", "BlueDogRequirementsEnergy", "BlueDogRequirementsPerformance", "BlueDogRequirementsWind", "BlueDogRequirementsOperations")))

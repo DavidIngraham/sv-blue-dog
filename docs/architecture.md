@@ -1,6 +1,25 @@
 # Mission, context and architecture
 
-**Object-Oriented Systems Engineering Method (OOSEM):** Mission and context · Logical architecture · [Current assessment](current-assessment.md)
+[Science mission](index.md) · [Gorge archive](archive.md)
+
+## How should a monitoring campaign work?
+
+A researcher and a reference partner choose one question, a reach and a schedule. The operator checks access, traffic coverage and recovery before releasing the boat. Blue Dog repeats a transect or holds an observation area, records conditions and instrument status, then returns before spending its protected recovery energy. Shore review pairs records with the reference and accounts for every missing interval.
+
+The [SC-01 architecture](../models/science/mission.sysml) separates a **visit** from an **accepted measurement**. The vessel can report where it was and what it recorded. The scientific user decides whether the paired record supports the intended product.
+
+| Responsibility | Proposed hardware or operator | Response to a lost input |
+| --- | --- | --- |
+| Schedule and record | VC1 vessel controller, local journal and removable storage | Retain the window identifier, record the gap and reconcile after reset. |
+| Protect and switch power | PD1 with [PS1](../cad/power/PS1/README.md) and a removable protected pack | Drop affected loads and require fresh readiness before restart. |
+| Observe traffic and report | Rotating wing with N1 AIS, wind sensor and LTE gateway | Suspend unsupported work. Require a separately reviewed watch for hazards outside AIS coverage. |
+| Collect the observation | Replaceable payload on a monitored supply | Keep the raw record and rejection reason. Never substitute an old reading. |
+| Sail or assist | Wing and rudder drives with an optional electronic speed controller (ESC) | Keep motor power inhibited without authority. Retain independent retrieval. |
+| Validate and service | Investigator, reference partner and retrieval team | Record missed visits, failed sorties and actual labour. |
+
+One sealed enclosure holds the control and power boards. The battery stays removable without opening it. The optional ESC has a separately protected branch. Compare CAN and low-power differential serial on the same actuator workload before choosing a bus. There is no onboard vision processor or camera array. A proposed [power and firmware service](#how-can-the-boat-update-its-own-communications-path) is retained for interface review. Its duplicate-controller handover applies only to the archived installation.
+
+[Read the system requirements](requirements.md).
 
 The [ecological sampling study](ecological-sampling.md) places the boat within a scientific observation system: remote imagery, fixed stations, mobile samples, a benthic field team, laboratory assays and data curation. The methane extension adds mobile gas mapping, chamber flux observations and fixed event references, with separate typed concentration and flux records. These conceptual roles explain what the platform could contribute; a scientific payload and its vessel interfaces remain unallocated.
 
@@ -10,9 +29,121 @@ The [dock-supported concept](../models/missions/dock-monitoring.sysml) allocates
 
 The [wave-monitoring allocation](../models/missions/wave-monitoring.sysml) asks guidance to resolve motion relative to air and water. The payload must decide whether motion permits an observation. The campaign study supplies environmental conditions directly. In the [sailing experiment](simulation-studies.md#what-can-the-boat-infer-while-turning), the controller instead estimates its own vertical motion from delayed measurements. Testing either responsibility on the river would need synchronized attitude, apparent wind, water-relative speed, position, propulsion and instrument status.
 
-What does this little boat actually have to do? The long-term purpose is affordable environmental sampling for measurements that cannot be conducted remotely, to help understand Columbia River system ecology, especially harmful algal blooms. I start with one finite, independent Gorge challenge as a practical step in developing the sailing platform, then work through the people, environment and equipment it will interact with.
+## Which equipment moves with the wing?
 
-The [candidate sampling scenario](../models/missions/mission.sysml) describes planning a campaign, reaching an observation area, taking measurements or collecting material, preserving its context and quality, and returning for retrieval. Sampling responsibilities, payload interfaces and physical allocation remain open. IC-01 and NR-01 are sailing and recovery candidates; their current mass, power and sensing accounts do not establish capacity or performance for a scientific payload.
+The [vessel model](../models/science/mission.sysml) assigns the radio gateway and AIS receiver to the rotating assembly. The enclosure, protected bank and propulsion interface stay in the hull. The payload record crosses the enclosure boundary with its identity and quality context.
+
+```sysml-view Page_science::vessel direction=LR
+package Page_science {
+    private import StandardViewDefinitions::*;
+    view vessel : InterconnectionView {
+        attribute depth = 1;
+        expose BlueDogScience::vessel;
+    }
+}
+```
+
+## How can the boat update its own communications path?
+
+SC-011 applies to every fitted image that supports replacement and all project firmware. The following interface study includes extra equipment for IC-01. Its camera and independent recovery entries are outside SC-01. Only the first six interactions apply to the single-controller proposal.
+
+The [bank supervisor](../cad/power/PS1/README.md) can power the vessel controller with its drive outputs inhibited. Its own update must survive loss of that controller. Stage locally, update only one supervisor at a time and retain a known-good boot path. The [primary and recovery links](../models/vehicle/architecture/power-supervisor.sysml) carry expiring requests and independent voltage feedback. Reset invalidates the previous authority.
+
+I selected the [SARA-R510S-01B LTE-M module](../models/configurations/installation-shared.sysml) for the combined mast carrier. The gateway owns its local 1.8 V serial interface, with hardware flow control and wake signals. The proposed two-contact rotary link multiplexes traffic between the gateway and the hull. A report from the N1 travels over a local serial port and through the gateway to the vessel controller. The [service model](../models/vehicle/architecture/firmware-service.sysml) defines logical sessions over those links. The detailed electrical routing, timing, storage capacity and fault containment still need proof.
+
+| Boundary | Data and authority | Consequence of loss |
+|---|---|---|
+| Shore to gateway | Signed release manifest, byte ranges and separate activation authority | Resume against the same digest after reconnecting. Keep the running image available. |
+| Gateway to hull | Target identity, verified offset, ordered blocks and health receipts | Unconfirmed state stays pending. Never infer permission from a reconnect. |
+| Controller to each target | Compatibility, local readiness, one-use grant and trial result | An independent local mechanism must restore a working image without LTE. |
+| Primary to recovery on IC-01 | Exclusive hardware ownership and a fresh authority epoch | A stale owner cannot resume an interrupted installation. |
+
+A **target** is one image on one physical device. The [inventory groups](../models/vehicle/architecture/firmware-service.sysml) are a starting point for a serial-numbered manifest. The eight cameras on a carrier need individual reconciliation, as do the four recovery speed controllers. The installed software includes boot and recovery stages, operating systems, radio stacks and vendor firmware. All project images and field-updatable vendor images require a remote route. A vendor tool that only runs locally still counts as update support.
+
+The [MAX-M10S production notice](https://content.u-blox.com/sites/default/files/documents/u-blox_M10_portfolio_MP_IN_UBXDOC-963802114-12186.pdf) identifies ROM firmware. I can keep that receiver. For each matching unit, record the revision and the supplier evidence for the exemption. Check other images on the same assembly separately. Unknown support remains open.
+
+The [SARA integration guide](https://content.u-blox.com/sites/default/files/SARA-R5_SysIntegrManual_UBX-19041356.pdf) describes host-driven firmware transfer. I still need to prove recovery when the modem itself stops responding. For the optional [ExpressLRS receiver](https://www.expresslrs.org/quick-start/receivers/updating/), the gateway needs access to boot entry and power even after a failed flash. The current N1 four-pin plug carries no independent reset or boot selection.
+
+The [W1 Rev B bench candidate](../models/configurations/ultrasonic-wind-w1b.sysml) uses an STM32G431 instead of the W1 Rev A STM32L432. If fitted, register it as a separate hardware and image identity, reject the other revision’s image and repeat the recovery test. Classify vendor support before deciding whether a hardware change is necessary.
+
+These seven sequences describe proposed interactions. The [acceptance plan](../models/vehicle/verification/requirements.sysml) requires an installed test for each applicable image. Neither a sequence nor a successful download establishes that the boat can recover.
+
+<details>
+<summary>1. Live telemetry and log batches</summary>
+
+The gateway yields between chunks for current status. The journal remains authoritative. The final batch message stands for the remaining exchange, with the same priority at each boundary.
+
+```sysml-view BlueDogFirmwareService::RoutineAndBatchView direction=auto
+```
+
+</details>
+
+<details>
+<summary>2. Inventory and staging</summary>
+
+Reconcile every device and image with the build before accepting a release. Only verified durable bytes advance the checkpoint. Repeat the block exchange until the entire signed image is available.
+
+```sysml-view BlueDogFirmwareService::InventoryAndStageView direction=auto
+```
+
+</details>
+
+<details>
+<summary>3. Trial boot and confirmation</summary>
+
+Installation requires a fresh, separate grant. The supervisor checks whether interruption is permitted. A trial version must run, pass its own tests and restore dependent services before confirmation.
+
+```sysml-view BlueDogFirmwareService::TrialAndCommitView direction=auto
+```
+
+</details>
+
+<details>
+<summary>4. Interrupted transfer and rejection</summary>
+
+After reconnecting, send current telemetry first. Resume only against the same manifest. This example then fails final validation, so the current image remains selected.
+
+```sysml-view BlueDogFirmwareService::InterruptedAndRejectedView direction=auto
+```
+
+</details>
+
+<details>
+<summary>5. Failed trial and local recovery</summary>
+
+A separate boot mechanism restores the authorized working image without waiting for shore. Timeout and reset must preserve safety latches. The coordinator reports the result when the link returns.
+
+```sysml-view BlueDogFirmwareService::FailedTrialView direction=auto
+```
+
+</details>
+
+<details>
+<summary>6. Updating the update path</summary>
+
+Apply this sequence to one modem, gateway, coordinator or boot stage at a time. Stage a recovery copy and a verifier outside that component’s failure domain. A missing round trip invokes the failed-trial path. Power must be qualified for the target and its recovery path before activation. A [supply trip](energy.md#how-does-the-boat-recover-from-a-voltage-dip) invalidates the grant. After power returns, inspect the journal and recover locally before accepting a new grant.
+
+```sysml-view BlueDogFirmwareService::UpdateTransportView direction=auto
+```
+
+</details>
+
+<details>
+<summary>7. Recovery controller takeover</summary>
+
+IC-01 only. The arbiter isolates the previous owner before the independent controller takes over. Reconcile the pending attempt before accepting a new grant. NR-01 has no backup control MCU.
+
+```sysml-view BlueDogFirmwareService::RecoveryHandoverView direction=auto
+```
+
+</details>
+
+## Archived passage study
+
+<details>
+<summary>Historical configurations, calculations and engineering references</summary>
+
+The [Gorge baseline](archive.md) below retains its original study assumptions. References to a current candidate, required voyage or qualification apply within that historical context only. Use the [SC-01 register](requirements.md) for the active mission.
 
 ![Map of the Gorge challenge corridor along the Columbia River, from Bingen to buoy 16 near Stevenson and back.](figures/gorge-course-map.svg)
 
@@ -113,99 +244,6 @@ package Page_control_nr01 {
 ```
 
 An inactive ocean-study concept omits the perception companion and retains MCU navigation and sailing control. Its economical-passage assumption allows scheduled services and CPU sleep between control deadlines, not unobserved long-duration sailing. Deep standby underway is not authorized. Entry conditions, observation age, wake/reconvergence times, radio receive windows and energy per transition still need allocation and simulation. The current Gorge profile requires perception and receives no camera shutdown credit. It supplies no observation exemption or energy credit to a future Columbia River sampling configuration.
-
-### How can the boat update its own communications path?
-
-The [bank supervisor](../cad/power/PS1/README.md) can power the vessel controller with its drive outputs inhibited. Its own update must survive loss of that controller. Stage locally, update only one supervisor at a time and retain a known-good boot path. The [primary and recovery links](../models/vehicle/architecture/power-supervisor.sysml) carry expiring requests and independent voltage feedback. Reset invalidates the previous authority.
-
-I selected the [SARA-R510S-01B LTE-M module](../models/configurations/installation-shared.sysml) for the combined mast carrier. The gateway owns its local 1.8 V serial interface, with hardware flow control and wake signals. The proposed two-contact rotary link multiplexes traffic between the gateway and the hull. A report from the N1 travels over a local serial port and through the gateway to the vessel controller. The [service model](../models/vehicle/architecture/firmware-service.sysml) defines logical sessions over those links. The detailed electrical routing, timing, storage capacity and fault containment still need proof.
-
-| Boundary | Data and authority | Consequence of loss |
-|---|---|---|
-| Shore to gateway | Signed release manifest, byte ranges and separate activation authority | Resume against the same digest after reconnecting. Keep the running image available. |
-| Gateway to hull | Target identity, verified offset, ordered blocks and health receipts | Unconfirmed state stays pending. Never infer permission from a reconnect. |
-| Controller to each target | Compatibility, local readiness, one-use grant and trial result | An independent local mechanism must restore a working image without LTE. |
-| Primary to recovery on IC-01 | Exclusive hardware ownership and a fresh authority epoch | A stale owner cannot resume an interrupted installation. |
-
-A **target** is one image on one physical device. The [inventory groups](../models/vehicle/architecture/firmware-service.sysml) are a starting point for a serial-numbered manifest. The eight cameras on a carrier need individual reconciliation, as do the four recovery speed controllers. The installed software includes boot and recovery stages, operating systems, radio stacks and vendor firmware. All project images and field-updatable vendor images require a remote route. A vendor tool that only runs locally still counts as update support.
-
-The [MAX-M10S production notice](https://content.u-blox.com/sites/default/files/documents/u-blox_M10_portfolio_MP_IN_UBXDOC-963802114-12186.pdf) identifies ROM firmware. I can keep that receiver. For each matching unit, record the revision and the supplier evidence for the exemption. Check other images on the same assembly separately. Unknown support remains open.
-
-The [SARA integration guide](https://content.u-blox.com/sites/default/files/SARA-R5_SysIntegrManual_UBX-19041356.pdf) describes host-driven firmware transfer. I still need to prove recovery when the modem itself stops responding. For the optional [ExpressLRS receiver](https://www.expresslrs.org/quick-start/receivers/updating/), the gateway needs access to boot entry and power even after a failed flash. The current N1 four-pin plug carries no independent reset or boot selection.
-
-The [W1 Rev B bench candidate](../models/configurations/ultrasonic-wind-w1b.sysml) uses an STM32G431 instead of the W1 Rev A STM32L432. If fitted, register it as a separate hardware and image identity, reject the other revision’s image and repeat the recovery test. Classify vendor support before deciding whether a hardware change is necessary.
-
-These seven sequences describe proposed interactions. The [acceptance plan](../models/vehicle/verification/requirements.sysml) requires an installed test for each applicable image. Neither a sequence nor a successful download establishes that the boat can recover.
-
-<details>
-<summary>1. Live telemetry and log batches</summary>
-
-The gateway yields between chunks for current status. The journal remains authoritative. The final batch message stands for the remaining exchange, with the same priority at each boundary.
-
-```sysml-view BlueDogFirmwareService::RoutineAndBatchView direction=auto
-```
-
-</details>
-
-<details>
-<summary>2. Inventory and staging</summary>
-
-Reconcile every device and image with the build before accepting a release. Only verified durable bytes advance the checkpoint. Repeat the block exchange until the entire signed image is available.
-
-```sysml-view BlueDogFirmwareService::InventoryAndStageView direction=auto
-```
-
-</details>
-
-<details>
-<summary>3. Trial boot and confirmation</summary>
-
-Installation requires a fresh, separate grant. The supervisor checks whether interruption is permitted. A trial version must run, pass its own tests and restore dependent services before confirmation.
-
-```sysml-view BlueDogFirmwareService::TrialAndCommitView direction=auto
-```
-
-</details>
-
-<details>
-<summary>4. Interrupted transfer and rejection</summary>
-
-After reconnecting, send current telemetry first. Resume only against the same manifest. This example then fails final validation, so the current image remains selected.
-
-```sysml-view BlueDogFirmwareService::InterruptedAndRejectedView direction=auto
-```
-
-</details>
-
-<details>
-<summary>5. Failed trial and local recovery</summary>
-
-A separate boot mechanism restores the authorized working image without waiting for shore. Timeout and reset must preserve safety latches. The coordinator reports the result when the link returns.
-
-```sysml-view BlueDogFirmwareService::FailedTrialView direction=auto
-```
-
-</details>
-
-<details>
-<summary>6. Updating the update path</summary>
-
-Apply this sequence to one modem, gateway, coordinator or boot stage at a time. Stage a recovery copy and a verifier outside that component’s failure domain. A missing round trip invokes the failed-trial path. Power must be qualified for the target and its recovery path before activation. A [supply trip](energy.md#how-does-the-boat-recover-from-a-voltage-dip) invalidates the grant. After power returns, inspect the journal and recover locally before accepting a new grant.
-
-```sysml-view BlueDogFirmwareService::UpdateTransportView direction=auto
-```
-
-</details>
-
-<details>
-<summary>7. Recovery controller takeover</summary>
-
-IC-01 only. The arbiter isolates the previous owner before the independent controller takes over. Reconcile the pending attempt before accepting a new grant. NR-01 has no backup control MCU.
-
-```sysml-view BlueDogFirmwareService::RecoveryHandoverView direction=auto
-```
-
-</details>
 
 The context description, logical responsibilities and candidate assembly answer different questions. The context's `Boat` groups responsibilities and places the vessel among external actors. The logical model defines their exchanges. IC-01 proposes equipment to implement them. [Named correspondences](../models/vehicle/architecture/correspondence.sysml) explain how these descriptions connect, including the portion assigned to each element and the candidate configuration it concerns.
 
@@ -464,7 +502,7 @@ package Page_architecture_7 {
 }
 ```
 
-Launch, service and navigation signaling remain in the [complete use-case model](../models/missions/mission.sysml). The same model describes the candidate future ecological sampling scenario; its payload and scientific performance remain unallocated.
+Launch, service and navigation signaling remain in the [complete use-case model](../models/archive/gorge/mission.sysml). The same model describes the candidate future ecological sampling scenario; its payload and scientific performance remain unallocated.
 
 </details>
 
@@ -558,3 +596,5 @@ software change needs its affected interfaces, safety, budgets, analyses and
 verification evidence reconciled together.
 
 **Next:** [Establishing operating constraints](operating-constraints.md) · [Series guide](index.md)
+
+</details>

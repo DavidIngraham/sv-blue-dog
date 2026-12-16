@@ -13,7 +13,10 @@ def main():
     commands = parser.add_subparsers(dest="command", required=True)
     from .sailing_navigation import arguments
 
-    arguments(commands.add_parser("sail", help="Run the NR-01 Rust control loop"))
+    commands.add_parser("science", help="Run SC-01, the active science mission")
+    arguments(
+        commands.add_parser("sail", help="Replay the NR-01 reference control loop")
+    )
     feedback = commands.add_parser(
         "wing-feedback",
         help="Assess the V1 navigation wing-actuator comparison in OpenSysML",
@@ -89,7 +92,11 @@ def main():
         ],
     )
     args = parser.parse_args()
-    if args.command == "sail":
+    if args.command == "science":
+        from .science import main as science
+
+        science()
+    elif args.command == "sail":
         from .sailing_navigation import run
 
         run(args)

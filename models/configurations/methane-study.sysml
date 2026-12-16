@@ -19,5 +19,5 @@ package BlueDogMethaneStudy {
     dependency science from review20261211 to BlueDogMethaneScience::questions;
     dependency baseline from review20261211 to BlueDogHABStudy::review20261210;
     dependency localPaper from review20261211 to BlueDogMethaneEvidence::ballenger2026;
-    dependency persistentMissionExtension from BlueDogMonitoringConfiguration::study to review20261211;
+    dependency persistentMissionExtension from BlueDogPersistentMonitoring::mission to review20261211;
 }

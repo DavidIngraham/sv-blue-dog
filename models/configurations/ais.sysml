@@ -26,7 +26,7 @@ package BlueDogAisConfiguration {
         attribute radioCount : Integer = SequenceFunctions::size(channelMHz);
     }
     part primaryStudy {
-        doc /* IC-01 continuous receive screen, 2026-12-13. USD single-unit
+        doc /* IC-01 continuous receive screen with its original 90 percent conversion estimate, 2026-12-13. USD single-unit
          * listings excluding shipping, tax and shared antenna. Component values
          * are partial. No measured installation or approved cost or power limit.
          * Source links and test conditions in docs/reference/sensing-configurations.md. */
@@ -34,7 +34,7 @@ package BlueDogAisConfiguration {
         ref part benchmark = dualReceiver;
         attribute referenceProduct : String = "Quark QK-A024";
         attribute referenceW : Real = 0.6;
-        attribute efficiency : Real = BlueDogConfigurationPerceptionArchitecture::loadStudy.conversionEfficiency;
+        attribute efficiency : Real = 0.9;
         attribute usbV : Real = 5;
         attribute studyLogicV : Real = 3.3;
         attribute referenceUsd : Real = 132.15;

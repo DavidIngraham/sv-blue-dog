@@ -1,5 +1,7 @@
 # Environment, durability and casualty recovery
 
+> **Gorge archive.** These are historical passage obligations. Use the [active SC-01 register](../requirements.md) for environmental monitoring.
+
 [Requirements overview](../requirements.md) · [Current assessment](../current-assessment.md)
 
 The boat must keep its essential functions within a declared operating envelope and recover when it cannot continue safely. That includes wet structures and electronics, weeds, capsize and retention of damaged components. N-003 addresses capsize recovery and N-004 addresses vegetation resilience. Each has its own planned assessment. Self-righting is one recovery solution; powered inverted recovery is another, but motor use ends qualification.

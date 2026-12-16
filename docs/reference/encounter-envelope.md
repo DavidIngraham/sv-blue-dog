@@ -129,7 +129,7 @@ Reducing ownship speed lowers head-on closing speed, but does not necessarily so
 ## Can I exclude a rare or difficult target class?
 
 The current scope includes all twelve classes above. The
-[challenge](../../models/gorge-challenge.sysml) retains collision avoidance,
+[challenge](../../models/archive/gorge/gorge-challenge.sysml) retains collision avoidance,
 applicable nonimpediment duties and other navigation obligations. Class-specific allocation
 changes how I substantiate the response, not which river users count.
 

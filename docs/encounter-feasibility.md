@@ -1,5 +1,20 @@
 # Seeing hazards early enough to act
 
+[Science mission](index.md) · [Gorge archive](archive.md)
+
+## What can the N1 actually establish?
+
+SC-01 carries an AIS receiver as its only onboard traffic sensor. Traffic that sends no usable report remains unobserved by that channel. A clear display cannot establish a clear reach. Keep identification, age and reception health with each track. Suspend work if coverage required by the reviewed operating plan disappears.
+
+I would compare the vessel’s recorded traffic picture with an independent observer during a supervised pilot. Include craft that transmit nothing. An earlier camera detection calculation provides no credit for the [current architecture](architecture.md).
+
+## Archived passage study
+
+<details>
+<summary>Historical configurations, calculations and engineering references</summary>
+
+The [Gorge baseline](archive.md) below retains its original study assumptions. References to a current candidate, required voyage or qualification apply within that historical context only. Use the [SC-01 register](requirements.md) for the active mission.
+
 **OOSEM:** System requirements, logical behavior, trades and virtual evidence · [Current assessment](current-assessment.md)
 
 Can Blue Dog detect a hazard early enough to avoid it? I first work backward from closing speed and maneuver time to the observation distance needed. Then I compare sensing approaches, their electrical cost and the behavior of IC-01 when those capabilities operate together.
@@ -328,3 +343,5 @@ Measure the boat's achieved swept maneuver and time under both tacks, low wind a
 For recovery, establish surveyed water approaches and shore access, installed upright and inverted thrust/power, current authority, retention and retrieval arrangements. Inject loss of sensing, steering and power to establish which recovery functions remain independent. Until those measurements exist, the useful outcome is an explicit architecture gap and a testable experiment, not risk closure.
 
 **Next:** [Power and energy budget for the Gorge candidate](energy.md) · [Series guide](index.md)
+
+</details>

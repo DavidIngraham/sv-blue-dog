@@ -63,6 +63,7 @@ jobs:
       - run: uv run python -m tools.publishing.srr --run 2026-10-13-srr-readiness
       - name: Check current SRR candidate matches replay evidence
         run: git diff --exit-code -- models/evidence/srrcurrent.sysml
+      - run: uv run python -m tools.boat_analysis.cli science
       - run: uv run python -m tools.boat_analysis.cli prepare
       - run: uv run python -m tools.boat_analysis.cli evidence-check
       - name: Check reusable SysML Python interface

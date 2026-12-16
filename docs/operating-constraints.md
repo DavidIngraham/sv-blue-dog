@@ -1,5 +1,22 @@
 # Establishing operating constraints
 
+[Science mission](index.md) · [Gorge archive](archive.md)
+
+## Which reach can support a pilot?
+
+Start with a short, accessible reach and an independent reference. Establish local access, weather and current limits, other water users, intervention authority, retrieval time and permissions for the intended activities. Recheck those conditions at launch and before each new segment.
+
+The operational controller receives AIS reports only. The operator must account for non-reporting traffic by other reviewed means or keep the boat ashore. Loss of a required watch or a reliable return estimate suspends new sampling. The response to drift, lost link or failed propulsion has to be defined for that reach. A planned dock cannot be counted as available energy.
+
+The [monitoring studies](simulation-studies.md#persistent-river-monitoring) offer trial inputs. The operator still has to establish an operating envelope for [SC-01](architecture.md).
+
+## Archived passage study
+
+<details>
+<summary>Historical configurations, calculations and engineering references</summary>
+
+The [Gorge baseline](archive.md) below retains its original study assumptions. References to a current candidate, required voyage or qualification apply within that historical context only. Use the [SC-01 register](requirements.md) for the active mission.
+
 **OOSEM:** Mission and stakeholder needs · [Current assessment](current-assessment.md)
 
 The boat must make progress against river current, avoid traffic and remain recoverable when sailing stops. I use two environmental cases: ordinary operation during a selected weather window, and a more severe casualty exposure while the boat uses its allocated recovery response and awaits retrieval. These cases constrain the hull, rig, sensing and recovery allocation.
@@ -85,3 +102,5 @@ Review the proposed mission, waters, operating modes and equipment together. Sai
 The current obligations are shown in the [classification](requirements/requirements-safety.md#conspicuity-classification-and-recovery) and [conspicuity](requirements/requirements-safety.md#conspicuity-classification-and-recovery) views. Traffic also belongs in the [operating context and use cases](architecture.md). An applicability finding must identify the configuration and operating mode it covers. The [site and environment evidence](site-and-environment-evidence.md) records the route, bridge, recovery-site and exposure assumptions still requiring field confirmation.
 
 **Next:** [Requirements: what the boat must achieve](requirements.md) · [Series guide](index.md)
+
+</details>

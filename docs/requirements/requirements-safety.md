@@ -1,10 +1,12 @@
 # Traffic safety, communications and monitoring
 
+> **Gorge archive.** These are historical passage obligations. Use the [active SC-01 register](../requirements.md) for environmental monitoring.
+
 [Requirements overview](../requirements.md) · [Current assessment](../current-assessment.md)
 
 Finishing the course cannot take priority over other river users. The boat needs onboard traffic assessment, conspicuous behavior and a recovery response when a required safety capability is lost. Shore telemetry lets me observe the attempt; intervention ends qualification.
 
-The [challenge rules](../../models/gorge-challenge.sysml) apply to the whole operation, including the team. Entry evidence identifies hardware and software, operating limits, operator competence and coverage, command authority, recovery readiness and applicable external coordination. Safety responsibilities continue through retrieval. Material changes require reassessment of affected evidence; organizer approval is distinct from regulatory authorization.
+The [challenge rules](../../models/archive/gorge/gorge-challenge.sysml) apply to the whole operation, including the team. Entry evidence identifies hardware and software, operating limits, operator competence and coverage, command authority, recovery readiness and applicable external coordination. Safety responsibilities continue through retrieval. Material changes require reassessment of affected evidence; organizer approval is distinct from regulatory authorization.
 
 These owner-defined obligations draw on the operating-plan and coordination intent of [USCG 5P-WI-002(1), sections D and F](https://www.dco.uscg.mil/Portals/9/DCO%20Documents/5p/CG-5PC/CG-CVC/CVC_MMS/5P-WI-002%281%29%20Oversight%20of%20Unmanned%20Autonomous%20and%20Remote-Control%20Operations-Final.pdf). The guidance is not itself a regulation. Blue Dog's [allocated requirements](../../models/vehicle/requirements/operations-assurance.sysml) retain optional onboard recovery and safe autonomous continuation during communications outages. Authentication, freshness, replay rejection and exclusive authority protect emergency control; an operator cannot suppress a necessary safety response.
 

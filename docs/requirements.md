@@ -1,6 +1,26 @@
-# Requirements: what the boat must achieve
+# What must the observing system deliver?
 
-Blue Dog must sail one Bingen-Stevenson-Bingen circuit using onboard control and sail power. It must detect hazards, preserve enough energy for recovery and record the attempt. My construction and handling requirements also determine what I can build and operate. The six references below give the detailed limits and planned checks.
+[Science mission](index.md) · [Gorge archive](archive.md)
+
+## What counts as success?
+
+I want a usable observation at the agreed place, depth and time. A radio report proves that the boat communicated. Scientific credit requires an identified instrument, traceable context and an accepted match to the intended reference. A missed appointment remains in the schedule even if the boat is under repair.
+
+The [science register](../models/science/requirements.sysml) defines the active system requirements. These are proposed engineering obligations. Product tolerances, campaign duration and cost targets still require agreement with the data user. The [verification plan](validation-plan.md) describes how to challenge each one.
+
+```sysml-report BlueDogScienceRequirements::Obligations
+```
+
+[Compare the SC-01 configurations](results.md).
+
+## Archived passage requirements
+
+<details>
+<summary>Historical configurations, calculations and engineering references</summary>
+
+The [Gorge baseline](archive.md) below retains its original study assumptions. References to a current candidate, required voyage or qualification apply within that historical context only. Use the [SC-01 register](requirements.md) for the active mission.
+
+The archived challenge required one Bingen-Stevenson-Bingen circuit using onboard control and sail power. It must detect hazards, preserve enough energy for recovery and record the attempt. My construction and handling requirements also determine what I can build and operate. The six references below give the detailed limits and planned checks.
 
 - **Complete one independent, sail-only round trip.** Start at the Bingen gate, round Buoy 16 near Stevenson and return. Safe waiting is allowed; motor use, intervention, anchoring, grounding or refuge ends qualification.
 - **Make decisions onboard.** Shore communications support observation. Their loss must not remove navigation or safety capability.
@@ -21,7 +41,7 @@ The [dock-study requirements](../models/missions/dock-monitoring.sysml) add a re
 
 The [wave-monitoring coverage contract](../models/missions/wave-monitoring.sysml) additionally keeps unsupported motion and force-balance conditions out of observation claims. A regular-wave calculation that completes outside its domain is not accepted performance. Provisional tilt and acceleration limits can reject sampling while navigation remains possible; the instrument and scientific use must supply the eventual limits.
 
-The [independent Gorge challenge](../models/gorge-challenge.sysml) sets entrant
+The [independent Gorge challenge](../models/archive/gorge/gorge-challenge.sysml) sets entrant
 and organizer rules for any suitable vessel. Blue Dog's requirements allocate
 those obligations to this boat and its supporting team; its course and equipment choices do not define
 the challenge for other entrants.
@@ -66,3 +86,5 @@ Each reference starts with the design consequence, then offers expandable model 
 These obligations have to fit in one boat. The next article examines the mass and energy needed for sensing, sailing and independent recovery in IC-01.
 
 **Next:** [IC-01 candidate results](results.md) · [Series guide](index.md)
+
+</details>

@@ -211,7 +211,7 @@ package BlueDogDocuments {
     }
     part def ChallengeBrief :> Document {
         attribute redefines title = "Trans-Gorge challenge";
-        part intro : Paragraph { attribute redefines text = "The challenge is defined independently of any vehicle in gorge-challenge.sysml under GorgeChallenge. Blue Dog references these rules. The statements below are generated from that model. Read the linked qualification conditions and open issues with these rules; a statement or model check is not proof of completion."; }
+        part intro : Paragraph { attribute redefines text = "The archived challenge is defined independently of any vehicle in archive/gorge/gorge-challenge.sysml under GorgeChallenge. Blue Dog references these rules. The statements below are generated from that model. Read the linked qualification conditions and open issues with these rules; a statement or model check is not proof of completion."; }
         part rules : Table { calc rows : ChallengeStatements; }
         part context : Paragraph { part link : Link { attribute redefines text = "Qualification conditions and open issues"; attribute redefines target = "methods/modeling.md"; } }
         part derivation : Paragraph { part link : Link { attribute redefines text = "Challenge derivations"; attribute redefines target = "requirements/requirements-c-000.md"; } }

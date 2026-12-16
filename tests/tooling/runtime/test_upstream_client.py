@@ -18,7 +18,7 @@ def test_cli_shortens_local_sources_without_changing_input_identity(monkeypatch)
     from types import SimpleNamespace
     from tools.boat_analysis.model import runtime, external_tools
 
-    local = runtime.ROOT / "models" / "gorge-challenge.sysml"
+    local = runtime.ROOT / "models" / "science" / "mission.sysml"
     external = runtime.ROOT.parent / "external model.sysml"
     monkeypatch.setattr(runtime, "source_files", lambda models: (local, external))
     monkeypatch.setattr(external_tools, "tool_environment", lambda: {})

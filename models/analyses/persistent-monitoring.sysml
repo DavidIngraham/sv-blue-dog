@@ -60,11 +60,11 @@ package BlueDogMonitoringAnalysis {
         attribute proposal : String = "Add a persistent-observation research demonstration: station-area coverage and scheduled repeat transects over weeks, compared on common environmental histories and independent measurement QA.";
         attribute measures : String = "Report opportunity fraction, longest missing interval, completed scheduled circuits, energy/reserve, motor assistance, loss of site and servicing effort. Do not collapse concentration and flux into one score.";
         attribute alternatives : String = "Compare sail-only, hybrid, solar-electric and fixed stations. BlueDogDockConfiguration adds a separate shore-powered dock study with simultaneous sail/motor force, directional waves and explicit capture/charge cycles; the original undocked screen retains its assumptions.";
-        attribute ruleStatus : String = "Proposed complementary research track. Existing sailing qualification remains a separate passage demonstration. Owner/data-user agreement is still needed for scoring thresholds and any formal rule changes.";
+        attribute ruleStatus : String = "SC-01 is the current design direction. The study settings remain synthetic. User agreement is required for product acceptance.";
         attribute nextEvidence : String = "Agree coverage tolerances; measure full installed energy and propulsion; calibrate local environmental sequences; compare paired reference observations in an accessible multiweek pilot.";
     }
     dependency missionBasis from challengeDirection to BlueDogPersistentMonitoring::mission;
     dependency scientificBasis from challengeDirection to BlueDogMethaneMonitoring::eventCoverage;
-    dependency existingChallenge from challengeDirection to GorgeChallenge::transGorgeChallenge;
+    dependency existingChallenge from challengeDirection to BlueDogScience::mission;
     dependency observationResponsibility from challengeDirection to BlueDogPersistentMonitoring::scheduleObservations;
 }

@@ -1,5 +1,20 @@
 # Coupled sizing method
 
+[Science mission](index.md) · [Gorge archive](archive.md)
+
+## What should set the size of the boat?
+
+Start with the scheduled product, instrument mass and mounting position. Include water retained by the payload, power during warmup, access for exchange and the changing loading state. Size the usable battery for the longest unsupported leg with a conservative return and recovery reserve. Then close displacement, trim, righting, steering and structural margins with the actual mass distribution.
+
+The [partial SC-01 account](results.md) deliberately leaves those closure checks open. A dock or battery exchange changes unsupported duration. Each can change hull size even with the same two-week science schedule.
+
+## Archived passage study
+
+<details>
+<summary>Historical configurations, calculations and engineering references</summary>
+
+The [Gorge baseline](archive.md) below retains its original study assumptions. References to a current candidate, required voyage or qualification apply within that historical context only. Use the [SC-01 register](requirements.md) for the active mission.
+
 **OOSEM:** Trades, optimization and analysis · [Current assessment](current-assessment.md)
 
 How much boat is needed to carry the equipment and finish the Gorge round trip? Hull, rig, ballast and battery cannot be sized independently: extra battery increases displacement, which changes speed and therefore the energy needed to finish. I solve those couplings before comparing candidate mass and passage time. The static calculation supplies a candidate to the chronological mission simulation; it does not estimate a probability of success.
@@ -80,3 +95,5 @@ The older length-minimization search and fixed-hull-length continuation remain d
 [Search commands, diagnostic continuation and geometry exports](reference/sizing-workflow.md) document the executable workflow.
 
 **Next:** [Comparing sail architectures](sail-trade.md) · [Series guide](index.md)
+
+</details>

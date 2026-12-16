@@ -1,5 +1,7 @@
 # Mission, course completion and endurance
 
+> **Gorge archive.** These are historical passage obligations. Use the [active SC-01 register](../requirements.md) for environmental monitoring.
+
 [Requirements overview](../requirements.md) · [Current assessment](../current-assessment.md)
 
 The job is a finite, unassisted round trip from Bingen around Buoy 16 near Stevenson and back under sail. Course completion depends on progress over the ground, allowed launch conditions and preserved qualification throughout the attempt. These requirements define success before I choose a hull, rig or battery.

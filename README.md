@@ -1,10 +1,16 @@
 # SV Blue Dog
 
-Named after my blue heeler, Ozzy, Blue Dog is an autonomous sailboat project exploring sailing, desktop manufacturing and complete-system design. I want a small, dog-sized vessel to help develop affordable environmental sampling technologies for measurements that cannot be conducted remotely, and to learn more about Columbia River system ecology, especially harmful algal blooms. The current design mission is one finite Trans-Gorge round trip: a technology-development challenge supporting that longer-term purpose.
+Named after my blue heeler, Ozzy, Blue Dog is an autonomous sailboat project exploring sailing, desktop manufacturing and complete-system design. I want a small, dog-sized vessel to help develop affordable environmental sampling technologies for measurements that cannot be conducted remotely, and to learn more about Columbia River system ecology, especially harmful algal blooms. The active mission is **SC-01**, repeat observations in a Columbia River reach with a fixed reference, explicit quality checks and a recovery plan.
 
 Start with the [project journey](docs/restarting-sv-blue-dog.md), [development series](docs/index.md), and [focused requirements](docs/requirements.md).
 
 The [running OOSEM maturity assessment](docs/current-assessment.md) connects each engineering layer to its current evidence, unresolved questions and next useful investigation.
+
+## Run the science mission
+
+After setup, run `uv run python -m tools.boat_analysis.cli science`. This loads the [standalone science sources](models/science/sources.json), checks the requirement allocations and planned verification links, and writes a fingerprinted sail and hybrid comparison to `build/analysis/SC-01/mission.json`. Use the [study guide](docs/simulation-studies.md) for the separate multiweek navigation and docking simulations.
+
+The [Gorge Challenge archive](docs/archive.md) preserves the former course, rules and equipment studies at tag `gorge-challenge-2026-12-16`. Full preparation also builds historical calculations for reproducibility. The active campaign has no passage score.
 
 ## Repository
 
@@ -15,13 +21,14 @@ The [running OOSEM maturity assessment](docs/current-assessment.md) connects eac
 - `evidence/`: immutable recorded runs with provenance.
 - `tests/model/`: native model consistency and engineering objectives.
 - `tests/tooling/`: runtime adapters, external numerical methods, evidence and publishing checks.
-- [CAD](cad/): the earlier manufacturing and wing-sail prototype, distinct from the challenge vessel.
+- [CAD](cad/): wing, radio, wind and power prototypes. Installed qualification remains open.
 
 ## Work locally
 
 ```sh
 python tools/boat_analysis/model/install.py
 uv sync --locked
+uv run python -m tools.boat_analysis.cli science
 uv run python -m tools.boat_analysis.cli validate
 uv run python -m tools.boat_analysis.cli prepare
 uv run python -m tools.publishing.build

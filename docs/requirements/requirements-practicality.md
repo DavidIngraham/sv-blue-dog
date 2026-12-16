@@ -1,5 +1,7 @@
 # Manufacturing, handling and serviceability
 
+> **Gorge archive.** These are historical passage obligations. Use the [active SC-01 register](../requirements.md) for environmental monitoring.
+
 [Requirements overview](../requirements.md) · [Current assessment](../current-assessment.md)
 
 I want to manufacture, transport, assemble, launch and retrieve the boat myself. Printed parts must fit my 250 × 250 × 250 mm printer; assembled structures may be larger. Those owner constraints shape the construction and handling of the intended IC-01-scale first build.

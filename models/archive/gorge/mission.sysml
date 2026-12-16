@@ -1,4 +1,6 @@
 package BlueDogMission {
+    doc /* Archived passage baseline. Scope.current is relative to that historical
+     * experiment only. Current project authority is BlueDogScience::mission. */
     private import BlueDogRequirementsEnvironment::*;
         action def TransGorgeMission {
             doc /* Prepare and launch at Bingen, sail to the buoy 16 rounding near Stevenson, return through the Bingen finish gate, and retrieve the boat and its records. Throughout the circuit, manage energy, monitor hazards and health, communicate with shore and record progress. Qualification requires onboard control without operator intervention. The course, operating conditions and recovery sites require review before launch; completion has no time limit.*/
@@ -13,7 +15,7 @@ package BlueDogMission {
             action recordMissionData;
         }
         action def EnvironmentalSamplingMission {
-            doc /* Candidate future scenario: plan an ecological sampling campaign, reach the selected Columbia River observation area, collect in-situ measurements or samples, preserve their context and quality, and return for retrieval. Harmful algal blooms are the priority learning topic. This descriptive scenario has no selected payload, allocated scientific performance, executable sampling behavior or accepted evidence.*/
+            doc /* Historical precursor to SC-01: plan an ecological sampling campaign, reach the selected Columbia River observation area, collect in-situ measurements or samples, preserve their context and quality, and return for retrieval. Harmful algal blooms are the priority learning topic. This descriptive scenario has no selected payload, allocated scientific performance, executable sampling behavior or accepted evidence.*/
             action reachObservationArea;
             action maintainObservationArea;
             action measureAndRecordConditions;

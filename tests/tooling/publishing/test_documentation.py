@@ -77,3 +77,19 @@ def test_rendered_internal_links_and_fragments_resolve(rendered_site):
             ):
                 missing.append(f"{page.relative_to(rendered_site)} -> {link}")
     assert not missing, "\n".join(missing)
+
+
+def test_science_is_the_published_design(rendered_site):
+    """Require native SC-01 statements, matching trials and a distinct historical scope."""
+    pages = rendered_site / "imports/docs"
+    index = (pages / "index.md").read_text(encoding="utf-8")
+    assert "SC-01" in index and "archive.md" in index
+    for page, prefix in [("requirements", "SC-"), ("validation-plan", "V-SC-")]:
+        source = (pages / f"{page}.md").read_text(encoding="utf-8")
+        active, archived = source.split("## Archived passage", 1)
+        assert "sysml-report" not in active
+        assert "Gorge baseline" in archived
+        for number in range(1, 15):
+            assert f"{prefix}{number:03d}" in active
+    architecture = (pages / "architecture.md").read_text(encoding="utf-8")
+    assert "rotatingMast" in architecture.split("## Archived passage", 1)[0]

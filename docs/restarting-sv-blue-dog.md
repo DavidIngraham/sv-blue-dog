@@ -2,17 +2,17 @@
 
 **Introduction** · [Current assessment](current-assessment.md)
 
-SV Blue Dog is my personal project to design and build a small autonomous sailboat that can travel from Bingen to buoy 16 near Stevenson and back without intervention, while I monitor it from shore. Longer term, I want to help develop affordable environmental sampling technologies for measurements that cannot be conducted remotely, and learn more about the ecology of the Columbia River system, especially harmful algal blooms. It brings together things I want to learn—sailing, desktop manufacturing and digital engineering—with the fun of building a complete robot that can look after itself on the water. The name comes from my blue heeler, Ozzy: another small, independent creature with plenty of energy and ideas of his own.
+SV Blue Dog is my personal project to design and build a small autonomous sailboat for repeat visits to the Columbia River. I want to help develop affordable environmental sampling technologies for measurements that cannot be conducted remotely, and learn more about the ecology of the Columbia River system, especially harmful algal blooms. It brings together things I want to learn—sailing, desktop manufacturing and digital engineering—with the fun of building a complete robot that can look after itself on the water. The name comes from my blue heeler, Ozzy: another small, independent creature with plenty of energy and ideas of his own.
 
 Microtransat—the challenge of sending an autonomous sailing boat across the Atlantic—gave me an idea for something closer to home: an even more micro “trans-gorge” boat.
 
-The purpose of the Gorge Challenge is to encourage technology development for affordable environmental sampling. The eventual scientific work needs *in-situ* measurements—measurements made at the water or on collected material. I still need to choose the ecological questions, sampling methods and cost targets. A completed sailing course will demonstrate the declared sailing task; useful ecological measurements will need their own evidence.
+I first imagined a sail-only round trip from Bingen to buoy 16 near Stevenson. That [challenge](archive.md) gave me a concrete sailing problem. What I want to find out on the water is how much useful information I can collect by returning to the same area over and over.
 
-My initial inspiration was the Gorge Blowout course. Adding a return journey made it a much more demanding challenge: the boat would have to sail both ways and make progress against the river current. For the current design, that finite round trip is the goal. A faster boat might tolerate a higher hourly failure rate and still be more likely to finish because it spends less time exposed; that [speed–reliability trade](reliability.md#can-a-faster-boat-be-more-likely-to-finish) is part of what makes the challenge interesting.
+My initial inspiration was the Gorge Blowout course. Adding a return journey made it a much more demanding challenge: the boat would have to sail both ways and make progress against the river current. For that study, I chose a finite round trip. A faster boat might tolerate a higher hourly failure rate and still be more likely to finish because it spends less time exposed; that [speed–reliability trade](reliability.md#can-a-faster-boat-be-more-likely-to-finish) is part of what makes the challenge interesting.
 
-The shorter distance does not make every part of the problem easier. I expect traffic avoidance to be more demanding here than during the open-ocean portion of a Microtransat crossing: commercial traffic, recreational boats, paddlers, windsurfers, wingfoilers and kiters share a confined river corridor. Blue Dog has less room to resolve encounters, and some of those users move quickly or are difficult to detect. Ocean crossings have shipping lanes and busy coastal approaches too, but the Gorge puts shared-water navigation at the center of this first mission. I need to establish where and when that traffic concentrates through the [location and traffic assessment](site-and-environment-evidence.md#traffic-risk-by-location-and-arrival-window).
+The shorter distance does not make every part of the problem easier. I expect traffic avoidance to be more demanding here than during the open-ocean portion of a Microtransat crossing: commercial traffic, recreational boats, paddlers, windsurfers, wingfoilers and kiters share a confined river corridor. Blue Dog has less room to resolve encounters, and some of those users move quickly or are difficult to detect. Ocean crossings have shipping lanes and busy coastal approaches too, but the Gorge puts shared-water navigation at the center of that course. I need to establish where and when that traffic concentrates through the [location and traffic assessment](site-and-environment-evidence.md#traffic-risk-by-location-and-arrival-window).
 
-The picture in my head is the classic westerly Gorge day. With wind from the west, the outbound leg toward Stevenson is windward with the current; the return is downwind against it. I plan to choose a favorable weather window for the qualifying attempt, even though I also want to test in winter. Easterlies reverse that sailing problem and deserve much more attention in winter. The [seasonal weather study](operating-constraints.md#gorge-weather-and-launch-windows) gives those cases an observed context, rather than treating every wind direction as equally representative. Year-round unattended operation remains a later goal.
+The picture in my head is the classic westerly Gorge day. With wind from the west, the outbound leg toward Stevenson is windward with the current; the return is downwind against it. I had planned to choose a favorable weather window for the qualifying attempt, even though I also want to test in winter. Easterlies reverse that sailing problem and deserve much more attention in winter. The [seasonal weather study](operating-constraints.md#gorge-weather-and-launch-windows) gives those cases an observed context, rather than treating every wind direction as equally representative. Year-round unattended operation remains a later goal.
 
 ![Map of the Columbia River Gorge challenge, from Bingen past Hood River to Stevenson, then back upstream.](figures/gorge-course-map.svg)
 
@@ -44,7 +44,7 @@ The [current assessment](current-assessment.md) connects the mission, requiremen
 
 ### Try the configuration decisions
 
-This is the web of choices I was trying to hold in my head. Start with IC-01 and change its wing, hull or appendages. The sketch follows the geometry inputs; the other controls expose the construction and equipment assumptions that feed the full sizing analysis. Its rigid wing is the geometry used in this calculation, not a selected rig.
+This is the web of choices I was trying to hold in my head. Start with the archived IC-01 and change its wing, hull or appendages. The sketch follows the geometry inputs; the other controls expose the construction and equipment assumptions that feed the full sizing analysis. Its rigid wing is the geometry used in this calculation, not a selected rig.
 
 ```design-explorer
 {"src":"https://davidingraham.github.io/sv-blue-dog/assets/design-explorer/design.json"}
@@ -58,19 +58,8 @@ The applet lets you explore and save a proposed configuration. It does not run t
 
 ## The boat I intend to build
 
-**IC-01 is my working candidate for a boat with independent onboard recovery.** I intend to refine a boat at this scale into the first physical build. The model identifies concrete processor, camera, signaling, storage and recovery assemblies, with engineering estimates for their mass and demand. The rig remains an open comparison, and the selected equipment still needs installation and physical qualification.
+My working design is [SC-01](results.md). I want one person to be able to carry it to an accessible reach, launch it, retrieve it and exchange a pack. The wing should earn its place by helping me return for another observation. A small motor may make a visit possible in a calm or get the boat back to shore. I need to measure the cost of both choices.
 
-NR-01 explores a different allocation: team members with a kayak recover the boat. The challenge requires recovery means but permits either approach. NR-01 removes the recovery-only hardware; it still needs safety functions, flotation, component retention and a credible retrieval plan.
+My first step is to agree on a useful observation with someone who can check it independently. That determines how closely I need to return to the same place and how much time I can afford to spend charging or repairing the boat.
 
-| Configuration | Recovery allocation | Retained hull dimensions | Modeled mass | Battery capacity |
-| --- | --- | --- | --- | --- |
-| IC-01 | Independent onboard recovery | 1.2 m length, 0.42 m beam | 25.61 kg | 2,004.48 Wh main + 250.56 Wh recovery |
-| NR-01 | Team retrieval by kayak | Same | 20.62 kg | 2,004.48 Wh main |
-
-These masses include the selected equipment estimates. Their common geometry is a starting point, not a completed installation layout or a sailing result at these masses. Sensing and recovery add demand and weight; supporting them changes the battery, hull and sailing solution together. The [candidate results](results.md) distinguish current accounting from configuration-specific sailing evidence and the solar comparison.
-
-Local simulations exercise archived IC-01 configurations sailing, avoiding encounters and recovering after failures. They identify useful behaviors and uncertainties, while full-course performance for the selected installation and the physical boat remain ahead. The [current assessment](current-assessment.md#integrated-simulation-evidence) records what those results support.
-
-The next decisions depend on measurements: which rig works best across both tacks, what the sensing installation actually consumes, how the boat maneuvers, and whether the allocated recovery means works after a casualty. I will use component experiments and progressively integrated trials to turn the candidate into a buildable design. The [current assessment](current-assessment.md) identifies which evidence would change those decisions.
-
-**Next:** [Mission, context and architecture](architecture.md) · [Series guide](index.md)
+[Which observations matter?](ecological-sampling.md) · [Series guide](index.md)

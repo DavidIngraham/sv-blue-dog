@@ -112,12 +112,6 @@ package BlueDogConfigurationInstalledStorage {
          * Re-evaluate the existing command and reserve policy per load.
          * The result alone never commands motion or authorizes an update. */
     }
-    dependency exchangeObjective from ExchangePermitted to BlueDogRequirementsHandling::batteryServiceIsolation;
-    dependency supplyObjective from SupplyQualified to BlueDogRequirementsOperation::brownoutRecovery;
-    dependency readinessObjective from OperationPermitted to BlueDogRequirementsOperation::activationAuthority;
-    dependency primarySupervision from BlueDogControlDeployment::nr01::controller to SupplyQualified;
-    dependency independentSupervision from BlueDogArchitecturePhysical::ic01::recoveryController to SupplyQualified;
-    dependency sailingSupervision from BlueDogArchitecturePhysical::ic01::primaryController to SupplyQualified;
 
     part main : Pack {
         attribute :>> parallelCount = 32;

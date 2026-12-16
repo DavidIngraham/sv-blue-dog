@@ -131,8 +131,4 @@ package BlueDogPowerSupervisor {
     dependency readiness from DriveEligible to BlueDogConfigurationInstalledStorage::OperationPermitted;
     dependency hysteresis from BankSupervisor to BlueDogConfigurationInstalledStorage::SupplyQualified;
     dependency isolation from BankSupervisor to BlueDogConfigurationInstalledStorage::ExchangePermitted;
-    dependency driveTest from BlueDogVerificationRequirements::LowEnergyRecoveryVerification to DriveEligible;
-    dependency bankTest from BlueDogVerificationRequirements::ServiceabilityVerification to BankSupervisor;
-    dependency transferTest from BlueDogVerificationRequirements::LowEnergyRecoveryVerification to GrantSharedFeed;
-    dependency updateTest from BlueDogVerificationRequirements::InstalledFirmwareVerification to BankSupervisor;
 }

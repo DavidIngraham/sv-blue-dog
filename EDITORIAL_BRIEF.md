@@ -1,4 +1,8 @@
-# Blue Dog revision brief — 16 October 2026
+# Blue Dog editorial scope — 16 December 2026
+
+Use [SC-01](docs/index.md) and the [current assessment](docs/current-assessment.md) for mission scope, equipment and evidence. Start with the research question, the reference observation, data gaps and the cost of repeat visits. The [Gorge archive](docs/archive.md) preserves the earlier passage policy and candidates. The dated brief below applies only to that historical material.
+
+## Archived revision brief — 16 October 2026
 
 ## Accepted owner decisions
 

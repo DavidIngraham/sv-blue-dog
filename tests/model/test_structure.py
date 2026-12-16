@@ -58,7 +58,7 @@ def test_challenge_is_standalone():
     """Load the independent challenge without depending on the vessel model."""
     from tools.boat_analysis.model.runtime import ROOT
 
-    path = ROOT / "models/gorge-challenge.sysml"
+    path = ROOT / "models/archive/gorge/gorge-challenge.sysml"
     challenge = parse_model(((str(path), path.read_text()),), strict=True)
     assert challenge.get("GorgeChallenge::transGorgeChallenge") is not None
     assert challenge.get("BlueDog") is None
@@ -68,7 +68,7 @@ def test_standalone_challenge_rejects_a_boat_dependency():
     """Introduce an unavailable vessel reference and require native rejection."""
     from tools.boat_analysis.model.runtime import ROOT
 
-    path = ROOT / "models/gorge-challenge.sysml"
+    path = ROOT / "models/archive/gorge/gorge-challenge.sysml"
     source = path.read_text()
     probe = "package BoatCouplingProbe { dependency invalid from GorgeChallenge::transGorgeChallenge to BlueDogRequirements::roundTrip; }"
     # This check must fail if a boat reference is introduced without its model.

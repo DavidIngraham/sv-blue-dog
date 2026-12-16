@@ -4,7 +4,15 @@ The model owns requirements, assumptions, rationale and analysis contracts. [Doc
 
 [AGENTS.md](../AGENTS.md) governs how agents work. This README defines modeling conventions and locates authoritative definitions; it does not impose additional mission rules or select designs. Read the linked SysML definitions before changing engineering behavior or applicability. Resolve conflicting definitions explicitly, with rationale, rather than treating a prose summary as a new source of policy.
 
-The independent challenge is defined in [gorge-challenge.sysml](gorge-challenge.sysml)
+## Current science baseline
+
+Start with [SC-01](science/mission.sysml), the [system requirements and verification cases](science/requirements.sysml) and the [resource comparison](science/budget.sysml). The [source manifest](science/sources.json) loads independently of passage rules with `uv run python -m tools.boat_analysis.cli science`. Query `BlueDogScienceRequirements::Coverage` for the current campaign. Its planned verification links provide no installed evidence.
+
+The project retains a combined analysis workspace for numerical studies. The [archived scope](../docs/archive.md) includes the historical design identifiers, audits and analysis settings described below. Archived names such as current sizing refer to their study dates.
+
+## Historical challenge and shared study conventions
+
+The independent challenge is defined in [gorge-challenge.sysml](archive/gorge/gorge-challenge.sysml)
 under `GorgeChallenge`. Its rules do not depend on a boat design. Blue Dog adopts
 those rules through native references, while its course proposal, mission choice,
 allocated requirements, studies and verification cases remain project-owned.
@@ -354,7 +362,7 @@ For an engineering change, follow the affected path from mission need and operat
 
 Named configurations own design values and capability assumptions. For the IC-01 candidate, [BlueDogConfigurationIC01](configurations/ic01.sysml) defines `design` and `integration`; [design decisions](vehicle/decisions/design.sysml) record candidate and trade status. Project analyses bind a named subject and its assumptions to reusable calculations. An analysis must identify its subject, applicability and input provenance, and reject unsupported subjects rather than silently mixing configurations. Archived solutions can supply numerical initial guesses, but cannot silently supply current design values. Preserve exact recorded design values when establishing a baseline; extra decimal places do not imply measurement precision.
 
-Maintain the distinction between descriptive scenarios, executed supervisory decisions, conditional numerical feasibility and accepted physical evidence. Required observations that are missing must not silently become confirmed capability. Qualification and recovery obligations belong in the [mission](missions/mission.sysml) and [vehicle requirements](vehicle/requirements/mission.sysml); [mission logic](vehicle/behavior/mission-policy.sysml) implements supervisory policy. State transitions, persistence and reset conditions must agree with those obligations. Test both fault entry and restoration, including interacting faults and event ordering where relevant, rather than inferring policy from a successful nominal run.
+Maintain the distinction between descriptive scenarios, executed supervisory decisions, conditional numerical feasibility and accepted physical evidence. Required observations that are missing must not silently become confirmed capability. Qualification and recovery obligations belong in the [mission](archive/gorge/mission.sysml) and [vehicle requirements](vehicle/requirements/mission.sysml); [mission logic](vehicle/behavior/mission-policy.sysml) implements supervisory policy. State transitions, persistence and reset conditions must agree with those obligations. Test both fault entry and restoration, including interacting faults and event ordering where relevant, rather than inferring policy from a successful nominal run.
 
 Report native pass, fail, inconclusive and error outcomes without collapsing missing input into success. Not-applicable is a separate scope decision (for example, inactive ocean-study requirements during a Gorge review), not a fabricated fifth native verdict. Analysis completion with a `reserveFits=false` output means the calculation ran; it does not mean the recovery route passed.
 
