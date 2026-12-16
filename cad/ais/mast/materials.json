@@ -1,0 +1,25 @@
+{
+  "expression": "(BlueDogAnalysisSizing::Inputs.materialValues, BlueDogRequirementsStructure::material.resinGlassRatio)",
+  "revision": "df402e904b2d227aef4718b908adcf3630241706",
+  "values": {
+    "tapeWidth": 0.03,
+    "printTile": 0.23,
+    "tapeDryMass": 0.2,
+    "petgDensity": 1270,
+    "hullPrintWall": 0.0008,
+    "finishingMass": 0.1,
+    "ribHeight": 0.01,
+    "glassDensity": 2550,
+    "epoxyDensity": 1180,
+    "foilPrintWall": 0.0004,
+    "resinGlassRatio": 1
+  },
+  "sources": {
+    "models/analyses/structural-basis.sysml": "5a5027dfa9d1e7b000922a35eaed93184e515ce8148ea4db02ec64704ee7180a",
+    "models/analyses/sizing.sysml": "e3264047e7fa41e2e0ab354c9b04c25d8b5a1fe1f836919c4b48d5f824bb8169",
+    "models/vehicle/requirements/structure.sysml": "93fc3e5103930f0470267a492a60605a7a902d318d32eb0c6a9bc1d27c6d5ba4",
+    "models/libraries/mechanics/mass.sysml": "e3bfc485dfe819217f7872e438405c6f0f05eacf64de362ffe8659b34f93f43e",
+    "models/vehicle/requirements/mission.sysml": "61b276a541cc86ed15dd4b4891b2b3211c33399c7d8a06b31f60fb2c8c7d2c10",
+    "tools/boat_analysis/model/opensysml.json": "d3c72191262d8e4365a4ae25872b8ff387cbf398088862978e7dc273804d9a69"
+  }
+}

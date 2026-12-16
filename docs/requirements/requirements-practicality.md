@@ -153,10 +153,12 @@ package Page_practicality_24 {
         expose BlueDogRequirementsHandling::postServiceActuation;
         expose BlueDogRequirementsHandling::postServiceSealing;
         expose BlueDogRequirementsHandling::replacementDuration;
+        expose BlueDogRequirementsHandling::batteryServiceIsolation;
         expose BlueDogRequirements::serviceability;
         metadata Layout about BlueDogRequirementsHandling::nondestructiveService { x = 0; y = 0; }
         metadata Layout about BlueDogRequirementsHandling::postServiceActuation { x = 320; y = 0; }
         metadata Layout about BlueDogRequirementsHandling::postServiceSealing { x = 640; y = 0; }
+        metadata Layout about BlueDogRequirementsHandling::batteryServiceIsolation { x = 320; y = 400; }
         metadata Layout about BlueDogRequirementsHandling::replacementDuration { x = 960; y = 0; }
         metadata Layout about BlueDogRequirements::serviceability { x = 0; y = 400; }
     }

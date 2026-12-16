@@ -1,0 +1,581 @@
+{
+  "runtime": "df402e904b2d227aef4718b908adcf3630241706",
+  "configuration": [
+    "BlueDogSailingLoop::Inputs",
+    "BlueDogAnalysisConfigurationMass::NR01",
+    "BlueDogSailingLoop::Spectrum",
+    "BlueDogUpwind::Power",
+    "BlueDogUpwind::Rates",
+    "BlueDogWingSearch::Inputs"
+  ],
+  "study": "f96635bbdc6124b95263fe25fb42dd4d3b8c91b67fd48e02a797ec0d62a77052",
+  "pairs": "5a712f69410328ae36ce0feae979be885e68d6e76d243830d72fd4be3b999c71",
+  "source": "c4bc8af10f8edea348104e8eb253808440a66f76645a8218ef179e5e68620a94",
+  "binary": "8df9235ad7191c21f1fc4f087b49e00ab627d9b19703f1bb0e4a0f1479992c19",
+  "batch": "cb42f4091436dc85f6d12d72003b0b8c24cba39eac83831a77e2626b1b17aa58",
+  "results": "2f1f5b3322fad06b07bb115545e852547383901554ca6cbf0f28947fe9d82b1d",
+  "index": "1334ae8e40ed76f49ab97898c741fe9f6cf4f0fd1a01210870529bea12eaacb0",
+  "cases": {
+    "intercept": {
+      "n": 48,
+      "terminal": {
+        "finish": 25,
+        "timeout": 22,
+        "await_team": 1
+      },
+      "byFault": {
+        "None": 47,
+        "Domain": 1
+      },
+      "avoided": 48,
+      "latestFirstAvoidMs": 2500,
+      "minClearanceM": 8.322264284321168,
+      "minBankM": 64.61664653840518,
+      "minReserveWh": 1385.6691501901066,
+      "meanWh": 2.6144595608225245,
+      "meanLongestGapS": 111.83333333333333,
+      "meanRmsCrossM": 8.185034434643335,
+      "allCells": 36,
+      "both": 25,
+      "eligible": 4727,
+      "attempts": 6926,
+      "requests": 1,
+      "hazards": {},
+      "newHazards": [],
+      "lostCells": 3,
+      "lostFinishes": 3,
+      "lostRequests": 37,
+      "gainedFinishes": 25
+    },
+    "crossing": {
+      "n": 48,
+      "terminal": {
+        "finish": 48
+      },
+      "byFault": {
+        "None": 48
+      },
+      "avoided": 48,
+      "latestFirstAvoidMs": 3500,
+      "minClearanceM": 8.3841021571314,
+      "minBankM": 80.80612666996004,
+      "minReserveWh": 1388.1376045417464,
+      "meanWh": 0.6180520054693659,
+      "meanLongestGapS": 84.95833333333333,
+      "meanRmsCrossM": 3.245050949880639,
+      "allCells": 48,
+      "both": 48,
+      "eligible": 1561,
+      "attempts": 1613,
+      "requests": 0,
+      "hazards": {},
+      "newHazards": [],
+      "lostCells": 0,
+      "lostFinishes": 0,
+      "lostRequests": 0,
+      "gainedFinishes": 0
+    },
+    "no_actor": {
+      "n": 48,
+      "terminal": {
+        "finish": 46,
+        "timeout": 2
+      },
+      "byFault": {
+        "None": 48
+      },
+      "avoided": 22,
+      "latestFirstAvoidMs": 231500,
+      "minClearanceM": null,
+      "minBankM": 71.26015924588651,
+      "minReserveWh": 1385.7085232799293,
+      "meanWh": 2.211688507031719,
+      "meanLongestGapS": 117.125,
+      "meanRmsCrossM": 7.927469734777507,
+      "allCells": 48,
+      "both": 46,
+      "eligible": 5079,
+      "attempts": 5896,
+      "requests": 0,
+      "hazards": {},
+      "newHazards": [],
+      "lostCells": 0,
+      "lostFinishes": 2,
+      "lostRequests": 1,
+      "gainedFinishes": 1
+    },
+    "blind": {
+      "n": 48,
+      "terminal": {
+        "collision": 18,
+        "finish": 28,
+        "timeout": 2
+      },
+      "byFault": {
+        "None": 48
+      },
+      "avoided": 15,
+      "latestFirstAvoidMs": 231500,
+      "minClearanceM": -0.013342522227587139,
+      "minBankM": 74.80125008232274,
+      "minReserveWh": 1385.7085232799293,
+      "meanWh": 1.6430082897688483,
+      "meanLongestGapS": 179.83333333333334,
+      "meanRmsCrossM": 7.291691644556248,
+      "allCells": 30,
+      "both": 28,
+      "eligible": 3770,
+      "attempts": 4389,
+      "requests": 0,
+      "hazards": {
+        "collision": 18,
+        "near": 30
+      },
+      "newHazards": [],
+      "lostCells": 0,
+      "lostFinishes": 2,
+      "lostRequests": 0,
+      "gainedFinishes": 0
+    },
+    "higher_visibility": {
+      "n": 48,
+      "terminal": {
+        "finish": 24,
+        "timeout": 23,
+        "await_team": 1
+      },
+      "byFault": {
+        "None": 47,
+        "Domain": 1
+      },
+      "avoided": 48,
+      "latestFirstAvoidMs": 2000,
+      "minClearanceM": 8.944456008299433,
+      "minBankM": 64.61664653840518,
+      "minReserveWh": 1385.6691501901066,
+      "meanWh": 2.6315853701400065,
+      "meanLongestGapS": 111.45833333333333,
+      "meanRmsCrossM": 8.18813940795621,
+      "allCells": 35,
+      "both": 24,
+      "eligible": 4734,
+      "attempts": 6971,
+      "requests": 1,
+      "hazards": {},
+      "newHazards": [],
+      "lostCells": 3,
+      "lostFinishes": 3,
+      "lostRequests": 37,
+      "gainedFinishes": 24
+    },
+    "faster_reports": {
+      "n": 48,
+      "terminal": {
+        "finish": 25,
+        "timeout": 22,
+        "await_team": 1
+      },
+      "byFault": {
+        "None": 47,
+        "Domain": 1
+      },
+      "avoided": 48,
+      "latestFirstAvoidMs": 2300,
+      "minClearanceM": 8.528958534793535,
+      "minBankM": 55.64694212535036,
+      "minReserveWh": 1385.6833302941848,
+      "meanWh": 2.603264554655624,
+      "meanLongestGapS": 112.95833333333333,
+      "meanRmsCrossM": 8.189306364593719,
+      "allCells": 37,
+      "both": 25,
+      "eligible": 4711,
+      "attempts": 6904,
+      "requests": 1,
+      "hazards": {},
+      "newHazards": [],
+      "lostCells": 3,
+      "lostFinishes": 3,
+      "lostRequests": 38,
+      "gainedFinishes": 24
+    },
+    "without_swell": {
+      "n": 48,
+      "terminal": {
+        "finish": 25,
+        "timeout": 21,
+        "await_team": 2
+      },
+      "byFault": {
+        "None": 46,
+        "Turn": 1,
+        "Domain": 1
+      },
+      "avoided": 48,
+      "latestFirstAvoidMs": 2000,
+      "minClearanceM": 8.992755408192979,
+      "minBankM": 57.29519943233433,
+      "minReserveWh": 1385.6692583184997,
+      "meanWh": 2.556587260026035,
+      "meanLongestGapS": 115.875,
+      "meanRmsCrossM": 8.28324198448346,
+      "allCells": 38,
+      "both": 25,
+      "eligible": 4676,
+      "attempts": 6780,
+      "requests": 2,
+      "hazards": {},
+      "newHazards": [],
+      "lostCells": 4,
+      "lostFinishes": 4,
+      "lostRequests": 38,
+      "gainedFinishes": 25
+    },
+    "ordinary_intercept": {
+      "n": 48,
+      "terminal": {
+        "finish": 27,
+        "timeout": 20,
+        "await_team": 1
+      },
+      "byFault": {
+        "None": 47,
+        "Domain": 1
+      },
+      "avoided": 48,
+      "latestFirstAvoidMs": 800,
+      "minClearanceM": 10.683555250050379,
+      "minBankM": 54.145413442870364,
+      "minReserveWh": 1385.683259738548,
+      "meanWh": 2.603855218989201,
+      "meanLongestGapS": 111.125,
+      "meanRmsCrossM": 8.13438685932417,
+      "allCells": 39,
+      "both": 27,
+      "eligible": 4757,
+      "attempts": 6908,
+      "requests": 1,
+      "hazards": {},
+      "newHazards": [],
+      "lostCells": 2,
+      "lostFinishes": 3,
+      "lostRequests": 39,
+      "gainedFinishes": 26
+    },
+    "scan_loss": {
+      "n": 48,
+      "terminal": {
+        "await_team": 48
+      },
+      "byFault": {
+        "Safety": 48
+      },
+      "avoided": 44,
+      "latestFirstAvoidMs": 2000,
+      "minClearanceM": 3.3825349174468347,
+      "minBankM": 81.490347814253,
+      "minReserveWh": 1388.8447031688506,
+      "meanWh": 0.12498037380125027,
+      "meanLongestGapS": 358.0,
+      "meanRmsCrossM": 3.744770602645619,
+      "allCells": 0,
+      "both": 0,
+      "eligible": 48,
+      "attempts": 480,
+      "requests": 48,
+      "hazards": {
+        "near": 1
+      },
+      "newHazards": [],
+      "lostCells": 0,
+      "lostFinishes": 0,
+      "lostRequests": 0,
+      "gainedFinishes": 0
+    },
+    "interacting_loss": {
+      "n": 48,
+      "terminal": {
+        "await_team": 48
+      },
+      "byFault": {
+        "Servo": 26,
+        "Stale": 22
+      },
+      "avoided": 48,
+      "latestFirstAvoidMs": 2500,
+      "minClearanceM": 10.168271087182257,
+      "minBankM": 61.15064411275906,
+      "minReserveWh": 1388.792809921727,
+      "meanWh": 0.1716096601947991,
+      "meanLongestGapS": 356.9583333333333,
+      "meanRmsCrossM": 10.664289312153713,
+      "allCells": 0,
+      "both": 0,
+      "eligible": 73,
+      "attempts": 528,
+      "requests": 48,
+      "hazards": {},
+      "newHazards": [],
+      "lostCells": 0,
+      "lostFinishes": 0,
+      "lostRequests": 0,
+      "gainedFinishes": 0
+    },
+    "late_intercept": {
+      "n": 48,
+      "terminal": {
+        "finish": 26,
+        "timeout": 22
+      },
+      "byFault": {
+        "None": 48
+      },
+      "avoided": 48,
+      "latestFirstAvoidMs": 2500,
+      "minClearanceM": 8.108866917401736,
+      "minBankM": 72.42729906053879,
+      "minReserveWh": 1385.6697512948335,
+      "meanWh": 2.6612003923003065,
+      "meanLongestGapS": 105.0,
+      "meanRmsCrossM": 8.166764679165352,
+      "allCells": 37,
+      "both": 26,
+      "eligible": 4814,
+      "attempts": 7036,
+      "requests": 0,
+      "hazards": {},
+      "newHazards": [],
+      "lostCells": 3,
+      "lostFinishes": 3,
+      "lostRequests": 40,
+      "gainedFinishes": 26
+    },
+    "intercept_kayak": {
+      "n": 48,
+      "terminal": {
+        "finish": 26,
+        "timeout": 22
+      },
+      "byFault": {
+        "None": 48
+      },
+      "avoided": 48,
+      "latestFirstAvoidMs": 2500,
+      "minClearanceM": 9.122264284321167,
+      "minBankM": 71.26221866346285,
+      "minReserveWh": 1385.6697512948335,
+      "meanWh": 2.6425805671630513,
+      "meanLongestGapS": 107.41666666666667,
+      "meanRmsCrossM": 8.095708181673306,
+      "allCells": 37,
+      "both": 26,
+      "eligible": 4818,
+      "attempts": 6996,
+      "requests": 0,
+      "hazards": {},
+      "newHazards": [],
+      "lostCells": 3,
+      "lostFinishes": 3,
+      "lostRequests": 40,
+      "gainedFinishes": 26
+    },
+    "blind_crossing": {
+      "n": 48,
+      "terminal": {
+        "finish": 47,
+        "timeout": 1
+      },
+      "byFault": {
+        "None": 48
+      },
+      "avoided": 12,
+      "latestFirstAvoidMs": 51500,
+      "minClearanceM": 0.5195679028202103,
+      "minBankM": 80.02641206546309,
+      "minReserveWh": 1387.599977121495,
+      "meanWh": 0.5679358302971261,
+      "meanLongestGapS": 90.45833333333333,
+      "meanRmsCrossM": 1.5947337464565725,
+      "allCells": 48,
+      "both": 47,
+      "eligible": 1425,
+      "attempts": 1528,
+      "requests": 0,
+      "hazards": {
+        "near": 48
+      },
+      "newHazards": [],
+      "lostCells": 0,
+      "lostFinishes": 0,
+      "lostRequests": 0,
+      "gainedFinishes": 0
+    },
+    "head_on": {
+      "n": 48,
+      "terminal": {
+        "finish": 48
+      },
+      "byFault": {
+        "None": 48
+      },
+      "avoided": 48,
+      "latestFirstAvoidMs": 2500,
+      "minClearanceM": 3.7650683129159654,
+      "minBankM": 70.30595195424056,
+      "minReserveWh": 1388.1934323193886,
+      "meanWh": 0.6810828574318322,
+      "meanLongestGapS": 79.70833333333333,
+      "meanRmsCrossM": 6.066932997204033,
+      "allCells": 46,
+      "both": 46,
+      "eligible": 1610,
+      "attempts": 1739,
+      "requests": 0,
+      "hazards": {
+        "near": 16
+      },
+      "newHazards": [],
+      "lostCells": 0,
+      "lostFinishes": 0,
+      "lostRequests": 0,
+      "gainedFinishes": 0
+    },
+    "overtaken": {
+      "n": 48,
+      "terminal": {
+        "finish": 48
+      },
+      "byFault": {
+        "None": 48
+      },
+      "avoided": 48,
+      "latestFirstAvoidMs": 4500,
+      "minClearanceM": 0.1372207879612175,
+      "minBankM": 76.51895397142252,
+      "minReserveWh": 1388.0877086489454,
+      "meanWh": 0.641586325984766,
+      "meanLongestGapS": 82.75,
+      "meanRmsCrossM": 4.14716022640438,
+      "allCells": 48,
+      "both": 48,
+      "eligible": 1611,
+      "attempts": 1667,
+      "requests": 0,
+      "hazards": {
+        "near": 44
+      },
+      "newHazards": [],
+      "lostCells": 0,
+      "lostFinishes": 0,
+      "lostRequests": 0,
+      "gainedFinishes": 0
+    },
+    "drifting_debris": {
+      "n": 48,
+      "terminal": {
+        "finish": 48
+      },
+      "byFault": {
+        "None": 48
+      },
+      "avoided": 48,
+      "latestFirstAvoidMs": 4500,
+      "minClearanceM": 5.679184103399524,
+      "minBankM": 77.24490937248608,
+      "minReserveWh": 1388.1882939734603,
+      "meanWh": 0.6592205578175528,
+      "meanLongestGapS": 82.625,
+      "meanRmsCrossM": 5.3304559461872225,
+      "allCells": 48,
+      "both": 48,
+      "eligible": 1616,
+      "attempts": 1669,
+      "requests": 0,
+      "hazards": {},
+      "newHazards": [],
+      "lostCells": 0,
+      "lostFinishes": 0,
+      "lostRequests": 0,
+      "gainedFinishes": 4
+    },
+    "oblique": {
+      "n": 48,
+      "terminal": {
+        "finish": 48
+      },
+      "byFault": {
+        "None": 48
+      },
+      "avoided": 48,
+      "latestFirstAvoidMs": 2500,
+      "minClearanceM": 5.593346067999347,
+      "minBankM": 75.60257345266041,
+      "minReserveWh": 1388.0956460661025,
+      "meanWh": 0.663919944472454,
+      "meanLongestGapS": 81.66666666666667,
+      "meanRmsCrossM": 5.134961284662088,
+      "allCells": 46,
+      "both": 46,
+      "eligible": 1632,
+      "attempts": 1690,
+      "requests": 0,
+      "hazards": {},
+      "newHazards": [],
+      "lostCells": 0,
+      "lostFinishes": 0,
+      "lostRequests": 0,
+      "gainedFinishes": 0
+    },
+    "departing": {
+      "n": 48,
+      "terminal": {
+        "finish": 47,
+        "timeout": 1
+      },
+      "byFault": {
+        "None": 48
+      },
+      "avoided": 12,
+      "latestFirstAvoidMs": 51500,
+      "minClearanceM": 18.61552812808874,
+      "minBankM": 80.02641206546309,
+      "minReserveWh": 1387.599977121495,
+      "meanWh": 0.5679358302971261,
+      "meanLongestGapS": 90.45833333333333,
+      "meanRmsCrossM": 1.5947337464565725,
+      "allCells": 48,
+      "both": 47,
+      "eligible": 1425,
+      "attempts": 1528,
+      "requests": 0,
+      "hazards": {},
+      "newHazards": [],
+      "lostCells": 0,
+      "lostFinishes": 0,
+      "lostRequests": 0,
+      "gainedFinishes": 0
+    }
+  },
+  "features": [
+    "host",
+    "encounter-trial"
+  ],
+  "sources": {
+    "packages/sailing/Cargo.toml": "b56deb2620edfa706c60ddbc7fffa33473cf5e3e9327c87395c4ed81b0d20d4d",
+    "packages/sailing/Cargo.lock": "3351e3a150ed05ec96bb380eb22a107453f9d478a9525f9397a392d915163722",
+    "packages/sailing/.cargo/config.toml": "ab057e68077bdb20e199b917e2a948bba6717d7427665995e3c470451cf4ecd3",
+    "packages/sailing/src/guidance.rs": "1681c525c6bb3431f7df8954bd7000897004ab774653ed2b91e9e64b01a15a08",
+    "packages/sailing/src/lib.rs": "2174e1c6f85611247b8efd9050b4e65928838a176f79d8003b7e8f0c498c848e",
+    "packages/sailing/src/observation.rs": "0a23cde4416d8ca0c6db5bef5b8a770b43cd78fe69480fefe690d8a3ff2bb793",
+    "packages/sailing/src/river/browser.rs": "eaeb01eb38bd8a87c41446b996075f804e210db70903c18b0be25b87a5e3fda0",
+    "packages/sailing/src/river/main.rs": "f65bcc2aa6355295c5480f01546f3c137bd5023af06138c0932c71fc4ba07586",
+    "packages/sailing/src/river/plant.rs": "4e617451255f0330b763d51404594209fc8b6a03ad4e28351d61282cbd8e3e1e",
+    "packages/sailing/src/river/power.rs": "a08274348c155b632a7f9692a4abb48a6ffde14c804d6e936a3fcd4c8bd42627",
+    "packages/sailing/src/river/section.rs": "46ae7b5bcabe6158f1da4906664ad40684b1eca2b46c02761465e92fbc5f7e95",
+    "packages/sailing/src/river/sensors.rs": "5686e2b44f27444314c0206b0dbdf3b5f2224ead56a727f54dbfade4f1068074",
+    "packages/sailing/src/river/world.rs": "836aec129dbd557d96428d3961adc16e202b9c8ab53d49ce8245ee04f82d20e5",
+    "packages/sailing/src/u575.rs": "fb7003e94a9bf2ef7cb92d1db972a912cf95d9bee172d0aaf80a8666160dfda2"
+  },
+  "reference": "a5eadcf07ffe8077960da184c65589821ac48d8ecc4597fac1a4a392ff063931",
+  "compiler": "rustc 1.99.0 (b940084d7 2026-09-28)\nbinary: rustc\ncommit-hash: b940084d7eb6a299eb4bfeb8e34901bc051e7ac4\ncommit-date: 2026-09-28\nhost: x86_64-unknown-linux-gnu\nrelease: 1.99.0\nLLVM version: 23.1.1\n"
+}

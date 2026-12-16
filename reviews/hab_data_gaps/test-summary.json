@@ -1,0 +1,56 @@
+{
+  "suite": "focused",
+  "status": "failed",
+  "budgetSeconds": 1800,
+  "selectedTests": 13,
+  "modules": [
+    {
+      "module": "tests/model/test_structure.py",
+      "status": "failed",
+      "budgetSeconds": 300,
+      "exitCode": 1,
+      "seconds": 17.781,
+      "tests": 7,
+      "failures": 1,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "module": "tests/model/test_execution.py",
+      "status": "passed",
+      "budgetSeconds": 300,
+      "exitCode": 0,
+      "seconds": 6.453,
+      "tests": 2,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "module": "tests/tooling/runtime/test_hab_research.py",
+      "status": "passed",
+      "budgetSeconds": 300,
+      "exitCode": 0,
+      "seconds": 22.813,
+      "tests": 2,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "module": "tests/tooling/publishing/test_documentation.py",
+      "status": "passed",
+      "budgetSeconds": 300,
+      "exitCode": 0,
+      "seconds": 0.953,
+      "tests": 2,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    }
+  ],
+  "publicationBuilds": 0,
+  "selectionComplete": true,
+  "seconds": 53.735,
+  "selectedModules": 4
+}

@@ -86,6 +86,12 @@ an approval on the owner's behalf.
 
 ## Aerodynamic evidence and sizing assumptions
 
+The [reversible crescent comparison](simulation-studies.md#can-the-crescent-exchange-leading-edges) uses the full 0.40 m² planform. Viewed from above, each face reflects onto itself across midchord. The shaft passes through the curved mean line there. That leaves the same distance to either end even though the mean line bows to one side. Thickness changes the room for a shaft, bending stiffness and buoyancy as well as air loads.
+
+I ran 48 sweeps with thickness represented on both surfaces, solving for both incoming edges and two mesh and wake settings on each of twelve shapes. Swapping ends gave the same loads in aerodynamic coordinates. Eight profiles exceeded the earlier lift sensitivity target of 0.03 when I changed the discretization. I would measure the torque about the shaft on both tacks before trusting small differences between profiles.
+
+In a crescent wing the two ends can exchange roles as the wind changes sides, as [Figure 3 in Zhu's study](https://research.chalmers.se/publication/543872/file/543872_Fulltext.pdf#page=18) illustrates. The bend stays fixed in the material. A setting that produces thrust with one edge leading can put the brakes on with the other. In the [Blue Dog section comparison](simulation-studies.md#can-the-wing-drive-on-both-tacks), which trim angles the controller could reach changed which shape performed best. I would test the wing and its rotation mechanism together.
+
 The existing numerical evidence covers only the fixed-camber wing. OpenVSP provides the geometry and its VSPAERO solver estimates aerodynamic loads. No equivalent tail-controlled-wing or soft-sail dataset is included, so these runs support that one sizing hypothesis rather than rank the three rigs.
 
 The numerical mesh affects predicted loads, and heel changes the local airflow across the wing. Primary sizing therefore uses bounded operating angles and conservative aerodynamic coefficients. Physical measurements are needed to establish those bounds. Published [crescent-wing research](https://research.chalmers.se/publication/543872/file/543872_Fulltext.pdf) includes wind-tunnel comparisons, but uses different section geometry and test conditions; it cannot supply validated coefficients for this CAD.

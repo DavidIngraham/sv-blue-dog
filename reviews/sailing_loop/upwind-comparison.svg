@@ -1,0 +1,131 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="768" viewBox="0 0 1080 768" role="img" aria-labelledby="title desc">
+<title id="title">Loaded wing speed, completion and battery demand</title>
+<desc id="desc">Upwind finish rates for a reversible crescent, including the comparison control. A second chart separates equipment demand from solar harvest and panel shading.</desc>
+<rect width="1080" height="768" fill="#f8f7f3"/>
+<g font-family="Segoe UI, sans-serif">
+<text x="44" y="48" font-size="32" fill="#143546" font-weight="700" text-anchor="start">How fast must the wing turn?</text>
+<text x="46" y="80" font-size="18" fill="#4c6570" font-weight="400" text-anchor="start">Upwind finishes  ·  55 m reach</text>
+<circle cx="398" cy="74" r="4" stroke="#4c6570" stroke-width="2" fill="white"/>
+<text x="412" y="80" font-size="16" fill="#4c6570" font-weight="400" text-anchor="start">Screen (48)</text>
+<circle cx="554" cy="74" r="5" stroke="#00756c" stroke-width="2" fill="#00756c"/>
+<text x="568" y="80" font-size="16" fill="#00756c" font-weight="600" text-anchor="start">Validation (80)</text>
+<circle cx="760" cy="74" r="5" stroke="#a64f10" stroke-width="2" fill="#a64f10"/>
+<text x="774" y="80" font-size="16" fill="#a64f10" font-weight="600" text-anchor="start">Earlier controller (80)</text>
+<path d="M97 384L997 384" stroke="#c9d5d7" stroke-width="1" stroke-dasharray="none"/>
+<text x="82" y="389" font-size="15" fill="#4c6570" font-weight="500" text-anchor="end">0%</text>
+<path d="M97 319L997 319" stroke="#c9d5d7" stroke-width="1" stroke-dasharray="none"/>
+<text x="82" y="324" font-size="15" fill="#4c6570" font-weight="500" text-anchor="end">25%</text>
+<path d="M97 254L997 254" stroke="#c9d5d7" stroke-width="1" stroke-dasharray="none"/>
+<text x="82" y="259" font-size="15" fill="#4c6570" font-weight="500" text-anchor="end">50%</text>
+<path d="M97 189L997 189" stroke="#c9d5d7" stroke-width="1" stroke-dasharray="none"/>
+<text x="82" y="194" font-size="15" fill="#4c6570" font-weight="500" text-anchor="end">75%</text>
+<path d="M97 150L997 150" stroke="#a64f10" stroke-width="1" stroke-dasharray="6 5"/>
+<text x="82" y="155" font-size="15" fill="#a64f10" font-weight="500" text-anchor="end">90%</text>
+<path d="M97 124L997 124" stroke="#c9d5d7" stroke-width="1" stroke-dasharray="none"/>
+<text x="82" y="129" font-size="15" fill="#4c6570" font-weight="500" text-anchor="end">100%</text>
+<path d="M102 384L102 390" stroke="#4c6570" stroke-width="1" stroke-dasharray="none"/>
+<text x="102" y="411" font-size="15" fill="#4c6570" font-weight="400" text-anchor="middle">0.25</text>
+<path d="M199.22222222222223 384L199.22222222222223 390" stroke="#4c6570" stroke-width="1" stroke-dasharray="none"/>
+<text x="199.22222222222223" y="411" font-size="15" fill="#4c6570" font-weight="400" text-anchor="middle">0.40</text>
+<path d="M264.03703703703707 384L264.03703703703707 390" stroke="#4c6570" stroke-width="1" stroke-dasharray="none"/>
+<text x="264.03703703703707" y="411" font-size="15" fill="#4c6570" font-weight="400" text-anchor="middle">0.50</text>
+<path d="M328.85185185185185 384L328.85185185185185 390" stroke="#4c6570" stroke-width="1" stroke-dasharray="none"/>
+<text x="328.85185185185185" y="411" font-size="15" fill="#4c6570" font-weight="400" text-anchor="middle">0.60</text>
+<path d="M393.66666666666663 384L393.66666666666663 390" stroke="#4c6570" stroke-width="1" stroke-dasharray="none"/>
+<text x="393.66666666666663" y="411" font-size="15" fill="#4c6570" font-weight="400" text-anchor="middle">0.70</text>
+<path d="M490.88888888888886 384L490.88888888888886 390" stroke="#4c6570" stroke-width="1" stroke-dasharray="none"/>
+<text x="490.88888888888886" y="411" font-size="15" fill="#4c6570" font-weight="400" text-anchor="middle">0.85</text>
+<path d="M588.1111111111111 384L588.1111111111111 390" stroke="#4c6570" stroke-width="1" stroke-dasharray="none"/>
+<text x="588.1111111111111" y="411" font-size="15" fill="#4c6570" font-weight="400" text-anchor="middle">1.00</text>
+<path d="M685.3333333333333 384L685.3333333333333 390" stroke="#4c6570" stroke-width="1" stroke-dasharray="none"/>
+<text x="685.3333333333333" y="411" font-size="15" fill="#4c6570" font-weight="400" text-anchor="middle">1.15</text>
+<path d="M782.5555555555555 384L782.5555555555555 390" stroke="#4c6570" stroke-width="1" stroke-dasharray="none"/>
+<text x="782.5555555555555" y="411" font-size="15" fill="#4c6570" font-weight="400" text-anchor="middle">1.30</text>
+<path d="M879.7777777777777 384L879.7777777777777 390" stroke="#4c6570" stroke-width="1" stroke-dasharray="none"/>
+<text x="879.7777777777777" y="411" font-size="15" fill="#4c6570" font-weight="400" text-anchor="middle">1.45</text>
+<path d="M976.9999999999999 384L976.9999999999999 390" stroke="#4c6570" stroke-width="1" stroke-dasharray="none"/>
+<text x="976.9999999999999" y="411" font-size="15" fill="#4c6570" font-weight="400" text-anchor="middle">1.60</text>
+<text x="540" y="442" font-size="17" fill="#143546" font-weight="600" text-anchor="middle">Loaded shaft speed (rad/s)</text>
+<path d="M102 384L199.22222222222223 329.8333333333333" stroke="#a3b3b9" stroke-width="2" stroke-dasharray="none"/>
+<path d="M199.22222222222223 329.8333333333333L231.62962962962962 281.08333333333337" stroke="#a3b3b9" stroke-width="2" stroke-dasharray="none"/>
+<path d="M231.62962962962962 281.08333333333337L264.03703703703707 194.41666666666669" stroke="#a3b3b9" stroke-width="2" stroke-dasharray="none"/>
+<path d="M264.03703703703707 194.41666666666669L296.44444444444446 140.25" stroke="#a3b3b9" stroke-width="2" stroke-dasharray="none"/>
+<path d="M296.44444444444446 140.25L328.85185185185185 129.41666666666669" stroke="#a3b3b9" stroke-width="2" stroke-dasharray="none"/>
+<path d="M328.85185185185185 129.41666666666669L361.25925925925924 134.83333333333331" stroke="#a3b3b9" stroke-width="2" stroke-dasharray="none"/>
+<path d="M361.25925925925924 134.83333333333331L393.66666666666663 134.83333333333331" stroke="#a3b3b9" stroke-width="2" stroke-dasharray="none"/>
+<path d="M393.66666666666663 134.83333333333331L490.88888888888886 151.08333333333331" stroke="#a3b3b9" stroke-width="2" stroke-dasharray="none"/>
+<path d="M490.88888888888886 151.08333333333331L588.1111111111111 156.5" stroke="#a3b3b9" stroke-width="2" stroke-dasharray="none"/>
+<path d="M588.1111111111111 156.5L685.3333333333333 172.75" stroke="#a3b3b9" stroke-width="2" stroke-dasharray="none"/>
+<path d="M685.3333333333333 172.75L782.5555555555555 134.83333333333331" stroke="#a3b3b9" stroke-width="2" stroke-dasharray="none"/>
+<path d="M782.5555555555555 134.83333333333331L879.7777777777777 129.41666666666669" stroke="#a3b3b9" stroke-width="2" stroke-dasharray="none"/>
+<path d="M879.7777777777777 129.41666666666669L976.9999999999999 129.41666666666669" stroke="#a3b3b9" stroke-width="2" stroke-dasharray="none"/>
+<circle cx="102" cy="384" r="4" stroke="#4c6570" stroke-width="2" fill="white"/>
+<circle cx="199.22222222222223" cy="329.8333333333333" r="4" stroke="#4c6570" stroke-width="2" fill="white"/>
+<circle cx="231.62962962962962" cy="281.08333333333337" r="4" stroke="#4c6570" stroke-width="2" fill="white"/>
+<circle cx="264.03703703703707" cy="194.41666666666669" r="4" stroke="#4c6570" stroke-width="2" fill="white"/>
+<circle cx="296.44444444444446" cy="140.25" r="4" stroke="#4c6570" stroke-width="2" fill="white"/>
+<circle cx="328.85185185185185" cy="129.41666666666669" r="4" stroke="#4c6570" stroke-width="2" fill="white"/>
+<circle cx="361.25925925925924" cy="134.83333333333331" r="4" stroke="#4c6570" stroke-width="2" fill="white"/>
+<circle cx="393.66666666666663" cy="134.83333333333331" r="4" stroke="#4c6570" stroke-width="2" fill="white"/>
+<circle cx="490.88888888888886" cy="151.08333333333331" r="4" stroke="#4c6570" stroke-width="2" fill="white"/>
+<circle cx="588.1111111111111" cy="156.5" r="4" stroke="#4c6570" stroke-width="2" fill="white"/>
+<circle cx="685.3333333333333" cy="172.75" r="4" stroke="#4c6570" stroke-width="2" fill="white"/>
+<circle cx="782.5555555555555" cy="134.83333333333331" r="4" stroke="#4c6570" stroke-width="2" fill="white"/>
+<circle cx="879.7777777777777" cy="129.41666666666669" r="4" stroke="#4c6570" stroke-width="2" fill="white"/>
+<circle cx="976.9999999999999" cy="129.41666666666669" r="4" stroke="#4c6570" stroke-width="2" fill="white"/>
+<circle cx="976.9999999999999" cy="195.5" r="7" stroke="#a64f10" stroke-width="2" fill="#a64f10"/>
+<circle cx="102" cy="384" r="7" stroke="#a64f10" stroke-width="2" fill="#a64f10"/>
+<circle cx="296.44444444444446" cy="280" r="7" stroke="#a64f10" stroke-width="2" fill="#a64f10"/>
+<circle cx="102" cy="384" r="4.5" stroke="#00756c" stroke-width="2" fill="#00756c"/>
+<circle cx="264.03703703703707" cy="195.5" r="4.5" stroke="#00756c" stroke-width="2" fill="#00756c"/>
+<circle cx="296.44444444444446" cy="130.5" r="4.5" stroke="#00756c" stroke-width="2" fill="#00756c"/>
+<circle cx="328.85185185185185" cy="130.5" r="4.5" stroke="#00756c" stroke-width="2" fill="#00756c"/>
+<circle cx="490.88888888888886" cy="140.25" r="4.5" stroke="#00756c" stroke-width="2" fill="#00756c"/>
+<circle cx="685.3333333333333" cy="146.75" r="4.5" stroke="#00756c" stroke-width="2" fill="#00756c"/>
+<circle cx="879.7777777777777" cy="124" r="4.5" stroke="#00756c" stroke-width="2" fill="#00756c"/>
+<circle cx="976.9999999999999" cy="124" r="4.5" stroke="#00756c" stroke-width="2" fill="#00756c"/>
+<circle cx="328.85185185185185" cy="130.5" r="10" stroke="#00756c" stroke-width="2" fill="none"/>
+<path d="M339.85185185185185 140.5L375.85185185185185 222" stroke="#00756c" stroke-width="1.8" stroke-dasharray="none"/>
+<text x="380.85185185185185" y="234" font-size="21" fill="#00756c" font-weight="700" text-anchor="start">0.60 rad/s</text>
+<text x="380.85185185185185" y="272" font-size="16" fill="#00756c" font-weight="400" text-anchor="start">78 / 80 finishes</text>
+<circle cx="879.7777777777777" cy="124" r="10" stroke="#00756c" stroke-width="2" fill="none"/>
+<path d="M868.7777777777777 134L804.7777777777777 222" stroke="#00756c" stroke-width="1.8" stroke-dasharray="none"/>
+<text x="799.7777777777777" y="234" font-size="21" fill="#00756c" font-weight="700" text-anchor="end">1.45 rad/s</text>
+<text x="799.7777777777777" y="272" font-size="16" fill="#00756c" font-weight="400" text-anchor="end">80 / 80 finishes</text>
+<path d="M46 464L1034 464" stroke="#b7c9cd" stroke-width="1" stroke-dasharray="none"/>
+<text x="46" y="506" font-size="24" fill="#143546" font-weight="700" text-anchor="start">Upwind loads</text>
+<text x="46" y="535" font-size="16" fill="#4c6570" font-weight="400" text-anchor="start">0.60 rad/s  ·  no panels  ·  time-weighted W</text>
+<text x="46" y="566" font-size="16" fill="#143546" font-weight="400" text-anchor="start">Payload</text>
+<path d="M221 560L420.7684716232404 560" stroke="#00756c" stroke-width="13" stroke-dasharray="none"/>
+<text x="470" y="566" font-size="16" fill="#143546" font-weight="600" text-anchor="end">9.99</text>
+<text x="46" y="595" font-size="16" fill="#143546" font-weight="400" text-anchor="start">Perception I/O</text>
+<path d="M221 589L352.1111111111504 589" stroke="#00756c" stroke-width="13" stroke-dasharray="none"/>
+<text x="470" y="595" font-size="16" fill="#143546" font-weight="600" text-anchor="end">6.56</text>
+<text x="46" y="624" font-size="16" fill="#143546" font-weight="400" text-anchor="start">Compute</text>
+<path d="M221 618L333.23659627556276 618" stroke="#00756c" stroke-width="13" stroke-dasharray="none"/>
+<text x="470" y="624" font-size="16" fill="#143546" font-weight="600" text-anchor="end">5.61</text>
+<text x="46" y="653" font-size="16" fill="#143546" font-weight="400" text-anchor="start">Services + hold floor</text>
+<path d="M221 647L319.7649676595768 647" stroke="#00756c" stroke-width="13" stroke-dasharray="none"/>
+<text x="470" y="653" font-size="16" fill="#143546" font-weight="600" text-anchor="end">4.94</text>
+<text x="46" y="682" font-size="16" fill="#143546" font-weight="400" text-anchor="start">Wing + rudder</text>
+<path d="M221 676L260.92244637536675 676" stroke="#a64f10" stroke-width="13" stroke-dasharray="none"/>
+<text x="470" y="682" font-size="16" fill="#143546" font-weight="600" text-anchor="end">2.00</text>
+<text x="46" y="732" font-size="18" fill="#143546" font-weight="600" text-anchor="start">29.09 W bus  ·  32.34 W battery draw</text>
+<text x="550" y="506" font-size="24" fill="#143546" font-weight="700" text-anchor="start">What the deck panels supply</text>
+<text x="550" y="535" font-size="16" fill="#4c6570" font-weight="400" text-anchor="start">80 mixed routes at 0.55 rad/s  ·  0.05 m²  ·  600 W/m²</text>
+<text x="550" y="576" font-size="16" fill="#143546" font-weight="400" text-anchor="start">45° sun</text>
+<path d="M650 570L898.0708940076528 570" stroke="#eaa46d" stroke-width="18" stroke-dasharray="none"/>
+<path d="M650 570L817.1352099574518 570" stroke="#00756c" stroke-width="18" stroke-dasharray="none"/>
+<text x="1020" y="576" font-size="17" fill="#143546" font-weight="600" text-anchor="end">2.42 W</text>
+<text x="550" y="616" font-size="16" fill="#143546" font-weight="400" text-anchor="start">12° sun</text>
+<path d="M650 610L722.872558064973 610" stroke="#eaa46d" stroke-width="18" stroke-dasharray="none"/>
+<path d="M650 610L698.3727920655016 610" stroke="#00756c" stroke-width="18" stroke-dasharray="none"/>
+<text x="1020" y="616" font-size="17" fill="#143546" font-weight="600" text-anchor="end">0.70 W</text>
+<text x="550" y="656" font-size="16" fill="#143546" font-weight="400" text-anchor="start">Night</text>
+<path d="M650 650L650 650" stroke="#eaa46d" stroke-width="18" stroke-dasharray="none"/>
+<path d="M650 650L650 650" stroke="#00756c" stroke-width="18" stroke-dasharray="none"/>
+<text x="1020" y="656" font-size="17" fill="#143546" font-weight="600" text-anchor="end">0.00 W</text>
+<text x="550" y="695" font-size="16" fill="#00756c" font-weight="600" text-anchor="start">Delivered</text>
+<text x="639" y="695" font-size="16" fill="#a64f10" font-weight="600" text-anchor="start">Shadow loss</text>
+<text x="550" y="732" font-size="17" fill="#143546" font-weight="600" text-anchor="start">At 45° the wing and mast block 32.6% of potential yield.</text>
+</g></svg>

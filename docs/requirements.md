@@ -9,7 +9,17 @@ Blue Dog must sail one Bingen-Stevenson-Bingen circuit using onboard control and
 - **Survive the declared conditions.** Environmental, structural and casualty tests must identify their configuration and exposure. Tests must establish the actual boat's strength and behavior under those conditions.
 - **Remain practical for me to build and handle.** Printed jobs must fit a 250 × 250 × 250 mm envelope; assembled structures can be larger. One person must be able to transport, launch and retrieve the boat with appropriate aids.
 
-Hawai‘i and sustained repeated operation are separate future missions. Their labeled ocean and repeating-energy requirements remain in the reference model, but they do not set acceptance criteria for the first Gorge boat.
+The [long-term goal](../models/missions/goals.sysml) is affordable environmental sampling for measurements that cannot be conducted remotely, to help understand Columbia River system ecology, especially harmful algal blooms. The Gorge Challenge encourages technology development for that purpose. Its current rules do not require a scientific payload. Sampling products, quality criteria and an affordability target still need allocation; they are not implied by completing the course.
+
+Ocean studies are inactive reference material. Repeated-operation studies remain separately scoped and may inform a future sampling campaign once its needs are defined. Neither sets acceptance criteria for the first Gorge boat.
+
+The [HAB and methane study](ecological-sampling.md) recommends shared, traceable products, repeated coverage and full campaign cost comparison. Methane concentration maps and diffusive/bubble flux records need different reference methods and acceptance criteria. The proposed complementary science trial initially compares propulsion methods; it changes no sailing qualification rule or numerical payload requirement.
+
+For persistent monitoring, the [study configuration](../models/configurations/persistent-monitoring.sysml) provisionally uses a 50 m station radius, five-minute continuous dwell and a scheduled out-and-back transect every six hours over 14 or 28 days. These are sensitivity-study inputs awaiting agreement with data users. A completed navigation circuit is not a quality-accepted sampling circuit. The future requirement must specify the measurement product, spatial and temporal tolerances, missing-data limit, servicing allowance and independent validation method before a platform can be accepted.
+
+The [dock-study requirements](../models/missions/dock-monitoring.sysml) add a return-energy allowance, confirmed capture before charging and separate accounting for mobile observation gaps. Their numerical capture envelopes, charging rate, release energy and retry limits are provisional configuration inputs. They are study contracts, not new Gorge passage rules or accepted hardware limits. Weeks of observing-system operation may include charging and service intervals; scientific requirements must determine which gaps are tolerable.
+
+The [wave-monitoring coverage contract](../models/missions/wave-monitoring.sysml) additionally keeps unsupported motion and force-balance conditions out of observation claims. A regular-wave calculation that completes outside its domain is not accepted performance. Provisional tilt and acceleration limits can reject sampling while navigation remains possible; the instrument and scientific use must supply the eventual limits.
 
 The [independent Gorge challenge](../models/gorge-challenge.sysml) sets entrant
 and organizer rules for any suitable vessel. Blue Dog's requirements allocate

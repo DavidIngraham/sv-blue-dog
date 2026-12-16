@@ -21,14 +21,12 @@ package BlueDogRequirementsEnvironment {
     requirement def <'N-020'> OceanEnvironment {
         metadata applicability : BlueDogMission::Scope::Applicability { mission = BlueDogMission::Scope::MissionKind::futureOcean; }
         metadata workStatus : ModelingMetadata::StatusInfo { status = ModelingMetadata::StatusKind::open; }
-        doc /* The vessel shall operate on a northeast Pacific passage toward Hawaii amid saltwater, ocean swell, wind seas and prolonged unattended exposure. */
+        doc /* For the retained inactive ocean study only, the vessel shall operate amid saltwater, ocean swell, wind seas and prolonged unattended exposure.*/
         comment conditions /* Ocean-specific parameter limits and applicable shared exposure requirements apply together. */
         comment notes /* This baseline is neither a hurricane-survival claim nor completed route/season qualification. */
     }
     requirement oceanEnvironment : OceanEnvironment;
-    dependency deriveOceanEnvironment from oceanEnvironment to BlueDogGoals::hawaiiVoyage {
-        metadata rationale : ModelingMetadata::Rationale { text = "The Hawaii mission sets the ocean environment; this profile is not a Gorge acceptance prerequisite."; }
-    }
+    dependency oceanStudyScope from oceanEnvironment to BlueDogMission::Scope::retiredOcean;
 
     requirement def <'N-011'> GorgeWind {
         metadata workStatus : ModelingMetadata::StatusInfo { status = ModelingMetadata::StatusKind::open; }

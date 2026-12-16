@@ -11,6 +11,25 @@ def main():
     do not start native services or expensive numerical dependencies."""
     parser = argparse.ArgumentParser(description=__doc__)
     commands = parser.add_subparsers(dest="command", required=True)
+    from .sailing_navigation import arguments
+
+    arguments(commands.add_parser("sail", help="Run the NR-01 Rust control loop"))
+    feedback = commands.add_parser(
+        "wing-feedback",
+        help="Assess the V1 navigation wing-actuator comparison in OpenSysML",
+    )
+    feedback.add_argument(
+        "--count", type=int, help="Weather seeds per block (default 1)"
+    )
+    feedback.add_argument(
+        "--seed", type=int, help="First of three disjoint seed streams"
+    )
+    feedback.add_argument("--workers", type=int, help="Rust workers (default 4)")
+    feedback.add_argument("--output", help="New evidence directory")
+    feedback.add_argument(
+        "--reassess",
+        help="Check a previous wing-feedback directory without rerunning physics",
+    )
     install_parser = commands.add_parser("install")
     install_parser.add_argument(
         "--source", help="Local OpenSysML Git checkout for an unpublished revision"
@@ -70,7 +89,15 @@ def main():
         ],
     )
     args = parser.parse_args()
-    if args.command == "install":
+    if args.command == "sail":
+        from .sailing_navigation import run
+
+        run(args)
+    elif args.command == "wing-feedback":
+        from .wing_feedback import run
+
+        run(args)
+    elif args.command == "install":
         from .model.install import main as install
 
         install(args.source)

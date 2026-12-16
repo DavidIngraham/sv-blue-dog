@@ -23,11 +23,10 @@ def published_model(rendering_model):
     identities = {
         row.element.id for row in coverage if row.element.type == "RequirementUsage"
     }
-    # The publisher uses shortened labels. Reject ambiguity before comparing them.
-    assert len({name.rsplit("::", 1)[-1] for name in identities}) == len(identities)
+    # The challenge and vessel both define commandIntegrity. Keep qualified endpoints.
     derivations = rendering_model.run_document_query("BlueDogAudit::Derivations")
     model.edges = [
-        (original.id.rsplit("::", 1)[-1], derived.id.rsplit("::", 1)[-1])
+        (original.id, derived.id)
         for row in derivations
         for original in row.cells[0]
         for derived in row.cells[1]
@@ -36,7 +35,7 @@ def published_model(rendering_model):
         "BlueDogDocuments::RefinementLinks"
     )
     model.refinements = {
-        (client.id.rsplit("::", 1)[-1], supplier.id.rsplit("::", 1)[-1])
+        (client.id, supplier.id)
         for row in refinements
         for client in row.cells[0]
         for supplier in row.cells[1]
@@ -94,7 +93,6 @@ def test_diagram_preserves_expected_derivations(published_model):
     nodes = dict(
         re.findall(r'"(n[0-9]+)" \[.*?<b>([A-Za-z0-9_:]+) :', published_model.dot)
     )
-    nodes = {key: name.rsplit("::", 1)[-1] for key, name in nodes.items()}
     rendered = [
         (nodes[b], nodes[a])
         for a, b in re.findall(
@@ -170,7 +168,6 @@ def test_focused_views_cover_all_derivations(published_model, rendered_site):
             from tools.publishing.relationships import diagram_nodes
 
             nodes = diagram_nodes(diagram)
-            nodes = {key: name.rsplit("::", 1)[-1] for key, name in nodes.items()}
             assert nodes, page
             assert "flowchart BT" in diagram
             for child, parent in re.findall(

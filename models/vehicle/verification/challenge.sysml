@@ -222,7 +222,7 @@ package BlueDogVerificationChallenge {
     verification def PassageQualificationVerification {
         metadata plannedTest : VerificationCases::VerificationMethod { kind = VerificationCases::VerificationMethodKind::test; }
         metadata plannedAnalyze : VerificationCases::VerificationMethod { kind = VerificationCases::VerificationMethodKind::analyze; }
-        doc /* Review the approved course, configuration and predeclared admission evidence, then independently reconstruct the ordered finite gate crossings and complete attempt history. Exercise skipped/reversed/touched gates, operator updates, motor thrust, grounding and restart. A complete circuit is insufficient when another governing challenge obligation failed or evidence is missing. Safe unassisted righting preserves qualification only with required safety capability; recovery after disqualification cannot transfer partial progress into a new attempt. Accept C-000 only after every applicable C-001, C-003 through C-010 and C-012 through C-027 obligation has its own accepted evidence or justified coverage in the same attempt. */
+        doc /* Review the approved course, configuration and predeclared admission evidence, then independently reconstruct the ordered finite gate crossings and complete attempt history. Exercise skipped/reversed/touched gates, operator updates, motor thrust, grounding and restart. A complete circuit is insufficient when another governing challenge obligation failed or evidence is missing. Safe unassisted righting preserves qualification only with required safety capability; recovery after disqualification cannot transfer partial progress into a new attempt. Accept C-000 only after every applicable C-001, C-003 through C-010 and C-012 through C-037 obligation has its own accepted evidence or justified coverage in the same attempt. */
         objective acceptance {
             verify $::GorgeChallenge::transGorgeChallenge;
             verify $::GorgeChallenge::courseCompletion;
@@ -237,6 +237,75 @@ package BlueDogVerificationChallenge {
         objective acceptance {
             verify $::GorgeChallenge::liveObservation;
             verify $::GorgeChallenge::emergencyIntervention;
+        }
+        return verdict : VerificationCases::VerdictKind = VerificationCases::VerdictKind::inconclusive;
+    }
+    verification def OperatingLimitsVerification {
+        metadata plannedTest : VerificationCases::VerificationMethod { kind = VerificationCases::VerificationMethodKind::test; }
+        metadata plannedAnalyze : VerificationCases::VerificationMethod { kind = VerificationCases::VerificationMethodKind::analyze; }
+        doc /* Qualify camera-derived visibility lower bounds, observation age and
+         * automatically acquired forecast applicability against independent truth.
+         * Exercise threshold equality, missing/stale/conflicting observations,
+         * night conditions, approaching limits and combined link/resource loss.
+         * Show withdrawal completes within justified timing/exposure margins;
+         * a native permission result does not demonstrate the estimator or escape. */
+        objective acceptance {
+            verify GorgeChallenge::declaredOperatingLimits;
+            verify BlueDogRequirementsOperations::operatingEnvelope;
+            verify GorgeChallenge::forecastAdmission;
+            verify GorgeChallenge::weatherOutageContinuation;
+        }
+        return verdict : VerificationCases::VerdictKind = VerificationCases::VerdictKind::inconclusive;
+    }
+    verification def SafeResponseVerification {
+        metadata plannedTest : VerificationCases::VerificationMethod { kind = VerificationCases::VerificationMethodKind::test; }
+        metadata plannedAnalyze : VerificationCases::VerificationMethod { kind = VerificationCases::VerificationMethodKind::analyze; }
+        doc /* For each declared configuration and relevant fault combination,
+         * observe abort, retained restrictions, alerts, achieved control/drift,
+         * collision/boundary exposure and completed retrieval. Include failed
+         * onboard recovery, delayed kayak mobilization, unavailable search contact
+         * and deteriorating visibility. Exercise restoration and restart without
+         * restoring qualification. Do not expose traffic or rescuers to test hazards. */
+        objective acceptance {
+            verify GorgeChallenge::safeAbortResponse;
+            verify BlueDogRequirementsOperations::abortThroughRetrieval;
+            verify BlueDogRequirementsOperations::recoveryReadiness;
+        }
+        return verdict : VerificationCases::VerdictKind = VerificationCases::VerdictKind::inconclusive;
+    }
+    verification def OperationsEntryVerification {
+        metadata plannedInspect : VerificationCases::VerificationMethod { kind = VerificationCases::VerificationMethodKind::inspect; }
+        metadata plannedTest : VerificationCases::VerificationMethod { kind = VerificationCases::VerificationMethodKind::test; }
+        doc /* Review identified hardware/software/model/evidence fingerprints,
+         * operating limits, procedure and responsible personnel. Observe monitoring,
+         * emergency-command, handover and recovery drills. Inspect actual personnel,
+         * equipment/access readiness, response-time evidence and exposure support.
+         * Record applicable authority notices, permissions, conditions or justified
+         * nonapplicability and reachable emergency contacts. A material change
+         * requires impact review before affected acceptance is reused. Organizer
+         * acceptance and regulatory authorization remain distinct records. */
+        objective acceptance {
+            verify GorgeChallenge::navigationEntryEvidence;
+            verify GorgeChallenge::operatorReadiness;
+            verify GorgeChallenge::externalCoordination;
+            verify BlueDogRequirementsOperations::operatingPlan;
+            verify BlueDogRequirementsOperations::teamReadiness;
+            verify BlueDogRequirementsOperations::deploymentCoordination;
+        }
+        return verdict : VerificationCases::VerdictKind = VerificationCases::VerdictKind::inconclusive;
+    }
+    verification def ControlAuthorityVerification {
+        metadata plannedTest : VerificationCases::VerificationMethod { kind = VerificationCases::VerificationMethodKind::test; }
+        doc /* On the installed gateway/controllers, inject unauthenticated,
+         * replayed, expired, future-dated, wrong-session and conflicting commands,
+         * unacknowledged handovers and requests to suppress safety. Confirm no
+         * unauthorized actuator/state changes and no cleared abort restrictions.
+         * Exercise valid emergency commands, reconnect and restart with durable
+         * anti-replay and exclusive authority. Logical execution alone is not
+         * evidence of cryptography, storage or dispatch integration. */
+        objective acceptance {
+            verify GorgeChallenge::commandIntegrity;
+            verify BlueDogRequirementsOperations::protectedControl;
         }
         return verdict : VerificationCases::VerdictKind = VerificationCases::VerdictKind::inconclusive;
     }

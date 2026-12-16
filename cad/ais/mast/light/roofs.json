@@ -1,0 +1,77 @@
+{
+  "A1": {
+    "samples": 60,
+    "max_center_distance_mm": 0.2601618044051615,
+    "layer": 623
+  },
+  "A2": {
+    "samples": 54,
+    "max_center_distance_mm": 0.2601618044051615,
+    "layer": 769
+  },
+  "A3": {
+    "samples": 24,
+    "max_center_distance_mm": 0.29363923443572393,
+    "layer": 76
+  },
+  "A3fit": {
+    "samples": 6,
+    "max_center_distance_mm": 0.2644731791694786,
+    "layer": 24
+  },
+  "A4": {
+    "samples": 36,
+    "max_center_distance_mm": 0.321788407128503,
+    "layer": 563
+  },
+  "A4fit": {
+    "samples": 6,
+    "max_center_distance_mm": 0.22584352206543926,
+    "layer": 110
+  },
+  "A5": {
+    "samples": 24,
+    "max_center_distance_mm": 0.321788407128503,
+    "layer": 487
+  },
+  "A6": {
+    "samples": 12,
+    "max_center_distance_mm": 0.321788407128503,
+    "layer": 508
+  },
+  "B1": {
+    "samples": 36,
+    "max_center_distance_mm": 0.27876959836141574,
+    "layer": 112
+  },
+  "B2": {
+    "samples": 51,
+    "max_center_distance_mm": 0.3009750820250811,
+    "layer": 578
+  },
+  "B3": {
+    "samples": 30,
+    "max_center_distance_mm": 0.2927616186778529,
+    "layer": 53
+  },
+  "B4": {
+    "samples": 24,
+    "max_center_distance_mm": 0.2914265266438279,
+    "layer": 396
+  },
+  "B5": {
+    "samples": 42,
+    "max_center_distance_mm": 0.31335759906844235,
+    "layer": 817
+  },
+  "B6": {
+    "samples": 36,
+    "max_center_distance_mm": 0.34332801975713406,
+    "layer": 12
+  },
+  "B7": {
+    "samples": 0,
+    "max_center_distance_mm": 0.0,
+    "layer": 0
+  }
+}

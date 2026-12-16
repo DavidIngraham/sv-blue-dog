@@ -1,0 +1,56 @@
+{
+  "suite": "focused",
+  "status": "failed",
+  "budgetSeconds": 1800,
+  "selectedTests": 28,
+  "modules": [
+    {
+      "module": "tests/tooling/runtime/test_monitoring.py",
+      "status": "failed",
+      "budgetSeconds": 300,
+      "exitCode": 1,
+      "seconds": 114.641,
+      "tests": 17,
+      "failures": 16,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "module": "tests/tooling/runtime/test_native_energy.py",
+      "status": "passed",
+      "budgetSeconds": 300,
+      "exitCode": 0,
+      "seconds": 5.985,
+      "tests": 4,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "module": "tests/tooling/runtime/test_mission_logic.py",
+      "status": "passed",
+      "budgetSeconds": 300,
+      "exitCode": 0,
+      "seconds": 7.813,
+      "tests": 3,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "module": "tests/model/test_structure.py",
+      "status": "passed",
+      "budgetSeconds": 300,
+      "exitCode": 0,
+      "seconds": 12.687,
+      "tests": 4,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    }
+  ],
+  "publicationBuilds": 0,
+  "selectionComplete": true,
+  "seconds": 143.641,
+  "selectedModules": 4
+}

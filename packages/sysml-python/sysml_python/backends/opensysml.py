@@ -64,7 +64,12 @@ class OpenSysML:
         return self._properties[key]
 
     def run(self, *arguments):
-        result = subprocess.run([str(self.executable), *map(str, self.sources), *map(str, arguments)],
+        # Repeating the absolute checkout prefix for every model exceeds the
+        # Windows process command-line limit. Keep other drives absolute.
+        cwd = Path.cwd()
+        sources = [p.relative_to(cwd) if os.name == 'nt' and p.is_relative_to(cwd) else p
+                   for p in self.sources]
+        result = subprocess.run([str(self.executable), *map(str, sources), *map(str, arguments)],
                                 capture_output=True, text=True, encoding='utf-8')
         if result.returncode:
             raise RuntimeError(f'OpenSysML failed ({result.returncode}): {result.stdout}\n{result.stderr}')

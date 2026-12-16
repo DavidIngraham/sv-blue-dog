@@ -1,0 +1,5 @@
+[build]
+target-dir = "../../build/analysis/sailing-loop/target"
+
+[target.thumbv8m.main-none-eabihf]
+rustflags = ["-C","target-cpu=cortex-m33","-C","link-arg=-Tlink.x","-C","link-arg=-Map=../../build/analysis/sailing-loop/u575.map"]

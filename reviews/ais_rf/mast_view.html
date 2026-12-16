@@ -1,0 +1,82 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Blue Dog | M1 installation</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f6f6f0;color:#142f39;font:15px/1.5 system-ui}main{display:grid;grid-template-columns:310px auto;height:100dvh}aside{padding:32px 26px;overflow:auto;border-right:1px solid #ccd6d8}small{letter-spacing:.15em;font-weight:700;color:#38766b;font-size:11px}h1{font-weight:650;font-size:30px;letter-spacing:-1px;margin:5px 0}p{font-size:13px;color:#50636a}nav{display:grid;grid-template-columns:1fr 1fr;gap:5px;margin:15px 0 24px}button{cursor:pointer;border:1px solid #bbcacb;background:white;border-radius:6px;padding:10px;color:inherit;font-weight:600}button:hover,button.on{background:#163d49;color:white}label{display:flex;gap:10px;align-items:center;padding:4px 0;cursor:pointer}input{accent-color:#167965}input[type=range]{width:100%}i{width:11px;height:11px;border-radius:3px}section{position:relative;min-width:0;min-height:0;background:radial-gradient(#fff,#e2ebec)}canvas{width:100%;height:100%;touch-action:none;cursor:grab;display:block}footer,header{position:absolute;pointer-events:none;left:20px;font-size:13px;background:#fffffff2;border-radius:7px;padding:10px 14px}footer{bottom:16px}header{top:16px;font-weight:650}hr{border:0;border-top:1px solid #d4dada;margin:16px 0}#info{color:#754b1d}@media(max-width:670px){main{grid-template-columns:auto;grid-template-rows:60dvh auto;height:auto}aside{grid-row:2;padding:18px}section{grid-row:1;position:sticky;top:0;z-index:2}footer{font-size:11px}nav{grid-template-columns:repeat(4,1fr)}}
+</style>
+<main><aside><small>BLUE DOG &nbsp; / &nbsp; M1</small><h1>Mast installation</h1>
+<p>NR-01 &nbsp;·&nbsp; Reversible crescent 105<br>968 mm span &nbsp;×&nbsp; 413 mm chord</p>
+<nav><button>Assembly</button><button>Section</button><button>N1 feed</button><button>Root</button><button>Print only</button><button>Glassed</button></nav>
+<small>DISPLAY LAYERS</small><div id="layers"></div>
+<hr><small>GLASS / EPOXY · 0.248 MM</small><input id="Skin" aria-label="Glass opacity" type="range" min="0" max="100" value="10">
+<small>PRINTED PETG · 0.400 MM</small><input id="Print" aria-label="Print opacity" type="range" min="0" max="100" value="12">
+<p id="info"></p><p>Orange marks the two straight arms. Red follows the four-wire JST cable. The other boards and their cables are provisional placement envelopes.</p>
+<p>Presets reset layers. Turning off a layer does not recalculate clearances.</p></aside>
+<section><canvas></canvas><header></header><footer>Drag to rotate &nbsp; · &nbsp; Shift-drag to pan &nbsp; · &nbsp; Scroll to zoom &nbsp; · &nbsp; Click a part</footer></section></main>
+<script>const exports={};</script><script>/*THREE*/</script>
+<script>
+const T=exports, parts=__PARTS__, $=s=>document.querySelector(s), canvas=$('canvas'), panel=$('section');
+const bin=Uint8Array.from(atob('__GLB__'),c=>c.charCodeAt(0)).buffer;
+const len=new DataView(bin).getUint32(12,true), gltf=JSON.parse(new TextDecoder().decode(new Uint8Array(bin,20,len)));
+function data(i){const a=gltf.accessors[i],v=gltf.bufferViews[a.bufferView];const offset=28+len+v.byteOffset+(a.byteOffset||0);
+return a.componentType===5126?new Float32Array(bin,offset,a.count*3):new Uint32Array(bin,offset,a.count)}
+const renderer=new T.WebGLRenderer({canvas,antialias:true,alpha:true,preserveDrawingBuffer:true}),scene=new T.Scene(),cam=new T.OrthographicCamera(-1,1,1,-1,.1,6000);
+renderer.localClippingEnabled=true;renderer.setPixelRatio(Math.min(devicePixelRatio,2));cam.up.set(0,0,1);
+scene.add(new T.HemisphereLight(0xffffff,0xbed1d9,1.85));
+for(const [x,y,z,p] of [[-5,-4,8,2],[4,2,3,1.4]]){const light=new T.DirectionalLight(0xfff8ef,p);light.position.set(x,y,z);scene.add(light)}
+const meshes=gltf.meshes.map(m=>{
+const part=parts.find(p=>p.name===m.name),pr=m.primitives[0],geo=new T.BufferGeometry();
+geo.setAttribute('position',new T.BufferAttribute(data(pr.attributes.POSITION),3));geo.setIndex(new T.BufferAttribute(data(pr.indices),1));geo.computeVertexNormals();
+const skin=['Skin','Print'].includes(part.group),mat=new T.MeshStandardMaterial({color:part.color,roughness:.72,transparent:skin,opacity:skin?Number($('#'+part.group).value)/100:1,depthWrite:!skin,side:skin?T.FrontSide:T.DoubleSide});
+if(m.name==='N1_RF1'){
+ const c=gltf.accessors[pr.attributes.COLOR_0],v=gltf.bufferViews[c.bufferView];
+ const raw=new Uint8Array(bin,28+len+v.byteOffset+(c.byteOffset||0),c.count*4),rgb=[];
+ for(let i=0;i<raw.length;i+=4)rgb.push(...new T.Color().setRGB(raw[i]/255,raw[i+1]/255,raw[i+2]/255,T.SRGBColorSpace).toArray());
+ geo.setAttribute('color',new T.Float32BufferAttribute(rgb,3));mat.vertexColors=true;mat.color.set(0xffffff)
+}
+const mesh=new T.Mesh(geo,mat);mesh.name=m.name;mesh.userData=part;scene.add(mesh);return mesh});
+let az,el,span,center=new T.Vector3(),start=null;
+function draw(){
+const w=panel.clientWidth,h=panel.clientHeight;renderer.setSize(w,h,false);
+cam.top=span/2;cam.bottom=-span/2;cam.right=span*w/h/2;cam.left=-cam.right;
+cam.position.set(Math.sin(az)*Math.cos(el),-Math.cos(az)*Math.cos(el),Math.sin(el)).multiplyScalar(2000).add(center);
+cam.lookAt(center);cam.updateProjectionMatrix();renderer.render(scene,cam);
+}
+const modes=[[206,-48,465,.47,.29,1100,520,'Ribbed wing · root down'],[206,-42,484,0,1.5707,186,475,'Cut at 490 mm · looking toward root'],[87,-33,466,-.34,.38,132,118,'N1-RF1 · looking at component side'],[217,-50,62,.37,.33,255,240,'Cable exits · rotation interface open']];
+function preset(i){
+for(const cb of document.querySelectorAll('#layers input')){
+ cb.checked=i!==4||['Print','Web'].includes(cb.dataset.group);
+ for(const m of meshes)if(m.userData.group===cb.dataset.group)m.visible=cb.checked
+}
+for(const id of ['Print','Skin']){
+ const range=$('#'+id);range.value=i>=4?(id==='Print'?100:50):id==='Print'?12:10;
+ setOpacity(range);
+}
+$('#info').textContent='';
+
+for(const m of meshes){
+ m.material.clippingPlanes=i===1?[new T.Plane(new T.Vector3(0,0,-1),490)]:[];
+ m.material.needsUpdate=true
+}
+const [x,y,z,a,e,h,w,label]=modes[i]||modes[0];center.set(x,y,z);az=a;el=e;span=Math.max(h,w*panel.clientHeight/panel.clientWidth);$('header').textContent=i===4?'Before glass · PETG substrate':i===5?'Finished envelope · exterior wet layup':label;document.querySelectorAll('button').forEach((b,k)=>b.classList.toggle('on',k===i));draw()}
+document.querySelectorAll('button').forEach((b,i)=>b.onclick=()=>preset(i));
+for(const [id,name] of Object.entries({Skin:'Exterior wet layup',Print:'Printed skin and ends',Web:'Printed ribs',Frame:'Glass spar',Dipole:'Wire dipole',N1:'N1 receiver',Mounts:'Supports and guides',Aux:'GNSS and LTE proxies',Harness:'Harnesses and coax'})){
+ const l=document.createElement('label');l.innerHTML='<input type="checkbox" checked><i style="background:'+parts.find(p=>p.group===id).color+'"></i>'+name;$('#layers').append(l);
+ l.firstChild.dataset.group=id;l.firstChild.onchange=()=>{for(const m of meshes)if(m.userData.group===id)m.visible=l.firstChild.checked;draw()}}
+function setOpacity(range){
+ for(const m of meshes)if(m.userData.group===range.id){
+  m.material.opacity=range.value/100;m.material.depthWrite=range.value==100;
+  m.material.transparent=range.value!=100;m.material.needsUpdate=true;
+  m.renderOrder=range.id==='Skin'?2:1
+ }
+}
+for(const r of document.querySelectorAll('input[type=range]'))r.oninput=()=>{setOpacity(r);draw()};
+canvas.onwheel=e=>{e.preventDefault();span=Math.min(2500,Math.max(20,span*Math.exp(e.deltaY*.001)));draw()};
+canvas.onpointerdown=e=>{canvas.setPointerCapture(e.pointerId);start=[e.clientX,e.clientY,0]};
+canvas.onpointermove=e=>{if(!start)return;const dx=e.clientX-start[0],dy=e.clientY-start[1];start=[e.clientX,e.clientY,start[2]+Math.abs(dx)+Math.abs(dy)];
+if(e.shiftKey)center.add(new T.Vector3(-dx,dy,0).applyQuaternion(cam.quaternion).multiplyScalar(span/panel.clientHeight));
+else{az-=dx*.009;el=Math.max(-1.5707,Math.min(1.5707,el+dy*.009))}draw()};
+canvas.onpointerup=e=>{if(start&&start[2]<4){const ray=new T.Raycaster(),b=canvas.getBoundingClientRect();ray.setFromCamera({x:2*(e.clientX-b.left)/b.width-1,y:1-2*(e.clientY-b.top)/b.height},cam);
+const hit=ray.intersectObjects(meshes.filter(m=>m.visible&&m.material.opacity>=.5)).find(h=>!h.object.material.clippingPlanes.length||h.point.z<=490);
+for(const m of meshes)m.material.emissive.set(m===hit?.object?0x805010:0);
+if(hit){const p=hit.object.userData;$('#info').textContent=p.name.replaceAll('_',' ')+' · '+p.bounds[1].map((v,i)=>(v-p.bounds[0][i]).toFixed(1)).join(' × ')+' mm envelope'}else $('#info').textContent='';draw()}start=null};
+canvas.onpointercancel=()=>start=null;window.onresize=draw;preset(0);
+</script></html>

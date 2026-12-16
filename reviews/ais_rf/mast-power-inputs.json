@@ -1,0 +1,17 @@
+{
+  "study": "NR-01 rotating sensor and radio board, exploratory load arithmetic",
+  "date": "2026-12-15",
+  "runtime": "Browser JavaScript, no SysML execution",
+  "model_pin": "df402e904b2d227aef4718b908adcf3630241706",
+  "source_sha256": {
+    "models/configurations/installation-shared.sysml": "9a3ce61c25a2e99f055ef2be92e25ea81365fc83d06ea52f757f2f62a67c6b76",
+    "models/configurations/service-power.sysml": "597a3670ed2b22a4bf2fc4b39fdffea8e197544dba815b92629282930a8bc7d9",
+    "models/configurations/ais.sysml": "756b99c7df57ffa2da8c208909f4986334ee52b1157a6db8de5f736a21238802",
+    "models/configurations/ultrasonic-wind-w1.sysml": "f1509906e4a9aadd292bcbe30d5869f64dd25b21ef5e98c0dee453e5d3e2792c",
+    "models/vehicle/requirements/operation.sysml": "69003a6eefb0417b4ca32e1a519532f834a0d0142c460b34ac219fabc98abed6",
+    "models/vehicle/requirements/wind.sysml": "fe7242cfec4cc2a3730538beae241c871383435bc060c5bb101f425e34d966d6",
+    "models/vehicle/requirements/safety.sysml": "7c15961773026963bf44e9134a25e60ba94e5a5f2c7b6811557e54ecf5060399",
+    "reviews/ultrasonic_wind/README.md": "230785c32cbcc8ee5bea4628078f6b103d003665877e5ee900af6cc836f43d50",
+    "reviews/ais_rf/mast-power.html": "3836590828d8fb48a7a6cca7bc5085faefcb7a0ae7df75b86acb5f67858986b0"
+  }
+}

@@ -1,0 +1,1452 @@
+import React, { useState, useEffect, useRef } from "react";
+import { createRoot } from "react-dom/client";
+import { river } from "./river.mjs";
+import { engine } from "./engine.mjs";
+import { HeavePlot } from "./HeavePlot.jsx";
+import { WormDrive } from "./WormDrive.jsx";
+import { profile, mounted, outline, dimensions } from "./section.mjs";
+
+const {
+  batch,
+  presets,
+  wasm,
+  provenance,
+  swell,
+  pivot,
+  baselineRig,
+  stations,
+  sections,
+  wingStudy,
+} = JSON.parse(document.getElementById("data").textContent);
+const c = { ...batch.config, pivot };
+const trialRig = batch.jobs[0].rig;
+const isTrial = (rig) =>
+  rig &&
+  baselineRig &&
+  Object.keys(baselineRig).some((key) => rig[key] !== baselineRig[key]);
+const layouts = {
+  reference: baselineRig,
+  ...(isTrial(trialRig) ? { trial: trialRig } : {}),
+  ...stations,
+};
+const rigKey = (rig) =>
+  Object.keys(layouts).find((k) =>
+    Object.keys(rig).every((n) => layouts[k][n] === rig[n]),
+  );
+const mastLabel = (rig) =>
+  rig.mast === 0
+    ? "Midships"
+    : Math.abs(100 * rig.mast).toFixed(1) +
+      " cm " +
+      (rig.mast < 0 ? "aft" : "forward");
+const names = {
+  straight: "Straight reach",
+  rough: "Rough water",
+  step: "Course correction",
+  beat: "Upwind tacks",
+  opposed: "Opposing current",
+  jibe: "Downwind jibe",
+  crossing: "Crossing vessel",
+  blind: "Blind crossing",
+  stuck: "Jammed wing",
+  dropout: "GNSS loss",
+  combined: "Combined faults",
+  rest: "Start from rest",
+  reserve: "Low reserve",
+  traffic_loss: "Scan loss",
+};
+const label = (n) => (Object.hasOwn(names, n) ? names[n] : n);
+const deg = (x) => (x * 180) / Math.PI;
+const angle = (x) => Math.round(deg(x)) + "°";
+const speed = (v) => Math.hypot(v[0], v[1]);
+const time = (ms) =>
+  Math.floor(ms / 60000)
+    .toString()
+    .padStart(2, "0") +
+  ":" +
+  ((ms % 60000) / 1000).toFixed(1).padStart(4, "0");
+function save(name, data) {
+  const a = document.createElement("a");
+  a.download = name;
+  a.href = URL.createObjectURL(
+    new Blob([JSON.stringify(data)], { type: "application/json" }),
+  );
+  a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href), 10000);
+}
+function Plot({ f, history, s }) {
+  const sc = Math.min(
+    150 / (s.end + 8),
+    48 / Math.max(18, Math.abs(f.p[1]) + 4),
+  );
+  const pt = ([x, y]) => [89 + sc * (x - s.end / 2), 54 - y * sc];
+  const [x, y] = pt(f.p),
+    [ax, ay] = pt([0, 0]),
+    [bx] = pt([s.end, 0]);
+  const path = history
+    .filter((v, i) => v.ns <= f.ns && i % 4 === 0)
+    .map((v) => pt(v.p).join(","))
+    .join(" ");
+  return (
+    <svg
+      viewBox="0 0 178 106"
+      aria-label="Overhead route, east right, north up"
+    >
+      <defs>
+        <pattern
+          id="grid"
+          width={sc * 10}
+          height={sc * 10}
+          patternUnits="userSpaceOnUse"
+          x={ax}
+          y={ay}
+        >
+          <path
+            d={"M0 0H" + sc * 10 + "M0 0V" + sc * 10}
+            stroke="#c0e9e8"
+            strokeOpacity=".3"
+            fill="none"
+          />
+        </pattern>
+      </defs>
+      <rect width="178" height="106" fill="url(#grid)" />
+      {[-1, 1].map((k) => (
+        <path
+          key={k}
+          d={"M0 " + pt([0, k * s.bank])[1] + "h178"}
+          stroke="#cbb887"
+          strokeWidth="5"
+        />
+      ))}
+      <path
+        d={"M" + ax + " 54H" + bx}
+        stroke="#def4fb"
+        strokeDasharray="3 4"
+        opacity=".7"
+      />
+      <circle cx={ax} cy={ay} r="2" fill="white" />
+      <circle
+        cx={bx}
+        cy={ay}
+        r="5"
+        fill="none"
+        stroke="#ffcc64"
+        strokeWidth="2"
+      />
+      <polyline points={path} stroke="#59ead4" strokeWidth="2" fill="none" />
+      {f.actor && (
+        <circle cx={pt(f.actor)[0]} cy={pt(f.actor)[1]} r="4" fill="#ff8356" />
+      )}
+      {f.second_actor && (
+        <circle
+          cx={pt(f.second_actor)[0]}
+          cy={pt(f.second_actor)[1]}
+          r="4"
+          fill="#ff8356"
+        />
+      )}
+      {f.contacts?.tracks.filter(Boolean).map((t) => (
+        <circle
+          key={t.id}
+          cx={pt([t.x, t.y])[0]}
+          cy={pt([t.x, t.y])[1]}
+          r={Math.max(3, 2 * (t.sigma_m ?? 0) * sc)}
+          fill="none"
+          stroke="#fceaa4"
+          strokeDasharray={t.hits === 1 ? "2 2" : undefined}
+        />
+      ))}
+      <path
+        d="M8 0L-6 -5L-4 0L-6 5Z"
+        fill="white"
+        stroke="#112731"
+        transform={"translate(" + x + " " + y + ") rotate(" + -deg(f.yaw) + ")"}
+      />
+      <text x="7" y="15" fill="#c7dedc" fontSize="10">
+        N ↑
+      </text>
+    </svg>
+  );
+}
+function Setup({ job, close, start }) {
+  const [d, set] = useState(() => structuredClone(job)),
+    [error, warn] = useState("");
+  const s = d.scenario,
+    j = s.jonswap;
+  function update(obj, key, value) {
+    obj[key] = value;
+    set({ ...d });
+  }
+  function num(name, obj, key, min, max, step, unit = "", factor = 1) {
+    const v = obj[key] * factor;
+    return (
+      <label>
+        {name}
+        <span>
+          <input
+            type="number"
+            aria-label={name}
+            value={Number(v.toFixed(5))}
+            min={min}
+            max={max}
+            step="any"
+            onChange={(e) => update(obj, key, Number(e.target.value) / factor)}
+          />
+          {unit}
+        </span>
+        <input
+          type="range"
+          aria-label={name + " slider"}
+          value={v}
+          min={min}
+          max={max}
+          step={step}
+          onChange={(e) => update(obj, key, Number(e.target.value) / factor)}
+        />
+      </label>
+    );
+  }
+  return (
+    <aside className="panel sheet">
+      <header>
+        <strong>Trial setup</strong>
+        <button onClick={close}>Close</button>
+      </header>
+      <form
+        onSubmit={(e) => {
+          e.preventDefault();
+          try {
+            start(d);
+          } catch (e) {
+            warn(e.message);
+          }
+        }}
+      >
+        <div className="scroll">
+          {batch.jobs[0].sensor && (
+            <label>
+              Navigation
+              <select
+                aria-label="Navigation"
+                disabled={Boolean(
+                  d.estimation_trial ||
+                  d.traffic ||
+                  d.estimators ||
+                  d.dynamic_power ||
+                  d.low_power_control,
+                )}
+                value={d.navigation}
+                onChange={(e) => {
+                  const navigation = e.target.value;
+                  const next = { ...d, navigation };
+                  if (navigation === "mems")
+                    next.sensor = structuredClone(batch.jobs[0].sensor);
+                  else delete next.sensor;
+                  set(next);
+                }}
+              >
+                <option value="mems">V2 · MEMS EKF</option>
+                <option value="legacy">V1 · legacy observations</option>
+              </select>
+            </label>
+          )}
+          <label>
+            Scenario
+            <select
+              aria-label="Scenario"
+              value={s.name}
+              onChange={(e) => {
+                const next = {
+                  ...d,
+                  scenario: structuredClone(presets[e.target.value]),
+                };
+                // Additional traffic belongs to the recorded scene.
+                delete next.traffic;
+                set(next);
+              }}
+            >
+              {Object.keys(presets).map((k) => (
+                <option key={k} value={k}>
+                  {label(k)}
+                </option>
+              ))}
+            </select>
+          </label>
+          {baselineRig && (
+            <label>
+              Rig layout
+              <select
+                aria-label="Rig layout"
+                disabled={Boolean(d.worm)}
+                value={rigKey(d.rig)}
+                onChange={(e) =>
+                  update(d, "rig", structuredClone(layouts[e.target.value]))
+                }
+              >
+                {isTrial(trialRig) && (
+                  <option value="trial">Trial · {mastLabel(trialRig)}</option>
+                )}
+                <option value="reference">NR-01 reference</option>
+                <optgroup label="Mast only · NR-01 appendages">
+                  {Object.entries(stations).map(([k, r]) => (
+                    <option key={k} value={k}>
+                      {mastLabel(r)}
+                    </option>
+                  ))}
+                </optgroup>
+              </select>
+            </label>
+          )}
+          {sections.length > 0 && (
+            <label>
+              Wing section
+              <select
+                aria-label="Wing section"
+                disabled={Boolean(d.worm)}
+                value={d.section?.scale ?? "proxy"}
+                onChange={(e) => {
+                  const section = sections.find(
+                    (s) => String(s.scale) === e.target.value,
+                  );
+                  if (section) update(d, "section", structuredClone(section));
+                  else {
+                    delete d.section;
+                    set({ ...d });
+                  }
+                }}
+              >
+                <option value="proxy">Symmetric proxy</option>
+                {sections.map((s) => (
+                  <option key={s.scale} value={s.scale}>
+                    CAD ×{s.scale.toFixed(1)} ·{" "}
+                    {(100 * dimensions(s.shape).camber).toFixed(1)}% camber
+                  </option>
+                ))}
+              </select>
+            </label>
+          )}
+          <label>
+            Guidance
+            <select
+              aria-label="Guidance"
+              disabled={Boolean(d.worm)}
+              value={d.policy}
+              onChange={(e) => {
+                const policy = e.target.value;
+                const next = { ...d, policy };
+                if (d.estimators && !["economy", "predictive"].includes(policy))
+                  next.estimators = { ...d.estimators, tracking: "baseline" };
+                if (policy !== "economy") {
+                  delete next.dynamic_power;
+                  delete next.low_power_control;
+                }
+                set(next);
+              }}
+            >
+              <option value="line">Line</option>
+              <option value="ensemble">Ensemble</option>
+              {d.section?.version === 2 &&
+                d.section.installation.neutralRad > 0 && (
+                  <>
+                    <option value="upwind">Upwind · timed trim</option>
+                    <option value="predictive">
+                      Predictive passing + route return
+                    </option>
+                    <option value="economy">
+                      Predictive + energy-aware trim
+                    </option>
+                  </>
+                )}
+            </select>
+          </label>
+          {d.sensor &&
+            d.policy === "economy" &&
+            batch.jobs[0].dynamic_power && (
+              <>
+                <label>
+                  Electrical model
+                  <select
+                    aria-label="Electrical model"
+                    disabled={Boolean(d.worm)}
+                    value={d.dynamic_power ? "v2" : "v1"}
+                    onChange={(e) => {
+                      const next = { ...d };
+                      if (e.target.value === "v2")
+                        next.dynamic_power = structuredClone(
+                          batch.jobs[0].dynamic_power,
+                        );
+                      else delete next.dynamic_power;
+                      set(next);
+                    }}
+                  >
+                    <option value="v2">V2 · state and drives</option>
+                    <option value="v1">V1 · original allowances</option>
+                  </select>
+                </label>
+                <label>
+                  Control profile
+                  <select
+                    aria-label="Control profile"
+                    value={d.low_power_control || "economy"}
+                    onChange={(e) => {
+                      const next = { ...d };
+                      if (e.target.value === "economy")
+                        delete next.low_power_control;
+                      else next.low_power_control = e.target.value;
+                      set(next);
+                    }}
+                  >
+                    <option value="economy">Economy</option>
+                    <option value="damped">Damped</option>
+                    <option value="adaptive">Adaptive</option>
+                  </select>
+                </label>
+              </>
+            )}
+          {d.estimators &&
+            Object.entries({
+              wave: ["baseline", "trial", "monitor"],
+              tracking: ["baseline", "trial", "guarded"],
+              current: ["baseline", "trial"],
+            }).map(([k, options]) => (
+              <label key={k}>
+                {k[0].toUpperCase() + k.slice(1)} estimator
+                <select
+                  aria-label={k[0].toUpperCase() + k.slice(1) + " estimator"}
+                  value={d.estimators[k]}
+                  disabled={
+                    k === "tracking" &&
+                    !["predictive", "economy"].includes(d.policy)
+                  }
+                  onChange={(e) =>
+                    update(d, "estimators", {
+                      ...d.estimators,
+                      [k]: e.target.value,
+                    })
+                  }
+                >
+                  {options.map((v) => (
+                    <option key={v} value={v}>
+                      {label(v)}
+                    </option>
+                  ))}
+                </select>
+              </label>
+            ))}
+          {d.worm && (
+            <p>
+              W105 · brushless wing · {d.worm.ratio}∶1 reduction
+              {d.worm.v2 && <><br />V2 · monitored drive · {(d.worm.v2.switchHz / 1000).toFixed(0)} kHz PWM</>}
+              {d.worm_health?.dropFromMs != null && <><br />Health report gap {d.worm_health.dropFromMs}–{d.worm_health.dropToMs} ms</>}
+              <br />Loaded rate {d.worm.loadedRateRadS} rad/s · {d.worm.ratingNm} N m
+              <br />Rig, guidance and power model fixed for this drive trial.
+            </p>
+          )}
+          {d.section?.version === 2 && !d.worm &&
+            num(
+              "Loaded wing rate",
+              d.section.installation,
+              "rate",
+              0.1,
+              c.sailRate,
+              0.05,
+              "rad/s",
+            )}
+          {d.power && (
+            <>
+              <h3>Power · experimental deck array</h3>
+              <label>
+                Solar generation
+                <select
+                  value={d.power.solar ? "on" : "off"}
+                  aria-label="Solar generation"
+                  onChange={(e) =>
+                    update(d.power, "solar", e.target.value === "on")
+                  }
+                >
+                  <option value="off">None · NR-01</option>
+                  <option value="on">
+                    Two strips · {d.power.panelArea} m²
+                  </option>
+                </select>
+              </label>
+              {d.power.solar && (
+                <>
+                  {num("Sun azimuth", d.power, "sunAzimuth", 0, 360, 1, "°")}
+                  {num(
+                    "Sun elevation",
+                    d.power,
+                    "sunElevation",
+                    -90,
+                    90,
+                    1,
+                    "°",
+                  )}
+                  {num(
+                    "Direct beam",
+                    d.power,
+                    "irradiance",
+                    0,
+                    1500,
+                    25,
+                    "W/m²",
+                  )}
+                </>
+              )}
+            </>
+          )}
+          <label>
+            Random seed
+            <input
+              aria-label="Random seed"
+              type="number"
+              min="0"
+              max="9007199254740991"
+              step="1"
+              value={d.seed}
+              onChange={(e) => update(d, "seed", Number(e.target.value))}
+            />
+          </label>
+          <h3>JONSWAP · wind sea</h3>
+          {num("Significant height", s, "hs", 0, 0.6, 0.01, "m")}
+          {num("Peak period", s, "period", 1, 15, 0.1, "s")}
+          {num("Peak factor γ", j, "gamma", 1, 7, 0.1)}
+          {num(
+            "Direction to",
+            s,
+            "direction",
+            -360,
+            360,
+            1,
+            "°",
+            180 / Math.PI,
+          )}
+          {num("Spreading exponent", j, "exponent", 0, 32, 1)}
+          <label>
+            Modes per system
+            <select
+              aria-label="Modes"
+              value={d.bins}
+              onChange={(e) => update(d, "bins", Number(e.target.value))}
+            >
+              {[16, 32, 64].map((n) => (
+                <option key={n} value={n}>
+                  {n * j.directions}
+                </option>
+              ))}
+            </select>
+          </label>
+          <label className="check">
+            Independent swell
+            <input
+              type="checkbox"
+              checked={!!j.swell}
+              onChange={(e) =>
+                update(j, "swell", e.target.checked ? { ...swell } : null)
+              }
+            />
+          </label>
+          {j.swell && (
+            <>
+              {num("Swell height", j.swell, "hs", 0, 0.6, 0.01, "m")}
+              {num("Swell period", j.swell, "period", 1, 15, 0.1, "s")}
+              {num(
+                "Swell direction",
+                j.swell,
+                "direction",
+                -360,
+                360,
+                1,
+                "°",
+                180 / Math.PI,
+              )}
+              {num("Swell γ", j.swell, "gamma", 1, 7, 0.1)}
+              {num("Swell spreading", j.swell, "exponent", 0, 32, 1)}
+            </>
+          )}
+          <h3>Flow · east / north</h3>
+          {num("Wind east", s.wind, 0, -12, 12, 0.1, "m/s")}
+          {num("Wind north", s.wind, 1, -12, 12, 0.1, "m/s")}
+          {num("Gust fraction", s, "gust", 0, 1, 0.01)}
+          {num("Current east", s.current, 0, -2, 2, 0.01, "m/s")}
+          {num("Current north", s.current, 1, -2, 2, 0.01, "m/s")}
+          <p>
+            Directions run from east toward north. Deep water, uniform current
+            and synthetic banks. Changing the scenario restores its weather.
+          </p>
+        </div>
+        {error && <p role="alert">{error}</p>}
+        <button className="primary">Launch trial</button>
+      </form>
+    </aside>
+  );
+}
+// Bin the actual discrete realization. No second JONSWAP implementation in JS.
+function Spectrum({ world }) {
+  if (!world.waves.length) return <p>Calm water · zero wave energy</p>;
+  const hi = Math.max(...world.systems.map((s) => s.max_hz));
+  const bars = world.systems.map((s) => {
+    const density = Array(40).fill(0);
+    for (const { a, sigma } of world.waves.slice(s.start, s.start + s.count)) {
+      const i = Math.floor((40 * sigma) / (2 * Math.PI * hi));
+      density[i] += (0.5 * a * a * 40) / hi;
+    }
+    return density;
+  });
+  const peak = Math.max(...bars.flat());
+  return (
+    <>
+      <h3>JONSWAP · spectral density</h3>
+      <svg viewBox="0 0 300 108" aria-label="Wave variance per hertz">
+        {bars.map((row, k) => (
+          <g key={k} fill={k ? "#ffbd5f" : "#80d5ff"} opacity=".86">
+            {row.map((v, i) => (
+              <rect
+                key={i}
+                x={i * 7.5}
+                y={84 - (79 * v) / peak}
+                width="6.8"
+                height={(79 * v) / peak}
+              >
+                <title>
+                  {((hi * (i + 0.5)) / 40).toFixed(3)} Hz · {v.toPrecision(3)}{" "}
+                  m²/Hz
+                </title>
+              </rect>
+            ))}
+          </g>
+        ))}
+        <path d="M0 85H300" stroke="#69848f" />
+        <g fill="#c0d5dc" fontSize="12">
+          <text y="103">0 Hz</text>
+          <text x="299" y="103" textAnchor="end">
+            {hi.toFixed(2)} Hz
+          </text>
+        </g>
+      </svg>
+      <p>
+        <span style={{ color: "#80d5ff" }}>Wind sea</span> /{" "}
+        <span style={{ color: "#ffbd5f" }}>Swell</span> · peak bin{" "}
+        {peak.toPrecision(3)} m²/Hz
+      </p>
+    </>
+  );
+}
+function WingSection({ section, flow }) {
+  const points = profile(section),
+    { camber, thickness } = dimensions(points);
+  const chord = Math.sqrt(c.sail / c.aspect);
+  const poly = outline(points)
+    .map(([u, y]) => [12 + 276 * u, 29 - 276 * y].join(","))
+    .join(" ");
+  return (
+    <>
+      <h3>
+        Wing section ·{" "}
+        {section ? "CAD ×" + section.scale.toFixed(1) : "Symmetric proxy"}
+      </h3>
+      <svg viewBox="0 0 300 102" aria-label="Wing section at true proportions">
+        <polygon
+          points={poly}
+          stroke="#79dfed"
+          fill="#2c6579"
+          strokeWidth="1.7"
+        />
+        <path d="M12 29H288" stroke="#d5e9ed" strokeDasharray="3 4" />
+        <polyline
+          points={points
+            .map(([u, a, b]) => [12 + 276 * u, 29 - 138 * (a + b)].join(","))
+            .join(" ")}
+          fill="none"
+          stroke="#91f1be"
+          strokeDasharray="5 3"
+        />
+        <circle
+          cx={12 + c.pivot * 276}
+          cy={29 - 276 * (section?.installation?.shaftY ?? 0)}
+          r="4"
+          fill="#ffb94e"
+        />
+      </svg>
+      {section?.installation && (
+        <p>
+          {wingStudy === false
+            ? "Sealed recovery screen failed"
+            : wingStudy === true
+              ? "Static sealed screen only"
+              : "Experimental wing"}
+          <br />
+          {section.version === 2 ? (
+            <>
+              Crescent · R{" "}
+              {(1000 * chord * section.installation.edgeRadius).toFixed(1)} mm ·{" "}
+              {section.installation.neutralRad
+                ? "Edge exchange"
+                : "Legacy trim"}
+            </>
+          ) : (
+            <>
+              VSPAERO · thick panel · shift{" "}
+              {section.installation.shift.toFixed(1)}
+            </>
+          )}
+          <br />
+          {Math.round(1000 * section.installation.glass)} g/m² glass ·{" "}
+          {section.installation.rating} N m ·{" "}
+          {section.installation.mass.toFixed(2)} kg boat
+        </p>
+      )}
+      <p>
+        {(chord * 1000).toFixed(0)} mm chord · {(100 * thickness).toFixed(1)}%
+        thick · {(100 * camber).toFixed(1)}% camber
+        <br />
+        {flow ? (
+          <>
+            {flow.reverse ? "Edge 1" : "Edge 0"} first ·{" "}
+            {flow.incidence_deg.toFixed(1)}° · Re{" "}
+            {Math.round(flow.reynolds).toLocaleString()}
+            <br />
+            {section.stress ? "Adverse" : "Sizing"} ·{" "}
+            {flow.supported
+              ? "Inside polar limits"
+              : flow.weight > 0
+                ? "Outside limits · blended"
+                : "Outside limits · proxy"}
+          </>
+        ) : (
+          "Approximate forces · no section polar"
+        )}
+      </p>
+    </>
+  );
+}
+function RigPlan({ f }) {
+  const k = 266 / c.length,
+    x = 150 + c.mast * k,
+    chord = k * Math.sqrt(c.sail / c.aspect);
+  const station = (v) =>
+    v === 0
+      ? "0 cm"
+      : Math.abs(v * 100).toFixed(1) + " cm " + (v < 0 ? "aft" : "forward");
+  return (
+    <>
+      <h3>Rig geometry · bow right</h3>
+      <svg
+        viewBox="0 0 300 126"
+        aria-label="Plan view with midships, wing pivot and centre of gravity"
+      >
+        <path
+          d="M17 35Q172 0 283 63Q172 126 17 91Z"
+          fill="#173c50"
+          stroke="#95aebe"
+        />
+        <path d="M17 63H283M150 9V117" stroke="#dbeaf1" strokeDasharray="4 4" />
+        {[c.keelX, -c.arm].map((v) => (
+          <path
+            key={v}
+            d={"M" + (150 + v * k) + " 45v36"}
+            stroke="#66e5bf"
+            strokeWidth="3"
+          />
+        ))}
+        <g transform={"translate(" + x + " 63) rotate(" + -deg(f.sail) + ")"}>
+          <polygon
+            points={outline(mounted(c.section))
+              .map(([u, y]) => [(u - c.pivot) * chord, -y * chord].join(","))
+              .join(" ")}
+            fill="#77deef"
+          />
+          <circle r="5" fill="#ffb94e" stroke="#06192a" />
+        </g>
+        <circle
+          cx={150 + c.cg[0] * k}
+          cy={63 - c.cg[1] * k}
+          r="4"
+          fill="white"
+        />
+        <text x="156" y="12" fill="white" fontSize="11">
+          Midships
+        </text>
+      </svg>
+      <p>
+        <span style={{ color: "#ffbd5f" }}>Mast</span> {station(c.mast)} of
+        midships · {(100 * c.pivot).toFixed(1)}% chord
+        <br />
+        <span style={{ color: "white" }}>Mass centre</span> {station(c.cg[0])}{" "}
+        of midships
+        <br />
+        <span style={{ color: "#66e5bf" }}>Keel</span> {station(c.keelX)} ·{" "}
+        <span style={{ color: "#66e5bf" }}>Rudder</span> {station(-c.arm)}
+      </p>
+    </>
+  );
+}
+function EnergyBudget({ meter, job }) {
+  const { watts, wh, peak, elapsed_s: t, activity, wing, rudder } = meter;
+  const average = (k) => (t ? (3600 * wh[k]) / t : 0);
+  const axes = [
+    ["Wing", wing],
+    ["Rudder", rudder],
+  ];
+  return (
+    <>
+      <h3>State and drives · V2</h3>
+      <p>
+        {job.low_power_control || "economy"} ·{" "}
+        {job.dynamic_power.electronics.clockMHz} MHz
+        <br />
+        {t
+          ? "Elapsed mean " +
+            average("scoped").toFixed(3) +
+            " W · peak " +
+            peak.scoped.toFixed(2) +
+            " W"
+          : "Awaiting first interval"}
+        <br />
+        Collision sensing stays in the full bus below.
+      </p>
+      <table>
+        <thead>
+          <tr>
+            <th>Equipment</th>
+            <th>Now W</th>
+            <th>Mean W</th>
+          </tr>
+        </thead>
+        <tbody>
+          {Object.entries({
+            wing: "Wing",
+            rudder: "Rudder",
+            mcu: "Controller",
+            imu: "IMU",
+            mag: "Magnetic field",
+            gnss: "GNSS + board",
+            wind: "Wind + interface",
+            idle: "Converter idle",
+            scoped: "Subtotal",
+          }).map(([k, name]) => (
+            <tr key={k}>
+              <th>{name}</th>
+              <td>{watts[k].toFixed(4)}</td>
+              <td>{average(k).toFixed(4)}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+      <p>
+        {axes.map(([name, axis]) => {
+          const x = axis.point;
+          const state = !x.enabled
+            ? "disabled"
+            : x.stalled
+              ? "stalled"
+              : x.limited
+                ? "limited"
+                : Math.abs(x.speed_rad_s) < job.power.movingRadS
+                  ? "holding"
+                  : "moving";
+          return (
+            <React.Fragment key={name}>
+              {name} · {state} · {x.current_a.toFixed(3)} A winding
+              <br />
+            </React.Fragment>
+          );
+        })}
+        MCU active {t ? ((100 * activity.busy_s) / t).toFixed(1) : "0"}% ·{" "}
+        {activity.replay_imu} IMU repeats
+        <br />
+        {activity.planning} planning calls · {activity.overruns} estimated
+        overruns
+        <br />
+        {(rudder.limited_s + wing.limited_s).toFixed(2)} axis-seconds
+        electrically limited.
+      </p>
+    </>
+  );
+}
+
+function Inspect({ f, history, run, close }) {
+  const { world: w, job, metrics, packets } = run;
+  const points = history.filter((v) => v.ns <= f.ns).slice(-150);
+  return (
+    <aside className="panel sheet inspect">
+      <header>
+        <strong>Telemetry</strong>
+        <button onClick={close}>Close</button>
+      </header>
+      <div className="scroll">
+        <RigPlan f={f} />
+        <WingSection section={job.section} flow={f.forces_flu.section} />
+        <WormDrive frame={f} job={job} metrics={metrics} />
+        {f.dynamic_power && <EnergyBudget meter={f.dynamic_power} job={job} />}
+        {f.power && (
+          <>
+            <h3>Power · load bus</h3>
+            <p>
+              {job.section?.installation && (
+                <>
+                  Shaft limit {job.section.installation.rate.toFixed(2)} rad/s
+                  ·{" "}
+                </>
+              )}
+              {f.power.watts.battery.toFixed(1)} W battery draw
+              <br />
+              {job.power.solar
+                ? `Deck array · ${(100 * f.power.shade_fraction).toFixed(0)}% shaded · ${(f.power.wh.unshaded - f.power.wh.solar).toFixed(4)} Wh lost`
+                : "No solar array"}
+            </p>
+            <table>
+              <thead>
+                <tr>
+                  <th>Component</th>
+                  <th>W</th>
+                  <th>Wh</th>
+                </tr>
+              </thead>
+              <tbody>
+                {Object.entries({
+                  wing: "Wing",
+                  rudder: "Rudder",
+                  compute: f.dynamic_power ? "Companion" : "Compute",
+                  perception: "Perception I/O",
+                  services: "Services + MCU",
+                  payload: "Payload",
+                  support: "PV electronics",
+                  safety_floor: "Hold margin",
+                  bus: "Total load",
+                  solar: "Solar harvest",
+                  battery: "Net withdrawal",
+                }).map(([key, title]) => (
+                  <tr key={key}>
+                    <th>{title}</th>
+                    <td>{f.power.watts[key].toFixed(2)}</td>
+                    <td>{f.power.wh[key].toFixed(4)}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </>
+        )}
+        <h3>Navigation · {job.sensor ? "MEMS EKF" : "Legacy V1"}</h3>
+        {job.sensor && (
+          <p>
+            {f.estimate.nav_valid
+              ? "State age " + (f.ns / 1e6 - f.estimate.nav_at_ms) + " ms"
+              : "Navigation unavailable"}
+            <br />
+            Gyroscope and accelerometer · {1000 / job.sensor.imuPeriodMs} Hz
+            <br />
+            Magnetic field · {1000 / job.sensor.magPeriodMs} Hz · GNSS ·{" "}
+            {1000 / job.sensor.gnssPeriodMs} Hz
+          </p>
+        )}
+        <HeavePlot frames={points} cgZ={c.cg[2]} live nowMs={f.ns / 1e6} />
+        {(job.estimation_trial || job.estimators) && (
+          <>
+            <h3>Estimation trial</h3>
+            {job.estimators && (
+              <p>
+                Wave · {job.estimators.wave}
+                <br />
+                Tracking · {job.estimators.tracking}
+                <br />
+                Current · {job.estimators.current}
+              </p>
+            )}
+            <p>
+              Heave at capture + 0.5 s ·{" "}
+              {f.estimate.encounter
+                ? f.estimate.encounter.displacement_m.toFixed(3) +
+                  " m (σ " +
+                  f.estimate.encounter.sigma_m.toFixed(3) +
+                  " m)"
+                : "unavailable"}
+              <br />
+              Current E / N ·{" "}
+              {f.estimate.current
+                ? f.estimate.current.east_mps.toFixed(2) +
+                  " / " +
+                  f.estimate.current.north_mps.toFixed(2) +
+                  " m/s"
+                : "unavailable"}
+              <br />
+              Leeway ·{" "}
+              {f.estimate.current?.leeway_rad != null
+                ? deg(f.estimate.current.leeway_rad).toFixed(1) + "°"
+                : "unavailable"}
+            </p>
+            {["economy", "predictive"].includes(job.policy) && (
+              <>
+                <h3>Local contact estimates</h3>
+                <p>
+                  {f.contacts.scan_ms == null
+                    ? "No usable scan"
+                    : "Scan age " +
+                      (f.ns / 1e6 - f.contacts.scan_ms) +
+                      " ms"}{" "}
+                  · {f.contacts.tracks.filter(Boolean).length} tracked
+                  <br />
+                  Orange dots show scenario truth. Rings show estimates. A
+                  dashed ring marks a single hit.
+                </p>
+                {f.contacts.tracks.filter(Boolean).map((t) => (
+                  <p key={t.id}>
+                    Track {t.id} · {t.hits} hits · {f.ns / 1e6 - t.capture_ms}{" "}
+                    ms old
+                    <br />
+                    {t.x.toFixed(1)} m E / {t.y.toFixed(1)} m N
+                    {t.sigma_m != null && " · σ " + t.sigma_m.toFixed(2) + " m"}
+                    {t.existence != null &&
+                      " · confidence " +
+                        (100 * t.existence).toFixed() +
+                        "% (assumed model)"}
+                  </p>
+                ))}
+              </>
+            )}
+          </>
+        )}
+        {metrics?.navigation && (
+          <p>
+            Matched states · {metrics.navigation.comparisons} /{" "}
+            {metrics.navigation.grants}
+            {metrics.navigation.comparisons > 0 && (
+              <>
+                <br />
+                RMS error · {metrics.navigation.position_rmse_m.toFixed(2)} m ·{" "}
+                {metrics.navigation.velocity_rmse_mps.toFixed(2)} m/s ·{" "}
+                {deg(metrics.navigation.attitude_rmse_rad).toFixed(2)}° attitude
+              </>
+            )}
+            <br />
+            Heave · {metrics.heave.comparisons} matched
+            {metrics.heave.rmse_m !== null &&
+              " · " + metrics.heave.rmse_m.toFixed(3) + " m RMS"}
+          </p>
+        )}
+        <Spectrum world={w} />
+        <h3>Body forces · newtons</h3>
+        <table>
+          <thead>
+            <tr>
+              <th></th>
+              <th>Bow</th>
+              <th>Port</th>
+              <th>Up</th>
+            </tr>
+          </thead>
+          <tbody>
+            {Object.entries(f.forces_flu)
+              .filter(([, v]) => v.force)
+              .map(([k, v]) => (
+                <tr key={k}>
+                  <th>{k}</th>
+                  {v.force.map((x, i) => (
+                    <td key={i}>{x.toFixed(2)}</td>
+                  ))}
+                </tr>
+              ))}
+          </tbody>
+        </table>
+        <h3>Actuators · ordered / achieved</h3>
+        <p>
+          Shaft {angle(f.command.sail)} / {angle(f.encoder ?? f.sail)}　 Rudder{" "}
+          {angle(f.command.rudder)} / {angle(f.rudder)}
+        </p>
+        <p>Reserve margin {(f.energy_j / 3600 - c.reserve).toFixed(2)} Wh</p>
+        <h3>Run record</h3>
+        <p>
+          Seed {job.seed} · {job.step_ms} ms · {job.policy} · {w.waves.length}{" "}
+          modes
+        </p>
+        <p>
+          NR-01 · synthetic reach · Rust / WebAssembly
+          <br />
+          Measurements are virtual. No field qualification.
+        </p>
+        {metrics && (
+          <p>
+            {metrics.terminal} · {metrics.cells} / {metrics.total_cells} cells ·{" "}
+            {(metrics.longest_gap_ms / 1000).toFixed(1)} s longest gap
+          </p>
+        )}
+        <button onClick={() => save("batch.json", { ...batch, jobs: [job] })}>
+          Export native job
+        </button>{" "}
+        <button
+          onClick={() =>
+            save("trace.json", {
+              provenance,
+              job,
+              metrics,
+              config: c,
+              pivot: c.pivot,
+              trace: {
+                schema: 1,
+                heave_profile: run.heave_profile,
+                filter_profile: run.filter_profile,
+                wave_profile: run.wave_profile,
+                current_profile: run.current_profile,
+                contact_profile: run.contact_profile,
+                confidence_profile: run.confidence_profile,
+                dynamic_power_profile: run.dynamic_power_profile,
+                low_power_profile: run.low_power_profile,
+                worm_profile: run.worm_profile,
+                worm_health_profile: run.worm_health_profile,
+                world: w,
+                frames: history,
+                received: packets,
+              },
+            })
+          }
+        >
+          Export trace
+        </button>
+      </div>
+    </aside>
+  );
+}
+function App({ sim }) {
+  const canvas = useRef(),
+    session = useRef({ playing: true, rate: 1, view: "Chase" });
+  const [display, show] = useState(null),
+    [panel, open] = useState(null),
+    [fatal, fail] = useState("");
+  const r = session.current;
+  function publish() {
+    show({ f: r.f, playing: r.playing, rate: r.rate, view: r.view });
+  }
+  function start(job) {
+    const {
+      world,
+      heave_profile,
+      filter_profile,
+      wave_profile,
+      current_profile,
+      contact_profile,
+      confidence_profile,
+      dynamic_power_profile,
+      low_power_profile,
+      worm_profile,
+      worm_health_profile,
+    } = sim.start({
+      ...batch,
+      jobs: [job],
+    });
+    c.section = job.section;
+    if (job.rig) {
+      const { mast, keelX, arm, cgX, pivot } = job.rig;
+      Object.assign(c, {
+        mast,
+        keelX,
+        arm,
+        pivot,
+        cg: job.section?.installation?.cg ?? [cgX, ...batch.config.cg.slice(1)],
+        mass: job.section?.installation?.mass ?? batch.config.mass,
+      });
+    }
+    r.scene.setup(world, job.traffic?.second);
+    Object.assign(r, {
+      world,
+      heave_profile,
+      filter_profile,
+      wave_profile,
+      current_profile,
+      contact_profile,
+      confidence_profile,
+      dynamic_power_profile,
+      low_power_profile,
+      worm_profile,
+      worm_health_profile,
+      job,
+      history: [],
+      packets: [],
+      metrics: null,
+      cursor: null,
+      playing: true,
+      clock: 0,
+    });
+    step(0);
+    open(null);
+    publish();
+  }
+  function step(ms) {
+    const { frame, received, eligible, metrics } = sim.advance(ms);
+    frame.eligible = eligible;
+    for (const packet of received) r.packets.push(packet);
+    r.f = frame;
+    r.metrics = metrics;
+    r.front = frame;
+    if (frame.ns % 100000000 === 0 || metrics) r.history.push(frame);
+    if (metrics) r.playing = false;
+  }
+  function seek(i) {
+    r.playing = false;
+    r.cursor = i;
+    r.f = r.history[i];
+    r.clock = r.f.ns / 1e6;
+    publish();
+  }
+  function toggle() {
+    if (!r.playing && r.metrics && r.f === r.front) seek(0);
+    r.playing = !r.playing;
+    publish();
+  }
+  function setView(name) {
+    r.view = name;
+    r.scene.reset(name);
+    publish();
+  }
+  function handlePanel(key) {
+    r.playing = false;
+    open(panel === key ? null : key);
+    publish();
+  }
+  useEffect(() => {
+    let id, prev;
+    function tick(now) {
+      try {
+        const delta = prev == null ? 0 : Math.min(200, now - prev);
+        prev = now;
+        if (r.playing && !document.hidden) {
+          r.clock += delta * r.rate;
+          if (r.cursor !== null) {
+            while (
+              r.cursor + 1 < r.history.length &&
+              r.history[r.cursor + 1].ns <= r.clock * 1e6
+            )
+              r.cursor++;
+            r.f = r.history[r.cursor];
+            if (r.cursor === r.history.length - 1) {
+              r.cursor = null;
+              r.f = r.front;
+              if (r.metrics) r.playing = false;
+            }
+          }
+          if (r.cursor === null && !r.metrics) {
+            // Keep exact 100 ms trace grants even when the display skips frames.
+            const end = Math.min(Math.floor(r.clock), 3600000);
+            while (!r.metrics && end > r.front.ns / 1e6) {
+              step(Math.min(end, (Math.floor(r.front.ns / 1e8) + 1) * 100));
+            }
+          }
+          publish();
+        }
+        r.scene.draw(r.f);
+        id = requestAnimationFrame(tick);
+      } catch (e) {
+        fail(e.message);
+      }
+    }
+    try {
+      r.scene = river(canvas.current, c);
+      start(batch.jobs[0]);
+      id = requestAnimationFrame(tick);
+    } catch (e) {
+      fail(e.message);
+    }
+    return () => {
+      cancelAnimationFrame(id);
+      r.scene?.dispose();
+    };
+  }, []);
+  useEffect(() => {
+    function keys(e) {
+      if (e.key === "Escape") {
+        open(null);
+        return;
+      }
+      if (panel || !r.f || /INPUT|SELECT/.test(e.target.tagName)) return;
+      if (e.code === "Space") {
+        e.preventDefault();
+        toggle();
+      }
+      if (e.key === "r") start(r.job);
+      if (["1", "2", "3", "4"].includes(e.key))
+        setView(["Chase", "Beam", "Aerial", "Bow"][+e.key - 1]);
+    }
+    window.addEventListener("keydown", keys);
+    return () => window.removeEventListener("keydown", keys);
+  }, [panel]);
+  const f = display?.f,
+    s = r.world?.scenario,
+    m = r.metrics;
+  return (
+    <>
+      <canvas ref={canvas} aria-label="Live sailing simulation" />
+      {fatal ? (
+        <p className="error" role="alert">
+          {fatal} · This view requires WebGL 2 and WebAssembly.
+        </p>
+      ) : !f ? (
+        <p className="error">Launching Blue Dog…</p>
+      ) : (
+        <>
+          <header className="mast">
+            <div className="brand">
+              <svg width="38" height="38" viewBox="0 0 40 40">
+                <path d="M19 2L2 29H19Z" fill="#59e0ce" />
+                <path d="M22 9V29H36ZM2 32L8 36H30L38 32Z" fill="white" />
+              </svg>
+              <div>
+                <b>BLUE DOG</b>
+                <small>
+                  NR-01　 /　{" "}
+                  {r.job.section?.installation
+                    ? "WING TRIAL"
+                    : isTrial(r.job.rig)
+                      ? "TRIAL RIG"
+                      : "REFERENCE"}
+                </small>
+              </div>
+            </div>
+            <span className="case">
+              {label(s.name)}{" "}
+              <em>
+                {r.job.policy} · {r.job.sensor ? "EKF" : "V1"}
+              </em>
+            </span>
+            <nav>
+              <button onClick={() => handlePanel("inspect")}>Telemetry</button>
+              <button className="primary" onClick={() => handlePanel("setup")}>
+                Trial setup
+              </button>
+            </nav>
+          </header>
+          <div className="skyline">
+            <div className="mode panel">
+              <i className={display.playing ? "on" : ""} />
+              {r.cursor !== null
+                ? "REPLAY"
+                : display.playing
+                  ? "LIVE"
+                  : "PAUSED"}
+              <span>{f.command.mode}</span>
+            </div>
+            <div className="panel camera">
+              {["Chase", "Beam", "Aerial", "Bow"].map((n) => (
+                <button
+                  key={n}
+                  aria-pressed={r.view === n}
+                  onClick={() => setView(n)}
+                >
+                  {n}
+                </button>
+              ))}
+            </div>
+          </div>
+          <section className="data">
+            <div className="numbers">
+              <small>SPEED OVER GROUND</small>
+              <div className="speed">
+                {speed(f.ground).toFixed(2)} <span>m/s</span>
+              </div>
+              <div className="instruments">
+                <div>
+                  <small>HEADING</small>
+                  {Math.round((450 - deg(f.yaw)) % 360) % 360}°
+                </div>
+                <div>
+                  <small>HEEL</small>
+                  {angle(f.roll)}
+                </div>
+                <div>
+                  <small>WIND</small>
+                  {speed(f.wind).toFixed(1)} <span>m/s</span>
+                </div>
+              </div>
+            </div>
+            <div className="map panel">
+              <Plot f={f} history={r.history} s={s} />
+              <footer>
+                <b>{Math.hypot(s.end - f.p[0], f.p[1]).toFixed(1)} m</b> to goal
+              </footer>
+            </div>
+          </section>
+          <div className="sea">
+            <b>JONSWAP</b>　Hs{" "}
+            {Math.hypot(s.hs, s.jonswap.swell?.hs || 0).toFixed(2)} m　·　
+            {r.world.waves.length} modes　·　{f.eligible} eligible
+          </div>
+          {m && r.cursor === null && (
+            <article className="panel">
+              <small>TRIAL COMPLETE</small>
+              <strong>{m.terminal.replaceAll("_", " ")}</strong>
+              <p>
+                {m.eligible} eligible samples　·　{m.cells}/{m.total_cells}{" "}
+                cells
+                <br />
+                {m.rms_cross_m.toFixed(2)} m cross-track RMS　·　
+                {m.retrieval_requests} retrieval requests
+              </p>
+              <button onClick={() => start(r.job)}>Run again</button>{" "}
+              <button onClick={() => handlePanel("inspect")}>
+                Inspect results
+              </button>
+            </article>
+          )}
+          <div className="transport panel">
+            <button
+              className="primary play"
+              aria-label={display.playing ? "Pause" : "Play"}
+              onClick={toggle}
+            >
+              {display.playing ? "Ⅱ" : "▶"}
+            </button>
+            <button
+              className="reset"
+              title="Restart trial"
+              aria-label="Restart"
+              onClick={() => start(r.job)}
+            >
+              ↺
+            </button>
+            <time>{time(f.ns / 1e6)}</time>
+            <input
+              type="range"
+              aria-label="Recorded history"
+              title="Review recorded history"
+              min="0"
+              max={r.history.length - 1}
+              value={r.cursor ?? r.history.length - 1}
+              onChange={(e) => seek(+e.target.value)}
+            />
+            <span className="hint">Drag to orbit　·　Scroll to zoom</span>
+            <select
+              aria-label="Time scale"
+              value={r.rate}
+              onChange={(e) => {
+                r.rate = +e.target.value;
+                publish();
+              }}
+            >
+              {[0.25, 0.5, 1, 2, 5, 10].map((k) => (
+                <option key={k} value={k}>
+                  {k}×
+                </option>
+              ))}
+            </select>
+          </div>
+          {panel === "setup" && (
+            <Setup job={r.job} close={() => open(null)} start={start} />
+          )}
+          {panel === "inspect" && (
+            <Inspect
+              f={f}
+              history={r.history}
+              run={r}
+              close={() => open(null)}
+            />
+          )}
+        </>
+      )}
+    </>
+  );
+}
+engine(Uint8Array.from(atob(wasm), (s) => s.charCodeAt(0)))
+  .then((sim) =>
+    createRoot(document.querySelector("#app")).render(<App sim={sim} />),
+  )
+  .catch((err) => {
+    document.querySelector("#app").textContent = String(err);
+  });

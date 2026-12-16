@@ -24,6 +24,7 @@ package Page_mission_0 {
         filter @SysML::RequirementUsage;
         expose BlueDogRequirementsOperation::challengeMotorInhibition;
         expose BlueDogRequirements::commandIntegrity;
+        expose GorgeChallenge::commandIntegrity;
         expose BlueDogRequirements::communications;
         expose BlueDogRequirementsPerformance::cruisePerformance;
         expose BlueDogRequirements::environmentalEnvelope;
@@ -47,6 +48,7 @@ package Page_mission_0 {
         expose GorgeChallenge::sailingPropulsion;
         expose GorgeChallenge::transGorgeChallenge;
         expose GorgeChallenge::unassistedAttempt;
+        metadata Layout about GorgeChallenge::commandIntegrity { x = 320; y = 2400; }
         metadata Layout about BlueDogRequirementsOperation::challengeMotorInhibition { x = 0; y = 0; }
         metadata Layout about BlueDogRequirements::commandIntegrity { x = 320; y = 0; }
         metadata Layout about BlueDogRequirements::communications { x = 640; y = 0; }

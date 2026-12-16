@@ -1,7 +1,7 @@
 package BlueDogConfigurationSharedInstallation {
     private import ScalarValues::*;
     private import SI::*;
-    doc /* Revision 2026-11-29-selected-equipment. Selected engineering design,
+    doc /* Revision 2026-12-14-n1-ais. Selected engineering design,
      * not a purchased or qualified article. Quantities and installation estimates
      * are model inputs; manufacturer references are recorded in the source register.
      * Mass estimates explicitly include custom hardware. No catalog specification
@@ -53,11 +53,12 @@ package BlueDogConfigurationSharedInstallation {
          * A second independent M10S installation belongs only to IC-01 recovery. */
     }
     part telemetry : Assembly {
-        attribute :>> identifier = "TEL-7080: Waveshare SIM7080G Cat-M/NB-IoT HAT, LTE-M operation";
+        attribute :>> identifier = "TEL-R510: SARA-R510S-01B LTE-M communications board";
+        doc /* LTE-M reference for low-power reporting, shore log download and onboard firmware update. Owner selection 15 December 2026. Target module revision SARA-R510S-01B-01, verify delivered lot. LEXI-R520 compact alternate and SIM7080G benchmark only. Account separately for bulk-transfer energy, storage and host processing. The sizing duty fraction represents routine telemetry only. */
         part board : Component subsets components {
-            attribute :>> product = "Waveshare SIM7080G HAT";
+            attribute :>> product = "u-blox / Trasna SARA-R510S-01B, gateway and local conversion on custom carrier";
             attribute :>> unitKg = 0.035;
-            attribute :>> basis = "Project board mass estimate; manufacturer specifies 5 V input and UART interface";
+            attribute :>> basis = "Retained carrier allowance pending layout and weighing. 3.8 V nominal modem design rail and 1.8 V UART. Optional ELRS and rotary hardware require separate reconciliation.";
         }
         part antenna : Component subsets components {
             attribute :>> product = "Taoglas FXUB63 LTE flexible antenna and U.FL cable";
@@ -74,10 +75,10 @@ package BlueDogConfigurationSharedInstallation {
         attribute peakRailW : Real = 10;
         attribute :>> estimatedAverageBusW = BlueDogConfigurationServicePower::sizing.telemetry.averagePower/(1 [W]);
         attribute :>> estimatedPeakBusW = peakRailW/0.9;
-        doc /* Selected modem, but 2 W active/0.2 W listening and 10 percent airtime
+        doc /* Legacy installation envelopes retained pending measurements on the selected modem. 2 W active/0.2 W listening and 10 percent airtime
          * remain engineering estimates. 10 W is a supply design envelope, not a
          * measured modem peak. No PSM sleep credit; maintain receive availability.
-         * UART access transfers from primary to recovery with hardware isolation.
+         * Service ownership transfers from primary to recovery with hardware isolation on IC-01. The gateway owns the modem UART.
          * Coverage, 5-second fault reporting, outage storage and reconnect require
          * testing. Cellular service is not assumed available everywhere. */
     }
@@ -122,9 +123,10 @@ package BlueDogConfigurationSharedInstallation {
             attribute :>> basis = "Custom passive pod estimate; no heater, wiper or illuminator installed; wet-window/night detection unqualified";
         }
         part ais : Component subsets components {
-            attribute :>> product = "Quark-elec QK-A024 AIS receiver, dedicated VHF antenna/cable";
-            attribute :>> unitKg = 0.200;
-            attribute :>> basis = "Complete installation estimate including antenna; USB output, no integrated GPS; no power saving credited for unused WiFi";
+            ref part receiver = BlueDogAisConfiguration::n1;
+            attribute :>> product = "N1 STM32WL33CCV6A, mast wire dipole, local two-channel decode and JST GH UART";
+            attribute :>> unitKg = receiver.installationKg;
+            attribute :>> basis = "Retained allowance for N1 board, antenna, cable and mounts. No GPS. See docs/reference/sensing-configurations.md for chip data and open power assumptions.";
         }
         part thermal : Component subsets components {
             attribute :>> product = "Passive aluminium heat spreader, enclosure thermal feedthrough";
@@ -142,12 +144,12 @@ package BlueDogConfigurationSharedInstallation {
         attribute cameraPeakRailW : Real = 1.5;
         attribute cameraCountActive : Real = 4;
         attribute interfaceRailW : Real = 0.3;
-        attribute aisRailW : Real = 0.6;
-        attribute aisPeakRailW : Real = 2.5; // Supplier requests a >500 mA 5 V supply; envelope, not measured inrush.
+        attribute aisRailW : Real = ais.receiver.allocatedRailW;
+        attribute aisPeakRailW : Real = ais.receiver.peakAllowanceW;
         attribute :>> estimatedAverageBusW = BlueDogConfigurationAvoidanceBudget::singleNode.busW;
         attribute :>> estimatedPeakBusW = (computePeakRailW+cameraCountActive*cameraPeakRailW+aisPeakRailW+interfaceRailW)/0.9;
-        doc /* One primary application processor, including guidance and selective
-         * classifier. Four active cameras remain continuously available; the
+        doc /* One primary perception companion for detection, tracking and selective
+         * classification; vessel control resides on the separately budgeted MCU. Four active cameras remain continuously available; the
          * second physical bank addresses inversion, not temporal sector scanning.
          * 5 W host is an estimate, not a vendor benchmark. Four-stream IMX708
          * Wide driver/ISP, thermal operation and bank transition are unverified.
@@ -203,9 +205,9 @@ package BlueDogConfigurationSharedInstallation {
          * Shapes are latching; the 20 mW average is an explicit transition estimate. */
     }
     part housekeeping : Assembly {
-        attribute :>> identifier = "PWR-SHARED: TPS543620 / TPS55288 rails, STM32L031 supervisor, protected distribution";
+        attribute :>> identifier = "CTRL-SHARED: capable low-power vessel MCU, independent watchdog and protected distribution";
         part distribution : Component subsets components {
-            attribute :>> product = "Custom TPS543620 5 V rail, TPS55288 12 V rail, eFuses, current shunts, STM32L031 watchdog, ingress probes";
+            attribute :>> product = "Custom TPS543620 5 V rail, TPS55288 12 V rail, eFuses, current shunts, STM32 (U5 preferred, exact device TBD), independent watchdog/inhibits, ingress probes";
             attribute :>> unitKg = 0.100;
             attribute :>> basis = "PCB/inductor/connector estimate; 5 V 6 A and 12 V 5 A design targets, subject to thermal verification";
         }
@@ -223,11 +225,14 @@ package BlueDogConfigurationSharedInstallation {
         attribute :>> estimatedAverageBusW = quiescentBusW;
         attribute :>> estimatedPeakBusW = 0.6;
         doc /* Rail conversion losses are charged to each consumer at 90 percent,
-         * not duplicated here. Supervisor is a safety MCU, not another perception
-         * processor. NR-01 has only main supply. Recovery-bank isolation, takeover
+         * not duplicated here. MCU owns vessel control, health and power sequencing. The retained 0.4 W
+         * average / 0.6 W peak and PCB mass are provisional allocations for this
+         * expanded role, not proof of fit or measured consumption. No savings are
+         * credited. Select MCU/peripherals and measure all control modes. NR-01 has only main supply. Recovery-bank isolation, takeover
          * switches and dedicated supply hardware are IC-01-only equipment. */
     }
-    dependency primaryFunctions from primary to BlueDogArchitecturePhysical::IC01Candidate::primaryController;
+    dependency primaryFunctions from primary to BlueDogArchitecturePhysical::IC01Candidate::primaryPerception;
+    dependency controlFunctions from housekeeping to BlueDogArchitecturePhysical::IC01Candidate::primaryController;
     dependency navigationFunction from navigation to BlueDogRequirements::telemetryEquipment;
     dependency signalFunctions from signals to BlueDogRequirements::navigationConspicuity;
     dependency telemetryFunction from telemetry to BlueDogRequirements::telemetryEquipment;

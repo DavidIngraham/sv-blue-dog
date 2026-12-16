@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1240" height="875" viewBox="0 0 1240 875">
+<title>Continuous rotation wing concept • W1 and N1</title>
+<defs>
+<style>
+text{font-family:Segoe UI,Arial,sans-serif;fill:#173348;font-size:16px}
+.h{font-size:30px;font-weight:700}.k{font-size:14px;letter-spacing:2px;font-weight:bold;fill:#23685e}.b{font-weight:600;font-size:17px}.s{font-size:14px;fill:#405d70}
+.rot{fill:#bce5da;stroke:#137367;stroke-width:2.5}.fixed{fill:#cfdeeb;stroke:#42617a;stroke-width:2}
+.wire{fill:none;stroke:#db7818;stroke-width:4;stroke-linejoin:round}.lead{fill:none;stroke:#708796;stroke-width:1.4}.axis{stroke:#a3b7c4;stroke-dasharray:7 6}.glass{fill:none;stroke:#137367;stroke-width:5}
+</style>
+<pattern id="bearing" width="10" height="10" patternUnits="userSpaceOnUse"><path d="M0 10L10 0" stroke="#62829c" stroke-width="3"/></pattern>
+</defs>
+<rect width="1240" height="875" fill="#f4f8fa"/>
+<text x="36" y="49" class="h">A hollow mast for continuous wing rotation</text>
+<text x="38" y="81" class="s">NR-01  /  Trial 105  •  Proposed interfaces  •  Schematic sections, different scales  •  Dimensions in mm</text>
+<rect x="35" y="114" width="1170" height="672" rx="16" fill="white"/>
+<path d="M606 138V763" stroke="#cbd9df"/>
+<text x="63" y="157" class="k">01   /   TIP AND WIND HEAD</text>
+<text x="635" y="157" class="k">02   /   ROOT AND DRY DRIVE BAY</text>
+<path d="M219 183V723M807 185V734" class="axis"/>
+<path d="M140 251V222Q140 201 161 201H277Q298 201 298 222V251Z" class="rot"/>
+<path d="M154 243L182 253L177 267L149 257ZM284 243L256 253L261 267L289 257Z" fill="#28585b"/>
+<path d="M165 262L219 327L273 262" stroke="#117876" stroke-width="2" stroke-dasharray="5 5" fill="none"/>
+<path d="M143 251L155 328M295 251L283 328" stroke="#65928f" stroke-width="5"/>
+<rect x="150" y="327" width="138" height="8" fill="#507184"/>
+<path d="M187 336H251L234 359V495H204V359Z" class="rot"/>
+<path d="M206 220H295L284 322V340H215V720" class="wire"/>
+<path d="M67 711V556Q67 514 104 513L165 508Q192 507 192 480H246Q246 507 273 508L308 513Q328 516 328 556V711" fill="#e2f2ee"/>
+<path d="M67 711V556Q67 514 104 513L165 508Q192 507 192 480H204M234 480H246Q246 507 273 508L308 513Q328 516 328 556V711" class="glass"/>
+<path d="M69 552L187 672M69 672L187 552M250 598L326 674M250 674L326 598" stroke="#7bb4a8" stroke-width="5"/>
+<path d="M189 481H204V715H189ZM234 481H249V715H234Z" class="rot"/>
+<path d="M299 226H345M288 330H345M235 403H345M316 516L345 488M249 630H345" class="lead"/>
+<text x="355" y="219" class="b">Removable W1</text><text x="355" y="242">Ø62 × 50 head</text>
+<text x="355" y="304" class="b">Ø54 flat reflector</text><text x="355" y="327">24 face-to-plate gap</text><text x="355" y="350">Lead on outer strut</text>
+<text x="355" y="398" class="b">Keyed riser</text><text x="355" y="421">Try 50 / 100 / 150</text><text x="355" y="444">to reflector plane</text>
+<text x="355" y="487" class="b">Low crown</text><text x="355" y="510">Radius both edges</text><text x="355" y="533">Glass onto socket</text>
+<text x="355" y="625" class="b">Ø22 glass tube</text><text x="355" y="648">19.5 nominal bore</text><text x="355" y="671">Sealed wire feed</text>
+<text x="65" y="751" class="s">Break in span  •  W1 lead runs down the spar</text>
+<path d="M645 189V251Q645 288 682 288H735Q766 288 766 325H848Q848 288 879 288H899Q924 288 924 251V189" fill="#e2f2ee"/>
+<path d="M645 189V251Q645 288 682 288H735Q766 288 766 325H782M832 325H848Q848 288 879 288H899Q924 288 924 251V189" class="glass"/>
+<path d="M782 189H794V273H782ZM820 189H832V273H820Z" class="rot"/>
+<path d="M770 249H781V278H794V591H770ZM833 249H844V591H820V278H833Z" class="rot"/>
+<path d="M674 194V239Q674 269 712 269H747Q757 269 763 291H800V633" class="wire"/>
+<path d="M807 189V633" class="wire"/>
+<path d="M645 401H722V353H760V585H722V424H645ZM924 401H892V353H854V585H892V424H924Z" class="fixed"/>
+<path d="M746 342H770V363H746ZM844 342H868V363H844Z" fill="#19394e"/>
+<path d="M737 379H770V415H737ZM844 379H877V415H844ZM737 533H770V569H737ZM844 533H877V569H844Z" fill="url(#bearing)" stroke="#42617a" stroke-width="2"/>
+<path d="M715 432H760V502H715ZM854 432H899V502H854Z" fill="white"/>
+<path d="M718 441H770V491H718ZM844 441H896V491H844Z" class="rot"/>
+<circle cx="687" cy="466" r="29" class="fixed"/><path d="M672 448L702 484M672 462L690 484M684 447L704 470" stroke="#42617a" stroke-width="4"/>
+<rect x="752" y="573" width="110" height="15" rx="4" fill="#137367"/>
+<rect x="869" y="574" width="25" height="18" class="fixed"/>
+<path d="M786 592L777 602L787 612L777 622L787 633M828 592L837 602L827 612L837 622L827 633" stroke="#137367" stroke-width="5" fill="none"/>
+<rect x="766" y="633" width="82" height="61" rx="4" class="fixed"/>
+<rect x="779" y="626" width="56" height="19" class="rot"/>
+<path d="M757 698H857M807 696V742H911" stroke="#42617a" stroke-width="5" fill="none"/>
+<path d="M675 219H752L771 211H941M909 286H941M867 352H941M875 398H941M897 465H941M877 551H941M893 584L941 597M849 664H941" class="lead"/>
+<text x="952" y="205" class="b">N1 joins W1</text><text x="952" y="228">Inside rotating hub</text><text x="952" y="251">Use a sealed side entry</text>
+<text x="952" y="286" class="b">Glassed root fillet</text><text x="952" y="309">Keep deck gap open</text>
+<text x="952" y="352" class="b">Rotary seal + coaming</text>
+<text x="952" y="398" class="b">Upper bearing</text><text x="952" y="421">Locate thrust here</text>
+<text x="952" y="465" class="b">Full worm wheel</text><text x="952" y="488">Fixed motor and worm</text>
+<text x="952" y="551" class="b">Lower bearing</text>
+<text x="952" y="598" class="b">Output angle ring</text><text x="952" y="621">Stationary read head</text>
+<text x="952" y="664" class="b">Flexible drive + capsule</text><text x="952" y="687">Dry, removable below</text><text x="952" y="710">No structural load</text>
+<text x="649" y="752" class="s">Fixed hull harness</text>
+<rect x="42" y="816" width="19" height="15" class="rot"/><text x="71" y="830">Rotates with wing</text>
+<rect x="258" y="816" width="19" height="15" class="fixed"/><text x="288" y="830">Fixed to hull</text>
+<path d="M444 824H474" class="wire"/><text x="487" y="830">Sensor wiring</text>
+<text x="690" y="830" class="s">Concept only  •  Hub, seal and bearing sizes remain open</text>
+</svg>

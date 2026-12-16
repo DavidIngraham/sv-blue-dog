@@ -1,0 +1,98 @@
+Ref,Candidate,Land,Process,Release
+C1,8.2p,C_0603_1608Metric,Reflow,HOLD
+C10,100n,C_0603_1608Metric,Reflow,HOLD
+C11,220n,C_0603_1608Metric,Reflow,HOLD
+C12,4.7u,C_0603_1608Metric,Reflow,HOLD
+C13,100n,C_0603_1608Metric,Reflow,HOLD
+C2,100p,C_0603_1608Metric,Reflow,HOLD
+C3,8.2p,C_0603_1608Metric,Reflow,HOLD
+C4,DNP,Tune,DNP,HOLD
+C5,3.0p,C_0603_1608Metric,Reflow,HOLD
+C6,100n,C_0603_1608Metric,Reflow,HOLD
+C7,100n,C_0402_1005Metric,Reflow,HOLD
+C8,100n,C_0603_1608Metric,Reflow,HOLD
+C9,4.7u,C_0603_1608Metric,Reflow,HOLD
+D1,TPD1E01B04,TPD1E01,Reflow,HOLD
+L1,120n,L_0603_1608Metric,Reflow,HOLD
+L2,10n,L_0603_1608Metric,Reflow,HOLD
+L3,120n,L_0603_1608Metric,Reflow,HOLD
+L4,160n,L_0603_1608Metric,Reflow,HOLD
+L5,270n,L_0603_1608Metric,Reflow,HOLD
+L6,10uH,L_0805_2012Metric,Reflow,HOLD
+R1,10k,R_0603_1608Metric,Reflow,HOLD
+TP1,+3V3,TestPoint_Pad_D1.5mm,Board feature,HOLD
+TP2,SWDIO,TestPoint_Pad_D1.5mm,Board feature,HOLD
+TP3,SWCLK,TestPoint_Pad_D1.5mm,Board feature,HOLD
+TP4,NRST,TestPoint_Pad_D1.5mm,Board feature,HOLD
+TP5,BOOT,TestPoint_Pad_D1.5mm,Board feature,HOLD
+TP6,GND,TestPoint_Pad_D1.5mm,Board feature,HOLD
+U1,STM32WL33CCV6A,WL33,Reflow,HOLD
+Y1,48 MHz,Crystal_SMD_2016-4Pin_2.0x1.6mm,Reflow,HOLD
+J1,132134,SMA_Amphenol_132134_Vertical,Through hole,HOLD
+D2,BAT15-03W,D_SOD-323,Reflow,HOLD
+D3,BAT15-03W,D_SOD-323,Reflow,HOLD
+C14,100p C0G,C_0603_1608Metric,Reflow,HOLD
+L7,100n,L_0603_1608Metric,Reflow,HOLD
+L8,180n,L_0603_1608Metric,Reflow,HOLD
+C15,2p C0G,C_0603_1608Metric,Reflow,HOLD
+FL1,TB0436A,TB0436A,Reflow,HOLD
+C16,2p C0G,C_0603_1608Metric,Reflow,HOLD
+L9,180n,L_0603_1608Metric,Reflow,HOLD
+R2,DNP 0R,R_1206_3216Metric,DNP,HOLD
+L10,600R@100M,L_0805_2012Metric,Reflow,HOLD
+C17,10u,C_0805_2012Metric,Reflow,HOLD
+R3,33R,R_0603_1608Metric,Reflow,HOLD
+R4,33R,R_0603_1608Metric,Reflow,HOLD
+SH1,40x32x6 tin,Can,Manual shield,HOLD
+U2,ENC424J600-I/PT,TQFP-44_10x10mm_P0.8mm,Reflow,HOLD
+R5,33R,R_0603_1608Metric,Reflow,HOLD
+R6,10k,R_0603_1608Metric,Reflow,HOLD
+R7,10k,R_0603_1608Metric,Reflow,HOLD
+R8,12.4k 1%,R_0603_1608Metric,Reflow,HOLD
+L11,120R@100M,L_0805_2012Metric,Reflow,HOLD
+C20,100n,C_0603_1608Metric,Reflow,HOLD
+C21,100n,C_0603_1608Metric,Reflow,HOLD
+C22,100n,C_0603_1608Metric,Reflow,HOLD
+C23,100n,C_0603_1608Metric,Reflow,HOLD
+C24,10u,C_0805_2012Metric,Reflow,HOLD
+C25,100n,C_0603_1608Metric,Reflow,HOLD
+C26,22u 10V,C_0805_2012Metric,Reflow,HOLD
+C27,10u,C_0805_2012Metric,Reflow,HOLD
+Y2,25MHz CL12,Crystal_SMD_3225-4Pin_3.2x2.5mm,Reflow,HOLD
+C28,18p,C_0603_1608Metric,Reflow,HOLD
+C29,18p,C_0603_1608Metric,Reflow,HOLD
+R9,49.9R 1%,R_0603_1608Metric,Reflow,HOLD
+R10,49.9R 1%,R_0603_1608Metric,Reflow,HOLD
+R11,49.9R 1%,R_0603_1608Metric,Reflow,HOLD
+R12,49.9R 1%,R_0603_1608Metric,Reflow,HOLD
+C30,10n,C_0603_1608Metric,Reflow,HOLD
+C31,6.8n,C_0603_1608Metric,Reflow,HOLD
+C32,6.8n,C_0603_1608Metric,Reflow,HOLD
+R13,10R 1%,R_0603_1608Metric,Reflow,HOLD
+C33,10n,C_0603_1608Metric,Reflow,HOLD
+T1,H1102NL,HX,Reflow,HOLD
+R14,75R,R_0603_1608Metric,Reflow,HOLD
+R15,75R,R_0603_1608Metric,Reflow,HOLD
+C34,1n 2kV,C_1812_4532Metric,Reflow,HOLD
+D4,RClamp0521H,D_SOD-323,Reflow,HOLD
+D5,RClamp0521H,D_SOD-323,Reflow,HOLD
+J3,5-103635-3,MTE4,Through hole,HOLD
+J2,5-103635-1,MTE2,Through hole,HOLD
+F1,750mA 32V,Fuse_1206_3216Metric,Reflow,HOLD
+D6,SS16,D_SMA,Reflow,HOLD
+D7,SMBJ15A,D_SMB,Reflow,HOLD
+L12,DLW5BTM501SQ2L,L_CommonModeChoke_Murata_DLW5BTMxxxSQ2x_5x5mm,Reflow,HOLD
+C40,100n 50V,C_0805_2012Metric,Reflow,HOLD
+C41,1u 50V,C_0805_2012Metric,Reflow,HOLD
+C42,10u 50V,C_1206_3216Metric,Reflow,HOLD
+C43,100n 50V,C_0805_2012Metric,Reflow,HOLD
+C44,22u 10V,C_1206_3216Metric,Reflow,HOLD
+C45,100n,C_0805_2012Metric,Reflow,HOLD
+C46,1n 1kV,C_1206_3216Metric,Reflow,HOLD
+C47,1n 1kV,C_1206_3216Metric,Reflow,HOLD
+L13,120R@100M,L_1206_3216Metric,Reflow,HOLD
+U3,TSR 1-2433,Converter_DCDC_TRACO_TSR-1_THT,Through hole,HOLD
+H1,M3 bond,MountingHole_3.2mm_M3_Pad,Board feature,HOLD
+H2,M3 bond,MountingHole_3.2mm_M3_Pad,Board feature,HOLD
+H3,M3 bond,MountingHole_3.2mm_M3_Pad,Board feature,HOLD
+H4,M3 bond,MountingHole_3.2mm_M3_Pad,Board feature,HOLD

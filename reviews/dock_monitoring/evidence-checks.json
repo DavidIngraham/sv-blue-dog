@@ -1,0 +1,22 @@
+[
+  {
+    "directory": "build/analysis/dock-monitoring-20261211",
+    "records": 40,
+    "artifactHashesVerified": 54,
+    "sourceHashesVerified": 308,
+    "nativeTransportObjectivesSatisfied": true,
+    "physicalEvidenceAccepted": false,
+    "recordedModelHash": "319675e5419bb348051fdeee09c540ad3ed95fbd4e4f7f33650756aca70252b0",
+    "runtimeRevision": "df402e904b2d227aef4718b908adcf3630241706"
+  },
+  {
+    "directory": "build/analysis/dock-monitoring-refinement-20261211",
+    "records": 8,
+    "artifactHashesVerified": 14,
+    "sourceHashesVerified": 308,
+    "nativeTransportObjectivesSatisfied": true,
+    "physicalEvidenceAccepted": false,
+    "recordedModelHash": "e9fe145fdb56df2f3db0d6e11684fe08e1033af0e16fb40f1bce9a45c29f4a33",
+    "runtimeRevision": "df402e904b2d227aef4718b908adcf3630241706"
+  }
+]

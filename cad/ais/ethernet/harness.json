@@ -1,0 +1,10 @@
+{
+  "feed_from_left_mm": 12,
+  "harness_from_left_mm": 94,
+  "harness_from_back_mm": 29,
+  "effective_radius_mm": 1,
+  "rise_mm": 200,
+  "tail_mm": 300,
+  "root": "bonded",
+  "far_end": "open"
+}

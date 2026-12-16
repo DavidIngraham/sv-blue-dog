@@ -124,10 +124,10 @@ package BlueDogDecisions {
         }
         metadata futureMissionAcceptance : Context about BlueDogDecisions::OpenQuestions::futureMissionAcceptance {
             kind = "Open acceptance question";
-            scope = "Separately scoped future ocean voyage; no implied current Gorge requirement.";
+            scope = "Future Columbia River in-situ environmental sampling; no implied payload requirement for the current Gorge challenge.";
             criteriaBasis = "Applicable supporting requirements and the evidence named by this open question; unaccepted criteria remain open.";
             comparisonBasis = "Evidence sufficiency and applicability review; no hardware ranking or invented utility score.";
-            reopenTrigger = "New route/exposure/maintenance requirements or an authorized future mission scope.";
+            reopenTrigger = "New ecological question, scientific user, sampling method, cost basis or campaign conditions.";
         }
     }
 
@@ -285,8 +285,8 @@ package BlueDogDecisions {
             attribute :>> recordState = EngineeringDecisions::RecordState::openQuestion;
             attribute :>> owner = "Project owner";
             attribute :>> accepted = false;
-            attribute :>> question = "Select independently scoped future voyage targets and acceptance.";
-            attribute :>> evidenceNeeded = "Hawaii route, weather, ocean exposure, sustained energy, communications, maintenance and recovery decisions.";
+            attribute :>> question = "Define a Columbia River ecological sampling mission, prioritizing harmful algal blooms, with scientific usefulness and affordability criteria.";
+            attribute :>> evidenceNeeded = "Prospective data users and ecological question; measurements unavailable remotely; sampling protocol and quality/reference evidence; payload mass/power/interfaces; operating/recovery plan; full cost comparison and affordability target.";
         }
         dependency futureMissionAcceptanceBasis1 from futureMissionAcceptance to BlueDogMission::Scope::future;
     }

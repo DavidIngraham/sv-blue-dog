@@ -153,6 +153,40 @@ definition = "MarineWavePerformanceCalculations::Actuation"
 
 [tool.sysml_python.exports.recovery_segment]
 definition = "MarineRecoveryCalculations::Segment"
+
+[tool.sysml_python.exports.monitoring_power]
+definition = "BlueDogMonitoringAnalysis::PowerStep"
+
+[tool.sysml_python.exports.monitoring_opportunity]
+definition = "BlueDogMonitoringAnalysis::Opportunity"
+
+[tool.sysml_python.exports.dock_propulsion]
+definition = "BlueDogDockAnalysis::Propulsion"
+
+[tool.sysml_python.exports.dock_power]
+definition = "BlueDogDockAnalysis::Power"
+
+[tool.sysml_python.exports.dock_return]
+definition = "BlueDogDockAnalysis::ReturnAllowance"
+
+[tool.sysml_python.exports.dock_capture]
+definition = "BlueDogDockAnalysis::CaptureGate"
+
+[tool.sysml_python.exports.monitoring_dispersion]
+definition = "BlueDogWaveMonitoringAnalysis::Dispersion"
+
+[tool.sysml_python.exports.monitoring_aero]
+definition = "BlueDogWaveMonitoringAnalysis::Aero"
+
+[tool.sysml_python.exports.monitoring_lateral]
+definition = "BlueDogWaveMonitoringAnalysis::LateralSupport"
+
+[tool.sysml_python.exports.monitoring_balance]
+definition = "BlueDogWaveMonitoringAnalysis::Balance"
+
+[tool.sysml_python.exports.monitoring_propeller_retention]
+definition = "BlueDogWaveMonitoringAnalysis::PropellerRetention"
+
 [tool.sysml_python.exports.wave_actuation.defaults]
 q = "BlueDogConfigurationOperatingEnvironment::Inputs.parameterValues"
 

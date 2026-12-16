@@ -1,0 +1,27 @@
+References,Quantity per board,Candidate or value,Selection,Assembly
+U1,1,ADP-2-1W+,Mini-Circuits CD636,reflow
+U2 U3,2,SI4362-C2A-GM,Silicon Labs QFN20 4x4,reflow
+U4,1,TPS62162DSGR,TI fixed 3.3 V DSG,reflow
+Y1 Y2,2,ABM8-30.000MHZ-10-1-U-T,Abracon 30 MHz 10 pF,reflow
+D1,1,TPD1E01B04DPYT,TI DPY 2-pin,reflow
+L6,1,DFE252012P-2R2M=P2,Murata shielded 2.2 uH 2520,reflow
+C1 C3,2,8.2 pF,C0G 0603 2% or tighter,reflow
+C2 C14 C24,3,100 pF,C0G 0603 2% or tighter,reflow
+C10 C20,2,14 pF,C0G 0603 2% or tighter,reflow
+C11 C21,2,11 pF,C0G 0603 2% or tighter,reflow
+C4,1,10 uF,0805 X5R 16 V check DC bias,reflow
+C5,1,22 uF,0805 X5R 10 V check DC bias,reflow
+C12 C22,2,1 uF,0603 X7R 10 V,reflow
+C13 C23,2,100 nF,0603 X7R 16 V,reflow
+L1 L3,2,120 nH,0603 high Q RF check SRF,reflow
+L2,1,10 nH,0603 high Q RF check SRF,reflow
+L4 L5,2,150 nH,0603 high Q RF check SRF,reflow
+R1 R2 R3 R4,4,100 kOhm,0603 1%,reflow
+R10 R11 R20 R21,4,33 Ohm,0603 1%,reflow
+T1,1,ADT1-1+,Mini-Circuits 1:1,reflow
+L7 L9,2,0 ohm,0603 trial links,hand
+L8,0,DNP,0603 shunt,omit
+J1,2,C51000 O61,1 mm arms,hand
+J2,1,2x10 male header,2 mm right angle THT (check sample),hand
+SH1,1,Shield_RX,custom formed tin-plated sheet,optional hand
+SH2,1,Shield_PS,custom formed tin-plated sheet,optional hand

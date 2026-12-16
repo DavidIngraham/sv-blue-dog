@@ -1,0 +1,301 @@
+{
+  "A1": {
+    "size_mm": [
+      236.94293000000002,
+      105.88403000000001,
+      198.8
+    ],
+    "grams": 116.51,
+    "time": "10h 12m 54s",
+    "features": [
+      "Bottom surface",
+      "Brim",
+      "Custom",
+      "Gap infill",
+      "Inner wall",
+      "Outer wall",
+      "Top surface"
+    ],
+    "sampled_layers": 67,
+    "max_offset_mm": 0.2013962630677603,
+    "sha256": "c8721547b09478a2a719a4382e60a3c640d613359d32d0d01139db182141cc1b"
+  },
+  "A2": {
+    "size_mm": [
+      236.94293000000002,
+      105.88403000000001,
+      198.8
+    ],
+    "grams": 111.7,
+    "time": "10h 0m 42s",
+    "features": [
+      "Brim",
+      "Custom",
+      "Gap infill",
+      "Inner wall",
+      "Outer wall",
+      "Top surface"
+    ],
+    "sampled_layers": 67,
+    "max_offset_mm": 0.2008916560139264,
+    "sha256": "d2a7241f8a51985d3797a490eca93cb7dfb47f6bc10d696f25ff0045abadbae8"
+  },
+  "A3fit": {
+    "size_mm": [
+      42.197959999999995,
+      31.645080000000007,
+      26.0
+    ],
+    "grams": 3.38,
+    "time": "28m 57s",
+    "features": [
+      "Brim",
+      "Custom",
+      "Gap infill",
+      "Inner wall",
+      "Outer wall",
+      "Top surface"
+    ],
+    "sampled_layers": 8,
+    "max_offset_mm": 0.23897051385498003,
+    "sha256": "7d50babab9120276cbc365ecdef738b8296a468df5b8e8d759028ad615eb9f3b"
+  },
+  "A3": {
+    "size_mm": [
+      236.94293000000002,
+      105.88403000000001,
+      68.0
+    ],
+    "grams": 42.65,
+    "time": "3h 49m 50s",
+    "features": [
+      "Brim",
+      "Custom",
+      "Gap infill",
+      "Inner wall",
+      "Outer wall",
+      "Top surface"
+    ],
+    "sampled_layers": 24,
+    "max_offset_mm": 0.23975035964966196,
+    "sha256": "2f752a58d0fb68888b9379bca86dfca8bc2d915f77d367ec144e5a3b5fbf067e"
+  },
+  "A4fit": {
+    "size_mm": [
+      42.197959999999995,
+      34.63622000000001,
+      26.0
+    ],
+    "grams": 3.2,
+    "time": "27m 17s",
+    "features": [
+      "Brim",
+      "Custom",
+      "Inner wall",
+      "Outer wall",
+      "Top surface"
+    ],
+    "sampled_layers": 7,
+    "max_offset_mm": 0.23897051385498003,
+    "sha256": "19934aca4829174dcbac0d938d8fecd43925201107ee2eafac83d1f2e5a4551f"
+  },
+  "A4": {
+    "size_mm": [
+      236.94293000000002,
+      105.88403000000001,
+      167.20000000000002
+    ],
+    "grams": 96.65,
+    "time": "8h 38m 20s",
+    "features": [
+      "Brim",
+      "Custom",
+      "Gap infill",
+      "Inner wall",
+      "Outer wall",
+      "Top surface"
+    ],
+    "sampled_layers": 57,
+    "max_offset_mm": 0.23975035964966196,
+    "sha256": "ec392ae288a0aee9d000b58556ab33066a2ee8c19d2c10de68914dbe9f8ed7e3"
+  },
+  "A5": {
+    "size_mm": [
+      236.94293000000002,
+      105.88403000000001,
+      167.20000000000002
+    ],
+    "grams": 94.15,
+    "time": "8h 23m 22s",
+    "features": [
+      "Brim",
+      "Custom",
+      "Gap infill",
+      "Inner wall",
+      "Outer wall",
+      "Top surface"
+    ],
+    "sampled_layers": 57,
+    "max_offset_mm": 0.20132680930594823,
+    "sha256": "f2002b585e49ce5d157e4fffb1718fcef2c7733b08a68e385e874fc328e2c11c"
+  },
+  "A6": {
+    "size_mm": [
+      236.94293000000002,
+      105.88391000000001,
+      167.4
+    ],
+    "grams": 99.18,
+    "time": "8h 30m 40s",
+    "features": [
+      "Bottom surface",
+      "Brim",
+      "Custom",
+      "Gap infill",
+      "Inner wall",
+      "Outer wall",
+      "Top surface"
+    ],
+    "sampled_layers": 57,
+    "max_offset_mm": 0.2013533537877951,
+    "sha256": "a366d3e307d24d002f7a4f16b46d0f9b78f86e9c9e56f56065bf4552787d98af"
+  },
+  "B1": {
+    "size_mm": [
+      209.73278000000002,
+      71.73168,
+      171.8
+    ],
+    "grams": 72.56,
+    "time": "6h 2m 6s",
+    "features": [
+      "Bottom surface",
+      "Brim",
+      "Custom",
+      "Gap infill",
+      "Inner wall",
+      "Outer wall",
+      "Top surface"
+    ],
+    "sampled_layers": 58,
+    "max_offset_mm": 0.23924343476373242,
+    "sha256": "9143994736f75664c3757f5763e0fa969bd61a32a07e21d4835752c8d5910d63"
+  },
+  "B2": {
+    "size_mm": [
+      209.73276,
+      71.73168,
+      116.0
+    ],
+    "grams": 49.63,
+    "time": "4h 17m 59s",
+    "features": [
+      "Brim",
+      "Custom",
+      "Gap infill",
+      "Inner wall",
+      "Outer wall",
+      "Top surface"
+    ],
+    "sampled_layers": 40,
+    "max_offset_mm": 0.23936114460392363,
+    "sha256": "3965e10b06f7935b5c29aca80f96cdab05e9cfa9a701e12a24e5184e7bc1808b"
+  },
+  "B3": {
+    "size_mm": [
+      209.7328,
+      71.73172,
+      167.4
+    ],
+    "grams": 64.41,
+    "time": "5h 33m 16s",
+    "features": [
+      "Brim",
+      "Custom",
+      "Inner wall",
+      "Outer wall"
+    ],
+    "sampled_layers": 57,
+    "max_offset_mm": 0.23936114460392363,
+    "sha256": "5abaeb56c99966d5d72b744addf433213637fd122acba57eae456e8ed399cbca"
+  },
+  "B4": {
+    "size_mm": [
+      209.73279000000002,
+      71.73172,
+      167.20000000000002
+    ],
+    "grams": 62.71,
+    "time": "5h 21m 32s",
+    "features": [
+      "Brim",
+      "Custom",
+      "Inner wall",
+      "Outer wall"
+    ],
+    "sampled_layers": 57,
+    "max_offset_mm": 0.19992487105362167,
+    "sha256": "af4f0f39e87c02711b1a4061d23e5a00a8a5082b6caea7148d8b72c2403c0aae"
+  },
+  "B5": {
+    "size_mm": [
+      209.7328,
+      71.73172,
+      167.4
+    ],
+    "grams": 66.83,
+    "time": "5h 44m 25s",
+    "features": [
+      "Brim",
+      "Custom",
+      "Gap infill",
+      "Inner wall",
+      "Outer wall",
+      "Top surface"
+    ],
+    "sampled_layers": 57,
+    "max_offset_mm": 0.23930508915447454,
+    "sha256": "54a0c43dc1bf406543f5490255341e9bafda67c9e42bd17e821d2e24e9620be8"
+  },
+  "B6": {
+    "size_mm": [
+      209.7328,
+      71.73168,
+      120.0
+    ],
+    "grams": 52.09,
+    "time": "4h 27m 11s",
+    "features": [
+      "Brim",
+      "Custom",
+      "Gap infill",
+      "Inner wall",
+      "Outer wall",
+      "Top surface"
+    ],
+    "sampled_layers": 41,
+    "max_offset_mm": 0.23954529248880196,
+    "sha256": "2635d306280d83d5d57a7c37b667248b1c142c01197fb9ec6f9734c14793688d"
+  },
+  "B7": {
+    "size_mm": [
+      209.73751000000001,
+      71.73062,
+      57.6
+    ],
+    "grams": 30.42,
+    "time": "2h 27m 42s",
+    "features": [
+      "Bottom surface",
+      "Brim",
+      "Custom",
+      "Gap infill",
+      "Inner wall",
+      "Outer wall",
+      "Top surface"
+    ],
+    "sampled_layers": 20,
+    "max_offset_mm": 0.23921800819029224,
+    "sha256": "d337f24ed802bbb9e5a2580762641cf78915d0f84c396af5606b19bcdf3d14ae"
+  }
+}

@@ -53,10 +53,10 @@ package BlueDogRequirementsOperation {
     dependency auditDerivation4 from challengeMotorInhibition to unassistedAttempt {
         metadata rationale : ModelingMetadata::Rationale { text = "No-intervention qualification must survive resets and motor-mode transitions."; }
     }
-    dependency auditDerivation5 from commandIntegrity to unassistedAttempt {
+    dependency auditDerivation5 from BlueDogRequirements::commandIntegrity to unassistedAttempt {
         metadata rationale : ModelingMetadata::Rationale { text = "Accepted external control changes the attempt qualification; communications alone does not supply this rule."; }
     }
-    dependency auditDerivation6 from commandIntegrity to emergencyIntervention {
+    dependency auditDerivation6 from BlueDogRequirements::commandIntegrity to emergencyIntervention {
         metadata rationale : ModelingMetadata::Rationale { text = "The emergency control channel needs authenticated, fresh commands and persistent qualification changes."; }
     }
     #refinement dependency auditDerivation10 from BlueDogRequirementsEnvironment::freshwaterExposure to BlueDogRequirementsEnvironment::gorgeEnvironment {
@@ -249,6 +249,17 @@ package BlueDogRequirementsOperation {
         end #derive target ::> resetRestrictionPreservation;
     }
 
+    requirement def <'E-164'> BrownoutRecovery {
+        metadata workStatus : ModelingMetadata::StatusInfo { status = ModelingMetadata::StatusKind::open; }
+        doc /* The vessel shall inhibit loads affected by undervoltage until the affected supply has independently qualified for staged restart. */
+        comment conditions /* Trip on loss of valid protection, weakest cell or load rail reaching its falling threshold, or hardware fault. Require distinct higher release thresholds under load, continuous valid dwell and bounded retries. Preserve isolation and fault records through reset. Qualify banks independently. Voltage recovery cannot clear reserve, abort, motor or ownership restrictions. No suspension of required services is authorized. */
+    }
+    requirement brownoutRecovery : BrownoutRecovery;
+    #refinement dependency detailBrownoutRecovery from BlueDogRequirementsOperation::brownoutRecovery to BlueDogRequirements::lowEnergyRecovery {
+        metadata workStatus : ModelingMetadata::StatusInfo { status = ModelingMetadata::StatusKind::open; }
+        metadata rationale : ModelingMetadata::Rationale { text = "Proposed system condition for battery service and power continuity. Verify on both installed bank configurations."; }
+    }
+
     requirement def <'E-114'> LowEnergyEntry {
         metadata workStatus : ModelingMetadata::StatusInfo { status = ModelingMetadata::StatusKind::open; }
         doc /* When conservative usable energy reaches or falls below protected reserve, the vessel shall set the low-energy flag within 5 seconds. */
@@ -387,6 +398,112 @@ package BlueDogRequirementsOperation {
         end #derive target ::> backlogCurrentPriority;
     }
 
+    requirement def <'E-153'> LowPowerTelemetry {
+        metadata workStatus : ModelingMetadata::StatusInfo { status = ModelingMetadata::StatusKind::open; }
+        doc /* The vessel shall provide a low-power LTE telemetry mode that consumes less mean communications input power than continuous active LTE operation for the same delivered telemetry workload. */
+        comment conditions /* Compare matched coverage, payloads, delivery deadlines and duration at the vessel bus, including host wake, conversion, paging, retries and network tail. E-120 and applicable emergency reporting remain in force. No sleep strategy or absolute wattage is selected. */
+    }
+    requirement lowPowerTelemetry : LowPowerTelemetry;
+    dependency lowPowerTelemetryContext from lowPowerTelemetry to BlueDogRequirements::communications {
+        metadata rationale : ModelingMetadata::Rationale { text = "Owner LTE service request, 15 December 2026. E-005 supplies the shared communication context. This additional vehicle capability is not a challenge technology mandate."; }
+    }
+    requirement def <'E-154'> BatchLogDownload {
+        metadata workStatus : ModelingMetadata::StatusInfo { status = ModelingMetadata::StatusKind::open; }
+        doc /* The vessel shall deliver a shore-requested batch of retained log records over LTE with the selected records intact at the shore endpoint. */
+        comment conditions /* Use a bounded acquisition sequence range from the retained journal. Compare identities, contents and completeness against the source after interruption and reconnection. Export leaves the onboard records intact and preserves E-123 backlog ordering. */
+    }
+    requirement batchLogDownload : BatchLogDownload;
+    dependency batchLogDownloadContext from batchLogDownload to BlueDogRequirements::communications {
+        metadata rationale : ModelingMetadata::Rationale { text = "Owner LTE service request, 15 December 2026. E-005 supplies the shared communication context. This additional vehicle capability is not a challenge technology mandate."; }
+    }
+    requirement def <'E-155'> OverAirFirmwareUpdate {
+        metadata workStatus : ModelingMetadata::StatusInfo { status = ModelingMetadata::StatusKind::open; }
+        doc /* The vessel shall support end-to-end installation over LTE of an authorized replacement for all project firmware and each vendor image with manufacturer-supported field updates on installed devices without physical intervention. */
+        comment conditions /* Demonstrate transfer, staging, installation and reporting of the running version in an authorized maintenance test. Delivery alone confers no activation authority. Include applications, programmable logic images, modem and peripheral firmware, bootloaders, vendor code and recovery images, including each redundant and optional unit when installed. Exclude only vendor firmware documented as having no field update mechanism for the fitted revision. A supported local update still requires vessel OTA integration. Operational activation conditions remain open. No exception to external control or qualification rules is granted. */
+    }
+    requirement overAirFirmwareUpdate : OverAirFirmwareUpdate;
+    dependency overAirFirmwareUpdateContext from overAirFirmwareUpdate to BlueDogRequirements::communications {
+        metadata rationale : ModelingMetadata::Rationale { text = "Owner LTE service request, 15 December 2026. E-005 supplies the shared communication context. This additional vehicle capability is not a challenge technology mandate."; }
+    }
+    requirement def <'E-156'> BulkTransferPriority {
+        metadata workStatus : ModelingMetadata::StatusInfo { status = ModelingMetadata::StatusKind::open; }
+        doc /* The vessel shall preserve applicable live telemetry and command deadlines during batch log downloads and over-the-air firmware transfers. */
+        comment conditions /* Exercise simultaneous requests, link interruption, return to service and low energy. Check current delivery, command handling and acknowledgement against E-120, E-122, C-208 through C-210 and applicable safety allocations. Bulk traffic may pause. */
+    }
+    requirement bulkTransferPriority : BulkTransferPriority;
+    dependency bulkTransferPriorityContext from bulkTransferPriority to BlueDogRequirements::communications {
+        metadata rationale : ModelingMetadata::Rationale { text = "Owner LTE service request, 15 December 2026. E-005 supplies the shared communication context. This additional vehicle capability is not a challenge technology mandate."; }
+    }
+    requirement def <'E-157'> FirmwareInventory {
+        metadata workStatus : ModelingMetadata::StatusInfo { status = ModelingMetadata::StatusKind::open; }
+        doc /* The vessel shall report an inventory of every installed firmware image to the authorized shore endpoint. */
+        comment conditions /* Reconcile serial number, hardware revision, role, image, version, digest or authenticated vendor identity, boot slot, update route and recovery capability with the as-built configuration after installation, replacement and reboot. Include each replica, boot stage, programmable peripheral and vendor image. Record unsupported supplier firmware by device revision and evidence of nonapplicability. Unknown support remains unresolved. No remote readback of an exempt image is required. */
+    }
+    requirement firmwareInventory : FirmwareInventory;
+    #refinement dependency detailFirmwareInventory from firmwareInventory to overAirFirmwareUpdate {
+        metadata workStatus : ModelingMetadata::StatusInfo { status = ModelingMetadata::StatusKind::open; }
+        metadata rationale : ModelingMetadata::Rationale { text = "Proposed assurance condition for the owner requirement to update project and field-updatable vendor firmware remotely. Apply per installed configuration and release set."; }
+    }
+    requirement def <'E-158'> FirmwareAdmission {
+        metadata workStatus : ModelingMetadata::StatusInfo { status = ModelingMetadata::StatusKind::open; }
+        doc /* Each update endpoint shall reject any image lacking authenticated authorization for its exact device, hardware revision, present software baseline and release set. */
+        comment conditions /* Reject corruption, untrusted signatures, incompatible dependencies, replay, wrong target and unauthorized downgrade. Bind the complete byte count, content digest, signer and version floor to the manifest. Only an explicitly authorized recovery image may be restored. */
+    }
+    requirement firmwareAdmission : FirmwareAdmission;
+    #refinement dependency detailFirmwareAdmission from firmwareAdmission to overAirFirmwareUpdate {
+        metadata workStatus : ModelingMetadata::StatusInfo { status = ModelingMetadata::StatusKind::open; }
+        metadata rationale : ModelingMetadata::Rationale { text = "Proposed assurance condition for the owner requirement to update project and field-updatable vendor firmware remotely. Apply per installed configuration and release set."; }
+    }
+    requirement def <'E-159'> InterruptedStaging {
+        metadata workStatus : ModelingMetadata::StatusInfo { status = ModelingMetadata::StatusKind::open; }
+        doc /* After interrupted delivery the updater shall resume from durable verified content for the same target and campaign without changing the running image. */
+        comment conditions /* Disconnect at each chunk boundary and interrupt a write. Reject gaps and mismatched duplicates. A changed manifest invalidates partial content. Exercise storage exhaustion and fresh inventory after a reset. */
+    }
+    requirement interruptedStaging : InterruptedStaging;
+    #refinement dependency detailInterruptedStaging from interruptedStaging to overAirFirmwareUpdate {
+        metadata workStatus : ModelingMetadata::StatusInfo { status = ModelingMetadata::StatusKind::open; }
+        metadata rationale : ModelingMetadata::Rationale { text = "Proposed assurance condition for the owner requirement to update project and field-updatable vendor firmware remotely. Apply per installed configuration and release set."; }
+    }
+    requirement def <'E-160'> ActivationAuthority {
+        metadata workStatus : ModelingMetadata::StatusInfo { status = ModelingMetadata::StatusKind::open; }
+        doc /* The vessel shall inhibit firmware activation unless the identified target has fresh authorization and the current operating state permits its interruption. */
+        comment conditions /* Exercise loss of authority, stale observations, changing energy reserve, supply lockout, battery isolation, unavailable recovery and conflicting controllers immediately before activation. Preserve qualification, abort, watchdog, independent output inhibition and emergency control obligations. Download authority alone is insufficient. */
+    }
+    requirement activationAuthority : ActivationAuthority;
+    #refinement dependency detailActivationAuthority from activationAuthority to overAirFirmwareUpdate {
+        metadata workStatus : ModelingMetadata::StatusInfo { status = ModelingMetadata::StatusKind::open; }
+        metadata rationale : ModelingMetadata::Rationale { text = "Proposed assurance condition for the owner requirement to update project and field-updatable vendor firmware remotely. Apply per installed configuration and release set."; }
+    }
+    requirement def <'E-161'> AutonomousFirmwareRecovery {
+        metadata workStatus : ModelingMetadata::StatusInfo { status = ModelingMetadata::StatusKind::open; }
+        doc /* After a failed installation or unconfirmed trial boot the target shall restore a known working authorized image without shore intervention. */
+        comment conditions /* Inject loss of power during erase, installation, boot selection and confirmation. Test failed health checks and loss of LTE, gateway or update coordinator. Restore independently of the failed software, including for updates to boot and recovery code. Preserve the journal and persistent safety state. */
+    }
+    requirement autonomousFirmwareRecovery : AutonomousFirmwareRecovery;
+    #refinement dependency detailAutonomousFirmwareRecovery from autonomousFirmwareRecovery to overAirFirmwareUpdate {
+        metadata workStatus : ModelingMetadata::StatusInfo { status = ModelingMetadata::StatusKind::open; }
+        metadata rationale : ModelingMetadata::Rationale { text = "Proposed assurance condition for the owner requirement to update project and field-updatable vendor firmware remotely. Apply per installed configuration and release set."; }
+    }
+    requirement def <'E-162'> RunningFirmwareEvidence {
+        metadata workStatus : ModelingMetadata::StatusInfo { status = ModelingMetadata::StatusKind::open; }
+        doc /* The vessel shall report the verified running identity and health outcome of every affected image to shore after each update attempt when communication is available. */
+        comment conditions /* Persist results across reset and outage. A fresh running version, target self-test and dependent service checks are required for success. Distinguish pending, rejected, restored and failed updates. An upload receipt is insufficient. */
+    }
+    requirement runningFirmwareEvidence : RunningFirmwareEvidence;
+    #refinement dependency detailRunningFirmwareEvidence from runningFirmwareEvidence to overAirFirmwareUpdate {
+        metadata workStatus : ModelingMetadata::StatusInfo { status = ModelingMetadata::StatusKind::open; }
+        metadata rationale : ModelingMetadata::Rationale { text = "Proposed assurance condition for the owner requirement to update project and field-updatable vendor firmware remotely. Apply per installed configuration and release set."; }
+    }
+    requirement def <'E-163'> CoordinatedRelease {
+        metadata workStatus : ModelingMetadata::StatusInfo { status = ModelingMetadata::StatusKind::open; }
+        doc /* The vessel shall maintain a compatible operating set across a multi-target firmware change. */
+        comment conditions /* Check dependency order and intermediate versions. Stop on loss of a prerequisite. Do not interrupt a service and its only recovery path together. Exercise mixed versions, failed handover and reversal to a compatible set. */
+    }
+    requirement coordinatedRelease : CoordinatedRelease;
+    #refinement dependency detailCoordinatedRelease from coordinatedRelease to overAirFirmwareUpdate {
+        metadata workStatus : ModelingMetadata::StatusInfo { status = ModelingMetadata::StatusKind::open; }
+        metadata rationale : ModelingMetadata::Rationale { text = "Proposed assurance condition for the owner requirement to update project and field-updatable vendor firmware remotely. Apply per installed configuration and release set."; }
+    }
     requirement def <'E-125'> IngressDetection {
         metadata workStatus : ModelingMetadata::StatusInfo { status = ModelingMetadata::StatusKind::open; }
         doc /* In the E-006 injection test, ingress detection shall occur within 60 seconds of injection starting. */

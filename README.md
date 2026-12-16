@@ -1,6 +1,6 @@
 # SV Blue Dog
 
-Named after my blue heeler, Ozzy, Blue Dog is an autonomous sailboat project exploring sailing, desktop manufacturing and complete-system design. The hope is a small, dog-sized vessel puttering independently around the surface of a river or the ocean. The current design mission is one finite Trans-Gorge round trip. Hawaii remains a separate future mission with its own constraints.
+Named after my blue heeler, Ozzy, Blue Dog is an autonomous sailboat project exploring sailing, desktop manufacturing and complete-system design. I want a small, dog-sized vessel to help develop affordable environmental sampling technologies for measurements that cannot be conducted remotely, and to learn more about Columbia River system ecology, especially harmful algal blooms. The current design mission is one finite Trans-Gorge round trip: a technology-development challenge supporting that longer-term purpose.
 
 Start with the [project journey](docs/restarting-sv-blue-dog.md), [development series](docs/index.md), and [focused requirements](docs/requirements.md).
 
@@ -58,6 +58,8 @@ the acceptance runtime. The ordinary Python loader supplies these dependencies.
 See [modeling conventions](models/README.md), [publishing](docs/reference/authoring.md),
 [sizing methods](docs/sizing.md), and the historical
 [v0.13.0 baseline receipt](reviews/opensysml-v0130/README.md).
+
+For the [NR-01 sailing simulator](packages/sailing/README.md), follow the Rust and Node setup there. Run `uv run python -m tools.boat_analysis.cli sail rough --swell --browser` for a self-contained live 3D trial, or `uv run python -m tools.boat_analysis.cli sail batch --held-out --swell --count 6 --workers 4` for a graphics-free Monte Carlo run.
 
 Generated pages belong in build artifacts. The model owns design facts; documentation explains how we reason about them. Current sizing uses explicit conservative aerodynamic assumptions and refined scenario replay; VSPAERO supplies exploratory finite-wing trends. Recorded outcomes are conditional evidence, not a qualified vessel design.
 

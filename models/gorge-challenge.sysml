@@ -1,17 +1,16 @@
 package GorgeChallenge {
-    doc /* Independent trans-gorge autonomous sailing challenge.
-     * Inspired by the structure of the Microtransat rules:
-     * https://microtransat.org/content.php?p=rules&top=rules
-     * This is a separate project challenge, not a Microtransat entry or endorsement.
-     * Vessel architecture and communications technology are unrestricted; overall length is limited to 1.2 m.
-     * The Gorge is the proving ground for a longer-term voyage toward Hawaii.
-     * Marker-referenced virtual gates are defined by the reviewed attempt course configuration.
-     * There is no completion deadline. The vehicle defines candidate environmental qualification profiles; no dam passage is permitted.
-     */
+    doc /* Independent trans-gorge autonomous sailing challenge to encourage development of technologies for affordable environmental sampling for measurements that cannot be conducted remotely, helping learn about Columbia River system ecology, especially harmful algal blooms. Inspired by the structure of the Microtransat rules (https://microtransat.org/content.php?p=rules&top=rules); this is a separate challenge, not a Microtransat entry or endorsement. Vessel architecture and communications technology are unrestricted; overall length is limited to 1.2 m. Marker-referenced gates use the reviewed course configuration. There is no completion deadline and no dam passage. The current challenge evaluates autonomous sailing; it does not require a scientific payload or establish sampling validity.*/
     private import RequirementDerivation::*;
     private import ISQ::*;
     private import SI::*;
     attribute maximumOverallLength : LengthValue = 1.2 [m];
+    comment autonomousOperationsBasis /* Owner-adopted challenge policy informed by
+     * USCG 5P-WI-002(1), 1 June 2026, sections D and F:
+     * https://www.dco.uscg.mil/Portals/9/DCO%20Documents/5p/CG-5PC/CG-CVC/CVC_MMS/5P-WI-002%281%29%20Oversight%20of%20Unmanned%20Autonomous%20and%20Remote-Control%20Operations-Final.pdf
+     * The work instruction is nonbinding guidance, not the legal source of these
+     * challenge obligations. Its operating-plan, emergency response, personnel,
+     * security and coordination intent informs the rules below. Inspected-vessel
+     * procedures are not imposed on every entrant. */
     comment recoveryPolicyDecision /* Owner decision, 29 November 2026: every team
      * must provide a means of recovery. An onboard recovery system is permitted
      * but optional when the team provides a separate recovery plan. Autonomous
@@ -20,7 +19,7 @@ package GorgeChallenge {
         metadata workStatus : ModelingMetadata::StatusInfo { status = ModelingMetadata::StatusKind::open; }
         doc /* The vessel shall autonomously sail one round trip from Bingen, around buoy 16 near Stevenson, and back to Bingen.*/
         metadata rationale : ModelingMetadata::Rationale { text = "One Bingen–Stevenson–Bingen circuit defines the finite challenge. Repeated circuits are a separate future endurance objective."; }
-        comment conditions /* Qualification requires C-001, C-003 through C-010 and C-012 through C-027 to be met for the same attempt. These cover the course, onboard control, sail propulsion, monitoring, safety, recovery and vessel constraints. Repeated circuits under C-002 are a future objective. The course gates require review before launch; there is no completion deadline.*/
+        comment conditions /* Qualification requires C-001, C-003 through C-010 and C-012 through C-037 to be met for the same attempt, with entry, operational and adjudication obligations applied at their stated stages. Entry approval precedes departure; safety and recovery responsibilities continue through retrieval even when qualification ends. Repeated circuits under C-002 are a future objective. The course gates require review before launch; there is no completion deadline.*/
     }
     requirement transGorgeChallenge : TransGorgeChallenge;
     requirement def <'C-001'> CourseCompletion {
@@ -155,7 +154,7 @@ package GorgeChallenge {
     requirement def <'C-012'> SafetyCapabilityAbort {
         metadata workStatus : ModelingMetadata::StatusInfo { status = ModelingMetadata::StatusKind::open; }
         doc /* The vessel shall autonomously terminate qualification when a required safety capability is lost. */
-        comment conditions /* A demonstrated backup preserving the function permits continuation. Darkness alone is not a fault. Fog triggers this rule when it compromises required capability. */
+        comment conditions /* A demonstrated backup preserving the function permits continuation only within the declared operating limits. Darkness alone is not a fault. Visibility outside an admitted envelope triggers C-033/C-034 even before complete capability loss. Terminating qualification must initiate the allocated safety response, not only change a scoring flag. */
         metadata rationale : ModelingMetadata::Rationale { text = "Abort is based on capability, not individual component failure."; }
     }
     requirement safetyCapabilityAbort : SafetyCapabilityAbort;
@@ -167,7 +166,7 @@ package GorgeChallenge {
     requirement def <'C-013'> RecoveryMeans {
         metadata workStatus : ModelingMetadata::StatusInfo { status = ModelingMetadata::StatusKind::open; }
         doc /* Each team shall provide a means to recover its vessel from the declared course and casualty conditions. */
-        comment conditions /* Identify the recovery means and responsible team for the attempt. An onboard recovery system is permitted but not required when a separate team recovery plan is provided. The plan covers location, access, retrieval and return to shore after abort or completion, including capsize and unavailable vessel communications. Autonomous recovery is not required. External assistance during the scored passage ends qualification under C-003. */
+        comment conditions /* Identify the recovery means and responsible team for the attempt. An onboard recovery system is permitted but not required when a separate team recovery plan is provided. The plan covers location, access, retrieval and return to shore after abort or completion, including capsize and unavailable vessel communications. Before departure, confirm personnel, equipment and access availability and demonstrate a conservative retrieval-time bound over the declared course and casualty conditions. That bound, including mobilization, search, interception and retrieval margins, shall not exceed supported onboard safety, energy and flotation exposure. Monitor continuing availability and initiate C-034 when the plan ceases to be supportable. Autonomous recovery is not required. External assistance during the scored passage ends qualification under C-003. */
         metadata rationale : ModelingMetadata::Rationale { text = "Owner decision of 29 November 2026: require recovery capability at team level without prescribing onboard propulsion or autonomous shore travel. Configuration-specific plans allocate the obligation."; }
     }
     requirement recoveryMeans : RecoveryMeans;
@@ -263,7 +262,7 @@ package GorgeChallenge {
     requirement def <'C-021'> ForecastAdmission {
         metadata workStatus : ModelingMetadata::StatusInfo { status = ModelingMetadata::StatusKind::open; }
         doc /* Launch authorization shall require a forecast window assessed to support the complete round trip with waiting and recovery margins. */
-        comment conditions /* Use the declared mission configuration and forecast-conditioned scenarios. No fixed completion deadline applies. */
+        comment conditions /* Use the declared mission configuration and forecast-conditioned scenarios within C-033 limits. Current observations and forecast validity must support the remaining route, waiting and recovery exposure; unavailable or contradicted evidence cannot establish admission. Confirm C-013 recovery readiness and C-030 entry evidence before departure. No fixed completion deadline applies. */
         metadata rationale : ModelingMetadata::Rationale { text = "Whole-mission assessment replaces an arbitrary sailing-speed floor."; }
     }
     requirement forecastAdmission : ForecastAdmission;
@@ -275,7 +274,7 @@ package GorgeChallenge {
     requirement def <'C-022'> WeatherOutageContinuation {
         metadata workStatus : ModelingMetadata::StatusInfo { status = ModelingMetadata::StatusKind::open; }
         doc /* The vessel shall permit continued qualification during weather-service outage only while the last forecast remains applicable and required safety capabilities remain available. */
-        comment conditions /* Forecast applicability must cover remaining passage and recovery options; assess against observations. */
+        comment conditions /* Forecast applicability must cover remaining passage and recovery options; assess against observations and C-033 limits. Stale, missing or conflicting safety-critical observations cannot establish safe continuation. An available weather service does not override observed deterioration. */
         metadata rationale : ModelingMetadata::Rationale { text = "Loss of data access alone is not an abort trigger."; }
     }
     requirement weatherOutageContinuation : WeatherOutageContinuation;
@@ -361,7 +360,7 @@ package GorgeChallenge {
     dependency navigationRuleBaselineBasis from navigationRuleBaseline to navigationRules;
     requirement def <'C-030'> NavigationEntryEvidence {
         doc /* The organizer shall approve entry only when the configuration-specific navigation evidence satisfies the entry-evidence conditions. */
-        comment conditions /* Entry approval shall require organizer acceptance of configuration-specific evidence covering relevant sailing, overtaking, crossing and constrained-water encounters, uncertain classification, restricted visibility, degraded sensing and safety intervention. Record assumptions, observation and maneuver limits, pass/fail criteria, physical demonstrations, simulation coverage and remaining exclusions. Unsupported conditions shall be excluded from admission; unresolved capability within admitted conditions prevents entry approval. Entrants shall justify detection distances, margins and maneuver capability. Passing a limited software rule subset does not establish compliance with C-007. */
+        comment conditions /* Entry approval shall require organizer acceptance of a configuration-specific operating plan identifying the vessel, hardware/software versions, purpose, course, schedule, propulsion, sensors, control modes, personnel, communications, operating limits, emergency and recovery procedures, security controls and evidence. Cover relevant sailing, overtaking, crossing and constrained-water encounters, uncertain classification, restricted visibility, degraded sensing and safety intervention. Record assumptions, observation and maneuver limits, pass/fail criteria, physical demonstrations, simulation coverage and remaining exclusions. Unsupported conditions shall be excluded from admission; unresolved capability within admitted conditions prevents entry approval. Entrants shall justify detection distances, margins and maneuver capability. Material changes to configuration, software, operating limits, team or recovery resources require impact review and renewed approval before relying on affected evidence. Passing a limited software rule subset does not establish compliance with C-007. */
         metadata workStatus : ModelingMetadata::StatusInfo { status = ModelingMetadata::StatusKind::open; }
     }
     requirement navigationEntryEvidence : NavigationEntryEvidence;
@@ -380,5 +379,41 @@ package GorgeChallenge {
     }
     requirement navigationAdjudication : NavigationAdjudication;
     dependency navigationAdjudicationBasis from navigationAdjudication to navigationRules;
+
+    requirement def <'C-033'> DeclaredOperatingLimits {
+        metadata workStatus : ModelingMetadata::StatusInfo { status = ModelingMetadata::StatusKind::open; }
+        doc /* Each entrant shall declare and enforce the operating limits supported by its configuration and recovery plan. */
+        comment conditions /* Declare measurable navigation, visibility, wind, wave, current, energy and geographic limits, observation validity and forecast applicability criteria. Justify limits using detection, maneuver and recovery capability with uncertainty. Detect approaching limits and initiate withdrawal with sufficient time for the allocated safety response; do not wait for complete capability loss. Missing or unreliable evidence does not establish continued operation within limits. Night operation under C-025 remains required; restricted-visibility operation may be excluded. */
+    }
+    requirement declaredOperatingLimits : DeclaredOperatingLimits;
+    requirement def <'C-034'> SafeAbortResponse {
+        metadata workStatus : ModelingMetadata::StatusInfo { status = ModelingMetadata::StatusKind::open; }
+        doc /* The vessel and team shall execute the declared safety response from abort through completed retrieval. */
+        comment conditions /* Demonstrate responses to lost navigation, perception, steering, power, communications and operating-envelope exceedance, including relevant interacting faults. Loss of communications alone retains C-020's safe autonomous continuation policy. Specify authority, transition timing, available control, drift or transit exposure, boundary/traffic consequences, signaling, alert delivery and response to failed recovery. A command or disqualification flag is not an achieved safe response. Onboard propulsion and autonomous recovery remain optional; an external retrieval wait must have justified exposure and interception bounds. */
+    }
+    requirement safeAbortResponse : SafeAbortResponse;
+    requirement def <'C-035'> OperatorReadiness {
+        metadata workStatus : ModelingMetadata::StatusInfo { status = ModelingMetadata::StatusKind::open; }
+        doc /* Each team shall provide competent, available personnel for its declared monitoring, intervention and recovery responsibilities. */
+        comment conditions /* Identify accountable personnel and emergency contacts, coverage periods, handovers and control authority. Demonstrate recognition of hazards, navigation-rule knowledge relevant to assigned duties, command operation and recovery procedures. Loss of required personnel coverage or recovery availability prevents departure and invokes C-034 during operation. This does not require continuous manual control or make communications loss alone an abort trigger. */
+    }
+    requirement operatorReadiness : OperatorReadiness;
+    requirement def <'C-036'> CommandIntegrity {
+        metadata workStatus : ModelingMetadata::StatusInfo { status = ModelingMetadata::StatusKind::open; }
+        doc /* The control system shall prevent unauthorized, stale or conflicting commands from defeating the declared safety behavior. */
+        comment conditions /* Define authenticated roles, command freshness, replay rejection, exclusive control authority and safe handover, including restart and loss of contact. Demonstrate rejection without clearing persistent abort or qualification restrictions. Operator commands cannot suppress a necessary autonomous safety response. State the security and system-resilience assumptions and justify protections against the assessed threats; no particular network or encryption product is prescribed. */
+    }
+    requirement commandIntegrity : CommandIntegrity;
+    requirement def <'C-037'> ExternalCoordination {
+        metadata workStatus : ModelingMetadata::StatusInfo { status = ModelingMetadata::StatusKind::open; }
+        doc /* The organizer and entrant shall complete applicable external coordination before launch and maintain an emergency contact through retrieval. */
+        comment conditions /* Record the responsible authority, advance-notice and authorization applicability, submissions or justified nonapplicability, local restrictions and emergency communication procedures for the actual course and schedule. Support relevant waterway-user notifications through appropriate channels. Organizer acceptance is separate from regulatory authorization; do not infer an exclusion zone, right of way or waiver. Mandatory unresolved authorization prevents departure. */
+    }
+    requirement externalCoordination : ExternalCoordination;
+    dependency operatingLimitsBasis from declaredOperatingLimits to forecastAdmission;
+    dependency abortResponseBasis from safeAbortResponse to recoveryMeans;
+    dependency personnelBasis from operatorReadiness to emergencyIntervention;
+    dependency commandProtectionBasis from commandIntegrity to emergencyIntervention;
+    dependency coordinationBasis from externalCoordination to navigationRuleBaseline;
 
 }

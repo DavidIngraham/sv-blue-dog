@@ -21,6 +21,7 @@ package Page_energy_8 {
         filter @SysML::RequirementUsage;
         expose BlueDogRequirementsOperation::challengeMotorInhibition;
         expose BlueDogRequirements::commandIntegrity;
+        expose GorgeChallenge::commandIntegrity;
         expose BlueDogRequirements::communications;
         expose BlueDogRequirementsOperation::criticalEventRecording;
         expose BlueDogRequirements::energyAwareness;
@@ -30,6 +31,7 @@ package Page_energy_8 {
         expose BlueDogRequirementsOperation::lowEnergyCollisionContinuity;
         expose BlueDogRequirementsOperation::lowEnergyEntry;
         expose BlueDogRequirementsOperation::lowEnergyExit;
+        expose BlueDogRequirementsOperation::brownoutRecovery;
         expose BlueDogRequirementsOperation::lowEnergyNavigationContinuity;
         expose BlueDogRequirementsOperation::lowEnergyPayloadInhibition;
         expose BlueDogRequirements::lowEnergyRecovery;
@@ -55,6 +57,7 @@ package Page_energy_8 {
         expose GorgeChallenge::sailingPropulsion;
         expose GorgeChallenge::transGorgeChallenge;
         expose GorgeChallenge::unassistedAttempt;
+        metadata Layout about GorgeChallenge::commandIntegrity { x = 960; y = 3200; }
         metadata Layout about BlueDogRequirementsOperation::challengeMotorInhibition { x = 0; y = 0; }
         metadata Layout about BlueDogRequirements::commandIntegrity { x = 320; y = 0; }
         metadata Layout about BlueDogRequirements::communications { x = 640; y = 0; }
@@ -65,6 +68,7 @@ package Page_energy_8 {
         metadata Layout about BlueDogRequirements::ingressResponse { x = 960; y = 400; }
         metadata Layout about BlueDogRequirementsOperation::lowEnergyCollisionContinuity { x = 0; y = 800; }
         metadata Layout about BlueDogRequirementsOperation::lowEnergyEntry { x = 320; y = 800; }
+        metadata Layout about BlueDogRequirementsOperation::brownoutRecovery { x = 960; y = 3200; }
         metadata Layout about BlueDogRequirementsOperation::lowEnergyExit { x = 640; y = 800; }
         metadata Layout about BlueDogRequirementsOperation::lowEnergyNavigationContinuity { x = 960; y = 800; }
         metadata Layout about BlueDogRequirementsOperation::lowEnergyPayloadInhibition { x = 0; y = 1200; }
@@ -150,7 +154,6 @@ package Page_energy_10 {
     private import DiagramLayout::*;
     view thread : GeneralView {
         filter @SysML::RequirementUsage;
-        expose BlueDogGoals::hawaiiVoyage;
         expose BlueDogRequirementsEnergy::energyEvidenceReadiness;
         expose BlueDogRequirements::multiDayEndurance;
         expose BlueDogRequirementsEnergy::peakSupplyCapability;
@@ -167,7 +170,6 @@ package Page_energy_10 {
         expose GorgeChallenge::repeatedOperation;
         expose GorgeChallenge::sailingPropulsion;
         expose GorgeChallenge::transGorgeChallenge;
-        metadata Layout about BlueDogGoals::hawaiiVoyage { x = 0; y = 0; }
         metadata Layout about BlueDogRequirementsEnergy::energyEvidenceReadiness { x = 320; y = 0; }
         metadata Layout about BlueDogRequirements::multiDayEndurance { x = 640; y = 0; }
         metadata Layout about BlueDogRequirementsEnergy::peakSupplyCapability { x = 960; y = 0; }
@@ -206,6 +208,7 @@ package Page_energy_11 {
         filter @SysML::RequirementUsage;
         expose BlueDogRequirementsOperation::challengeMotorInhibition;
         expose BlueDogRequirements::commandIntegrity;
+        expose GorgeChallenge::commandIntegrity;
         expose BlueDogRequirements::communications;
         expose BlueDogRequirementsOperation::criticalEventRecording;
         expose BlueDogRequirements::energyAwareness;
@@ -237,6 +240,7 @@ package Page_energy_11 {
         expose GorgeChallenge::sailingPropulsion;
         expose GorgeChallenge::transGorgeChallenge;
         expose GorgeChallenge::unassistedAttempt;
+        metadata Layout about GorgeChallenge::commandIntegrity { x = 0; y = 3200; }
         metadata Layout about BlueDogRequirementsOperation::challengeMotorInhibition { x = 0; y = 0; }
         metadata Layout about BlueDogRequirements::commandIntegrity { x = 320; y = 0; }
         metadata Layout about BlueDogRequirements::communications { x = 640; y = 0; }

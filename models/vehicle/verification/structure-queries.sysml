@@ -1,7 +1,7 @@
 package BlueDogAudit {
     private import DocumentQueries::*;
     calc def GoverningElements :> Query {
-        Descendants(source = Named(qualifiedName = ("GorgeChallenge", "BlueDogGoals", "BlueDogRequirements", "BlueDogRequirementsStructure", "BlueDogRequirementsEnvironment", "BlueDogRequirementsOperation", "BlueDogRequirementsHandling", "BlueDogRequirementsSafety", "BlueDogRequirementsCommunications", "BlueDogRequirementsSurvival", "BlueDogRequirementsEnergy", "BlueDogRequirementsPerformance", "BlueDogRequirementsWind")))
+        Descendants(source = Named(qualifiedName = ("GorgeChallenge", "BlueDogGoals", "BlueDogRequirements", "BlueDogRequirementsStructure", "BlueDogRequirementsEnvironment", "BlueDogRequirementsOperation", "BlueDogRequirementsHandling", "BlueDogRequirementsSafety", "BlueDogRequirementsCommunications", "BlueDogRequirementsSurvival", "BlueDogRequirementsEnergy", "BlueDogRequirementsPerformance", "BlueDogRequirementsWind", "BlueDogRequirementsOperations")))
     }
     calc def Deferred :> Query {
         WhereFeature(source = Project(source = WhereMetadata(source = WhereType(source = GoverningElements(), type = "RequirementDefinition"), 'metadata' = "BlueDogMission::Scope::Applicability"), columns = (

@@ -35,14 +35,37 @@ package BlueDogArchitecturePhysical {
         port power : SupplyInput;
         port wind : WindOutput;
     }
+    #ioEntity item def AisStream {
+        doc /* One 3.3 V UART link carries channel-tagged decoded reports and
+         * health even during radio silence. Preserve source status and node
+         * burst-end time. Sequence gaps, reset and clock uncertainty must be
+         * visible to the host. Framing and clock mapping await bench validation. */
+    }
+    port def AisOutput { out item data : AisStream; }
+    port def AisInput { in item data : AisStream; }
     #hardware part def ObservationEquipment {
         port power : SupplyInput;
         port tracks : TracksOutput;
+        doc /* Acquisition-side observations; the companion executes visual
+         * detection/tracking/classification before delivering usable tracks. */
+    }
+    #hardware part def PerceptionComputer {
+        port power : SupplyInput;
+        port acquisition : TracksInput;
+        port navigation : NavigationInput;
+        port tracks : TracksOutput;
+        port management : ~BlueDogControlDeployment::CompanionManagement;
+        doc /* C6490 perception companion. Acquisition is an abstract observation
+         * boundary, not a claim that cameras produce tracks or a selected CSI
+         * wire schema. No actuator or mission-permission authority. */
     }
     #hardware part def Controller {
+        port powerManagement : BlueDogPowerSupervisor::HostPort;
+        attribute processorSelection : String default = "Capable low-power MCU; STM32U5 preferred, exact device and RTOS TBD";
         port power : SupplyInput;
         port link : LinkInput;
         port navigation : NavigationInput;
+        port estimatedNavigation : NavigationOutput;
         port wind : WindInput;
         port tracks : TracksInput;
         port safety : SafetyInput;
@@ -55,7 +78,14 @@ package BlueDogArchitecturePhysical {
         port peerPermissions : PermissionInput;
         port retained : RecordInput;
         port events : RecordOutput;
-        doc /* Combines sensor, actuator, battery and health observations to assess safety and issue permitted sailing or recovery commands. The software, peer timeout and failure detection need to be designed and tested, including incorrect or missing peer reports.*/
+        port companion : BlueDogControlDeployment::CompanionManagement;
+        doc /* Rust vessel controller owns navigation including heave, wind,
+         * collision/boundary/safety/energy assessment, mission state, guidance,
+         * actuator authority, records, communications and power sequencing.
+         * Continues executing when a companion is absent or failed; whether
+         * sailing remains permitted follows the configured sensing requirements.
+         * Independent watchdog and output-inhibit circuitry remain required
+         * design responsibilities; detailed circuitry and timing are unverified. */
     }
     #hardware part def SailingActuators {
         port power : SupplyInput;
@@ -73,6 +103,7 @@ package BlueDogArchitecturePhysical {
         doc /* Stores mission events and provides records for delayed telemetry. The design still needs a power supply, access rules and retention behavior that preserve the required records after a primary fault.*/
     }
     #hardware part def TelemetryEquipment {
+        doc /* The LTE endpoint carries live reports, log batches to shore and firmware images from shore. BlueDogFirmwareService allocates separate incoming update sessions to the gateway and controlling MCU. Physical boot and recovery wiring remains to be demonstrated. */
         port power : SupplyInput;
         port events : RecordInput;
         port status : LinkOutput;
@@ -84,19 +115,32 @@ package BlueDogArchitecturePhysical {
         metadata issue : ModelingMetadata::Issue {
             text = "Recovery still needs tests for shared faults, operation after capsize, sealing, installed loads and interfaces. Selected isolated service takeover supplies telemetry, signals and retained journal from the active bank. Selected hardware/load/pack estimates are in the configuration model; tests must establish usable capacity, takeover and retained-record integrity.";
         }
+        part primaryPS1 : BlueDogPowerSupervisor::BankSupervisor {
+            ref part :>> source = BlueDogConfigurationInstalledStorage::main;
+        }
+        part recoveryPS1 : BlueDogPowerSupervisor::BankSupervisor {
+            ref part :>> source = BlueDogConfigurationInstalledStorage::recovery;
+        }
+        interface primaryPowerControl : BlueDogPowerSupervisor::PowerLink connect primaryController.powerManagement to primaryPS1.localHost;
+        interface recoveryPowerControl : BlueDogPowerSupervisor::PowerLink connect recoveryController.powerManagement to recoveryPS1.localHost;
         part mainBattery : Battery { attribute :>> nameplateWh = designBudget.battery_Wh; }
         part recoveryBattery : Battery { attribute :>> nameplateWh = BlueDogConfigurationIC01::integration.recoveryBatteryWh; }
         part primaryNavigation : NavigationSensors {
             ref part massBudget = BlueDogConfigurationEquipment::retained.navigation;
         }
         part windSensor : WindSensor;
-        part primaryObservation : ObservationEquipment { ref part installation = BlueDogConfigurationSharedInstallation::primary; }
+        part primaryObservation : ObservationEquipment {
+            ref part installation = BlueDogConfigurationSharedInstallation::primary;
+            ref part receiver = BlueDogAisConfiguration::n1;
+            port aisSerial : AisOutput;
+        }
         part primaryController : Controller {
+            attribute :>> processorSelection = "STM32 with N1 UART reception and fusion, U5 preferred, U575 bench target, exact device and RTOS open";
+            port aisSerial : AisInput;
+            ref part installation = BlueDogConfigurationSharedInstallation::housekeeping;
+        }
+        part primaryPerception : PerceptionComputer {
             ref part budget = BlueDogConfigurationAvoidanceBudget::singleNode;
-            doc /* One primary compute node hosts perception, collision assessment
-             * and guidance. Observation equipment supplies acquisition inputs;
-             * the track interface is a functional boundary, not evidence of a
-             * second computer. Hardware interfaces and execution remain open. */
         }
         part sailingActuators : SailingActuators;
         part recoveryNavigation : NavigationSensors {
@@ -106,7 +150,10 @@ package BlueDogArchitecturePhysical {
             ref part massBudget = BlueDogConfigurationEquipment::recoveryAvionics.observation;
         }
         part recoveryController : Controller {
-            ref part massBudget = BlueDogConfigurationEquipment::recoveryAvionics.controller;
+            ref part installation = BlueDogConfigurationRecoveryInstallation::support;
+        }
+        part recoveryPerception : PerceptionComputer {
+            ref part installation = BlueDogConfigurationRecoveryInstallation::controller;
         }
         part recoveryPropulsor : RecoveryPropulsor {
             ref part installationBudget = BlueDogConfigurationEquipment::recoveryPropulsion;
@@ -138,10 +185,12 @@ package BlueDogArchitecturePhysical {
         flow windPower from mainBattery.output.electrical to windSensor.power.electrical;
         flow mainObservationPower from mainBattery.output.electrical to primaryObservation.power.electrical;
         flow mainControllerPower from mainBattery.output.electrical to primaryController.power.electrical;
+        flow mainPerceptionPower from mainBattery.output.electrical to primaryPerception.power.electrical;
         flow sailingPower from mainBattery.output.electrical to sailingActuators.power.electrical;
         flow recoveryNavigationPower from recoveryBattery.output.electrical to recoveryNavigation.power.electrical;
         flow recoveryObservationPower from recoveryBattery.output.electrical to recoveryObservation.power.electrical;
         flow recoveryControllerPower from recoveryBattery.output.electrical to recoveryController.power.electrical;
+        flow recoveryPerceptionPower from recoveryBattery.output.electrical to recoveryPerception.power.electrical;
         flow recoveryPropulsionPower from recoveryBattery.output.electrical to recoveryPropulsor.power.electrical;
         flow mainBankToPrimary from mainBattery.monitor.observation to primaryController.mainBank.observation;
         flow recoveryBankToPrimary from recoveryBattery.monitor.observation to primaryController.recoveryBank.observation;
@@ -149,7 +198,11 @@ package BlueDogArchitecturePhysical {
         flow mainBankToRecovery from mainBattery.monitor.observation to recoveryController.mainBank.observation;
         flow primaryNavigationData from primaryNavigation.navigation.estimate to primaryController.navigation.estimate;
         flow windData from windSensor.wind.estimate to primaryController.wind.estimate;
-        flow primaryTrafficData from primaryObservation.tracks.observation to primaryController.tracks.observation;
+        flow primaryAcquisition from primaryObservation.tracks.observation to primaryPerception.acquisition.observation;
+        flow aisReports from primaryObservation.aisSerial.data to primaryController.aisSerial.data;
+        flow primaryPerceptionNavigation from primaryController.estimatedNavigation.estimate to primaryPerception.navigation.estimate;
+        flow primaryTrafficData from primaryPerception.tracks.observation to primaryController.tracks.observation;
+        interface primaryCompanionManagement : BlueDogControlDeployment::CompanionControl connect primaryController.companion to primaryPerception.management;
         flow primarySafetyToRecovery from primaryController.assessedSafety.observation to recoveryController.safety.observation;
         flow recoverySafetyToPrimary from recoveryController.assessedSafety.observation to primaryController.safety.observation;
         flow sailingPermissions from primaryController.permissions.permission to sailingActuators.permissions.permission;
@@ -157,7 +210,10 @@ package BlueDogArchitecturePhysical {
         flow recoveryPermissionsToPrimary from recoveryController.permissions.permission to primaryController.peerPermissions.permission;
         flow sailingCommandData from primaryController.commands.command to sailingActuators.commands.command;
         flow recoveryNavigationData from recoveryNavigation.navigation.estimate to recoveryController.navigation.estimate;
-        flow recoveryTrafficData from recoveryObservation.tracks.observation to recoveryController.tracks.observation;
+        flow recoveryAcquisition from recoveryObservation.tracks.observation to recoveryPerception.acquisition.observation;
+        flow recoveryPerceptionNavigation from recoveryController.estimatedNavigation.estimate to recoveryPerception.navigation.estimate;
+        flow recoveryTrafficData from recoveryPerception.tracks.observation to recoveryController.tracks.observation;
+        interface recoveryCompanionManagement : BlueDogControlDeployment::CompanionControl connect recoveryController.companion to recoveryPerception.management;
         flow recoveryCommandData from recoveryController.recovery.command to recoveryPropulsor.recovery.command;
         flow primaryRecords from primaryController.events.record to recordStorage.events.record;
         flow recoveryRecords from recoveryController.events.record to recordStorage.events.record;

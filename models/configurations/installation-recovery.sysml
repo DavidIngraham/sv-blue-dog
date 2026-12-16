@@ -55,7 +55,7 @@ package BlueDogConfigurationRecoveryInstallation {
         }
     }
     part controller : Assembly {
-        attribute :>> identifier = "REC-C6490: independently powered TurboX C6490 and local storage";
+        attribute :>> identifier = "REC-C6490: independent perception companion and local storage";
         attribute :>> mode = "powered recovery";
         part compute : Component subsets components {
             attribute :>> product = "Thundercomm C6490 SOM, custom four-CSI carrier, TPS543620 rails and passive heat spreader";
@@ -64,7 +64,7 @@ package BlueDogConfigurationRecoveryInstallation {
         }
         attribute :>> estimatedAverageBusW = primary.computeRailW/0.9;
         attribute :>> estimatedPeakBusW = primary.computePeakRailW/0.9;
-        doc /* Backup application processor is necessary for independent traffic
+        doc /* Backup perception companion is necessary for independent traffic
          * sensing/avoidance after primary failure; it is not a second primary
          * inference node. Cold standby, watchdog/arming circuit powered separately.
          * Boot and handover latency remain unproven; no instantaneous takeover claim. */
@@ -97,14 +97,18 @@ package BlueDogConfigurationRecoveryInstallation {
         attribute :>> identifier = "REC-SUPPORT: independent rails, enclosure, watchdog and service-bank takeover";
         attribute :>> mode = "powered recovery";
         part hardware : Component subsets components {
-            attribute :>> product = "Separate TPS543620/TPS55288 rails, STM32L031 watchdog, isolated UART arbitration, TS3A27518E storage-bus ownership switch, backfeed-blocking service supply switches, enclosure and harness";
+            attribute :>> product = "Separate TPS543620/TPS55288 rails, capable recovery-control MCU (exact device TBD), independent watchdog/inhibits, isolated UART arbitration, TS3A27518E storage-bus ownership switch, backfeed-blocking service supply switches, enclosure and harness";
             attribute :>> unitKg = 0.350;
             attribute :>> basis = "PCB/isolation 0.10 kg, enclosure 0.15 kg, dedicated harness/connectors 0.10 kg";
         }
         attribute :>> estimatedAverageBusW = 0.4;
         attribute :>> estimatedPeakBusW = 0.8;
         attribute standbyBusW : Real = 0.05;
-        doc /* Shared telemetry and signals survive primary-bank loss through
+        doc /* Recovery MCU owns independent navigation, assessments, supervision and
+         * recovery commands. Existing support mass and 0.4 W active / 0.8 W peak /
+         * 0.05 W standby allocations are provisional for the expanded role; no
+         * measured fit or new sleep saving is claimed. Shared telemetry and
+         * signals are intended to survive primary-bank loss through
          * isolated takeover. They remain single installed loads and are charged
          * to the active bank only. Simultaneous physical failure of shared heads
          * remains a common cause; backup does not eliminate every failure. */

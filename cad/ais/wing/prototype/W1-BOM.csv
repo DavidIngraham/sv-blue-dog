@@ -1,0 +1,23 @@
+References,Quantity per board,Candidate or value,Selection,Assembly,USD each one build,USD each five builds,Cost basis
+U1,1,ADP-2-1W+,Mini-Circuits CD636,reflow,11.81,11.81,catalog tier
+U2 U3,2,SI4362-C2A-GM,Silicon Labs QFN20 4x4,reflow,6.67,5.778,catalog tier
+U4,1,TPS62162DSGR,TI fixed 3.3 V DSG,reflow,2,2,allowance
+Y1 Y2,2,ABM8-30.000MHZ-10-1-U-T,Abracon 30 MHz 10 pF,reflow,1.01,0.881,catalog tier
+D1,1,TPD1E01B04DPYT,TI DPY 2-pin,reflow,1.59,1.59,catalog tier
+L6,1,DFE252012P-2R2M=P2,Murata shielded 2.2 uH 2520,reflow,0.22,0.22,catalog tier
+C1 C3,2,8.2 pF,C0G 0603 2% or tighter,reflow,0.15,0.15,allowance
+C2 C14 C24,3,100 pF,C0G 0603 2% or tighter,reflow,0.1,0.1,allowance
+C10 C20,2,14 pF,C0G 0603 2% or tighter,reflow,0.15,0.15,allowance
+C11 C21,2,11 pF,C0G 0603 2% or tighter,reflow,0.15,0.15,allowance
+C4,1,10 uF,0805 X5R 16 V check DC bias,reflow,0.4,0.4,allowance
+C5,1,22 uF,0805 X5R 10 V check DC bias,reflow,0.55,0.55,allowance
+C12 C22,2,1 uF,0603 X7R 10 V,reflow,0.1,0.1,allowance
+C13 C23,2,100 nF,0603 X7R 16 V,reflow,0.05,0.05,allowance
+L1 L3,2,120 nH,0603 high Q RF check SRF,reflow,0.5,0.5,allowance
+L2,1,10 nH,0603 high Q RF check SRF,reflow,0.5,0.5,allowance
+L4 L5,2,150 nH,0603 high Q RF check SRF,reflow,0.5,0.5,allowance
+R1 R2 R3 R4,4,100 kOhm,0603 1%,reflow,0.03,0.03,allowance
+R10 R11 R20 R21,4,33 Ohm,0603 1%,reflow,0.03,0.03,allowance
+J2,1,2x10 male header,2.54 mm vertical through hole,hand after reflow,0.7,0.7,allowance
+L7,1,TUNE series,0603 try 390-560 nH after measuring,hand after reflow,0.6,0.6,allowance
+L8,1,TUNE shunt,0603 try 68-100 nH after measuring,hand after reflow,0.6,0.6,allowance

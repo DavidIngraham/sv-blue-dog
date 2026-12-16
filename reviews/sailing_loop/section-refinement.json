@@ -1,0 +1,40 @@
+{
+  "jobs": 576,
+  "changed": {
+    "terminal": 0,
+    "near": 0,
+    "collision": 0,
+    "fault": 0,
+    "cells": 1,
+    "eligible": 17
+  },
+  "medianM": 0.0013047376294093764,
+  "largest": {
+    "row": 165,
+    "name": "beat",
+    "scale": 1.5,
+    "seed": 17179909316,
+    "stopMs": [
+      224200,
+      222300
+    ],
+    "distanceM": 4.226620522317551
+  },
+  "fineAllCells": {
+    "1.5": 98,
+    "0.5": 111,
+    "1.0": 104
+  },
+  "runtime": "df402e904b2d227aef4718b908adcf3630241706",
+  "executable": "bea116899447fe6f872b466dd65fabb3460eb4a281d3fbeb7c08733a5f5f1165",
+  "coarse": {
+    "batch.json": "8d1f7d57f102bf26508c5f8ba54c638b6ad370658b59c8b6eb403aea44e8e26e",
+    "results.json": "1ecbba7960f4595bd39fc28c5cbeb72613d97c62ed6fa1fe5944c915718fe848",
+    "selection.json": "8c5804cd60ef53d7b487c7c8ca9ac809a624b0ac71e042744e505fbbabffbd21"
+  },
+  "fine": {
+    "batch.json": "fc0ed97d4d66548eca5a7c5571a00105b3d568dca20a47e5f93391be380ed2a9",
+    "results.json": "5863581ad727e70c207484b52d8313b242180f919edb9951b2fc7e9fd221e3ef",
+    "selection.json": "8c5804cd60ef53d7b487c7c8ca9ac809a624b0ac71e042744e505fbbabffbd21"
+  }
+}

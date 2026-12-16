@@ -1,0 +1,522 @@
+//! Body axes forward, port, up internally. q rotates body into ENU. v is
+//! through the *mean* current at CG. w is body angular velocity, rad/s.
+use super::power::Motion;
+use super::world::{FaultCase, World};
+use blue_sailing::Output;
+use glam::{DQuat as Q, DVec3 as V, EulerRot};
+use serde::{Deserialize, Serialize};
+use std::f64::consts::PI;
+
+/// Per-trial rigid translations in forward metres from midships. A positive
+/// arm puts the rudder aft. Old jobs omit this extension and use the old load.
+#[derive(Deserialize, Serialize, Debug, Clone, Copy)]
+#[serde(rename_all = "camelCase", deny_unknown_fields)]
+pub struct Rig {
+    pub mast: f64,
+    pub keel_x: f64,
+    pub arm: f64,
+    pub cg_x: f64,
+    pub pivot: f64,
+    pub pressure_scale: f64,
+    pub high_rudder_rad: f64,
+    pub torque_nm: f64,
+}
+
+impl Rig {
+    pub fn apply(self, c: &mut Config) -> Result<(), &'static str> {
+        let chord = (c.sail / c.aspect).sqrt();
+        if self.mast.abs() + chord * self.pivot.max(1. - self.pivot) > c.length / 2.
+            || self.keel_x.abs() + c.keel / c.span / 2. > c.length / 2.
+            || self.arm <= 0.
+            || self.arm + c.rudder / c.rudder_span / 2. > c.length / 2.
+            || self.cg_x.abs() >= c.length / 2.
+            || !(0.1..=0.9).contains(&self.pivot)
+            || !(0.0..=1.5).contains(&self.pressure_scale)
+            || self.high_rudder_rad <= 0.
+            || self.torque_nm <= 0.
+        {
+            return Err("Unsupported rig or appendage envelope");
+        }
+        c.mast = self.mast;
+        c.arm = self.arm;
+        c.keel_x = self.keel_x;
+        c.cg.x = self.cg_x;
+        c.layout = Some(self);
+        Ok(())
+    }
+}
+
+// Li et al., JFM 937, A6 (2022), equations 5.2 and 5.6, thin plate.
+// Signed distance from midchord toward the incoming edge in chord lengths.
+// Only the moment arm is borrowed. Blue Dog retains its own force surrogate.
+fn pressure_fraction(alpha: f64) -> f64 {
+    let cos = alpha.cos();
+    // At broadside neither edge leads. Remove the residual tanh tail
+    // before resolving the incoming side at floating-point roundoff.
+    if cos.abs() < 1e-12 {
+        return 0.;
+    }
+    let a = cos.abs().clamp(0., 1.).acos();
+    let attached = 0.5 * (1. - ((a - 14f64.to_radians()) / 6f64.to_radians()).tanh());
+    cos.signum() * (attached * (0.3 - 3.5 * a * a) + (1. - attached) * 0.2 * (1. - 2. * a / PI))
+}
+
+fn mast_moment(wind: V, force: V, sail: f64, chord: f64, rig: &Rig) -> f64 {
+    let alpha = (-wind.y).atan2(-wind.x) - sail;
+    let lever = chord * (0.5 - rig.pivot + rig.pressure_scale * pressure_fraction(alpha));
+    lever * (sail.cos() * force.y - sail.sin() * force.x)
+}
+
+#[derive(Deserialize, Serialize, Debug, Clone)]
+#[serde(rename_all = "camelCase", deny_unknown_fields)]
+pub struct Config {
+    pub identity: String,
+    pub team: bool,
+    pub length: f64,
+    pub beam: f64,
+    pub depth: f64,
+    pub deck: f64,
+    pub sail: f64,
+    pub aspect: f64,
+    pub mast: f64,
+    pub keel: f64,
+    pub span: f64,
+    pub rudder: f64,
+    pub arm: f64,
+    pub rudder_span: f64,
+    pub initial: f64,
+    pub reserve: f64,
+    pub load: f64,
+    pub hold: f64,
+    pub rho: f64,
+    pub air: f64,
+    pub gravity: f64,
+    pub slope: f64,
+    pub peak: f64,
+    pub cd: f64,
+    pub efficiency: f64,
+    pub broadside: f64,
+    pub foil_limit: f64,
+    pub tilt: f64,
+    pub vertical: f64,
+    pub plant_step: f64,
+    pub parity: f64,
+    pub inertia_radii: V,
+    pub damping: V,
+    pub added: V,
+    pub drag: V,
+    pub heave_damping: f64,
+    pub waterplane: f64,
+    pub keel_x: f64,
+    pub sail_rate: f64,
+    pub rudder_rate: f64,
+    pub range_m: f64,
+    pub latency_ms: u64,
+    pub false_alarm: f64,
+    pub visibility: f64,
+    pub near_m: f64,
+    pub sample_period_s: u64,
+    pub sample_width_m: f64,
+    pub cell_m: f64,
+    pub control_ms: u64,
+    pub mass: f64,
+    pub cg: V,
+    #[serde(skip)]
+    pub layout: Option<Rig>,
+    #[serde(skip)]
+    pub section: Option<super::section::Section>,
+}
+impl Config {
+    pub fn valid(&self) -> bool {
+        self.identity == "NR-01"
+            && self.team
+            && self.control_ms == 100
+            && self.sample_period_s > 0
+            && self.initial > self.reserve
+            && self.inertia_radii.min_element() > 0.
+            && self.drag.min_element() >= 0.
+            && self.damping.min_element() >= 0.
+            && self.added.min_element() >= 0.
+            && [
+                self.mass,
+                self.length,
+                self.beam,
+                self.depth,
+                self.deck,
+                self.sail,
+                self.keel,
+                self.span,
+                self.rudder,
+                self.arm,
+                self.aspect,
+                self.rudder_span,
+                self.air,
+                self.rho,
+                self.gravity,
+                self.load,
+                self.hold,
+                self.reserve,
+                self.cell_m,
+                self.sail_rate,
+                self.rudder_rate,
+                self.efficiency,
+                self.peak,
+                self.slope,
+                self.foil_limit,
+                self.broadside,
+                self.waterplane,
+                self.vertical,
+                self.tilt,
+                self.near_m,
+                self.plant_step,
+                self.heave_damping,
+                self.cd,
+                self.parity,
+                self.sample_width_m,
+            ]
+            .iter()
+            .all(|v| *v > 0.)
+            && self.draft() < self.depth
+    }
+    pub fn draft(&self) -> f64 {
+        self.mass / (self.rho * self.length * self.beam * self.waterplane)
+    }
+    pub fn rig(&self) -> V {
+        V::new(
+            self.mast,
+            0.,
+            self.deck + 0.5 * (self.sail * self.aspect).sqrt(),
+        ) - self.cg
+    }
+}
+
+#[derive(Clone, Copy, Default, Serialize, Debug)]
+pub struct Load {
+    pub force: V,
+    pub moment: V,
+}
+impl Load {
+    fn add(&mut self, point: V, f: V) {
+        self.force += f;
+        self.moment += point.cross(f);
+    }
+}
+#[derive(Default, Serialize, Debug)]
+pub struct Forces {
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub section: Option<super::section::Sample>,
+    pub sail: Load,
+    pub keel: Load,
+    pub rudder: Load,
+    pub hull: Load,
+    pub flotation: Load,
+    pub gravity: Load,
+    pub total: Load,
+    pub immersed_deck: bool,
+}
+#[derive(Clone, Copy)]
+pub struct State {
+    pub p: V,
+    pub q: Q,
+    pub v: V,
+    pub w: V,
+    pub sail: f64,
+    pub rudder: f64,
+    pub wh: f64,
+    pub az: f64,
+}
+struct Rate {
+    dp: V,
+    dv: V,
+    dw: V,
+    ds: f64,
+    dr: f64,
+    power: f64,
+    motion: Motion,
+    az: f64,
+}
+
+pub struct Plant<'a> {
+    pub c: &'a Config,
+    pub world: &'a World,
+    pub lift_scale: f64,
+    pub drag_scale: f64,
+}
+fn foil(flow: V, chord: f64, area: f64, aspect: f64, air: bool, c: &Config) -> V {
+    let u = flow.with_z(0.);
+    let speed = u.length();
+    if speed < 1e-8 {
+        return V::ZERO;
+    }
+    let alpha = (-u.y).atan2(-u.x) - chord;
+    let (rho, slope, limit, cd0) = if air {
+        (c.air, c.slope, c.peak, c.cd)
+    } else {
+        (c.rho, 4.4, c.foil_limit, 0.012)
+    };
+    let cl = (0.5 * slope * (2. * alpha).sin()).clamp(-limit, limit);
+    let cd = cd0 + cl * cl / (PI * c.efficiency * aspect) + c.broadside * alpha.sin().powi(4);
+    0.5 * rho * area * speed * (cd * u + cl * V::Z.cross(u))
+}
+
+impl State {
+    /// Physical angle of the directed chord, including the fixed mount.
+    pub fn chord_angle(&self, c: &Config) -> f64 {
+        self.sail + c.section.as_ref().map_or(0., |s| s.neutral())
+    }
+    pub fn angles(&self) -> (f64, f64, f64) {
+        self.q.to_euler(EulerRot::ZYX)
+    }
+    pub fn ground(&self, w: &World) -> V {
+        self.q * self.v + w.scenario.current
+    }
+    pub fn point(&self, r: V) -> V {
+        self.p + self.q * r
+    }
+    pub fn apparent(&self, r: V, world: &World, t: f64) -> V {
+        self.q.conjugate() * (world.wind(self.point(r), t) - self.ground(world)) - self.w.cross(r)
+    }
+    fn integrate(&self, rate: &Rate, omega: V, dt: f64) -> Self {
+        Self {
+            p: self.p + dt * rate.dp,
+            q: (self.q * Q::from_scaled_axis(dt * omega)).normalize(),
+            v: self.v + dt * rate.dv,
+            w: self.w + dt * rate.dw,
+            sail: self.sail + dt * rate.ds,
+            rudder: self.rudder + dt * rate.dr,
+            wh: (self.wh - dt * rate.power / 3600.).max(0.),
+            az: rate.az,
+        }
+    }
+}
+impl Plant<'_> {
+    pub fn initial(&self) -> State {
+        let s = &self.world.scenario;
+        State {
+            q: Q::from_rotation_z(s.heading),
+            p: V::Z * self.c.cg.z,
+            v: V::X * s.launch_speed,
+            w: V::ZERO,
+            // Preserve the supplied undirected launch line. Map it to the
+            // reachable half-turn. A zero launch selects the nearer neutral.
+            sail: if self.c.section.as_ref().is_some_and(|p| p.neutral() != 0.) {
+                if s.launch_trim == 0. {
+                    0.
+                } else {
+                    (s.launch_trim - s.launch_trim.signum() * PI / 2.).clamp(-1.57, 1.57)
+                }
+            } else {
+                s.launch_trim
+            },
+            rudder: 0.,
+            az: 0.,
+            wh: if s.fault == FaultCase::Reserve {
+                self.c.reserve + 0.035
+            } else {
+                self.c.initial
+            },
+        }
+    }
+    pub fn loads(&self, b: &State, t: f64) -> Forces {
+        let c = self.c;
+        let world = self.world;
+        let up = b.q.conjugate() * V::Z;
+        let mut f = Forces::default();
+        f.gravity.force = -up * c.mass * c.gravity;
+        // Six wall-sided columns. The displacement centroid is trimmed under the
+        // native CG. Local clipped water height changes force AND its moment arm.
+        let draft = c.draft();
+        let area = c.length * c.beam * c.waterplane / 6.;
+        for i in [-1., 0., 1.] {
+            for j in [-1., 1.] {
+                let r = V::new(i * c.length / 3., j * c.beam * 0.29, -c.cg.z);
+                let p = b.point(r);
+                let eta = world.elevation(p, t);
+                let h = eta - p.z;
+                f.immersed_deck |= h >= c.deck;
+                let wet = (draft + h).clamp(0., draft + c.deck);
+                f.flotation.add(
+                    r + V::Z * (0.5 * wet - draft),
+                    up * (c.rho * c.gravity * area * wet),
+                );
+            }
+        }
+        let sample = world.sample(b.p, t);
+        let water = b.q.conjugate() * sample.orbital - b.v;
+        f.hull.force =
+            self.drag_scale * c.drag * water * water.abs() + V::Z * c.heave_damping * water.z;
+        f.hull.moment = -c.damping * b.w;
+        let r = c.rig();
+        let wind = b.apparent(r, world, t);
+        let trim = b.chord_angle(c);
+        let mut force = self.lift_scale * foil(wind, trim, c.sail, c.aspect, true, c);
+        let mut torque = 0.;
+        if let Some(rig) = &c.layout {
+            let chord = (c.sail / c.aspect).sqrt();
+            torque = mast_moment(wind, force, trim, chord, rig);
+            if let Some(section) = &c.section {
+                let sample = section.sample(wind, trim, b.angles().2, chord);
+                let (air, moment) = sample.load(wind, trim, chord, rig.pivot, c.air * c.sail);
+                force = force.lerp(self.lift_scale * air, sample.weight);
+                torque += sample.weight * (self.lift_scale * moment - torque);
+                if let Some(h) = section.installation {
+                    torque += chord * h.shaft_y * (trim.cos() * force.x + trim.sin() * force.y);
+                }
+                f.section = Some(sample);
+            }
+        }
+        f.sail.add(r, force);
+        f.sail.moment.z += torque;
+        for (surface, x, span, area, chord) in [
+            (&mut f.keel, c.keel_x, c.span, c.keel, 0.),
+            (&mut f.rudder, -c.arm, c.rudder_span, c.rudder, -b.rudder),
+        ] {
+            let r = V::new(x, 0., -c.depth - 0.5 * span) - c.cg;
+            let p = b.point(r);
+            let wave = world.sample(p, t);
+            let immersion = ((wave.height - p.z) / span + 0.5).clamp(0., 1.);
+            let flow = b.q.conjugate() * wave.orbital - b.v - b.w.cross(r);
+            surface.add(
+                r,
+                foil(flow, chord, area * immersion, span * span / area, false, c),
+            );
+        }
+        for load in [f.gravity, f.flotation, f.hull, f.sail, f.keel, f.rudder] {
+            f.total.force += load.force;
+            f.total.moment += load.moment;
+        }
+        f
+    }
+    /// Proper acceleration in FLU at the sensor. Reevaluate loads at the
+    /// exact capture boundary. The currently achieved controls set forces,
+    /// while actuator commands affect only their later rates of change.
+    pub fn specific_force(&self, b: &State, t: f64, lever: V) -> V {
+        let rate = self.rate(b, t, None);
+        let cg = rate.dv + b.w.cross(b.v) + b.q.conjugate() * (V::Z * self.c.gravity);
+        cg + rate.dw.cross(lever) + b.w.cross(b.w.cross(lever))
+    }
+
+    fn rate(&self, b: &State, t: f64, cmd: Option<Output>) -> Rate {
+        let c = self.c;
+        let loads = self.loads(b, t);
+        let f = loads.total;
+        let m = c.mass * (V::ONE + c.added);
+        let inertia = c.mass * c.inertia_radii * c.inertia_radii;
+        let momentum = m * b.v;
+        let dv = (f.force - b.w.cross(momentum)) / m;
+        let dw = (f.moment - b.w.cross(inertia * b.w) - b.v.cross(momentum)) / inertia;
+        let jam = self.world.scenario.fault;
+        let stuck =
+            matches!(jam, FaultCase::Stuck | FaultCase::Combined) && t >= self.world.scenario.onset;
+        // Disabled drives hold achieved angle. No fictitious successful depowering.
+        let (s, r) = cmd.map_or((b.sail, b.rudder), |o| (o.sail as f64, o.rudder as f64));
+        // Conservative non-backdriving drive study. Hold if available torque
+        // cannot overcome the opposing signed load, even without a jam.
+        let blocked = c
+            .section
+            .as_ref()
+            .and_then(|p| p.installation)
+            .is_some_and(|h| {
+                let torque = (loads.sail.moment - c.rig().cross(loads.sail.force)).z;
+                h.friction - (s - b.sail).signum() * torque >= h.rating
+            });
+        let ds = if stuck || blocked {
+            0.
+        } else {
+            ((s - b.sail) / 0.18).clamp(-c.sail_rate, c.sail_rate)
+        };
+        let dr = ((r - b.rudder) / 0.12).clamp(-c.rudder_rate, c.rudder_rate);
+        let motion = Motion {
+            ds,
+            dr,
+            shaft: (loads.sail.moment - c.rig().cross(loads.sail.force)).z,
+            rudder_normal: loads
+                .rudder
+                .force
+                .dot(V::new(b.rudder.sin(), b.rudder.cos(), 0.)),
+            stalled: (stuck || blocked) && (s - b.sail).abs() > 0.01,
+        };
+        Rate {
+            dp: b.ground(self.world),
+            dv,
+            dw,
+            az: (b.q * (dv + b.w.cross(b.v))).z,
+            ds,
+            dr,
+            motion,
+            power: if cmd.is_some() { c.load } else { c.hold },
+        }
+    }
+    pub fn advance(&self, b: State, t: f64, dt: f64, cmd: Option<Output>) -> (State, Motion) {
+        let half = b.integrate(&self.rate(&b, t, cmd), b.w, dt * 0.5);
+        let mid = self.rate(&half, t + dt * 0.5, cmd);
+        (b.integrate(&mid, half.w, dt), mid.motion)
+    }
+
+    /// Shaft load is the external aerodynamic moment, positive in
+    /// increasing encoder radians. Do not turn torque saturation in the
+    /// reference motor into an imposed jam in a replay.
+    pub fn demand(&self, angle: f64, t: f64, cmd: Option<Output>, load: f64) -> [f64; 4] {
+        let s = &self.world.scenario;
+        let jam = matches!(s.fault, FaultCase::Stuck | FaultCase::Combined) && t >= s.onset;
+        [
+            cmd.map_or(angle, |u| u.sail as f64),
+            load,
+            u8::from(cmd.is_some()) as f64,
+            u8::from(jam) as f64,
+        ]
+    }
+
+    /// Predict the shaft angle at the aerodynamic midpoint on a private
+    /// drive copy. Only the corrected full step advances energy, timers,
+    /// thermal state and actuator motion on the realized trajectory.
+    pub fn advance_worm(
+        &self,
+        b: State,
+        t: f64,
+        dt: f64,
+        cmd: Option<Output>,
+        drive: &mut super::worm::Drive,
+    ) -> (State, Motion, super::worm::Interval) {
+        let initial = self.rate(&b, t, cmd);
+        let mut half = b.integrate(&initial, b.w, dt * 0.5);
+        let mut predictor = *drive;
+        predictor.advance(self.demand(b.sail, t, cmd, initial.motion.shaft), dt * 0.5);
+        half.sail = predictor.angle;
+        let mut mid = self.rate(&half, t + dt * 0.5, cmd);
+        let draw = drive.advance(self.demand(b.sail, t + dt * 0.5, cmd, mid.motion.shaft), dt);
+        mid.ds = (drive.angle - b.sail) / dt;
+        mid.motion.ds = mid.ds;
+        mid.motion.stalled = draw.stall;
+        let mut next = b.integrate(&mid, half.w, dt);
+        next.sail = drive.angle;
+        (next, mid.motion, draw)
+    }
+}
+
+#[test]
+fn plate_moment_symmetry_and_axis_transfer() {
+    let rig = Rig {
+        mast: 0.,
+        arm: 0.5,
+        pivot: 0.5,
+        keel_x: 0.,
+        cg_x: 0.,
+        pressure_scale: 1.,
+        torque_nm: 1.5,
+        high_rudder_rad: 0.45,
+    };
+    let alpha = 0.18;
+    assert!((pressure_fraction(alpha) - pressure_fraction(-alpha)).abs() < 1e-12);
+    assert!((pressure_fraction(alpha) + pressure_fraction(alpha + PI)).abs() < 1e-12);
+    assert!(pressure_fraction(PI / 2.).abs() < 1e-12);
+    let f = V::new(2., -4., 0.);
+    let wind = V::new(-5., -1., 0.);
+    let moment = mast_moment(wind, f, 0., 0.4, &rig);
+    assert!(moment < 0.);
+    assert!((moment + mast_moment(wind.with_y(1.), f.with_y(4.), 0., 0.4, &rig)).abs() < 1e-12);
+    // Translating the pivot by +10% chord with a stationary wing must
+    // preserve total moment about the original origin.
+    let moved = Rig { pivot: 0.6, ..rig };
+    assert!((0.04 * f.y + mast_moment(wind, f, 0., 0.4, &moved) - moment).abs() < 1e-12);
+}

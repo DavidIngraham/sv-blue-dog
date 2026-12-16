@@ -3,8 +3,10 @@ package BlueDogConfigurationAvoidanceBudget {
     private import SI::*;
     private alias support for BlueDogConfigurationPerceptionArchitecture::loadStudy;
     doc /* IC-01 power-sizing hypothesis adopted 29 November 2026. One primary
-     * computer hosts image acquisition/ISP, detection, tracking, selective
-     * classification, AIS fusion, collision assessment and avoidance/guidance.
+     * perception companion hosts acquisition/ISP, detection, tracking, selective
+     * classification. The AIS rail includes N1 input plus incremental vessel
+     * STM32 serial processing and fusion. Baseline MCU collision assessment, guidance and
+     * vessel control are allocated within shared housekeeping; fit is unproven.
      * Feasible execution is ASSUMED for this sizing study, not demonstrated.
      * Independent recovery remains separate. C6490/custom-carrier hardware is selected; execution is not demonstrated. */
     part def PrimaryBudget {
@@ -73,7 +75,7 @@ package BlueDogConfigurationAvoidanceBudget {
                 and BlueDogConfigurationIC01::integration.additionalBusW == primaryBusW }
         }
     }
-    dependency controllerBudget from singleNode to BlueDogArchitecturePhysical::IC01Candidate::primaryController;
+    dependency controllerBudget from singleNode to BlueDogArchitecturePhysical::IC01Candidate::primaryPerception;
     dependency observationBudget from singleNode to BlueDogArchitecturePhysical::IC01Candidate::primaryObservation;
     dependency riskDeadline from singleNode to BlueDogRequirementsSafety::collisionAssessmentCadence;
     dependency commandDeadline from singleNode to BlueDogRequirementsSafety::avoidanceCommandDeadline;

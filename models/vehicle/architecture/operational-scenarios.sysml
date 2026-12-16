@@ -299,8 +299,7 @@ package BlueDogMethod {
             in navigationUsable : ScalarValues::Boolean [1];
             in permission : BlueDogArchitectureLogical::OperationPermission [1];
             out command : SailingCommand;
-            doc /* Invalid navigation cannot authorize a sailing command; the
-             * separate supervisor permission interface inhibits actuation. */
+            doc /* Invalid navigation cannot authorize sailing; separate supervisor permission inhibits actuation. Refined by BlueDogPlanningBehavior: update an ordered reach plan, assess tactical initiation and execute feedback control with achieved feedback. These asynchronous responsibilities do not imply a full optimizer solve on every navigation update. Descriptive actions are not running firmware.*/
         }
         #logicalScenario action def NavigationUpdate {
             in permission : BlueDogArchitectureLogical::OperationPermission [1];
@@ -368,7 +367,10 @@ package BlueDogMethod {
         action def LaunchAndInitialize { in permission : DeploymentPermission; }
         #logicalScenario action def PrepareAndLaunch {
             doc /* The operator supplies inspected configuration and accepted site,
-             * forecast, safety and energy assessments. Admission precedes physical
+             * forecast, safety and energy assessments, identified hardware/software,
+             * crew coverage, demonstrated recovery timing, security and applicable
+             * authority coordination. Material changes require impact review.
+             * Admission precedes physical
              * launch and initialization of a new attempt. Transport and launch are
              * operator actions; onboard autonomy starts at the declared mission boundary. */
             action inspect : InspectLaunchReadiness;

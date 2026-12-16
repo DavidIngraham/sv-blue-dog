@@ -1,0 +1,67 @@
+[
+  {
+    "archive": "evidence\\runs\\2026-12-12-wave-monitoring-map",
+    "artifactsVerified": 845,
+    "sourcesChecked": 320,
+    "presentationOnlyDifferences": [
+      {
+        "path": "tools/boat_analysis/mission/wave_monitoring_study.py",
+        "recorded": "3e1f9433070439a119777735a2309c5fed4f67b36f6bc1a3a9e92cd41785e0b9",
+        "current": "c0234173e9842da182ec590f7cbc0bbfa3d0bfde1ffb6fc4dc11fbac8310acd7",
+        "difference": "Module docstring only; Python AST otherwise identical"
+      }
+    ]
+  },
+  {
+    "archive": "evidence\\runs\\2026-12-12-wave-monitoring-refinement",
+    "artifactsVerified": 99,
+    "sourcesChecked": 320,
+    "presentationOnlyDifferences": [
+      {
+        "path": "tools/boat_analysis/mission/wave_monitoring_study.py",
+        "recorded": "3e1f9433070439a119777735a2309c5fed4f67b36f6bc1a3a9e92cd41785e0b9",
+        "current": "c0234173e9842da182ec590f7cbc0bbfa3d0bfde1ffb6fc4dc11fbac8310acd7",
+        "difference": "Module docstring only; Python AST otherwise identical"
+      }
+    ]
+  },
+  {
+    "archive": "evidence\\runs\\2026-12-12-wave-monitoring-sensitivity",
+    "artifactsVerified": 867,
+    "sourcesChecked": 320,
+    "presentationOnlyDifferences": [
+      {
+        "path": "tools/boat_analysis/mission/wave_monitoring_study.py",
+        "recorded": "3e1f9433070439a119777735a2309c5fed4f67b36f6bc1a3a9e92cd41785e0b9",
+        "current": "c0234173e9842da182ec590f7cbc0bbfa3d0bfde1ffb6fc4dc11fbac8310acd7",
+        "difference": "Module docstring only; Python AST otherwise identical"
+      }
+    ]
+  },
+  {
+    "archive": "evidence\\runs\\2026-12-12-wave-monitoring-cycles",
+    "artifactsVerified": 19,
+    "sourcesChecked": 320,
+    "presentationOnlyDifferences": [
+      {
+        "path": "tools/boat_analysis/mission/wave_monitoring_study.py",
+        "recorded": "3e1f9433070439a119777735a2309c5fed4f67b36f6bc1a3a9e92cd41785e0b9",
+        "current": "c0234173e9842da182ec590f7cbc0bbfa3d0bfde1ffb6fc4dc11fbac8310acd7",
+        "difference": "Module docstring only; Python AST otherwise identical"
+      }
+    ]
+  },
+  {
+    "archive": "evidence\\runs\\2026-12-12-wave-monitoring-cycle-refinement",
+    "artifactsVerified": 11,
+    "sourcesChecked": 320,
+    "presentationOnlyDifferences": [
+      {
+        "path": "tools/boat_analysis/mission/wave_monitoring_study.py",
+        "recorded": "3e1f9433070439a119777735a2309c5fed4f67b36f6bc1a3a9e92cd41785e0b9",
+        "current": "c0234173e9842da182ec590f7cbc0bbfa3d0bfde1ffb6fc4dc11fbac8310acd7",
+        "difference": "Module docstring only; Python AST otherwise identical"
+      }
+    ]
+  }
+]

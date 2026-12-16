@@ -1,16 +1,5 @@
 package BlueDogMission {
     private import BlueDogRequirementsEnvironment::*;
-        action def HawaiiMission {
-            doc /* Plan the voyage, launch, sail toward Hawaii, approach the destination and recover the boat and its records. Energy management, health monitoring and communications support the passage. The route, arrival criteria, endurance and recovery plan still need to be defined.*/
-            action prepareAndLaunch;
-            action sailOceanPassage;
-            action approachDestination;
-            action recoverBoatAndData;
-            action manageEnergy;
-            action monitorHealthAndRecover;
-            action communicateWithOperator;
-            action recordMissionData;
-        }
         action def TransGorgeMission {
             doc /* Prepare and launch at Bingen, sail to the buoy 16 rounding near Stevenson, return through the Bingen finish gate, and retrieve the boat and its records. Throughout the circuit, manage energy, monitor hazards and health, communicate with shore and record progress. Qualification requires onboard control without operator intervention. The course, operating conditions and recovery sites require review before launch; completion has no time limit.*/
             action prepareAndLaunch;
@@ -23,13 +12,17 @@ package BlueDogMission {
             action communicateWithOperator;
             action recordMissionData;
         }
-        action def SwellMonitoringMission {
-            doc /* A possible later mission would send the boat to an observation area, collect wind and wave measurements, and return for retrieval. The area, measurement products and accuracy remain to be chosen.*/
+        action def EnvironmentalSamplingMission {
+            doc /* Candidate future scenario: plan an ecological sampling campaign, reach the selected Columbia River observation area, collect in-situ measurements or samples, preserve their context and quality, and return for retrieval. Harmful algal blooms are the priority learning topic. This descriptive scenario has no selected payload, allocated scientific performance, executable sampling behavior or accepted evidence.*/
             action reachObservationArea;
             action maintainObservationArea;
             action measureAndRecordConditions;
             action returnForRecovery;
+            action planSamplingCampaign;
+            action preserveSamplesAndRecords;
         }
+
+    dependency samplingPurpose from EnvironmentalSamplingMission to BlueDogGoals::environmentalSampling;
 
     package Course {
         private import ScalarValues::*;
@@ -132,7 +125,7 @@ package BlueDogMission {
 
     package Scope {
         private import ScalarValues::*;
-        enum def MissionKind { gorge; futureOcean; futureEndurance; }
+        enum def MissionKind { doc /* Applicability classification. futureOcean is a retained identifier for inactive ocean-study requirements; it does not authorize a future ocean mission. futureEndurance identifies separately scoped repeated-operation studies.*/ gorge; futureOcean; futureEndurance; }
         metadata def Applicability {
             attribute mission : MissionKind;
         }
@@ -145,16 +138,19 @@ package BlueDogMission {
             attribute requiresIndefiniteOperation : Boolean = false;
             attribute requiresRepeatableEnergyBalance : Boolean = false;
             attribute hasCompletionDeadline : Boolean = false;
-            metadata rationale : ModelingMetadata::Rationale { text = "Owner decision: focus on the finite Gorge challenge. Retain finite battery accounting and reserve protection; no fixed-duration campaign constrains acceptance; no Hawaii route, saltwater profile or indefinite operation constraint is inherited. Passage time, speed-dependent failure exposure and weather-window completion should be compared together. Safety dispositions remain independent launch gates."; }
+            metadata rationale : ModelingMetadata::Rationale { text = "Owner decision: focus on the finite Gorge challenge. Retain finite battery accounting and reserve protection; no fixed-duration campaign constrains acceptance; no ocean route, saltwater profile or indefinite operation constraint is inherited. Passage time, speed-dependent failure exposure and weather-window completion should be compared together. Safety dispositions remain independent launch gates."; }
             metadata issue : ModelingMetadata::Issue { text = "Archived studies retain their original daily-balance screens. Active Gorge sizing uses instantaneous peak-power checks; chronological mission execution must establish finite energy feasibility. Speed/load-dependent failure evidence and a valid planing model remain necessary for comparing hull regimes."; }
         }
         part future {
-            attribute designObjective : String = "Define a separate Hawaii mission and persistent-operation capability";
+            attribute designObjective : String = "Develop affordable in-situ environmental sampling for Columbia River ecology, especially harmful algal blooms";
             attribute acceptanceAllocated : Boolean = false;
-            metadata rationale : ModelingMetadata::Rationale { text = "Hawaii remains a future mission with independently allocated route, weather, endurance, communications, maintenance and recovery constraints. Existing ocean limits and repeating-energy cases are candidate future studies; they do not constrain Gorge acceptance."; }
+            metadata rationale : ModelingMetadata::Rationale { text = "Owner direction, 10 December 2026: the long-term mission is Columbia River environmental sampling for measurements that cannot be conducted remotely. Sampling requirements, configuration, cost targets and scientific acceptance are not yet allocated. Ocean studies are inactive; repeated operation is considered only when justified by a sampling campaign."; }
         }
         dependency currentMission from current to GorgeChallenge::transGorgeChallenge;
-        dependency futureMission from future to BlueDogGoals::hawaiiVoyage;
+        dependency futureMission from future to BlueDogGoals::environmentalSampling;
+        part retiredOcean {
+            doc /* Inactive ocean-study context retained to interpret existing numerical examples and architecture hypotheses. No ocean voyage is a Blue Dog goal. These studies impose no requirements on the Gorge challenge or future Columbia River sampling.*/
+        }
     }
 
     package UseCases {
@@ -189,14 +185,6 @@ package BlueDogMission {
             subject context : MissionContext;
             actor operator : Operator;
             objective 'E-004 Low-energy recovery' :> lowEnergyRecovery;
-        }
-        #systemUseCase use case sailOcean {
-            metadata applicability : BlueDogMission::Scope::Applicability { mission = BlueDogMission::Scope::MissionKind::futureOcean; }
-            doc /* Future mission: sail to Hawaii under independently allocated constraints. */
-            subject context : MissionContext;
-            actor operator : Operator;
-            actor traffic : OtherVessel;
-            objective 'H-001 Hawaii voyage' :> BlueDogGoals::hawaiiVoyage;
         }
         #systemUseCase use case monitor {
             doc /* Monitor live and reconnect. */

@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1152 724" role="img" aria-labelledby="title desc">
+<title id="title">Energy and coverage on 16 weather draws</title>
+<desc id="desc">Wing bus demand across all attempts and the upwind subset, with strip coverage, lost reference locations and shaft capability.</desc>
+<rect width="1152" height="724" fill="#f4f8fa"/>
+
+<g font-family="Segoe UI, Arial, sans-serif" fill="#173444">
+<text x="34" y="47" font-size="32" font-weight="650" text-anchor="start">Cost of a sampling strip</text>
+<text x="34" y="82" font-size="19" font-weight="400" text-anchor="start">NR-01-W105 at 16 weather draws. A covered strip finishes with eligible samples in every cell.</text>
+<text x="34" y="131" font-size="16" font-weight="650" text-anchor="start">Assembly</text>
+<text x="237" y="131" font-size="16" font-weight="650" text-anchor="start">Mean wing bus W</text>
+<text x="694" y="131" font-size="16" font-weight="650" text-anchor="end">Covered</text>
+<text x="806" y="131" font-size="16" font-weight="650" text-anchor="end">Cells lost</text>
+<text x="948" y="131" font-size="16" font-weight="650" text-anchor="end">Trips</text>
+<text x="1105" y="131" font-size="16" font-weight="650" text-anchor="end">Wh / strip</text>
+<text x="34" y="187" font-size="19" font-weight="650" text-anchor="start">Reference drive</text>
+<rect x="237" y="159" width="259.53" height="19" fill="#11685e"/>
+<text x="579" y="175" font-size="18" font-weight="400" text-anchor="end">0.262</text>
+<text x="694" y="175" font-size="18" font-weight="400" text-anchor="end">350/384</text>
+<text x="806" y="175" font-size="18" font-weight="400" text-anchor="end">0</text>
+<text x="948" y="175" font-size="18" font-weight="400" text-anchor="end">—</text>
+<text x="1105" y="175" font-size="18" font-weight="400" text-anchor="end">1.070</text>
+<rect x="237" y="188" width="267.00" height="19" fill="#3868a1"/>
+<text x="579" y="204" font-size="18" font-weight="400" text-anchor="end">0.269</text>
+<text x="694" y="204" font-size="18" font-weight="400" text-anchor="end">128/128</text>
+<text x="806" y="204" font-size="18" font-weight="400" text-anchor="end">0</text>
+<text x="948" y="204" font-size="18" font-weight="400" text-anchor="end">—</text>
+<text x="1105" y="204" font-size="18" font-weight="400" text-anchor="end">1.919</text>
+<text x="34" y="269" font-size="19" font-weight="650" text-anchor="start">Initial worm</text>
+<rect x="237" y="241" width="156.27" height="19" fill="#11685e"/>
+<text x="579" y="257" font-size="18" font-weight="400" text-anchor="end">0.158</text>
+<text x="694" y="257" font-size="18" font-weight="400" text-anchor="end">324/384</text>
+<text x="806" y="257" font-size="18" font-weight="400" text-anchor="end">81</text>
+<text x="948" y="257" font-size="18" font-weight="400" text-anchor="end">27</text>
+<text x="1105" y="257" font-size="18" font-weight="400" text-anchor="end">1.085</text>
+<rect x="237" y="270" width="166.69" height="19" fill="#3868a1"/>
+<text x="579" y="286" font-size="18" font-weight="400" text-anchor="end">0.168</text>
+<text x="694" y="286" font-size="18" font-weight="400" text-anchor="end">103/128</text>
+<text x="806" y="286" font-size="18" font-weight="400" text-anchor="end">75</text>
+<text x="948" y="286" font-size="18" font-weight="400" text-anchor="end">26</text>
+<text x="1105" y="286" font-size="18" font-weight="400" text-anchor="end">2.166</text>
+<text x="34" y="351" font-size="19" font-weight="650" text-anchor="start">First freeze</text>
+<rect x="237" y="323" width="181.52" height="19" fill="#11685e"/>
+<text x="579" y="339" font-size="18" font-weight="400" text-anchor="end">0.183</text>
+<text x="694" y="339" font-size="18" font-weight="400" text-anchor="end">348/384</text>
+<text x="806" y="339" font-size="18" font-weight="400" text-anchor="end">2</text>
+<text x="948" y="339" font-size="18" font-weight="400" text-anchor="end">0</text>
+<text x="1105" y="339" font-size="18" font-weight="400" text-anchor="end">1.075</text>
+<rect x="237" y="352" width="194.35" height="19" fill="#3868a1"/>
+<text x="579" y="368" font-size="18" font-weight="400" text-anchor="end">0.196</text>
+<text x="694" y="368" font-size="18" font-weight="400" text-anchor="end">128/128</text>
+<text x="806" y="368" font-size="18" font-weight="400" text-anchor="end">0</text>
+<text x="948" y="368" font-size="18" font-weight="400" text-anchor="end">0</text>
+<text x="1105" y="368" font-size="18" font-weight="400" text-anchor="end">1.918</text>
+<text x="34" y="433" font-size="19" font-weight="650" text-anchor="start">Low demand</text>
+<rect x="237" y="405" width="154.71" height="19" fill="#11685e"/>
+<text x="579" y="421" font-size="18" font-weight="400" text-anchor="end">0.156</text>
+<text x="694" y="421" font-size="18" font-weight="400" text-anchor="end">349/384</text>
+<text x="806" y="421" font-size="18" font-weight="400" text-anchor="end">2</text>
+<text x="948" y="421" font-size="18" font-weight="400" text-anchor="end">0</text>
+<text x="1105" y="421" font-size="18" font-weight="400" text-anchor="end">1.073</text>
+<rect x="237" y="434" width="165.19" height="19" fill="#3868a1"/>
+<text x="579" y="450" font-size="18" font-weight="400" text-anchor="end">0.167</text>
+<text x="694" y="450" font-size="18" font-weight="400" text-anchor="end">128/128</text>
+<text x="806" y="450" font-size="18" font-weight="400" text-anchor="end">0</text>
+<text x="948" y="450" font-size="18" font-weight="400" text-anchor="end">0</text>
+<text x="1105" y="450" font-size="18" font-weight="400" text-anchor="end">1.920</text>
+<path d="M385.69 144 V548" stroke="#b6470b" stroke-width="3" stroke-dasharray="5 4"/>
+<rect x="34" y="573" width="18" height="18" fill="#11685e"/>
+<text x="61" y="589" font-size="18" font-weight="400" text-anchor="start">All ordinary attempts</text>
+<rect x="284" y="573" width="18" height="18" fill="#3868a1"/>
+<text x="311" y="589" font-size="18" font-weight="400" text-anchor="start">Upwind subset</text>
+<text x="505" y="589" font-size="18" font-weight="400" text-anchor="start">Dashed line at 0.15 W</text>
+<text x="34" y="629" font-size="18" font-weight="400" text-anchor="start">Battery Wh includes failed attempts. Lost cells compare each voyage with its matching reference.</text>
+<text x="34" y="664" font-size="18" font-weight="400" text-anchor="start">Trips count voyages with local protective shutdown. The reference has no such local protection.</text>
+<text x="34" y="699" font-size="18" font-weight="650" text-anchor="start">The installed torque limit prevents a start at full rated external load, even with a faster motor.</text>
+</g></svg>

@@ -1,0 +1,42 @@
+{
+  "above_mm": 160,
+  "tip_clearance_mm": 4,
+  "pcb_edge_mm": 2,
+  "root_gap_mm": 6,
+  "wire_radius_mm": 0.5,
+  "bronze_S_m": 8700000,
+  "copper_S_m": 58000000,
+  "terminal_loss_ohm": 0.15,
+  "coil_loss_factor": 2,
+  "inductor_Q": 45,
+  "capacitor_Q": 500,
+  "variants": [
+    "strip",
+    "blade",
+    "paddle",
+    "snake",
+    "comb",
+    "wire",
+    "wide",
+    "tee"
+  ],
+  "steps_mm": [
+    12,
+    7
+  ],
+  "stacks_mm": [
+    26,
+    15,
+    10
+  ],
+  "direct_variants": [
+    "blade",
+    "strip",
+    "paddle",
+    "wire",
+    "wide",
+    "snake",
+    "comb",
+    "tee"
+  ]
+}

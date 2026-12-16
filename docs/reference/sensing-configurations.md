@@ -11,9 +11,80 @@ The [candidate model](../../models/configurations/perception-architecture.sysml)
 [native analyses](../../models/analyses/perception-architecture.sysml) own the
 inputs and calculations below. [Supplier sources](../../evidence/sensing/2026-11-29-architecture/sources.json)
 separate published specifications and dated prices from unmeasured study targets.
-The [selected shared installation](../../models/configurations/installation-shared.sysml) uses one Thundercomm C6490 SOM on a custom four-CSI carrier. Eight IMX708 Wide heads form opposite-orientation banks, four active at a time. The 5 W complete-host and 1.25 W per-active-camera estimates give **12.11 W** including AIS, interfaces and conversion, or **17.05 W** with retained services, lamps and wind. The [installation source register](../../evidence/sensing/2026-11-29-installation/sources.json) distinguishes supplier interfaces from project mass/power estimates.
+The [selected shared installation](../../models/configurations/installation-shared.sysml) uses one Thundercomm C6490 perception companion on a custom four-CSI carrier, alongside the MCU vessel controller. The MCU owns navigation, mission state, collision assessment and actuator authority. Eight IMX708 Wide heads form opposite-orientation banks, four active at a time. The 5 W complete-host and 1.25 W per-active-camera estimates give **11.61 W** including AIS, interfaces and conversion, or **16.55 W** with retained services, lamps and wind. The [installation source register](../../evidence/sensing/2026-11-29-installation/sources.json) distinguishes supplier interfaces from project mass/power estimates.
 
 The C6490 SOM exposes five MIPI interfaces; the two-port RUBIK development board below does not. Four-stream IMX708 Wide support, bank switching and end-to-end workload performance still need development and measurement. Custom carrier development and module pricing remain cost uncertainties. No Luxonis or Nvidia hardware is selected. [Candidate results](../results.md) show the mass and storage consequences. The multi-node layouts below remain comparisons, not evidence that multiple primary processors are necessary.
+
+## How little power can AIS use?
+
+I selected the [N1 mast receiver](../../cad/ais/node/README.md) for primary traffic watch. Its STM32WL33 samples both frequencies together and decodes reports at the antenna. Four wires carry power and serial data through the moving wing. The vessel controller checks report age and receiver health before associating reports with optical tracks from the C6490.
+
+I kept the [dual Si4362](../../cad/ais/README.md) as the performance benchmark. Its two independent receive paths let me measure how much N1 loses when one ship is much louder than another. Both designs must deliver overlapping reports without scanning.
+
+I retained **150 mW continuously** for N1 and the extra vessel processing together. The node alone has a 35 mW target and a provisional 50 mW allowance at its 5 V connector. That leaves 100 mW for host work at the node allowance. The [power budget](../energy.md#current-candidate-budget) takes no credit for unmeasured savings.
+
+### What the receiver owes the tracker
+
+The Automatic Identification System (AIS) supplies reports from equipped vessels. The [proposed allocations](../../models/vehicle/requirements/ais.sysml) cover the primary receiver through track association on the STM32. AIS-01 calls for continuous reception on 161.975 and 162.025 MHz together. A scanning receiver can miss one of two overlapping transmissions. Sleep current offers no saving during this watch.
+
+AIS-02 covers [Class A and B vessel position reports](https://www.navcen.uscg.gov/sites/default/files/pdf/AIS/ais_data_by_station.pdf) (1–3, 18 and 19). Keep identity, channel, field validity and local reception time. The [source time field](https://www.navcen.uscg.gov/ais-class-a-reports) can indicate an unavailable time. A new serial arrival can carry an old fix. AIS-03 prevents stale or damaged reports from renewing a track. AIS-04 makes a detected outage visible to the collision assessment, including across a restart.
+
+Blue Dog reassesses risk at least once a second under [S-102](../../models/vehicle/requirements/safety.sysml). A [Class A vessel underway](https://www.navcen.uscg.gov/ais-class-a-reports) can report every 2 to 10 seconds. I need to measure the wait for the first transmission separately from receiver delay. For each encounter class, subtract that wait, lost-report gaps and downstream processing from the time available to establish a track. If the remainder is negative, even an instantaneous decoder cannot provide that track in time. The [encounter study](../encounter-feasibility.md) leaves class-specific limits open. Cameras still have to cover silent craft and tow extent.
+
+### Receiver cost and continuous load
+
+The [study inputs](../../models/configurations/ais.sysml) and [power calculation](../../models/analyses/ais.sysml) compare a day of continuous watch. Prices are indicative US dollars for one prototype as reviewed on 13 December 2026. They exclude the common antenna and cable, tax and shipping. Chip rows omit board assembly and support circuits. Published currents have different test conditions.
+
+| Receive path | Price basis | Rail power | What remains to be paid for or measured |
+| --- | ---: | ---: | --- |
+| [Quark A024](https://www.quark-elec.com/product/a024-wireless-ais-receiver/) | $132.15 receiver | 600 mW maximum from the [manual](https://quark-elec.com/doc/QK-A026_manual.pdf#page=15) | Measure actual USB load and buffering. Reference for savings. |
+| [Wegmatt dAISy Mini](https://shop.wegmatt.com/collections/frontpage/products/daisy-mini-ais-receiver) | $85 module | 180 or 350 mW | Integrate 3.3 V serial data and 5 V power. Check availability and time stamping. |
+| [CML CMX7042L4](https://www.digikey.com/en/products/detail/cml-micro/CMX7042L4/9989951) dedicated baseband chip | $23.25 chip | 66 mW at 3.3 V using [20 mA typical](https://cmlmicro.com/products/baseband-processors/) | Supply two radio channel signals, filtering, clocks, control and the correct dual-receive firmware image. Confirm current in that mode. |
+| **Selected** [N1](../../cad/ais/node/README.md) | Awaiting complete parts quote | 35 mW target at 5 V | Measure continuous local decoding, serial delivery and incremental vessel load. |
+| **Benchmark** dual [Si4362-C2A-GM](https://www.digikey.com/en/products/detail/silicon-labs/SI4362-C2A-GM/6165741) radios | $13.34 pair | 90.4 mW at 3.3 V using 13.7 mA each | Split the antenna feed, filter, recover bits and decode frames on the vessel STM32. The [open dAISy project](https://github.com/astuder/daisy) demonstrates the principle on one radio. Dual reception needs a new test. |
+| [RTL-SDR Blog V4](https://www.rtl-sdr.com/wp-content/uploads/2024/12/RTLSDR_V4_Datasheet_V_1_0.pdf) USB software-defined radio (SDR) | [$29.95 at launch](https://www.rtl-sdr.com/rtl-sdr-blog-v4-dongle-initial-release/) | 1,250–1,350 mW typical at 5 V | Add USB and host processing. Useful for recording and replay. The dongle alone exceeds the A024 allowance. |
+
+The Mini's low-noise amplifier costs 170 mW. Wegmatt lists −113 dBm with it enabled and −103 dBm disabled, a tenfold difference in input power. The A024 manual quotes −105 dBm at 30% packet error, while Wegmatt quotes 20% for its amplified setting. I cannot rank range from those numbers. At the model's 90% conversion efficiency, replacing the 600 mW allowance with the Mini would free **6.7 Wh/day amplified or 11.2 Wh/day unamplified** before changes in host load. Actual savings depend on the A024's measured draw.
+
+### What does the two-radio benchmark cost?
+
+A dedicated application-specific integrated circuit (ASIC) moves decoding out of the host. The CMX7042 alone costs more than both Si4362 chips and still needs two radio paths. At the 150 mW allocation it leaves 84 mW for those paths and control. To beat the bare 180 mW Mini, its remaining radio and control electronics have **114 mW** and **$61.75** to work with. The two-radio design leaves **89.6 mW** and **$71.66**. These are break-even allowances under equal conversion and host load. Include circuit board, shielding, connectors, assembly and test in the cost comparison. For one boat even a single redesign may consume the savings. If the amplified Mini is necessary, both power allowances increase by 170 mW at equivalent reception.
+
+An embedded SDR could sample both channels together. Tune to 162 MHz and separate the two signals at −25 and +25 kHz in software. The in-phase and quadrature samples preserve both sides of the spectrum. Check image rejection with a strong vessel on one channel and a weak one on the other. A [CMX994A direct-conversion front end](https://cmlmicro.com/Content/Downloads/CMX994_994A_994E_994G_ds.pdf#page=54) illustrates the difficulty. Its 42 mA low-power receive point with phase correction off consumes about 139 mW at 3.3 V. At the selected allocation that leaves about 11 mW for omitted bias, clock generation, conversion to digital samples and processing. Confirm usable filter bandwidth and image rejection in that mode before laying out a board. Chip pricing and processing load remain open. N1 integrates this processing on a different chip.
+
+### Would an amplifier compensate for a short antenna?
+
+The dual benchmark can accommodate a bypassable low-noise amplifier between the filter and splitter. N1 has neither a splitter nor an external amplifier. The [receiver simulation](../../reviews/ais_rf/README.md) uses the [KiCad circuit](../../cad/ais/README.md) and measured splitter data. Both passive paths lose about 4.6 dB. A 15 dB amplifier improves the modeled weak-signal threshold by 7 dB in quiet conditions. With input noise 10 dB above thermal, the improvement falls to 2.6 dB.
+
+The antenna can matter more. At 162 MHz a half wavelength is about 0.93 m, close to the 0.97 m span of the IC-01 wing model. A mast antenna with 50% radiation efficiency and modest mismatch would beat an amplified 1% compact antenna by about 11 dB, even with the mast receiver unamplified. Both efficiencies are examples. The available straight run, conductive structure and wet installation could change the result.
+
+For the dual benchmark I would test 12 dB of gain first. At a nominal 2.5 mA that uses 8.25 mW of the 150 mW allowance and leaves 51.33 mW after both radios for the remaining circuitry and STM32 work. The present filter passes 156.8 MHz almost as readily as AIS. I need to check whether stronger nearby transmissions mask weak reports when gain is enabled.
+
+### Could one radio listen to both AIS channels?
+
+The [40 × 24 mm N1 board](../../cad/ais/node/README.md) places the radio and processor on a single chip, with two wire arms at the top and a four-pin power and serial connector at the root. Its routed design passes KiCad checks. Continuous decoding and the proposed 35 mW input still need a working prototype.
+
+The [single-radio experiment](../../reviews/ais_rf/single/README.md) digitizes both channels together and separates them in software. This would remove the passive splitter. Both signals then share the gain setting, so a nearby ship can hide a weaker report. I would test the STM32WL33 with its tuning shifted 12.5 kHz below the midpoint and compare it with the dual receiver under identical conditions. The [hand-reflow plan](../../cad/ais/node/production.md) defines the first build and measurements.
+
+### Can the antenna and both radios share a mast board?
+
+For comparison with the N1 wire dipole, the W1 concept fits a **600 × 24 mm AIS strip** into printed guides in the wing beside the spar. The upper 400 mm is the vertical radiator. The lower 180 mm serves as the return conductor and carries both receivers, splitter and supply. The remaining 20 mm covers the ends. A separate tray across the spar could carry LTE and ExpressLRS.
+
+![Trial board locations on either side of the spar station](../figures/ais-wing-section.png)
+
+The [KiCad W1 prototype](../../cad/ais/wing/README.md) turns the AIS board 90 degrees about its vertical axis. The colored areas show assumed populated dimensions. Dashed outlines include 3 mm per face. The board centers are 266 mm apart along the chord, each 5 mm inboard of its calculated limit. Check the mated header, actual wing guides and simultaneous reception before fixing the printed slots.
+
+![Single-board mast receiver concepts and the modeled cost of shortening the radiator](../figures/ais-mast.png)
+
+The [antenna trade study](../../reviews/ais_rf/mast.md) compares 19 thin-wire geometries. The 600 mm straight option came within 1.8 dB of the long dipole reference. On a 450 mm board a custom winding and straight tip could recover much of the difference. Its tuning changed substantially when I refined the model. A flat zigzag trace bought only about 0.3 dB over the straight 450 mm version.
+
+I would compare the [150 mm F3 folded prototype](../../cad/ais/foil/README.md) to the [171 mm F2 reference](../../cad/ais/folded/README.md). Each uses two [Taoglas HA.10.A springs](https://cdn.taoglas.com/datasheets/HA.10.A.pdf#page=11), a root-facing header and optional shields. The [installed simulation](../../reviews/ais_rf/counterpoise.md) puts F3 within 0.66 dB of F2 in the modeled dry and wet wing. I would leave the foil off initially and check both channels with the final harness. If the wing can carry a separate 400 mm radiator, it offers a larger predicted reception margin at the cost of installation length.
+
+### What I would measure first
+
+Use the [planned receiver test](../../models/vehicle/verification/ais.sysml) to replay identical timed bursts through a calibrated cable into each receiver. Count valid reports delivered on time per transmitted report by channel, input level and interfering signal strength. Record duplicates and false updates separately. Repeat with all four cameras busy and compare whole-boat bus power with the receiver path enabled and disabled. Include startup peaks and record the exact firmware, gain, antenna losses and host workload.
+
+Then compare time to first usable track and longest track gap against independently observed encounters on the water. Reopen the choice if the receiver misses the reviewed tracking limits, exceeds the allocation or disrupts control deadlines. Compare the dual Si4362 at the same calibrated input and isolate losses in the radio, decoder and serial queues.
 
 ## Candidates with explicit camera control
 

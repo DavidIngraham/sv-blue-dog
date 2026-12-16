@@ -1,0 +1,90 @@
+{
+  "A-test-open": {
+    "size_mm": [
+      236.94293000000002,
+      105.88342000000002,
+      32.2
+    ],
+    "max_sample_offset_mm": 0.05702592344261871,
+    "grams": 21.63,
+    "time": "1h 40m 19s",
+    "sha256": "f6fe63a6cad343674cc4d511bdd49257e0a9f2ff7b5f811bb47dbe6c40b7f148"
+  },
+  "A-full-open": {
+    "size_mm": [
+      236.94293000000002,
+      105.88393000000002,
+      193.4
+    ],
+    "max_sample_offset_mm": 0.05683077404277448,
+    "grams": 125.98,
+    "time": "9h 42m 46s",
+    "sha256": "19c63e2724421ba422c3c9d04f600aa6338023ad383670ce347b68c2cb2d1404"
+  },
+  "A-cap-end": {
+    "size_mm": [
+      236.94293000000002,
+      105.88393000000002,
+      193.6
+    ],
+    "max_sample_offset_mm": 0.05716727084726082,
+    "grams": 131.14,
+    "time": "9h 58m 18s",
+    "sha256": "99c9537809bc24fd02f77101bfe51842ff0ec45602c4898b9f56188a36cb216d"
+  },
+  "A-tip-end": {
+    "size_mm": [
+      236.94293000000002,
+      105.88403000000001,
+      193.6
+    ],
+    "max_sample_offset_mm": 0.057361906040141804,
+    "grams": 131.14,
+    "time": "9h 57m 50s",
+    "sha256": "7f541e16b3952a9fd8a695271100989e894f257077a5b87d6164d6c2c284ee91"
+  },
+  "B-test-open": {
+    "size_mm": [
+      196.21717,
+      105.09756,
+      32.2
+    ],
+    "max_sample_offset_mm": 0.0521471852908304,
+    "grams": 12.98,
+    "time": "58m 41s",
+    "sha256": "3a76b75761800ff1984719078eac6d67a93b58ac213dfc7ffb7420390aa5c9e6"
+  },
+  "B-full-open": {
+    "size_mm": [
+      196.21717,
+      105.09761,
+      193.4
+    ],
+    "max_sample_offset_mm": 0.05841772515688004,
+    "grams": 74.59,
+    "time": "5h 35m 58s",
+    "sha256": "80b40c78c93c62de73ffcc3b5cccd8ff541a0f851367946600ab6f60285d75f7"
+  },
+  "B-cap-end": {
+    "size_mm": [
+      209.73277000000002,
+      71.73168000000003,
+      193.6
+    ],
+    "max_sample_offset_mm": 0.06265400695666831,
+    "grams": 78.55,
+    "time": "5h 45m 56s",
+    "sha256": "e2f6a563cbffdadb1f511752888254aef66b3ae5868190dab89150a25adaef2a"
+  },
+  "B-tip-end": {
+    "size_mm": [
+      209.73751000000001,
+      71.73064000000002,
+      193.6
+    ],
+    "max_sample_offset_mm": 0.06265400695666835,
+    "grams": 78.55,
+    "time": "5h 46m 26s",
+    "sha256": "864e6a26c52c2798c6b4d7251729c6b55ec4a663fbaeedfb8da7adebf1d3c0a0"
+  }
+}

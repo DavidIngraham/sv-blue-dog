@@ -1,0 +1,97 @@
+{
+  "doi": "10.5066/P1WVUCGF",
+  "retrievedUtc": "2026-12-10T20:11:43.926632+00:00",
+  "scope": "Public source tables; not accepted vessel evidence or an exhaustive Columbia inventory.",
+  "files": [
+    {
+      "name": "catalog.json",
+      "url": "https://www.sciencebase.gov/catalog/item/6871a0c5d4be02732f879903?format=json",
+      "bytes": 35859,
+      "sha256": "d6351adbc82c909b16215b60dc75e8a949bc4f44cf3df82d2401a7ad73fe5b1e"
+    },
+    {
+      "name": "Table_1_Data_Dictionary.csv",
+      "url": "https://www.sciencebase.gov/catalog/file/get/6871a0c5d4be02732f879903?f=__disk__4b%2F7b%2Fa3%2F4b7ba32bacb150d3882d0f3c919d7ff39fa57e5c",
+      "bytes": 70728,
+      "sha256": "af2477445eecf0d307458153c28163df0f547ad40986d91ec5facd3f5c6eb818"
+    },
+    {
+      "name": "Table_2_Site_Attributes.csv",
+      "url": "https://www.sciencebase.gov/catalog/file/get/6871a0c5d4be02732f879903?f=__disk__5a%2F8d%2F20%2F5a8d208de4577b1ade3c5a37b7abb13f355572b4",
+      "bytes": 5510,
+      "sha256": "0208f9136bbbf5c09ff68df5a848867b5f5ae0e5531eba9efec4db9432bb28f2"
+    },
+    {
+      "name": "Table_3 Taxonomy_Abundance.csv",
+      "url": "https://www.sciencebase.gov/catalog/file/get/6871a0c5d4be02732f879903?f=__disk__8c%2Fd1%2Fa3%2F8cd1a326a8afbf6fdf670de7218db0e509340071",
+      "bytes": 50745,
+      "sha256": "d7b966b73d84ec24bb4a3c1766d19ffc77024b08bae3d154cc6a4f1284b64613"
+    },
+    {
+      "name": "Table_4 Periphyton_Quantification.csv",
+      "url": "https://www.sciencebase.gov/catalog/file/get/6871a0c5d4be02732f879903?f=__disk__83%2F1a%2F27%2F831a27cd069418f9a0dfd59b7ce1465270af3df1",
+      "bytes": 16247,
+      "sha256": "8528e956fce8174bba60aab8c4590eaf8bf72120ad706f733c423b705c756dc0"
+    },
+    {
+      "name": "Table_5_Cyanotoxin_Discrete.csv",
+      "url": "https://www.sciencebase.gov/catalog/file/get/6871a0c5d4be02732f879903?f=__disk__8f%2F4c%2F0d%2F8f4c0d0b476ab4100b72ff5246ecc8e6e3cd81f7",
+      "bytes": 15369,
+      "sha256": "06f1a75de1e720d6d4a26ebf002ada6849250f9b163393337cd66a033172420f"
+    },
+    {
+      "name": "Table_6_SPATT_Extractions.csv",
+      "url": "https://www.sciencebase.gov/catalog/file/get/6871a0c5d4be02732f879903?f=__disk__b4%2F5c%2Ff5%2Fb45cf5d4d016e8fb5369f46c060b44d76d679aed",
+      "bytes": 15944,
+      "sha256": "a0a61db679d81f592040828eee8733855292746e6ddf0dfea807041ea0b8f358"
+    },
+    {
+      "name": "Table_7_SPATT_Resin.csv",
+      "url": "https://www.sciencebase.gov/catalog/file/get/6871a0c5d4be02732f879903?f=__disk__bb%2Fe7%2Fd7%2Fbbe7d70b47ebab8e98b7cf2be0ee43c2da7a7a46",
+      "bytes": 4985,
+      "sha256": "8811a90afe1727f2fec42c0417262d23aa099fa2a9bd131f176dce2c8cfa0796"
+    },
+    {
+      "name": "Table_8_SPATT_QA.csv",
+      "url": "https://www.sciencebase.gov/catalog/file/get/6871a0c5d4be02732f879903?f=__disk__11%2F42%2F11%2F114211d27eefdf2bebdff4376a975fde8f7af7d8",
+      "bytes": 16182,
+      "sha256": "d6507f5117ae3b70ddc38a2a4efc9950019a6c078bf87e75898f6488fe7d3d36"
+    },
+    {
+      "name": "Table_9_ELISA Standard_Curves.csv",
+      "url": "https://www.sciencebase.gov/catalog/file/get/6871a0c5d4be02732f879903?f=__disk__fa%2F02%2Fc6%2Ffa02c65a1c5654dd0d5b84fe2994182adf325609",
+      "bytes": 15971,
+      "sha256": "7c8e1b4513c1d67571176634bbc55f37d090284a983d796ceaa6e56c9bfca9ce"
+    },
+    {
+      "name": "Table_10_ELISA_QA.csv",
+      "url": "https://www.sciencebase.gov/catalog/file/get/6871a0c5d4be02732f879903?f=__disk__9e%2Fc1%2Fd7%2F9ec1d774c8ba6d1631a701873d5bfccdcf952287",
+      "bytes": 5008,
+      "sha256": "6fbde76ba45af0e05f64b89d53a54fe3f687f0138e776f16ccfe4120b8f407d9"
+    },
+    {
+      "name": "Table_12_Taste_Odor_Concentrations.csv",
+      "url": "https://www.sciencebase.gov/catalog/file/get/6871a0c5d4be02732f879903?f=__disk__27%2F42%2F72%2F2742724c4f64320dc10c7a1f0cce06297bfe7f0f",
+      "bytes": 2542,
+      "sha256": "bb3e74d178ac570c04c718f4d3c23e2a88895a1a3e68d96a242ef8c0e11728a9"
+    },
+    {
+      "name": "Table_13_Cyanotoxin_Taste_Odor_Genes.csv",
+      "url": "https://www.sciencebase.gov/catalog/file/get/6871a0c5d4be02732f879903?f=__disk__29%2Fa9%2F00%2F29a900be3dd35d37fb7247ae5f51e96389fcb53d",
+      "bytes": 3728,
+      "sha256": "49e8039906482413bcdcebee824c4c269a3c24ee0832bfa1e8a63a2fcbb1f18c"
+    },
+    {
+      "name": "Table_14_Bentho_Biomass.csv",
+      "url": "https://www.sciencebase.gov/catalog/file/get/6871a0c5d4be02732f879903?f=__disk__63%2F72%2F20%2F6372200ee9c103ef503a7abc3a760f8385fe20d0",
+      "bytes": 8381,
+      "sha256": "e4a3c96f668b4addf89fa663e48f98c632a8bfd9bc94c8cf6e4134009041b9f3"
+    },
+    {
+      "name": "Table_11_ELISA_DLs.csv",
+      "url": "https://www.sciencebase.gov/catalog/file/get/6871a0c5d4be02732f879903?f=__disk__d4%2F9c%2F38%2Fd49c3896bcebcba0de331a19f058d42c698220fe",
+      "bytes": 3647,
+      "sha256": "dd5f67f0574699e5f620759c59cf6456afb165370301707bf3a7fc23adb8699f"
+    }
+  ]
+}

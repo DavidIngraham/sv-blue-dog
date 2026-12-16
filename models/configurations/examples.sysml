@@ -306,10 +306,8 @@ package BlueDogConfigurationExamples {
         analysis highWindDemand : BlueDogAnalysisSailing::PolarDemandAndHullScreen { subject :>> leg = highWind; }
         analysis sensitivity : BlueDogAnalysisSailing::SailingSensitivity { subject :>> leg = upstreamHeadwind; }
         part oceanIllustration : UpstreamHeadwind {
-            doc /* Sizing probe only: 4000 km in 28 moving days (30 days less 48 h holds),
-             * zero along-route current, 140-degree TWA. No Hawaii route, season, wind
-             * persistence, endurance qualification or operating window is established. */
-            metadata issue : ModelingMetadata::Issue { text = "Illustrative distance and time allocation are not approved Hawaii mission parameters."; }
+            doc /* Inactive offshore sizing probe only: 4000 km in 28 moving days (30 days less 48 h holds), zero along-route current, 140-degree TWA. No current mission, route, season, wind persistence, endurance qualification or operating window is established.*/
+            metadata issue : ModelingMetadata::Issue { text = "Illustrative distance and time allocation are not current Blue Dog mission parameters."; }
             attribute :>> label = "Offshore sizing probe";
             attribute :>> distance = 4000000 [m];
             attribute :>> currentVMG = 0 [m/s];
@@ -319,7 +317,7 @@ package BlueDogConfigurationExamples {
             attribute :>> cleanPolarSpeed = 3 [m/s];
         }
         analysis oceanDemand : BlueDogAnalysisSailing::PolarDemandAndHullScreen { subject :>> leg = oceanIllustration; }
-        dependency oceanSizingBasis from oceanIllustration to BlueDogGoals::hawaiiVoyage;
+        dependency oceanSizingBasis from oceanIllustration to BlueDogMission::Scope::retiredOcean;
         part gorgeWesterly : BlueDogConfigurationExamples::Sailing::WesterlyExample;
     }
 }

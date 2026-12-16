@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 940 550" font-family="Segoe UI, sans-serif">
+<defs><marker id="arr" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path fill="#365469" d="M0 0L7 3.5L0 7Z"/></marker></defs>
+<rect width="940" height="550" rx="15" fill="#eff4f7"/>
+<g fill="#486078" font-size="16" font-weight="600" letter-spacing="1.3"><text x="24" y="32">LOCAL BANK</text><text x="348" y="32">SUPERVISOR</text><text x="685" y="32">DISTRIBUTION</text></g>
+<g fill="white" stroke="#b5c8cd" stroke-width="1.6">
+<rect x="24" y="55" width="225" height="81" rx="6"/>
+<rect x="24" y="215" width="225" height="81" rx="6"/>
+<rect x="24" y="370" width="225" height="81" rx="6"/>
+<rect x="348" y="55" width="245" height="81" rx="6" fill="#085b57"/>
+<rect x="348" y="215" width="245" height="81" rx="6"/>
+<rect x="348" y="370" width="245" height="81" rx="6" fill="#085b57"/>
+<rect x="685" y="55" width="230" height="81" rx="6"/>
+<rect x="685" y="215" width="230" height="81" rx="6"/>
+<rect x="685" y="370" width="230" height="81" rx="6"/>
+</g>
+<g fill="#15364b" text-anchor="middle" font-size="18" font-weight="650">
+<text x="136" y="88">Protected 4S pack</text><text x="136" y="248">Cell observations</text><text x="136" y="403">Local isolation</text>
+<text x="470" y="88" fill="white">U1–U3 · always on</text><text x="470" y="248">PS1 controller</text><text x="470" y="403" fill="white">U4–U6 · drive latch</text>
+<text x="800" y="88">Branch switches</text><text x="800" y="248">Vessel controller</text><text x="800" y="403">Drive cutoff</text></g>
+<g fill="#345267" text-anchor="middle" font-size="15">
+<text x="136" y="113">Disconnect and fuses</text><text x="136" y="273">BQ76922 · I²C and alert</text><text x="136" y="428">Deliberate manual reset</text>
+<text x="470" y="113" fill="#ebfffa">3.3 V · bus trip · watchdog</text><text x="470" y="273">U575 · persistent journal</text><text x="470" y="428" fill="#ebfffa">Clear dominates arm</text>
+<text x="800" y="113">Host first · staggered loads</text><text x="800" y="273">Mission and motor authority</text><text x="800" y="428">Separate power interruption</text>
+</g>
+<g fill="none" stroke="#365469" stroke-width="2.3" marker-end="url(#arr)">
+<path d="M249 96 H348"/><path d="M249 255 H348"/><path d="M249 410 H348"/>
+<path d="M450 136 V215"/><path d="M492 215 V136"/><path d="M470 296 V370"/>
+<path d="M593 243 H685"/><path d="M685 268 H593"/><path d="M593 410 H685"/>
+<path d="M800 136 V215"/><path d="M800 296 V340 H555 V370"/>
+<path d="M568 215 V174 H633 V117 H685"/>
+<path d="M348 111 H294 V334 H385 V370"/>
+<path d="M136 451 V495 H800 V451" stroke="#ad5218" stroke-width="3"/>
+</g>
+<g text-anchor="middle" font-size="14" fill="#304c61">
+<text x="298" y="84">J1</text><text x="315" y="319">Trip</text><text x="413" y="179">Reset</text><text x="530" y="179">Kick</text>
+<text x="637" y="233">Status</text><text x="637" y="287">Request</text><text x="507" y="325">Arm</text><text x="643" y="402">Enable</text>
+<text x="645" y="325">Fresh permit</text><text x="841" y="179">Power</text><text x="661" y="164">Start</text>
+<text x="470" y="521" font-weight="600" fill="#914012">Direct interruption independent of both processors</text>
+</g></svg>

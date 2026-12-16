@@ -16,6 +16,7 @@ from shapely.geometry import Point, LineString
 
 from tools.boat_analysis.environment.course import crossing_direction
 from tools.boat_analysis.environment.trajectories import WeatherHistory
+from .sailing_performance import conceptual_speeds
 from tools.boat_analysis.model.runtime import (
     analysis_values,
     load_model,
@@ -203,11 +204,7 @@ def simulate(
         speeds = (
             performance.speeds(wind, angles)
             if performance
-            else np.minimum(
-                inputs["dimensions"][2],
-                wind
-                * np.interp(np.abs(angles), inputs["angles"], inputs["speedRatios"]),
-            )
+            else conceptual_speeds(inputs, wind, angles)
         )
         if wave_effects is not None and wave_performance is None:
             speeds = wave_effects.evaluate(

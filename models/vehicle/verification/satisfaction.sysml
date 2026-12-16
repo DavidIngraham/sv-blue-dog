@@ -9,6 +9,7 @@ package BlueDogVerificationSatisfaction {
     satisfy BlueDogRequirements::transportability by missionContext.boat.hullAndRig.handling;
     satisfy BlueDogRequirements::desktopManufacture by missionContext.boat.hullAndRig.printedHull;
     satisfy BlueDogRequirements::serviceability by missionContext.boat;
+    satisfy BlueDogRequirementsHandling::batteryServiceIsolation by BlueDogArchitectureLogical::vessel.energy;
     satisfy BlueDogRequirements::trafficSafety by missionContext.boat;
     satisfy BlueDogRequirements::operatingBoundary by BlueDogArchitectureLogical::vessel.boundary;
     satisfy BlueDogRequirements::emergencyControl by missionContext.boat;
@@ -26,6 +27,7 @@ package BlueDogVerificationSatisfaction {
     satisfy BlueDogRequirements::navigationAndControl by missionContext.boat;
     satisfy BlueDogRequirements::resetRecovery by missionContext.boat;
     satisfy BlueDogRequirements::lowEnergyRecovery by missionContext.boat;
+    satisfy BlueDogRequirementsOperation::brownoutRecovery by BlueDogArchitectureLogical::vessel.energy;
     satisfy BlueDogRequirements::communications by missionContext.boat;
     satisfy BlueDogRequirements::ingressResponse by missionContext.boat;
     satisfy BlueDogRequirements::missionEvidence by missionContext.boat;
@@ -82,6 +84,17 @@ package BlueDogVerificationSatisfaction {
     satisfy BlueDogRequirementsOperation::reconnectCurrentRecord by BlueDogArchitectureLogical::vessel.communications;
     satisfy BlueDogRequirementsOperation::backlogOrdering by BlueDogArchitectureLogical::vessel.communications;
     satisfy BlueDogRequirementsOperation::backlogCurrentPriority by BlueDogArchitectureLogical::vessel.communications;
+    satisfy BlueDogRequirementsOperation::lowPowerTelemetry by BlueDogArchitectureLogical::vessel.communications;
+    satisfy BlueDogRequirementsOperation::batchLogDownload by BlueDogArchitectureLogical::vessel.communications;
+    satisfy BlueDogRequirementsOperation::overAirFirmwareUpdate by BlueDogArchitectureLogical::vessel.communications;
+    satisfy BlueDogRequirementsOperation::firmwareInventory by BlueDogArchitectureLogical::vessel.communications.maintenance;
+    satisfy BlueDogRequirementsOperation::firmwareAdmission by BlueDogArchitectureLogical::vessel.communications.maintenance;
+    satisfy BlueDogRequirementsOperation::interruptedStaging by BlueDogArchitectureLogical::vessel.communications.maintenance;
+    satisfy BlueDogRequirementsOperation::activationAuthority by BlueDogArchitectureLogical::vessel.communications.maintenance;
+    satisfy BlueDogRequirementsOperation::autonomousFirmwareRecovery by BlueDogArchitectureLogical::vessel.communications.maintenance;
+    satisfy BlueDogRequirementsOperation::runningFirmwareEvidence by BlueDogArchitectureLogical::vessel.communications.maintenance;
+    satisfy BlueDogRequirementsOperation::coordinatedRelease by BlueDogArchitectureLogical::vessel.communications.maintenance;
+    satisfy BlueDogRequirementsOperation::bulkTransferPriority by BlueDogArchitectureLogical::vessel.communications;
     satisfy BlueDogRequirementsOperation::ingressDetection by missionContext.boat.recovery.ingressMonitor;
     satisfy BlueDogRequirementsOperation::ingressRecoveryRequest by BlueDogArchitectureLogical::vessel.recovery;
     satisfy BlueDogRequirementsOperation::ingressFlotation by missionContext.boat.hullAndRig;

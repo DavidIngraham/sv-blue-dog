@@ -8,7 +8,199 @@ The simulator supports conceptual configurations and named sizing candidates. Th
 
 The [simulation studies and their limits](simulation-studies.md) identify the configuration, assumptions and engineering questions covered by each study.
 
+## What happens between two commands?
+
+In the [reversible crescent trial](simulation-studies.md#can-the-crescent-exchange-leading-edges), the two ends of the wing trade places as the wind changes sides. The controller uses measured apparent wind and yaw rate to start rotating the wing before the bow passes through the wind. Across the stern both commands approach the same angle. The simulation and browser show the angle the shaft reached.
+
+In the [loaded speed test](simulation-studies.md#how-fast-must-the-wing-turn), I count a tack only once the boat has settled on its new heading and is moving forward over the ground. A boat can swing through that heading while sliding backwards. The controller checks progress at the wing shaft independently of rudder error. A stopped drive can escape that check when the requested change is small.
+
+In the [worm drive experiment](simulation-studies.md#can-a-worm-drive-hold-the-wing-between-corrections), the wing angle actually reached changes the next aerodynamic force, heading and trim request. The simulated motor uses rotor position to direct winding current, a technique called field-oriented control. I advance that drive in smaller steps than the hull. The drive can sleep, wake, lose motion in gear play or shut itself down. Replaying a recorded load is useful for comparing many motors quickly, but only a fresh voyage shows how the changed motion affects sampling.
+
+To simulate a jam I stop the shaft in the plant. The local controller has to infer lost motion from a request and the measured response. The [health message](../models/verification-system/wing-health.sysml) tells the pilot when the local controller has tripped. Only the scoring code sees the injection time. Comparing that time with the first demand for motion, shutdown, message arrival and retrieval request distinguishes a slow detector from a fault that nobody has had a chance to observe.
+
+When a boat approaches from behind, a turn can carry Blue Dog into its path. The [predictive controller](simulation-studies.md#can-the-boat-pass-traffic-and-resume-sampling) estimates the passing side from delayed range, bearing and relative motion reports. It tries a short list of headings and predicts separation for 28 seconds, including the turn back toward the sampling route. It checks again as new reports arrive. The independent boundary forecast can still stop the maneuver. I check which parts of the sampling strip the boat actually visited after the diversion.
+
+The [actuator comparison](energy.md#what-does-a-turn-cost) holds that planner and the electrical model fixed. Small steering and trim corrections can wait when the boat is steady. A change of course for traffic takes effect immediately. Even with the same avoidance logic, the starting position for an encounter can change. I compare closest approaches and the locations sampled on each paired run.
+
+The [ship control energy study](simulation-studies.md#what-does-it-cost-to-sample-a-strip) also compares different electrical assumptions for the same motion. It counts incoming measurements, corrections repeated after a delayed fix, planning and feedback. A motor model uses shaft torque and speed to estimate current. When current or voltage is insufficient I flag the result. A different motor would need its own motion and load tests before I could rely on that trajectory.
+
+The controller uses changes in [estimated heave](simulation-studies.md#how-well-can-the-controller-estimate-heave) to detect vertical motion. It keeps ordinary steering and trim while the estimate is unavailable or repeated. The simulator saves hull height when the inertial sensor takes a reading. When the estimate arrives, I compare it with that earlier height. A comparison with the boat’s current position would mix the motion during delivery with the filter’s own error.
+
+The [estimation trial](simulation-studies.md#what-can-the-boat-infer-while-turning) adds two checks on timing. For a prediction, I wait until the stated future time and compare the hull’s height with both the forecast and the original estimate held unchanged. Predictions beyond the end of the run remain unscored. For a passing vessel, the simulator remembers which vessel generated each return. The controller must associate delayed returns without that identity. This lets me count cases where a track switches to the wrong vessel.
+
+I can [vary the estimates separately](../reviews/sailing_loop/estimator_effects.md) to see which changes actually affect the commands. Monitoring a second heave estimate should leave the route unchanged. Letting it affect trim may change the observations that arrive later. For a [possible water-speed instrument](simulation-studies.md#does-a-water-speed-log-justify-a-service-visit), I instead keep motion fixed and replay delayed readings. That comparison asks what the boat could infer before departure. It gives the sailing controller neither a new observation nor a motor.
+
+The [wing section trial](simulation-studies.md#can-the-wing-drive-on-both-tacks) lets me choose a curved profile and inspect a cross-section at full proportions. The simulator follows which edge actually meets the wind and looks up the corresponding force and torque. I can see when the boat leaves the tested range of angles and the estimate falls back on a simpler approximation. The earlier layout experiment uses that approximation throughout.
+
+Moving the mast changes how strongly a side force turns the hull. Even with the mast fixed, turning the wing moves the point where its air load effectively acts. I use a [thin-plate experiment](https://doi.org/10.1017/jfm.2022.89) to estimate that movement and vary the estimate in the [rig comparison](simulation-studies.md#where-should-the-wing-turn). An informative test is to watch the first two seconds with the rudder centred and steering disabled, then repeat the reach under control. That separates an initial turning tendency from the controller's ability to compensate for it.
+
+I use a separate [sail-only experiment](../models/configurations/sailing-loop.sysml) for the seconds when a control decision can succeed or fail. NR-01 carries the sailing geometry of IC-01 and relies on team retrieval. The reference adds an illustrative instrument load and gives the boat no propulsion motor, solar generation or dock. In a [separate electrical test](energy.md#what-does-a-turn-cost), I can switch on two deck panels and watch the moving wing shade them. The longer campaign model still supplies the schedule and the question of how long observations go missing.
+
+Imagine turning the bow through the wind. The sail feels the wind relative to its own moving centre. As its lift falls, the boat spends momentum turning. The keel resists sideways motion, called leeway. The rudder needs water flowing past it to keep turning the boat. At low speed a correctly issued command may leave the boat pointing into the wind. This is why I record achieved motion, elapsed time and remaining room alongside every requested angle.
+
+The [Rust plant](../packages/sailing/src/river/plant.rs) integrates translation and rotation about all three axes. Six patches of displaced water create restoring moments as the boat heels or pitches. One set of travelling waves changes the submerged volume and the water velocity at each foil. The [live browser trial](../packages/sailing/README.md) runs that same Rust code locally through WebAssembly. I can pause during a turn, inspect the orders, forces and measured motion and rerun that seed in a graphics-free batch. The 3D scene draws the boat and waves at the returned simulation time. The [force and calibration notes](../packages/sailing/README.md) explain how to inspect a turn and which measurements could disprove the assumptions.
+
+The wave spectrum describes how much variance sits at each frequency. A [JONSWAP spectrum](https://airsea.ucsd.edu/wp-content/uploads/sites/10/2019/10/Jonswap-Hasselmann1973.pdf) concentrates more of it near a chosen peak as I increase the enhancement factor. I can combine a short local sea with a longer swell coming from another direction. When crests coincide, the boat can pitch enough to lose an observation even if the route looks good. Heights and directions are trial inputs. The synthetic banks and unmeasured deep-water assumptions limit what this can say about the Gorge.
+
+The controller sees delayed, imperfect sensor reports. A simulated observation service may miss a crossing boat or report a false track. The same onboard logic predicts closest approach, changes course and watches for continued risk. A second copy of the river geometry never enters that decision. The evaluator independently checks swept clearances, position and motion at sample times. The [paired results](simulation-studies.md#can-sailing-control-preserve-sampling-coverage) include a deliberately blind encounter.
+
+## Persistent observation execution
+
+The [monitoring mission](../models/missions/persistent-monitoring.sysml) asks whether an observing system can remain useful within a river reach for weeks. The [monitoring execution mode](../tools/boat_analysis/mission/monitoring.py) shares the passage simulator's hourly weather histories, sailing-performance providers, route-current direction and native mission energy arithmetic. It adds bounded electric movement, hybrid assistance, fixed mooring and observation schedules. Its completion measures are independent of sailing qualification, so a permitted motor maneuver in a research scenario does not alter the passage rules.
+
+The controller tracks either a station area or an ordered out-and-back transect within each revisit window. Motor power depends on speed through the water, including when ground speed is zero. Mooring retention has an explicit current envelope and latched failure; no relocation is credited. Missing sensor intervals reset continuous dwell. Reaching the protected reserve or leaving the analysis reach ends the deployment, with the remaining time retained as missing coverage. No restart, towing or recovery is silently inserted.
+
+The first [configuration](../models/configurations/persistent-monitoring.sysml) uses the existing conceptual polar and a synthetic two-dimensional reach. Battery, solar, motor and payload assumptions belong to that configuration, not IC-01 or NR-01. Common resource allowances isolate mechanisms; they do not establish equal installed mass or cost. Instantaneous steering, idealized depowering and the cubic motor-power hypothesis need replacement with measured behavior. Waves, traffic, mooring dynamics, fouling and scientific sensor validity remain outside these runs.
+
+The [campaign runner](../tools/boat_analysis/mission/monitoring_study.py) preserves paired weather histories, raw trajectories, the exact model snapshot and native AnalysisRecords. The [study guide](simulation-studies.md#persistent-river-monitoring) states what the executed comparison supports. Temporal resolution is refined separately from field validation.
+
+### Dock-supported sorties
+
+The [wave-coupled extension](../models/configurations/wave-monitoring.sysml) tests a more specific question: does assistance remain useful when the motor changes apparent wind and waves move the sail, hull and propeller? Its [numerical adapter](../tools/boat_analysis/mission/wave_monitoring.py) solves mean longitudinal force balance at the requested speed, or a lower speed when thrust saturates. Earth-relative wind is combined with ground velocity, including river current, and the rigid-body velocity at the sail's center. Sail trim stays fixed across each sampled wave cycle. The force law uses the sail-frame horizontal airflow components; vertical airflow is retained in diagnostics, without a three-dimensional aerodynamic solution. Attached-lift and broadside-drag hypotheses compete with furling; provisional keel and heel authority limit side force, and the associated induced drag is charged.
+
+Local wave height and earth-frame period feed a deep-water dispersion calculation with current. A declared family of linear heave, pitch and roll responses supplies phase-dependent point velocities and clearances. The study reuses the existing response impedance and rigid-body geometry, but does not transfer coefficients from the separate 1.4 m boat's boundary-element analysis. Natural periods and damping are sensitivity inputs. Propeller thrust is reduced by a geometric immersed-disk hypothesis while motor power is charged on commanded thrust. This does not model ventilation onset or recovery, nonlinear slamming, surge oscillations or coupled sail-induced roll damping.
+
+The same dock-cycle state machine accepts this force provider. Motion beyond the declared model guards stops the screen without implying a physical vessel failure. Instrument tilt and acceleration limits separately remove observation credit while navigation may continue. Those instrument limits remain provisional: a concentration sensor, a water sampler and a floating flux chamber need different motion and intake tests. The [paired operating map and cycle results](simulation-studies.md#waves-apparent-wind-and-the-assistance-envelope) retain this distinction.
+
+The following mean-force version remains available as a simpler comparison with its own retained evidence.
+
+The [dock configuration](../models/configurations/dock-monitoring.sysml) compares electric propulsion with simultaneous motor-sailing on the same observation schedule. The [execution adapter](../tools/boat_analysis/mission/dock_monitoring.py) reuses the hourly weather, conceptual sailing polar, persistent directional sea history, native wave-resistance screen and storage equations. Its local frame has east along positive x and westward river current; this is an explicit configuration difference from the original undocked fixture.
+
+Sail force is inferred from the unassisted polar and a quadratic resistance hypothesis. Motor thrust supplies the remaining longitudinal demand, bounded by a declared thrust limit. Both forces can act together. This avoids adding independent sail and motor speeds, but it does not solve apparent wind and lateral equilibrium again under motor assistance. Finite heading slew replaces instantaneous turns; acceleration, propeller ventilation, rig actuator demand and six-degree-of-freedom motion remain unresolved. Directional waves add resistance without surfing credit. The locally generated sea does not receive an invented current-transition amplification; ground motion still includes current.
+
+One sortie may launch in each scheduled window. Transects visit start, end and start again; station sorties have a configured maximum duration. The boat returns at completion, the deadline or its return-energy allowance. Near the dock it furls the sail and approaches under motor. Capture requires continuous position, speed, weather and latch availability. Failed attempts consume time and energy; exhausting retries requires recovery. Charging requires confirmed capture, and a shore-power outage does not reset storage or release the latch. Dock waiting, charging and return passages earn no mobile observation credit. A fixed reference sensor is an architectural role, with no simulated scientific coverage credited to it.
+
+The [dock campaign runner](../tools/boat_analysis/mission/dock_study.py) pairs baseline, no-wave, adverse upriver-wave and capture/charger-outage histories. Native assessments and exact source snapshots distinguish this mean-force sensitivity study from a qualified vessel, docking controller or gas instrument.
+
 The [encounter-feasibility study](encounter-feasibility.md) supplies explicit detection range, misses, latency, position error, track expiry and dropout behavior to guidance, while independent truth scores collisions and clearance. It compares sensing hypotheses with energy and casualty outcomes. Perfect observations remain an explicit baseline for older campaigns. These virtual results do not qualify a camera, AIS, acoustic or radar implementation.
+
+## Firmware and full-mission validation
+
+I need the simulator to exercise the firmware that will operate the boat: perception, estimation, decisions, avoidance, control and safety response in a closed loop. The [simulation-system requirements](../models/verification-system/requirements.sysml) define that capability separately from vessel requirements. The existing mission simulator supplies useful policy and integration studies; it is not yet a production-firmware or rendered-camera validation environment.
+
+The intended loop is firmware commands, achieved vessel motion and resource use, evolving scene, sensor observations, then the next firmware decision. Scene truth belongs to the independent evaluator. The [logical responsibilities](../models/verification-system/architecture.sysml) separate campaign control, world/plant evolution, sensor emulation, firmware execution, native model assessment and evidence recording. External numerical and rendering engines supply their specialist behavior; SysML remains the source for configuration, policy and applicable criteria.
+
+Two fidelity modes serve different questions. Fast sensor-message campaigns explore full missions and uncertain conditions. Rendered-sensor campaigns feed images through the actual detector, classifier and tracker, including night, glare, occlusion and degraded optics. A perfect-track or abstract-sensor run cannot validate perception. Host firmware execution supports accelerated studies; target-hardware runs are needed for claims about actual processor latency and power.
+
+Monte Carlo campaigns sample complete histories with declared distributions, correlations and reproducible random streams. They include both route legs, waits, encounters, deterioration and the response after abort. IC candidates use their selected onboard recovery; NR-01 uses modeled team kayak response without credited motor capability. Results distinguish qualification, safety, recovery and operational burden, retaining rejected departures, aborted and censored runs, model-domain violations and simulator failures. Statistical confidence requires justified sampling and exposure; more synthetic missions alone do not establish field reliability.
+
+The [qualification plan](../models/verification-system/verification.sysml) covers firmware interfaces, scene/plant fidelity, full-mission recovery, campaign statistics and evidence credibility. Rendering engine, detailed platform adapters, calibrated distributions, numerical fidelity tolerances and campaign throughput targets remain open implementation decisions. No renderer or firmware-in-the-loop capability is credited by defining these requirements.
+
+The [marine simulator trade](reference/simulator-technology.md) evaluates controls and camera-based avoidance separately. It retains one Rust simulation core, the React interface and C++ rendering boundary while comparing Three.js, Unreal, custom native graphics and staged combinations. No renderer has demonstrated the required campaign or sensor fidelity. Current benefit ranges overlap completely; missing hard-constraint evidence prevents a downselect.
+
+The [shared environmental contract](../models/verification-system/environment.sysml) gives the plant and renderer the same identified wave realization, position/frame conventions and simulation clock. It distinguishes deep-water screens from proposed phase-resolved finite-depth behavior. Geographic data, optical labels and dynamics fidelity each need their own validity evidence. A [small vertical slice](../models/configurations/simulation-study.sysml) can test those boundaries before building a complete simulator.
+
+<details>
+<summary>Simulation-system requirement register</summary>
+
+```sysml-report BlueDogSimulationDocuments::RequirementsRegister
+```
+
+</details>
+
+## Simulator parts and interfaces
+
+The operator interface is a React frontend backed by Rust. I will build the simulation services in Rust, using C++ only for the rendering backend. Rust owns scene and traffic generation, dynamics, resource accounting, time, sensor/service emulation, campaign control and evidence handling. The existing pinned OpenSysML service supplies model queries and assessment. I have not selected a rendering engine or transport framework.
+
+The definition view shows software composition. A filled diamond means an owned part; the external OpenSysML service is referenced. These SysML v2 part definitions and usages serve the purpose of a block definition diagram (BDD).
+
+```sysml-view Page_simulator_definitions::BDD direction=TB
+package Page_simulator_definitions {
+    private import StandardViewDefinitions::*;
+    view BDD : GeneralView {
+        filter @SysML::PartDefinition or @SysML::PartUsage;
+        expose BlueDogSimulationArchitecture::Simulator;
+        expose BlueDogSimulationArchitecture::SimulationRunRust;
+        expose BlueDogSimulationComponents::OperatorFrontendReact;
+        expose BlueDogSimulationComponents::OperatorBackendRust;
+        expose BlueDogSimulationComponents::CampaignCoordinatorRust;
+        expose BlueDogSimulationComponents::ScenarioGeneratorRust;
+        expose BlueDogSimulationComponents::NativeAssessmentRust;
+        expose BlueDogSimulationComponents::EvidenceRecorderRust;
+        expose BlueDogSimulationComponents::OpenSysMLService;
+        expose BlueDogSimulationComponents::SchedulerRust;
+        expose BlueDogSimulationComponents::WorldAndPlantRust;
+        expose BlueDogSimulationComponents::SensorServicesRust;
+        expose BlueDogSimulationComponents::RendererCpp;
+        expose BlueDogSimulationComponents::FirmwareHarnessRust;
+    }
+}
+```
+
+The campaign-level internal block diagram (IBD) follows configuration and evidence. React sends control and artifact requests through a versioned API to the Rust operator backend. The backend validates and authorizes requests, preserves identity across retries and reconnects, and serves authoritative status and replay artifacts. Closing the UI does not stop an unattended campaign. Browser transport, server framework and authentication mechanism remain implementation choices. The coordinator obtains native model values, asks the Rust generator for a reproducible scene, then launches an identified firmware/configuration run. Recorded observations return to native assessment before the campaign reports a result. This feedback informs comparisons; it does not silently change criteria.
+
+```sysml-view Page_simulator_campaign::IBD direction=TB
+package Page_simulator_campaign {
+    private import StandardViewDefinitions::*;
+    view IBD : InterconnectionView {
+        attribute depth = 1;
+        expose BlueDogSimulationArchitecture::Simulator;
+    }
+}
+```
+
+Inside a run, Rust schedules the world, sensors and firmware on one explicit time contract. World truth feeds the sensor services; sensor outputs feed the firmware; actuator commands affect the next achieved world state. C++ receives a render request and returns an image buffer. Clock completion records carry trace references to the evidence recorder. Each run is an isolated worker; a renderer or infrastructure crash remains a recorded failed/incomplete run.
+
+```sysml-view Page_simulator_runtime::IBD direction=TB
+package Page_simulator_runtime {
+    private import StandardViewDefinitions::*;
+    view IBD : InterconnectionView {
+        attribute depth = 1;
+        expose BlueDogSimulationArchitecture::SimulationRunRust;
+    }
+}
+```
+
+The [interface contracts](../models/verification-system/interfaces.sysml) define typed ports, bidirectional interface flows, identity, time, coordinate frames, validity, sequencing and error behavior. Rendering crosses a versioned C ABI with opaque buffers, explicit ownership/release and completed GPU fences. No Rust/C++ object layout, exception or panic crosses that boundary. Scene generation and physical state advancement stay in Rust. Exact buffer layouts, channel schemas, scheduling periods and queue bounds still need implementation-level specifications and measurements.
+
+The environmental definition travels in the scenario/run initialization and each render request. Rust retains local field queries; rendering evaluates the identified coefficients at capture time. This definition view makes that shared input visible without placing evaluator truth on a firmware channel.
+
+```sysml-view Page_simulator_environment::Definitions direction=TB
+package Page_simulator_environment {
+    private import StandardViewDefinitions::*;
+    view Definitions : GeneralView {
+        filter @SysML::ItemDefinition or @SysML::PartDefinition;
+        expose BlueDogSimulationEnvironment::Definition;
+        expose BlueDogSimulationEnvironment::WaveSystem;
+        expose BlueDogSimulationEnvironment::Query;
+        expose BlueDogSimulationEnvironment::Sample;
+        expose BlueDogSimulationEnvironment::SharedFieldRust;
+        expose BlueDogSimulationInterfaces::SceneManifest;
+        expose BlueDogSimulationInterfaces::RenderRequest;
+    }
+}
+```
+
+## One Rust firmware, two platform targets
+
+Shared Rust source is deployed as MCU vessel control, optional companion perception and, where fitted, independent recovery control. The [device allocation](architecture.md) keeps actuator authority on the MCU. Simulation must reproduce device boundaries, companion failures and startup, radio scheduling, sensor reacquisition and estimator convergence; a host process is not evidence of target timing. The future no-perception concept and current Gorge sensing duties use different model profiles.
+
+
+The [firmware architecture](../models/vehicle/architecture/firmware.sysml) shares the application across simulation and hardware builds. Platform adapters supply sensor and actuator I/O, monotonic time, scheduling, communications, persistent storage and diagnostics. The simulation target maps these operations to virtual devices; the hardware target maps them to board support and an **RTOS/executor still to be selected**. Decision-making, avoidance and qualification logic stay in the common Rust application. Build flags, platform adapters and any inference backend remain explicit in provenance and parity checks.
+
+```sysml-view Page_firmware_targets::BDD direction=TB
+package Page_firmware_targets {
+    private import StandardViewDefinitions::*;
+    view BDD : GeneralView {
+        filter @SysML::PartDefinition or @SysML::PartUsage;
+        expose BlueDogFirmwareArchitecture::SimulationTargetRust;
+        expose BlueDogFirmwareArchitecture::HardwareTargetRust;
+        expose BlueDogFirmwareArchitecture::FirmwareApplicationRust;
+        expose BlueDogFirmwareArchitecture::SimulationPlatformRust;
+        expose BlueDogFirmwareArchitecture::HardwarePlatformRust;
+    }
+}
+```
+
+The platform contract contains operational observations, application requests and execution/deadline events. It does not expose actor truth or future environment state. The simulator harness delegates into the simulation platform through modeled ports; the platform owns the translation to production input types. Host/target parity, real-time deadlines and reset/persistence behavior remain planned verification work. These architecture diagrams do not establish a working firmware port or an accepted RTOS.
+
+### Testing the planning hierarchy
+
+The [sailing architecture](architecture.md#planning-reaches-and-executing-maneuvers) separates moving-horizon reach planning, tactical maneuver timing and feedback control. The simulator must exercise their two-way contract: proposed legs and maneuver windows go down; readiness, achieved motion, delay and failure come back. A full planner solve need not occur at every control refresh. Plan identity, authority epoch and current permissions must survive asynchronous delivery without replaying stale maneuvers.
+
+The [planned study](../models/analyses/planning-study.sysml) compares candidate algorithms using one identified IC-01 or NR-01 configuration at a time. The existing local heading selector and bounded-rate maneuver model remain comparison baselines. They do not implement a hierarchical probabilistic planner. Synthetic weather probabilities, prescribed tack losses and averaged-tack sailing envelopes cannot establish real tack-success probabilities or the benefit of timing a turn to swell.
+
+For wave-aware tactics, only estimated encounters derived from operational sensor inputs may reach the planner. Exact wave phase remains assessment truth. Tests must include late/missing wave predictions, crossing seas, unsuccessful tacks, missed windows, replacement during a turn, solver overruns and abort during waiting or execution. Target measurements must include concurrent INS, communications and storage load. [Verification objectives](validation-plan.md#planning-and-maneuver-evidence) separate native contract checks, simulated decision performance and physical maneuver evidence.
 
 ## Executable supervisory logic
 

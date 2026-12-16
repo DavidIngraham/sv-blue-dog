@@ -2,7 +2,17 @@
 
 **Object-Oriented Systems Engineering Method (OOSEM):** Mission and context · Logical architecture · [Current assessment](current-assessment.md)
 
-What does this little boat actually have to do? I start with one finite, independent Gorge challenge, then work through the people, environment and equipment it will interact with. Those responsibilities give me a basis for comparing designs before selecting equipment.
+The [ecological sampling study](ecological-sampling.md) places the boat within a scientific observation system: remote imagery, fixed stations, mobile samples, a benthic field team, laboratory assays and data curation. The methane extension adds mobile gas mapping, chamber flux observations and fixed event references, with separate typed concentration and flux records. These conceptual roles explain what the platform could contribute; a scientific payload and its vessel interfaces remain unallocated.
+
+The [persistent river mission](../models/missions/persistent-monitoring.sysml) adds scheduling, mobile control, fixed-station retention, measurement quality and shore service responsibilities. Its two- and four-week comparison includes sail-only, hybrid, solar-electric and moored concepts. Station-area retention and ordered repeat transects are different services: a fixed station supplies a time reference, while a mobile platform supplies spatial coverage. Their combination is an observing-system candidate, not an installed Blue Dog configuration.
+
+The [dock-supported concept](../models/missions/dock-monitoring.sysml) allocates scheduling, return guidance, capture confirmation, charging, fixed reference observations and human servicing to distinct roles. A sheltered floating dock receives shore power; the mobile craft performs sorties and returns with energy for retries. Electric and motor-sailing boats share that arrangement. Localization, mechanical capture, electrical connection and sensor servicing remain unselected interfaces. The simulator exercises a conceptual cycle, not these physical interfaces or the existing passage qualification supervisor.
+
+The [wave-monitoring allocation](../models/missions/wave-monitoring.sysml) asks guidance to resolve motion relative to air and water. The payload must decide whether motion permits an observation. The campaign study supplies environmental conditions directly. In the [sailing experiment](simulation-studies.md#what-can-the-boat-infer-while-turning), the controller instead estimates its own vertical motion from delayed measurements. Testing either responsibility on the river would need synchronized attitude, apparent wind, water-relative speed, position, propulsion and instrument status.
+
+What does this little boat actually have to do? The long-term purpose is affordable environmental sampling for measurements that cannot be conducted remotely, to help understand Columbia River system ecology, especially harmful algal blooms. I start with one finite, independent Gorge challenge as a practical step in developing the sailing platform, then work through the people, environment and equipment it will interact with.
+
+The [candidate sampling scenario](../models/missions/mission.sysml) describes planning a campaign, reaching an observation area, taking measurements or collecting material, preserving its context and quality, and returning for retrieval. Sampling responsibilities, payload interfaces and physical allocation remain open. IC-01 and NR-01 are sailing and recovery candidates; their current mass, power and sensing accounts do not establish capacity or performance for a scientific payload.
 
 ![Map of the Gorge challenge corridor along the Columbia River, from Bingen to buoy 16 near Stevenson and back.](figures/gorge-course-map.svg)
 
@@ -20,7 +30,7 @@ The western end is a **port rounding of Buoy 16 near Stevenson**, passing the no
 
 Imagery: [Esri World Imagery](https://services.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer), with provider credits on each image. These close-ups show shore context; mosaic acquisition dates vary and the imagery is not a current navigation chart. The model's gate offsets remain proposed and require field confirmation. The images show reference paths, not a simulated voyage or an approved launch/recovery approach.
 
-The return leg has to make progress over the ground, not just through the water. The representative westerly puts that return downwind against the current, while the outbound leg is windward with it. Easterlies reverse those roles. I will choose a favorable weather window for the challenge and use a separate seasonal profile for winter testing; the [weather analysis](operating-constraints.md#gorge-weather-and-launch-windows) explains the distinction. The challenge is sail-only and unassisted; I want live observation without making a shore connection necessary for control. Year-round operation and Hawai‘i have separate future requirements. For this boat, I want to explore how speed and shorter exposure affect the [chance of completing the round trip](reliability.md#can-a-faster-boat-be-more-likely-to-finish).
+The return leg has to make progress over the ground, not just through the water. The representative westerly puts that return downwind against the current, while the outbound leg is windward with it. Easterlies reverse those roles. I will choose a favorable weather window for the challenge and use a separate seasonal profile for winter testing; the [weather analysis](operating-constraints.md#gorge-weather-and-launch-windows) explains the distinction. The challenge is sail-only and unassisted; I want live observation without making a shore connection necessary for control. Future sampling campaigns need their own operating duration, observation coverage and payload requirements. For this boat, I want to explore how speed and shorter exposure affect the [chance of completing the round trip](reliability.md#can-a-faster-boat-be-more-likely-to-finish).
 
 ![Vessel concept with wing, hull, rudder, keel, ballast, solar collection and electronics.](figures/boat-concept.svg)
 
@@ -32,9 +42,25 @@ The [integration study](validation-plan.md#exercise-decisions-before-physical-in
 
 The no-solar IC-01 reference and [solar IC-03 comparison](../models/vehicle/architecture/solar.sysml) share the primary and independent recovery architecture. IC-03 adds a panel and charging installation connected only to the main bank, with explicit support mass and demand. Zero sunlight changes the environmental case without removing equipment. Charge voltage, protection, isolation and installed fit remain open interface work. [Energy accounting](energy.md) distinguishes these configurations and their evidence.
 
+**Heave** measures how far a point on the hull moves up or down about its local mean height. The [navigation contract](../models/vehicle/architecture/logical.sysml) gives heave its own timestamp and validity. Horizontal navigation can remain usable when heave is unknown. The architecture assigns estimation to the primary controller and, for IC-01, independently to the recovery controller.
+
+In the [NR-01 navigation trial](../models/verification-system/mems-navigation.sysml), the primary Rust estimator combines three-axis gyroscope, accelerometer and magnetometer readings with satellite position and velocity. An extended Kalman filter tracks orientation, motion and sensor bias. It uses the mounting offset and estimated orientation to recover upward acceleration at the boat’s centre of gravity. A [separate filter](../models/verification-system/heave-estimation.sysml) estimates heave. The [motion comparison](simulation-studies.md#how-well-can-the-controller-estimate-heave) also exercises a simplified sensor interface. Sensor mounting, alignment, timing and accuracy still need independent measurements.
+
+Three [independent comparisons](../models/verification-system/estimator-effects.sysml) use the same sensor interfaces. A [motion model](../models/verification-system/wave-estimation.sysml) estimates heave and predicts the hull’s height half a second after the reading. I can monitor that estimate while retaining the original input to sail trim, then test the effect of actually using it. A [traffic tracker](../models/verification-system/contact-estimation.sysml) uses the boat’s estimated motion at detection time to follow nearby vessels. An optional [confidence check](../models/verification-system/tracking-confidence.sysml) limits when uncertain tracks can sustain a diversion.
+
+A [current estimate](../models/verification-system/current-estimation.sysml) needs several headings to separate downstream motion from sideways slip. It and the heave forecast remain diagnostic. The separate [water-speed study](simulation-studies.md#does-a-water-speed-log-justify-a-service-visit) replays a recorded trajectory to ask how much an additional measurement would help. It leaves the onboard sensor interfaces and recovery allocation unchanged.
+
+The [ship control power model](../models/verification-system/state-power.sysml) follows work through those interfaces. A delayed satellite fix can cause several earlier inertial updates to run again. The controller counts those operations separately from planning and feedback. I can then compare estimated processor demand with the [energy required to move the wing and rudder](simulation-studies.md#what-does-it-cost-to-sample-a-strip) without confusing vessel control with the perception computer.
+
+The [experimental wing drive](../models/verification-system/worm-assembly.sysml) receives a permitted angle request and regulates speed and current locally. The vessel controller still checks shaft position. That check alone can miss a seizure when only a small adjustment is due.
+
+In the [monitored drive trial](../models/verification-system/wing-health.sysml), the local controller also sends a health report every 100 ms. The pilot waits for a valid report before arming. Once armed, it requests retrieval if the drive reports a stall or overheating, the report fails its integrity check or the last valid report is more than 250 ms old. Healthy reports cannot clear a latched shutdown or grant permission to turn. The simulator exercises the interface and the STM32 test build includes it. Wiring and physical fault containment remain open.
+
+The [Rust firmware architecture](mission-simulation.md#one-rust-firmware-two-platform-targets) shares Rust control and perception source between simulation and physical hardware, with separate device deployments. Platform adapters isolate sensor/actuator drivers, clocks, scheduling, storage and communications; the hardware RTOS remains TBD. The simulator uses a React operator frontend, a Rust backend and physical models, and C++ only for rendering. These software boundaries do not establish installed timing, power or reliability.
+
 ## Logical responsibilities and the candidate boat
 
-Navigation estimates position and attitude; wind estimation supplies the sailing condition; traffic observation and collision assessment identify conflicts. Guidance chooses a sailing command. Mission supervision decides whether that command may be used, whether a gate crossing can count, and whether an abort has ended the attempt. Energy management supplies the reserve assessment. Recovery management plans and commands shore recovery; recovery actuation executes permitted propulsion commands. Recording and communications preserve and expose those decisions.
+Navigation estimates position, attitude and heave; wind estimation supplies the sailing condition; traffic observation and collision assessment identify conflicts. Guidance separates reach planning, tactical maneuver planning and feedback control. Mission supervision decides whether commands may be used, whether a gate crossing can count, and whether an abort has ended the attempt. Energy management supplies the reserve assessment. Recovery management plans and commands shore recovery; recovery actuation executes permitted propulsion commands. Recording and communications preserve and expose those decisions.
 
 These are responsibilities, independent of processor or software boundaries. The [logical architecture](../models/vehicle/architecture/logical.sysml) connects them with typed observations, permissions, commands and records. A navigation estimate includes validity and time; a safety observation explicitly confirms which required capabilities remain available.
 
@@ -64,12 +90,122 @@ team-recovery candidate under the challenge rules. Its [recovery allocation](../
 
 The [primary observation study](reference/sensing-configurations.md) includes
 multi-node alternatives; the selected C6490 installation uses one primary
-computer that hosts detection, tracking, selective classification, collision assessment
-and guidance. The complete compute rail has a provisional 5 W target; cameras
-and support loads are counted separately. This shared implementation does not
-establish execution deadlines or physical detection performance. Loss of that
-computer invalidates primary observation and control; the separate recovery path
-must establish its own observation, power and control capability.
+perception companion that hosts detection, tracking and selective classification.
+The vessel-control MCU owns collision assessment, mission state and guidance. The complete compute rail has a provisional 5 W target; cameras
+and support loads are counted separately. This allocation does not
+establish execution deadlines or physical detection performance. Companion loss
+invalidates its observation contribution while the MCU retains control authority
+and applies the existing safety policy. The separate recovery path must establish
+its own observation, power and control capability.
+
+The [firmware deployment model](../models/vehicle/architecture/control-deployment.sysml) assigns navigation/heave, wind processing, collision and boundary assessment, safety and energy management, mission state, sailing control, records, communications and equipment/power services to a capable low-power MCU. The N1 mast node decodes both AIS channels. The primary STM32 checks serial reports, time continuity and node health, then associates valid reports with optical tracks. I prefer the U5 family. The exact MCU and real-time operating system remain open. C6490 perception supplies optical tracks and health without actuator authority. Independent watchdog and output-inhibit circuitry remains a separate implementation responsibility.
+
+NR-01 uses one control MCU and one required Gorge perception companion. IC-01 adds an independent recovery MCU and perception companion. The following electronics view omits external sensors, power wiring and mechanical equipment; it is not a complete installation diagram.
+
+```sysml-view Page_control_nr01::electronics direction=TB
+package Page_control_nr01 {
+    private import StandardViewDefinitions::*;
+    view electronics : InterconnectionView {
+        attribute depth = 1;
+        expose BlueDogControlDeployment::NR01Electronics;
+    }
+}
+```
+
+An inactive ocean-study concept omits the perception companion and retains MCU navigation and sailing control. Its economical-passage assumption allows scheduled services and CPU sleep between control deadlines, not unobserved long-duration sailing. Deep standby underway is not authorized. Entry conditions, observation age, wake/reconvergence times, radio receive windows and energy per transition still need allocation and simulation. The current Gorge profile requires perception and receives no camera shutdown credit. It supplies no observation exemption or energy credit to a future Columbia River sampling configuration.
+
+### How can the boat update its own communications path?
+
+The [bank supervisor](../cad/power/PS1/README.md) can power the vessel controller with its drive outputs inhibited. Its own update must survive loss of that controller. Stage locally, update only one supervisor at a time and retain a known-good boot path. The [primary and recovery links](../models/vehicle/architecture/power-supervisor.sysml) carry expiring requests and independent voltage feedback. Reset invalidates the previous authority.
+
+I selected the [SARA-R510S-01B LTE-M module](../models/configurations/installation-shared.sysml) for the combined mast carrier. The gateway owns its local 1.8 V serial interface, with hardware flow control and wake signals. The proposed two-contact rotary link multiplexes traffic between the gateway and the hull. A report from the N1 travels over a local serial port and through the gateway to the vessel controller. The [service model](../models/vehicle/architecture/firmware-service.sysml) defines logical sessions over those links. The detailed electrical routing, timing, storage capacity and fault containment still need proof.
+
+| Boundary | Data and authority | Consequence of loss |
+|---|---|---|
+| Shore to gateway | Signed release manifest, byte ranges and separate activation authority | Resume against the same digest after reconnecting. Keep the running image available. |
+| Gateway to hull | Target identity, verified offset, ordered blocks and health receipts | Unconfirmed state stays pending. Never infer permission from a reconnect. |
+| Controller to each target | Compatibility, local readiness, one-use grant and trial result | An independent local mechanism must restore a working image without LTE. |
+| Primary to recovery on IC-01 | Exclusive hardware ownership and a fresh authority epoch | A stale owner cannot resume an interrupted installation. |
+
+A **target** is one image on one physical device. The [inventory groups](../models/vehicle/architecture/firmware-service.sysml) are a starting point for a serial-numbered manifest. The eight cameras on a carrier need individual reconciliation, as do the four recovery speed controllers. The installed software includes boot and recovery stages, operating systems, radio stacks and vendor firmware. All project images and field-updatable vendor images require a remote route. A vendor tool that only runs locally still counts as update support.
+
+The [MAX-M10S production notice](https://content.u-blox.com/sites/default/files/documents/u-blox_M10_portfolio_MP_IN_UBXDOC-963802114-12186.pdf) identifies ROM firmware. I can keep that receiver. For each matching unit, record the revision and the supplier evidence for the exemption. Check other images on the same assembly separately. Unknown support remains open.
+
+The [SARA integration guide](https://content.u-blox.com/sites/default/files/SARA-R5_SysIntegrManual_UBX-19041356.pdf) describes host-driven firmware transfer. I still need to prove recovery when the modem itself stops responding. For the optional [ExpressLRS receiver](https://www.expresslrs.org/quick-start/receivers/updating/), the gateway needs access to boot entry and power even after a failed flash. The current N1 four-pin plug carries no independent reset or boot selection.
+
+The [W1 Rev B bench candidate](../models/configurations/ultrasonic-wind-w1b.sysml) uses an STM32G431 instead of the W1 Rev A STM32L432. If fitted, register it as a separate hardware and image identity, reject the other revision’s image and repeat the recovery test. Classify vendor support before deciding whether a hardware change is necessary.
+
+These seven sequences describe proposed interactions. The [acceptance plan](../models/vehicle/verification/requirements.sysml) requires an installed test for each applicable image. Neither a sequence nor a successful download establishes that the boat can recover.
+
+<details>
+<summary>1. Live telemetry and log batches</summary>
+
+The gateway yields between chunks for current status. The journal remains authoritative. The final batch message stands for the remaining exchange, with the same priority at each boundary.
+
+```sysml-view BlueDogFirmwareService::RoutineAndBatchView direction=auto
+```
+
+</details>
+
+<details>
+<summary>2. Inventory and staging</summary>
+
+Reconcile every device and image with the build before accepting a release. Only verified durable bytes advance the checkpoint. Repeat the block exchange until the entire signed image is available.
+
+```sysml-view BlueDogFirmwareService::InventoryAndStageView direction=auto
+```
+
+</details>
+
+<details>
+<summary>3. Trial boot and confirmation</summary>
+
+Installation requires a fresh, separate grant. The supervisor checks whether interruption is permitted. A trial version must run, pass its own tests and restore dependent services before confirmation.
+
+```sysml-view BlueDogFirmwareService::TrialAndCommitView direction=auto
+```
+
+</details>
+
+<details>
+<summary>4. Interrupted transfer and rejection</summary>
+
+After reconnecting, send current telemetry first. Resume only against the same manifest. This example then fails final validation, so the current image remains selected.
+
+```sysml-view BlueDogFirmwareService::InterruptedAndRejectedView direction=auto
+```
+
+</details>
+
+<details>
+<summary>5. Failed trial and local recovery</summary>
+
+A separate boot mechanism restores the authorized working image without waiting for shore. Timeout and reset must preserve safety latches. The coordinator reports the result when the link returns.
+
+```sysml-view BlueDogFirmwareService::FailedTrialView direction=auto
+```
+
+</details>
+
+<details>
+<summary>6. Updating the update path</summary>
+
+Apply this sequence to one modem, gateway, coordinator or boot stage at a time. Stage a recovery copy and a verifier outside that component’s failure domain. A missing round trip invokes the failed-trial path. Power must be qualified for the target and its recovery path before activation. A [supply trip](energy.md#how-does-the-boat-recover-from-a-voltage-dip) invalidates the grant. After power returns, inspect the journal and recover locally before accepting a new grant.
+
+```sysml-view BlueDogFirmwareService::UpdateTransportView direction=auto
+```
+
+</details>
+
+<details>
+<summary>7. Recovery controller takeover</summary>
+
+IC-01 only. The arbiter isolates the previous owner before the independent controller takes over. Reconcile the pending attempt before accepting a new grant. NR-01 has no backup control MCU.
+
+```sysml-view BlueDogFirmwareService::RecoveryHandoverView direction=auto
+```
+
+</details>
 
 The context description, logical responsibilities and candidate assembly answer different questions. The context's `Boat` groups responsibilities and places the vessel among external actors. The logical model defines their exchanges. IC-01 proposes equipment to implement them. [Named correspondences](../models/vehicle/architecture/correspondence.sysml) explain how these descriptions connect, including the portion assigned to each element and the candidate configuration it concerns.
 
@@ -107,6 +243,46 @@ package Page_architecture_physical {
 ```
 
 IC-01 is a working integration candidate, not a qualified assembly or a universally selected design. Its wing geometry supports the current sizing calculations; soft sail, tail-controlled rigid wing and directly rotated fixed-camber wing retain equal development standing. Owner decisions such as the finite mission, one-person handling and print volume govern the concept. Proposed equipment and interface assignments remain choices to test.
+
+## Planning reaches and executing maneuvers
+
+I separate two decisions: which sequence of sailing legs makes the best progress, and how to execute the next maneuver in the conditions actually observed. The [planning architecture](../models/vehicle/architecture/planning.sysml) puts both responsibilities inside guidance, with feedback control beneath them. A sailing leg can be a close-hauled beat as well as a reach.
+
+The **reach planner** proposes an ordered sequence over a moving horizon: predict several legs, commit only the next transition, and replan as conditions or execution change. It accounts for wind/current uncertainty, tack costs, traffic, boundaries and remaining energy. The objective, risk criterion, horizon and computational budget still need to be selected; “optimal” refers to that declared problem, not a guaranteed best passage.
+
+The **tactical planner** chooses the maneuver procedure and initiation time within the proposed corridor and time window. It may build speed or wait for a favorable estimated wave encounter, then coordinate the turn and sail adjustment. Waiting consumes maneuvering room, time and energy. Readiness, delay, failure and achieved completion return to reach planning; a new plan cannot silently restart a committed tack. **Feedback control** tracks the resulting targets and reports achieved motion and tracking limits.
+
+<details>
+<summary>Planner contracts and feedback paths</summary>
+
+```sysml-view Page_planning::hierarchy direction=TB
+package Page_planning {
+    private import StandardViewDefinitions::*;
+    view hierarchy : InterconnectionView {
+        attribute depth = 1;
+        expose BlueDogArchitectureLogical::Guidance;
+    }
+}
+```
+
+</details>
+
+Both planning levels remain subject to current supervisory permissions and the final actuator gate. Missing wave information is not calm water. Conventional execution requires its own supported maneuver capability; wave timing receives no credit without a usable prediction. The [partial arbitration action](../models/vehicle/behavior/planning.sysml) distinguishes initiation and completion deadlines, interruption, replacement and restart. It is not a route optimizer or an implemented tack controller.
+
+Navigation supplies INS motion and optional wave-encounter estimates. The uncertainty contract permits covariance, ensembles or discrete beliefs with identified schemas, units, frames and provenance. Heave alone does not identify the arrival of the next wave. Simulation must feed the same onboard estimators with sensor observations and retain exact wave phase separately for assessment.
+
+The hierarchy has direct [layered-sailing precedent](https://cas.ee.ic.ac.uk/people/cmwitk/TAROS_2007_proceedings_active.pdf#page=163). Dedicated tack control has [boat-trial evidence](https://marco-tranzatto.github.io/publications/iee_2015_debut_of_aeolus.pdf), and [adaptive procedure selection](https://ceur-ws.org/Vol-2331/paper10.pdf) has been demonstrated on a small sailing robot. Those results do not qualify a swell-timed controller for Blue Dog.
+
+### Candidate algorithms
+
+The [NR-01 experiment](simulation-studies.md#can-sailing-control-preserve-sampling-coverage) implements line tracking and a small two-leg search in the same vessel controller. Both submit a proposed heading. Tactics retains a committed maneuver until achieved completion, timeout or interruption. The supervisor can withhold dispatch regardless of the planner's score. The [implementation contract](../models/verification-system/sailing-loop.sysml) limits this comparison to an instrumented synthetic reach and team recovery.
+
+The [candidate register](../models/vehicle/decisions/planning.sysml) separates the chosen hierarchy from open algorithm choices. A Markov decision process (MDP) represents state-dependent outcomes and future cost; a partially observable MDP (POMDP) also represents uncertainty about the current state. Model predictive control (MPC) repeatedly optimizes a finite future sequence. Nonlinear MPC (NMPC) retains nonlinear dynamics. Proportional-integral-derivative (PID) and linear-quadratic regulator (LQR) controllers are feedback-control candidates.
+
+```sysml-report BlueDogPlanningDocuments::AlgorithmCandidates
+```
+
+The [planned comparison](../models/analyses/planning-study.sysml) uses separately identified IC-01 and NR-01 primary-sailing configurations. One primary MCU remains the baseline; shared Rust modules do not imply one task per function. INS, planning, control and background services must fit measured CPU, memory and timing budgets together. Independent powered recovery and team kayak retrieval retain their existing allocations. No algorithm or wave-timing capability is qualified by this decomposition.
 
 ## What counts as an attempt
 
@@ -150,7 +326,7 @@ package Page_architecture_normal {
 
 ### Traffic encounter
 
-Observe, assess, maneuver and reassess. The Automatic Identification System (AIS) broadcasts information from equipped vessels, but Blue Dog must also detect traffic that does not transmit. In the simulator, a predicted conflict triggers traffic-avoidance mode; the guidance calculation then chooses a maneuver. The [encounter study](encounter-feasibility.md) asks how early an observation must arrive for that response to work.
+Observe, assess, maneuver and reassess. The Automatic Identification System (AIS) broadcasts information from equipped vessels, but Blue Dog must also detect traffic that does not transmit. The [receiver comparison](reference/sensing-configurations.md#how-little-power-can-ais-use) explains why I selected local decoding on N1 and kept the dual Si4362 as a benchmark. In the simulator, a predicted conflict triggers traffic-avoidance mode; the guidance calculation then chooses a maneuver. The [encounter study](encounter-feasibility.md) asks how early an observation must arrive for that response to work.
 
 ```sysml-view Page_architecture_traffic::scenario direction=LR
 package Page_architecture_traffic {
@@ -165,7 +341,9 @@ package Page_architecture_traffic {
 
 Capsize alone need not end qualification: the boat may recover unassisted and continue if it retains the required safety capabilities and uses no recovery motor. Motor use, outside intervention or loss of a required safety capability ends qualification. IC-01’s inverted powered-recovery hypothesis is therefore an abort path.
 
-An abort ends the attempt. The boat records and signals the event, selects a reachable shore destination and attempts recovery without waiting for an operator or communications acknowledgment. The recovery leg may use the motor.
+An abort ends qualification and initiates the configuration's safety response without waiting for an operator acknowledgment. IC-01 selects a reachable shore destination and requests its onboard recovery path, which may use motor propulsion. NR-01 enters team retrieval and attempts or queues an alert; no powered station keeping is credited. Both require an assessed response through completed retrieval, including traffic and boundary exposure when control or sensing is impaired.
+
+The [operating-plan supervisor](../models/vehicle/behavior/operations.sysml) combines observed limits, forecast applicability, personnel and recovery availability with the existing persistent supervisor. [Team responsibilities](../models/missions/operations.sysml) cover admission, monitoring/handover, recovery coordination and emergency contact. Their allocation is explicit; installed estimators, command security, achieved safe response and personnel readiness remain to be demonstrated.
 
 The recovery cycle explicitly supplies navigation, traffic, boundary and reserve assessments to shore planning, then durably records disqualification before passing an acknowledged authorization to recovery actuation. The actuator produces a separate execution-disposition record; sending a command does not establish the achieved response. The candidate implements these exchanges through the recovery sensors, controller and propulsor. Shore capture and one-person pickup remain physical and operator tasks; a propulsion command or simulated approach does not establish retrieval.
 
@@ -286,7 +464,7 @@ package Page_architecture_7 {
 }
 ```
 
-Launch, service, ocean sailing and navigation signaling remain in the [complete use-case model](../models/missions/mission.sysml).
+Launch, service and navigation signaling remain in the [complete use-case model](../models/missions/mission.sysml). The same model describes the candidate future ecological sampling scenario; its payload and scientific performance remain unallocated.
 
 </details>
 
@@ -349,6 +527,14 @@ and integration allowances. The retained 440 Wh replay, the earlier Bingen desig
 recorded sizing explorations and synthetic examples answer different questions.
 Search brackets bound a calculation; they are not selected dimensions or vessel
 requirements. Shared parameter assumptions also need their own revision context.
+
+For example, [NR-01-W105](../models/verification-system/wing-feedback.sysml)
+identifies a reversible wing experiment. It inherits NR-01's hull, electrical
+services and team recovery. I specify the wing geometry, mass distribution
+and loaded shaft speed separately so I can compare two controllers on the
+same boat. The [paired runs](simulation-studies.md#how-does-a-wing-trial-change-the-budget)
+identify the model, software and conditions used. The trial leaves NR-01
+unchanged.
 
 <details>
 <summary>Configuration contexts and the planned IC-01 installation</summary>

@@ -1,0 +1,6 @@
+Ref,Candidate,Land,Populate,Manufacturer,MPN,Ownership,WaferFab,Assembly,Test,Lot,AuthorizedChannel,CofC,Evidence,Disposition
+AE1,2x HA.10.A,HA_pair,YES,Taoglas,HA.10.A,,,,,,,,,HOLD
+J1,132289,SMA_Amphenol_132289_EdgeMount,YES,Amphenol RF,132289,,,,,,,,,HOLD
+L1,0R link,L_0603_1608Metric,YES,,,,,,,,,,,HOLD
+C1,DNP tune,C_0603_1608Metric,DNP,,,,,,,,,,,HOLD
+C2,DNP tune,C_0603_1608Metric,DNP,,,,,,,,,,,HOLD

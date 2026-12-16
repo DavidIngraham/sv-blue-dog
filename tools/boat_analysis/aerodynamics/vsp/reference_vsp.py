@@ -13,7 +13,7 @@ import numpy as np
 from tools.boat_analysis.aerodynamics.vsp.vsp_runtime import ROOT, load_vsp
 
 
-def build(area, aspect, mesh):
+def build(area, aspect, mesh, *, work=None):
     """Create the reference wing and save its VSP geometry in the working directory.
 
     Return the VSP API, wing identifier, work path, span, chord, and CAD digest."""
@@ -33,8 +33,8 @@ def build(area, aspect, mesh):
     tilt = (upper[-1] + lower[-1]) / 2 - datum
     upper = (upper - datum - tilt * xx) / c
     lower = (lower - datum - tilt * xx) / c
-    work = ROOT / ".tools/wing-vsp"
-    work.mkdir(exist_ok=True)
+    work = work or ROOT / ".tools/wing-vsp"
+    work.mkdir(parents=True, exist_ok=True)
     foil = work / "cad-midsection.dat"
     points = list(zip(xx[::-1], upper[::-1])) + list(zip(xx[1:], lower[1:]))
     foil.write_text(

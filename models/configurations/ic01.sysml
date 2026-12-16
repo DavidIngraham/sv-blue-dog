@@ -52,7 +52,7 @@ package BlueDogConfigurationIC01 {
     }
     part integration {
         attribute identifier : String = design.configurationId;
-        attribute budgetRevision : String = "2026-11-29-selected-equipment";
+        attribute budgetRevision : String = "2026-12-14-n1-ais";
         attribute additionalBusW : Real = BlueDogConfigurationAvoidanceBudget::singleNode.busW;
         attribute additionalEquipmentKg : Real = BlueDogConfigurationEquipment::primary.sizingMassKg;
         attribute independentRecoveryAssumed : Boolean = true;

@@ -92,6 +92,15 @@ package MarineEnergy {
         in dischargeEfficiency : Real;
         in maxChargePower : PowerValue;
         in selfDischargePower : PowerValue;
-        return : PowerValue = if netBusPower >= 0 [W] ? NumericalFunctions::min(netBusPower * chargeEfficiency / (1 [W]), maxChargePower / (1 [W])) * 1 [W] - selfDischargePower else netBusPower / dischargeEfficiency - selfDischargePower;
+        return : PowerValue = StoragePowerRateW(netBusPower/(1 [W]),chargeEfficiency,dischargeEfficiency,maxChargePower/(1 [W]),selfDischargePower/(1 [W]))*1 [W];
+    }
+    calc def StoragePowerRateW {
+        doc /* Scalar storage core for compiled numerical execution. Power inputs and return are watts; efficiencies are dimensionless. The typed StoragePowerRate delegates here, preserving one charge-cap/discharge/self-loss equation. */
+        in netBusW : Real;
+        in chargeEfficiency : Real;
+        in dischargeEfficiency : Real;
+        in maxChargeW : Real;
+        in selfLossW : Real;
+        return : Real = if netBusW >= 0 ? NumericalFunctions::min(netBusW*chargeEfficiency,maxChargeW)-selfLossW else netBusW/dischargeEfficiency-selfLossW;
     }
 }

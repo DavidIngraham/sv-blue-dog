@@ -25,13 +25,22 @@ def run_case(
     alpha_end=16,
     alpha_count=8,
     beta=0,
+    panel=None,
+    directory=None,
 ):
     """Run one VSPAERO incidence sweep and return finite, provenance-bearing coefficients.
 
     aspect and camber define the geometry; alpha and beta angles are in degrees.
-    Wake and mesh settings control numerical fidelity, not physical validation."""
-    v, wing, _, span, chord, cad_hash = build(1.0, aspect, mesh)
-    work = (
+    An explicit panel uses a full-size thick surface in a fresh directory.
+    The original thin reference study retains its unit area and CAD points."""
+    area = panel["area"] if panel else 1.0
+    speed = panel["speed"] if panel else 5.0
+    rho = panel["rho"] if panel else 1.225
+    nu = panel["nu"] if panel else 1.5e-5
+    if panel and (directory is None or directory.exists()):
+        raise ValueError("Thick panel study needs a fresh solver directory")
+    v, wing, _, span, chord, cad_hash = build(area, aspect, mesh, work=directory)
+    work = directory or (
         ROOT
         / ".tools/wing-grid"
         / f"ar{aspect:g}-camber{camber:g}-reverse{int(reverse)}-m{mesh}-w{wake_iterations}-b{beta:g}"
@@ -51,7 +60,13 @@ def run_case(
     mean = (mean - np.linspace(mean[0], mean[-1], len(mean))) * camber
     top = (mean + half) / p["chord_mm"]
     bottom = (mean - half) / p["chord_mm"]
+    if panel:
+        u, top, bottom = np.asarray(panel["points"]).T
+        v.DeleteAllResults()
+        v.SetParmVal(wing, "Wake", "Shape", 1)
     if reverse:
+        if panel:
+            u = 1 - u[::-1]
         top = top[::-1]
         bottom = bottom[::-1]
     foil = work / "section.dat"
@@ -72,24 +87,25 @@ def run_case(
     for name in ["VSPAEROComputeGeometry", "VSPAEROSweep"]:
         v.SetAnalysisInputDefaults(name)
         for key, value in [
-            ("GeomSet", v.SET_NONE),
-            ("ThinGeomSet", v.SET_ALL),
+            ("GeomSet", v.SET_ALL if panel else v.SET_NONE),
+            ("ThinGeomSet", v.SET_NONE if panel else v.SET_ALL),
             ("Symmetry", 0),
         ]:
             v.SetIntAnalysisInput(name, key, [value])
-    v.ExecAnalysis("VSPAEROComputeGeometry")
+    if not v.ExecAnalysis("VSPAEROComputeGeometry"):
+        raise ValueError("VSPAERO geometry generation failed")
     name = "VSPAEROSweep"
     for key, value in [
         ("AlphaStart", alpha_start),
         ("AlphaEnd", alpha_end),
         ("BetaStart", beta),
         ("BetaEnd", beta),
-        ("Sref", 1),
+        ("Sref", area),
         ("bref", span),
         ("cref", chord),
-        ("Vinf", 5),
-        ("Rho", 1.225),
-        ("ReCref", 5 * chord / 1.5e-5),
+        ("Vinf", speed),
+        ("Rho", rho),
+        ("ReCref", speed * chord / nu),
         ("MachStart", 0),
         ("MachEnd", 0),
         ("Xcg", chord / 2),
@@ -115,12 +131,38 @@ def run_case(
         key: list(v.GetDoubleResults(rid, key))
         for key in ["Alpha", "CLtot", "CDi", "CMytot"]
     }
+    if panel:
+        # VSPGeom v3 header gives vertex, face and wake counts. A rounded
+        # open trailing edge can silently produce a zero-circulation solution.
+        with (work / "wing.vspgeom").open() as f:
+            if (
+                "vspgeom v3" not in f.readline()
+                or int(f.readline()) != 1
+                or int(f.readline().split()[2]) != 1
+            ):
+                raise ValueError("Expected one thick lifting surface with one wake")
+        data = np.genfromtxt(work / "wing.polar", skip_header=2, names=True)
+        if not np.allclose(data["CLtot"], values["CLtot"]) or not np.allclose(
+            data["AoA"], values["Alpha"]
+        ):
+            raise ValueError("Stale polar result")
+        values["CDiw"] = data["CDiw"].tolist()
+        values["CLiw"] = data["CLiw"].tolist()
     if any(
         len(values[k]) != alpha_count or not np.isfinite(values[k]).all()
         for k in values
     ):
         raise ValueError("Invalid response grid")
     return {
+        **(
+            {
+                "sectionSha256": hashlib.sha256(foil.read_bytes()).hexdigest(),
+                "vspSha256": hashlib.sha256(path.read_bytes()).hexdigest(),
+                "panel": True,
+            }
+            if panel
+            else {}
+        ),
         "aspect": aspect,
         "camberScale": camber,
         "reverseChord": reverse,

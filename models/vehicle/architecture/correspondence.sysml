@@ -16,7 +16,7 @@ package BlueDogArchitectureCorrespondence {
         text = "Navigation signaling has a context responsibility and requirements but no detailed logical interface or component allocation; the residual equipment allowance reserves its scope. IC-01 has no harvesting; IC-03 separately proposes a main-bank PV charging path. Optional observation payload remains outside this implementation. Hull/rig composition and operator launch/pickup stay in their physical and human descriptions; they are not fictitious controller functions.";
     }
     allocation contextEnergy : ContextMapping allocate missionContext.boat.energy to vessel.energy { attribute :>> scope = "Reserve estimation and protection"; }
-    allocation contextNavigation : ContextMapping allocate missionContext.boat.navigation to vessel.navigation { attribute :>> scope = "Position and attitude estimation"; }
+    allocation contextNavigation : ContextMapping allocate missionContext.boat.navigation to vessel.navigation { attribute :>> scope = "Position, attitude and heave estimation"; }
     allocation contextWind : ContextMapping allocate missionContext.boat.navigation to vessel.wind { attribute :>> scope = "Apparent wind estimates"; }
     allocation contextTrafficObservation : ContextMapping allocate missionContext.boat.navigation to vessel.trafficObservation { attribute :>> scope = "Traffic observations"; }
     allocation contextSupervision : ContextMapping allocate missionContext.boat.control to vessel.supervision { attribute :>> scope = "Permissions and qualification state"; }
@@ -39,15 +39,19 @@ package BlueDogArchitectureCorrespondence {
     }
     allocation primaryNavigationValidation : IC01Responsibility allocate vessel.navigation to ic01.primaryController {
         attribute :>> path = ImplementationPath::primary;
-        attribute :>> scope = "Validate and consume primary navigation estimates; stale data cannot become confirmed safety";
+        attribute :>> scope = "Validate and consume primary navigation observations and execute Rust heave estimation from navigation/inertial inputs; stale or unconverged estimates cannot become confirmed safety";
     }
     allocation recoveryNavigationValidation : IC01Responsibility allocate vessel.navigation to ic01.recoveryController {
         attribute :>> path = ImplementationPath::recovery;
-        attribute :>> scope = "Validate recovery navigation independently of the primary estimate";
+        attribute :>> scope = "Validate recovery navigation and execute Rust heave estimation from independent recovery navigation/inertial inputs; no primary estimate or sensor-survival credit";
     }
     allocation wind : IC01Responsibility allocate vessel.wind to ic01.windSensor {
         attribute :>> path = ImplementationPath::primary;
         attribute :>> scope = "Supply apparent wind estimates with timestamp and validity";
+    }
+    allocation windProcessing : IC01Responsibility allocate vessel.wind to ic01.primaryController {
+        attribute :>> path = ImplementationPath::primary;
+        attribute :>> scope = "Validate and process apparent-wind observations for Rust sailing guidance";
     }
     allocation primarySafety : IC01Responsibility allocate vessel.safety to ic01.primaryController {
         attribute :>> path = ImplementationPath::primary;
@@ -83,15 +87,27 @@ package BlueDogArchitectureCorrespondence {
     }
     allocation primaryObservation : IC01Responsibility allocate vessel.trafficObservation to ic01.primaryObservation {
         attribute :>> path = ImplementationPath::primary;
-        attribute :>> scope = "Acquire primary camera/AIS observations; shared primary controller executes the perception pipeline; coverage remains unverified";
+        attribute :>> scope = "Send camera observations to the companion and use N1 to acquire both AIS channels concurrently, timestamp and decode locally, then send reports and health over UART";
     }
-    allocation primaryPerceptionCompute : IC01Responsibility allocate vessel.trafficObservation to ic01.primaryController {
+    allocation primaryAis : IC01Responsibility allocate vessel.trafficObservation to ic01.primaryController {
         attribute :>> path = ImplementationPath::primary;
-        attribute :>> scope = "Execute detection, tracking, selective classification and AIS fusion on the same 5 W target computer as collision assessment and guidance; execution and installed budget remain unverified";
+        attribute :>> scope = "Validate N1 transport, health, time continuity and report freshness and associate with optical tracks before collision assessment";
+    }
+    allocation primaryPerceptionCompute : IC01Responsibility allocate vessel.trafficObservation to ic01.primaryPerception {
+        attribute :>> path = ImplementationPath::primary;
+        attribute :>> scope = "Execute visual detection, tracking and selective classification on the 5 W estimate C6490 companion; deliver time-stamped optical tracks without actuator authority";
     }
     allocation recoveryObservation : IC01Responsibility allocate vessel.trafficObservation to ic01.recoveryObservation {
         attribute :>> path = ImplementationPath::recovery;
         attribute :>> scope = "Acquire recovery traffic tracks including the unresolved inverted installation";
+    }
+    allocation recoveryPerceptionCompute : IC01Responsibility allocate vessel.trafficObservation to ic01.recoveryPerception {
+        attribute :>> path = ImplementationPath::recovery;
+        attribute :>> scope = "Execute independent optical recovery perception; deliver tracks to the recovery MCU; no backup AIS credited";
+    }
+    allocation actuatorControl : IC01Responsibility allocate vessel.actuation to ic01.primaryController {
+        attribute :>> path = ImplementationPath::primary;
+        attribute :>> scope = "Own sailing control loops, command expiry and permitted output transitions; local servo electronics execute the resulting drive";
     }
     allocation primarySupervision : IC01Responsibility allocate vessel.supervision to ic01.primaryController {
         attribute :>> path = ImplementationPath::primary;
@@ -183,7 +199,11 @@ package BlueDogArchitectureCorrespondence {
     }
     allocation tracksToCollisionPrimaryTrafficData : IC01Exchange allocate vessel.tracksToCollision to ic01.primaryTrafficData {
         attribute :>> path = ImplementationPath::primary;
-        attribute :>> scope = "Candidate payload transfer; installed timing, transport and fault handling remain to be specified";
+        attribute :>> scope = "Optical tracks from the companion for association on the primary controller";
+    }
+    allocation tracksToCollisionPrimaryInternal : IC01InternalExchange allocate vessel.tracksToCollision to ic01.primaryController {
+        attribute :>> path = ImplementationPath::primary;
+        attribute :>> scope = "Deliver validated AIS contributions and associated tracks internally to collision assessment, preserving source validity";
     }
     allocation tracksToCollisionRecoveryTrafficData : IC01Exchange allocate vessel.tracksToCollision to ic01.recoveryTrafficData {
         attribute :>> path = ImplementationPath::recovery;
@@ -316,5 +336,25 @@ package BlueDogArchitectureCorrespondence {
     allocation boundaryToRecoveryRecoveryInternal : IC01InternalExchange allocate vessel.boundaryToRecovery to ic01.recoveryController {
         attribute :>> path = ImplementationPath::recovery;
         attribute :>> scope = "Internal interaction of coallocated responsibilities; software scheduling, validity propagation and fault handling remain unresolved";
+    }
+    allocation planningObservationsInternal : BlueDogArchitectureContracts::IC01InternalExchange allocate vessel.planningObservations to ic01.primaryController {
+        attribute path :>> path = BlueDogArchitectureContracts::ImplementationPath::primary;
+        attribute scope :>> scope = "Primary MCU planning interaction; payload, ordering and deadlines require firmware integration evidence";
+    }
+    allocation planningIntentInternal : BlueDogArchitectureContracts::IC01InternalExchange allocate vessel.planningIntent to ic01.primaryController {
+        attribute path :>> path = BlueDogArchitectureContracts::ImplementationPath::primary;
+        attribute scope :>> scope = "Primary MCU planning interaction; payload, ordering and deadlines require firmware integration evidence";
+    }
+    allocation planningTracksInternal : BlueDogArchitectureContracts::IC01InternalExchange allocate vessel.planningTracks to ic01.primaryController {
+        attribute path :>> path = BlueDogArchitectureContracts::ImplementationPath::primary;
+        attribute scope :>> scope = "Primary MCU planning interaction; payload, ordering and deadlines require firmware integration evidence";
+    }
+    allocation planningReserveInternal : BlueDogArchitectureContracts::IC01InternalExchange allocate vessel.planningReserve to ic01.primaryController {
+        attribute path :>> path = BlueDogArchitectureContracts::ImplementationPath::primary;
+        attribute scope :>> scope = "Primary MCU planning interaction; payload, ordering and deadlines require firmware integration evidence";
+    }
+    allocation planningFeedbackInternal : BlueDogArchitectureContracts::IC01InternalExchange allocate vessel.planningFeedback to ic01.primaryController {
+        attribute path :>> path = BlueDogArchitectureContracts::ImplementationPath::primary;
+        attribute scope :>> scope = "Primary MCU planning interaction; payload, ordering and deadlines require firmware integration evidence";
     }
 }

@@ -1,0 +1,11 @@
+[
+  {
+    "directory": "build/analysis/wave-final-20261212-sensitivity",
+    "assessments": 864,
+    "artifactHashesVerified": 867,
+    "sourceHashesVerified": 320,
+    "nativeReplayPassed": true,
+    "physicalEvidenceAccepted": false,
+    "runtimeRevision": "df402e904b2d227aef4718b908adcf3630241706"
+  }
+]

@@ -69,9 +69,10 @@ package BlueDogVerificationRequirements {
     verification def <'V-E-004'> LowEnergyRecoveryVerification {
         metadata plannedTest : VerificationCases::VerificationMethod { kind = VerificationCases::VerificationMethodKind::test; }
         metadata plannedAnalyze : VerificationCases::VerificationMethod { kind = VerificationCases::VerificationMethodKind::analyze; }
-        doc /* Apply the E-004 qualification conditions. Assess every applicable acceptance outcome separately: E-114, E-115, E-116, E-117, E-118, E-119, E-130, E-120, E-132, R-101. */
+        doc /* Apply the E-004 qualification conditions. Independently sweep each rail and cell limit at cold, aged peak load. Inject stale samples, reset, load rebound, repeated failed starts, interrupted charging, conflicting service requests and simultaneous bank faults. Measure latch timing, inhibited outputs, bank independence and continuity including OTA recovery. Challenge PS1 with stale leases, a stalled supervisor, both ownership requests, a stuck feed and lost return sense. Time local isolation separately from watchdog response. Assess every applicable acceptance outcome separately: E-114, E-115, E-116, E-117, E-118, E-119, E-130, E-120, E-132, R-101. */
         objective acceptance {
             verify BlueDogRequirements::lowEnergyRecovery;
+            verify BlueDogRequirementsOperation::brownoutRecovery;
             verify BlueDogRequirementsOperation::lowEnergyEntry;
             verify BlueDogRequirementsOperation::lowEnergyPayloadInhibition;
             verify BlueDogRequirementsOperation::lowEnergyNavigationContinuity;
@@ -87,7 +88,9 @@ package BlueDogVerificationRequirements {
     }
     verification def <'V-E-005'> CommunicationsVerification {
         metadata plannedTest : VerificationCases::VerificationMethod { kind = VerificationCases::VerificationMethodKind::test; }
-        doc /* Apply the E-005 qualification conditions. Assess every applicable acceptance outcome separately: E-120, E-121, E-122, E-123, E-124, E-131, E-137. */
+        doc /* Apply the E-005 qualification conditions. Assess every applicable acceptance outcome separately: E-120, E-121, E-122, E-123, E-124, E-131, E-137, E-153 through E-156.
+         * For the LTE installation, compare complete matched reporting cycles against an active reference with power saving disabled. Record joules per delivered report, delivery gaps and peak input, including weak coverage. An unresolved difference earns no power credit.
+         * Interrupt a selected batch and an image in transit. Confirm the shore copy matches retained records, current reports resume first and the previous image remains usable. Exercise corrupt, unauthorized and wrong-target images, loss of power during staging and a failed first boot. Confirm recovery to a working version and retention of logs and mission status. Demonstrate an authorized version change and return to low-power reporting. Check command deadlines while bulk traffic contends for the link. */
         objective acceptance {
             verify BlueDogRequirements::communications;
             verify BlueDogRequirementsOperation::telemetryDeliveryCadence;
@@ -95,8 +98,39 @@ package BlueDogVerificationRequirements {
             verify BlueDogRequirementsOperation::reconnectCurrentRecord;
             verify BlueDogRequirementsOperation::backlogOrdering;
             verify BlueDogRequirementsOperation::backlogCurrentPriority;
+            verify BlueDogRequirementsOperation::lowPowerTelemetry;
+            verify BlueDogRequirementsOperation::batchLogDownload;
+            verify BlueDogRequirementsOperation::overAirFirmwareUpdate;
+            verify BlueDogRequirementsOperation::bulkTransferPriority;
             verify BlueDogRequirementsOperation::logRetention;
             verify BlueDogRequirementsOperation::reconnectLogPreservation;
+        }
+        return verdict : VerificationCases::VerdictKind = VerificationCases::VerdictKind::inconclusive;
+    }
+    verification def <'V-E-155'> InstalledFirmwareVerification {
+        metadata plannedTest : VerificationCases::VerificationMethod { kind = VerificationCases::VerificationMethodKind::test; }
+        doc /* On each as-built vessel and release, reconcile every image with serials,
+         * manufacturer evidence and running inventory. Record documented unsupported vendor images
+         * separately. Reject unknown status, exemptions for project code and
+         * missing integration for supported devices. For each applicable image record baseline, target, hashes,
+         * firmware dependencies, operator grant, power, outage timing and result.
+         * Demonstrate each path through the actual LTE and rotating interfaces.
+         * Interrupt every transfer and boot phase. Inject duplicate and reordered
+         * chunks, stale and conflicting grants, wrong hardware, insufficient
+         * reserve, lost processor and rollback after repeated reset. Recheck
+         * deadline service and latches on return. Exercise the modem, gateway,
+         * updater, boot and recovery layers themselves with the primary path
+         * unavailable. Prove each fitted spare and both ownership directions.
+         * No debug cable, manual reset or shore-assisted repair counts as recovery. */
+        objective acceptance {
+            verify BlueDogRequirementsOperation::overAirFirmwareUpdate;
+            verify BlueDogRequirementsOperation::firmwareInventory;
+            verify BlueDogRequirementsOperation::firmwareAdmission;
+            verify BlueDogRequirementsOperation::interruptedStaging;
+            verify BlueDogRequirementsOperation::activationAuthority;
+            verify BlueDogRequirementsOperation::autonomousFirmwareRecovery;
+            verify BlueDogRequirementsOperation::runningFirmwareEvidence;
+            verify BlueDogRequirementsOperation::coordinatedRelease;
         }
         return verdict : VerificationCases::VerdictKind = VerificationCases::VerdictKind::inconclusive;
     }
@@ -162,9 +196,10 @@ package BlueDogVerificationRequirements {
     verification def <'V-P-003'> ServiceabilityVerification {
         metadata plannedTest : VerificationCases::VerificationMethod { kind = VerificationCases::VerificationMethodKind::test; }
         metadata plannedInspect : VerificationCases::VerificationMethod { kind = VerificationCases::VerificationMethodKind::inspect; }
-        doc /* Apply the P-003 qualification conditions. Assess every applicable acceptance outcome separately: P-107, P-108, P-109, P-110. */
+        doc /* Apply the P-003 qualification conditions. Attempt entry with live outputs, charger backfeed, a second bank and lost isolation feedback. Reset during exchange and verify that reconnect cannot arm outputs. Repeat for each pack, checking identity, seal and timed access. Assess every applicable acceptance outcome separately: P-107, P-108, P-109, P-110. */
         objective acceptance {
             verify BlueDogRequirements::serviceability;
+            verify BlueDogRequirementsHandling::batteryServiceIsolation;
             verify BlueDogRequirementsHandling::replacementDuration;
             verify BlueDogRequirementsHandling::nondestructiveService;
             verify BlueDogRequirementsHandling::postServiceSealing;

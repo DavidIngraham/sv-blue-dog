@@ -320,6 +320,7 @@ dependency deriveRecoveryPropulsion from recoveryPropulsion to autonomousShoreRe
         comment conditions /* Exercise complete command receipt, authentication failure, replayed sequence numbers, age greater than 30 seconds, and external control during a qualifying attempt. */
     }
     requirement commandIntegrity : CommandIntegrity;
+    #refinement dependency challengeCommandProtection from commandIntegrity to GorgeChallenge::commandIntegrity;
     dependency deriveCommandIntegrity from commandIntegrity to communications {
         metadata rationale : ModelingMetadata::Rationale { text = "Authentication and freshness checks prevent unauthorized or replayed commands from changing the boat's behavior."; }
     }

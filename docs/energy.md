@@ -2,24 +2,98 @@
 
 **OOSEM:** Trades, optimization and analysis · [Current assessment](current-assessment.md)
 
-I compare NR-01's shared equipment with IC-01's additional independent recovery installation. The challenge requires every team to provide a recovery means, but does not require onboard or autonomous recovery. NR-01 relies on team members with a kayak; IC-01 selects onboard shore recovery. Both use one primary perception/guidance processor and no solar. IC-03 retains the IC-01 equipment and adds the separate solar comparison.
+I compare NR-01's shared equipment with IC-01's additional independent recovery installation. The challenge requires every team to provide a recovery means, but does not require onboard or autonomous recovery. NR-01 relies on team members with a kayak; IC-01 selects onboard shore recovery. Both use an MCU vessel controller, one primary perception companion and no solar. IC-03 retains the IC-01 equipment and adds the separate solar comparison.
+
+## What does ship control draw?
+
+For repeated water sampling I first want to know how much energy goes into estimating the boat’s motion, choosing a course and moving the two control surfaces. The [ship control study](simulation-studies.md#what-does-it-cost-to-sample-a-strip) keeps the collision-sensing installation outside that question. It stays powered in the complete budget. These are averages at the equipment bus over 288 short, traffic-free voyages.
+
+| State or control load | Mean W | Wh over 24 h at this mix |
+| --- | ---: | ---: |
+| Satellite receiver, antenna and carrier | 0.1742 | 4.18 |
+| Wind sensor and wired interface | 0.0597 | 1.43 |
+| Accelerometer and gyroscope | 0.0172 | 0.41 |
+| Magnetic heading sensor | 0.00024 | 0.006 |
+| Controller, including planning and navigation | 0.00118 | 0.028 |
+| Local regulator idle | 0.0100 | 0.24 |
+| Wing drive | 0.2623 | 6.29 |
+| Rudder drive | 0.3042 | 7.30 |
+| **State and drives** | **0.8290** | **19.90** |
+
+The simultaneous peak was 8.26 W, before short electrical transients. The two drivers’ assumed standing demand and winding losses together account for 68% of mean drive power. I would measure those first. Reusing a recent plan reduced the processor estimate by only a few microwatts. It made little difference beside the 120 mW antenna and carrier allowance and the 50 mW wired interface allowance on their respective rails.
+
+The [detailed calculation](../reviews/sailing_loop/state_power.md) includes conversion and keeps each overlapping allocation exactly once. The 0.38 W shared distribution and watchdog estimate and 0.32 W remaining attitude interface estimate stay separate. With unused allowance margins, other services, perception, the active science instrument and the minimum safety draw, the full bus averaged 27.61 W. Estimated battery withdrawal averaged 30.69 W. The 24-hour column repeats short-trip activity, including the high startup fraction of satellite reception. It cannot establish endurance.
+
+I would test lower idle demand and better matched motor and gearbox losses. The [component sensitivities](../models/verification-system/state-power.sysml) together reduce the 0.829 W subtotal to 0.418 W at unchanged commands. Retaining the rest of the equipment budget leaves the full bus at 27.36 W. A separate estimate fitted to a commercial 37 mm gearmotor **increases** the subtotal to 0.898 W. I need measured holding, small-angle and stall performance before choosing a drive.
+
+## What would let the wing sleep?
+
+The [worm drive experiment](simulation-studies.md#can-a-worm-drive-hold-the-wing-between-corrections) asks for less than 150 mW averaged across voyages and again across the upwind subset. It also asks for less than 5 mW in standby. Both limits apply to the whole wing assembly at the equipment bus.
+
+A steady wing can still draw current. In the [component budget](../reviews/sailing_loop/worm_assembly.md), the local controller, power supply and other standing loads draw 2.3 mW. Reading the shaft position every 20 ms adds 0.8 mW. That leaves 1.9 mW of margin against the standby target.
+
+![Upwind power breakdown for the prior 200:1 drive and the 108:1 assembly with a 35 ms speed response](../reviews/sailing_loop/assembly-upwind.svg)
+
+The 108:1 assembly slept for 64% of upwind time. Electronics local to the drive cost 29.7 mW on average. Gear loss alone cost 38.1 mW. Together with mechanical work, winding heat and power conversion, total wing demand came to **144.3 mW upwind**. The 5.7 mW margin is small. On the same 16 upwind stress cases, a higher-loss electronics estimate raised the mean from 144.2 to 164.2 mW. Higher starting and running friction raised it to 164.4 mW.
+
+Rough water deserves its own budget. The wing alone averaged 268 mW there and the two drives together averaged 1.18 W, above the 1 W control target. Over all 384 ordinary voyages, the new wing reduced average equipment demand from 27.61 to 27.48 W. With two fewer complete strips, battery cost per complete strip rose from 1.053 to 1.057 Wh. These whole-boat figures use the [recorded W105 equipment allowances](../reviews/sailing_loop/worm_assembly_study.md#how-far-can-these-results-travel), including the earlier AIS receiver. I need [measurements on the complete assembly](validation-plan.md) and a representative mix of sea states to decide whether this trade helps the mission.
+
+## What does a turn cost?
+
+In the [short sailing experiment](simulation-studies.md#how-fast-must-the-wing-turn) I use the load and movement at the wing and rudder to estimate motor energy. A drive holding position, a rotating shaft and a jam draw different amounts. The computer that processes traffic observations draws its assumed peak during avoidance. The instrument uses 10 W while sailing is enabled. The [equipment model](../models/configurations/upwind.sysml) accounts for the cameras and remaining electronics separately.
+
+I also try two hypothetical strips of solar cells on the deck. At each control cycle the simulation projects sunlight onto the tilted deck and checks which parts of the array can see the sun past the mast and moving wing. Battery losses apply to the difference between generation and demand. These short runs use fixed sunlight. To size the bank for several dark days, I would need measured local sunlight, actual panel wiring and a record of power use during sailing, sampling and retrieval.
+
+At 0.60 rad/s the 80 upwind runs averaged 29.09 W at the equipment bus, including 1.11 W for the wing and 0.89 W for the rudder. Battery draw averaged 32.34 W after losses. On 80 mixed runs with the sun 45° above the southern horizon and 600 W/m² direct irradiance, the 0.05 m² array could have delivered 3.60 W without obstructions. Shadows reduced this to 2.42 W before the 0.20 W cost of the solar electronics. The [paired runs](../reviews/sailing_loop/upwind.md) leave a substantial battery deficit even in sunlight.
+
+In the additional 192 upwind runs per speed, battery draw averaged 32.48 W at 1.45 rad/s. The faster boat took less time, so its mean battery use fell to 2.15 Wh per attempt from 2.32 Wh at 0.60 rad/s. I would measure this trade on the same drive under load. The simulation holds conversion efficiency fixed as speed changes.
+
+The original 55-hour budget allows 0.35 W for the two sailing drives. Holding the same course still takes energy because the model charges each moving motor 1 W before useful shaft work. I tried collecting small requests during steady sailing and moving the shaft in brief pulses. The [actuator comparison](../reviews/sailing_loop/actuator_energy.md) keeps the same motor losses and predictive navigation.
+
+![Wing and rudder demand with both controllers on the same 480 reserved runs](../reviews/sailing_loop/actuator-energy.svg)
+
+The drives fell from 2.1472 to 0.9945 W across those runs. The wing spent 32% of the time moving, down from 90%. The whole boat drew 31.35 W from the battery, down from 32.62 W. Peak equipment demand remained close to 39 W. The average conceals real variation. The two drives drew 0.889 W going upwind and 2.451 W in rough water. Five of the 20 weather seeds put the average over 1 W. The [traffic cases](simulation-studies.md#can-small-corrections-wait) still expose losses in sampling coverage. I would keep the 55-hour allowance separate until actual shaft movement and bus current have been logged together.
+
+The [NR-01-W105 experiment](simulation-studies.md#how-does-a-wing-trial-change-the-budget) asks what would happen if either of two short sailing patterns continued. With V1 navigation and the independently timed heave estimate, the drives alone would need an extra **15.5 Wh per day** on ordinary routes or **17.4 Wh per day** in traffic above the [0.35 W allowance](../models/analyses/configuration-energy.sysml). Over the existing 55-hour comparison those differences would be 35.5 and 39.8 Wh respectively. These figures refer to the equipment bus before battery losses. The [primary navigation trial](simulation-studies.md#how-well-can-the-controller-estimate-heave) uses a different set of weather draws. To revise the allowance I need measured demand and the fraction of time a sampling mission actually spends in each condition.
+
+In the [deck layout comparison](../reviews/sailing_loop/solar_opportunities.md), widening two 500 mm strips from 50 to 75 mm kept a 160 mm centre lane. In 48 navigation runs at 1.45 rad/s under the same southern sun, collection rose from 2.59 to 3.92 W. This comparison excludes the disabled periods in fault cases. The added 50 g is an allowance relative to the narrower array. Its effect on stability and recovery still needs checking. Even the largest layout tested would supply only 35.8 Wh after electronics costs under six hours of that fixed light. Running the sample's average load for a day would take about 703 Wh.
+
+The [motion comparison](simulation-studies.md#why-did-the-drives-use-more-power) isolates one way software can change this budget. Giving trim a different heave estimate kept the controller waiting longer for quiet water. The two drives drew an additional 0.378 W across 720 ordinary and traffic runs, equivalent to 9.1 Wh/day at the same mix. Monitoring that estimate separately avoids this change to trim. The electrical cost of the additional computation still needs measurement.
+
+## Would a water-speed instrument save energy?
+
+In the [undocked monitoring study](simulation-studies.md#does-a-water-speed-log-justify-a-service-visit), the provisional motor curve gives 20.48 W at 0.8 m/s through water. Avoiding 15 minutes of motor use saves 5.12 Wh at the equipment bus. A continuously powered sensor would have to draw less than **0.21 W** to save energy on that exchange. Running it for six hours instead raises the break-even power to 0.85 W. That comparison assumes equal observation coverage and ignores startup and data-interface losses. A sensor could also earn its place by preventing a missed visit.
+
+The [two instrument references](../reviews/sailing_loop/water_speed_trade.md) illustrate why power measurements matter. The paddlewheel multisensor's supply limit at 12 V gives a ceiling of 57.6 Wh/day. The two-axis electromagnetic log's listed average gives 60 Wh/day. I cannot rank average consumption from a ceiling. Neither value has been added to the boat's budget.
+
+## Mission comparisons
+
+Weeks of [persistent river observation](simulation-studies.md#persistent-river-monitoring) pose a separate energy question: payload demand and current-compensation propulsion continue between useful sailing periods. That screen uses an explicitly hypothetical common battery/PV allowance across sail-only, hybrid, solar-electric and moored concepts. It supplies no capacity or endurance credit to the installations below. A future selection needs measured payload duty, propulsion demand, panel yield, dark-spell storage and servicing effort together.
+
+The [dock-supported comparison](simulation-studies.md#dock-supported-electric-and-motor-sailing) introduces shore energy and charging downtime. It reports motor bus energy and grid energy separately, including charger and storage losses, and retains a return/retry allowance above protected reserve. A smaller mobile battery is useful only if the return and docking opportunities remain available. The assumed sheltered, shore-powered dock is a different energy system from a floating solar-only dock; the latter would need its own generation, storage and dark-spell analysis. Equal mobile battery/PV allowances do not establish equal installed mass or full campaign cost.
+
+The [wave-coupled operating map](simulation-studies.md#waves-apparent-wind-and-the-assistance-envelope) compares motor power at the achieved progress, so a thrust-limited boat's lower speed cannot be mistaken for the same service at lower energy. Apparent wind changes with combined propulsion. Lost propeller immersion reduces delivered thrust while the model still charges commanded motor power. Measured thrust/power curves, actuator demand, rig drag and ventilation recovery are needed before sizing storage from this comparison.
 
 <a id="installed-load-rollup-and-its-limits"></a>
-The [selected shared assemblies](../models/configurations/installation-shared.sysml), [recovery assemblies](../models/configurations/installation-recovery.sysml) and [packs](../models/configurations/installation-storage.sysml) supply the mass and power estimates used in sizing. The [source register](../evidence/sensing/2026-11-29-installation/sources.json) distinguishes supplier specifications from custom-board, enclosure, mounting and duty estimates. These are concrete engineering selections, not purchased or physically qualified installations.
+The [selected shared assemblies](../models/configurations/installation-shared.sysml), [recovery assemblies](../models/configurations/installation-recovery.sysml) and [packs](../models/configurations/installation-storage.sysml) supply the mass and power estimates used in sizing. The [source register](../evidence/sensing/2026-11-29-installation/sources.json) distinguishes supplier specifications from custom-board, enclosure, mounting and duty estimates. These are engineering selections and allocations, not purchased or physically qualified installations. Housekeeping covers the baseline vessel controller. The AIS account covers N1 reception and decoding plus incremental vessel processing for serial reception and track association. The vessel MCU and its measured load remain open. The retained PCB mass and 0.4 W average / 0.6 W peak shared allowance must cover the expanded function. IC-01 recovery control similarly uses its existing support allowance. These are provisional budget allocations, with no MCU or sleep savings credited.
 
 ## Current candidate budget
+
+I selected [the N1 mast node with local decoding](reference/sensing-configurations.md#how-little-power-can-ais-use). The [continuous watch calculation](../models/analyses/ais.sysml) uses a provisional 150 mW rail allowance for the complete receiver chain. At 90% conversion efficiency that costs **4 Wh/day** at the bus. The A024 reference costs 16 Wh/day on the same basis. The difference is **27.5 Wh over 55 hours** before battery losses and reserve adjustments. I retained the 0.200 kg installation allowance and 2.5 W peak rail allowance until I can weigh the assembly and measure startup current.
 
 | Quantity | NR-01 | IC-01 | IC-03 solar comparison |
 | --- | ---: | ---: | ---: |
 | Selected fixed-equipment estimate | 3.917 kg | 8.907 kg | 8.907 kg plus PV support |
 | Main pack, 4S32P Molicel P45B | 2,004.48 Wh / 10.16 kg | Same | Same |
 | Separate recovery pack, 4S4P | None | 250.56 Wh / 1.42 kg | Same as IC-01 |
-| Sailing electronics/services, lamps on | 17.05 W | 17.05 W | 17.25 W |
-| Adequate-visibility daylight electronics/services | 13.71 W | 13.71 W | 13.91 W |
+| Sailing electronics/services, lamps on | 16.55 W | 16.55 W | 16.75 W |
+| Adequate-visibility daylight electronics/services | 13.21 W | 13.21 W | 13.41 W |
 | Whole-vessel conditional mass | 20.62 kg | 25.61 kg | 26.21 kg |
 | PV area | None | None | 0.20 m² |
 
 Recovery-pack mass is already included in IC-01's fixed-equipment total. The main pack is separate. Wind equipment, structural attachments and modeled sailing drives are also separate, so none is added twice. The whole-vessel result still uses conditional structure/rig/drive estimates and a common fixed-equipment CG location; it is not a weighed article or a completed installation layout.
+
+The daylight figure is a lamp-off operating case. The [service budget](../models/configurations/service-power.sysml) checks installation completeness at the lamps-on sizing duty only.
 
 The [native closure cases](../models/analyses/installation-closure.sysml) pass for both named fixed-equipment fits. Passive brackets and storage accounts require mass and source coverage, without fictitious consumer-power entries. Active assemblies retain paired mode-power estimates and independent allocation limits. A [native budget assessment](../models/analyses/installed-equipment.sysml) checks the selected estimates, recovery exclusion, electrical envelopes and recovery storage. Search admission uses these concrete estimates; it still does not establish hull fit, sailing feasibility or hardware qualification.
 
@@ -28,11 +102,13 @@ The [native closure cases](../models/analyses/installation-closure.sysml) pass f
 | Assembly | Selected hardware | Installed estimate |
 | --- | --- | ---: |
 | Primary navigation | SparkFun MAX-M10S, opposite-orientation GPS-14986 antennas, RF selection and local supply | 0.200 kg |
-| Telemetry | Waveshare SIM7080G LTE-M HAT, antenna and isolated UART interface | 0.100 kg |
-| Primary perception/guidance | Thundercomm C6490 SOM, custom four-CSI carrier, Camera Module 3 Wide banks, QK-A024 AIS, attitude, cooling and wiring | 0.792 kg |
+| Telemetry | SARA-R510S-01B carrier, antenna and shared service interface allowance | 0.100 kg |
+| Primary perception | Thundercomm C6490 SOM, custom four-CSI carrier, Camera Module 3 Wide banks, N1 AIS, attitude, cooling and wiring | 0.792 kg |
 | Signaling | Hella NaviLED Compact/360 heads, Marinco 10035 horns, shape mechanism, drivers and mounts | 2.300 kg |
 | Retained mission records | Swissbit S-56u industrial microSD journal, local supply and socket | 0.025 kg |
 | Distribution/support | TPS543620/TPS55288 rails, watchdog, monitoring, enclosure and harness | 0.500 kg |
+
+For [LTE service](requirements/requirements-safety.md#live-monitoring-and-telemetry) the routine budget assumes three active seconds per 30-second report. I will measure energy from one delivery through the next, including listening, retries and time the network keeps the radio awake. A batch log download sends data to shore. An over-the-air firmware update sends data in the opposite direction and requires storage and installation onboard. I need joules per complete transfer in each direction and the peak supply demand before assigning these activities a daily allowance. I retained the previous mass and power allowances for the selected SARA-R510S-01B carrier pending installed measurements. The two-wire link and optional tuning receiver need their own reconciliation. A firmware transfer also needs enough protected energy for local recovery if the trial fails.
 
 The C6490 module exposes five camera interfaces; the custom carrier uses four. Eight camera heads provide four azimuth sectors in each of two orientation banks, with four cameras active at a time. This adds physical heads without another primary processor or blind-sector scanning. The model retains the detector/tracker/selective-classifier pipeline. Driver/ISP integration for IMX708 Wide, bank transition, marine visibility and achieved throughput remain unproven. The module/carrier price and development cost need a quote; this selection does not establish a low total cost.
 
@@ -42,7 +118,8 @@ The signal assembly includes opposite-orientation heads and horns, plus white/re
 | --- | ---: |
 | Whole primary compute rail including conversion | 5.56 W |
 | Four active camera rails including conversion | 5.56 W |
-| AIS and attitude/carrier interface | 1.00 W |
+| N1 including incremental vessel STM32 work | 0.17 W |
+| Attitude/carrier interface | 0.33 W |
 | Sailing lamps including conversion | 3.33 W |
 | Cellular active/listening average | 0.42 W |
 | Navigation | 0.17 W |
@@ -54,7 +131,7 @@ The host's 5 W and camera's 1.25 W estimates are not demonstrated workload measu
 
 The retained journal is independent of primary boot storage. NR-01 connects it directly to the primary host; IC-01 adds exclusive bus ownership and isolated supply takeover so its recovery controller can access it after primary failure. Record size, atomic writes, brownout integrity and takeover still need implementation/testing.
 
-The selected fixed equipment has an **86.60 W coincident peak design envelope**. The main pack's protected bus design envelope is 200 W at its low-voltage boundary. This comparison excludes sailing-actuator peaks, and neither number is a measured electrical rating. Rail thermal performance, inrush, antenna siting and reconnect behavior remain test needs.
+The selected fixed equipment has an **86.67 W coincident peak design envelope**. The main pack's protected bus design envelope is 200 W at its low-voltage boundary. This comparison excludes sailing-actuator peaks, and neither number is a measured electrical rating. Rail thermal performance, inrush, antenna siting and reconnect behavior remain test needs.
 
 ## IC-01's independent recovery installation
 
@@ -66,17 +143,51 @@ The independent 250.56 Wh pack starts with **180.40 Wh** under the existing usab
 
 NR-01 carries none of this recovery-only equipment, standby demand or recovery storage. Its kayak, crew and retrieval equipment are external team resources with an unassessed team budget. Its primary safety-hold reserve uses two hours of the complete restricted-visibility primary load, losses and uncertainty. That duration must be checked against the team plan; it is not an accepted kayak response guarantee. IC-01's current main reserve protects at least the same hold and retains the modeled main-bank contingency floor. Neither calculation credits transferring energy from the main bank after its failure.
 
+## How does the boat recover from a voltage dip?
+
+The [PS1 design](../cad/power/PS1/README.md) puts a small supervisor on each protected bank. Its [control contract](../models/vehicle/architecture/power-supervisor.sysml) separates supply qualification from the vessel controller’s permission to move. The [KiCad circuit](../cad/power/PS1/PS1.kicad_sch) clears drive permission in hardware. Restoring voltage leaves the latch off until the controller grants a fresh start. The proposed 20 mW standby target per island must fit inside the existing support allowance.
+
+A motor start or a radio burst may pull a supply below the regulator’s operating range while the battery still has enough energy for the voyage. Once the load drops out, the voltage rises. Restarting on that rebound can repeat the failure. [Analog Devices explains the effect of supply resistance on lockout](https://www.analog.com/en/resources/analog-dialogue/articles/2021/02/18/14/04/adding-hysteresis-for-smooth-undervoltage-and-overvoltage-lockout.html).
+
+I would qualify each load rail against its own bank. NR-01 has the main 4S32P pack. IC-01 adds a separate 4S4P recovery pack. Neither a healthy main bus nor an average cell voltage can establish that the weakest cell on the recovery bank will support a start. The [pack model](../models/configurations/installation-storage.sysml) uses 10 V for the four-cell series string in a peak-power calculation. That value sets no operating trip point.
+
+| Event | Proposed response |
+| --- | --- |
+| A cell or rail reaches its falling threshold, protection trips or observations expire | Inhibit affected loads immediately. Keep independent protection active. Record the cause and block firmware activation. |
+| Voltage rebounds after shedding the load | Stay inhibited. Require both cell and rail to reach their higher release limits continuously under a representative test load. A gap or dip restarts the timer. |
+| The supply passes the test | Restore the controller and safety observations first. Reconcile the update journal and control ownership, then restore required services in stages. Check the rail after each step. Defer batch transfers and optional loads. |
+| A stage collapses or the controller resets | Drop qualification. Retain failed starts across resets. Lock out automatic retries at the configured limit until local inspection and recommissioning. Check the independent bank separately. |
+
+A qualified rail grants no permission to move. The [energy requirements](requirements/requirements-energy.md) still require low-energy entry within five seconds at or below protected reserve and exit only after ten continuous minutes above 120% of reserve. Voltage recovery cannot clear that flag. A missed navigation or telemetry deadline during a power fault still counts against the applicable requirement.
+
+To choose the voltage gap I need simultaneous traces of the weakest cell, pack terminals and point-of-load inputs during cold starts, radio bursts, actuator stalls and staged recovery. I would measure rebound, ripple, sensing error and startup sag for each bank at end of service life. The rising threshold must leave enough margin to survive the next load step. Dwell and retry limits also need testing with a weak or intermittent charger. The [verification plan](../models/vehicle/verification/requirements.sysml) includes loss of both banks and failure during an update.
+
+### How can one person change a pack?
+
+The proposed modes apply to the whole vessel. A controller restart cannot cancel local service selection. [TI’s BQ76922 manual, chapter 7](https://www.ti.com/lit/ug/sluucg7/sluucg7.pdf#page=63) distinguishes chip sleep and shutdown behavior. Neither proves that a service connector is isolated from other supplies.
+
+| Mode | Allowed activity and exit condition |
+| --- | --- |
+| Storage | Disconnect discretionary loads and inhibit motion. Measure standing drain and verify a local wake path. |
+| Isolated exchange | Between attempts, hold local isolation and verify no energy at the accessible interface from either pack, charger, solar or service leads. The removed pack remains live internally. No hot swap. |
+| Charge only | Permit protected charging within cell and temperature limits in dry conditions. Inhibit motion and exchange. |
+| Powered diagnostics | Supply only the intended service circuits with limited current. Prevent backfeed and keep drives inhibited. |
+| Recommissioning | Require local release. Check pack identity, polarity, retention, seals and protection. Qualify the rails in stages before a controlled actuator check. |
+| Operation | Apply normal authority, reserve and fault rules. An ordinary brownout can recover autonomously within the retry budget. |
+
+I would time the complete exchange including isolation and reinstatement against the [30-minute replacement requirement](requirements/requirements-practicality.md). The demonstration needs one operator with hand tools, intact bonded joints and a check of sealing and actuator travel. Repeat for each installed bank.
+
 ## Solar credit and weather availability
 
-The [native chronological cases](../models/analyses/configuration-energy.sysml) use the existing 55-hour profile, current selected loads and the separate 0.35 W average sailing-actuation study input. Daylight lamp-off credit requires adequate visibility. The NR-01 restricted-visibility case keeps lamps on and uses ten seconds of horn operation per two minutes throughout; it is an engineering exposure, not a substituted navigation rule.
+The [native chronological cases](../models/analyses/configuration-energy.sysml) use the existing 55-hour profile, current selected loads and the separate 0.35 W average sailing-actuation study input. Daylight lamp-off credit requires adequate visibility. The NR-01 restricted-visibility case keeps lamps on and uses ten seconds of horn operation per two minutes throughout; it is an out-of-envelope stress study, not an admitted mission or a substituted navigation rule. The [operating plan](../models/configurations/operations.sysml) excludes planned fog operation. Existing equipment and conservative contingency loads remain pending a qualified smaller sounder and supported withdrawal/retrieval interval; no battery reduction is credited yet.
 
 | Native 55-hour case | Minimum energy above protected reserve |
 | --- | ---: |
-| IC-01 or NR-01, declared daylight lamp credit | 369.2 Wh |
-| IC-01, lamps always on | 324.8 Wh |
-| NR-01, lamps always on and restricted-visibility horn exposure | 145.6 Wh |
-| IC-03, illustrative sun | 613.5 Wh |
-| IC-03, zero harvest | 357.0 Wh |
+| IC-01 or NR-01, declared daylight lamp credit | 401.1 Wh |
+| IC-01, lamps always on | 356.7 Wh |
+| NR-01, lamps always on and restricted-visibility horn exposure | 177.5 Wh |
+| IC-03, illustrative sun | 644.1 Wh |
+| IC-03, zero harvest | 388.9 Wh |
 
 The 4S32P main pack uses the cell's minimum 4.35 Ah capacity. Its modeled mass includes cells, protection, busbars, holders, sealed housing and restraint. The native comparisons retain positive reserve headroom in the normal and restricted-visibility cases. Cold/aged usable capacity and actual passage duration remain unmeasured; extra energy margin is not proof of endurance.
 
@@ -150,6 +261,8 @@ The [wind-observation thread](requirements/requirements-autonomy.md#wind-observa
 | Bluetooth Portable Mini | Component experiments | Its own battery, charged ashore |
 
 The [native equipment record](../models/configurations/wind-equipment.sysml) retains supplier specifications and installation allowances.
+
+The wired sensor’s quoted 0.15 mA at 5 V applies at **one reading per second**. The [ship control experiment](simulation-studies.md#what-does-it-cost-to-sample-a-strip) delivers five. I use 3.75 mW for the sensor itself as a provisional rate scaling. The existing 50 mW interface allowance dominates that estimate. I would measure the complete mounted link at both rates and check command performance before accepting any reduction.
 
 The portable sensor carries its own battery and is charged ashore. Its supplier runtime is a planning input for individual tests. The sizing allocation budgets the wired sensor continuously, including conversion losses and an interface allowance. Installed mass includes the mount and cabling; the sizing model accounts for the installation's elevated center of gravity. These allowances and their sources live in the [equipment model](../models/configurations/acoustic-equipment.sysml), separately from the manufacturer's specifications.
 

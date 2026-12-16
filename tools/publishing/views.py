@@ -20,7 +20,7 @@ class ViewBlock:
 
     target: str
     source: str
-    direction: str = "BT"
+    direction: str | None = "BT"
     report: bool = False
     statements: bool = False
     statement_names: tuple[str, ...] | None = None
@@ -35,7 +35,9 @@ class ViewBlock:
         statements = "statements=true" in parts
         parts = [part for part in parts if part != "statements=true"]
         if len(parts) not in (2, 3) or not re.fullmatch(QUALIFIED, parts[1]):
-            raise ValueError("Use: sysml-view Package::view [direction=BT|TB|LR|RL]")
+            raise ValueError(
+                "Use: sysml-view Package::view [direction=BT|TB|LR|RL|auto]"
+            )
         if parts[0] == "sysml-report":
             if source.strip() or len(parts) != 2:
                 raise ValueError(
@@ -43,7 +45,9 @@ class ViewBlock:
                 )
             return cls(parts[1], "", report=True)
         direction = "BT" if len(parts) == 2 else parts[2].removeprefix("direction=")
-        if direction not in {"BT", "TB", "LR", "RL"}:
+        if direction == "auto":
+            direction = None
+        elif direction not in {"BT", "TB", "LR", "RL"}:
             raise ValueError("Invalid view direction")
         # This is an authoring restriction, not a SysML parser. The native parser
         # resolves the model and checks actual syntax/semantics below.
@@ -84,22 +88,28 @@ class ViewBlock:
             if statements
             else ""
         )
+        # Native sequence diagrams have no graph direction.
+        layout = (
+            f'attribute redefines direction = "{self.direction}";'
+            if self.direction
+            else ""
+        )
         return (
             self.source
-            + f'''
+            + f"""
 package PageBuild{index} {{
     private import DocumentQueries::*;
     {statements}
     part def Content :> Document {{
         attribute redefines title = "";
         part diagram : Diagram {{
-            attribute redefines direction = "{self.direction}";
+            {layout}
             ref redefines source = {self.target};
         }}
         {details}
     }}
 }}
-'''
+"""
         )
 
 

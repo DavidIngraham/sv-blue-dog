@@ -90,6 +90,17 @@ package BlueDogRequirementsHandling {
         end #derive target ::> soloRetrieval;
     }
 
+    requirement def <'P-111'> BatteryServiceIsolation {
+        metadata workStatus : ModelingMetadata::StatusInfo { status = ModelingMetadata::StatusKind::open; }
+        doc /* Between attempts the vessel shall permit battery exchange only with verified local isolation of the service boundary and inhibited motion. */
+        comment conditions /* Distinguish storage, isolated exchange, charge only, powered diagnosis, recommissioning and operation. Prevent backfeed from other banks, harvesters and service leads. No live exchange. Keep isolation across reset and communications loss. Require local release and fresh pack, protection, seal and bus checks before return. Include isolation and reinstatement in the replacement time. */
+    }
+    requirement batteryServiceIsolation : BatteryServiceIsolation;
+    #refinement dependency detailBatteryServiceIsolation from BlueDogRequirementsHandling::batteryServiceIsolation to BlueDogRequirements::serviceability {
+        metadata workStatus : ModelingMetadata::StatusInfo { status = ModelingMetadata::StatusKind::open; }
+        metadata rationale : ModelingMetadata::Rationale { text = "Proposed system condition for battery service and power continuity. Verify on both installed bank configurations."; }
+    }
+
     requirement def <'P-107'> ReplacementDuration {
         metadata workStatus : ModelingMetadata::StatusInfo { status = ModelingMetadata::StatusKind::open; }
         doc /* Each P-003 replacement shall take no more than 30 minutes. */

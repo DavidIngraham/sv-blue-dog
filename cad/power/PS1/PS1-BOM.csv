@@ -1,0 +1,19 @@
+References,Schematic value,Per bank,Two banks,Candidate part or selection note
+C1,10u 50V,1,2,X7R verify effective capacitance at 16.8 V
+C2,22u 10V,1,2,X7R verify effective capacitance at 3.3 V
+C3 C4 C5 C6 C7,100n,5,10,X7R 16 V one per IC U2-U6
+J1,Protected input,1,2,2 positions keyed protected input
+J2,PS1 logic,1,2,5 positions bank-local logic
+J3,Drive control,1,2,9 positions bank-local interlock
+L1,10uH,1,2,Coilcraft LPS4018-103MLC
+R1 R4 R5,47k,3,6,1%
+R2,267k 0.1%,1,2,Thin film 0.1% match drift
+R3,10k 0.1%,1,2,Thin film 0.1% match drift
+R6 R7 R8 R9 R10 R11 R12,100k,7,14,1%
+R13,10k,1,2,1%
+U1,TPS62177DQC,1,2,TPS62177DQCR
+U2,TPS3808G01DBV,1,2,TPS3808G01DBVR
+U3,TPS3431SDRB,1,2,TPS3431SDRBR
+U4,SN74HCS21PW,1,2,SN74HCS21PWR
+U5,SN74LVC1G08DBV,1,2,SN74LVC1G08DBVR
+U6,SN74LVC1G74DCT,1,2,SN74LVC1G74DCTR

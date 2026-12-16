@@ -2,7 +2,7 @@
 
 **OOSEM:** Trades, optimization and analysis · [Current assessment](current-assessment.md)
 
-**IC-01 is my reference design for sizing the first physical boat.** Its [selected equipment](../models/configurations/installation-shared.sysml) uses one C6490 primary processor and four active camera sectors, with a second physical orientation bank. The selected assemblies produce **17.05 W nighttime / 13.71 W daylight** electronics estimates. Its batteries are a **2,004.48 Wh main pack** and **250.56 Wh independent recovery pack**. The native whole-vessel estimate is **25.61 kg**, at unchanged dimensions; NR-01 allocates retrieval to team members with a kayak, omits all onboard recovery-only equipment and is **20.62 kg**. Both fixed-equipment budgets close against engineering estimates. Custom carrier/driver development, installation layout, actual power and physical qualification remain open. Earlier mission and sailing results retain their original configurations.
+**IC-01 is my reference design for sizing the first physical boat.** Its [selected equipment](../models/configurations/installation-shared.sysml) uses one C6490 primary processor and four active camera sectors, with a second physical orientation bank. The selected assemblies produce **16.55 W nighttime / 13.21 W daylight** electronics estimates. Its batteries are a **2,004.48 Wh main pack** and **250.56 Wh independent recovery pack**. The native whole-vessel estimate is **25.61 kg**, at unchanged dimensions; NR-01 allocates retrieval to team members with a kayak, omits all onboard recovery-only equipment and is **20.62 kg**. Both fixed-equipment budgets close against engineering estimates. Custom carrier/driver development, installation layout, actual power and physical qualification remain open. Earlier mission and sailing results retain their original configurations.
 
 The [navigation-rule replay](encounter-feasibility.md#navigation-assessments-in-the-ic-01-replay)
 retains the earlier 1,300 Wh configuration. It produces earlier aborts when encounter
@@ -90,7 +90,13 @@ The [power and energy budgets](energy.md#current-candidate-budget) distinguish t
 
 I compare alternatives under the 1.2 m overall-length limit, including the space swept by the wing and rudder. Separate searches seek lower mass and shorter passage time. That leaves the choice visible: I can compare any savings against recovery capability, construction effort and cost. The [sizing method](sizing.md) explains the variables and acceptance checks.
 
-The archived search has not yet produced a useful spread of feasible alternatives. Its accepted results stayed close to the 1.2 m starting design; attempts at 1.0 and 0.8 m remain unresolved. That makes IC-01 a concrete basis for refinement, while leaving smaller designs an open question.
+The [archived search](../evidence/runs/2026-10-13-srr-frontier/srr-frontier.json) reached its six-iteration limit in all six solves. The retained 1.2 m passage candidate kept all 77 normalized starting values, including the mast station. I therefore treat the 17.8 cm aft mast inherited by NR-01 as a starting assumption. The 1.0 and 0.8 m alternatives remain unresolved.
+
+The [sizing search](../tools/boat_analysis/optimization/frontier.py) now compares independent mast starts and records whether a retained feasible point improved on its start and coincided with a converged solution. For a different question, how well a fixed hull handles a short sampling reach, I compare [rig layouts under feedback control](simulation-studies.md#where-should-the-wing-turn). A mast near midships and a forward mast both merit testing. This short trial cannot select a passage design.
+
+The [reversible crescent experiment](simulation-studies.md#can-the-crescent-exchange-leading-edges) keeps the forward mast station. Its shaft passes through the curved mean line halfway between interchangeable ends. The leading 20.37 kg trial covered all six sampling cells in 133 of 144 validation runs. The [recovery check](structures-and-recovery.md#follow-buoyancy-and-mass-through-a-capsize) found unstable pitch near inversion. I would keep this as a simulator and tank experiment.
+
+The [loaded speed comparison](simulation-studies.md#how-fast-must-the-wing-turn) holds this geometry fixed and changes how early the boat turns and how quickly the wing can follow. I check sampling coverage and crossing traffic alongside the upwind finish rate. The [energy calculation](energy.md#what-does-a-turn-cost) follows the equipment through each maneuver.
 
 <details>
 <summary>Archived search evidence and configuration limits</summary>

@@ -32,8 +32,67 @@ The small [project description](project.sysml) records the project and owner int
 | `configurations/` | Candidate, equipment and illustrative inputs: `BlueDogConfigurationIC01` |
 | `vehicle/verification/` | Verification plans, definitions and satisfaction assertions |
 | `vehicle/verification/regression/` | Model-owned executable scenarios: `BlueDogRegressionMissionTool` |
+| `verification-system/` | Simulation-system requirements, logical responsibilities and qualification plans; separate from vessel obligations |
 | `evidence/` | Source evidence and separately generated recorded-result projections |
 | `libraries/` | Reusable calculations and domain schemas independent of Blue Dog |
+
+The HAB research study separates [scientific context and observation roles](missions/hab-science.sysml),
+[literature evidence](evidence/hab-literature.sysml), the [review configuration](configurations/hab-study.sysml),
+and [scoped data gaps and challenge recommendations](analyses/hab-data-gaps.sysml).
+[Native queries](vehicle/verification/hab-queries.sysml) check evidence/product/response links.
+These conceptual science roles are not installed vessel equipment or new challenge rules.
+
+The [methane extension configuration](configurations/methane-study.sysml) adds
+[scientific products and roles](missions/methane-science.sysml), [peer-reviewed evidence](evidence/methane-literature.sysml)
+and a [qualitative observation-concept comparison](analyses/methane-monitoring.sysml).
+[Native methane queries](vehicle/verification/methane-queries.sysml) check its evidence,
+product and allocated-response links. Dissolved concentration, diffusive flux and
+bubble flux remain distinct products; fixed deployment and chamber method can be combined.
+Costs, installed resources and scientific acceptance remain unmeasured.
+
+The [persistent river mission](missions/persistent-monitoring.sysml) extends this
+study to weeks of station-area observation and repeat transects. Its [configuration](configurations/persistent-monitoring.sysml)
+owns four modalities and provisional study inputs; [native calculations and assessment](analyses/persistent-monitoring.sysml)
+reuse mission energy and distinguish measurement opportunities from accepted data.
+Python extends the existing sailing simulation components for powered and moored
+execution. [Boundary objectives](vehicle/verification/regression/monitoring-cases.sysml)
+and external numerical checks cover reserve, dwell, drift and retention behavior.
+
+The [dock-supported mission](missions/dock-monitoring.sysml) allocates sortie scheduling,
+return, capture, charging and reference observations. Its [configuration](configurations/dock-monitoring.sysml)
+compares electric and simultaneous motor-sailing with directional waves and shore charging.
+[Native calculations](analyses/dock-monitoring.sysml) own combined thrust, reserve allowance,
+capture admission and energy; [queries and boundaries](vehicle/verification/dock-monitoring.sysml)
+support numerical checks. [Transfer evidence](evidence/dock-monitoring.sysml) does not calibrate
+the provisional force or docking limits. Earlier undocked evidence retains its original scope.
+
+The [wave-monitoring configuration](configurations/wave-monitoring.sysml) extends that comparison
+with apparent wind under motor assistance and a provisional heave/pitch/roll response family.
+[Native force and dispersion calculations](analyses/wave-monitoring.sysml) support paired
+operating maps and the same dock-cycle engine. [Verification objectives](vehicle/verification/wave-monitoring.sysml)
+separate motion-domain coverage, instrument eligibility and physical tests; [literature](evidence/wave-monitoring.sysml)
+supports the mechanisms without supplying calibrated craft coefficients.
+
+The [simulator trade](analyses/simulator-trade.sysml) retains the Rust simulation,
+React frontend and C++ rendering direction. Its criteria, uncertainty intervals
+and noncompensable gates are native model elements. The [environment contract](verification-system/environment.sysml)
+and [proposed slice](configurations/simulation-study.sysml) identify the shared
+field and next evidence. Renderer candidates and defined qualification objectives
+do not establish implementations, accepted scores or physical validity.
+
+The [W1 Rev B configuration](configurations/ultrasonic-wind-w1b.sysml) owns the
+adjacent-path schedule, shared transmit selector and dual acquisition assumptions.
+Its [analysis](analyses/ultrasonic-wind-w1b.sysml) reuses the reflected-path
+calculations and compares four concurrent shots with eight sequential shots.
+The [Rev B fixture](../cad/wind/W1B/README.md) remains experimental.
+
+The [Rev C configuration](configurations/ultrasonic-wind-w1c.sysml) keeps the adjacent paths and specifies the hybrid receiver and 470 Ω drive arms. Its [analysis](analyses/ultrasonic-wind-w1c.sysml) supplies timing, cost and power estimates for the [bench board](../cad/wind/W1C/README.md).
+
+The [Rev A W1 masthead prototype configuration](configurations/ultrasonic-wind-w1.sysml)
+owns the reflected geometry, electronics, procurement allowances and power inputs.
+Its [native study](analyses/ultrasonic-wind-w1.sysml) checks conditional timing,
+cost and energy arithmetic. The [bench plan](../reviews/ultrasonic_wind/README.md)
+separates those calculations from unexecuted acoustic and installed qualification.
 
 Keep source files below 1,000 lines, usually below 500. Split a growing package
 by engineering responsibility, not by arbitrary line count. New files declare
@@ -297,7 +356,7 @@ Named configurations own design values and capability assumptions. For the IC-01
 
 Maintain the distinction between descriptive scenarios, executed supervisory decisions, conditional numerical feasibility and accepted physical evidence. Required observations that are missing must not silently become confirmed capability. Qualification and recovery obligations belong in the [mission](missions/mission.sysml) and [vehicle requirements](vehicle/requirements/mission.sysml); [mission logic](vehicle/behavior/mission-policy.sysml) implements supervisory policy. State transitions, persistence and reset conditions must agree with those obligations. Test both fault entry and restoration, including interacting faults and event ordering where relevant, rather than inferring policy from a successful nominal run.
 
-Report native pass, fail, inconclusive and error outcomes without collapsing missing input into success. Not-applicable is a separate scope decision (for example, future ocean requirements during a Gorge review), not a fabricated fifth native verdict. Analysis completion with a `reserveFits=false` output means the calculation ran; it does not mean the recovery route passed.
+Report native pass, fail, inconclusive and error outcomes without collapsing missing input into success. Not-applicable is a separate scope decision (for example, inactive ocean-study requirements during a Gorge review), not a fabricated fifth native verdict. Analysis completion with a `reserveFits=false` output means the calculation ran; it does not mean the recovery route passed.
 
 Existing immutable evidence retains its source revision, original policy and configuration. New outputs record the actual source hashes, model hash, runtime revision and named subject; a Git commit alone is insufficient when the source tree is modified. Never rewrite historical projections to make them describe the current boat.
 
@@ -316,6 +375,19 @@ Before relying on an MCP result, confirm the server's workspace and runtime revi
 Candidate interface payload context and parameterized applicability predicates live in `BlueDogArchitectureInterfaces`. They preserve the distinction between producer validity, consumer freshness, configuration/frame applicability and current command authority. No default freshness bound, synchronized clock or controller arbitration is implied. IF-01 through IF-05 record the outstanding engineering decisions; schema completion is not transport implementation or integration acceptance.
 
 `BlueDogBehavior::Contracts` holds partial executable consumer and qualification-restoration actions. Keep producer validity separate from consumer usability, and command applicability separate from current operational permission. Recovery enable respects known nonqualifying state and a durable disqualification acknowledgment; the outcome record follows actual actuation disposition. Required timing, storage atomicity, scheduling and physical implementation remain explicit open issues, not consequences of an allocation. New-attempt initialization and watchdog restoration are different operations.
+
+`BlueDogPlanningArchitecture` decomposes primary sailing guidance into situation
+estimation, receding-horizon reach planning, tactical maneuver planning and
+feedback control. Typed intent/plan/directive/feedback and uncertainty contracts
+live in `vehicle/architecture/planning.sysml`; candidate algorithms live in
+`vehicle/decisions/planning.sysml`. `BlueDogPlanningBehavior` contains only partial
+executable arbitration, with model-owned boundary/fault cases. It does not
+implement those algorithms or supersede existing supervisory permissions.
+`BlueDogPlanningConfiguration` identifies IC-01 and NR-01 primary study contexts;
+`BlueDogPlanningStudy` and `BlueDogPlanningVerification` separate planned
+comparisons, native checks and missing physical evidence. Wave truth remains
+outside operational planner inputs. Existing conceptual guidance and historical
+results retain their original scope.
 
 `BlueDogCommandScheduling` owns conceptual delivery, maneuver lockout, achieved
 completion and cancellation decisions. Its typed action consumes explicit state

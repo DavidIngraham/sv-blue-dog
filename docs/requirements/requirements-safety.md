@@ -4,7 +4,13 @@
 
 Finishing the course cannot take priority over other river users. The boat needs onboard traffic assessment, conspicuous behavior and a recovery response when a required safety capability is lost. Shore telemetry lets me observe the attempt; intervention ends qualification.
 
+The [challenge rules](../../models/gorge-challenge.sysml) apply to the whole operation, including the team. Entry evidence identifies hardware and software, operating limits, operator competence and coverage, command authority, recovery readiness and applicable external coordination. Safety responsibilities continue through retrieval. Material changes require reassessment of affected evidence; organizer approval is distinct from regulatory authorization.
+
+These owner-defined obligations draw on the operating-plan and coordination intent of [USCG 5P-WI-002(1), sections D and F](https://www.dco.uscg.mil/Portals/9/DCO%20Documents/5p/CG-5PC/CG-CVC/CVC_MMS/5P-WI-002%281%29%20Oversight%20of%20Unmanned%20Autonomous%20and%20Remote-Control%20Operations-Final.pdf). The guidance is not itself a regulation. Blue Dog's [allocated requirements](../../models/vehicle/requirements/operations-assurance.sysml) retain optional onboard recovery and safe autonomous continuation during communications outages. Authentication, freshness, replay rejection and exclusive authority protect emergency control; an operator cannot suppress a necessary safety response.
+
 ## Traffic and operating boundary
+
+The [proposed AIS receiver requirements](../../models/vehicle/requirements/ais.sysml) cover simultaneous listening on both local channels, delivery of position reports, stale data and loss of the receiver. I would test [receiver alternatives](../reference/sensing-configurations.md#how-little-power-can-ais-use) against the same encounters. A silent radio gives no assurance that the water is clear.
 
 The boat must observe relevant traffic, assess conflicts and act within its timing and maneuvering capability. Distance depends on target class, relative motion, uncertainty, reviewed clearance and achieved response, including hazards arriving during an occupied maneuver. Timely acquisition and track reliability are separate evidence obligations. Occupied kayaks, stand-up paddleboards, people in the water and unoccupied craft remain distinct cases; uncertain occupancy must not receive a presumed low-consequence treatment. The [allocation reference](../reference/encounter-envelope.md) identifies the still-unresolved acceptance criteria.
 
@@ -84,6 +90,7 @@ package Page_safety_19 {
         expose BlueDogRequirementsSafety::abortLatchDeadline;
         expose BlueDogRequirementsOperation::challengeMotorInhibition;
         expose BlueDogRequirements::commandIntegrity;
+        expose GorgeChallenge::commandIntegrity;
         expose BlueDogRequirements::communications;
         expose BlueDogRequirementsSafety::controlLossLocationContinuity;
         expose BlueDogRequirementsSafety::deploymentComplianceRecord;
@@ -117,6 +124,7 @@ package Page_safety_19 {
         expose GorgeChallenge::sailingPropulsion;
         expose GorgeChallenge::transGorgeChallenge;
         expose GorgeChallenge::unassistedAttempt;
+        metadata Layout about GorgeChallenge::commandIntegrity { x = 960; y = 3200; }
         metadata Layout about BlueDogRequirementsSafety::abortLatchDeadline { x = 0; y = 0; }
         metadata Layout about BlueDogRequirementsOperation::challengeMotorInhibition { x = 320; y = 0; }
         metadata Layout about BlueDogRequirements::commandIntegrity { x = 640; y = 0; }
@@ -211,6 +219,8 @@ package Page_safety_20 {
 
 ## Live monitoring and telemetry
 
+I want to check the boat’s health over LTE, fetch a selected batch of logs and install authorized firmware remotely. The [communications requirements](../../models/vehicle/requirements/operation.sysml) distinguish those jobs. In low-power mode I compare energy for the same delivered reports, keeping the 30-second delivery interval with a working link. A log download or firmware transfer must yield to current reports and commands. Receiving an image gives no permission to activate it. All project code, including boot and recovery software, and all vendor images with field update support need a remote installation path. A supplier image with documented lack of field update support stays in the inventory as exempt. The [update sequences](../architecture.md#how-can-the-boat-update-its-own-communications-path) show how an interrupted update should leave the boat recoverable. The [verification plan](../../models/vehicle/verification/requirements.sysml) includes an interrupted transfer and recovery after a failed boot.
+
 Telemetry supports observation without becoming a required control link. Lost communications must preserve autonomous decisions, and important events must remain available after reconnection.
 
 <details>
@@ -222,9 +232,21 @@ package Page_safety_21 {
     private import DiagramLayout::*;
     view thread : GeneralView {
         filter @SysML::RequirementUsage;
+        expose BlueDogRequirementsOperation::firmwareInventory;
+        expose BlueDogRequirementsOperation::firmwareAdmission;
+        expose BlueDogRequirementsOperation::interruptedStaging;
+        expose BlueDogRequirementsOperation::activationAuthority;
+        expose BlueDogRequirementsOperation::autonomousFirmwareRecovery;
+        expose BlueDogRequirementsOperation::runningFirmwareEvidence;
+        expose BlueDogRequirementsOperation::coordinatedRelease;
+        expose BlueDogRequirementsOperation::lowPowerTelemetry;
+        expose BlueDogRequirementsOperation::batchLogDownload;
+        expose BlueDogRequirementsOperation::overAirFirmwareUpdate;
+        expose BlueDogRequirementsOperation::bulkTransferPriority;
         expose BlueDogRequirementsOperation::backlogCurrentPriority;
         expose BlueDogRequirementsOperation::backlogOrdering;
         expose BlueDogRequirements::commandIntegrity;
+        expose GorgeChallenge::commandIntegrity;
         expose BlueDogRequirements::communications;
         expose BlueDogRequirements::energyAwareness;
         expose BlueDogRequirementsOperation::logRetention;
@@ -247,6 +269,18 @@ package Page_safety_21 {
         expose GorgeChallenge::sailingPropulsion;
         expose GorgeChallenge::transGorgeChallenge;
         expose GorgeChallenge::unassistedAttempt;
+        metadata Layout about GorgeChallenge::commandIntegrity { x = 0; y = 3200; }
+        metadata Layout about BlueDogRequirementsOperation::firmwareInventory { x = 0; y = 3200; }
+        metadata Layout about BlueDogRequirementsOperation::firmwareAdmission { x = 320; y = 3200; }
+        metadata Layout about BlueDogRequirementsOperation::interruptedStaging { x = 640; y = 3200; }
+        metadata Layout about BlueDogRequirementsOperation::activationAuthority { x = 960; y = 3200; }
+        metadata Layout about BlueDogRequirementsOperation::autonomousFirmwareRecovery { x = 0; y = 3600; }
+        metadata Layout about BlueDogRequirementsOperation::runningFirmwareEvidence { x = 320; y = 3600; }
+        metadata Layout about BlueDogRequirementsOperation::coordinatedRelease { x = 640; y = 3600; }
+        metadata Layout about BlueDogRequirementsOperation::lowPowerTelemetry { x = 0; y = 2800; }
+        metadata Layout about BlueDogRequirementsOperation::batchLogDownload { x = 320; y = 2800; }
+        metadata Layout about BlueDogRequirementsOperation::overAirFirmwareUpdate { x = 640; y = 2800; }
+        metadata Layout about BlueDogRequirementsOperation::bulkTransferPriority { x = 960; y = 2800; }
         metadata Layout about BlueDogRequirementsOperation::backlogCurrentPriority { x = 0; y = 0; }
         metadata Layout about BlueDogRequirementsOperation::backlogOrdering { x = 320; y = 0; }
         metadata Layout about BlueDogRequirements::commandIntegrity { x = 640; y = 0; }
@@ -296,6 +330,7 @@ package Page_safety_22 {
         expose BlueDogRequirementsCommunications::acknowledgmentQueueing;
         expose BlueDogRequirementsOperation::challengeMotorInhibition;
         expose BlueDogRequirements::commandIntegrity;
+        expose GorgeChallenge::commandIntegrity;
         expose BlueDogRequirements::communications;
         expose BlueDogRequirementsOperation::criticalEventRecording;
         expose BlueDogRequirements::energyAwareness;
@@ -320,6 +355,7 @@ package Page_safety_22 {
         expose GorgeChallenge::sailingPropulsion;
         expose GorgeChallenge::transGorgeChallenge;
         expose GorgeChallenge::unassistedAttempt;
+        metadata Layout about GorgeChallenge::commandIntegrity { x = 0; y = 2800; }
         metadata Layout about BlueDogRequirementsCommunications::acceptedCommandDeadline { x = 0; y = 0; }
         metadata Layout about BlueDogRequirementsCommunications::acknowledgmentQueueing { x = 320; y = 0; }
         metadata Layout about BlueDogRequirementsOperation::challengeMotorInhibition { x = 640; y = 0; }
@@ -411,6 +447,32 @@ package Page_safety_process {
         expose GorgeChallenge::navigationEntryEvidence;
         expose GorgeChallenge::operatorSafetyIntervention;
         expose GorgeChallenge::navigationAdjudication;
+        expose GorgeChallenge::declaredOperatingLimits;
+        expose GorgeChallenge::safeAbortResponse;
+        expose GorgeChallenge::recoveryMeans;
+        expose GorgeChallenge::operatorReadiness;
+        expose GorgeChallenge::commandIntegrity;
+        expose GorgeChallenge::externalCoordination;
+        expose BlueDogRequirementsOperations::operatingEnvelope;
+        expose BlueDogRequirementsOperations::abortThroughRetrieval;
+        expose BlueDogRequirementsOperations::recoveryReadiness;
+        expose BlueDogRequirementsOperations::teamReadiness;
+        expose BlueDogRequirementsOperations::protectedControl;
+        expose BlueDogRequirementsOperations::deploymentCoordination;
+        expose BlueDogRequirementsOperations::operatingPlan;
+        metadata Layout about GorgeChallenge::declaredOperatingLimits { x = 0; y = 1200; }
+        metadata Layout about GorgeChallenge::safeAbortResponse { x = 320; y = 1200; }
+        metadata Layout about GorgeChallenge::recoveryMeans { x = 640; y = 1200; }
+        metadata Layout about GorgeChallenge::operatorReadiness { x = 0; y = 1600; }
+        metadata Layout about GorgeChallenge::commandIntegrity { x = 320; y = 1600; }
+        metadata Layout about GorgeChallenge::externalCoordination { x = 640; y = 1600; }
+        metadata Layout about BlueDogRequirementsOperations::operatingEnvelope { x = 0; y = 2000; }
+        metadata Layout about BlueDogRequirementsOperations::abortThroughRetrieval { x = 320; y = 2000; }
+        metadata Layout about BlueDogRequirementsOperations::recoveryReadiness { x = 640; y = 2000; }
+        metadata Layout about BlueDogRequirementsOperations::teamReadiness { x = 0; y = 2400; }
+        metadata Layout about BlueDogRequirementsOperations::protectedControl { x = 320; y = 2400; }
+        metadata Layout about BlueDogRequirementsOperations::deploymentCoordination { x = 640; y = 2400; }
+        metadata Layout about BlueDogRequirementsOperations::operatingPlan { x = 0; y = 2800; }
         metadata Layout about GorgeChallenge::transGorgeChallenge { x = 0; y = 0; }
         metadata Layout about GorgeChallenge::navigationRules { x = 320; y = 0; }
         metadata Layout about GorgeChallenge::navigationRuleApplicability { x = 0; y = 400; }

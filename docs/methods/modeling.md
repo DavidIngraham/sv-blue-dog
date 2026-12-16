@@ -4,7 +4,7 @@
 
 I want to be able to follow a design decision back to the mission that caused it. This is how I use SysML to keep requirements, rationale, architecture and verification connected in the [current assessment](../current-assessment.md). It starts with mission intent and ends with links that make later design decisions and test results easier to interpret.
 
-I begin with the finite Gorge challenge, then make the vehicle’s obligations precise enough to evaluate. The eventual ocean mission has separate applicability. A requirement statement states the obligation; its conditions identify the qualification context. Rationale explains why an obligation or design choice exists without becoming another acceptance criterion.
+I begin with the finite Gorge challenge, then make the vehicle’s obligations precise enough to evaluate. The longer-term environmental sampling goal needs its own scientific and affordability criteria before I can allocate payload requirements. A requirement statement states the obligation; its conditions identify the qualification context. Rationale explains why an obligation or design choice exists without becoming another acceptance criterion.
 
 For example, the vehicle's ordered gate crossings refine the challenge's course-completion obligation. The statement and relationship below are read from the model at publication time.
 

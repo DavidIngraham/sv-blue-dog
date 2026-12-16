@@ -1,0 +1,25 @@
+References,Trial MPN,Source
+U1,STM32WL33CCV6A,https://www.digikey.com/en/products/detail/stmicroelectronics/STM32WL33CCV6A/22146718
+U2,TPS62162DSGR,https://www.digikey.com/en/products/detail/texas-instruments/TPS62162DSGR/2833447
+J2,SM04B-GHS-TB(LF)(SN),https://www.digikey.com/en/products/detail/jst-sales-america-inc/SM04B-GHS-TB-LF-SN/807788
+T1,ADT1-1+,https://www.digikey.com/en/products/detail/mini-circuits/ADT1-1/13928354
+D1,TPD1E01B04DPYT,https://www.digikey.com/en/products/detail/texas-instruments/TPD1E01B04DPYT/6615391
+Y1,E9X480081G09,https://www.digikey.com/en/products/detail/eaton-electronics-division/E9X480081G09/25655832
+L1 L3,LQW18ANR12G80D,https://www.digikey.com/en/products/detail/murata-electronics/LQW18ANR12G80D/4422196
+L2,LQW18AN10NJ80D,https://www.digikey.com/en/products/detail/murata-electronics/LQW18AN10NJ80D/4422145
+L4,LQW18ANR16J00D,https://www.digikey.com/en/products/detail/murata-electronics/LQW18ANR16J00D/2595048
+L5,LQW18ANR27J80D,https://www.digikey.com/en/products/detail/murata-electronics/LQW18ANR27J80D/4422211
+L6,MLZ2012M100HT000,https://www.digikey.com/en/products/detail/tdk-corporation/MLZ2012M100HT000/3077886
+L7,DFE252012P-2R2M=P2,https://www.digikey.com/en/products/detail/murata-electronics/DFE252012P-2R2M-P2/5272072
+C1 C3,GRM1885C1H8R2BA01D,https://www.digikey.com/en/products/detail/murata-electronics/GRM1885C1H8R2BA01D/4421701
+C2,GRM1885C1H101GA01D,https://www.digikey.com/en/products/detail/murata-electronics/GRM1885C1H101GA01D/5333275
+C5,GRM1885C1H3R0BA01D,https://www.digikey.com/en/products/detail/murata-electronics/GRM1885C1H3R0BA01D/4421597
+C6 C8 C10 C13,GRM188R71C104KA01D,https://www.digikey.com/en/products/detail/murata-electronics/GRM188R71C104KA01D/587060
+C7,GRM155R71C104KA88D,https://www.digikey.com/en/products/detail/murata-electronics/GRM155R71C104KA88D/702802
+C9 C12,GRM188R61A475KE15D,https://www.digikey.com/en/products/detail/murata-electronics/GRM188R61A475KE15D/5027562
+C11,GRM188R71C224KA01D,https://www.digikey.com/en/products/detail/murata-electronics/GRM188R71C224KA01D/702557
+C14,GRM21BR61C106KE15L,https://www.digikey.com/en/products/detail/murata-electronics/GRM21BR61C106KE15L/965900
+C15,GRM21BR61A226ME44L,https://www.digikey.com/en/products/detail/murata-electronics/GRM21BR61A226ME44L/4905527
+R1,RC0603FR-0710KL,https://www.digikey.com/en/products/detail/yageo/RC0603FR-0710KL/726880
+R4,RC0603JR-070RL,https://www.digikey.com/en/products/detail/yageo/RC0603JR-070RL/729622
+R2 R3,RC0603FR-0747RL,https://www.digikey.com/en/products/detail/yageo/RC0603FR-0747RL/727252

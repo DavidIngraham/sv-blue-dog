@@ -77,10 +77,15 @@ def native(*arguments, models):
     """Run the stock CLI with explicit library sources and return stdout.
 
     A nonzero exit raises RuntimeError with both output streams for diagnosis."""
+    # Keep the full model list under the Windows command-line length limit.
+    cwd = Path.cwd()
+    paths = [Path(p) for p in dict.fromkeys((*library_files(), *models))]
+    if os.name == "nt":
+        paths = [p.relative_to(cwd) if p.is_relative_to(cwd) else p for p in paths]
     result = subprocess.run(
         [
             str(binary_path(profile=PROFILE)),
-            *map(str, dict.fromkeys((*library_files(), *models))),
+            *map(str, paths),
             *map(str, arguments),
         ],
         capture_output=True,

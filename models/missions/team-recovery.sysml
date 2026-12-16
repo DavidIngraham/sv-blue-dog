@@ -21,6 +21,8 @@ package BlueDogTeamRecovery {
         attribute responsibleParty : String = "Blue Dog team members";
         attribute retrievalMeans : String = "Team-operated kayak";
         attribute acceptedForDeployment : Boolean = false;
+        ref part operatingPlan = BlueDogConfigurationOperations::nr01;
+        ref part coordinator = BlueDogOperations::team.recoveryCoordinator;
         doc /* Team members recover NR-01 after abort or completion, including
          * capsize. Monitor available telemetry and last known position; establish
          * an independent locating/search procedure for communications loss.
@@ -28,7 +30,14 @@ package BlueDogTeamRecovery {
          * and darkness limits, response time, safe interception and tow/lift back
          * to accessible shore. No two-hour response guarantee is inferred from
          * the vessel's provisional safety-hold energy allocation. Do not launch
-         * under conditions beyond the demonstrated team/boat recovery envelope. */
+         * under conditions beyond the demonstrated team/boat recovery envelope.
+         * Retrieval bounds include mobilization, independent search, interception,
+         * securing and return to shore. Assess drifting without powered station
+         * keeping against traffic and restricted waters throughout that interval.
+         * Camera/forecast deterioration triggers early withdrawal; crew visibility,
+         * darkness and weather limits apply to kayak dispatch as well as launch.
+         * Loss of resources during passage invokes the declared contingency;
+         * neither waiting safely nor fallback rescue is assumed demonstrated. */
         metadata issue : ModelingMetadata::Issue {
             text = "The owner has selected the recovery means, not accepted an operational procedure. Personnel, kayak capacity, access, independent localization, casualty retrieval, weather/night limits and response-time evidence remain unresolved.";
         }

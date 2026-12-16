@@ -1,0 +1,44 @@
+Analysis date,SAMPLE_TYPE,Lab analysis run no.,Cyanotoxin,"Detection limit, ug/L","Std 1, Abs, Mean","Std 1, Abs, RPD1","Std 1, Conc, Mean","Std 1, Conc, RPD1"
+3/13/2024,Discrete samples,1,Microcystins,0.15,0.7745,2.969658,0.14,17.14286
+3/13/2024,Discrete samples,1,Cylindrospermopsins,0.05,1.5295,6.99575,0.046,39.13043
+3/14/2024,Discrete samples,1,Saxitoxins,0.02,0.8925,2.352941,0.02,15.38462
+3/14/2024,Discrete samples,1,Anatoxins,0.15,1.1635,8.336914,0.144,46.6899
+4/1/2024,Discrete samples,2,Microcystins,0.15,1.162,1.893287,0.137,13.13869
+4/3/2024,Discrete samples,2,Cylindrospermopsins,0.05,1.155,8.311688,0.048,40.81633
+4/5/2024,Discrete samples,2,Saxitoxins,0.02,0.0315,9.52381,0.022,54.54545
+4/5/2024,Discrete samples,2,Anatoxins,0.15,1.0705,9.434844,0.159,56.15142
+4/5/2024,Discrete samples,3,Saxitoxins,0.02,1.4915,1.810258,0.02,10
+4/22/2024,SPATT samplers,3,Microcystins,0.15,1.0805,5.090236,0.128,34.375
+4/26/2024,SPATT samplers,3,Cylindrospermopsins,0.05,0.8325,3.003003,0.039,41.02564
+5/3/2024,SPATT samplers,4,Cylindrospermopsins,0.05,0.794,10.07557,0.048,82.10526
+5/6/2024,SPATT samplers,4,Microcystins,0.15,1.0735,4.564509,0.134,29.85075
+5/17/2024,SPATT samplers,5,Microcystins,0.15,0.981,0.407747,0.143,2.105263
+5/31/2024,SPATT samplers,3,Anatoxins,0.15,1.277,5.32498,0.145,31.14187
+5/31/2024,SPATT samplers,4,Saxitoxins,0.02,1.363,5.771286,0.03,22.222
+6/27/2024,SPATT samplers,5,Saxitoxins,0.02,1.3625,3.743119,0.02,20
+7/22/2024,SPATT samplers,6,Saxitoxins,0.02,0.935,4.705882,0.02,25.64103
+7/22/2024,SPATT samplers,4,Anatoxins,0.15,1.044,7.279693,0.157,41.53355
+7/26/2024,SPATT samplers,5,Anatoxins,0.15,0.9215,14.65003,0.154,79.22078
+8/2/2024,SPATT samplers,5,Cylindrospermopsins,0.05,0.5085,6.882989,0.047,68.08511
+8/23/2024,SPATT samplers,6,Microcystins,0.15,1.037,12.72903,0.15,56.85619
+8/26/2024,SPATT samplers,6,Cylindrospermopsins,0.05,0.6395,13.29163,0.049,101.0309
+9/27/2024,SPATT samplers,7,Microcystins,0.15,0.993,3.826788,0.147,19.79522
+10/4/2024,SPATT samplers,8,Microcystins,0.15,1.0235,7.327797,0.148,38.64407
+11/1/2024,SPATT samplers,6,Anatoxins,0.15,1.366,7.467057,0.148,40
+12/6/2024,SPATT samplers,7,Cylindrospermopsins,0.05,0.5185,16.77917,0.049,162.8866
+12/13/2024,SPATT samplers,9,Microcystins,0.15,1.086,4.41989,0.148,24.32432
+1/10/2025,SPATT samplers,8,Cylindrospermopsins,0.05,1.1445,3.058104,0.049,14.43299
+2/7/2025,Discrete samples,10,Microcystins,0.15,1.604,2.2992519,0.154,19.48051948
+2/28/2025,Discrete samples,7,Saxitoxins,0.02,1.4625,3.213675214,0.0195,15.38461538
+2/28/2025,Discrete samples,7,Anatoxins,0.15,1.459,9.732693626,0.154,55.37459283
+3/14/2025,Discrete samples,11,Microcystins,0.15,1.1275,3.99113082,0.152,22.36842105
+3/14/2025,Discrete samples,9,Cylindrospermopsins,0.05,1.4745,7.663614785,0.049,44.89795918
+4/4/2025,SPATT and discrete samples,12,Microcystins,0.15,1.4125,6.442477876,0.1535,35.83061889
+4/18/2025,SPATT and discrete samples,13,Microcystins,0.15,1.282,5.772230889,0.1235,38.05668016
+4/25/2025,SPATT and discrete samples,10,Cylindrospermopsins,0.05,0.923,6.933911159,0.049,40.81632653
+5/2/2025,SPATT and discrete samples,8,Anatoxins,0.15,1.3365,8.005985784,0.1485,42.42424242
+5/2/2025,SPATT and discrete samples,8,Saxitoxins,0.02,1.287,3.108003108,0.0195,15.38461538
+5/16/2025,SPATT and discrete samples,14,Microcystins,0.15,1.3075,2.982791587,0.1505,17.94019934
+5/23/2025,SPATT and discrete samples,9,Anatoxins,0.15,1.242,6.602254428,0.149,37.58389262
+5/30/2025,SPATT and discrete samples,9,Saxitoxins,0.02,1.1665,4.543506215,0.0205,14.63414634
+5/30/2025,SPATT  samplers,11,Cylindrospermopsins,0.05,1.2,6,0.042,38.0952381

@@ -1,0 +1,34 @@
+{
+  "suite": "focused",
+  "status": "passed",
+  "budgetSeconds": 1800,
+  "selectedTests": 18,
+  "modules": [
+    {
+      "module": "tests/tooling/runtime/test_monitoring.py",
+      "status": "passed",
+      "budgetSeconds": 300,
+      "exitCode": 0,
+      "seconds": 40.32,
+      "tests": 17,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "module": "tests/model/test_execution.py",
+      "status": "passed",
+      "budgetSeconds": 300,
+      "exitCode": 0,
+      "seconds": 4.227,
+      "tests": 1,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    }
+  ],
+  "publicationBuilds": 0,
+  "selectionComplete": true,
+  "seconds": 49.244,
+  "selectedModules": 2
+}

@@ -2,9 +2,11 @@
 
 **Introduction** · [Current assessment](current-assessment.md)
 
-SV Blue Dog is my personal project to design and build a small autonomous sailboat that can travel from Bingen to buoy 16 near Stevenson and back without intervention, while I monitor it from shore. Longer term, I’d love to develop something capable of reaching Hawai‘i, as a separate mission with its own constraints. It brings together things I want to learn—sailing, desktop manufacturing and digital engineering—with the fun of building a complete robot that can look after itself on the water. The name comes from my blue heeler, Ozzy: another small, independent creature with plenty of energy and ideas of his own.
+SV Blue Dog is my personal project to design and build a small autonomous sailboat that can travel from Bingen to buoy 16 near Stevenson and back without intervention, while I monitor it from shore. Longer term, I want to help develop affordable environmental sampling technologies for measurements that cannot be conducted remotely, and learn more about the ecology of the Columbia River system, especially harmful algal blooms. It brings together things I want to learn—sailing, desktop manufacturing and digital engineering—with the fun of building a complete robot that can look after itself on the water. The name comes from my blue heeler, Ozzy: another small, independent creature with plenty of energy and ideas of his own.
 
 Microtransat—the challenge of sending an autonomous sailing boat across the Atlantic—gave me an idea for something closer to home: an even more micro “trans-gorge” boat.
+
+The purpose of the Gorge Challenge is to encourage technology development for affordable environmental sampling. The eventual scientific work needs *in-situ* measurements—measurements made at the water or on collected material. I still need to choose the ecological questions, sampling methods and cost targets. A completed sailing course will demonstrate the declared sailing task; useful ecological measurements will need their own evidence.
 
 My initial inspiration was the Gorge Blowout course. Adding a return journey made it a much more demanding challenge: the boat would have to sail both ways and make progress against the river current. For the current design, that finite round trip is the goal. A faster boat might tolerate a higher hourly failure rate and still be more likely to finish because it spends less time exposed; that [speed–reliability trade](reliability.md#can-a-faster-boat-be-more-likely-to-finish) is part of what makes the challenge interesting.
 

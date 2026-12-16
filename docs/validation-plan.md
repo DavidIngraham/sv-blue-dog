@@ -8,9 +8,29 @@ For the IC-01/IC-03 comparison, measure complete installed mass and bus demand, 
 
 NR-01 needs a different recovery demonstration: team members must locate, intercept, secure and retrieve the loaded boat using a kayak, including capsize and unavailable vessel communications. Review personnel, kayak capacity, launch/access points, weather and darkness limits, and measured response time against flotation and the onboard safety hold. The [planned kayak verification](../models/vehicle/verification/challenge.sysml) remains inconclusive. IC-01 retains its separate onboard-recovery trials; a successful kayak retrieval does not qualify its motor path.
 
+## Validating the sampling purpose
+
+The [HAB and methane study](ecological-sampling.md) supplies scientific-system models and proposed observation tasks. Its native checks establish traceability. HAB validation needs independent reference collection, sample-integrity and preservation checks. Methane concentration mapping needs calibrated references, response/transport lag, speed/depth and fouling tests; flux instruments need separate leakage, disturbance, bubble partition and unattended-cycle tests. Both need synchronized context, explicit missing records and full campaign costs. These are planned investigations, not executed scientific validation procedures.
+
+The [persistent-monitoring screen](simulation-studies.md#persistent-river-monitoring) adds virtual checks for current compensation, insufficient propulsion, reserve crossing, missing observations, dwell reset, ordered repeat circuits and persistent mooring loss. A smaller time step checks numerical sensitivity. These checks test the execution mechanism; physical validation still needs measured propulsion and full installed power, local multiweek environmental histories, mooring loads and sensor drift/fouling. The first water comparison should pair a fixed reference with repeated mobile transects, retain missed intervals, and measure servicing effort over the same campaign. Assess concentration accuracy separately from any inferred or directly measured flux.
+
+The [dock study](../models/configurations/dock-monitoring.sysml) also needs independent force-addition, wave-direction, thrust-saturation, charging-interlock, retry, outage/recovery and event-order checks. Physical tests must measure both directions of travel, combined sail/motor thrust and power, capture success versus current/wind/waves, charger losses, failed-return reserve and repeated release. Test payload response and calibration separately: completing a circuit with a working sensor still does not accept its chemical measurements. An independent multiweek pilot should retain missed surveys, dock downtime and human interventions, and compare the mobile contribution with a fixed-only reference.
+
+The [wave-coupled comparison](../models/vehicle/verification/wave-monitoring.sysml) needs three linked physical experiments before it can support a propulsion selection:
+
+1. Measure each installed configuration's mass, center of gravity, drag and motor thrust/power over advance speed. Include the furled rig and actual appendages. Measure sail forces and actuator demand under steady apparent wind before attributing an energy benefit to combined propulsion.
+2. Identify heave, pitch and roll amplitude and phase with free-decay and controlled-wave tests. Synchronize motion, mast apparent wind, speed through water, GNSS, rig loads, motor electrical power and propeller immersion. Test both directions and oblique waves, including ventilation and re-entry. Use separate calibration and validation cases; changing damping until one run agrees is not independent validation.
+3. Pair mobile measurements with independent scientific references. Measure intake air entrainment, response lag, motion bias, fouling and calibration drift, then exercise sheltered capture/charge cycles and progressively longer river deployments with recovery support. Navigation speed, valid concentration measurements and flux accuracy need separate verdicts.
+
+Published work supports these test mechanisms, not the study's numerical coefficients: [Akiyama et al.](https://doi.org/10.3390/jmse11061104) couple sailboat dynamics with environmental and control models, [Augier et al.](https://doi.org/10.1016/j.jweia.2011.11.006) measure unsteady apparent wind and rig loads, and [Huijgens et al.](https://doi.org/10.1080/20464177.2022.2138736) demonstrate ventilation/propulsion interactions. The [source register](../models/evidence/wave-monitoring.sysml) records access and transfer limits.
+
+The longer-term [environmental sampling goal](../models/missions/goals.sysml) needs a separate validation argument: do the measurements answer a useful Columbia River ecological question at an affordable cost? I will compare a harmful-algal-bloom use case and the methane pilot with prospective data users. For methane, compare the incremental value of repeated mobile maps with fixed-only observations and conventional collection under the same spatial/event support. Local holdings, useful products and acceptance criteria remain to be agreed before choosing the first pilot.
+
+Before a sampling demonstration, I need an identified payload and vessel configuration, a protocol, measurement and sample-handling quality criteria, calibration and location/time/depth records as applicable, an independent reference method, and a full cost basis covering deployment, retrieval, servicing and analysis. There is no selected payload or executed scientific validation procedure yet. A successful Gorge passage establishes neither ecological data quality nor affordability.
+
 ## What I need to establish
 
-I organize verification around the [current Gorge obligations](requirements.md): mission qualification, safe autonomous operation, usable energy and recovery reserve, environmental survival, construction and handling. The model identifies current product and process requirements and provisional reliability study objectives, with configuration-specific applicability and verification objectives. The 12 future statements concern separate missions and do not set acceptance criteria for the Gorge boat. Their procedures depend on the conditions and configurations selected for those missions.
+I organize verification around the [current Gorge obligations](requirements.md): mission qualification, safe autonomous operation, usable energy and recovery reserve, environmental survival, construction and handling. The model identifies current product and process requirements and provisional reliability study objectives, with configuration-specific applicability and verification objectives. Retained ocean-study statements are inactive; repeated-operation objectives remain separately scoped. They do not set acceptance criteria for the Gorge boat.
 
 A defined objective says what must be assessed. A procedure says how to collect the evidence. An executable predicate evaluates supplied inputs; an analysis or simulation supplies evidence within its validity domain. Physical testing establishes what an identified installation actually does. I can accept a claim only when the evidence addresses its criterion and conditions. The planned cases remain inconclusive when that evidence is absent; a simulation pass does not establish physical qualification.
 
@@ -26,6 +46,26 @@ from vessel verification evidence.
 The numerical solvers still need independent benchmarks, and the simulator still
 needs integration checks for achieved motion and event ordering. A correct policy
 decision does not establish that sensors, storage or actuators can carry it out.
+
+## Qualifying the firmware simulation environment
+
+The [firmware and full-mission simulation contract](mission-simulation.md#firmware-and-full-mission-validation) defines production-code execution, scene generation, operational sensor interfaces, achieved response and Monte Carlo evidence. Its [five planned verification objectives](../models/verification-system/verification.sysml) remain inconclusive. Before crediting firmware validation, I need interface parity and timing checks, independent dynamics/sensor benchmarks, replayable complete missions, correctly accounted statistical campaigns and an intended-use validity argument. Calibration scenes must remain separate from held-out validation scenes.
+
+The next useful implementation demonstration is one identified firmware build receiving a rendered encounter through its real sensor interface and commanding the closed-loop plant, with synchronized truth, observations and commands retained. That establishes an integration boundary; full-mission sampling and configuration-specific recovery follow, with claim scope expanding only as supporting fidelity evidence becomes available.
+
+For the [navigation and heave trial](simulation-studies.md#how-well-can-the-controller-estimate-heave), I would first measure the sensor’s mounting offset and its clock relative to a separate motion reference. Record raw packets while the boat rests, heels and turns, then repeat with the drives running to expose magnetic interference. Fit alignment and noise on one set of records. On another, compare height, amplitude, phase and unavailable time through startup, lost fixes, sensor interruption and recovery. Repeat on the controller under load to measure deadline misses and power demand.
+
+For the [estimation trial](simulation-studies.md#what-can-the-boat-infer-while-turning), I would repeat a transect on both tacks with an independent current reference and synchronized water-relative velocity. Reserve complete passes for validation. Include weak flow, changing flow and long straight segments where a reliable estimate should disappear. Check how often the errors fall within the reported uncertainty, how long reacquisition takes and whether returns from two instrumented passing vessels keep their identities through occlusion. Check heave forecasts against measured hull motion at each promised time before testing any effect on sampling.
+
+Before choosing a [water-speed instrument](simulation-studies.md#does-a-water-speed-log-justify-a-service-visit), I would tow a removable mount past an independent reference at low speeds and on both tacks. Measure conductivity, alignment to the hull, separation from the satellite antenna, timing, local flow and current draw. Log clean and fouled performance alongside fixed-station observations. Record the time and trips required for cleaning, including work that fits within a planned manual charging visit. A useful trial must distinguish a better estimate from a change in the number of accepted science visits.
+
+## Planning and maneuver evidence
+
+The [hierarchical-planning verification](../models/vehicle/verification/planning-guidance.sysml) covers primary sailing in separately identified IC-01 and NR-01 configurations. I need to establish that optimizing a sequence of legs improves the passage objective over local heading selection, and that tactical feedback keeps those plans feasible when a tack is delayed or fails. The [candidate comparison](../models/analyses/planning-study.sysml) has no executed performance result yet.
+
+First, native checks exercise the partial arbitration contract: initiation/completion boundaries, missing observations, stale plan context, replacement while committed, interruption and restart. Then shared firmware must demonstrate actual delivery, state ownership, solver time limits and target execution with INS, modem and storage activity. These checks do not qualify a physical tack.
+
+Wave-conditioned maneuver trials require an independent motion/wave reference, identified hull/rig/actuators and held-out conditions. Compare a supported conventional procedure with adaptive or predictive tactics across approach speed, wind, wave direction/phase, steepness and crossing seas. Feed the planner estimated encounters with realistic latency and uncertainty; retain exact simulation truth only for assessment. Count failed, interrupted and unsupported maneuvers alongside successful ones. Objective weights, permissible risk, horizon lengths and deadlines need an explicit basis before algorithm selection.
 
 ## Methods, configurations and acceptance
 
@@ -74,6 +114,14 @@ After an attempt, the organizer reviews retained observations, commands, motion 
 
 ## Start with measurements that change a decision
 
+For the [ship control budget](simulation-studies.md#what-does-it-cost-to-sample-a-strip), I would replay the same inertial, magnetic, satellite and wind reports through the controller on the intended board. Measure elapsed cycles and supply current through a delayed fix, a turn and a quiet reach. Measure idle and active draw at each converter, with the antenna and wired wind interface connected, then repeat with each load isolated. That separates processor demand from the rest of the installation.
+
+For the [worm drive](simulation-studies.md#can-a-worm-drive-hold-the-wing-between-corrections), I would measure the complete assembly while it sleeps, including the position watch, power converters and inhibit circuit. Apply load in both directions, then repeat after heating, wear, vibration and lubricant changes. Measure how far the wing slips under load with power removed, and distinguish gear play from sustained backdriving.
+
+Under power I would record motor and output angles, shaft speed, winding current, torque, battery-side draw and temperature together. Compare the motor’s independent capability with the governed assembly at the same external torque. Then remove power during a turn. A gear that holds a stationary wing can still let a moving wing run to a stop.
+
+On a protected fixture, record the first requested movement after a seizure, the local trip, [fault report](../models/verification-system/wing-health.sysml) and retrieval request separately. Repeat with delayed, missing and corrupted messages. A seizure followed by no movement request may remain invisible to this detector. Before accepting an energy saving I also need a coupled trajectory comparison showing which sample locations the drive retained.
+
 | First experiment | What I would measure | What could change |
 | --- | --- | --- |
 | Run an identified sensing pipeline against recorded targets | Detections, misses and latency synchronized with bus power and temperature | Sensor/processor choice, energy budget and usable conditions |
@@ -84,6 +132,18 @@ After an attempt, the organizer reviews retained observations, commands, motion 
 | Survey and trial a shore approach | Access, hazards, capture, retention and one-person pickup | Which recovery destinations can enter the mission plan |
 
 Before each experiment I will record the configuration, predicted result, uncertainty and result that would change the decision. Coupons and fixtures can answer these questions before a complete boat exists. My first integrated vessel will be a refined IC-01-scale build.
+
+For the [NR-01-W105 wing trial](simulation-studies.md#how-does-a-wing-trial-change-the-budget),
+I would replay the same sequence of holds, small corrections, tacks and
+diversions on an instrumented drive at 0.60 and 1.45 rad/s under load.
+I need synchronized commands, measured shaft position, torque, bus voltage
+and current on each drive. A controlled jam during small corrections tests
+whether the controller notices the fault and requests retrieval. I would
+fit moving and holding losses on one set of traces and check predicted
+energy, response time and missed jams on separate traces. Before accepting
+an energy case, [E-205](../models/vehicle/requirements/energy.sysml) also
+requires evidence for all installed loads, available resources, battery
+derating and the time resolution of the accounting.
 
 ## Exercise decisions before physical integration
 

@@ -78,10 +78,6 @@ package BlueDogRequirementsEnergy {
         metadata rationale : ModelingMetadata::Rationale { text = "Repeated journeys motivate a repeatable energy cycle, beyond a one-off endurance run."; }
     }
 
-    dependency energyDerivation2 from sustainedEnergyFeasibility to BlueDogGoals::hawaiiVoyage {
-        metadata rationale : ModelingMetadata::Rationale { text = "The ocean ambition requires sustained energy autonomy; route-specific resources remain unresolved."; }
-    }
-
     #derivation connection energyDerivation3 {
         metadata workStatus : ModelingMetadata::StatusInfo { status = ModelingMetadata::StatusKind::open; }
         metadata rationale : ModelingMetadata::Rationale { text = "This leaf isolates one acceptance outcome of sustained energy feasibility."; }

@@ -1,0 +1,45 @@
+{
+  "suite": "focused",
+  "status": "passed",
+  "budgetSeconds": 1800,
+  "selectedTests": 48,
+  "modules": [
+    {
+      "module": "tests/tooling/runtime/test_wave_monitoring.py",
+      "status": "passed",
+      "budgetSeconds": 300,
+      "exitCode": 0,
+      "seconds": 54.285,
+      "tests": 15,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "module": "tests/tooling/runtime/test_dock_monitoring.py",
+      "status": "passed",
+      "budgetSeconds": 300,
+      "exitCode": 0,
+      "seconds": 21.16,
+      "tests": 16,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "module": "tests/tooling/runtime/test_monitoring.py",
+      "status": "passed",
+      "budgetSeconds": 300,
+      "exitCode": 0,
+      "seconds": 20.308,
+      "tests": 17,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    }
+  ],
+  "publicationBuilds": 0,
+  "selectionComplete": true,
+  "seconds": 96.64,
+  "selectedModules": 3
+}

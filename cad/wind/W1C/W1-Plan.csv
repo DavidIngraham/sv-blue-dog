@@ -1,0 +1,13 @@
+Item,Part,Qty,Unit USD,Line USD,Basis,Source
+Sealed ultrasonic transducers,CUSA-TR65-065-2200-TH68,4,4.72,18.88,DigiKey quantity-one listing,https://www.digikey.com/en/products/detail/same-sky-formerly-cui-devices/CUSA-TR65-065-2200-TH68/16579204
+Dual ADC MCU,STM32G431CBT6,1,7.1,7.1,DigiKey quantity-one planning price,https://www.digikey.com/en/products/detail/stmicroelectronics/STM32G431CBT6/10231567
+Transmit bridges,DRV8210PDSGR,1,0.77,0.77,DigiKey quantity-one cut-tape listing,https://www.digikey.com/en/products/detail/texas-instruments/DRV8210PDSGR/13627100
+TX and two RX muxes,TMUX1209PWR,3,2.0,6.0,Unquoted allowance,https://www.ti.com/product/TMUX1209
+Dual external first stage,TLV9062IDR,1,1.1,1.1,DigiKey quantity-one planning price,https://www.digikey.com/en/products/detail/texas-instruments/TLV9062IDR/7364940
+3.3 V LDO,TPS7A0233PDBVR,1,2.0,2.0,Unquoted allowance,https://www.ti.com/product/TPS7A02
+Analog rail load switch,TPS22919DCKR,1,1.0,1.0,Unquoted allowance,https://www.ti.com/product/TPS22919
+"Clamps, passives and test access","BAS70-04 class low-leakage clamps; seven isolated arrays, R/C, decoupling, SWD pads",1,10.0,10.0,Unquoted allowance,Receiver protection and PCB design allowance
+Four-layer PCB,"60 mm round, small batch",1,8.0,8.0,Unquoted batch allocation,Fabricator quote needed
+"Housing, reflector and seals","ASA cap, isolated transducer seats, flat aluminum reflector, single hollow center post and hardware",1,15.0,15.0,Unquoted allowance,Material and bought hardware allowance; labor excluded
+Pigtail and connector,"Four-core cable, sealed gland, dry internal JST GH mate",1,8.0,8.0,Unquoted allowance,Harness and sealing quote needed
+Short masthead standoff,"Tube, collar and fasteners",1,5.0,5.0,Unquoted allowance,Final mast attachment remains unqualified

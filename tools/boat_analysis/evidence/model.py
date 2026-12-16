@@ -220,10 +220,15 @@ def model_source(directory=BASELINE, package="BlueDogEvidenceRecordedSizing"):
             f"        attribute :>> {key} = {literal(value)};"
             for key, value in scalar.items()
         ]
-        lines += [
-            f"        attribute :>> {key} = {vector(value)};"
-            for key, value in sequence.items()
-        ]
+        for key, value in sequence.items():
+            # Both directions can have the same duration margin. Preserve the
+            # declared sequence semantics even when the two values coincide.
+            shape = (
+                " [1..*] ordered nonunique"
+                if directory == CURRENT and key == "routeMargins"
+                else ""
+            )
+            lines.append(f"        attribute :>> {key}{shape} = {vector(value)};")
         lines += [
             "    }",
             f"    analysis {name}Review : BlueDogAnalysisSizing::Evidence::Review {{ subject :>> scenario = {name}; }}",

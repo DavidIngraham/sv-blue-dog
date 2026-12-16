@@ -36,12 +36,46 @@ def section_data():
     return u, mean, half / p["chord_mm"]
 
 
-def wing_section(camber, thickness=1.0, resolution=40):
-    """Interpolate upper and lower normalized profiles at the requested camber and thickness."""
+def wing_section(
+    camber, thickness=1.0, resolution=40, *, shift=0.0, closed=False, edge_radius=None
+):
+    """Return normalized skins. A crescent radius in chords selects the mirrored outline.
+
+    Average the reflected CAD mean line and half-width at each pair of
+    stations. Blend squared half-width into the local parabolic nose law
+    y² = 2 R x at both ends. Extra stations resolve the nominal radius.
+    Retain original coordinates for historical, unsymmetrized studies.
+    """
+    if not -1 < shift < 1:
+        raise ValueError("Mean line mapping must be monotonic")
     u, mean, half = section_data()
+    if edge_radius is not None:
+        if shift or resolution % 2 or resolution < 8 or not 0 < edge_radius < 0.05:
+            raise ValueError("Crescent needs identical ends and a positive radius")
+        x = np.unique(
+            np.r_[np.linspace(0, 0.5, resolution // 2 + 1), 0.001, 0.004, 0.01]
+        )
+
+        def mirror(values):
+            return (np.interp(x, u, values) + np.interp(1 - x, u, values)) / 2
+
+        mean = mirror(mean) * camber
+        mean[0] = 0
+        half = mirror(half) * thickness
+        t = np.minimum(x / 0.08, 1)
+        blend = t * t * (3 - 2 * t)
+        half = np.sqrt(blend * half**2 + (1 - blend) * 2 * edge_radius * x)
+
+        def paired(y):
+            return np.c_[np.r_[x, 1 - x[-2::-1]], np.r_[y, y[-2::-1]]]
+
+        return paired(mean + half), paired(mean - half)
     x = np.linspace(0, 1, resolution + 1)
-    mean = np.interp(x, u, mean) * camber
+    mean = np.interp(x + shift * x * (1 - x), u, mean) * camber
     half = np.interp(x, u, half) * thickness
+    if closed:
+        half[[0, -1]] = 0
+        mean[[0, -1]] = 0
     return np.c_[x, mean + half], np.c_[x, mean - half]
 
 
@@ -128,7 +162,7 @@ def section_properties(polygon):
     )
 
 
-def build_geometry(d, resolution=8):
+def build_geometry(d, resolution=8, *, wing_shift=0.0, shaft_y=None, edge_radius=None):
     """Build hull and appendage meshes, geometric feature vectors, and section outlines.
 
     d maps generated design field names to physical values. The returned vectors
@@ -149,7 +183,18 @@ def build_geometry(d, resolution=8):
             [[beam / 2, top], [-beam / 2, top]],
         ]
     )
-    upper, lower = wing_section(d["camber_scale"], d["wing_thickness_scale"])
+    upper, lower = wing_section(
+        d["camber_scale"],
+        d["wing_thickness_scale"],
+        shift=wing_shift,
+        edge_radius=edge_radius,
+        closed=shaft_y is not None,
+    )
+    # Shaft offset is positive to port in chord units. Configuration reflects
+    # VSP Z to port-negative before rotating about this translated axis.
+    if shaft_y is not None:
+        upper[:, 1] += shaft_y
+        lower[:, 1] += shaft_y
     chord = np.sqrt(d["sail_m2"] / d["sail_AR"])
     span = np.sqrt(d["sail_m2"] * d["sail_AR"])
     upper = upper * chord - [d["mast_fraction"] * chord, 0]

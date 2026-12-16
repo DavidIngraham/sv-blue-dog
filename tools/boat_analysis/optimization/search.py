@@ -425,11 +425,29 @@ class Problem:
         self.last = (np.array(z, copy=True), result)
         return result
 
+    def objective_gradient(self, z, objective):
+        """Use the same bounded, polar-aware stencil as the equilibrium constraints."""
+        self.jacobians(z)
+        return self.objective_derivatives[objective].copy()
+
     def jacobians(self, z):
-        """Return cached finite-difference Jacobians of equality and inequality outputs."""
+        """Share a single differencing pass across constraints and frontier objectives."""
         if self.derivatives is not None and np.array_equal(z, self.derivatives[0]):
             return self.derivatives[1:]
         base = self.evaluate(z)
+
+        def objectives(row):
+            if "invalidGeometry" in row:
+                return {"massKg": 1e12, "conditionalPassageHours": 1e12}
+            if "mass" not in row:
+                return {}
+            return {
+                "massKg": row["mass"]["totalMass"],
+                "conditionalPassageHours": row["westerlyRoute"][5],
+            }
+
+        values = objectives(base)
+        gradients = {k: np.empty(len(z)) for k in values}
         eq = np.empty((len(base["eq"]), len(z)))
         ineq = np.empty((len(base["ineq"]), len(z)))
         for i in range(len(z)):
@@ -444,6 +462,10 @@ class Problem:
             r = self.evaluate(trial)
             eq[:, i] = (r["eq"] - base["eq"]) / step
             ineq[:, i] = (r["ineq"] - base["ineq"]) / step
+            bumped = objectives(r)
+            for key, value in values.items():
+                gradients[key][i] = (bumped[key] - value) / step
+        self.objective_derivatives = gradients
         self.derivatives = (np.array(z, copy=True), eq, ineq)
         return eq, ineq
 

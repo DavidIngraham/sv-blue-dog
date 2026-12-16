@@ -46,7 +46,7 @@ package BlueDogRequirementsPerformance {
     requirement def <'L-001'> MissionReliability {
         metadata workStatus : ModelingMetadata::StatusInfo { status = ModelingMetadata::StatusKind::open; }
         doc /* The vessel shall preserve mission-critical functions throughout each declared unassisted voyage. */
-        comment conditions /* L-103 evidence and L-104 failure dispositions apply to the finite Gorge attempt. L-101 and L-102 are provisional study objectives, not launch or mission-acceptance thresholds. Hawaii reliability targets require a separate future allocation. Failure includes loss of required control, mission completion, safety function or required observation service. Recovery that violates the mission rules is not success. */
+        comment conditions /* L-103 evidence and L-104 failure dispositions apply to the finite Gorge attempt. L-101 and L-102 are provisional study objectives, not launch or mission-acceptance thresholds. Future ecological sampling reliability targets require allocation against a defined campaign. Failure includes loss of required control, mission completion, safety function or required observation service. Recovery that violates the mission rules is not success. */
         metadata rationale : ModelingMetadata::Rationale { text = "Longer passages impose tighter reliability budgets; Gorge performance does not qualify an ocean mission."; }
     }
     requirement missionReliability : MissionReliability;

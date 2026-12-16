@@ -7,6 +7,7 @@ package BlueDogRequirementsCommunications {
     private import GorgeChallenge::*;
     private import BlueDogGoals::*;
     private import ModelingMetadata::refinement;
+    attribute maximumCommandAgeS : Real = 30;
     requirement def <'C-201'> TelemetryDisplayContent {
         metadata workStatus : ModelingMetadata::StatusInfo { status = ModelingMetadata::StatusKind::open; }
         doc /* The shore endpoint shall display UTC sample time, position, mode, conservative usable energy, reserve, faults and age from each current telemetry record. */

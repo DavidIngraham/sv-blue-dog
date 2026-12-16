@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="688" viewBox="0 0 1080 688" font-family="Segoe UI, sans-serif">
+<title>Blue Dog wing shapes and trim limits</title>
+<desc>Sections shown without vertical exaggeration. More camber moves the fixed pivot outside the wing. All best static trims fit within the same travel centred at 90 degrees.</desc>
+<rect width="1080" height="688" fill="#f6f9f9"/>
+<text x="34" y="44" fill="#102f41" font-size="29" font-weight="700" text-anchor="start">Blue Dog   /   How much curve should the wing have?</text>
+<text x="35" y="76" fill="#486071" font-size="17" font-weight="400" text-anchor="start">Top view at zero trim   ·   bow right   ·   413 mm chord   ·   equal scales</text>
+<circle cx="789" cy="70" r="6" fill="#ae4515" stroke="white" stroke-width="1.5"/>
+<text x="803" y="76" fill="#486071" font-size="17" font-weight="400" text-anchor="start">Rotation axis at 62% chord</text>
+<text x="34" y="118" fill="#006e72" font-size="14" font-weight="700" text-anchor="start">SECTION</text>
+<text x="240" y="118" fill="#006e72" font-size="14" font-weight="700" text-anchor="start">CROSS-SECTION</text>
+<text x="690" y="118" fill="#006e72" font-size="14" font-weight="700" text-anchor="start">CAMBER</text>
+<text x="828" y="118" fill="#006e72" font-size="14" font-weight="700" text-anchor="start">POSITIVE DRIVE</text>
+<text x="828" y="140" fill="#486071" font-size="14" font-weight="400" text-anchor="start">Current stops, 24 conditions</text>
+<text x="34" y="172" fill="#102f41" font-size="19" font-weight="600" text-anchor="start">Symmetric proxy</text>
+<text x="34" y="195" fill="#486071" font-size="15" font-weight="400" text-anchor="start">11.2% thick</text>
+<polygon points="240.00,168.00 252.81,162.93 265.63,160.06 278.44,157.72 291.25,155.70 304.06,153.92 316.88,152.33 329.69,150.92 342.50,149.67 355.31,148.58 368.13,147.64 380.94,146.84 393.75,146.19 406.56,145.69 419.38,145.33 432.19,145.11 445.00,145.04 457.81,145.11 470.63,145.33 483.44,145.69 496.25,146.19 509.06,146.84 521.88,147.64 534.69,148.58 547.50,149.67 560.31,150.92 573.13,152.33 585.94,153.92 598.75,155.70 611.56,157.72 624.38,160.06 637.19,162.93 650.00,168.00 650.00,168.00 637.19,173.07 624.38,175.94 611.56,178.28 598.75,180.30 585.94,182.08 573.13,183.67 560.31,185.08 547.50,186.33 534.69,187.42 521.88,188.36 509.06,189.16 496.25,189.81 483.44,190.31 470.63,190.67 457.81,190.89 445.00,190.96 432.19,190.89 419.38,190.67 406.56,190.31 393.75,189.81 380.94,189.16 368.13,188.36 355.31,187.42 342.50,186.33 329.69,185.08 316.88,183.67 304.06,182.08 291.25,180.30 278.44,178.28 265.63,175.94 252.81,173.07 240.00,168.00" fill="#dce5e9" stroke="#486071" stroke-width="2"/>
+<path d="M240 168H650" stroke="#486071" stroke-width="1" stroke-dasharray="4 4"/>
+<circle cx="494.2" cy="168" r="6" fill="#ae4515" stroke="white" stroke-width="1.5"/>
+<text x="690" y="178" fill="#102f41" font-size="20" font-weight="600" text-anchor="start">0.0%</text>
+<text x="828" y="178" fill="#486071" font-size="16" font-weight="400" text-anchor="start">No CAD polar</text>
+<text x="34" y="254" fill="#102f41" font-size="19" font-weight="600" text-anchor="start">CAD ×0.5</text>
+<text x="34" y="277" fill="#486071" font-size="15" font-weight="400" text-anchor="start">14.9% thick</text>
+<polygon points="240.00,249.99 250.25,241.90 260.50,241.41 270.75,240.98 281.00,240.62 291.25,240.32 301.50,240.06 311.75,239.84 322.00,239.66 332.25,239.51 342.50,239.38 352.75,239.28 363.00,239.19 373.25,239.13 383.50,239.07 393.75,239.03 404.00,239.00 414.25,238.98 424.50,238.97 434.75,238.96 445.00,238.97 455.25,238.97 465.50,238.99 475.75,239.02 486.00,239.05 496.25,239.09 506.50,239.14 516.75,239.21 527.00,239.28 537.25,239.38 547.50,239.49 557.75,239.63 568.00,239.79 578.25,239.99 588.50,240.22 598.75,240.49 609.00,240.81 619.25,241.18 629.50,241.61 639.75,242.12 650.00,250.00 650.00,250.00 639.75,260.72 629.50,265.13 619.25,269.22 609.00,273.00 598.75,276.50 588.50,279.71 578.25,282.66 568.00,285.36 557.75,287.81 547.50,290.02 537.25,292.00 527.00,293.76 516.75,295.29 506.50,296.62 496.25,297.73 486.00,298.64 475.75,299.34 465.50,299.83 455.25,300.13 445.00,300.22 434.75,300.12 424.50,299.81 414.25,299.30 404.00,298.59 393.75,297.68 383.50,296.55 373.25,295.22 363.00,293.67 352.75,291.91 342.50,289.91 332.25,287.69 322.00,285.23 311.75,282.53 301.50,279.56 291.25,276.34 281.00,272.84 270.75,269.04 260.50,264.94 250.25,260.52 240.00,250.01" fill="#b2e6df" stroke="#006e72" stroke-width="2"/>
+<path d="M240 250H650" stroke="#486071" stroke-width="1" stroke-dasharray="4 4"/>
+<circle cx="494.2" cy="250" r="6" fill="#ae4515" stroke="white" stroke-width="1.5"/>
+<text x="690" y="260" fill="#102f41" font-size="20" font-weight="600" text-anchor="start">4.8%</text>
+<path d="M828 254H980" stroke="#dce5e9" stroke-width="12" stroke-dasharray="none"/>
+<path d="M828 254H916.6666666666666" stroke="#006e72" stroke-width="12" stroke-dasharray="none"/>
+<text x="995" y="260" fill="#102f41" font-size="17" font-weight="600" text-anchor="start">14/24</text>
+<text x="34" y="336" fill="#102f41" font-size="19" font-weight="600" text-anchor="start">CAD ×1.0</text>
+<text x="34" y="359" fill="#486071" font-size="15" font-weight="400" text-anchor="start">14.9% thick</text>
+<polygon points="240.00,331.99 250.25,325.11 260.50,326.58 270.75,328.00 281.00,329.35 291.25,330.65 301.50,331.87 311.75,333.02 322.00,334.10 332.25,335.11 342.50,336.03 352.75,336.87 363.00,337.63 373.25,338.30 383.50,338.89 393.75,339.39 404.00,339.80 414.25,340.12 424.50,340.36 434.75,340.50 445.00,340.56 455.25,340.53 465.50,340.40 475.75,340.19 486.00,339.89 496.25,339.50 506.50,339.02 516.75,338.46 527.00,337.81 537.25,337.07 547.50,336.25 557.75,335.35 568.00,334.37 578.25,333.31 588.50,332.18 598.75,330.98 609.00,329.71 619.25,328.38 629.50,326.99 639.75,325.54 650.00,332.00 650.00,332.00 639.75,344.14 629.50,350.50 619.25,356.42 609.00,361.91 598.75,366.99 588.50,371.68 578.25,375.99 568.00,379.94 557.75,383.53 547.50,386.78 537.25,389.69 527.00,392.28 516.75,394.54 506.50,396.50 496.25,398.14 486.00,399.48 475.75,400.51 465.50,401.24 455.25,401.68 445.00,401.82 434.75,401.66 424.50,401.20 414.25,400.45 404.00,399.39 393.75,398.03 383.50,396.37 373.25,394.39 363.00,392.11 352.75,389.50 342.50,386.56 332.25,383.29 322.00,379.68 311.75,375.71 301.50,371.38 291.25,366.67 281.00,361.56 270.75,356.05 260.50,350.12 250.25,343.73 240.00,332.01" fill="#b2e6df" stroke="#006e72" stroke-width="2"/>
+<path d="M240 332H650" stroke="#486071" stroke-width="1" stroke-dasharray="4 4"/>
+<circle cx="494.2" cy="332" r="6" fill="#ae4515" stroke="white" stroke-width="1.5"/>
+<text x="690" y="342" fill="#102f41" font-size="20" font-weight="600" text-anchor="start">9.6%</text>
+<path d="M828 336H980" stroke="#dce5e9" stroke-width="12" stroke-dasharray="none"/>
+<path d="M828 336H904" stroke="#006e72" stroke-width="12" stroke-dasharray="none"/>
+<text x="995" y="342" fill="#102f41" font-size="17" font-weight="600" text-anchor="start">12/24</text>
+<text x="34" y="418" fill="#102f41" font-size="19" font-weight="600" text-anchor="start">CAD ×1.5</text>
+<text x="34" y="441" fill="#486071" font-size="15" font-weight="400" text-anchor="start">14.9% thick</text>
+<polygon points="240.00,413.99 250.25,408.33 260.50,411.76 270.75,415.01 281.00,418.08 291.25,420.97 301.50,423.68 311.75,426.21 322.00,428.55 332.25,430.70 342.50,432.68 352.75,434.46 363.00,436.06 373.25,437.47 383.50,438.70 393.75,439.74 404.00,440.60 414.25,441.27 424.50,441.75 434.75,442.05 445.00,442.16 455.25,442.08 465.50,441.82 475.75,441.37 486.00,440.73 496.25,439.91 506.50,438.90 516.75,437.71 527.00,436.33 537.25,434.76 547.50,433.01 557.75,431.07 568.00,428.95 578.25,426.64 588.50,424.15 598.75,421.47 609.00,418.62 619.25,415.58 629.50,412.36 639.75,408.96 650.00,414.00 650.00,414.00 639.75,427.56 629.50,435.88 619.25,443.62 609.00,450.81 598.75,457.48 588.50,463.64 578.25,469.31 568.00,474.51 557.75,479.25 547.50,483.53 537.25,487.38 527.00,490.80 516.75,493.80 506.50,496.38 496.25,498.55 486.00,500.32 475.75,501.69 465.50,502.66 455.25,503.23 445.00,503.41 434.75,503.20 424.50,502.59 414.25,501.59 404.00,500.19 393.75,498.39 383.50,496.18 373.25,493.57 363.00,490.54 352.75,487.09 342.50,483.21 332.25,478.89 322.00,474.12 311.75,468.89 301.50,463.19 291.25,456.99 281.00,450.29 270.75,443.07 260.50,435.29 250.25,426.94 240.00,414.01" fill="#b2e6df" stroke="#006e72" stroke-width="2"/>
+<path d="M240 414H650" stroke="#486071" stroke-width="1" stroke-dasharray="4 4"/>
+<circle cx="494.2" cy="414" r="6" fill="#ae4515" stroke="white" stroke-width="1.5"/>
+<text x="690" y="424" fill="#102f41" font-size="20" font-weight="600" text-anchor="start">14.3%</text>
+<path d="M828 418H980" stroke="#dce5e9" stroke-width="12" stroke-dasharray="none"/>
+<path d="M828 418H904" stroke="#006e72" stroke-width="12" stroke-dasharray="none"/>
+<text x="995" y="424" fill="#102f41" font-size="17" font-weight="600" text-anchor="start">12/24</text>
+<path d="M34 512H1046" stroke="#b0c8c8" stroke-width="1" stroke-dasharray="none"/>
+<text x="34" y="548" fill="#102f41" font-size="22" font-weight="700" text-anchor="start">Where the best trims fall</text>
+<text x="432" y="547" fill="#486071" font-size="16" font-weight="400" text-anchor="start">Dots mark best settings without stops, 37° to 143° from the bow</text>
+<text x="34" y="590" fill="#102f41" font-size="17" font-weight="600" text-anchor="start">Current range</text>
+<path d="M345 584H1006.5" stroke="#dce5e9" stroke-width="3" stroke-dasharray="none"/>
+<path d="M345.1117841029288 584H785.8882158970712" stroke="#95cfc7" stroke-width="13" stroke-dasharray="none"/>
+<circle cx="915.85" cy="584" r="7" fill="#ae4515" stroke="white" stroke-width="1.5"/>
+<circle cx="656.1500000000001" cy="584" r="7" fill="#006e72" stroke="white" stroke-width="1.5"/>
+<circle cx="854.6" cy="584" r="7" fill="#ae4515" stroke="white" stroke-width="1.5"/>
+<circle cx="717.4000000000001" cy="584" r="7" fill="#006e72" stroke="white" stroke-width="1.5"/>
+<circle cx="744.35" cy="584" r="7" fill="#006e72" stroke="white" stroke-width="1.5"/>
+<circle cx="827.6500000000001" cy="584" r="7" fill="#ae4515" stroke="white" stroke-width="1.5"/>
+<text x="34" y="631" fill="#102f41" font-size="17" font-weight="600" text-anchor="start">Hypothesis  ·  same travel</text>
+<path d="M345 625H1006.5" stroke="#dce5e9" stroke-width="3" stroke-dasharray="none"/>
+<path d="M565.6117841029288 625H1006.3882158970713" stroke="#95cfc7" stroke-width="13" stroke-dasharray="none"/>
+<circle cx="915.85" cy="625" r="7" fill="#006e72" stroke="white" stroke-width="1.5"/>
+<circle cx="656.1500000000001" cy="625" r="7" fill="#006e72" stroke="white" stroke-width="1.5"/>
+<circle cx="854.6" cy="625" r="7" fill="#006e72" stroke="white" stroke-width="1.5"/>
+<circle cx="717.4000000000001" cy="625" r="7" fill="#006e72" stroke="white" stroke-width="1.5"/>
+<circle cx="744.35" cy="625" r="7" fill="#006e72" stroke="white" stroke-width="1.5"/>
+<circle cx="827.6500000000001" cy="625" r="7" fill="#006e72" stroke="white" stroke-width="1.5"/>
+<text x="345" y="665" fill="#486071" font-size="15" font-weight="500" text-anchor="middle">-90°</text>
+<text x="455.25" y="665" fill="#486071" font-size="15" font-weight="500" text-anchor="middle">-45°</text>
+<text x="565.5" y="665" fill="#486071" font-size="15" font-weight="500" text-anchor="middle">0°</text>
+<text x="675.75" y="665" fill="#486071" font-size="15" font-weight="500" text-anchor="middle">45°</text>
+<text x="786" y="665" fill="#486071" font-size="15" font-weight="500" text-anchor="middle">90°</text>
+<text x="896.25" y="665" fill="#486071" font-size="15" font-weight="500" text-anchor="middle">135°</text>
+<text x="1006.5" y="665" fill="#486071" font-size="15" font-weight="500" text-anchor="middle">180°</text>
+</svg>

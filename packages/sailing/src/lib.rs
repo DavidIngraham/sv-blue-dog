@@ -1,0 +1,643 @@
+#![no_std]
+//! Platform-neutral vessel control.
+mod current;
+#[cfg(any(feature = "host", feature = "drive-health"))]
+mod drive_health;
+mod energy;
+mod estimators;
+pub mod guidance;
+mod navigation;
+mod observation;
+mod predictive;
+mod tracker;
+mod wave;
+pub use current::*;
+#[cfg(any(feature = "host", feature = "drive-health"))]
+pub use drive_health::*;
+#[cfg(feature = "host")]
+pub use energy::low_power_profile;
+pub use energy::LowPowerControl;
+pub use estimators::*;
+use guidance::{Intent, Planner, Tactics};
+use libm::{atan2f, cosf, hypotf, sinf};
+pub use navigation::*;
+pub use observation::*;
+#[cfg(feature = "host")]
+pub use tracker::{confidence_profile, contact_profile};
+pub use tracker::{ContactEstimate, ContactTelemetry, TRACKS};
+pub use wave::*;
+pub fn angle(x: f32) -> f32 {
+    atan2f(sinf(x), cosf(x))
+}
+fn unit(x: f32) -> (f32, f32) {
+    (cosf(x), sinf(x))
+}
+
+#[repr(u8)]
+#[derive(Copy, Clone, Default, PartialEq, Debug)]
+#[cfg_attr(feature = "host", derive(serde::Serialize))]
+pub enum Mode {
+    #[default]
+    Waiting,
+    Sail,
+    Tack,
+    Jibe,
+    Avoid,
+    Drift,
+    Finish,
+    Retrieve,
+    Boundary,
+}
+#[repr(u8)]
+#[derive(Copy, Clone, Default, PartialEq, Debug)]
+#[cfg_attr(feature = "host", derive(serde::Serialize))]
+pub enum Fault {
+    #[default]
+    None,
+    Reserve,
+    Safety,
+    Stale,
+    Servo,
+    Turn,
+    Deadline,
+    Domain,
+}
+
+/// The only retained application state. Restart requires an explicit record.
+#[derive(Default, Copy, Clone)]
+pub struct Record {
+    pub abort: Fault,
+    pub lost: bool,
+    pub finished: bool,
+}
+#[derive(Default, Copy, Clone, Debug)]
+#[cfg_attr(feature = "host", derive(serde::Serialize))]
+pub struct Output {
+    pub issued: u64,
+    pub expires: u64,
+    pub epoch: u32,
+    pub mode: Mode,
+    pub fault: Fault,
+    pub sail: f32,
+    pub rudder: f32,
+    pub heading: f32,
+}
+impl Output {
+    pub fn enabled(&self, now: u64, epoch: u32) -> bool {
+        self.epoch == epoch
+            && now >= self.issued
+            && now < self.expires
+            && matches!(
+                self.mode,
+                Mode::Sail | Mode::Tack | Mode::Jibe | Mode::Avoid | Mode::Boundary
+            )
+    }
+}
+
+pub struct Controller {
+    pub inputs: Receiver,
+    pub record: Record,
+    pub epoch: u32,
+    pub tactics: Tactics,
+    pub goal: Intent,
+    pub planner: Planner,
+    /// Version 1 feedback proposal, restricted to the same belief as guidance.
+    pub feedback: fn(&Belief, f32, bool, bool) -> (f32, f32),
+    crescent: Option<guidance::Crescent>,
+    loaded_rate: Option<f32>,
+    wing_lag: Option<(u64, f32)>,
+    armed: bool,
+    previous: Output,
+    servo_since: Option<u64>,
+    avoiding: Option<(u64, f32)>,
+    prediction: Option<predictive::Passing>,
+    economy: Option<energy::Economy>,
+    low_power: Option<LowPowerControl>,
+    plan: guidance::CourseMemory,
+    #[cfg(feature = "host")]
+    activity: Activity,
+    estimators: Estimators,
+    #[cfg(feature = "host")]
+    effects: Effects,
+    drift: CurrentEstimator,
+    lone_alert: Option<(u64, u64)>,
+    empty_scans: u8,
+    last: Option<u64>,
+}
+impl Controller {
+    pub fn new(epoch: u32, record: Option<Record>, goal: Intent, planner: Planner) -> Self {
+        Self {
+            inputs: Receiver::default(),
+            record: record.unwrap_or(Record {
+                abort: Fault::Safety,
+                lost: true,
+                finished: false,
+            }),
+            epoch,
+            tactics: Tactics::default(),
+            goal,
+            planner,
+            feedback: guidance::track,
+            crescent: None,
+            loaded_rate: None,
+            wing_lag: None,
+            armed: false,
+            previous: Output::default(),
+            servo_since: None,
+            avoiding: None,
+            prediction: None,
+            economy: None,
+            low_power: None,
+            plan: guidance::CourseMemory::default(),
+            #[cfg(feature = "host")]
+            activity: Activity::default(),
+            estimators: Estimators::default(),
+            #[cfg(feature = "host")]
+            effects: Effects::default(),
+            drift: CurrentEstimator::default(),
+            lone_alert: None,
+            empty_scans: 0,
+            last: None,
+        }
+    }
+    /// Select the transverse installation before the first control cycle.
+    pub fn with_crescent(mut self) -> Self {
+        self.feedback = guidance::crescent_track;
+        self.crescent = Some(guidance::Crescent::default());
+        self
+    }
+    /// Select solved V1 attitude for an explicit comparison at construction.
+    /// A V2 flight never downgrades itself on receiving an old packet.
+    pub fn with_legacy_navigation(mut self) -> Self {
+        self.inputs = Receiver::legacy();
+        self.estimators = Estimators::default();
+        self
+    }
+    /// Opt into the V2 observer comparison at construction. The estimator
+    /// family does not grant authority or select a different sailing policy.
+    pub fn with_estimation_trial(self) -> Self {
+        self.with_estimators(Estimators::trial())
+    }
+    /// Select independent V2 alternatives before the first packet. A V1
+    /// comparison remains V1. A tracker cannot enable a predictive policy.
+    pub fn with_estimators(mut self, selection: Estimators) -> Self {
+        if self.inputs.select_wave(selection.wave) {
+            self.estimators = selection;
+        }
+        self
+    }
+    #[cfg(feature = "host")]
+    pub fn effects(&self) -> Effects {
+        self.effects
+    }
+    /// Fixed-capacity diagnostic view of the predictive tracker's own state.
+    pub fn contacts(&self, now: u64) -> ContactTelemetry {
+        self.prediction
+            .as_ref()
+            .map(|p| p.telemetry(now))
+            .unwrap_or_default()
+    }
+    /// Configure a measured loaded shaft rate in rad/s before arming.
+    pub fn with_upwind(mut self, rate: f32) -> Self {
+        if !rate.is_finite() || rate <= 0. {
+            self.inhibit(Fault::Safety);
+            return self;
+        }
+        self.loaded_rate = Some(rate);
+        self.tactics.settle_tack = true;
+        self.planner = guidance::upwind;
+        self.with_crescent()
+    }
+    /// Opt-in bounded contact prediction on the timed transverse installation.
+    pub fn with_predictive(mut self, rate: f32) -> Self {
+        self = self.with_upwind(rate);
+        self.prediction = Some(predictive::Passing::default());
+        self
+    }
+    /// Enable steady-sailing command shaping on the predictive controller.
+    pub fn with_economy(mut self, rate: f32) -> Self {
+        self = self.with_predictive(rate);
+        self.economy = Some(energy::Economy::default());
+        self
+    }
+    /// Require a separate local report on the W105 health trial.
+    #[cfg(any(feature = "host", feature = "drive-health"))]
+    pub fn with_drive_health(mut self) -> Self {
+        self.inputs
+            .drive_health
+            .get_or_insert_with(DriveHealth::default);
+        self
+    }
+    /// Trial selector on V2 economy jobs. Selection never enables the
+    /// economy controller by itself or alters arming conditions.
+    pub fn with_low_power_control(mut self, policy: LowPowerControl) -> Self {
+        self.low_power = Some(policy);
+        self
+    }
+    /// Work of the most recent platform grant, for host power analysis.
+    #[cfg(feature = "host")]
+    pub fn activity(&self) -> Activity {
+        self.activity
+    }
+
+    fn route(&mut self, b: &Belief, scan: &Packet, now: u64) -> bool {
+        let may_reuse = self.low_power == Some(LowPowerControl::Adaptive)
+            && self.economy.is_some()
+            && self.previous.mode == Mode::Sail
+            && self.tactics.started.is_none()
+            && scan.count == 0
+            && timely_scan(scan, now)
+            && b.nav_valid
+            && b.heave_m(now).is_some();
+        if may_reuse && self.plan.reusable(b, &self.goal, self.tactics.target, now) {
+            return true;
+        }
+        let planning = self.tactics.started.is_none();
+        #[cfg(feature = "host")]
+        {
+            self.activity.planning = planning;
+        }
+        let ok = self.tactics.guide(b, &self.goal, self.planner, now);
+        if self.low_power == Some(LowPowerControl::Adaptive) {
+            self.plan
+                .record(b, now, ok && planning && self.tactics.started.is_none());
+        }
+        ok
+    }
+    pub fn inhibit(&mut self, f: Fault) {
+        if self.record.abort == Fault::None {
+            self.record.abort = f;
+        }
+        self.record.lost = true;
+        self.tactics.started = None;
+        self.avoiding = None;
+        if let Some(p) = &mut self.prediction {
+            *p = predictive::Passing::default();
+        }
+    }
+    pub fn step(&mut self, now: u64) -> Output {
+        let mut b = self.inputs.at(now);
+        if self.estimators.current == CurrentMode::Trial {
+            b.current = self.drift.observe(&b, now, self.inputs.fresh(WIND, now));
+            self.inputs.estimate.current = b.current;
+        }
+        // The monitor's wave forecast is for diagnostics only. Neither
+        // adaptive route reuse nor the actuator filter can consume it.
+        self.inputs.trim_observation(&mut b, now);
+        let mut out = Output {
+            epoch: self.epoch,
+            issued: now,
+            expires: now.saturating_add(150),
+            ..Output::default()
+        };
+        if self
+            .last
+            .is_some_and(|last| now <= last || now - last > 150)
+        {
+            self.inhibit(Fault::Deadline);
+        }
+        self.last = Some(now);
+        if self.inputs.denied
+            || !self.goal.reserve.is_finite()
+            || self.goal.reserve <= 0.
+            || !self.goal.limit.is_finite()
+            || self.goal.limit <= 0.
+            || !self.goal.end.is_finite()
+        {
+            self.inhibit(Fault::Safety);
+        }
+        if self
+            .inputs
+            .minimum_wh
+            .is_some_and(|wh| wh <= self.goal.reserve)
+        {
+            self.inhibit(Fault::Reserve);
+        }
+        if self.armed
+            && (!self.inputs.fresh(STATUS, now)
+                || !self.inputs.fresh(SCAN, now)
+                || !self.inputs.attitude_fresh(now))
+        {
+            self.inhibit(Fault::Safety);
+        }
+        if self.inputs.fresh(IMU, now) && b.outside_tilt() {
+            self.inhibit(Fault::Domain);
+        }
+        // A lost fix removes sailing authority. An escape from the study domain
+        // without a fix cannot be excluded, so active runs request team retrieval.
+        if self.armed && !self.inputs.fresh(GNSS, now) {
+            self.inhibit(Fault::Stale);
+        }
+        #[cfg(any(feature = "host", feature = "drive-health"))]
+        if self
+            .inputs
+            .drive_health
+            .as_mut()
+            .is_some_and(|h| h.expired_or_faulted(now, self.armed))
+        {
+            self.inhibit(Fault::Servo);
+        }
+        if self.inputs.all(now) && self.record.abort == Fault::None && !self.record.lost {
+            self.armed = true;
+            let active = self.previous.enabled(now, self.epoch);
+            let error = self.previous.sail - b.sail;
+            // A healthy rate-limited shaft can lag a step longer than 3.5 s.
+            // Require measured progress in the requested direction. Never let
+            // sail progress reset an independent rudder tracking fault.
+            if let Some(rate) = self.loaded_rate {
+                if active && error.abs() > 0.22 {
+                    let (t, start) = *self.wing_lag.get_or_insert((now, b.sail));
+                    if (b.sail - start) * error.signum() > (rate * 0.5).clamp(0.05, 0.18) {
+                        self.wing_lag = Some((now, b.sail));
+                    } else if now - t >= 3500 {
+                        self.inhibit(Fault::Servo);
+                    }
+                } else {
+                    self.wing_lag = None;
+                }
+            }
+            if active
+                && ((self.loaded_rate.is_none() && error.abs() > 0.22)
+                    || (b.rudder - self.previous.rudder).abs() > 0.24)
+            {
+                if now - *self.servo_since.get_or_insert(now) >= 3500 {
+                    self.inhibit(Fault::Servo);
+                }
+            } else {
+                self.servo_since = None;
+            }
+            if self.record.abort == Fault::None {
+                let scan = self.inputs.scan().unwrap();
+                if let Some(p) = &mut self.prediction {
+                    self.avoiding = p
+                        .update(
+                            scan,
+                            now,
+                            &b,
+                            &self.goal,
+                            (self.estimators.tracking != TrackingMode::Baseline)
+                                .then_some(&self.inputs),
+                            self.estimators.tracking == TrackingMode::Guarded,
+                        )
+                        .map(|h| (now, h));
+                    if self.avoiding.is_some() {
+                        self.planner = guidance::returning;
+                    }
+                } else {
+                    if let Some(h) = guidance::avoid(scan, now, &b) {
+                        if self.avoiding.is_none_or(|(until, _)| now > until) {
+                            // Finish an evasive turn on a sailable course, in
+                            // the requested direction. A target in irons can
+                            // take away the steerage needed to pass astern.
+                            let h = if self.loaded_rate.is_some()
+                                && b.wind_from.abs() <= 1.15
+                                && angle(h - b.wind_from).abs() < 0.65
+                            {
+                                angle(
+                                    b.wind_from
+                                        + guidance::UPWIND_CLOSE * angle(h - b.yaw).signum(),
+                                )
+                            } else {
+                                h
+                            };
+                            // Host experiment. Change only the initial proposal.
+                            #[cfg(all(feature = "encounter-trial", feature = "host"))]
+                            let h = if self.loaded_rate.is_some() && scan.count == 1 {
+                                guidance::passing_trial(scan, now, &b, h)
+                            } else {
+                                h
+                            };
+                            self.avoiding = Some((now + 11500, h));
+                            self.lone_alert = if self.loaded_rate.is_some()
+                                && b.wind_from.abs() <= 1.15
+                                && scan.count == 1
+                                && now - scan.capture < 500
+                            {
+                                Some((scan.capture, scan.capture))
+                            } else {
+                                None
+                            };
+                            self.empty_scans = 0;
+                        } else if let Some((until, old)) = self.avoiding {
+                            self.avoiding = Some((until.max(now + 3500), old));
+                        }
+                    }
+                    // Respond immediately. Only a solitary report can clear
+                    // early, following six distinct, healthy empty scans over
+                    // at least three seconds. A gap or a whole scan of latency
+                    // retains the ordinary hold, as does any corroboration.
+                    if let Some((first, last)) = self.lone_alert {
+                        if scan.capture > last {
+                            if scan.count > 0
+                                || scan.capture - last > 500
+                                || now - scan.capture >= 500
+                            {
+                                self.lone_alert = None;
+                            } else {
+                                self.lone_alert = Some((first, scan.capture));
+                                self.empty_scans = self.empty_scans.saturating_add(1);
+                                if self.empty_scans >= 6 && scan.capture - first >= 3000 {
+                                    self.avoiding = None;
+                                    self.lone_alert = None;
+                                }
+                            }
+                        }
+                    }
+                }
+                let projected = b.y + 60. * b.vy;
+                let emergency = self.avoiding.filter(|(until, _)| now <= *until);
+                if b.y.abs() >= self.goal.limit
+                    || (projected.abs() >= self.goal.limit
+                        && emergency.is_some_and(|(_, h)| sinf(h) * projected >= 0.))
+                {
+                    self.inhibit(Fault::Domain);
+                } else if let Some((_, h)) = emergency {
+                    self.tactics.started = None;
+                    if self.loaded_rate.is_some() && b.wind_from.abs() <= 1.15 {
+                        self.tactics.side = angle(h - b.wind_from).signum();
+                        self.tactics.target = h;
+                    }
+                    out.heading = h;
+                    out.mode = Mode::Avoid;
+                } else if projected.abs() >= self.goal.limit {
+                    self.tactics.started = None;
+                    out.heading = -projected.signum() * 0.8;
+                    out.mode = Mode::Boundary;
+                } else if hypotf(self.goal.end - b.x, b.y) <= 3.0 {
+                    self.record.finished = true;
+                } else if !self.route(&b, &scan, now) {
+                    self.inhibit(Fault::Turn);
+                } else {
+                    out.heading = self.tactics.target;
+                    out.mode = if self.tactics.started.is_none() {
+                        Mode::Sail
+                    } else if self.tactics.jibe {
+                        Mode::Jibe
+                    } else {
+                        Mode::Tack
+                    };
+                }
+                #[cfg(feature = "host")]
+                {
+                    self.activity.control = true;
+                }
+                let proposal = (self.feedback)(
+                    &b,
+                    out.heading,
+                    self.tactics.started.is_some(),
+                    self.tactics.jibe,
+                );
+                let (sail, rudder) = if proposal.0.is_finite() && proposal.1.is_finite() {
+                    proposal
+                } else {
+                    self.tactics.fallback += 1;
+                    guidance::track(
+                        &b,
+                        out.heading,
+                        self.tactics.started.is_some(),
+                        self.tactics.jibe,
+                    )
+                };
+                let sail = match (&mut self.crescent, self.loaded_rate) {
+                    (Some(trim), Some(rate)) if b.wind_from.abs() <= 1.15 => trim.timed(&b, rate),
+                    (Some(trim), _) => trim.trim(&b),
+                    _ => sail,
+                };
+                out.sail = sail.clamp(-1.57, 1.57);
+                out.rudder = rudder.clamp(-0.52, 0.52);
+            }
+        } else if self.armed {
+            self.tactics.started = None;
+            out.mode = Mode::Drift;
+        }
+        if self.record.finished {
+            out.mode = Mode::Finish;
+        }
+        if self.record.lost || self.record.abort != Fault::None {
+            out.mode = Mode::Retrieve;
+            out.fault = self.record.abort;
+        }
+        if !out.enabled(now, self.epoch) {
+            if let Some(trim) = self.crescent.as_mut() {
+                *trim = guidance::Crescent::default();
+            }
+            out.rudder = 0.;
+            out.sail = 0.;
+        }
+        let mut _decision = energy::Decision::Unfiltered;
+        if let Some(filter) = &mut self.economy {
+            // A delayed track leaves less time to correct a changed approach.
+            // Restore the reference commands if delivery is a scan period
+            // behind, or a capture is overdue. Packet health is checked above.
+            if let Some(scan) = self
+                .inputs
+                .scan()
+                .filter(|p| timely_scan(p, now) && out.enabled(now, self.epoch))
+            {
+                let confirmed = self.prediction.as_ref().is_some_and(|p| p.corroborated());
+                filter.low_power = self.low_power.filter(|_| b.nav_valid && scan.count == 0);
+                _decision = filter.apply(
+                    &b,
+                    &mut out,
+                    self.loaded_rate.unwrap_or(0.),
+                    self.goal.end,
+                    confirmed,
+                );
+                #[cfg(feature = "host")]
+                {
+                    self.activity.damped = filter.damped;
+                }
+            } else {
+                *filter = energy::Economy::default();
+            }
+        }
+        #[cfg(feature = "host")]
+        self.effects.observe(self.previous, out, _decision);
+        self.previous = out;
+        out
+    }
+}
+
+/// Adapters deliver only due packets. A late completion suppresses dispatch.
+pub trait Platform {
+    fn now_ms(&self) -> u64;
+    fn receive(&mut self) -> Option<Packet>;
+    fn dispatch(&mut self, output: Output, record: Record);
+}
+fn timely_scan(p: &Packet, now: u64) -> bool {
+    p.received
+        .checked_sub(p.capture)
+        .is_some_and(|lag| lag < 500)
+        && now.checked_sub(p.capture).is_some_and(|age| age < 1000)
+}
+
+/// Counts due envelopes (including invalid reports), extra inertial
+/// propagations on aid replay and calls made in one platform grant.
+#[cfg(feature = "host")]
+#[derive(Clone, Copy, Default, Debug, serde::Serialize)]
+pub struct Activity {
+    pub damped: bool,
+    pub control: bool,
+    pub planning: bool,
+    pub imu: u8,
+    pub gnss: u8,
+    pub mag: u8,
+    pub wind: u8,
+    pub status: u8,
+    #[serde(skip_serializing_if = "is_zero_health")]
+    pub health: u8,
+    pub scans: u8,
+    pub replay_imu: u16,
+    pub wing_change: bool,
+    pub helm_change: bool,
+}
+#[cfg(feature = "host")]
+fn is_zero_health(n: &u8) -> bool {
+    *n == 0
+}
+pub fn execute(c: &mut Controller, p: &mut impl Platform) -> Output {
+    let now = p.now_ms();
+    #[cfg(feature = "host")]
+    let previous = c.previous;
+    #[cfg(feature = "host")]
+    {
+        c.activity = Activity::default();
+    }
+    for _ in 0..32 {
+        let Some(packet) = p.receive() else {
+            break;
+        };
+        #[cfg(feature = "host")]
+        match packet.channel as usize {
+            IMU => c.activity.imu += 1,
+            GNSS => c.activity.gnss += 1,
+            MAG => c.activity.mag += 1,
+            WIND => c.activity.wind += 1,
+            STATUS => c.activity.status += 1,
+            DRIVE_HEALTH if c.inputs.drive_health.is_some() => c.activity.health += 1,
+            SCAN => c.activity.scans += 1,
+            _ => {}
+        }
+        c.inputs.receive(packet, now, c.epoch);
+    }
+    let mut out = c.step(now);
+    if p.now_ms().saturating_sub(now) >= 100 {
+        c.inhibit(Fault::Deadline);
+        out = Output {
+            mode: Mode::Retrieve,
+            fault: c.record.abort,
+            issued: now,
+            expires: now,
+            epoch: c.epoch,
+            ..Output::default()
+        };
+    }
+    #[cfg(feature = "host")]
+    {
+        c.activity.replay_imu = c.inputs.take_replayed();
+        c.activity.wing_change = out.sail != previous.sail;
+        c.activity.helm_change = out.rudder != previous.rudder;
+    }
+    p.dispatch(out, c.record);
+    out
+}

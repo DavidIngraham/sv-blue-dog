@@ -76,7 +76,10 @@ class CoupledModel:
     instance caches reuse candidate geometry and section properties; this object
     has mutable caches and should not be shared between concurrent solver workers."""
 
-    def __init__(self):
+    def __init__(self, *, wing_shift=0.0, shaft_y=None, edge_radius=None):
+        self._edge_radius = edge_radius
+        self._wing_shift = wing_shift
+        self._shaft_y = shaft_y
         self.mass = mass
         self.operation = operation
         self.hydro = MeshHydrostatics()
@@ -107,7 +110,13 @@ class CoupledModel:
         key = (d, resolution, density)
         if self.last is not None and key == self.last[0]:
             return self.last[1]
-        g, v, outlines = build_geometry(d.to_mapping(), resolution)
+        g, v, outlines = build_geometry(
+            d.to_mapping(),
+            resolution,
+            wing_shift=self._wing_shift,
+            edge_radius=self._edge_radius,
+            shaft_y=self._shaft_y,
+        )
         bulb, center = ballast_geometry(
             d.ballast_kg / density, -d.bottom_depth_m - d.keel_span_m, resolution
         )

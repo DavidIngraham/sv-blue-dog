@@ -19,6 +19,7 @@ package Page_autonomy_3 {
         filter @SysML::RequirementUsage;
         expose BlueDogRequirementsOperation::challengeMotorInhibition;
         expose BlueDogRequirements::commandIntegrity;
+        expose GorgeChallenge::commandIntegrity;
         expose BlueDogRequirements::communications;
         expose BlueDogRequirementsOperation::criticalEventRecording;
         expose BlueDogRequirements::energyAwareness;
@@ -47,6 +48,7 @@ package Page_autonomy_3 {
         expose GorgeChallenge::sailingPropulsion;
         expose GorgeChallenge::transGorgeChallenge;
         expose GorgeChallenge::unassistedAttempt;
+        metadata Layout about GorgeChallenge::commandIntegrity { x = 320; y = 3200; }
         metadata Layout about BlueDogRequirementsOperation::challengeMotorInhibition { x = 0; y = 0; }
         metadata Layout about BlueDogRequirements::commandIntegrity { x = 320; y = 0; }
         metadata Layout about BlueDogRequirements::communications { x = 640; y = 0; }
@@ -152,6 +154,7 @@ package Page_autonomy_5 {
         filter @SysML::RequirementUsage;
         expose BlueDogRequirementsOperation::challengeMotorInhibition;
         expose BlueDogRequirements::commandIntegrity;
+        expose GorgeChallenge::commandIntegrity;
         expose BlueDogRequirements::communications;
         expose BlueDogRequirementsOperation::criticalEventRecording;
         expose BlueDogRequirements::energyAwareness;
@@ -187,6 +190,7 @@ package Page_autonomy_5 {
         expose GorgeChallenge::sailingPropulsion;
         expose GorgeChallenge::transGorgeChallenge;
         expose GorgeChallenge::unassistedAttempt;
+        metadata Layout about GorgeChallenge::commandIntegrity { x = 0; y = 3600; }
         metadata Layout about BlueDogRequirementsOperation::challengeMotorInhibition { x = 0; y = 0; }
         metadata Layout about BlueDogRequirements::commandIntegrity { x = 320; y = 0; }
         metadata Layout about BlueDogRequirements::communications { x = 640; y = 0; }
@@ -243,6 +247,7 @@ package Page_autonomy_6 {
         filter @SysML::RequirementUsage;
         expose BlueDogRequirementsOperation::challengeMotorInhibition;
         expose BlueDogRequirements::commandIntegrity;
+        expose GorgeChallenge::commandIntegrity;
         expose BlueDogRequirements::communications;
         expose BlueDogRequirements::energyAwareness;
         expose BlueDogRequirementsEnvironment::envelopeTransition;
@@ -273,6 +278,7 @@ package Page_autonomy_6 {
         expose GorgeChallenge::sailingPropulsion;
         expose GorgeChallenge::transGorgeChallenge;
         expose GorgeChallenge::unassistedAttempt;
+        metadata Layout about GorgeChallenge::commandIntegrity { x = 960; y = 2800; }
         metadata Layout about BlueDogRequirementsOperation::challengeMotorInhibition { x = 0; y = 0; }
         metadata Layout about BlueDogRequirements::commandIntegrity { x = 320; y = 0; }
         metadata Layout about BlueDogRequirements::communications { x = 640; y = 0; }
@@ -324,6 +330,7 @@ package Page_autonomy_7 {
         filter @SysML::RequirementUsage;
         expose BlueDogRequirementsOperation::challengeMotorInhibition;
         expose BlueDogRequirements::commandIntegrity;
+        expose GorgeChallenge::commandIntegrity;
         expose BlueDogRequirements::communications;
         expose BlueDogRequirementsOperation::criticalEventRecording;
         expose BlueDogRequirements::energyAwareness;
@@ -351,6 +358,7 @@ package Page_autonomy_7 {
         expose GorgeChallenge::sailingPropulsion;
         expose GorgeChallenge::transGorgeChallenge;
         expose GorgeChallenge::unassistedAttempt;
+        metadata Layout about GorgeChallenge::commandIntegrity { x = 320; y = 2800; }
         metadata Layout about BlueDogRequirementsOperation::challengeMotorInhibition { x = 0; y = 0; }
         metadata Layout about BlueDogRequirements::commandIntegrity { x = 320; y = 0; }
         metadata Layout about BlueDogRequirements::communications { x = 640; y = 0; }

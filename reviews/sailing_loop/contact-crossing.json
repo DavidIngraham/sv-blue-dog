@@ -1,0 +1,11 @@
+{
+  "second": {
+    "class": "Boat",
+    "start": [32.0, 26.0, 0.0],
+    "velocity": [0.0, -1.0, 0.0],
+    "radius": 1.4
+  },
+  "occlusion_start_ms": 6500,
+  "occlusion_duration_ms": 4000,
+  "occluded_actor": 0
+}

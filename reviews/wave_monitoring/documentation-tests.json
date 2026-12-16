@@ -1,0 +1,23 @@
+{
+  "suite": "focused",
+  "status": "passed",
+  "budgetSeconds": 1800,
+  "selectedTests": 2,
+  "modules": [
+    {
+      "module": "tests/tooling/publishing/test_documentation.py",
+      "status": "passed",
+      "budgetSeconds": 300,
+      "exitCode": 0,
+      "seconds": 1.844,
+      "tests": 2,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    }
+  ],
+  "publicationBuilds": 0,
+  "selectionComplete": true,
+  "seconds": 3.141,
+  "selectedModules": 1
+}

@@ -1,0 +1,32 @@
+{
+  "frequencies_MHz": [
+    161.975,
+    162.025
+  ],
+  "pcb_lengths_mm": [
+    54,
+    80,
+    100,
+    120,
+    140,
+    155,
+    171
+  ],
+  "pcb_width_mm": 24,
+  "clear_mm": 34.5,
+  "projection_mm": 26,
+  "shell_mm": [
+    100,
+    40,
+    100
+  ],
+  "feed_x_mm": 77,
+  "feed_y_mm": 29,
+  "spring_separation_mm": 9,
+  "bridge_mm": 25,
+  "gap_mm": 4.5,
+  "wire_diameter_mm": 1,
+  "coil_od_mm": 2.8,
+  "turns": 22,
+  "assumed_Q": 45
+}

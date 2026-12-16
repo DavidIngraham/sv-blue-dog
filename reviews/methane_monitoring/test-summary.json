@@ -1,0 +1,56 @@
+{
+  "suite": "focused",
+  "status": "failed",
+  "budgetSeconds": 1800,
+  "selectedTests": 16,
+  "modules": [
+    {
+      "module": "tests/model/test_structure.py",
+      "status": "failed",
+      "budgetSeconds": 300,
+      "exitCode": 1,
+      "seconds": 17.265,
+      "tests": 7,
+      "failures": 1,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "module": "tests/model/test_execution.py",
+      "status": "passed",
+      "budgetSeconds": 300,
+      "exitCode": 0,
+      "seconds": 7.141,
+      "tests": 5,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "module": "tests/tooling/runtime/test_methane_research.py",
+      "status": "passed",
+      "budgetSeconds": 300,
+      "exitCode": 0,
+      "seconds": 22.188,
+      "tests": 2,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "module": "tests/tooling/publishing/test_documentation.py",
+      "status": "passed",
+      "budgetSeconds": 300,
+      "exitCode": 0,
+      "seconds": 1.265,
+      "tests": 2,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    }
+  ],
+  "publicationBuilds": 0,
+  "selectionComplete": true,
+  "seconds": 53.859,
+  "selectedModules": 4
+}

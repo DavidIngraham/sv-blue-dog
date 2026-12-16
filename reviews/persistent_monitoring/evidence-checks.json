@@ -1,0 +1,22 @@
+[
+  {
+    "directory": "evidence\\runs\\2026-12-11-persistent-monitoring",
+    "records": 48,
+    "artifactHashesVerified": 58,
+    "sourceHashesVerified": 300,
+    "nativeTransportObjectivesSatisfied": true,
+    "physicalEvidenceAccepted": false,
+    "recordedModelHash": "a0451e448292c3b94de02d27dd0a88eea5d4d9fd503a40dad84e4360a60a90b7",
+    "runtimeRevision": "df402e904b2d227aef4718b908adcf3630241706"
+  },
+  {
+    "directory": "evidence\\runs\\2026-12-11-persistent-monitoring-refinement",
+    "records": 8,
+    "artifactHashesVerified": 13,
+    "sourceHashesVerified": 300,
+    "nativeTransportObjectivesSatisfied": true,
+    "physicalEvidenceAccepted": false,
+    "recordedModelHash": "9efcc20448e86371905ce5c6bcf8ee5d296bccb528161d225669ffc7561df449",
+    "runtimeRevision": "df402e904b2d227aef4718b908adcf3630241706"
+  }
+]

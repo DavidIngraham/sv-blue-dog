@@ -32,7 +32,7 @@ The current mission has no completion deadline and retains protected recovery re
 
 Archived IC-01 configurations have been exercised in local encounter and recovery simulations. The selected equipment and masses still need their own coupled replay. Comparing its chance of completing the mission requires full-course histories with failures tied to the conditions, loads and operating time along each route.
 
-Hawai‘i and repeated operation need separate endurance studies; the present comparison concerns one Gorge round trip.
+Future ecological sampling campaigns need endurance studies based on their selected locations, sampling schedule and payload; the present comparison concerns one Gorge round trip.
 
 ```sysml-view Page_reliability_0::CruiseSemantics direction=BT
 package Page_reliability_0 {

@@ -1,0 +1,24 @@
+{
+  "configuration": "BlueDogConfigurationUltrasonicWindW1::candidate",
+  "modelHash": "5fdca529081c56edf95ff94e8d54560dc8f5a7eb3f47782a9198cbababf70a9d",
+  "runtime": "df402e904b2d227aef4718b908adcf3630241706",
+  "kicad": "10.0.8",
+  "footprints": 143,
+  "numberedPads": 353,
+  "testPoints": 37,
+  "smdParts": 101,
+  "vias": 181,
+  "status": "Connectivity and design geometry only. No physical evidence.",
+  "sha256": {
+    "W1_Wind.kicad_pcb": "9c7a8d76525e47d1f4f47d051abb57d0294393b1d7bbdfc21bb8f061dac0f53e",
+    "W1_Wind.kicad_sch": "99ff9591431361b46bedb28752efaaa3c31f8032f1912b20f89782487347dc80",
+    "W1.xml": "2bb5e6c8972a11f2fd4d5be56e28e0976fb524b750ef2ff8f2c006ab61f8cc89",
+    "Wind.kicad_sym": "fe1e5eefa1e65783f5d1696bf6de6d0512c328f682ffca937f40185985f39930",
+    "W1_Wind.kicad_pro": "36fc42db4faa391ecb4b008712a080aedf3bf1fe40d05f0566fc6d28c63bfe8b",
+    "erc.rpt": "213151a6eeb22b06bc8bdb41a24cc95fc7aab2d61ea6e83798789c1a5799355a",
+    "drc.rpt": "a8ef035758db2234a6086cf343d4c07dc93b05fa17484a6457737d7799a2fb77",
+    "W1-BOM.csv": "19b17c920b4f99f09fb860afd5ea28c551ca438c4467973498a10feb1ed92c20",
+    "Pads.csv": "b6cb9e0198a6dec4901277fef807db19084b3b3b871cb732ab8da0f216ea27b2",
+    "Placement.csv": "7587cfff1dee4f5eab0f36cca040b55ea2deaac73d113a14c5104570f6f72588"
+  }
+}

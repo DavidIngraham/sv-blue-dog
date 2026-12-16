@@ -1,0 +1,13 @@
+{
+  "style": {
+    "font.size": 9,
+    "xtick.labelsize": 6.5
+  },
+  "files": {
+    "\\\\wsl.localhost\\Ubuntu-24.04\\home\\david\\bluedog-monitoring-20261211\\build\\analysis\\wave-final-20261212-map\\summary.csv": "76140c029a5ed57ee47c2618ecef3034ff8fb3a0a3825991972ed478e4f283db",
+    "C:\\Users\\davin\\OneDrive\\Documentos\\Personal Projects\\SV Bluedog\\tools\\boat_analysis\\mission\\wave_monitoring_plot.py": "797c3f4fb0a5ac1cef9709dfe016d3afda2d337fdf9e8696f79a3b1fe5fe9fe3",
+    "C:\\Users\\davin\\OneDrive\\Documentos\\Personal Projects\\SV Bluedog\\reviews\\wave_monitoring\\plot_review.py": "a0397fc5570ee83dfb346ffe059a04925fec10e11b59ba1d94666ad4530f5802",
+    "build\\analysis\\wave-publication-figure\\operating-comparison.png": "bbf9223d8f9ff4bd06b186d3a256e1a0e0bb7cc5ea1aa924e3793b0bae6ff153",
+    "build\\analysis\\wave-publication-figure\\operating-comparison.svg": "4a8a36c47c5cf3ba78ebe2991db967b0aa93e141143cb4bedd6fbe8173dcd9af"
+  }
+}

@@ -1,0 +1,77 @@
+{
+  "kicad": "10.0.8",
+  "identical_segments": {
+    "COAX": 8,
+    "PRE": 8,
+    "SAW_IN": 3,
+    "SAW_OUT": 3,
+    "ANT": 8,
+    "LC1": 1,
+    "LC2": 5,
+    "LC3": 2,
+    "LC4": 3,
+    "RF": 4
+  },
+  "via_count": 128,
+  "mounts_mm": {
+    "H1": [
+      3.8,
+      21.0
+    ],
+    "H2": [
+      51.0,
+      39.0
+    ],
+    "H3": [
+      3.8,
+      71.5
+    ],
+    "H4": [
+      51.0,
+      71.5
+    ]
+  },
+  "loop_gap_mm": 6.854999999999999,
+  "sha256": {
+    "cad\\ais\\ethernet\\E2\\E2.kicad_pcb": "5256b0484a7476433fb5ba7aa3b26392c477685d1671cd35d814389c499d2806",
+    "cad\\ais\\ethernet\\E2\\E2.kicad_pro": "32add01af966e1affbf25318e7343e84dd57a71e511ad8bd88cc79c3b3e5c106",
+    "cad\\ais\\ethernet\\E2\\E2.kicad_sch": "6622a8f6c755f585429447c20c33e16a683cf377ef30d4daa72529e4fba9d38a",
+    "cad\\ais\\ethernet\\E2\\Local.kicad_sym": "3092da6c51e6d2c4e87664868ecd64f44d09ada9bc40dc5e03024ae4340e31cd",
+    "cad\\ais\\ethernet\\E2\\CMC.step": "60d9728b06ce42f75bc2051a46a500d2ec64b3752ef600aecde0c063ce40cb6e",
+    "cad\\ais\\ethernet\\E2\\E2.step": "a78b603e1225fa4e2d67871bc9ea8981f9e3133671e745c249efdd428245f221",
+    "cad\\ais\\ethernet\\E2\\Left.step": "2737c359e99d8f241a01dcba5582b71d8539588eeac0e1aa8e708d810cdc9457",
+    "cad\\ais\\ethernet\\E2\\MTE2.step": "6c1bccb2f7b0a45de0c4921625c5367e5fb4f87739b12b8d459c5865f368577b",
+    "cad\\ais\\ethernet\\E2\\MTE4.step": "f5b8c3cf62d3166a072a3aa446e09864b529dee48e5522d1748ddb9833e3926a",
+    "cad\\ais\\ethernet\\E2\\Open.step": "c1d9718b400bb150bf9f832b82c46f15efd8a46a61f509c8614fef6e1c4486a9",
+    "cad\\ais\\ethernet\\E2\\Pulse.step": "7e7bd0929dbc816b77f0e81c633e910b9d97ee3be05bcf8796bdf0b5fb4f702d",
+    "cad\\ais\\ethernet\\E2\\SAW.step": "77f5193d70586a14ac986e121f491b3052110e030542d0302c0814cbfa3871c4",
+    "cad\\ais\\ethernet\\E2\\Shield.step": "77c068510e4deb5b0352138de0285ae1cb7716c502c57371d5aa260d3e4fc57e",
+    "cad\\ais\\ethernet\\E2\\SMA.step": "fe4eb430eb1fb567a8f94afca82a6fffee34d3e19df33c07796f7e11a66042cf",
+    "cad\\ais\\ethernet\\E2\\TPD1E01.step": "4d29bedd10ad5f71559c32d087023e587a50966977dc0b5566976645e9dbf599",
+    "cad\\ais\\ethernet\\E2\\WL33.step": "823727bce3f9667316ee8e27f4ecbee8ec0804cd50da3763f8ced9037cdeb1ab",
+    "cad\\ais\\ethernet\\E2\\drc.rpt": "fbc1390594cd5331e0a5e383ee5e96f40ea3c734f8ddcc8dd530dd4823f29e46",
+    "cad\\ais\\ethernet\\E2\\erc.rpt": "8e751abf37d67c7775e694ab901313d5d67cae393d18f8a519e22779d67b35ed",
+    "cad\\ais\\ethernet\\E2\\Review\\assembly.csv": "9ae81556a7315fcc1685cb1811f92780c2dc8de3774294f3058ffc61b31ac8de",
+    "cad\\ais\\ethernet\\E2\\Review\\E2-B_Cu.gbl": "82b13eae7993b071aa90f734cbddd750676999787332cebbe5a7151807a10992",
+    "cad\\ais\\ethernet\\E2\\Review\\E2-B_Mask.gbs": "4bb9380457d858af3c5c5a4a08f2fbdee3a30a6401a2fb797617868a5141c6a8",
+    "cad\\ais\\ethernet\\E2\\Review\\E2-B_Silkscreen.gbo": "93fac494105cbfde5f177cf9b1e14dac396ebbe479f80343a5456453e50de8eb",
+    "cad\\ais\\ethernet\\E2\\Review\\E2-Edge_Cuts.gm1": "1e25a06f936aee7d39d43cbabfb33491cafae0227ea02788d91cc08b4b1b3e58",
+    "cad\\ais\\ethernet\\E2\\Review\\E2-F_Cu.gtl": "f2a2cd6ce821ea6ea9c4ce7d58581380ce87334e350c68ca824f5a2752decab8",
+    "cad\\ais\\ethernet\\E2\\Review\\E2-F_Mask.gts": "f0a8d6218dc22cd3d2450d9aa2cbe6b0e1cd5076688dd07033a1a1a6d1450bb9",
+    "cad\\ais\\ethernet\\E2\\Review\\E2-F_Paste.gtp": "5737dccfae03066525556cfe4abbd1b3d2ed868d3e320b4c99a5d462c5749557",
+    "cad\\ais\\ethernet\\E2\\Review\\E2-F_Silkscreen.gto": "03ec793ae070a17d378e03321e4f82793005165bcc56d040e162a37d8889bd00",
+    "cad\\ais\\ethernet\\E2\\Review\\E2-In1_Cu.g1": "73e9485058bcdcccc0207f087dcc547edfc01b5af917b1693ee87e70b2b457f9",
+    "cad\\ais\\ethernet\\E2\\Review\\E2-In2_Cu.g2": "98b4bfb57165ed4b2431e8e599dc04f5f8bf02fd60e76d4eb2a9363600314bb4",
+    "cad\\ais\\ethernet\\E2\\Review\\E2-job.gbrjob": "27af524ba5b5500c62f65bc8184b8a08571dc3b8959e40c59e0f3f304660f3da",
+    "cad\\ais\\ethernet\\E2\\Review\\E2.drl": "1d0ce9f4aa465c35e92da8a571f8a6fd10606b844180ae983a2204a431a4a95a",
+    "cad\\ais\\ethernet\\E2\\Review\\placement.csv": "d79bf47a2f55efe8174fadbbd7c6ba0c0f46e033933fecd079301a8a3fb0983d",
+    "cad\\ais\\ethernet\\E1\\E1.kicad_pcb": "b54db17a2d125387234e7641504c2cd58dfd3d9e4bc672a603e641cf851380e6",
+    "cad\\ais\\ethernet\\E1\\E1.kicad_sch": "704551b5258d74cb1572e9e919763185a8c66cc47eb495e2b3fe13f77c6361dd",
+    "reviews\\ais_rf\\e2_check.py": "cb09658554363c7d4659c359c3d319653f56642791e29b64cdd9b904e4aa033c",
+    "reviews\\ais_rf\\e2_export.py": "c77ba06c6217e1201e970628f93961d35b4ff7b3f816864183f4e2859056c56c",
+    "reviews\\ais_rf\\ethernet.py": "96f56952bedc49f40c9b344d601a33bc57cf3e6ab5f0db288748b77c50466d17",
+    "reviews\\ais_rf\\ethernet_route.cpp": "ec543531d029737f4e851c36528088bcba2e47ddb6e6e683331a0b28b0f25172",
+    "reviews\\ais_rf\\harness_cad.py": "6a138a8054b5d3cb6f2b1f3977fd8d909ef1295015d993f49ec4da6f9f27750d",
+    "reviews\\ais_rf\\harness_shell.json": "ab8eb03d5b5b8e350b581c1ac68039ee8074d2f87340c1c986c18e5606cb57c2"
+  }
+}

@@ -1,0 +1,50 @@
+[package]
+name = "blue-sailing"
+version = "0.1.0"
+edition = "2021"
+publish = false
+
+[features]
+default = ["host"]
+host = ["dep:serde", "dep:serde_json", "dep:glam"]
+crescent = []
+upwind = ["crescent"]
+predictive = ["upwind"]
+economy = ["predictive"]
+drive-health = ["economy"]
+damped = ["economy"]
+adaptive = ["economy"]
+bench-timing = ["board"]
+encounter-trial = []
+estimation-view = []
+estimation-trial = ["estimation-view"]
+trial-wave = ["estimation-view"]
+monitor-wave = ["estimation-view"]
+trial-tracking = ["estimation-view", "predictive"]
+guarded-tracking = ["estimation-view", "predictive"]
+trial-current = ["estimation-view"]
+board = ["dep:cortex-m-rt", "dep:cortex-m"]
+
+[dependencies]
+libm = "0.2"
+serde = { version = "1", optional = true, features = ["derive"] }
+serde_json = { version = "1", optional = true, features = ["float_roundtrip"] }
+glam = { version = "0.30", optional = true, features = ["serde"] }
+cortex-m-rt = { version = "0.7", optional = true }
+cortex-m = { version = "0.7", optional = true }
+
+[[bin]]
+name = "river"
+path = "src/river/main.rs"
+required-features = ["host"]
+
+[[bin]]
+name = "u575"
+path = "src/u575.rs"
+required-features = ["board"]
+test = false
+
+[profile.release]
+panic = "abort"
+lto = true
+codegen-units = 1

@@ -1,0 +1,11 @@
+[
+  {
+    "directory": "build/analysis/wave-final-20261212-cycles",
+    "assessments": 16,
+    "artifactHashesVerified": 19,
+    "sourceHashesVerified": 320,
+    "nativeReplayPassed": true,
+    "physicalEvidenceAccepted": false,
+    "runtimeRevision": "df402e904b2d227aef4718b908adcf3630241706"
+  }
+]

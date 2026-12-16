@@ -4,6 +4,12 @@
 
 The boat must make progress against river current, avoid traffic and remain recoverable when sailing stops. I use two environmental cases: ordinary operation during a selected weather window, and a more severe casualty exposure while the boat uses its allocated recovery response and awaits retrieval. These cases constrain the hull, rig, sensing and recovery allocation.
 
+The [persistent river study](simulation-studies.md#persistent-river-monitoring) asks a wider operational question: can an observing system retain useful coverage for weeks through changing wind, current and sunlight? Its synthetic cases expose missing coverage rather than selecting another favorable departure window. They do not qualify the environmental envelope below, and they omit traffic, waves, mooring loads and physical recovery. Local multiweek histories and measurement tolerances are needed before defining a research campaign's admitted conditions.
+
+The separate [dock-supported study](simulation-studies.md#dock-supported-electric-and-motor-sailing) includes mean directional wave resistance and provisional limits on dock current, wind, wave height and approach speed. It retains capture failures, charging outages and reserve-limited returns. These are sensitivity assumptions for a sheltered shore-powered site, not accepted operating limits or proof that the boat and dock can survive the modeled conditions. Traffic, full vessel motion, attachment loads and physical recovery still require independent evidence.
+
+The [wave-coupled monitoring comparison](simulation-studies.md#waves-apparent-wind-and-the-assistance-envelope) adds apparent wind, heave/pitch/roll response, point clearances and geometric propeller immersion. Long waves and short steep waves of the same height can have very different consequences. Its linear-response and contact guards limit interpretation; passing them is not a seaworthiness verdict. Dock-relative motion, breaking waves, slamming and ventilation recovery still require physical testing.
+
 ## Conditions the design must address
 
 | Condition | Operational design basis | Casualty recovery design basis |
@@ -22,6 +28,12 @@ These are provisional engineering allocations in the [native environmental analy
 The practical consequence is that a favorable launch forecast does not remove the recovery problem. A boat that cannot keep sailing still needs flotation, component retention and the safety functions required by its recovery plan. IC-01 must reach and hold a usable approach with its onboard system. NR-01 relies on team members with a kayak; access, locating, interception and pickup must be established for the same casualty conditions. Neither allocation has a demonstrated two-hour retrieval guarantee.
 
 ## Gorge weather and launch windows
+
+Blue Dog's [operating plans](../models/configurations/operations.sysml) admit night sailing but exclude planned restricted-visibility operation. I can wait for a suitable launch window. Cameras are intended to assess local visibility, while automatic weather queries support the remaining-route forecast. Their accuracy, freshness limits and uncertainty still need qualification. A favorable forecast cannot override observed deterioration or missing local evidence.
+
+The [native operating policy](../models/vehicle/behavior/operations.sysml) initiates withdrawal when the remaining time to an operating limit no longer exceeds the retrieval bound plus its margin. IC-01 requests its onboard recovery path; NR-01 requests kayak retrieval. The kayak team's own visibility, weather, access and darkness limits constrain the plan. Ending qualification does not make drifting safe, and restored weather does not clear an abort. Numeric visibility and retrieval limits remain unaccepted; the model does not invent them from a camera frame or the two-hour battery allowance.
+
+This operating restriction does not remove applicable sound equipment or signaling obligations. The large selected horn and full-mission fog energy exposure are conservative engineering choices pending qualification of a smaller sounder and a bounded contingency response.
 
 I want the challenge to reflect the familiar west-wind Gorge, while taking winter testing seriously. I will select a favorable weather window for the qualifying attempt; year-round unattended operation comes later. In a westerly, the downstream outbound leg is windward with the current and the upstream return is leeward against it. An easterly makes the return both windward and upstream.
 

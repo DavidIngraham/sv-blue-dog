@@ -1,0 +1,22 @@
+[
+  {
+    "mode": "map",
+    "seconds": 43.16598471599718
+  },
+  {
+    "mode": "refinement",
+    "seconds": 23.44575942100346
+  },
+  {
+    "mode": "sensitivity",
+    "seconds": 38.99251522999839
+  },
+  {
+    "mode": "cycles",
+    "seconds": 146.25409315799334
+  },
+  {
+    "mode": "cycle_refinement",
+    "seconds": 159.54394940099883
+  }
+]

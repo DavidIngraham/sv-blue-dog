@@ -1,0 +1,15 @@
+{
+  "config": "BlueDogConfigurationUltrasonicWindW1B::candidate",
+  "model": "49959210ee7ffdb66ef2dd038e3709c749426ecdf033c3d5379e8006b6e9aab0",
+  "runtime": "df402e904b2d227aef4718b908adcf3630241706",
+  "binary": "7e20164a8397f13514cffadd5dc4f1c13be4aac86db2412b7868c2717ba7844e",
+  "bom": "31823933f55501be1e6ae07725ffa4f0dbc6e29079a84c6acf67ab1fe297b86a",
+  "driver": "3d6191785caa6af2384996fa994b50efbc14181f98428ce364137788c4059cac",
+  "snapshot": "12ed89014bd1c91b1fa1798ee898a6d1b2c31ddc6ce2f0e415915c0625f2bcf6",
+  "timing_scale_ns_at_0.1": 48.08246775996719,
+  "C1": 82,
+  "C2": 76,
+  "linear.csv": "a7572dad77dc029cf5c6e46558c51f8f83f28b63d8e7f1449c986bd9c9798fc1",
+  "placements.csv": "d4cfe20984e8acacb0f9aed62c383a18ef4a0267d84a2a1bf02129d46aea35cc",
+  "pins.csv": "b821050ef9ff672cde315dcdd8a9f4d09f7f846941707a9f97614f629b228fae"
+}

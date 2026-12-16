@@ -35,6 +35,15 @@ def test_generated_index_links_every_focused_requirement_page():
     assert links == pages
 
 
+def test_firmware_sequences_reach_both_publication_formats(rendered_site):
+    """Preserve native sequence views in both the blog import and the HTML page."""
+    for name in ("imports/docs/architecture.md", "architecture.html"):
+        page = (rendered_site / name).read_text(encoding="utf-8")
+        assert page.count("sequenceDiagram") >= 7
+        assert "restoreKnownGoodLocally" in page
+        assert "sysml-view BlueDogFirmwareService" not in page
+
+
 def test_rendered_internal_links_and_fragments_resolve(rendered_site):
     """Resolve UTF-8 publication links and fragments across generated pages."""
     from html.parser import HTMLParser

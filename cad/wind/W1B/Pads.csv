@@ -1,0 +1,192 @@
+Contact,Net,X mm,Y mm,Purpose
+J1.1,VIN,44.8,45.8,"To dry harness, logic at 3.3 V"
+J1.2,GND,46.8,45.8,"To dry harness, logic at 3.3 V"
+J1.3,UART_TX,48.8,45.8,"To dry harness, logic at 3.3 V"
+J1.4,UART_RX,50.8,45.8,"To dry harness, logic at 3.3 V"
+R1.1,VIN,45.9125,48.5,Whole head
+R1.2,V5,44.0875,48.5,Whole head
+R2.1,V5,15.8125,10.65,Bridge VM only
+R2.2,VM,13.9875,10.65,Bridge VM only
+R3.1,V33,41.8375,33.7,AFE incl. switch
+R3.2,AIN,43.6625,33.7,AFE incl. switch
+R4.1,TXD,47.475,41.5,
+R4.2,UART_TX,49.125,41.5,
+R5.1,UART_RX,49.125,39.75,
+R5.2,RXD,47.475,39.75,
+R6.1,BOOT,39.74,11.4,
+R6.2,GND,40.76,11.4,
+R7.1,V33,39.39,23.75,
+R7.2,VDDA,40.41,23.75,
+R8.1,SEL,12.49,17.5,
+R8.2,GND,13.51,17.5,
+R9.1,AFE_EN,41.35,38.76,
+R9.2,GND,41.35,37.74,
+R10.1,V5,14.675,15.8,
+R10.2,VB,16.325,15.8,
+R11.1,VB,17.975,15.8,
+R11.2,GND,19.625,15.8,
+R12.1,MUX_A,13.09,25.5,
+R12.2,VB,14.11,25.5,
+R13.1,MUX_B,22.29,25.4,
+R13.2,VB,23.31,25.4,
+R14.1,CA,9.375,30.4,0.1% matched ratios
+R14.2,MINUS,11.025,30.4,0.1% matched ratios
+R15.1,CB,10.025,32.15,0.1% matched ratios
+R15.2,PLUS,11.675,32.15,0.1% matched ratios
+R16.1,MINUS,13.1,35.01,0.1% matched ratios
+R16.2,G1,13.1,33.99,0.1% matched ratios
+R17.1,PLUS,13.55,37.61,0.1% matched ratios
+R17.2,REF,13.55,36.59,0.1% matched ratios
+R18.1,AC2,9.625,40.7,
+R18.2,REF,11.275,40.7,
+R19.1,FB2,12.65,41.81,
+R19.2,REF,12.65,40.79,
+R20.1,G2,14.375,43.35,
+R20.2,FB2,16.025,43.35,
+R21.1,AV33,23.875,38.15,
+R21.2,HALF,25.525,38.15,
+R22.1,HALF,23.875,39.9,
+R22.2,GND,25.525,39.9,
+R23.1,BUF,23.375,31.05,
+R23.2,ADC,25.025,31.05,
+R24.1,PWMA,45.34,20.3,
+R24.2,DRIVE_A,46.36,20.3,
+R25.1,PWMB,43.19,23.5,
+R25.2,DRIVE_B,44.21,23.5,
+J2.1,A_P,31.3,3.0,"Isolated flying leads, P is square"
+J2.2,A_M,28.7,3.0,"Isolated flying leads, P is square"
+R30.1,A_1,30.85,7.325,Lift both to isolate TX selector
+R30.2,A_P,30.85,5.675,Lift both to isolate TX selector
+R40.1,A_P,34.5,3.775,Lift both to isolate receive tap
+R40.2,A_A,34.5,5.425,Lift both to isolate receive tap
+R50.1,A_A,38.5,10.24,Common bias
+R50.2,VB,38.5,11.26,Common bias
+TP21.1,A_A,37.35,6.3,A protected A
+R31.1,A_2,29.15,7.325,Lift both to isolate TX selector
+R31.2,A_M,29.15,5.675,Lift both to isolate TX selector
+R41.1,A_M,25.5,3.775,Lift both to isolate receive tap
+R41.2,A_B,25.5,5.425,Lift both to isolate receive tap
+R51.1,A_B,21.45,7.99,Common bias
+R51.2,VB,21.45,9.01,Common bias
+TP22.1,A_B,22.8,6.3,A protected B
+TP30.1,GND,28.6,9.5,A return
+J3.1,C_P,57.0,31.3,"Isolated flying leads, P is square"
+J3.2,C_M,57.0,28.7,"Isolated flying leads, P is square"
+R32.1,C_1,52.675,30.85,Lift both to isolate TX selector
+R32.2,C_P,54.325,30.85,Lift both to isolate TX selector
+R42.1,C_P,56.225,34.5,Lift both to isolate receive tap
+R42.2,C_A,54.575,34.5,Lift both to isolate receive tap
+R52.1,C_A,50.31,38.0,Common bias
+R52.2,VB,49.29,38.0,Common bias
+TP23.1,C_A,53.7,37.2,C protected A
+R33.1,C_2,52.675,29.15,Lift both to isolate TX selector
+R33.2,C_M,54.325,29.15,Lift both to isolate TX selector
+R43.1,C_M,56.225,25.5,Lift both to isolate receive tap
+R43.2,C_B,54.575,25.5,Lift both to isolate receive tap
+R53.1,C_B,50.31,22.0,Common bias
+R53.2,VB,49.29,22.0,Common bias
+TP24.1,C_B,53.7,22.8,C protected B
+TP31.1,GND,50.5,27.7,C return
+J4.1,B_P,28.7,57.05,"Isolated flying leads, P is square"
+J4.2,B_M,31.3,57.05,"Isolated flying leads, P is square"
+R34.1,B_1,27.25,52.675,Lift both to isolate TX selector
+R34.2,B_P,27.25,54.325,Lift both to isolate TX selector
+R44.1,B_P,25.5,56.225,Lift both to isolate receive tap
+R44.2,B_A,25.5,54.575,Lift both to isolate receive tap
+R54.1,B_A,22.0,50.31,Common bias
+R54.2,VB,22.0,49.29,Common bias
+TP25.1,B_A,22.8,54.0,B protected A
+R35.1,B_2,30.85,53.475,Lift both to isolate TX selector
+R35.2,B_M,30.85,55.125,Lift both to isolate TX selector
+R45.1,B_M,34.5,56.225,Lift both to isolate receive tap
+R45.2,B_B,34.5,54.575,Lift both to isolate receive tap
+R55.1,B_B,38.85,50.86,Common bias
+R55.2,VB,38.85,49.84,Common bias
+TP26.1,B_B,37.2,54.15,B protected B
+TP32.1,GND,32.15,50.05,B return
+J5.1,D_P,3.0,28.7,"Isolated flying leads, P is square"
+J5.2,D_M,3.0,31.3,"Isolated flying leads, P is square"
+R36.1,D_1,6.575,28.7,Lift both to isolate TX selector
+R36.2,D_P,4.925,28.7,Lift both to isolate TX selector
+R46.1,D_P,3.775,25.5,Lift both to isolate receive tap
+R46.2,D_A,5.425,25.5,Lift both to isolate receive tap
+R56.1,D_A,9.69,21.6,Common bias
+R56.2,VB,10.71,21.6,Common bias
+TP27.1,D_A,5.95,22.8,D protected A
+R37.1,D_2,7.325,30.45,Lift both to isolate TX selector
+R37.2,D_M,5.675,30.45,Lift both to isolate TX selector
+R47.1,D_M,2.675,34.5,Lift both to isolate receive tap
+R47.2,D_B,4.325,34.5,Lift both to isolate receive tap
+R57.1,D_B,9.54,39.25,Common bias
+R57.2,VB,10.56,39.25,Common bias
+TP28.1,D_B,5.05,37.2,D protected B
+TP33.1,GND,10.15,33.85,D return
+TP1.1,VIN,47.65,48.1,R1 source
+TP2.1,V5,40.3,50.0,R1 load / R2 source
+TP3.1,VM,13.0,13.0,R2 load
+TP4.1,V33,40.1,32.65,R3 source / SWD VTref
+TP5.1,AIN,45.35,31.65,R3 load
+TP6.1,AV33,45.8,38.05,Gated analog
+TP7.1,GND,47.0,43.15,Power return
+TP8.1,GND,42.8,39.25,Analog return
+TP9.1,MUX_A,15.5,24.9,Selected P
+TP10.1,MUX_B,20.75,24.9,Selected M
+TP11.1,GND,18.8,27.5,Mux return
+TP12.1,G1,14.0,31.4,Difference output
+TP13.1,G2,18.4,43.9,Gain output
+TP14.1,REF,20.6,43.9,Buffered midrail
+TP15.1,ADC,24.55,29.35,ADC after RC
+TP16.1,GND,22.6,29.35,ADC return
+TP17.1,MARK,35.9,11.2,PB3 shot marker
+TP18.1,DRIVE_A,41.8,23.9,PWM bus A
+TP19.1,DRIVE_B,43.45,24.85,PWM bus B
+TP20.1,VB,11.7,23.35,Floating piezo bias
+TP34.1,GND,38.4,8.9,SWD GND
+TP35.1,SWCLK,40.6,9.0,SWD SWCLK
+TP36.1,SWDIO,42.8,9.0,SWD SWDIO
+TP37.1,NRST,45.0,9.0,SWD NRST
+TP38.1,V33,47.2,9.0,SWD V33
+R60.1,RUN,24.44,19.55,
+R60.2,GND,25.46,19.55,
+R61.1,TEN,26.59,20.0,
+R61.2,GND,27.61,20.0,
+R62.1,SEL2,28.69,20.0,
+R62.2,GND,29.71,20.0,
+R63.1,DRIVE_A,31.29,20.0,
+R63.2,GND,32.31,20.0,
+R64.1,DRIVE_B,33.69,20.0,
+R64.2,GND,34.71,20.0,
+TP47.1,TXP,24.75,11.55,Shared differential drive
+TP48.1,TXM,21.0,14.0,Shared differential drive
+R72.1,MUX_A2,33.09,34.5,
+R72.2,VB,34.11,34.5,
+R73.1,MUX_B2,42.29,32.05,
+R73.2,VB,43.31,32.05,
+R74.1,CA2,25.375,36.45,0.1% matched ratios
+R74.2,MINUS2,27.025,36.45,0.1% matched ratios
+R75.1,CB2,25.025,41.6,0.1% matched ratios
+R75.2,PLUS2,26.675,41.6,0.1% matched ratios
+R76.1,MINUS2,29.25,42.01,0.1% matched ratios
+R76.2,G12,29.25,40.99,0.1% matched ratios
+R77.1,PLUS2,29.05,44.41,0.1% matched ratios
+R77.2,REF2,29.05,43.39,0.1% matched ratios
+R78.1,AC22,25.625,48.2,
+R78.2,REF2,27.275,48.2,
+R79.1,FB22,28.65,48.66,
+R79.2,REF2,28.65,47.64,
+R80.1,G22,28.875,50.05,
+R80.2,FB22,30.525,50.05,
+R81.1,AV33,39.875,46.25,
+R81.2,HALF2,41.525,46.25,
+R82.1,HALF2,39.875,47.95,
+R82.2,GND,41.525,47.95,
+R83.1,BUF2,39.375,40.2,
+R83.2,ADC2,41.025,40.2,
+TP39.1,MUX_A2,35.5,33.9,Selected P
+TP40.1,MUX_B2,38.4,33.9,Selected M
+TP41.1,GND,38.3,35.85,Mux return
+TP42.1,G12,30.0,38.4,Difference output
+TP43.1,G22,32.15,51.65,Gain output
+TP44.1,REF2,37.45,50.9,Buffered midrail
+TP45.1,ADC2,39.95,38.05,ADC after RC
+TP46.1,GND,38.3,37.5,ADC return

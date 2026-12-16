@@ -156,9 +156,9 @@ package Page_environment_13 {
 
 </details>
 
-### Future Hawaii mission: ocean conditions
+### Inactive ocean-study conditions
 
-These candidate ocean limits are deferred to a separate Hawaii mission; they do not constrain Gorge acceptance.
+These ocean limits are retained only to interpret out-of-scope studies. They do not define a planned voyage, constrain Gorge acceptance or supply an environmental profile for Columbia River sampling.
 
 <details>
 <summary>Model relationships and authoritative requirement statements</summary>
@@ -169,7 +169,6 @@ package Page_environment_14 {
     private import DiagramLayout::*;
     view thread : GeneralView {
         filter @SysML::RequirementUsage;
-        expose BlueDogGoals::hawaiiVoyage;
         expose BlueDogRequirementsEnvironment::oceanCurrent;
         expose BlueDogRequirementsEnvironment::oceanEnvironment;
         expose BlueDogRequirementsEnvironment::oceanSurvivalWaves;
@@ -177,7 +176,6 @@ package Page_environment_14 {
         expose BlueDogRequirementsEnvironment::oceanWaves;
         expose BlueDogRequirementsEnvironment::oceanWind;
         expose BlueDogRequirementsEnvironment::saltwaterExposure;
-        metadata Layout about BlueDogGoals::hawaiiVoyage { x = 0; y = 0; }
         metadata Layout about BlueDogRequirementsEnvironment::oceanCurrent { x = 960; y = 0; }
         metadata Layout about BlueDogRequirementsEnvironment::oceanEnvironment { x = 0; y = 400; }
         metadata Layout about BlueDogRequirementsEnvironment::oceanSurvivalWaves { x = 320; y = 400; }

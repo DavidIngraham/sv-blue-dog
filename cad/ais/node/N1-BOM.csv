@@ -1,0 +1,30 @@
+References,Qty,Value,Footprint,Candidate or specification,Assembly
+U1,1,STM32WL33CCV6A,WL33,"ST STM32WL33CCV6A only - 169 MHz grade, 48 pin",reflow
+U2,1,TPS62162DSG,TPS62162,TI TPS62162DSGR fixed 3.3 V,reflow
+J2,1,SM04B-GHS-TB,JST_GH_SM04B-GHS-TB_1x04-1MP_P1.25mm_Horizontal,"JST SM04B-GHS-TB(LF)(SN) horizontal 1.25 mm, GHR-04V-S mate",reflow
+T1,1,ADT1-1+,ADT1,Mini-Circuits ADT1-1+,reflow
+D1,1,TPD1E01B04,TPD1E01,TI TPD1E01B04DPYT,reflow
+Y1,1,48 MHz,Crystal_SMD_2016-4Pin_2.0x1.6mm,"Eaton E9X480081G09 48 MHz 8 pF, check trim and drift",reflow
+L1 L3,2,120n,L_0603_1608Metric,"Murata LQW18ANR12 series 120 nH high Q, verify SRF and Q",reflow
+L2,1,10n,L_0603_1608Metric,Murata LQW18AN10N series high Q,reflow
+L4,1,160n,L_0603_1608Metric,"160 nH trial, LQW18ANR16 series or tune from adjacent values",reflow
+L5,1,270n,L_0603_1608Metric,"Murata LQW18ANR27J80D 270 nH, verify DCR and peak current",reflow
+L6,1,10uH,L_0805_2012Metric,"TDK MLZ2012M100HT000 10 uH, check bias and ripple at 4 MHz",reflow
+L7,1,2.2uH,L_1008_2520Metric,Murata DFE252012P-2R2M=P2 2.2 uH shielded,reflow
+C1 C3,2,8.2p,C_0603_1608Metric,C0G 8.2 pF +/-0.1 pF,reflow
+C2,1,100p,C_0603_1608Metric,C0G 100 pF 2%,reflow
+C5,1,3.0p,C_0603_1608Metric,"C0G 3.0 pF +/-0.1 pF trial, reduce for parasitics",reflow
+C6 C8 C10 C13,4,100n,C_0603_1608Metric,X7R 100 nF 10 V,reflow
+C7,1,100n,C_0402_1005Metric,X7R 100 nF 10 V 0402,reflow
+C9 C12,2,4.7u,C_0603_1608Metric,"X5R 4.7 uF 10 V, check DC bias",reflow
+C11,1,220n,C_0603_1608Metric,X7R 220 nF 10 V,reflow
+C14,1,10u,C_0805_2012Metric,"X5R 10 uF 16 V, check DC bias",reflow
+C15,1,22u,C_0805_2012Metric,"X5R 22 uF 10 V, check DC bias",reflow
+R1,1,10k,R_0603_1608Metric,10 kohm 1% boot pull-down,reflow
+R4,1,0R,R_0603_1608Metric,"0 ohm removable RF link, Yageo RC0603JR-070RL",reflow
+R2 R3,2,47R,R_0603_1608Metric,47 ohm 1% UART series,reflow
+C4,0,DNP,0603,Receiver shunt,omit
+C16 C17,0,DNP,0603,A and B shunts and temporary probe lands,omit
+VNA,2,135101-02-12.00,12 in RG-174,"Amphenol RF 50 ohm SMA male to male, halve for four leads per pilot",shared bench
+J1,2,C51000 O61,Arms,"1 mm wire, strain relieve",hand
+SH1,1,Bridge,Rails,Formed 0.2 mm plated sheet,optional hand

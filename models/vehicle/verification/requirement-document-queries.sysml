@@ -22,7 +22,7 @@ package BlueDogRequirementDocuments {
     }
     calc def SatisfactionLinks :> Query {
 
-        Project(source = WhereType(source = Descendants(source = Named(qualifiedName = ("BlueDogRequirements", "BlueDogRequirementsStructure", "BlueDogRequirementsEnvironment", "BlueDogRequirementsOperation", "BlueDogRequirementsHandling", "BlueDogRequirementsSafety", "BlueDogRequirementsCommunications", "BlueDogRequirementsSurvival", "BlueDogRequirementsEnergy", "BlueDogRequirementsPerformance", "BlueDogRequirementsWind"))), type = "RequirementUsage"), properties = ("name"), columns = (Column(name = "Design element", cell = { in row : SysML::RequirementUsage; RelatedElements(source = row, relationshipKind = "satisfaction", direction = "incoming", maxDepth = 1) })))
+        Project(source = WhereType(source = Descendants(source = Named(qualifiedName = ("BlueDogRequirements", "BlueDogRequirementsStructure", "BlueDogRequirementsEnvironment", "BlueDogRequirementsOperation", "BlueDogRequirementsHandling", "BlueDogRequirementsSafety", "BlueDogRequirementsCommunications", "BlueDogRequirementsSurvival", "BlueDogRequirementsEnergy", "BlueDogRequirementsPerformance", "BlueDogRequirementsWind", "BlueDogRequirementsOperations"))), type = "RequirementUsage"), properties = ("name"), columns = (Column(name = "Design element", cell = { in row : SysML::RequirementUsage; RelatedElements(source = row, relationshipKind = "satisfaction", direction = "incoming", maxDepth = 1) })))
     }
     calc def RationaleRows :> Query {
 
@@ -38,7 +38,7 @@ package BlueDogRequirementDocuments {
     }
     calc def Conditions :> Query {
 
-        WhereText(source = Project(source = RequirementDefinitions(), columns = (Column(name = "ID", path = "shortName"), Column(name = "Requirement", path = "name"), Column(name = "Text", cell = { in row : KerML::Root::Element; row.ownedElement->ControlFunctions::select { in e : KerML::Root::Element; e.declaredName == "conditions" }->ControlFunctions::collect { in c : KerML::Root::Comment; c.body } }))), columns = ("Text"), operator = "!=", value = "")
+        WhereText(source = Project(source = RequirementDefinitions(), columns = (Column(name = "ID", path = "shortName"), Column(name = "Requirement", path = "name"), Column(name = "Text", cell = { in row : KerML::Root::Element; row.ownedElement->ControlFunctions::select { in e : KerML::Root::Element; e.declaredName == "conditions" or e.declaredName == "vehicleConditions" }->ControlFunctions::collect { in c : KerML::Root::Comment; c.body } }))), columns = ("Text"), operator = "!=", value = "")
     }
     calc def Notes :> Query {
 

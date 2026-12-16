@@ -51,7 +51,7 @@ package BlueDogConfigurationServicePower {
             doc /* 3 seconds active per 30-second report is a design hypothesis;
              * listening remains powered. Registration, retries, poor coverage and
              * backlog replay need measured airtime. No sleep/latency waiver and
-             * a selected SIM7080G LTE-M modem. 2 W is an estimate, not
+             * no measured credit for the SARA-R510S-01B. 2 W is an estimate, not
              * a demonstrated maximum or complete radio-installation rating. */
         }
         part housekeeping : MarineEnergy::ElectricalLoad subsets loads {

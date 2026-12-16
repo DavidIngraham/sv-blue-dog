@@ -1,0 +1,28 @@
+{
+  "variant": "W1D Economic buffer and discrete arms",
+  "inheritedConfiguration": "BlueDogConfigurationUltrasonicWindW1C::candidate",
+  "modelHash": "54188b7bc1e3ab69d4e4c7695cdb4ebdfccc67218392a077f2f49a954765a4f0",
+  "runtime": "df402e904b2d227aef4718b908adcf3630241706",
+  "kicad": "10.0.8",
+  "frontPastePads": 333,
+  "rearPastePads": 0,
+  "minViaDrillToPasteBoxMm": 0.1915,
+  "footprints": 156,
+  "numberedPads": 392,
+  "testPoints": 47,
+  "smdParts": 104,
+  "vias": 296,
+  "status": "Connectivity and design geometry only. No physical evidence.",
+  "sha256": {
+    "W1D_Wind.kicad_pcb": "b00609a0afc08a1d95e0432fc332b4943313bc4a3718d1ce41cac02428426e55",
+    "W1D_Wind.kicad_sch": "67ea059c09318f8fec7b1f19aa7158d169f03b3ad8fcf6781224038a6fc62f05",
+    "W1.xml": "096074637475a908a0a1b2fed1377ee78d7b25bfd6e581ea16ff03c16d489e5e",
+    "Wind.kicad_sym": "416c8b956ecea6718f5118495e7cd3b3103025a9739ed4868a576ed539265886",
+    "W1D_Wind.kicad_pro": "156501033e26537d572508c22e4c4f37e96b3b3a70abf0330a5a3aad977f924b",
+    "erc.rpt": "984768839d03e717100888a9af5388c6b9492a35031ba539409fd06d2c031012",
+    "drc.rpt": "95897da1760bf06e9385be38c7cdd049338db09a18ec4c669a41adff7a97f1b1",
+    "W1-BOM.csv": "aa48e227728917e637c7e7c18e6c9005ad10f9e1009cd653153ff6a43cc10ebf",
+    "Pads.csv": "3e192c3f1e63d96b00776ed9db11dc1a18a7105c11b723c5fc28abf3601d8742",
+    "Placement.csv": "3f3213c925272c76dea9a298855091493e3b8313fcd8cf4f027f8c8feea72a4f"
+  }
+}

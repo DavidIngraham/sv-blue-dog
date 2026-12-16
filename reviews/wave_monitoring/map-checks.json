@@ -1,0 +1,11 @@
+[
+  {
+    "directory": "build/analysis/wave-final-20261212-map",
+    "assessments": 840,
+    "artifactHashesVerified": 845,
+    "sourceHashesVerified": 320,
+    "nativeReplayPassed": true,
+    "physicalEvidenceAccepted": false,
+    "runtimeRevision": "df402e904b2d227aef4718b908adcf3630241706"
+  }
+]
