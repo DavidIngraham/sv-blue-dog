@@ -12,6 +12,7 @@ from tests.native_edits import delete_symbols, set_values, edit_sources
 
 @pytest.fixture
 def inputs(tmp_path, monkeypatch):
+    """Provide isolated study inputs and recorded result locations."""
     work = tmp_path / "build/analysis"
     work.mkdir(parents=True)
     monkeypatch.setattr(records, "ROOT", tmp_path)
@@ -29,6 +30,7 @@ def inputs(tmp_path, monkeypatch):
 @pytest.mark.parametrize("accessor", (records.input_record, records.input_path))
 @pytest.mark.parametrize("field", ("sourceHashes", "driverHashes"))
 def test_both_access_paths_check_both_fingerprints(inputs, accessor, field):
+    """Reject stale configuration or model hashes through either accessor."""
     root, work, record = inputs
     name = next(iter(record[field]))
     (root / name).write_text("changed")
@@ -37,6 +39,7 @@ def test_both_access_paths_check_both_fingerprints(inputs, accessor, field):
 
 
 def test_no_fingerprints_is_not_a_current_result(inputs):
+    """Require explicit provenance for current results."""
     _, work, _ = inputs
     (work / "result.json").write_text("{}")
     with pytest.raises(ValueError, match="Unproven"):
@@ -44,6 +47,7 @@ def test_no_fingerprints_is_not_a_current_result(inputs):
 
 
 def test_missing_current_record_never_implicitly_uses_archive(inputs, monkeypatch):
+    """Check that a missing result cannot silently select historical evidence."""
     monkeypatch.setattr(
         records,
         "baseline_record",
@@ -66,6 +70,7 @@ def test_missing_current_record_never_implicitly_uses_archive(inputs, monkeypatc
 def test_explicit_historical_roles_use_manifest_checked_reader(
     inputs, monkeypatch, purpose, name
 ):
+    """Require manifest verification when a historical role is requested."""
     calls = []
     monkeypatch.setattr(
         records, "baseline_record", lambda n: calls.append(n) or {"scope": "original"}
@@ -84,11 +89,13 @@ def test_explicit_historical_roles_use_manifest_checked_reader(
     ),
 )
 def test_role_cannot_disguise_current_results_or_wrong_kind(inputs, name, purpose):
+    """Reject role and record-kind mismatches before returning evidence."""
     with pytest.raises(ValueError):
         records.input_record(name, purpose=purpose)
 
 
 def test_current_valid_record_and_path_agree(inputs):
+    """Read the same verified result by identity and by path."""
     _, work, record = inputs
     assert records.input_record("result.json") == record
     assert records.input_path("result.json") == work / "result.json"
@@ -98,6 +105,7 @@ def test_current_valid_record_and_path_agree(inputs):
     "mutation", ("new_case", "nested_case", "missing_annotation", "missing_domain")
 )
 def test_native_inventory_detects_missing_scope_or_use(mutation):
+    """Exercise missing analysis declarations and incomplete use annotations."""
     sources = [(str(p), p.read_text()) for p in model_files()]
     if mutation == "new_case":
         sources.append(
@@ -114,7 +122,7 @@ def test_native_inventory_detects_missing_scope_or_use(mutation):
             )
         )
     elif mutation == "missing_annotation":
-        sources = delete_symbols(sources, "BlueDogAnalysisAnalysisCredibility::use001")
+        sources = delete_symbols(sources, "BlueDogStudyApplicability::use001")
     else:
         sources = set_values(
             sources, {"BlueDogAnalysisAnalysisCredibility::Equipment::domain": '""'}
@@ -123,6 +131,7 @@ def test_native_inventory_detects_missing_scope_or_use(mutation):
 
 
 def test_new_nested_typed_analysis_is_registered_without_a_package_list_edit():
+    """Discover newly nested cases through native metadata queries."""
     sources = [(str(p), p.read_text()) for p in model_files()]
     owner = "BlueDogAnalysisAnalysisCredibility::SyntheticExtension::Nested"
 
@@ -177,6 +186,7 @@ def test_new_nested_typed_analysis_is_registered_without_a_package_list_edit():
 def test_registered_reference_role_preserves_unchanged_geometry_consumers(
     inputs, monkeypatch
 ):
+    """Keep declared geometry references usable under their original role."""
     calls = []
     monkeypatch.setattr(
         records,

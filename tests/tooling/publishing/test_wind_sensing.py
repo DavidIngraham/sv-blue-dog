@@ -5,6 +5,7 @@ from tools.publishing.relationships import basis_links, include_basis, diagram_n
 
 
 def test_plain_dependencies_are_not_relabelled_as_derivations():
+    """Preserve the distinction between dependency and derivation labels."""
     links = [
         ("BlueDogRequirements::trim", "BlueDogRequirements::navigation"),
         ("BlueDogRequirements::external", "BlueDogRequirements::navigation"),
@@ -16,6 +17,7 @@ def test_plain_dependencies_are_not_relabelled_as_derivations():
 
 
 def test_compact_labels_retain_native_identity():
+    """Check that compact display names still identify a specific requirement."""
     text = '```mermaid\nflowchart BT\nn0("`*«requirement»*\n**BlueDogRequirementsWind::windObservation : WindObservation**`")\n```\n\n**E-009 WindObservation** — statement'
     result = include_basis(text, [])
     assert "**E-009 Wind Observation**" in result
@@ -26,6 +28,7 @@ def test_all_requirement_views_include_their_upstream_context(
     rendered_site, native_documents
 ):
     # Query model relationships directly; only the rendered side is decoded below.
+    """Match the archived requirement diagrams to native upstream relationships."""
     coverage = native_documents.run_document_query("BlueDogAudit::Coverage")
     names = {
         row.element.id for row in coverage if row.element.type == "RequirementUsage"
@@ -59,7 +62,7 @@ def test_all_requirement_views_include_their_upstream_context(
         for row in coverage
         if any(definition.id in deferred_types for definition in row.cells[1])
     }
-    for page in (rendered_site / "imports/docs/requirements").glob("*.md"):
+    for page in (rendered_site / "imports/docs/archive/requirements").glob("*.md"):
         for diagram in re.findall(r"```mermaid\n(.*?)```", page.read_text(), re.S):
             node_names = diagram_nodes(diagram)
             visible = set(node_names.values())
@@ -86,6 +89,7 @@ def test_all_requirement_views_include_their_upstream_context(
 
 
 def test_same_named_requirements_keep_their_native_ids():
+    """Resolve homonyms using their complete native paths."""
     diagram = """```mermaid
 flowchart BT
 n0("`*«requirement»*
@@ -104,6 +108,7 @@ n1("`*«requirement»*
 
 
 def test_native_common_namespace_elision_keeps_basis_edges():
+    """Check the rendering of shortened member names across a shared namespace."""
     diagram = """```mermaid
 flowchart BT
 n0("`*«requirement»*

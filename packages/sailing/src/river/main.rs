@@ -236,6 +236,9 @@ struct Simulation {
 }
 impl Simulation {
     fn new(mut c: Config, j: Job) -> Result<Self, &'static str> {
+        if c.loft.is_some() && (j.rig.is_some() || j.section.is_some() || j.power.is_some()) {
+            return Err("H1 loading cannot be overridden by a legacy installation");
+        }
         if let Some(rig) = j.rig {
             rig.apply(&mut c)?;
         }

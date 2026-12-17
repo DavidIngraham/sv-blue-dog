@@ -1,6 +1,6 @@
 # Sailing the NR-01 observation reach
 
-Can a sail-only controller keep a sampler on a transect through uncertain wind, waves and traffic? This experiment uses [NR-01](../../models/configurations/nr01.sysml), a hypothetical payload withdrawal and team retrieval. The [longer campaign](../../tools/boat_analysis/mission/monitoring.py) retains its own propulsion and scheduling assumptions. The [trial review](../../reviews/sailing_loop/README.md) reports the comparison.
+Can a sail-only controller keep a sampler on a transect through uncertain wind, waves and traffic? This experiment uses [NR-01](../../models/archive/gorge/nr01.sysml), a hypothetical payload withdrawal and team retrieval. The [longer campaign](../../tools/boat_analysis/mission/monitoring.py) retains its own propulsion and scheduling assumptions. The [trial review](../../reviews/sailing_loop/README.md) reports the comparison.
 
 ## Run from the Blue Dog root
 
@@ -98,7 +98,7 @@ The optional `board,predictive` bench fixture uses 1.45 rad/s and the existing p
 
 ### Comparing mast locations
 
-The [IC-01 sizing geometry](../../models/configurations/ic01.sysml) gives [NR-01](../../models/configurations/nr01.sysml) two distinct coordinates. Hull x is forward from midships. The mast is at −0.148117 hull lengths, or 17.8 cm aft of midships and 15.2 cm aft of the estimated mass centre. On the 1.20 m hull this is 42.2 cm forward of the stern. The separate 0.523842 fraction locates the pivot within the 41.3 cm wing chord. See the [existing geometry convention](../../tools/boat_analysis/geometry/vessel.py) and the plan view under **Telemetry**. Both views use that chord fraction. The symmetric section, deck fittings and mounting clearance are illustrative.
+The [IC-01 sizing geometry](../../models/archive/gorge/ic01.sysml) gives [NR-01](../../models/archive/gorge/nr01.sysml) two distinct coordinates. Hull x is forward from midships. The mast is at −0.148117 hull lengths, or 17.8 cm aft of midships and 15.2 cm aft of the estimated mass centre. On the 1.20 m hull this is 42.2 cm forward of the stern. The separate 0.523842 fraction locates the pivot within the 41.3 cm wing chord. See the [existing geometry convention](../../tools/boat_analysis/geometry/vessel.py) and the plan view under **Telemetry**. Both views use that chord fraction. The symmetric section, deck fittings and mounting clearance are illustrative.
 
 The [steady sizing calculation](../../models/libraries/marine/sailing.sysml) includes the sail lever, aerodynamic moment about the mast and rudder side load. In the transient model the wing force acts at a moving centre of pressure. The existing lever from mass centre to mast contributes its usual cross product. Add a yaw moment of `chord × (0.5 − pivot + scale × CP) × (cos(trim) Fy − sin(trim) Fx)`. The signed CP displacement from midchord follows [Li et al., equations 5.2 and 5.6](https://doi.org/10.1017/jfm.2022.89). It tends toward the incoming edge at low incidence and toward midchord broadside. The wing is a symmetric proxy. The thin-plate measurements motivate the lever alone. The steady wing polar, stall behaviour and hinge loads still need independent comparison. Old jobs without a rig record and explicit legacy-wave runs retain the earlier point load at the mast.
 

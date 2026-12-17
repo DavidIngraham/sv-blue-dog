@@ -29,9 +29,11 @@ def test_repository_markdown_links_resolve():
 
 def test_generated_index_links_every_focused_requirement_page():
     """Require the index to cover the available requirement articles."""
-    index = (ROOT / "docs/requirements.md").read_text(encoding="utf-8")
+    index = (ROOT / "docs/archive/requirements.md").read_text(encoding="utf-8")
     links = set(re.findall(r"requirements/(requirements-[a-z]+\.md)", index))
-    pages = {p.name for p in (ROOT / "docs/requirements").glob("requirements-*.md")}
+    pages = {
+        p.name for p in (ROOT / "docs/archive/requirements").glob("requirements-*.md")
+    }
     assert links == pages
 
 
@@ -39,9 +41,13 @@ def test_firmware_sequences_reach_both_publication_formats(rendered_site):
     """Preserve native sequence views in both the blog import and the HTML page."""
     for name in ("imports/docs/architecture.md", "architecture.html"):
         page = (rendered_site / name).read_text(encoding="utf-8")
-        assert page.count("sequenceDiagram") >= 7
+        assert page.count("sequenceDiagram") == 6
         assert "restoreKnownGoodLocally" in page
-        assert "sysml-view BlueDogFirmwareService" not in page
+        assert "sysml-view BlueDogScienceUpdates" not in page
+        assert "isolatePreviousOwner" not in page
+    assert "isolatePreviousOwner" in (
+        rendered_site / "archive/architecture.html"
+    ).read_text(encoding="utf-8")
 
 
 def test_rendered_internal_links_and_fragments_resolve(rendered_site):
@@ -86,10 +92,43 @@ def test_science_is_the_published_design(rendered_site):
     assert "SC-01" in index and "archive.md" in index
     for page, prefix in [("requirements", "SC-"), ("validation-plan", "V-SC-")]:
         source = (pages / f"{page}.md").read_text(encoding="utf-8")
-        active, archived = source.split("## Archived passage", 1)
-        assert "sysml-report" not in active
+        assert "## Archived passage" not in source
+        archived = (pages / "archive" / f"{page}.md").read_text(encoding="utf-8")
+        assert "sysml-report" not in source
         assert "Gorge baseline" in archived
-        for number in range(1, 15):
-            assert f"{prefix}{number:03d}" in active
+        for number in range(1, 21):
+            assert f"{prefix}{number:03d}" in source
     architecture = (pages / "architecture.md").read_text(encoding="utf-8")
-    assert "rotatingMast" in architecture.split("## Archived passage", 1)[0]
+    assert "rotatingMast" in architecture and "labCarrier" in architecture
+    results = (pages / "results.md").read_text(encoding="utf-8")
+    assert "sysml-report" not in results
+    for lab in ("HAB-01A", "HAB-01B", "HAB-01C", "GHG-01M", "GHG-01C", "SMP-01"):
+        assert lab in results
+
+
+def test_public_site_uses_only_the_science_manifest(tmp_path):
+    """Exercise the deployment build independently of the combined regression site."""
+    import json
+    from tools.publishing.build import build
+
+    site = tmp_path / "science"
+    build(ROOT / "docs", site)
+    info = json.loads((site / "build.json").read_text())
+    assert info["modelScope"] == "SC-01"
+    assert "archive.md" in info["pages"]
+    assert not any(p.startswith("archive/") for p in info["pages"])
+    assert not (site / "archive").exists()
+    assert not (site / "assets/risk").exists()
+    assert (site / "assets/design-explorer/design.json").is_file()
+    pages = site / "imports/docs"
+    assert not any(
+        "## Archived passage" in p.read_text(encoding="utf8")
+        for p in pages.rglob("*.md")
+    )
+    passage = (pages / "simulation-studies.md").read_text(encoding="utf8")
+    assert "Following current, no return headway" in passage
+    assert "BlueDogSciencePassage::Comparison" not in passage
+    assert "restoreKnownGoodLocally" in (site / "architecture.html").read_text(
+        encoding="utf8"
+    )
+    test_rendered_internal_links_and_fragments_resolve(site)

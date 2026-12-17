@@ -14,6 +14,28 @@ def main():
     from .sailing_navigation import arguments
 
     commands.add_parser("science", help="Run SC-01, the active science mission")
+    hull = commands.add_parser("hull", help="Screen and export an SC-01 H1 hull")
+    hull.add_argument(
+        "--index",
+        type=int,
+        choices=(-1, 0, 1),
+        nargs=3,
+        default=(0, 0, 0),
+        metavar=("BEAM", "SPAN", "SWEEP"),
+    )
+    hull.add_argument("--grid", action="store_true")
+    hull.add_argument("--cad", action="store_true")
+    hull.add_argument(
+        "--chassis",
+        action="store_true",
+        help="Export C1 printed parts and pump/lab fit study in SolidCraft",
+    )
+    hull.add_argument(
+        "--ticks", nargs="+", choices=("straight", "rough", "beat", "step", "rest")
+    )
+    hull.add_argument("--step-ms", type=int, choices=(5, 10, 20), default=10)
+    hull.add_argument("--seed", type=int, default=6521)
+    hull.add_argument("--output")
     arguments(
         commands.add_parser("sail", help="Replay the NR-01 reference control loop")
     )
@@ -37,7 +59,21 @@ def main():
     install_parser.add_argument(
         "--source", help="Local OpenSysML Git checkout for an unpublished revision"
     )
-    for name in ("validate", "prepare", "recovery", "pitch", "audit", "evidence-check"):
+    commands.add_parser(
+        "passage", help="Compare SC-01 access to the reach and protected return"
+    )
+    for name in ("validate", "prepare", "audit"):
+        command = commands.add_parser(
+            name,
+            help=f"{name.capitalize()} SC-01 (default) or the combined study workspace",
+        )
+        command.add_argument(
+            "--scope",
+            choices=("science", "combined"),
+            default="science",
+            help="Use combined for archived numerical exports or the historical resistance audit",
+        )
+    for name in ("recovery", "pitch", "evidence-check"):
         commands.add_parser(name)
     record = commands.add_parser(
         "record", help="Execute cases into native AnalysisRecords evidence"
@@ -92,10 +128,27 @@ def main():
         ],
     )
     args = parser.parse_args()
-    if args.command == "science":
+    if args.command in ("prepare", "validate", "audit") and args.scope == "science":
+        from .science import science_files, main as science
+        from .model.runtime import validate
+
+        validate(science_files())
+        print("SC-01 model validation passed. Physical qualification remains open.")
+        if args.command != "validate":
+            science()
+        return
+    if args.command == "passage":
+        from .science import self_deployment
+
+        self_deployment()
+    elif args.command == "science":
         from .science import main as science
 
         science()
+    elif args.command == "hull":
+        from .hull_study import run as study_hull
+
+        study_hull(args)
     elif args.command == "sail":
         from .sailing_navigation import run
 

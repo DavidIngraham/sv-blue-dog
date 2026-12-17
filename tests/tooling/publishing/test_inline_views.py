@@ -1,3 +1,5 @@
+"""Validate inline native views, report formatting and atomic publication."""
+
 import pytest
 
 from tools.boat_analysis.model.runtime import ROOT
@@ -6,11 +8,13 @@ from tools.publishing.views import ViewBlock
 
 
 def test_view_blocks_cannot_redeclare_requirements():
+    """Reject inline engineering definitions before the native view is built."""
     with pytest.raises(ValueError, match="engineering elements"):
         ViewBlock.parse("sysml-view Page::view", "package Page { requirement copied; }")
 
 
 def test_native_publication_adds_context_and_formats_only_report_tables():
+    """Keep table formatting separate from the text of the native diagram."""
     from tools.publishing.build import materialize
 
     source = "# Sailing decision\n\nDrive must balance drag.\n\n```sysml-report Example::Report\n```\n"
@@ -25,6 +29,7 @@ def test_native_publication_adds_context_and_formats_only_report_tables():
 
 
 def test_reference_disclosure_preserves_heading_anchor():
+    """Make headings inside collapsed reference material linkable."""
     from tools.publishing.build import body_html
 
     result = body_html(
@@ -35,12 +40,14 @@ def test_reference_disclosure_preserves_heading_anchor():
 
 
 def test_bad_view_options_fail():
+    """Fail on unknown directions instead of silently changing the layout."""
     with pytest.raises(ValueError):
         ViewBlock.parse("sysml-view Page::view direction=sideways", "")
 
 
 def test_inline_view_resolves_actual_refinement_and_statements(tmp_path):
-    source = (ROOT / "docs/methods/modeling.md").read_text(encoding="utf-8")
+    """Use the archived course example to exercise native refinement rendering."""
+    source = (ROOT / "docs/archive/methods/modeling.md").read_text(encoding="utf-8")
     result = render_page(source, tmp_path)
     assert 'class="mermaid"' in result
     assert "refine" in result
@@ -49,6 +56,7 @@ def test_inline_view_resolves_actual_refinement_and_statements(tmp_path):
 
 
 def test_unresolved_model_reference_fails_build(tmp_path):
+    """Propagate a missing model identity to the site build."""
     source = """```sysml-view MissingPage::view
 package MissingPage {
  private import StandardViewDefinitions::*;
@@ -60,12 +68,14 @@ package MissingPage {
 
 
 def test_ordinary_code_fence_is_preserved(tmp_path):
+    """Leave code samples outside the model-view pipeline."""
     result = render_page('```python\nprint("test")\n```', tmp_path)
     assert '<code class="language-python">' in result
     assert "</code></pre>" in result
 
 
 def test_rebuild_removes_stale_pages_and_exports_blog_markdown(tmp_path):
+    """Compare successive page and import inventories after a source is retired."""
     from tools.publishing.build import build
 
     source, output = tmp_path / "authored", tmp_path / "site"
@@ -81,6 +91,7 @@ def test_rebuild_removes_stale_pages_and_exports_blog_markdown(tmp_path):
 
 
 def test_failed_build_preserves_last_complete_site(tmp_path):
+    """Protect the last successful build when an authored link breaks."""
     from tools.publishing.build import build
 
     source, output = tmp_path / "authored", tmp_path / "site"

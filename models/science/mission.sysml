@@ -35,6 +35,7 @@ package BlueDogScience {
         part acquisition;
         part shoreReview;
         part retrievalTeam;
+        part workshopTechnician;
     }
     allocate pilot.agreeProductAndReference to operations.investigator;
     allocate pilot.admitReachAndRecovery to operations.dutyOperator;
@@ -48,6 +49,15 @@ package BlueDogScience {
         attribute campaignId : String;
         attribute windowId : String;
         attribute productId : String;
+        attribute moduleSerial : String;
+        attribute installation : Integer;
+        attribute sequenceNumber : Integer;
+        attribute manifestId : String;
+        attribute rawRecordId : String;
+        attribute channelId : String;
+        attribute rawValue : Real[0..1];
+        attribute unitCode : String;
+        attribute specimenId : String[0..1];
         attribute deviceSerial : String;
         attribute calibrationId : String;
         attribute timeUtc : String;
@@ -59,16 +69,21 @@ package BlueDogScience {
         attribute missingReason : String;
         doc /* WGS84, depth positive down from the local water surface.
          * Unknown observations carry an explicit missing reason, never a zero
-         * substitute. Preserve original timestamps, provenance and raw data. */
+         * substitute. One row per channel with a monotonically increasing
+         * sequence per installation. VC1 joins acquisition UTC to navigation
+         * and depth before shore review adds the reference and disposition.
+         * Preserve original timestamps, provenance and raw data. */
     }
     port def Recorder { in item record : WindowRecord; }
-    part def Core {
+    part def Core :> BlueDogChassis::DryPod {
         part vc1 {
             port payload : Recorder;
+            port labService : BlueDogWetLabs::Service;
             port supply : BlueDogPowerSupervisor::HostPort;
             attribute processor : String = "STM32U575 candidate. Local journal and industrial removable storage.";
         }
         part pd1 {
+            port labSupply : BlueDogWetLabs::Feed;
             part ps1 : BlueDogPowerSupervisor::BankSupervisor {
                 ref part :>> source = BlueDogScience::trialPack;
             }
@@ -89,9 +104,13 @@ package BlueDogScience {
     part vessel {
         part core : Core;
         ref part battery = trialPack;
-        part wingDrive;
-        part rudderDrive;
-        part navigation {
+        part hull : BlueDogScienceHull::Parent;
+        part chassis : BlueDogChassis::Backbone;
+        part compartments : BlueDogChassis::Boundaries;
+        part leakMonitor;
+        part wingDrive : BlueDogChassis::DryPod;
+        part rudderDrive : BlueDogChassis::DryPod;
+        part navigation : BlueDogChassis::DryPod {
             attribute selection : String = "MAX-M10S GNSS and attitude sensing. Verify compass placement away from drive currents.";
         }
         part rotatingMast {
@@ -100,14 +119,18 @@ package BlueDogScience {
             part gateway;
             attribute radio : String = "SARA-R510S-01B LTE-M, optional switched ExpressLRS, two-wire rotary link candidate";
         }
-        part instrument { port data : ~Recorder; }
+        part labCarrier : BlueDogWetLabs::Carrier;
+        part instrument : BlueDogWetLabs::WetLab;
+        connect labCarrier.seat to instrument.foot;
+        connect core.pd1.labSupply to instrument.supply;
+        interface service : BlueDogWetLabs::LabService connect core.vc1.labService to instrument.service;
         flow observation from instrument.data.record to core.vc1.payload.record;
         part propulsionInterface;
         attribute onboardTrafficSource : String = "AIS only. No cameras, inference computer or independent recovery stack.";
         attribute mode : String = "Sail by default. Optional ESC for permitted hybrid or recovery use. No propulsion credit until installed and tested.";
     }
     part options {
-        part motorAndESC;
+        part motorAndESC : BlueDogChassis::DryPod;
         part solar;
         part dock;
         doc /* Alternatives. Dock capture, shore supply and harvested energy
@@ -115,7 +138,33 @@ package BlueDogScience {
     }
     dependency pilotCoverage from operations::scheduler to BlueDogPersistentMonitoring::scheduleObservations;
     dependency shoreEvidence from operations::shoreReview to BlueDogPersistentMonitoring::assessData;
-    dependency scientificInstrument from vessel::instrument to BlueDogHABScience::observingSystem;
+    dependency acquisitionMethod from vessel::instrument to BlueDogWetLabs::Commissionable;
+    dependency workshopConfiguration from pilot to BlueDogWetLabs::exchange;
+    dependency bondedFrame from vessel::chassis to vessel::hull;
+    dependency keelSupport from vessel::chassis::keelBox to vessel::compartments::ballastCell;
+    dependency removablePower from vessel::battery to vessel::chassis::batteryCradle;
+    dependency mastSupport from vessel::wingDrive to vessel::chassis::mastTube;
+    dependency steeringSupport from vessel::rudderDrive to vessel::chassis::stockTube;
+    dependency coreSeat from vessel::core to vessel::chassis::portRail;
+    dependency navigationSeat from vessel::navigation to vessel::chassis::sensorBay;
+    dependency futureDrive from options::motorAndESC to vessel::chassis::auxiliaryDriveMount;
+    dependency waterAlarm from vessel::leakMonitor to vessel::core::vc1;
+    dependency monitoredSpace from vessel::leakMonitor to vessel::chassis::sump;
+    dependency isolation from vessel::compartments to vessel::chassis;
+    dependency labTrunk from vessel::labCarrier to vessel::compartments::labTrunk;
+    dependency massProvision from BlueDogChassis::allowance to vessel::chassis;
+    action ingressResponse {
+        action detectWater;
+        then action suspendAndReport;
+        then action arrangeRecovery;
+        doc /* Detect water in the equipment bay. Suspend sampling and
+         * request retrieval on confirmed ingress. Preserve gaps. Do not
+         * assume a pump or a powered response after loss of supply. */
+    }
+    allocate ingressResponse.detectWater to vessel.leakMonitor;
+    allocate ingressResponse.suspendAndReport to vessel.core.vc1;
+    allocate ingressResponse.arrangeRecovery to operations.retrievalTeam;
+    dependency ingressScenario from ingressResponse to pilot;
     dependency deployment from vessel to mission;
     dependency docking from options to BlueDogDockMission::operatingConcept;
     allocate operations.scheduler to vessel.core.vc1;
@@ -155,7 +204,9 @@ package BlueDogScience {
         return accepted : Boolean = scheduled and firstCredit and positionAndDepth
             and dwellAndTime and instrumentValid and traceable and matchedReference and qualityAccepted;
         doc /* Count at most one matched observation per product and scheduled
-         * window in this pilot. Unknown, stale or disputed evidence is false. */
+         * window in this pilot. Unknown, stale or disputed evidence is false.
+         * Live wet-lab traceability requires BlueDogWetLabs::EligibleRecord.
+         * A vial collection is not a completed laboratory analysis. */
     }
     calc def EnableAssist {
         in permittedMode : Boolean;

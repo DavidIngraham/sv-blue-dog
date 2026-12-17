@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Blue Dog | H1 lines</title>
+<style>
+*{box-sizing:border-box}body{font:15px/1.5 system-ui;color:#123443;background:#f6f8f8;margin:0}main{max-width:1330px;margin:auto;padding:3vw}
+header,nav,.row,.top{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+h1{font-size:clamp(25px,3vw,40px);margin:4px 0 20px;letter-spacing:-.04em}small{color:#48687b}b{color:#067582;font-size:12px;letter-spacing:.15em}
+article{display:grid;grid-template-columns:1fr 320px;box-shadow:0 6px 24px #1432430a;background:white;border:1px solid #dce4e8;border-radius:18px;overflow:hidden}
+section{background:linear-gradient(#e9f3f6,#f8fcfb);display:flex;flex-direction:column;min-width:0}aside,nav,.row{padding:20px 24px}
+#stage{flex:1;min-height:330px;position:relative}canvas{position:absolute;inset:0;cursor:grab;touch-action:none}
+button{cursor:pointer;border-radius:8px;border:1px solid #ccdce2;background:#fff;font:inherit;padding:6px 11px;color:inherit}
+button:hover{border-color:#047d8a}button[aria-pressed=true]{background:#104756;color:white}
+h2{font-size:16px;margin:0 0 14px}label{display:block;margin:12px 0;font-weight:500;font-size:14px}
+.group{display:flex;gap:4px;margin-top:5px}.group button{flex:1;font-weight:500}.group button:disabled{opacity:.5}
+dl{border-top:1px solid #dce4e8;font-size:14px;display:grid;grid-template-columns:1fr auto;gap:6px;margin:18px 0;padding-top:14px}
+dd{margin:0;text-align:right;font-weight:650;font-variant-numeric:tabular-nums}#status{font-size:14px;border-radius:8px;color:#096147;background:#e2f4ed;padding:10px}#status.fail{background:#ffeadc;color:#903414}
+code{display:block;color:#e4fbff;background:#102f3f;border-radius:10px;padding:14px 18px;overflow-wrap:anywhere;margin:8px 0}
+footer{padding-top:19px}footer h2{margin:0}#copy{font-size:13px}
+@media(max-width:840px){article{display:block}aside,nav,.row{padding:14px}#stage{min-height:280px}button{padding:6px 9px}header small{display:none}}
+#compare{margin:26px 0;border-top:1px solid #cedbe0;padding-top:22px}
+table{width:100%;text-align:left;border-collapse:collapse;margin:12px 0}th,td{border-bottom:1px solid #d5e0e3;padding:10px 4px;font-variant-numeric:tabular-nums}td.active{background:#def1ee}td small{display:block}
+@media(max-width:600px){th,td{font-size:12px}td button{font-size:12px}}
+</style>
+<main>
+<header><b>BLUE DOG &nbsp; / &nbsp; SC-01 &nbsp; + &nbsp; H1</b><small>Fresh water &nbsp; · &nbsp; Sail configuration &nbsp; · &nbsp; 27 hulls</small></header>
+<h1>Keel and hull study</h1>
+<article>
+<section>
+<nav><div><button id="iso">3D</button> <button id="side">Profile</button> <button id="plan">Plan</button></div><button id="inside" aria-pressed="false">Show lab</button></nav>
+<div id="stage"></div>
+<div class="row"><small id="legend">Drag to rotate · Scroll to zoom</small><small>White line &nbsp; / &nbsp; Loaded waterline</small></div>
+</section>
+<aside>
+<div class="top"><h2>Design inputs</h2><button id="reset">Reset to H1</button></div>
+<div id="fields"></div>
+<dl id="measures"></dl>
+<div id="status"></div>
+</aside>
+</article>
+<footer>
+<div class="top"><h2>Regenerate this selection</h2><button id="copy">Copy command</button></div>
+<code id="cmd"></code>
+<small>H1 reserves a lab box and a ballast zone. The display uses numerical waterlines. The SolidCraft export is a closed outer loft. Only the centre and the lightest passing variant have paired voyage results. Initial GM is the transverse metacentric height, a measure of stability at small angles. The screens do not establish fit, self-righting or weed shedding.</small>
+<div id="compare" hidden><h2>Full tick comparison</h2><small>Time to finish and peak tilt · Same synthetic weather seed · 10 ms step</small><table><thead><tr><th>Load hull</th><th>Straight</th><th>Rough water</th><th>Upwind</th></tr></thead><tbody id="trials"></tbody></table><small>Force coefficients are provisional. Faster simulated finishes do not establish a speed advantage on the water.</small></div>
+<p><small id="key"></small></p>
+</footer>
+</main>
+<script type="application/json" id="source">/*DATA*/</script>
+<script>/*BUNDLE*/</script></html>

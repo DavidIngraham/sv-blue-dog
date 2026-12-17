@@ -67,10 +67,98 @@ fn mast_moment(wind: V, force: V, sail: f64, chord: f64, rig: &Rig) -> f64 {
     lever * (sail.cos() * force.y - sail.sin() * force.x)
 }
 
+/// SC-01 only. Each row is bottom, top, mean area, x centroid, RMS x
+/// and RMS y in metres (area in m²), referenced to the loaded waterline.
+#[derive(Deserialize, Serialize, Debug, Clone)]
+#[serde(rename_all = "camelCase", deny_unknown_fields)]
+pub struct Loft {
+    bands: Vec<[f64; 6]>,
+    // Area weights and dimensionless waterline offsets, one side only.
+    strips: Vec<[f64; 4]>,
+    keel_z: f64,
+    fingerprint: String,
+}
+
+impl Loft {
+    fn valid(&self, c: &Config) -> bool {
+        let mut moments = [0.; 4];
+        for &[w, y, x, spread] in &self.strips {
+            if w <= 0. || y <= 0. || spread <= 0. {
+                return false;
+            }
+            moments[0] += w;
+            moments[1] += w * y * y;
+            moments[2] += w * x;
+            moments[3] += w * (x * x + spread * spread);
+        }
+        if moments
+            .iter()
+            .zip([1., 1., 0., 1.])
+            .any(|(a, b)| (a - b).abs() > 1e-9)
+        {
+            return false;
+        }
+        let mut last = -c.depth - c.span;
+        let mut volume = 0.;
+        let mut moment = 0.;
+        for &[lo, hi, area, x, sx, sy] in &self.bands {
+            if (lo - last).abs() > 1e-8
+                || hi <= lo
+                || area <= 0.
+                || sx <= 0.
+                || sy <= 0.
+                || x.abs() + sx > c.length / 2.
+                || sy > c.beam / 2.
+            {
+                return false;
+            }
+            let dv = area * (hi.min(0.) - lo.min(0.));
+            volume += dv;
+            moment += dv * x;
+            last = hi;
+        }
+        self.fingerprint.len() == 64
+            && self.fingerprint.bytes().all(|x| x.is_ascii_hexdigit())
+            && (-c.depth - c.span..-c.depth).contains(&self.keel_z)
+            && (last - c.deck).abs() < 1e-8
+            && (volume * c.rho - c.mass).abs() < 1e-7
+            && (moment / volume - c.cg.x).abs() < 1e-8
+            && c.cg.y == 0.
+    }
+
+    fn buoyancy(&self, c: &Config, b: &State, world: &World, t: f64, up: V, f: &mut Forces) {
+        // Locally horizontal water at the band midpoint. Project each column
+        // onto world vertical, reversing the wet end under inversion.
+        for &[lo, hi, area, x, sx, sy] in &self.bands {
+            let half = (hi - lo) / 2.;
+            // Four wave samples per band. Integrate each quadrant over
+            // transverse strips instead of concentrating its area at one y.
+            for i in [-1., 1.] {
+                for j in [-1., 1.] {
+                    let sample = V::new(x + i * sx, j * sy, lo + half) - c.cg;
+                    let level = world.elevation(b.point(sample), t) - b.p.z;
+                    for &[weight, y, offset, spread] in &self.strips {
+                        let r =
+                            V::new(x + sx * (offset + i * spread), j * sy * y, lo + half) - c.cg;
+                        let h = level - up.dot(r);
+                        f.immersed_deck |= (hi - c.deck).abs() < 1e-8 && h >= up.z * half;
+                        let wet = (half + h / up.z.abs().max(1e-10)).clamp(0., 2. * half);
+                        let center = r - V::Z * up.z.signum() * (half - wet / 2.);
+                        f.flotation
+                            .add(center, up * (c.rho * c.gravity * area * weight * wet / 4.));
+                    }
+                }
+            }
+        }
+    }
+}
+
 #[derive(Deserialize, Serialize, Debug, Clone)]
 #[serde(rename_all = "camelCase", deny_unknown_fields)]
 pub struct Config {
     pub identity: String,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub loft: Option<Loft>,
     pub team: bool,
     pub length: f64,
     pub beam: f64,
@@ -128,9 +216,10 @@ pub struct Config {
 }
 impl Config {
     pub fn valid(&self) -> bool {
-        self.identity == "NR-01"
-            && self.team
-            && self.control_ms == 100
+        (match &self.loft {
+            None => self.identity == "NR-01" && self.team && self.draft() < self.depth,
+            Some(h) => self.identity == "SC-01-H1" && !self.team && h.valid(self),
+        }) && self.control_ms == 100
             && self.sample_period_s > 0
             && self.initial > self.reserve
             && self.inertia_radii.min_element() > 0.
@@ -176,7 +265,6 @@ impl Config {
             ]
             .iter()
             .all(|v| *v > 0.)
-            && self.draft() < self.depth
     }
     pub fn draft(&self) -> f64 {
         self.mass / (self.rho * self.length * self.beam * self.waterplane)
@@ -323,22 +411,26 @@ impl Plant<'_> {
         let up = b.q.conjugate() * V::Z;
         let mut f = Forces::default();
         f.gravity.force = -up * c.mass * c.gravity;
-        // Six wall-sided columns. The displacement centroid is trimmed under the
-        // native CG. Local clipped water height changes force AND its moment arm.
-        let draft = c.draft();
-        let area = c.length * c.beam * c.waterplane / 6.;
-        for i in [-1., 0., 1.] {
-            for j in [-1., 1.] {
-                let r = V::new(i * c.length / 3., j * c.beam * 0.29, -c.cg.z);
-                let p = b.point(r);
-                let eta = world.elevation(p, t);
-                let h = eta - p.z;
-                f.immersed_deck |= h >= c.deck;
-                let wet = (draft + h).clamp(0., draft + c.deck);
-                f.flotation.add(
-                    r + V::Z * (0.5 * wet - draft),
-                    up * (c.rho * c.gravity * area * wet),
-                );
+        if let Some(h) = &c.loft {
+            h.buoyancy(c, b, world, t, up, &mut f);
+        } else {
+            // Six wall-sided columns. The displacement centroid is trimmed under the
+            // native CG. Local clipped water height changes force AND its moment arm.
+            let draft = c.draft();
+            let area = c.length * c.beam * c.waterplane / 6.;
+            for i in [-1., 0., 1.] {
+                for j in [-1., 1.] {
+                    let r = V::new(i * c.length / 3., j * c.beam * 0.29, -c.cg.z);
+                    let p = b.point(r);
+                    let eta = world.elevation(p, t);
+                    let h = eta - p.z;
+                    f.immersed_deck |= h >= c.deck;
+                    let wet = (draft + h).clamp(0., draft + c.deck);
+                    f.flotation.add(
+                        r + V::Z * (0.5 * wet - draft),
+                        up * (c.rho * c.gravity * area * wet),
+                    );
+                }
             }
         }
         let sample = world.sample(b.p, t);
@@ -367,14 +459,35 @@ impl Plant<'_> {
         }
         f.sail.add(r, force);
         f.sail.moment.z += torque;
-        for (surface, x, span, area, chord) in [
-            (&mut f.keel, c.keel_x, c.span, c.keel, 0.),
-            (&mut f.rudder, -c.arm, c.rudder_span, c.rudder, -b.rudder),
+        for (surface, x, span, area, chord, z) in [
+            (
+                &mut f.keel,
+                c.keel_x,
+                c.span,
+                c.keel,
+                0.,
+                c.loft
+                    .as_ref()
+                    .map_or(-c.depth - 0.5 * c.span, |h| h.keel_z),
+            ),
+            (
+                &mut f.rudder,
+                -c.arm,
+                c.rudder_span,
+                c.rudder,
+                -b.rudder,
+                -c.depth - 0.5 * c.rudder_span,
+            ),
         ] {
-            let r = V::new(x, 0., -c.depth - 0.5 * span) - c.cg;
+            let r = V::new(x, 0., z) - c.cg;
             let p = b.point(r);
             let wave = world.sample(p, t);
-            let immersion = ((wave.height - p.z) / span + 0.5).clamp(0., 1.);
+            let fraction = if c.loft.is_some() {
+                (c.depth + span + z) / span
+            } else {
+                0.5
+            };
+            let immersion = ((wave.height - p.z) / span + fraction).clamp(0., 1.);
             let flow = b.q.conjugate() * wave.orbital - b.v - b.w.cross(r);
             surface.add(
                 r,

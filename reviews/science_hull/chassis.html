@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Blue Dog | C1 chassis</title>
+<style>
+*{box-sizing:border-box}body{font:15px/1.5 system-ui;color:#14364a;background:#f6f9fa;margin:0}main{max-width:1480px;margin:auto;padding:3vw}
+header,nav,footer{display:flex;gap:8px;align-items:center;flex-wrap:wrap;justify-content:space-between}
+h1{margin:3px 0 20px;font-size:clamp(25px,3vw,40px);letter-spacing:-.035em}small{color:#456678}b{letter-spacing:.15em;color:#167679;font-size:12px}h2{font-size:17px;margin:0 0 13px}
+article{display:grid;grid-template-columns:1fr 282px;background:white;border:1px solid #cfdee2;border-radius:15px;overflow:hidden}
+section{background:linear-gradient(#eaf3f7,#f7fbfb);display:flex;flex-direction:column;min-width:0}
+nav,aside,footer{padding:20px}button{font:inherit;cursor:pointer;padding:6px 12px;border-radius:8px;border:1px solid #c0d5db;background:white;color:inherit}button:hover{border-color:#027077}
+#stage{flex:1;min-height:360px;position:relative}canvas{position:absolute;inset:0;cursor:grab;touch-action:none}
+label{padding:7px 0;display:flex;gap:9px;align-items:center;cursor:pointer}label em{width:13px;height:13px;border-radius:3px}input{accent-color:#066067;margin-left:auto;width:17px;height:17px}
+#detail{border-top:1px solid #cbdbe1;margin-top:14px;padding-top:15px;min-height:108px}#detail strong{display:block}#budget{color:#087368;font-size:14px}p{max-width:970px}
+@media(max-width:850px){article{display:block}aside,nav,footer{padding:12px}#stage{min-height:270px}button{font-size:13px;padding:6px 8px}}
+</style>
+<main><header><b>BLUE DOG &nbsp;/&nbsp; SC-01 &nbsp; + &nbsp; H1</b><small id="hash"></small></header>
+<h1>C1 printed chassis</h1>
+<article><section>
+<nav><div><button id="iso">3D</button> <button id="plan">Plan</button> <button id="side">Profile</button> <button id="aft">From stern</button></div><button id="lid">Keel underside</button><button id="pump">Pump bay</button></nav>
+<div id="stage"></div><footer><small>Drag to rotate · Scroll to zoom · Select a part to inspect</small><small id="focus"></small></footer>
+</section>
+<aside><h2>Assembly layers</h2><div id="layers"></div><div id="detail"></div><div id="budget"></div></aside></article>
+<p><strong>Fit study only.</strong> The terracotta panels close the lower keel. Inspect their underside to see both backing straps. The amber box and pale extension reserve the pump and its removal path. The teal box reserves the interchangeable lab. Both spaces stay empty in the print model. The outer lines show the finished hull before skin offsets and joint detailing.</p>
+</main><script type="application/json" id="source">/*DATA*/</script><script>/*JS*/</script></html>

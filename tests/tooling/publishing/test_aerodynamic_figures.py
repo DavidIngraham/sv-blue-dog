@@ -7,8 +7,9 @@ from tools.boat_analysis.model.runtime import ROOT
 
 
 def test_gallery_assets_and_sample_provenance(tmp_path):
+    """Regenerate the historical gallery and check every cited asset."""
     out = render(tmp_path)
-    page = (ROOT / "docs/sail-trade.md").read_text(encoding="utf-8")
+    page = (ROOT / "docs/archive/sail-trade.md").read_text(encoding="utf-8")
     assets = re.findall(
         r"https://davidingraham.github.io/sv-blue-dog/assets/vsp/([^\s)]+)", page
     )

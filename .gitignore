@@ -2,6 +2,13 @@
 *.sldbak
 *.SLDBAK
 *.swbak
+*.sc.bak
+*.kicad_prl
+
+# Local execution logs. Retain original tracked evidence and run manifests.
+/reviews/**/focused-tests/*.log
+/reviews/**/*-prepare.log
+!/reviews/archive/**/*.log
 Thumbs.db
 Desktop.ini
 .DS_Store

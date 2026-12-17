@@ -1,5 +1,9 @@
 # Testing Blue Dog
 
+For SC-01 use `uv run python -m tools.boat_analysis.cli prepare`, then `uv run python -m tools.testing tests/tooling/runtime/test_science.py tests/tooling/runtime/test_passage.py`. Check the public site with `uv run python -m tools.publishing.build`.
+
+For historical tests, numerical exports, combined publication regression and full acceptance first run `uv run python -m tools.boat_analysis.cli prepare --scope combined`. The shared test site includes the archived articles for their original view assertions.
+
 Local feedback should be bounded and match the change. The default command runs
 the explicitly listed fast suite, stops at the first failure, and has a 120-second
 total budget. It is not full acceptance.

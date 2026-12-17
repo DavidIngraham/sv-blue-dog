@@ -5,6 +5,7 @@ import pytest
 from tools.boat_analysis.model.runtime import scalar_calculation
 
 NS = "BlueDogFirmwareService::"
+UPDATES = "BlueDogScienceUpdates::"
 PACK = "BlueDogConfigurationInstalledStorage::"
 
 
@@ -14,7 +15,7 @@ def test_only_documented_unsupported_vendor_images_are_exempt(native_model):
 
     for case in product((False, True), repeat=3):
         assert scalar_calculation(
-            native_model, NS + "VendorException", arguments=list(case)
+            native_model, UPDATES + "VendorException", arguments=list(case)
         ) == (case == (True, True, False))
 
 
@@ -113,7 +114,7 @@ def test_each_guard_is_required(native_model, gate, width):
     """Remove each positive observation, then exercise concurrent faults and a fresh retry."""
 
     def decide(evidence):
-        return scalar_calculation(native_model, NS + gate, arguments=evidence)
+        return scalar_calculation(native_model, UPDATES + gate, arguments=evidence)
 
     good = [True] * width
     assert decide(good)
@@ -148,7 +149,7 @@ def test_inventory_requires_exact_reconciliation(
     assert (
         scalar_calculation(
             native_model,
-            NS + "AllImagesCovered",
+            UPDATES + "AllImagesCovered",
             arguments=[reconciled, total, verified, exempt, unknown],
         )
         == expected
@@ -308,7 +309,9 @@ def test_update_traceability(native_model):
 )
 def test_native_sequence_order(native_model, view, order):
     """Check the actual rendered interactions, independently of page layout."""
-    text = native_model.render_view(NS + view + "View", form="mermaid").text
+    text = native_model.render_view(
+        (NS if view == "RecoveryHandover" else UPDATES) + view + "View", form="mermaid"
+    ).text
     assert "sequenceDiagram" in text
     indices = [text.index(": " + label) for label in order]
     assert indices == sorted(indices)

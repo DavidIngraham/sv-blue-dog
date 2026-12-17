@@ -16,6 +16,17 @@
   "analyses/hab-data-gaps.sysml",
   "analyses/methane-monitoring.sysml",
   "science/mission.sysml",
+  "science/hull.sysml",
+  "science/chassis.sysml",
+  "science/wet-labs.sysml",
   "science/requirements.sysml",
-  "science/budget.sysml"
+  "science/budget.sysml",
+  "analyses/analysis-credibility.sysml",
+  "vehicle/verification/regression/contracts.sysml",
+  "vehicle/verification/hab-queries.sysml",
+  "vehicle/verification/methane-queries.sysml",
+  "vehicle/architecture/interfaces.sysml",
+  "science/research.sysml",
+  "science/updates.sysml",
+  "science/passage.sysml"
 ]

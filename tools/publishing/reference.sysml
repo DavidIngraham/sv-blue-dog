@@ -14,50 +14,6 @@ package BlueDogMonitoringDocuments {
     }
 }
 
-package BlueDogMethaneDocuments {
-    private import DocumentQueries::*;
-    part def Comparison :> Document {
-        attribute redefines title = "Methane observation approaches";
-        part entries : Table { calc rows : BlueDogMethaneQueries::ConceptRegister; }
-    }
-    part def Feasibility :> Document {
-        attribute redefines title = "Contribution, resources and validation";
-        part entries : Table { calc rows : BlueDogMethaneQueries::FeasibilityRegister; }
-    }
-    part def Measurements :> Document {
-        attribute redefines title = "Distinct gas and flux products";
-        part entries : Table { calc rows : BlueDogMethaneQueries::AcquisitionRegister; }
-    }
-    part def Gaps :> Document {
-        attribute redefines title = "Scoped methane gaps";
-        part entries : Table { calc rows : BlueDogMethaneQueries::GapRegister; }
-    }
-    part def Sources :> Document {
-        attribute redefines title = "Methane literature access";
-        part entries : Table { calc rows : BlueDogMethaneQueries::SourceRegister; }
-    }
-}
-
-package BlueDogHABDocuments {
-    private import DocumentQueries::*;
-    part def Measurements :> Document {
-        attribute redefines title = "Observation products and acquisition methods";
-        part entries : Table { calc rows : BlueDogHABQueries::AcquisitionRegister; }
-    }
-    part def Gaps :> Document {
-        attribute redefines title = "Scoped research data gaps";
-        part entries : Table { calc rows : BlueDogHABQueries::GapRegister; }
-    }
-    part def Recommendations :> Document {
-        attribute redefines title = "Proposed Gorge Challenge science tasks";
-        part entries : Table { calc rows : BlueDogHABQueries::RecommendationRegister; }
-    }
-    part def Sources :> Document {
-        attribute redefines title = "Literature and dataset access register";
-        part entries : Table { calc rows : BlueDogHABQueries::SourceRegister; }
-    }
-}
-
 package BlueDogPlanningDocuments {
     private import DocumentQueries::*;
     calc def PopulatedCandidates :> Query {
@@ -837,7 +793,7 @@ package BlueDogArchitectureDocuments {
 
 package BlueDogVerificationDocuments {
     private import DocumentQueries::*;
-    calc def Plans specializes DocumentQueries::Query { in attribute roots : ScalarValues::String [1..*] ordered default = ("BlueDogVerificationRequirements", "BlueDogVerificationChallenge", "BlueDogVerificationPlanning", "BlueDogAnalysisEnergy", "BlueDogAnalysisReliability"); BlueDogVerificationQueries::Plans(roots = roots) }
+    calc def Plans specializes DocumentQueries::Query { BlueDogVerificationQueries::Plans() }
     calc def PlannedVerdicts specializes DocumentQueries::Query { BlueDogVerificationQueries::PlannedVerdicts() }
     calc def IntegrationConfigurations specializes DocumentQueries::Query { BlueDogVerificationQueries::IntegrationConfigurations() }
     part def MethodRegister :> Document {

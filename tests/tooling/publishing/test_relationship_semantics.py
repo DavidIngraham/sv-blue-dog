@@ -80,7 +80,14 @@ def test_authored_pages_contain_views_not_copied_diagrams(rendered_site):
     """Require native view fences and their rendered provenance in maintained pages."""
     from tools.publishing.build import blocks
 
-    for name in ["architecture", "energy", "reliability"]:
+    for name in [
+        "architecture",
+        "energy",
+        "reliability",
+        "archive/architecture",
+        "archive/energy",
+        "archive/reliability",
+    ]:
         source = Path(f"docs/{name}.md").read_text(encoding="utf-8")
         sketches = re.findall(r"```mermaid\n(.*?)```", source, re.S)
         for sketch in sketches:

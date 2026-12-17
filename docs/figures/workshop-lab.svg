@@ -1,0 +1,97 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 680" width="1120" height="680" role="img" aria-labelledby="title desc">
+  <title id="title">Workshop exchange of one wet laboratory</title>
+  <desc id="desc">A bolted underwater instrument connects through a replaceable cable seal to a dry compartment. A second, fixed feedthrough separates this compartment from the sealed electronics. Optical, gas and sampler heads can use the same seat. Conceptual section, with no dimensions.</desc>
+  <defs>
+    <pattern id="hatch" width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(35)">
+      <rect width="9" height="9" fill="#cfdee5"/><path d="M0 0V9" stroke="#9eb8c4" stroke-width="3"/>
+    </pattern>
+    <g id="bolt" fill="#4d6472" stroke="#183946" stroke-width="2">
+      <rect x="-6" y="-41" width="12" height="49"/><path d="M-13 0H13V10H-13Z"/><path d="M-8 6H8" stroke="#deedf0"/>
+    </g>
+    <style>
+      text{font-family:Arial,sans-serif;fill:#173844;font-size:20px}
+      .cap{font-size:15px;letter-spacing:2px;font-weight:bold;fill:#356574}
+      .label{font-weight:bold}
+      .note{font-size:17px;fill:#43616a}
+      .small{font-size:16px;fill:#206456}
+      .edge{stroke:#254b5a;stroke-width:3;stroke-linejoin:round}
+      .line{fill:none;stroke:#416574;stroke-width:2;stroke-linejoin:round}
+      .accent{fill:#0f7367;font-weight:bold}
+      .call{fill:none;stroke:#427480;stroke-width:2}
+    </style>
+  </defs>
+  <rect width="1120" height="680" fill="#f7fafb" rx="12"/>
+  <text x="34" y="38" class="cap">SC-01   /   WORKSHOP EXCHANGE</text>
+  <text x="1084" y="38" text-anchor="end" class="note">Concept section · Not to scale</text>
+  <path d="M34 58H1086" stroke="#bfd0d6"/>
+  <!-- Dry compartment and permanently closed electronics -->
+  <path d="M0 315H1120V680H0Z" fill="#e0f1f5"/>
+  <path d="M0 297H473V319H0M533 297H1120V319H533" fill="url(#hatch)" stroke="#244a59" stroke-width="2"/>
+  <path d="M284 297V128H675V297H533V286H473V297Z" fill="#fff" class="edge"/>
+  <path d="M284 127H675" stroke="#15897b" stroke-width="6"/>
+  <rect x="265" y="111" width="429" height="14" fill="#cadbe2" rx="3" class="edge"/>
+  <text x="480" y="93" class="label" text-anchor="middle">Removable service cover</text>
+  <text x="480" y="163" text-anchor="middle" class="cap">DRY CONNECTOR BAY</text>
+  <rect x="784" y="123" width="295" height="142" rx="18" fill="#203f50" stroke="#142f3d" stroke-width="4"/>
+  <g text-anchor="middle">
+    <text x="931" y="163" style="fill:white;font-weight:bold">Sealed core</text>
+    <text x="931" y="199" style="fill:#dae9ed;font-size:18px">VC1 · identity and data</text>
+    <text x="931" y="228" style="fill:#dae9ed;font-size:18px">PD1 · protected supply</text>
+  </g>
+  <path d="M565 211H788" stroke="#344f5d" stroke-width="11"/>
+  <rect x="662" y="191" width="27" height="40" rx="3" fill="#536f7c" class="edge"/>
+  <rect x="771" y="191" width="24" height="40" rx="3" fill="#536f7c" class="edge"/>
+  <path d="M784 189V87H804" class="line"/>
+  <text x="812" y="93" class="note">Fixed feedthrough</text>
+  <rect x="523" y="192" width="50" height="38" rx="4" fill="#afc6d0" class="edge"/>
+  <rect x="486" y="194" width="37" height="34" rx="3" fill="#e4a653" class="edge"/>
+  <path d="M486 211H453Q429 211 429 232Q429 254 463 254H479Q503 254 503 276V422" fill="none" stroke="#a95519" stroke-width="10"/>
+  <rect x="474" y="286" width="58" height="34" fill="#efbb6a" class="edge"/>
+  <path d="M490 287V320M516 287V320" stroke="#805227" stroke-width="3"/>
+  <path class="call" d="M254 198H391L424 226M254 263H360L474 302"/>
+  <text x="34" y="192" class="label">Lab cable and plug</text>
+  <text x="34" y="216" class="note">Disconnect when isolated</text>
+  <text x="34" y="266" class="label">Replaceable gland</text>
+  <!-- Bolts terminate at blind seats outside the hull boundary. -->
+  <path d="M269 320H465V349H269ZM541 320H737V349H541Z" class="edge" fill="#a8bfc9"/>
+  <path d="M294 349H465V369H541V349H712V372H294Z" fill="#8dd3c2" class="edge"/>
+  <use href="#bolt" x="321" y="371"/><use href="#bolt" x="685" y="371"/>
+  <path d="M356 372H650L611 446Q603 456 590 456H416Q403 456 395 446Z" fill="#167c70" class="edge"/>
+  <path d="M503 372V399" stroke="#a95519" stroke-width="10"/>
+  <rect x="415" y="395" width="176" height="38" rx="6" fill="#fff" opacity=".95"/>
+  <text x="503" y="420" text-anchor="middle" class="small">Local controller</text>
+  <text x="34" y="355" class="cap">WATER SIDE</text>
+  <text x="34" y="410" class="label">Bolted lab foot</text>
+  <path d="M186 405H276L321 381" class="call"/>
+  <text x="34" y="441" class="note">Repeatable alignment</text>
+  <path d="M737 334H782V358H807" class="call"/>
+  <text x="819" y="365" class="label">Fixed seat</text>
+  <path d="M625 423H806" class="call"/>
+  <text x="819" y="429" class="accent">Removable lab</text>
+  <text x="819" y="453" class="note">Owns all sample plumbing</text>
+  <path d="M34 480H1086" stroke="#aacbd4"/>
+  <text x="34" y="513" class="cap">ALTERNATIVE WET ENDS   /   ONE FITTED AT A TIME</text>
+  <g transform="translate(33 538)">
+    <rect width="330" height="108" rx="10" fill="#fff"/>
+    <path d="M16 29H96L86 63H26Z" fill="#227869" class="edge"/>
+    <path d="M35 67L61 90M75 67L49 90" stroke="#1a9b9c" stroke-width="5"/>
+    <text x="116" y="42" class="label">Optical head</text>
+    <text x="116" y="70" class="note">Clear field of view</text>
+  </g>
+  <g transform="translate(395 538)">
+    <rect width="330" height="108" rx="10" fill="#fff"/>
+    <rect x="19" y="27" width="75" height="53" rx="9" fill="#94dacb" class="edge"/>
+    <path d="M29 38H83V48H29V59H83V69H29" fill="none" stroke="#136859" stroke-width="4"/>
+    <text x="110" y="42" class="label">Gas equilibrator</text>
+    <text x="110" y="70" class="note">Local flow path</text>
+  </g>
+  <g transform="translate(757 538)">
+    <rect width="330" height="108" rx="10" fill="#fff"/>
+    <g fill="#94dacb" class="edge">
+      <rect x="18" y="33" width="19" height="51" rx="5"/><rect x="45" y="33" width="19" height="51" rx="5"/><rect x="72" y="33" width="19" height="51" rx="5"/>
+    </g>
+    <path d="M19 26H36M46 26H63M73 26H90" stroke="#254b5a" stroke-width="6"/>
+    <text x="110" y="42" class="label">Water sampler</text>
+    <text x="110" y="70" class="note">Retained liquid load</text>
+  </g>
+</svg>

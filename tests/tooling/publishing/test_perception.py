@@ -9,7 +9,9 @@ def test_reports_publish_model_ranges_and_provisional_stack_energy(
     from tools.publishing.build import materialize, scoped_blocks
     from tools.publishing.views import render_blocks
 
-    source = (ROOT / "docs/encounter-feasibility.md").read_text(encoding="utf-8")
+    source = (ROOT / "docs/archive/encounter-feasibility.md").read_text(
+        encoding="utf-8"
+    )
     text = materialize(source, render_blocks(scoped_blocks(source), tmp_path))
     assert "Closing distance and maneuver allowance" in text
     for name in ("baselineM", "slowerM"):

@@ -41,7 +41,9 @@ package HABScienceArticle {
 }
 ```
 
-These are conceptual roles and exchanges. The model allocates the scientific actions to those roles, but has not selected an intake, bottles, preservation system, depth mechanism or chemical analyzer for Blue Dog. The receiving laboratory and shore operations are part of the cost and reliability problem.
+The [workshop-swappable lab options](results.md#which-wet-lab-goes-on-the-boat) give the boat several ways to contribute. A mapping instrument returns readings. A sampler returns a specimen with a collection record. Its chemical result arrives later from the receiving laboratory. The intake, containers, preservation system, depth mechanism and analyzers still need selection. A useful comparison includes shore work and laboratory costs.
+
+For the first optical study I would ask how well a fixed station represents the surrounding reach. The [USGS Kennewick inventory](https://waterdata.usgs.gov/nwis/uv?legacy=1&site_no=12514450) includes both fluorescence channels, temperature and turbidity. The [Willow Creek Reservoir study](https://www.usgs.gov/publications/temporal-and-spatial-monitoring-cyanobacterial-blooms-willow-creek-reservoir-north) shows how boat transects can reveal spatial variation alongside fixed monitoring. For a Columbia pilot I still need a contemporary reference, a shared depth and sensor comparisons over the expected range. A historical series alone cannot validate a new observation.
 
 ## Which data pieces are missing?
 
@@ -86,12 +88,11 @@ There is no numerical winner yet. If fixed stations answer the user's question a
 
 ## Persist in a reach for weeks
 
-The [persistent-monitoring mission](../models/missions/persistent-monitoring.sysml) changes the central engineering question. A favorable-window passage can demonstrate sailing and recovery capabilities. Repeated measurements need useful coverage through calms, changing current, darkness, cloud and interruptions. Deployment duration, measurement opportunity and quality-accepted data are separate outcomes.
+The [persistent-monitoring mission](../models/missions/persistent-monitoring.sysml) changes the central engineering question. Repeated measurements need useful coverage through calms, changing current, darkness, cloud and interruptions. Deployment duration, measurement opportunity and quality-accepted data are separate outcomes.
 
 There is relevant precedent, with limits. [Gentemann et al. (2020)](https://doi.org/10.1175/BAMS-D-19-0015.1) describe a 60-day ocean observing cruise. [Yin et al. (2026)](https://doi.org/10.1016/j.oceaneng.2026.126031) report short sailboat station-area trials. Neither establishes multiweek river performance for Blue Dog. Holding an area, holding a precise point and sampling a moving transect need different tolerances.
 
-```sysml-report BlueDogMonitoringDocuments::Modalities
-```
+The comparison includes sailing, powered and mixed modes. I count only the time when the boat can observe the requested water with the instrument ready.
 
 The [configured comparison](../models/configurations/persistent-monitoring.sysml) uses two- and four-week horizons and both station-area and repeat-transect tasks. All four concepts share the same declared conceptual battery, payload, solar allowance and environmental history. Sail-only means wind propulsion with solar-powered instruments. Hybrid uses sailing or bounded motor assistance. Solar-electric uses the motor for movement and current compensation. The fixed moored concept supplies station observations and receives no transect credit; moving a mooring would require a separately modeled service operation.
 
@@ -105,8 +106,7 @@ The [first numerical screen](simulation-studies.md#persistent-river-monitoring) 
 
 A sheltered charging dock changes the endurance question: the observing system can operate for weeks while its mobile boat makes shorter sorties. The [dock-supported study](simulation-studies.md#dock-supported-electric-and-motor-sailing) compares an electric boat and a boat using sail and motor together. Both return to a shore-powered dock, confirm capture, recharge and redeploy. A fixed sensor could maintain a temporal reference, but its record is not a substitute for missing spatial surveys.
 
-```sysml-report BlueDogDockDocuments::Concepts
-```
+A dock changes both the trip length and the time available for measurement. Its contribution depends on the actual approach, capture, recharge and relaunch cycle.
 
 There is relevant engineering precedent. [Zhang et al. (2018)](https://arxiv.org/abs/1811.11886) demonstrated improved tacking with motor assistance on a model sailboat. [Roboat III](https://doi.org/10.1002/rob.22237) demonstrated autonomous docking in Amsterdam waterways and incorporated a wireless charging interface. These support investigating assistance and docking; neither establishes Gorge wave performance or unattended multiweek sampling. The [source register](../models/evidence/dock-monitoring.sysml) records those transfer limits.
 

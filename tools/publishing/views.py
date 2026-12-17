@@ -113,7 +113,7 @@ package PageBuild{index} {{
         )
 
 
-def render_blocks(blocks, directory):
+def render_blocks(blocks, directory, *, science_only=False):
     """Render scoped blocks with native document queries and companion failure views.
 
     Use directory for temporary wrappers and rendered files. Return output strings
@@ -130,12 +130,17 @@ def render_blocks(blocks, directory):
     from tools.failure_analysis.library import files as failure_libraries
     from tools.failure_analysis.runtime import native as stock_native, render_images
 
-    models = (
-        *model_files(),
-        *failure_libraries(),
-        ROOT / "tools/publishing/reference.sysml",
-        *paths,
-    )
+    if science_only:
+        from tools.boat_analysis.science import science_files
+
+        models = (*science_files(), *paths)
+    else:
+        models = (
+            *model_files(),
+            *failure_libraries(),
+            ROOT / "tools/publishing/reference.sysml",
+            *paths,
+        )
     validate(models)
     output = directory / "rendered"
     # Keep identities for compact requirement labels and queried dependency links.
@@ -151,8 +156,6 @@ def render_blocks(blocks, directory):
     # These documents and tables must execute on the unmodified release.
     from .relationships import basis_links, include_basis
 
-    native_model = load_model(models)
-    basis = basis_links(native_model)
     documents = [
         (
             output
@@ -167,6 +170,12 @@ def render_blocks(blocks, directory):
         ).read_text(encoding="utf-8")
         for i, block in enumerate(blocks)
     ]
+    # The SC-01 documents carry their own requirement identities and
+    # allocation tables. Never join archived passage derivations to them.
+    if science_only:
+        return documents
+    native_model = load_model(models)
+    basis = basis_links(native_model)
     failure_models = (*model_files(), ROOT / "tools/publishing/reference.sysml")
     documents = [
         render_images(

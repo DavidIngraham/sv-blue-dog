@@ -3,11 +3,33 @@
 from tools.boat_analysis.model.runtime import parse_model, source_snapshots
 from tools.failure_analysis.library import project_roots
 from collections import Counter
-from dataclasses import asdict
-import hashlib, json
+from dataclasses import asdict, replace
+import hashlib
+import json
 from pathlib import Path
 from .runtime import ROOT, model_files
 from .install import REVISION
+
+
+def _inventory_table(model, query, roots):
+    """Run each package-local native projection over disjoint root batches.
+
+    Both queries select descendants independently per package. Keep the
+    native row type and schema. Interleave packages so a sparse final
+    group of new cases can still resolve the metadata column types from
+    the existing inventory. Bound each evaluation's graph visits.
+    """
+    count = max(1, (len(roots) + 47) // 48)
+    results = [
+        model.run_document_query(
+            "BlueDogAnalysisQueries::" + query,
+            bindings={"packageNames": roots[i::count]},
+        )
+        for i in range(count)
+    ]
+    if not results or any(t.columns != results[0].columns for t in results):
+        raise ValueError("Missing or inconsistent analysis inventory schema")
+    return replace(results[0], rows=tuple(row for t in results for row in t.rows))
 
 
 def native_credibility_audit(sources=None):
@@ -35,14 +57,16 @@ def native_credibility_audit(sources=None):
             "value": ["AnalysisCaseDefinition", "AnalysisCaseUsage"],
         },
     )
-    table = m.run_document_query(
-        "BlueDogAnalysisQueries::Uses", bindings={"packageNames": roots}
-    )
+    table = _inventory_table(m, "Uses", roots)
     rows = {r.element.id: r for r in table}
     errors = []
-    checks = m.run_document_query(
-        "BlueDogAnalysisQueries::UseChecks", bindings={"packageNames": roots}
-    )
+    checks = _inventory_table(m, "UseChecks", roots)
+    if (
+        len(table) != len(rows)
+        or set(rows) != {item.id for item in inventory}
+        or {row.element.id for row in checks} != set(rows)
+    ):
+        raise ValueError("Incomplete or duplicate native analysis inventory")
     if not checks.columns or not checks.rows:
         raise ValueError("Native analysis checks returned no objectives")
     for row in checks:

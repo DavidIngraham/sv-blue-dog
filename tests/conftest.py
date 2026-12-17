@@ -90,5 +90,5 @@ def rendered_site(tmp_path_factory):
     from tools.boat_analysis.model.runtime import ROOT
 
     output = tmp_path_factory.mktemp("published-site")
-    build(ROOT / "docs", output)
+    build(ROOT / "docs", output, include_archive=True)
     return output

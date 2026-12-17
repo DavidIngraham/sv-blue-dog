@@ -71,7 +71,7 @@ def build_site(output, root=ROOT):
     command = [
         sys.executable,
         "-c",
-        "from pathlib import Path; import sys; from tools.publishing.build import build; build(Path(sys.argv[1]), Path(sys.argv[2]))",
+        "from pathlib import Path; import sys; from tools.publishing.build import build; build(Path(sys.argv[1]), Path(sys.argv[2]),include_archive=True)",
         str(root / "docs"),
         str(output),
     ]

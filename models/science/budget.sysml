@@ -38,8 +38,10 @@ package BlueDogScienceBudget {
          * are sizing probes. Measure signaling, payload warmup, bulk data,
          * rotary interface, pack overhead and survival loads before use.
          * Missing mass includes hull, rig, ballast, steering, mounting and
-         * signaling. Do not use the subtotal as displacement. */
+         * signaling. Control power includes a provisional leak watch within
+         * the existing allowance. Verify idle draw. No bilge pump fitted. */
     }
+    attribute labAllowanceWhPerDay : Real = inputs.payloadW*inputs.windowsPerDay*inputs.secondsPerWindow/3600;
     part def Scenario {
         attribute label : String;
         attribute assist : Boolean;
@@ -50,11 +52,15 @@ package BlueDogScienceBudget {
         attribute subtotalKg : Real = trialPack.massKg + inputs.electronicsKg + inputs.navigationKg
             + inputs.telemetryKg + inputs.journalKg + BlueDogAisConfiguration::n1.installationKg
             + inputs.instrumentKg + (if assist ? inputs.driveKitKg else 0);
+        attribute chassisKg : Real = BlueDogChassis::allowance.installedKg;
+        attribute beforeSkinKg : Real = subtotalKg + chassisKg + vessel.hull.rigKg + vessel.hull.ballastKg;
+        attribute pumpReserveKg : Real = BlueDogChassis::allowance.pumpGrowthKg;
+        attribute futureBeforeSkinKg : Real = beforeSkinKg + pumpReserveKg;
         attribute continuousW : Real = inputs.controlW + inputs.navigationW + inputs.journalW
             + inputs.windW + inputs.actuatorW + (BlueDogAisConfiguration::n1.allocatedRailW
             + inputs.radioActiveW*inputs.radioDuty + inputs.radioIdleW*(1-inputs.radioDuty))/inputs.conversion;
         attribute dailyWh : Real = 24*continuousW
-            + inputs.payloadW*inputs.windowsPerDay*inputs.secondsPerWindow/3600
+            + labAllowanceWhPerDay
             + (if assist ? inputs.propulsionW*inputs.assistedHoursPerDay else 0);
         attribute campaignWh : Real = dailyWh*inputs.days;
         attribute marginWh : Real = deployableWh-campaignWh;
@@ -77,6 +83,7 @@ package BlueDogScienceBudget {
             Column(name = "Case", path = "label"),
             Column(name = "Windows", path = "windows"),
             Column(name = "Partial mass (kg)", path = "subtotalKg"),
+            Column(name = "Before skin (kg)", path = "beforeSkinKg"),
             Column(name = "Daily Wh", path = "dailyWh"),
             Column(name = "Campaign Wh", path = "campaignWh"),
             Column(name = "Margin Wh", path = "marginWh")))

@@ -15,19 +15,70 @@ from .model.runtime import (
 MANIFEST = ROOT / "models/science/sources.json"
 
 
+def science_files(manifest=MANIFEST):
+    """Resolve the explicit SC-01 source set. Fail closed on archived or missing inputs."""
+    root = (ROOT / "models").resolve()
+    names = json.loads(manifest.read_text(encoding="utf-8"))
+    if not isinstance(names, list) or not names:
+        raise ValueError("Empty SC-01 source list")
+    paths = []
+    for name in names:
+        path = (root / name).resolve()
+        if (
+            not path.is_relative_to(root)
+            or path.is_relative_to(root / "archive")
+            or path.suffix != ".sysml"
+            or not path.is_file()
+            or path in paths
+        ):
+            raise ValueError(f"Invalid SC-01 source: {name}")
+        paths.append(path)
+    if set((root / "science").rglob("*.sysml")) - set(paths):
+        raise ValueError("Unregistered science source")
+    return tuple(paths)
+
+
 def science_model():
     """Load only approved science sources and stock dependencies using pinned OpenSysML."""
-    paths = tuple(
-        ROOT / "models" / name
-        for name in json.loads(MANIFEST.read_text(encoding="utf-8"))
+    return load_model(science_files())
+
+
+def passage_cases(model):
+    """Read native passage cases. Preserve blocked legs as unavailable, never as zero cost."""
+    rows = {}
+    for row in model.run_document_query("BlueDogSciencePassage::Trials"):
+        name = row.element.id.rsplit("::", 1)[-1]
+        if name in rows or not all(row.cells):
+            raise ValueError("Incomplete or repeated passage case")
+        label, out, home, travel, slack, fits, slot = (cell[0] for cell in row.cells)
+        rows[name] = dict(
+            label=label,
+            outHours=out if out >= 0 else None,
+            returnHours=home if home >= 0 else None,
+            travelWh=travel if travel >= 0 else None,
+            slackWh=slack if travel >= 0 else None,
+            fits=fits,
+            firstSlotReachable=slot,
+        )
+    if not rows:
+        raise ValueError("No self-deployment cases")
+    return rows
+
+
+def self_deployment():
+    """Write the source-stamped campaign report and print its native passage table."""
+    main()
+    print(science_model().render_document("BlueDogSciencePassage::Comparison"))
+    print(
+        "-1 on a blocked leg indicates unavailable time or energy. No departure authority."
     )
-    return load_model(paths)
 
 
 def missed_windows(model, credits):
     """Count the longest run of uncredited scheduled windows including both ends.
 
-    Pass one native AcceptWindow result per planned slot, in schedule order.
+    Pass one final disposition per planned slot in schedule order. Use the
+    native CreditLabWindow decision for fitted laboratories.
     An unserved slot must be supplied as False. Never concatenate products.
     """
     run = worst = 0
@@ -47,14 +98,26 @@ def report():
     coverage = {}
     for row in model.run_document_query("BlueDogScienceRequirements::Coverage"):
         identity, checks, owners = row.cells
-        if not checks or not owners:
-            raise ValueError(f"Missing verification or allocation for {identity}")
+        if not identity or identity[0] in coverage or not checks or not owners:
+            raise ValueError(f"Duplicate or incomplete requirement row for {identity}")
         coverage[identity[0]] = {
             "procedures": [c.id for c in checks],
             "allocations": [p.id for p in owners],
         }
     if not coverage:
         raise ValueError("Empty SC-01 register")
+    labs = {}
+    for row in model.run_document_query("BlueDogWetLabs::Options"):
+        identity, product, method, reference = row.cells
+        if not all(row.cells) or identity[0] in labs:
+            raise ValueError("Incomplete or duplicate wet-lab profile")
+        labs[identity[0]] = {
+            "product": product[0],
+            "method": method[0],
+            "reference": reference[0],
+        }
+    if not labs:
+        raise ValueError("Empty wet-lab catalogue")
     cases = {}
     for case in ("sail", "hybrid"):
         cases[case] = {
@@ -65,6 +128,10 @@ def report():
                 "usableWh",
                 "deployableWh",
                 "subtotalKg",
+                "chassisKg",
+                "beforeSkinKg",
+                "pumpReserveKg",
+                "futureBeforeSkinKg",
                 "dailyWh",
                 "campaignWh",
                 "marginWh",
@@ -84,6 +151,12 @@ def report():
             for name, source in model_snapshot(model)
         },
         "cases": cases,
+        "self_deployment": passage_cases(model),
+        "candidate_labs": labs,
+        "trial_allowance": {
+            "installedKg": model.eval("BlueDogScienceBudget::inputs.instrumentKg"),
+            "packWhPerDay": model.eval("BlueDogScienceBudget::labAllowanceWhPerDay"),
+        },
         "verification_plan": coverage,
     }
 
@@ -98,7 +171,8 @@ def main():
     print(data["status"])
     for label, case in data["cases"].items():
         print(
-            f"{label}  {case['subtotalKg']:.3f} kg partial mass  {case['dailyWh']:.2f} Wh/day  {case['daysToReserve']:.2f} days to reserve"
+            f"{label}  {case['subtotalKg']:.3f} kg equipment  {case['beforeSkinKg']:.3f} kg before skin  {case['dailyWh']:.2f} Wh/day  {case['daysToReserve']:.2f} days to reserve"
         )
+    print("Candidate wet labs", ", ".join(data["candidate_labs"]))
     print(len(data["verification_plan"]), "planned objectives")
     print(output.relative_to(ROOT))

@@ -5,6 +5,11 @@ on:
     branches: [main]
   pull_request:
   workflow_dispatch:
+    inputs:
+      replay_gorge:
+        description: Reproduce historical Gorge plots and passage campaigns
+        type: boolean
+        default: false
 
 permissions:
   contents: read
@@ -50,21 +55,38 @@ jobs:
       - run: uv sync --locked
       - name: Select the pinned compiler
         run: python3 -c 'from tools.boat_analysis.model.install import binary_path; print("OPENSYSML_BINARY=" + str(binary_path()))' >> "$GITHUB_ENV"
-      - run: uv run python -m tools.boat_analysis.environment.climatology
-      - run: uv run python -m tools.boat_analysis.environment.sensitivity
-      - run: uv run python -m tools.publishing.passage_exposure
-      - name: Check passage-exposure plot matches the native model
+      - name: Validate SC-01, deployment and observation budgets
+        run: uv run python -m tools.boat_analysis.cli prepare
+      - name: Keep the campaign report with the test artifacts
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: SC-01
+          path: build/analysis/SC-01/mission.json
+          if-no-files-found: error
+      - if: inputs.replay_gorge
+        run: uv run python -m tools.boat_analysis.environment.climatology
+      - if: inputs.replay_gorge
+        run: uv run python -m tools.boat_analysis.environment.sensitivity
+      - if: inputs.replay_gorge
+        run: uv run python -m tools.publishing.passage_exposure
+      - if: inputs.replay_gorge
+        name: Check passage-exposure plot matches the native model
         run: git diff --exit-code -- docs/figures/passage-reliability.svg
-      - name: Check committed weather views match their model and evidence
+      - if: inputs.replay_gorge
+        name: Check committed weather views match their model and evidence
         run: git diff --exit-code -- models/evidence/wind-observations.sysml docs/figures/gorge-wind-seasons.svg docs/figures/weather-performance-sensitivity.svg
-      - run: uv run python -m tools.publishing.frontier --run 2026-10-13-srr-frontier
-      - name: Check SRR sizing views match archived evidence
+      - if: inputs.replay_gorge
+        run: uv run python -m tools.publishing.frontier --run 2026-10-13-srr-frontier
+      - if: inputs.replay_gorge
+        name: Check SRR sizing views match archived evidence
         run: git diff --exit-code -- models/evidence/srrfrontier.sysml docs/figures/srr-frontier.svg
-      - run: uv run python -m tools.publishing.srr --run 2026-10-13-srr-readiness
-      - name: Check current SRR candidate matches replay evidence
+      - if: inputs.replay_gorge
+        run: uv run python -m tools.publishing.srr --run 2026-10-13-srr-readiness
+      - if: inputs.replay_gorge
+        name: Check current SRR candidate matches replay evidence
         run: git diff --exit-code -- models/evidence/srrcurrent.sysml
-      - run: uv run python -m tools.boat_analysis.cli science
-      - run: uv run python -m tools.boat_analysis.cli prepare
+      - name: Prepare combined numerical exports for full regression
+        run: uv run python -m tools.boat_analysis.cli prepare --scope combined
       - run: uv run python -m tools.boat_analysis.cli evidence-check
       - name: Check reusable SysML Python interface
         run: uv run pytest packages/sysml-python/tests packages/opensysml-python-extensions/tests -q
@@ -88,17 +110,25 @@ jobs:
           name: regression-timings
           path: build/test-results/
           if-no-files-found: ignore
-      - name: Exercise the seeded mission campaign
+      - if: inputs.replay_gorge
+        name: Exercise the seeded mission campaign
         run: uv run python -m tools.boat_analysis.mission.campaign --count 4
-      - run: uv run python -m tools.publishing.sizing_progress
-      - name: Check sizing plot matches archived evidence
+      - if: inputs.replay_gorge
+        run: uv run python -m tools.publishing.sizing_progress
+      - if: inputs.replay_gorge
+        name: Check sizing plot matches archived evidence
         run: git diff --exit-code -- docs/figures/finite-passage-sizing.svg
-      - run: uv run python -m tools.publishing.course_map
-      - run: uv run python -m tools.publishing.course_satellite
-      - name: Check course map matches the model and chart evidence
+      - if: inputs.replay_gorge
+        run: uv run python -m tools.publishing.course_map
+      - if: inputs.replay_gorge
+        run: uv run python -m tools.publishing.course_satellite
+      - if: inputs.replay_gorge
+        name: Check course map matches the model and chart evidence
         run: git diff --exit-code -- docs/figures/gorge-course-map.svg docs/figures/course-bingen-satellite.svg docs/figures/course-stevenson-satellite.svg
-      - run: uv run python -m tools.publishing.wave_motion evidence/runs/2026-10-13-wave-motion
-      - run: uv run python -m tools.publishing.wave_performance evidence/runs/2026-10-13-wave-performance
+      - if: inputs.replay_gorge
+        run: uv run python -m tools.publishing.wave_motion evidence/runs/2026-10-13-wave-motion
+      - if: inputs.replay_gorge
+        run: uv run python -m tools.publishing.wave_performance evidence/runs/2026-10-13-wave-performance
       - run: uv run python -m tools.publishing.build
       - uses: actions/upload-pages-artifact@56afc609e74202658d3ffba0e8f6dda462b719fa # v3
         with:

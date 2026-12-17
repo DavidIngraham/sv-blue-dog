@@ -155,8 +155,8 @@ def test_focused_views_cover_all_derivations(published_model, rendered_site):
     edges = set()
     refinements = set()
     pages = [
-        rendered_site / "imports/docs/requirements" / p.name
-        for p in Path("docs/requirements").glob("requirements-*.md")
+        rendered_site / "imports/docs/archive/requirements" / p.name
+        for p in Path("docs/archive/requirements").glob("requirements-*.md")
     ]
     assert pages
     for page in pages:
@@ -259,7 +259,7 @@ def rendering_model(model_sources):
     blocks = [
         token.content
         for token in MarkdownIt().parse(
-            (ROOT / "docs/architecture.md").read_text(encoding="utf-8")
+            (ROOT / "docs/archive/architecture.md").read_text(encoding="utf-8")
         )
         if token.type == "fence" and token.info.startswith("sysml-view ")
     ]

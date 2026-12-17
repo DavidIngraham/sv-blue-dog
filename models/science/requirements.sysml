@@ -63,7 +63,7 @@ package BlueDogScienceRequirements {
     dependency protectedReturnNeed from protectedReturn to mission;
     satisfy protectedReturn by vessel.core.vc1;
     verification def <'V-SC-006'> VerifyProtectedReturn {
-        doc /* Challenge equality, stale estimates, lost charging and increased current. Replay the full interval history including dock waits and restart. */
+        doc /* Challenge equality, stale estimates, lost charging and increased current. Replay the full interval history including dock waits and restart. For self-deployment check both transit directions, headway lost on the return leg, missed windows and independent retrieval. */
         objective acceptance { verify BlueDogScienceRequirements::protectedReturn; }
     }
 
@@ -153,6 +153,73 @@ package BlueDogScienceRequirements {
     verification def <'V-SC-014'> VerifyPackaging {
         doc /* Inspect the complete loaded article, hatch and battery access. Print structural segments within the 250 mm cube and demonstrate handling and sealing with the payload fitted. */
         objective acceptance { verify BlueDogScienceRequirements::packaging; }
+    }
+
+    requirement def <'SC-015'> LabExchange {
+        doc /* The vessel shall support workshop exchange of the isolated wet laboratory without disturbing the sealed electronics core. Preserve specimens and records and verify watertightness before redeployment. */
+    }
+    requirement labExchange : LabExchange;
+    dependency labExchangeNeed from labExchange to mission;
+    satisfy labExchange by vessel;
+    verification def <'V-SC-015'> VerifyLabExchange {
+        doc /* Exchange two unlike labs on a bench. Verify isolation, dry mating, keying, retention, contamination control, post-service leak tightness and data continuity. Test maximum wet load, leak, drag, trim and righting with each fit. */
+        objective acceptance { verify BlueDogScienceRequirements::labExchange; }
+    }
+
+    requirement def <'SC-016'> LabIdentity {
+        doc /* The controller shall require fresh commissioning after a change, reset or disconnect. It shall exclude unqualified records from live science credit and preserve their original identity for review. */
+    }
+    requirement labIdentity : LabIdentity;
+    dependency labIdentityNeed from labIdentity to observationIntegrity;
+    satisfy labIdentity by vessel.core.vc1;
+    verification def <'V-SC-016'> VerifyLabIdentity {
+        doc /* Exchange, reconnect and restart mid-window. Inject a wrong module, expired calibration, missing manifest, duplicate and delayed old records. Require fresh checks, preserve gaps and prevent credit under a new installation. */
+        objective acceptance { verify BlueDogScienceRequirements::labIdentity; }
+    }
+
+    requirement def <'SC-017'> WeedShedding {
+        doc /* Provide a continuous swept path from the forebody down the integral keel to the toe. Keep ballast inside and fitted lab faces and blanks flush. Avoid weed traps at steering and any fitted propulsion interface. */
+    }
+    requirement weedShedding : WeedShedding;
+    dependency weedNeed from weedShedding to mission;
+    satisfy weedShedding by vessel;
+    verification def <'V-SC-017'> VerifyWeedShedding {
+        doc /* Inspect each installed profile, seams, blanks and steering sweep. Tow through representative vegetation at agreed speeds and heel, including turns. Record retained weed, control loss and obstructed sampling for each fit. Agree pass limits with the operator before testing. */
+        objective acceptance { verify BlueDogScienceRequirements::weedShedding; }
+    }
+
+    requirement def <'SC-018'> ModularService {
+        doc /* Remove and refit each service module from the bonded chassis without piercing the outer skin, opening unrelated sealed enclosures or disturbing the permanent glass structure. */
+    }
+    requirement modularService : ModularService;
+    dependency serviceNeed from modularService to packaging;
+    satisfy modularService by vessel.chassis;
+    verification def <'V-SC-018'> VerifyModularService {
+        doc /* Demonstrate access, disconnect and withdrawal for each installed module. Inspect blind seats and metal load paths. Refit, load test and leak test each affected boundary. Gauge the reserved pump space and withdrawal path with the pump absent and no discharge hole. */
+        objective acceptance { verify BlueDogScienceRequirements::modularService; }
+    }
+
+    requirement def <'SC-019'> PassiveFlotation {
+        doc /* With the main equipment compartment flooded, retain positive flotation without electrical power or pumping and keep the independent buoyancy, steering, lab and ballast boundaries isolated. */
+    }
+    requirement passiveFlotation : PassiveFlotation;
+    dependency flotationNeed from passiveFlotation to retrieval;
+    satisfy passiveFlotation by vessel.compartments;
+    verification def <'V-SC-019'> VerifyPassiveFlotation {
+        doc /* Check leakage at seams and penetrations. With each declared load and power removed, flood the main compartment on a tether. Measure freeboard and trim, inspect adjacent volumes and demonstrate retrieval. Check free heel and trim with the lower keel sealed, then with a failed closure or steering barrier. Evaluate inversion separately with declared wing buoyancy, water retention and load. Record stable attitudes and observe unpowered return from both sides without presuming self-righting. */
+        objective acceptance { verify BlueDogScienceRequirements::passiveFlotation; }
+    }
+
+    requirement def <'SC-020'> IngressResponse {
+        doc /* While powered, confirmed main bay ingress shall suspend sampling, retain the gap and request retrieval without relying on a pump. */
+    }
+    requirement ingressResponse : IngressResponse;
+    dependency alarmNeed from ingressResponse to retrieval;
+    dependency alarmProcedure from BlueDogScience::ingressResponse to ingressResponse;
+    satisfy ingressResponse by vessel.core.vc1;
+    verification def <'V-SC-020'> VerifyIngressResponse {
+        doc /* Inject water during a sample, loss of the detector, loss of the reporting link and power cycling while wet. Observe alarm delivery or local recording, retrieval requests, inhibited sampling and the retained uncredited interval. */
+        objective acceptance { verify BlueDogScienceRequirements::ingressResponse; }
     }
 
     calc def Requirements :> Query {

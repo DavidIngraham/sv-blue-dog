@@ -1,5 +1,4 @@
 package BlueDogArchitectureInterfaces {
-    private import BlueDogArchitecture::*;
     private import ScalarValues::*;
     private import ISQ::*;
     private import SI::*;

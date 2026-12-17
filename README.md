@@ -8,9 +8,9 @@ The [running OOSEM maturity assessment](docs/current-assessment.md) connects eac
 
 ## Run the science mission
 
-After setup, run `uv run python -m tools.boat_analysis.cli science`. This loads the [standalone science sources](models/science/sources.json), checks the requirement allocations and planned verification links, and writes a fingerprinted sail and hybrid comparison to `build/analysis/SC-01/mission.json`. Use the [study guide](docs/simulation-studies.md) for the separate multiweek navigation and docking simulations.
+After setup, run `uv run python -m tools.boat_analysis.cli prepare`. It validates the [science source list](models/science/sources.json), checks requirement allocations and planned verification, then writes a source-stamped report to `build/analysis/SC-01/mission.json`. The report includes wet labs, sail and hybrid budgets and the [self-deployment study](models/science/passage.sysml). Use `uv run python -m tools.boat_analysis.cli passage` to compare outbound, work and return on a synthetic reach. The [H1/C1 study](cad/hull/C1/README.md) covers the hull and removable equipment.
 
-The [Gorge Challenge archive](docs/archive.md) preserves the former course, rules and equipment studies at tag `gorge-challenge-2026-12-16`. Full preparation also builds historical calculations for reproducibility. The active campaign has no passage score.
+Use the [experiment guide](reviews/README.md) and [evidence guide](evidence/README.md) to distinguish a planning case from measured performance. The [Gorge archive](docs/archive.md) preserves the historical course and scoring. Reproduce numerical exports and run historical regressions with `uv run python -m tools.boat_analysis.cli prepare --scope combined`. The old resistance audit is available via `audit --scope combined`.
 
 ## Repository
 
@@ -28,11 +28,9 @@ The [Gorge Challenge archive](docs/archive.md) preserves the former course, rule
 ```sh
 python tools/boat_analysis/model/install.py
 uv sync --locked
-uv run python -m tools.boat_analysis.cli science
-uv run python -m tools.boat_analysis.cli validate
 uv run python -m tools.boat_analysis.cli prepare
 uv run python -m tools.publishing.build
-uv run python -m tools.testing  # bounded fast checks
+uv run python -m tools.testing tests/tooling/runtime/test_science.py tests/tooling/runtime/test_passage.py
 ```
 
 See [testing workflow](TESTING.md) for focused checks and explicit full acceptance.
@@ -47,7 +45,7 @@ in `packages/sysml-python`.
 
 Failure Analysis 0.1.0 is an explicit package under `libraries/failure-analysis`;
 its companion extracts, validates and renders fault trees. All profiles now use
-the same stock runtime. See [failure-analysis tooling](docs/failure-analysis-migration.md).
+the same stock runtime. See [failure-analysis tooling](docs/archive/failure-analysis-migration.md).
 
 The complete upstream pin, Git tree, archive checksum and toolchain are recorded
 in `tools/boat_analysis/model/opensysml.json`. Install before `uv sync`; the
@@ -66,9 +64,11 @@ See [modeling conventions](models/README.md), [publishing](docs/reference/author
 [sizing methods](docs/sizing.md), and the historical
 [v0.13.0 baseline receipt](reviews/opensysml-v0130/README.md).
 
+## Historical simulation and search
+
 For the [NR-01 sailing simulator](packages/sailing/README.md), follow the Rust and Node setup there. Run `uv run python -m tools.boat_analysis.cli sail rough --swell --browser` for a self-contained live 3D trial, or `uv run python -m tools.boat_analysis.cli sail batch --held-out --swell --count 6 --workers 4` for a graphics-free Monte Carlo run.
 
-Generated pages belong in build artifacts. The model owns design facts; documentation explains how we reason about them. Current sizing uses explicit conservative aerodynamic assumptions and refined scenario replay; VSPAERO supplies exploratory finite-wing trends. Recorded outcomes are conditional evidence, not a qualified vessel design.
+Generated pages belong in build artifacts. The model owns design facts; documentation explains how we reason about them. Historical sizing used conservative aerodynamic assumptions and refined scenario replay. VSPAERO supplies exploratory finite-wing trends. Recorded outcomes are conditional evidence, not a qualified vessel design.
 
 Sizing search admission is model-owned in `models/analyses/search-installation.sysml`.
 `solve`, `continue-sizing`, the frontier command and the NR-01 search reject open

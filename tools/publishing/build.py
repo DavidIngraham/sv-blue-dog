@@ -169,7 +169,7 @@ def revision():
     )
 
 
-def page_link(page, target, image, redirects, rev):
+def page_link(page, target, image, redirects, rev, *, include_archive=True):
     """Resolve authored links against redirects, generated pages, and revision-pinned sources."""
     url = urlsplit(target)
     if url.scheme or url.netloc or not url.path:
@@ -186,7 +186,11 @@ def page_link(page, target, image, redirects, rev):
         if "#" in relative:
             relative, anchor = relative.split("#", 1)
             suffix = "#" + anchor
-        if relative.endswith(".md") and (ROOT / "docs" / relative).is_file():
+        if (
+            relative.endswith(".md")
+            and (include_archive or not relative.startswith("archive/"))
+            and (ROOT / "docs" / relative).is_file()
+        ):
             return (
                 posixpath.relpath(
                     str(PurePosixPath(relative).with_suffix(".html")),
@@ -261,17 +265,24 @@ catch (error) {{ document.documentElement.dataset.diagrams='failed'; console.err
 </script></body></html>'''
 
 
-def _build(source_dir, output_dir):
+def _build(source_dir, output_dir, *, include_archive=False):
     source_dir = source_dir.resolve()
     output_dir = output_dir.resolve()
     if output_dir == source_dir or output_dir.is_relative_to(source_dir):
         raise ValueError("Build output must be outside authored documentation")
-    pages = sorted(source_dir.rglob("*.md"))
+    science_only = source_dir == (ROOT / "docs").resolve() and not include_archive
+    pages = sorted(
+        p
+        for p in source_dir.rglob("*.md")
+        if not science_only or not p.is_relative_to(source_dir / "archive")
+    )
     sources = [p.read_text(encoding="utf-8") for p in pages]
     selected = [block for s in sources for block in scoped_blocks(s)]
     (ROOT / ".tools").mkdir(exist_ok=True)
     with tempfile.TemporaryDirectory(prefix="site-", dir=ROOT / ".tools") as scratch:
-        outputs = iter(render_blocks(selected, Path(scratch)))
+        outputs = iter(
+            render_blocks(selected, Path(scratch), science_only=science_only)
+        )
     output_dir.mkdir(parents=True, exist_ok=True)
     shutil.copytree(
         ROOT / "tools/publishing/assets", output_dir / "assets", dirs_exist_ok=True
@@ -283,7 +294,7 @@ def _build(source_dir, output_dir):
         if source_dir == (ROOT / "docs").resolve()
         else {}
     )
-    if source_dir == (ROOT / "docs").resolve():
+    if include_archive and source_dir == (ROOT / "docs").resolve():
         from tools.boat_analysis.evidence.aerodynamics import render
 
         render(output_dir / "assets/vsp")
@@ -304,7 +315,14 @@ def _build(source_dir, output_dir):
         rendered[relative.as_posix()] = text
         body = body_html(
             text,
-            lambda target, image: page_link(relative, target, image, redirects, rev),
+            lambda target, image: page_link(
+                relative,
+                target,
+                image,
+                redirects,
+                rev,
+                include_archive=not science_only,
+            ),
         )
         title = next(
             (
@@ -355,7 +373,12 @@ def _build(source_dir, output_dir):
     (output_dir / ".nojekyll").write_text("", encoding="utf-8")
     (output_dir / "build.json").write_text(
         json.dumps(
-            {"revision": rev, "pages": sorted(rendered), "viewCount": len(selected)},
+            {
+                "revision": rev,
+                "pages": sorted(rendered),
+                "viewCount": len(selected),
+                "modelScope": "SC-01" if science_only else "combined",
+            },
             indent=2,
         )
         + "\n",
@@ -364,7 +387,7 @@ def _build(source_dir, output_dir):
     return pages
 
 
-def build(source_dir, output_dir):
+def build(source_dir, output_dir, *, include_archive=False):
     """Publish a complete build atomically enough to avoid stale partial page sets."""
     source_dir, output_dir = source_dir.resolve(), output_dir.resolve()
     if (
@@ -388,7 +411,7 @@ def build(source_dir, output_dir):
         prefix="site-stage-", dir=output_dir.parent
     ) as scratch:
         staged = Path(scratch) / "site"
-        pages = _build(source_dir, staged)
+        pages = _build(source_dir, staged, include_archive=include_archive)
         if output_dir.exists():
 
             def writable_retry(function, path, error):
@@ -411,8 +434,15 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--source", type=Path, default=ROOT / "docs")
     parser.add_argument("--output", type=Path, default=ROOT / "build/site")
+    parser.add_argument(
+        "--include-archive",
+        action="store_true",
+        help="Include historical articles, model views and replay assets",
+    )
     args = parser.parse_args()
-    print(f"Built {len(build(args.source, args.output))} pages in {args.output}")
+    print(
+        f"Built {len(build(args.source, args.output, include_archive=args.include_archive))} pages in {args.output}"
+    )
 
 
 if __name__ == "__main__":
