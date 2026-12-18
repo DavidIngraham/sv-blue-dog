@@ -1,16 +1,18 @@
-# Coupled sizing method
+# How much boat does the lab need?
 
-[Science mission](index.md) · [Gorge archive](archive.md)
+[Series guide](index.md) · Previous · [What goes aboard?](results.md)
 
 ## What should set the size of the boat?
 
 Start with the scheduled product, instrument mass and mounting position. Include water retained by the payload, power during warmup, access for exchange and the changing loading state. Size the usable battery for the longest unsupported leg with a conservative return and recovery reserve. Then close displacement, trim, righting, steering and structural margins with the actual mass distribution.
 
-The [partial SC-01 account](results.md) deliberately leaves those closure checks open. A dock or battery exchange changes unsupported duration. Each can change hull size even with the same two-week science schedule.
+In the [SC-01 mass budget](results.md) the lab weighs just 1 kg. Keeping that kilogram immersed, accessible and clear of the ballast puts tight limits on the shape of the keel. A dock or battery exchange changes unsupported duration. Each can change hull size even with the same two-week science schedule.
 
 ## How much keel can I remove?
 
 The [H1 screen](simulation-studies.md#what-does-the-hull-change) holds the science load and ballast constant. I vary beam, span below the shoulder and sweep together. More sweep shortens the sole and reduces ballast space. For each shape I solve the waterline from weight and volume, then ask where the remaining equipment must sit to balance the longitudinal moment. A solution outside the available travel rules out the layout.
+
+In the [interactive comparison](restarting-sv-blue-dog.md#try-fitting-the-lab-into-the-boat), hold the width at 380 mm and the keel span at 360 mm. Increasing sweep from 36° to 40° turns 0.55 kg of spare ballast capacity into a 0.49 kg shortfall. Reduce the span to 320 mm and about 0.61 kg of room returns. The shorter keel moves ballast closer to the hull. I’d want a new righting curve before choosing it.
 
 ## What does the structure weigh?
 
@@ -26,6 +28,20 @@ The [C1 account](../models/science/chassis.sysml) assigns 2.63 kg to the frame, 
 | Hatches, seals and glands | 180 g | Pending |
 | Signaling and leak monitor | 100 g | Pending |
 
-The [sail subtotal](results.md) includes the battery support, core enclosure, harness and 1 kg installed lab. Add 1.25 kg for the rig, 8 kg for ballast and 2.4 kg per square metre of finished shell including deck and glass. I still have to fit a cradle, coamings and trunk within about 104 g of printed structure. The [keel lid and backing straps](structures-and-recovery.md#what-stays-bonded) account for 147 g of the 996 g already counted. Their glass and adhesive draw on the separate bonding allowance. That is a constraint to test with weighed parts. The solid material estimate uses 1.27 g/cm³ and excludes slicer effects, adhesive and fasteners.
+The [sail subtotal](results.md) includes the battery support, core enclosure, harness and 1 kg installed lab. Add 1.25 kg for the rig, 8 kg for ballast and 2.4 kg per square metre of finished shell including deck and glass. Before adding F1 I have about 104 g left for printed parts including the cradle and hatch surrounds. The [keel lid and backing straps](structures-and-recovery.md#what-stays-bonded) account for 147 g of the 996 g already counted. Their glass and adhesive draw on the separate bonding allowance. That is a constraint to test with weighed parts. The solid material estimate uses 1.27 g/cm³ and excludes slicer effects, adhesive and fasteners.
+
+### Can I afford a removable panel?
+
+**The fixed [F1 receiver](../cad/hull/F1/README.md) would exceed that allowance by about 106 g if printed solid.** Even excluding its entire shaped rim leaves about 100 g for the pocket, flange, insert supports and ties. I want to use the rim as a pattern for a lightweight glass return and weigh a section before changing the hull budget. I need the net change after subtracting the skin it replaces. The removable panel, instrument, cable and retained water draw on the lab allowance.
+
+## How heavy are two keel joints?
+
+The [K1 estimate](../cad/hull/K1/README.md#what-does-the-separation-cost) adds **589 g** to the 19.99 kg integral reference, keeping 8 kg of ballast. The assembled boat would weigh about **20.58 kg**. This alternative replaces the C1 keel lid and uses an aft lab instead of F1. I subtract the 147 g lid and straps once.
+
+Four new closing faces account for 334 g. Keys, sockets, pins and floor ties add another 322 g. I allowed 80 g for the remaining fittings and bonds. That leaves a 189 g gap to the provisional 400 g target. I would weigh a cored panel with reinforced bearing lands before reducing the thickness of a loaded joint.
 
 For the first trim calculation I put the two drives at their axes, the rest of the chassis at mid-length and the equipment group on the centreline. A real installation needs a new roll and pitch balance from the complete module positions.
+
+---
+
+Continue with [Building and sealing the boat](structures-and-recovery.md).

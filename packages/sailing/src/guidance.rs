@@ -99,6 +99,25 @@ pub fn line(b: &Belief, g: &Intent, side: f32) -> Option<f32> {
 pub fn upwind(b: &Belief, g: &Intent, side: f32) -> Option<f32> {
     beat(b, g, side, UPWIND_CLOSE)
 }
+/// Approach the recovery point from either side of its perpendicular.
+/// Trade a little pointing angle for steerage before the last turn.
+pub(crate) fn home(b: &Belief, g: &Intent, side: f32) -> Option<f32> {
+    if b.wind_from.abs() > 1.15 {
+        return line(b, g, side);
+    }
+    let dx = g.end - b.x;
+    let aim = atan2f(-b.y, dx);
+    if angle(aim - b.wind_from).abs() >= UPWIND_CLOSE {
+        return Some(aim);
+    }
+    let limit = (g.corridor - 3.).min((0.5 * dx).max(3.));
+    let leg = if b.y.abs() > limit {
+        -b.y.signum()
+    } else {
+        side
+    };
+    Some(angle(b.wind_from + 0.86 * leg))
+}
 /// After a diversion build a small speed margin for further tacks. Point
 /// higher again as steerage falls. Only the upwind approach changes.
 pub(crate) fn returning(b: &Belief, g: &Intent, side: f32) -> Option<f32> {
@@ -254,6 +273,7 @@ fn passing_headings_follow_estimates_on_both_sides() {
 }
 
 #[derive(Default)]
+#[cfg_attr(feature = "host", derive(serde::Serialize))]
 pub struct Tactics {
     pub settle_tack: bool,
     pub target: f32,
@@ -399,6 +419,30 @@ pub fn crescent_track(b: &Belief, h: f32, turn: bool, jibe: bool) -> (f32, f32) 
 #[cfg(test)]
 mod tests {
     use super::*;
+    #[test]
+    fn missed_goal_and_missed_tack() {
+        let g = Intent {
+            end: 55.,
+            corridor: 12.,
+            limit: 78.,
+            reserve: 1.,
+        };
+        let b = Belief {
+            x: 61.,
+            y: 1.,
+            vx: 0.5,
+            ..Default::default()
+        };
+        assert!(cosf(home(&b, &g, 1.).unwrap()) < 0.);
+        let mut t = Tactics {
+            started: Some(100),
+            target: 0.9,
+            settle_tack: true,
+            ..Default::default()
+        };
+        assert!(t.guide(&b, &g, home, 18100));
+        assert!(!t.guide(&b, &g, home, 18200));
+    }
     use core::f32::consts::FRAC_PI_2;
 
     #[test]

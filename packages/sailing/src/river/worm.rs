@@ -299,6 +299,7 @@ pub struct Interval {
 
 #[derive(Clone, Copy)]
 pub struct Drive {
+    travel_limit: f64,
     p: Profile,
     summary: Summary,
     pub sample: Sample,
@@ -331,6 +332,13 @@ fn drag(v: f64, dv: f64) -> f64 {
 }
 
 impl Drive {
+    pub fn rudder(p: &Profile, angle: f64) -> Self {
+        Self {
+            travel_limit: 0.52,
+            ..Self::new(p, angle)
+        }
+    }
+
     pub fn new(p: &Profile, angle: f64) -> Self {
         let phi = p.friction_coefficient.atan();
         let lead = p.lead_rad;
@@ -375,6 +383,7 @@ impl Drive {
             trip_ms: None,
             first_demand_ms: None,
             observed: angle,
+            travel_limit: 1.57,
             next_poll: 0.,
             last_request: angle,
             static_time: 0.,
@@ -605,8 +614,8 @@ impl Drive {
         self.motor = motor;
         self.wing = wheel;
         self.angle += dt * (free * uw + (1. - free) * wheel);
-        if bench.is_none() && self.angle.abs() > 1.57 {
-            self.angle = self.angle.clamp(-1.57, 1.57);
+        if bench.is_none() && self.angle.abs() > self.travel_limit {
+            self.angle = self.angle.clamp(-self.travel_limit, self.travel_limit);
             self.wing = 0.;
             self.motor = 0.;
         }

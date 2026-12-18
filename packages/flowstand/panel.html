@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Flow stand • W1F</title>
+<style>
+*{box-sizing:border-box}body{font:16px/1.45 system-ui,sans-serif;margin:0;background:#f4f3eb;color:#15393d}main,header{max-width:920px;margin:auto;padding:16px}header,.row{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}header{position:sticky;top:0;z-index:3;background:#103d42;color:white;padding:12px 20px;border-radius:0 0 14px 14px}header small{color:#afe8d8}h1,h2,p{margin:0 0 10px}h1{font-size:25px}h2{font-size:19px}small,label{font-size:13px;font-weight:600;color:#446264}section{background:white;border:1px solid #d2ddd7;border-radius:14px;padding:18px;margin-bottom:14px}.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}button,input,select,a{border-radius:7px;padding:11px;font:inherit;font-weight:600;color:inherit}input,select{width:100%;border:1px solid #b1c5c5;background:#fafbf8;margin-top:4px;font-size:16px}button,a{cursor:pointer;background:#11675f;color:white;border:0;text-decoration:none}button:disabled{background:#dce5e1;color:#597574;cursor:default}.light{background:#d8ede6;color:#12504c}#stop{background:#c83522;min-width:125px;font-size:17px;border:2px solid #ffe5d5}#notice{color:#834213;background:#ffedce;border-radius:8px;padding:10px;margin-bottom:14px;font-size:14px}#dial{width:178px;max-width:100%;display:block;margin:auto}#read{font-size:23px;font-weight:750;font-variant-numeric:tabular-nums}progress{accent-color:#117668;width:100%;height:16px}.metrics{font-size:22px;font-weight:700;margin:10px 0}.metrics small{display:block}details{margin:10px 0}summary{cursor:pointer;font-weight:650}#msg{min-height:23px;color:#933608;font-weight:600}label{display:block;margin:5px 0}#controls{margin-top:12px}#controls button{flex:1}#safe{width:20px;height:20px;vertical-align:middle}#badge{font-size:13px;letter-spacing:.07em}footer{font-size:13px} @media(max-width:620px){.grid.main{display:block}main{padding:10px}section{padding:14px}header{padding:10px}#dial{width:142px}#stop{min-width:98px}h1{font-size:20px}}
+</style>
+<header><div><small id="badge">W1F • CONNECTING</small><div id="read">Stand offline</div></div><button id="stop">STOP</button></header>
+<main><div class="row"><h1>Wind tunnel</h1><small id="link">Waiting for controller</small></div>
+<div id="notice">Isolate motor power and wait for the prop to stop before touching the rig. The web stop only requests zero throttle.</div>
+<div class="grid main"><section><h2>1 &nbsp; Index by hand</h2>
+<div class="row"><label>Head<select id="head"><option value="1">Calypso</option><option value="0">W1F</option></select></label>
+<label>Yaw<select id="angle"></select></label></div>
+<svg id="dial" viewBox="-100 -100 200 200" aria-label="Clockwise yaw from top"><circle r="78" fill="#edf6f3" stroke="#acc9be"/>
+<g id="ticks"></g><g id="pointer"><path d="M0 -76 L-9 -49 L9 -49 Z" fill="#de632d"/><path d="M0 -56 V-27" stroke="#de632d" stroke-width="4"/></g>
+<text id="deg" y="9" text-anchor="middle" font-size="26" font-weight="700" fill="#113d41">0°</text></svg>
+<div class="row"><button class="light" id="prev">−30°</button><small id="station">Position 1 / 12</small><button class="light" id="next">+30°</button></div>
+<p><small>Clockwise from upstream, viewed from above. Start at −150° and end at +180° without winding another turn.</small></p>
+<details id="setup"><summary>W1F calibration</summary>
+<p><small>Fan supply off, enable open. Blank without mirror. Replace at 29 mm and zero in still air.</small></p>
+<label>Sound speed (m/s)<input id="sound" type="number" min="315" max="378" value="343"></label>
+<div class="row"><button id="blank" class="light">Blank</button><button id="still" class="light">Still</button></div><small id="cal"></small></details>
+</section>
+<div><section><h2>2 &nbsp; Run one station</h2>
+<div class="grid"><label id="levelLabel">DShot command<input id="level" type="number" min="48" max="240" value="60"></label><label>Record (s)<input id="seconds" type="number" min="3" max="90" value="30"></label></div>
+<small id="limit"></small><p><small>2 s ramp · 4 s settle · timed capture. Keep this tab visible. No automatic restarts.</small></p>
+<label><input type="checkbox" id="safe"> Angle locked, guards secured, area clear</label>
+<div class="row" id="controls"><button id="arm" disabled>Arm</button><button id="start" disabled>Start</button></div>
+<div id="msg" role="status"></div>
+<progress id="progress" max="30" value="0"></progress>
+<div class="row metrics"><div><small>Command</small><span id="out">0</span></div><div><small>Samples</small><span id="samples">0</span></div><div><small>Valid W1F</small><span id="good">—</span></div></div>
+<small id="last"></small>
+</section>
+<section><h2>3 &nbsp; Save results</h2><div id="manual">
+<small id="which">Use the Calypso app for reference readings.</small>
+<div class="grid"><label>Mean m/s<input id="speed" type="number" min="0" max="25" step=".01"></label><label>Wind from (°)<input id="direction" type="number" min="0" max="359.9" step=".1"></label></div>
+<button id="save" class="light">Save reference</button></div>
+<div class="row" style="margin-top:12px"><small id="count"></small><a id="csv" href="/log.csv">Export CSV</a></div>
+<small>Download before power-off. Logs are in RAM.</small></section></div></div>
+<footer>Blue Dog / W1F &nbsp; · &nbsp; One-way DShot300 &nbsp; · &nbsp; Command is not airspeed.</footer></main>
+<script>
+const $=id=>document.getElementById(id), preview=location.protocol==='file:'
+const id=crypto.getRandomValues(new Uint32Array(1))[0]||1
+let s,own=false,busy=false,lastRun=0,wasActive=false,connected=false
+for(let i=0;i<12;i++){
+ const a=(210+i*30)%360
+ $('angle').add(new Option((a>180?a-360:a)+'°',a))
+ $('ticks').innerHTML+='<path transform="rotate('+i*30+')" d="M0 -79V-89" stroke="#14574c" stroke-width="3"/>'
+}
+$('angle').selectedIndex=0
+function dial(){
+ const a=+$('angle').value,i=$('angle').selectedIndex
+ $('pointer').setAttribute('transform','rotate('+a+')')
+ $('deg').textContent=(a>180?a-360:a)+'°'
+ $('station').textContent='Position '+(i+1)+' / 12'
+ $('prev').disabled=i===0;$('next').disabled=i===11
+}
+function paint(){
+ const idle=s.mode==='Idle',manual=$('head').value==='1'
+ if(idle&&wasActive){own=false;$('safe').checked=false}
+ wasActive=!idle
+ $('read').textContent=idle?s.why:s.mode
+ $('badge').textContent=preview?'OFFLINE PREVIEW':s.live?'LIVE • DSHOT300':'BENCH • NO MOTOR'
+ $('link').textContent=preview?'Illustration only':s.live?(s.enabled?'Enable closed':'Enable open'):'ESC pin disabled'
+ $('limit').textContent='48–'+s.cap+' raw units • no RPM feedback'
+ $('level').max=s.cap
+ $('cal').textContent=s.cal
+ dial()
+ for(let k of ['head','angle','level','seconds','safe','blank','still','sound'])$(k).disabled=!idle||preview
+ if(preview){$('angle').disabled=$('head').disabled=false}
+ if(!idle)$('prev').disabled=$('next').disabled=true
+ $('arm').disabled=preview||!connected||!idle||!s.ready||!s.enabled||!$('safe').checked||(!manual&&s.stage!==2)
+ $('start').disabled=preview||!own||s.mode!=='Armed'||s.elapsed<2000||!connected
+ $('msg').textContent=idle?(s.live&&!s.ready?'Open enable, then close to permit.':!manual&&s.stage!==2?'Calibrate W1F first.':s.live&&!s.enabled?'Close enable to continue.':''):s.mode==='Armed'?'Start within '+Math.max(0,Math.ceil((15000-s.elapsed)/1000))+' s':''
+ $('progress').max=+$('seconds').value||30;$('progress').value=s.slot
+ $('samples').textContent=s.slot;$('out').textContent=s.out;$('good').textContent=s.manual?'—':s.good
+ $('last').textContent=!s.runs?'No samples yet':s.manual?'Reference entered below':s.latest===0?'X '+s.x.toFixed(2)+'   Y '+s.y.toFixed(2)+' m/s':'W1F status '+s.latest
+ $('count').textContent=s.runs+'/80 runs · '+s.rows+'/1200 rows'
+ $('csv').hidden=preview||!idle||!s.runs
+ $('manual').hidden=!s.manual&&(!manual||!!s.runs)
+ $('save').disabled=preview||!idle||!s.manual
+ if(s.runs!==lastRun){$('speed').value=$('direction').value='';lastRun=s.runs}
+ $('which').textContent=s.manual?'Calypso run '+s.runs+' at '+s.lastAngle+'°'+(s.saved?' · saved':' · enter before next run'):'Read from the Calypso app.'
+}
+async function post(op,fields={}){
+ const r=await fetch('/action',{method:'POST',headers:{'X-Stand':'local'},body:new URLSearchParams({op,id,tick:s?.tick||0,...fields}),cache:'no-store',keepalive:op==='stop'})
+ if(!r.ok)throw Error(await r.text())
+}
+function stop(){
+ own=false;$('safe').checked=false;$('start').disabled=true
+ if(!preview)post('stop').catch(()=>{$('read').textContent='STOP unconfirmed'})
+}
+$('stop').onclick=stop
+document.onvisibilitychange=()=>{if(document.hidden&&own)stop()}
+window.onpagehide=()=>{if(own)stop()}
+async function act(op,args){
+ if(op==='arm'&&s.manual&&!s.saved&&!confirm('Previous Calypso reading is blank. Continue without it?'))return
+ try{await post(op,args);if(op==='arm')own=true}
+ catch(e){$('msg').textContent=e.message;alert(e.message)}
+}
+$('arm').onclick=()=>act('arm')
+$('start').onclick=()=>act('start',{angle:$('angle').value,level:$('level').value,seconds:$('seconds').value,manual:$('head').value})
+$('blank').onclick=()=>act('blank')
+$('still').onclick=()=>act('still',{sound:$('sound').value})
+$('save').onclick=()=>{
+ if(!['speed','direction'].every(k=>$(k).value!==''&&$(k).checkValidity()))return alert('Enter both readings in range.')
+ act('reference',{run:s.runs,speed:Math.round(100*$('speed').value),direction:Math.round(10*$('direction').value)})
+}
+for(let k of ['prev','next'])$(k).onclick=()=>{$('angle').selectedIndex+=k==='next'?1:-1;$('safe').checked=false;dial()}
+for(let k of ['head','angle','safe'])$(k).onchange=()=>{if(k!=='safe')$('safe').checked=false;if(s)paint()}
+async function poll(){
+ if(busy)return
+ busy=true
+ const abort=new AbortController(),tm=setTimeout(()=>abort.abort(),800)
+ try{
+  s=await (await fetch('/status',{cache:'no-store',signal:abort.signal})).json()
+  connected=true;paint()
+  if(own&&s.mode!=='Idle')await post('beat')
+ }catch(e){
+  connected=false;if(own)stop()
+  $('read').textContent='Link lost';$('arm').disabled=$('start').disabled=true
+ }finally{clearTimeout(tm);busy=false}
+}
+dial()
+if(preview){
+ s={mode:'Idle',why:'Motor disabled',cap:240,ready:1,enabled:1,slot:0,out:0,good:0,rows:0,runs:0,cal:'Offline'}
+ paint();$('angle').disabled=$('head').disabled=false
+}else{poll();setInterval(poll,300)}
+</script></html>

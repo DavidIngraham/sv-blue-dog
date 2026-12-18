@@ -152,7 +152,7 @@ impl Sim {
         }
         self.enqueue(p);
     }
-    fn enqueue(&mut self, p: Packet) {
+    pub(super) fn enqueue(&mut self, p: Packet) {
         let index = self
             .queue
             .partition_point(|old| (old.received, old.channel) <= (p.received, p.channel));

@@ -27,7 +27,7 @@ const colors = {
   support: ["Bearing housings", "#c4763c"],
   pump: ["Pump space", "#f49313"],
   access: ["Withdrawal path", "#eeb052"],
-  lab: ["Lab space", "#26b49f"],
+  lab: ["Dry tray", "#26b49f"],
   shell: ["H1 waterlines", "#94afbe"],
 };
 for (const [k, [label, color]] of Object.entries(colors)) {
@@ -134,7 +134,7 @@ $("lid").onclick = () => {
   const joint = info.space.keelClosure;
   $("detail").innerHTML = "<strong>Keel closure</strong><small>" +
     joint.lapMm + " mm overlap per side<br>" + joint.bondMm +
-    " mm adhesive gap<br>" + joint.labGapMm + " mm to lab after glass</small>";
+    " mm adhesive gap<br>" + joint.labGapMm + " mm to gross envelope after glass</small>";
 };
 $("pump").onclick = () => {
   shell(false);
@@ -152,7 +152,7 @@ function describe(name) {
       " mm<br>" +
       (b.massKg * 1000).toFixed(1) +
       " g of PET-G"
-    : name === "Lab lift clearance"
+    : name === "Dry tray lift clearance"
       ? "Unfitted volume · No printed mass"
       : name
         ? "120 × 60 × 65 mm pump bay<br>19 mm to dry ceiling"

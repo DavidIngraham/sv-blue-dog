@@ -3,6 +3,7 @@
 *.SLDPRT binary
 *.SLDASM binary
 *.3mf binary
+*.pdf binary
 *.STEP -text
 *.igs -text
 
@@ -19,3 +20,8 @@ evidence/vsp-geometry/*.vsp3 -text
 
 # Versioned library checksums cover exact bytes, including the license.
 /libraries/failure-analysis/** -text
+
+# Run the firmware cross-builds under Linux from this checkout.
+/packages/boot/*.sh text eol=lf
+/packages/w1f/arm.sh text eol=lf
+/reviews/ais_rf/arm.sh text eol=lf

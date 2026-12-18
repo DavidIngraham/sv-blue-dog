@@ -1,6 +1,8 @@
 # Simulation studies and their limits
 
-**OOSEM:** Analysis and evidence · [Current assessment](current-assessment.md) · [Simulation methods](mission-simulation.md)
+[Series guide](index.md) · Previous · [Simulating a campaign](mission-simulation.md)
+
+Will the lab fit? Can the boat get to a scheduled visit and back? Can it steer efficiently while the instrument takes a reading? And what happens to the schedule over weeks of wind, current and interruptions? Each study answers only part of that story.
 
 The [HAB and methane research study](ecological-sampling.md) uses literature and a bounded HAB dataset snapshot to identify sampling needs. Its methane extension compares mobile dissolved-gas maps, floating chambers and fixed stations, with no methane dataset reanalysis or numerical ranking. It is a qualitative scientific-system analysis, not an ecological simulation or evidence of a vessel payload's performance.
 
@@ -10,7 +12,15 @@ The [active comparison](energy.md) asks whether either trial configuration can s
 
 The [wet-lab model](../models/science/wet-labs.sysml) compares one installed load with the example allowance. It also checks whether a reported installation can supply a record for a given window. These are decisions on supplied inputs. No lab has demonstrated a full day of energy use or a completed [workshop exchange](validation-plan.md#can-two-labs-share-the-same-boat).
 
-The [persistent reach](#persistent-river-monitoring), [dock cycles](#dock-supported-electric-and-motor-sailing) and [wave studies](#waves-apparent-wind-and-the-assistance-envelope) use their own synthetic trial inputs. The sailing experiments below isolate mechanisms. Their camera, battery and control assumptions do not describe the installed SC-01 boat.
+The [persistent reach](#persistent-river-monitoring), [dock cycles](#dock-supported-electric-and-motor-sailing) and [wave studies](#waves-apparent-wind-and-the-assistance-envelope) use their own synthetic trial inputs. A circuit in those studies counts a navigation opportunity. To count a scientific result I also need a matched reference and an accepted instrument record.
+
+## How often would solar keep the pack above reserve?
+
+The [H1 solar comparison](energy.md#can-solar-carry-a-two-week-survey) uses hourly direct and diffuse sunlight and wind direction from [ERA5 via Open-Meteo](https://open-meteo.com/en/docs/historical-weather-api) for 2022–24 near the Columbia River. I split each hour between two wind-relative headings, projected the moving wing and mast onto the deck and charged the same four visits each day. I started every fortnight with a full usable pack and discarded surplus at capacity. Overlapping starts share weather. Their counts describe this record alone.
+
+Under sail the eight-section deck kept at least 179 Wh above reserve across summer starts. A finer shadow grid reduced this to 176 Wh. Cutting generation by a quarter on that grid left 36 Wh. Adding another 0.25 W of continuous demand at the same time exhausted the margin on 9 of 276 starts. Separately, daily motor assistance on the original grid left 7 summer starts short with the deck alone. The combined array cleared all 276 with assistance.
+
+The [trial assumptions](../models/science/solar.sysml) and [reproduction notes](../reviews/science_hull/solar.md) describe the panel wiring, losses and failed branches. The upright trial omits riverbank shadows, heel, actual maneuvers and charger transients. It cannot establish the energy needed to get home or whether the boat can collect the observations.
 
 ## Can the boat get to the reach and back?
 
@@ -29,7 +39,7 @@ I would test a closer launch before upsizing the motor or battery. [Measure both
 
 ## What does the hull change?
 
-The [H1 parent](structures-and-recovery.md) uses the C1 chassis in a sail-only study with the [SC-01 loading assumptions](sizing.md). I screened 27 combinations of 355, 380 and 405 mm beam, 320, 360 and 400 mm keel span and 32°, 36° and 40° sweep from vertical. Eighteen had enough estimated ballast space, room for the trial lab, a reachable equipment centroid and positive initial stability. The other nine ran out of ballast space.
+In the [interactive hull comparison](restarting-sv-blue-dog.md#try-fitting-the-lab-into-the-boat) you can inspect each load and waterline. The [H1 parent](structures-and-recovery.md) uses the C1 chassis in a sail-only study with the [SC-01 loading assumptions](sizing.md). I screened 27 combinations of 355, 380 and 405 mm beam, 320, 360 and 400 mm keel span and 32°, 36° and 40° sweep from vertical. Eighteen had enough estimated ballast space, room for the trial lab, a reachable equipment centroid and positive initial stability. The other nine ran out of ballast space.
 
 The parent needs the non-lab equipment centred 48 mm forward of mid-length. Its estimated transverse metacentric height, a measure of how strongly small heels restore, is 47 mm. This says little about recovery after inversion. Doubling shell resolution changed mass by less than a gram. The SolidCraft loft and the numerical sections agree within 0.01% on enclosed volume to the deck. Neither comparison validates the assumed material weights.
 
@@ -44,6 +54,240 @@ I ran the [full controller loop](mission-simulation.md#how-does-the-hull-enter-e
 | Upwind | 151.5 s | 151.1 s | 43.4° | 44.8° |
 
 With a 5 ms step the parent’s reported times stayed the same and peak tilt changed by less than 0.18°. Both hulls tacked five times upwind. The lighter option saves 183 g and draws 34 mm less. I would keep both in the comparison until I have measured drag, ballast fit and righting curves. One weather seed and borrowed force coefficients cannot settle the choice. The [regeneration instructions](../cad/hull/H1/README.md) identify the inputs and outputs.
+
+## When does steering save energy?
+
+With the simple foil and actively held drives I would try damped steering first in rough water. It reduces the rudder response to rapid yaw when the boat can tolerate a small heading error. Adaptive steering also filters small changes on steady courses and sometimes reuses a course calculation. Both retain the economy pilot's feedback and safety checks. The choice depends on [how the drives hold position](#can-a-faster-wing-cost-more-per-reading).
+
+The [H1 experiment](../reviews/science_hull/README.md#compare-h1-steering) pairs the three pilots on 55 m passes with identical weather and sensor noise seeds. Each gets eight draws on each of four courses. All 96 passes finished. I charge every attempt and check for a sampling opportunity every two seconds, including in the short final section. Full coverage requires at least one opportunity in each of six sections.
+
+| Across 32 passes per pilot | Economy | Damped | Adaptive |
+| --- | ---: | ---: | ---: |
+| Mean wing and rudder power | 655 mW | 598 mW | 597 mW |
+| Battery withdrawal | 2.067 Wh | 2.029 Wh | 2.022 Wh |
+| Elapsed time | 3,473 s | 3,503 s | 3,492 s |
+| Mean of each pass's root mean square distance across the line | 2.11 m | 2.11 m | 2.12 m |
+| Passes with full coverage | 12 | 15 | 15 |
+| Opportunities / checks | 634 / 1,754 | 651 / 1,769 | 653 / 1,761 |
+| Battery energy per opportunity | 3.26 mWh | 3.12 mWh | 3.10 mWh |
+
+The [drive model](mission-simulation.md#how-much-does-a-correction-cost) puts most of the saving in winding heat. Adaptive reduced it from 329 to 278 mW. Electronics consumed 144 mW with either pilot. Motion used 555 mW with economy and 478 mW with adaptive, while holding rose from 100 to 118 mW. Those last two numbers for each pilot include the electronics and losses.
+
+| Course | Economy drives | Damped drives | Adaptive drives | Full passes out of eight, in that order |
+| --- | ---: | ---: | ---: | --- |
+| Straight | 377 mW | 377 mW | 388 mW | 8 / 8 / 8 |
+| Rough | 884 mW | 623 mW | 616 mW | 4 / 7 / 7 |
+| Upwind | 693 mW | 690 mW | 690 mW | 0 / 0 / 0 |
+| Downwind | 562 mW | 562 mW | 548 mW | 0 / 0 / 0 |
+
+In rough water adaptive cut the time the rudder moved from 92% to 44% and saved 8.4% of battery energy. Over all four courses it saved 2.2% and took 18.7 seconds longer. It gained seven section visits and lost one at the end of a downwind pass. Damped gained four and lost none. The largest simultaneous drive demand was 5.84 W for all three.
+
+**Tilt limited sampling.** With adaptive steering the 8.6° tilt check was the first failure on 711 of 792 upwind checks and 233 of 247 downwind checks. That threshold is a simulator assumption. I need to measure the [instrument response](#will-the-optics-stay-underwater) before deciding how much to slow or turn for a reading. No simulated opportunity has a matched reference or earns science credit.
+
+The [trial](../models/science/hull.sysml) uses a transverse mount on the H1 foil and provisional electrical constants. Raising each enabled controller from 72 to 120 mW added about 96 mW in eight matched passes per pilot. Halving the 10 ms step on those same draws changed mean drive power by less than 7 mW per pilot but changed some section visits. The small advantage between adaptive and damped depends on the draw and the numerical step. No ordinary pass hit the modeled electrical limit.
+
+### Would the controller stop in time?
+
+Each pilot completed four simulated crossings without a near encounter and requested retrieval in all 20 fault cases. Losing satellite fixes or traffic scans interrupted sailing. A wing jam alone took 19 to 23.7 seconds from seizure to the request and the drives peaked at 10.34 W. With simultaneous loss of fixes, stale navigation triggered retrieval first. A request gives no evidence of successful recovery.
+
+All twelve low-energy starts exposed a gap in the standalone pilot. It allowed steering for 65.6 to 67.2 seconds with just 0.035 Wh above reserve. The corresponding straight passes alone cost 0.042 to 0.044 Wh. The [sortie rule](../models/science/mission.sysml) rejected every start when tested separately with an equally costly trip home. The [two-leg trial](#can-the-boat-protect-the-return) applies that rule before dispatch.
+
+## Can a faster wing cost more per reading?
+
+Yes, in the [coupled H1 experiment](../reviews/science_hull/README.md#compare-the-crescent-and-the-two-drives). The boat sailed the line faster and spent less battery energy, but it tilted too far for many of the same sampling checks. I kept the H1 loading, route, sensors and weather draws fixed. Each row covers the adaptive pilot's 32 passes. The rough course includes local waves throughout.
+
+| Configuration | Drives | Time | Battery | Eligible checks | Full passes |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Simple foil and drives | 597 mW | 3,492 s | 2.022 Wh | 653 | 15 |
+| Crescent and its loaded wing limits | 785 mW | 2,778 s | 1.754 Wh | 130 | 2 |
+| Add both worm drives | 245 mW | 2,770 s | 1.334 Wh | 127 | 2 |
+| Add sectional loads and wave acceleration | 236 mW | 2,774 s | 1.329 Wh | 122 | 0 |
+| Add independent swell | 246 mW | 2,788 s | 1.342 Wh | 122 | 0 |
+
+The crescent installation accounted for most of the change in speed and coverage. Its loaded wing speed is 1.45 rad/s against 1.6 in the simple trial. The two [electromechanical drives](mission-simulation.md#how-do-the-wing-and-drives-respond-to-swell) account for most of the reduction in average steering power. Their worm gears can hold position while the electronics sleep. The wing slept for 48% of the swell runs and the rudder for 38%. These are candidate drives with assumed inertia and unchanged installed mass. A drive that turns freely under load needs a separate trial.
+
+### What changed in swell?
+
+I added a 0.12 m significant wave height, 5 s peak period swell propagating about 30° south of east. On the rough course it crossed a 0.23 m, 2.8 s wind sea. All three pilots finished every ordinary pass.
+
+| Pilot with sectional loads | Drives without added swell | Drives with swell | Battery with swell | Eligible checks with swell | Full passes with swell |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Economy | 236 mW | 248 mW | 1.342 Wh | 117 | 1 |
+| Damped | 234 mW | 246 mW | 1.344 Wh | 123 | 1 |
+| Adaptive | 236 mW | 246 mW | 1.342 Wh | 122 | 0 |
+
+The adaptive pilot's largest combined 10 ms demand rose from 7.13 to 8.40 W. In the same swell, using one load point per foil and the original hull response gave 260 mW, a 7.10 W peak and 146 eligible checks. The sectional model brings that down to 122 checks even though mean drive power falls. Rotating the swell to follow the route, cross it or oppose it gave adaptive peaks of 8.35, 8.11 and 6.63 W on two draws per course. That small set cannot establish a worst direction.
+
+With swell the simple boat used 3.15 mWh per eligible check and the coupled boat used 11.00 mWh. Tilt was the first failed check on 1,252 of the coupled adaptive pilot's 1,289 misses. That makes wing loading during observations a more promising control target than a difference of less than 2 mW between pilots.
+
+### What can I trust?
+
+Only 20% of adaptive control instants in swell fell inside the [crescent tables](../reviews/science_hull/h1-polars.json)' operating limits, including 4% upwind and none downwind. The simulator blended or used the simple model elsewhere. The two meshes differed by up to 0.039 in lift coefficient within the nominal angle range. On eight matched passes per pilot, halving the hull step or doubling the strips changed average drive demand by less than 4 mW but shifted some sampling outcomes. Adding 48 mW per active controller raised average demand by 53–55 mW. The precision of the power ranking exceeds the evidence.
+
+In swell the wing monitor cut the delay from a jam to a retrieval request to 0.7–1.0 seconds in the isolated jam cases. All twelve low-energy cases with the standalone pilots reached the line's end with about 0.008 Wh above reserve. Even another identical passage would cost more than that.
+
+## Can heel control improve coverage?
+
+I want a reading along each part of the line. A boat that lingers in one place can collect many readings while missing most of the route. In this [paired trial](../reviews/science_hull/README.md#check-heel-control-and-survey-routing), I divide each 55 m pass into five 10 m sections and a final 5 m section. I count a section once per pass. Each two-second check must also pass the motion, position, immersion and control checks throughout the preceding second. This settling time is a trial assumption. The instrument still needs a reference, quality checks and traceable timing.
+
+I first held the adaptive pilot fixed and changed the [wing response](mission-simulation.md#can-the-pilot-make-time-for-a-measurement). The new calculations span −20° to 24° incidence on both edges, at 1.8 and 5 m/s with 0° and 30° spanwise flow angles. I also changed the approximation for separated flow and recovery after an edge change. Together those assumptions more than doubled settled coverage in swell, from 43 to 98 sections. The average drive load fell while the longer sailing time raised pack energy by 5%.
+
+Each row includes all 32 ordinary attempts in the same swell. Each pilot finished all 32. A complete pass has settled readings in all six sections. The last column charges the battery energy of every attempt, including gaps.
+
+| Pilot | Mean drives | Pack energy | Settled readings | Sections of 192 | Complete passes | mWh per section |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Adaptive with earlier wing response | 246 mW | 1.342 Wh | 71 | 43 | 0 | 31.22 |
+| Economy | 227 mW | 1.407 Wh | 311 | 94 | 8 | 14.97 |
+| Damped | 224 mW | 1.409 Wh | 312 | 97 | 8 | 14.52 |
+| Adaptive | 227 mW | 1.410 Wh | 313 | 98 | 8 | 14.39 |
+| Adaptive with heel control | 330 mW | 1.850 Wh | 613 | 130 | 15 | 14.23 |
+| Survey trim and routing | 332 mW | 1.875 Wh | 630 | 132 | 15 | 14.21 |
+| Selective survey | 348 mW | 1.794 Wh | 726 | 147 | 22 | 12.20 |
+| Selective with upwind intervals | 364 mW | 1.941 Wh | 767 | 172 | 22 | 11.28 |
+
+**The best steering choice depends on the course.** On the straight course heel control raised coverage from 16 to 48 sections. In crossing seas it raised coverage from 33 to 46. Downwind it dropped coverage from 48 to 34. On the upwind course even the survey pilot spent 0.900 Wh to reach five sections out of 48. No pilot covered an entire upwind pass.
+
+I kept adaptive trim downwind in the selective variant. That restored all 48 downwind sections. Without added swell the selective pilot covered 151 sections and completed 24 passes, against 97 and eight for adaptive. In swell it spent 0.082 Wh per complete pass against 0.176 for adaptive, including the cost of incomplete passes. The [power breakdown](energy.md#how-much-of-the-load-comes-from-steering) shows how much of the extra demand comes from taking longer.
+
+Heel exceeded 20° at 27% of selective control updates in swell, down from 47% with adaptive. On four fresh draws per course the selective pilot covered 72 of 96 sections and completed 12 of 16 passes. Adaptive covered 50 sections and completed four passes. The pack cost per covered section fell from 14.25 to 12.40 mWh on those new draws.
+
+On eight matched passes, halving the hull step from 10 to 5 ms raised selective drive demand from 345 to 352 mW and changed coverage from 35 sections to 34. Adaptive covered 23 sections at both steps. I would give little weight to small differences between pilots.
+
+The standalone selective pilot finished all four crossing trials without a near encounter and requested retrieval in all 16 sensor and drive fault trials. It also requested retrieval on all four low-energy starts. The worst ended 6.3 mWh below reserve.
+
+Only 37% of selective control updates in swell fell inside the original aerodynamic limits. Downwind the fraction was zero. The wider grid and the assumed recovery of lift let me explore sensitivity beyond those limits. I still need [measured loads through stall and reversal](validation-plan.md#how-would-i-check-a-steering-decision) before choosing a pilot for the boat.
+
+### Can the boat sample while sailing upwind?
+
+The boat can move diagonally fast enough to steer while making little progress along the line. On the [upwind pilot](mission-simulation.md#how-does-an-upwind-pass-work) I use that speed to coast briefly under reduced wing load. In development, stronger corrections sometimes left the boat unable to complete the next tack. I kept a short interval and allowed time to regain speed before turning.
+
+| Eight upwind passes in swell | Selective | With upwind intervals |
+| --- | ---: | ---: |
+| Time on course | 1,653 s | 1,909 s |
+| Pack energy | 0.900 Wh | 1.047 Wh |
+| Settled readings | 5 | 46 |
+| Sections covered out of 48 | 5 | 30 |
+| Pack energy per covered section | 180 mWh | 35 mWh |
+
+The improvement reaches the middle of the line. Only one pass sampled the first section and only one sampled the last. Neither pilot covered a full upwind line. Without added swell coverage rose from 7 to 28 sections. Across all four courses in swell the additional 25 sections cost 0.147 Wh and the number of fully covered passes stayed at 22. I would use the intervals when partial coverage matters. For a product requiring the whole line I would first test starting the first tack before the line and moving the finishing manoeuvre beyond it, subject to the available reach.
+
+On four fresh upwind draws the interval pilot covered 14 of 24 sections against zero for selective. All 14 were in the middle four sections. The brief quiet intervals came at the expense of more time under load. In the eight main upwind trials, heel exceeded 20° on 58% of control updates with intervals and 56% without them. Only 16% of upwind updates with intervals fell within the nominal aerodynamic range. I need measured wing loads and instrument response before relying on this result.
+
+I repeated two draws per course at a 5 ms hull step. The interval pilot covered 43 sections at both steps, but energy fell from 0.491 to 0.453 Wh. Almost all of that change came from the two upwind legs. I trust the direction of the coverage change more than the exact energy per section.
+
+### Can the pilot cover both ends of the line?
+
+In the [endpoint comparison](../reviews/science_hull/README.md#check-endpoint-trim-tack-recovery-and-return-headway) I kept the same 55 m line, time limits and one-second settling test. I allowed the pilot to ease the wing earlier on entry and prepare for the final section before crossing its boundary. It can also move the wing towards neutral during a stalled turn. These changes work together.
+
+| Eight upwind passes in swell | Upwind intervals | Endpoint pilot |
+| --- | ---: | ---: |
+| First section sampled | 1 | 8 |
+| Last section sampled | 1 | 6 |
+| Sections covered out of 48 | 30 | 41 |
+| Fully sampled passes | 0 | 3 |
+| Pack energy | 1.047 Wh | 1.206 Wh |
+| Energy per covered section | 35 mWh | 29 mWh |
+
+Only 14% of the endpoint pilot's upwind control updates were inside the nominal aerodynamic range. On four additional upwind draws it covered 16 of 24 sections and one whole line. One turn failed. Without added swell the pilot covered 43 of 48 upwind sections, but one passage timed out. On two draws per course in swell, halving the hull step changed coverage from 46 to 43 of 48 sections and complete passes from six to five. These are simulation opportunities. The instrument response remains unmeasured.
+
+### Can the boat protect the return?
+
+I applied the [SC-006 return rule](../models/science/requirements.sysml) to each pilot before each 55 m leg. The [trial supervisor](../reviews/science_hull/README.md#how-are-legs-released) reserves 8 Wh for the return in addition to the battery reserve. It budgets the full duration of the next leg at 80 W. This deliberately high screening value allows both drives to draw their nominal current limits together with other loads. I assume an available return route and a six-minute limit. The budget cannot establish that the boat can make headway.
+
+All eight pilot variants refused all four starts with only 0.035 Wh above reserve. None of these 32 refusals earned coverage or counted as a completed pass. The interval pilot finished the four crossing trials without a near encounter. It requested retrieval in all 16 trials with lost fixes, missing traffic scans, jammed steering equipment or combined faults. A retrieval request still needs a team able to respond.
+
+For the main swell runs I then [started a home leg](mission-simulation.md#how-much-energy-stays-available-for-the-way-home) with each boat's remaining charge. All 256 ordinary departures had enough energy for the outward and return allowances. All 256 second decisions released the home leg. Each pilot retained its own steering logic on the way back. Only the outward leg counts towards coverage. The energy totals include unsuccessful attempts up to timeout or retrieval request. They omit turnaround and retrieval costs.
+
+| Pilot in swell | Returns out of 32 | Fully sampled and returned | Both legs, total Wh |
+| --- | ---: | ---: | ---: |
+| Adaptive with earlier wing response | 25 | 0 | 3.231 |
+| Economy | 25 | 1 | 3.191 |
+| Damped | 25 | 1 | 3.187 |
+| Adaptive | 25 | 1 | 3.187 |
+| Heel control | 27 | 15 | 3.126 |
+| Survey | 26 | 14 | 2.917 |
+| Selective survey | 26 | 16 | 2.810 |
+| With upwind intervals | 25 | 15 | 3.303 |
+
+**The boat can have energy to spare and still fail to get home.** After sailing outward downwind, the interval pilot made only one of eight upwind returns. Six turns failed and one leg reached the six-minute limit. The other three courses accounted for 24 successful returns. Every interval trial ended with more than 280 Wh above reserve.
+
+### What changes when the pilot checks headway?
+
+I compared selective survey and the interval pilot with the endpoint pilot on the same courses. The [return forecast](mission-simulation.md#how-much-energy-stays-available-for-the-way-home) checks progress over the ground, including time spent turning. In a separate challenge I increased the following current on the outward run to 1 m/s. All four forecasts failed on the opposing return. The supervisor refused all eight starts despite ample charge. It also refused the four low-charge starts for the endpoint pilot. These challenge cases earn no coverage.
+
+| Main swell trials | Selective | Upwind intervals | Endpoint pilot |
+| --- | ---: | ---: | ---: |
+| Outward sections covered out of 192 | 147 | 172 | 183 |
+| Outward energy | 1.794 Wh | 1.941 Wh | 2.100 Wh |
+| Successful returns out of 32 | 26 | 25 | 32 |
+| Fully sampled and returned | 16 | 15 | 25 |
+| Total energy for both legs | 2.810 Wh | 3.303 Wh | 3.011 Wh |
+| Energy per fully sampled line with return | 0.176 Wh | 0.220 Wh | 0.120 Wh |
+
+The endpoint pilot made all eight upwind returns in 94–103 seconds. Only two of those runs used the wing correction. The pilot also changed its course planning and stopped trying to settle for readings on the return leg. The energy saving came on the way home. The headway check alone cannot explain the improvement because it released every ordinary leg.
+
+On the 16 additional draws the endpoint pilot finished 15 outward passes and returned from all 15. Thirteen had full coverage. The interval pilot sampled the whole line and returned ten times. Some of these home draws were used during development. I would use the endpoint pilot for further simulation. I still need independent return trials, continuous turnaround, current forecast errors and actual instrument quality before using this result for a deployment decision.
+
+### Which assumptions matter most before building H1?
+
+I ran [twelve new draws per case](../reviews/science_hull/README.md#repeat-the-prebuild-checks) in swell. I kept the endpoint controller fixed and varied one assumption at a time. The first comparison uses upwind sampling runs. The wing changes scale aerodynamic force and shaft moment together. The 20% perturbation tests sensitivity. I have no measured error distribution for this wing.
+
+| Upwind sampling | Finished out of 12 | Fully covered | Sections out of 72 | Total Wh | Wh per finish |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Nominal | 11 | 5 | 57 | 1.794 | 0.163 |
+| Neutral command disabled | 7 | 4 | 42 | 1.318 | 0.188 |
+| Wing loads reduced 20% | 12 | 10 | 70 | 1.371 | 0.114 |
+| Wing loads increased 20% | 7 | 1 | 45 | 2.502 | 0.357 |
+
+The neutral command helped all five draws that otherwise failed a turn. A different draw timed out with assistance. The lower energy total without assistance reflects early stops. With higher loads the pilot assisted 83 turns and five runs timed out. Only 12% of nominal upwind updates were within the aerodynamic range. I would measure the wing before committing to its size or choosing gains from these runs.
+
+The second comparison uses the **upwind return after a downwind survey**. I carried charge from the same outward run into each paired return. Only home energy appears below. Each disturbance began after authorization. The return forecast assumed 0.16 m/s of following current and predicted at least 0.497 m/s over the ground.
+
+| Change on the way home | Returns out of 12 | Slower than predicted | Total home Wh |
+| --- | ---: | ---: | ---: |
+| None | 12 | 0 | 0.569 |
+| Neutral command disabled | 12 | 0 | 0.568 |
+| Current 0.15 m/s less favourable | 12 | 12 | 0.841 |
+| Current 0.30 m/s less favourable | 12 | 12 | 1.353 |
+| Current 0.30 m/s less favourable and wing loads down 20% | 12 | 12 | 1.375 |
+
+Every boat returned within six minutes. Even the smaller current error defeated the 10% speed allowance on every draw. I would keep the neutral command for sampling and test current uncertainty explicitly in the return forecast. There is no physical evidence yet that the allowance protects an actual sortie.
+
+## What changes when the instrument moves to port?
+
+The [F1 comparison](../cad/hull/F1/comparison.json) estimates about 0.71° of list if 200 g of the existing lab mass moves sideways from the centreline to the optical window. That calculation uses the parent’s small-angle stability and holds the vertical centre fixed. The wet pocket, actual layup and dry equipment distribution still need measuring. The 27 hulls above share the gross packaging check. Only the parent has an F1 fit assembly.
+
+## Will the optics stay underwater?
+
+On the high side, **the top of the F1 window breaks the surface between 35° and 40° of heel** in still water. Even at 30° it has only 23 mm of water over it. A local fall of 25 mm would expose it. At 40° its centre is still 3 mm underwater. Checking only the centre would miss the problem.
+
+![Minimum cover in millimetres for the F1 window and two deeper positions over 60 degrees of heel in both directions.](figures/hab-immersion.png)
+
+For this [position comparison](../cad/hull/F1/README.md#does-it-stay-underwater) I held the intact sail boat at each angle and let it settle vertically and pitch. Negative cover means some part of the face or path is in air. The dashed line asks what happens if the optics also need 50 mm of water straight out from the window. That length is a sensitivity test. The real instrument determines the sampled volume.
+
+At 45° the same window has 67 mm of cover with port down and emerges by 17 mm with port up. Throwing away readings only on one tack could leave systematic gaps across the river. Moving the window 121 mm lower gives 74 mm on the high side, but puts it alongside the sealed ballast compartment. A [trial probe behind the keel](results.md#can-i-fit-the-bloom-sensors) retains 129 mm on either tack. Even that probe changes from 245 mm of cover upright. I need to agree which layer of water to measure before I choose a position.
+
+The [calculation](../cad/hull/F1/immersion.json) holds hull shape and loading constant. The short sailing runs above report peak tilt. They cannot tell me how long the head is wet, how much air reaches the optics or which windows are usable. I would [measure all three](validation-plan.md#can-two-labs-share-the-same-boat) with the actual fairing.
+
+## Can the controller recognize a leak?
+
+[Run these experiments in the H1 simulator](https://davidingraham.github.io/sv-blue-dog/sail.html). Under **Coverage → Probes**, compare **Leak** with **StuckDry** to see how a silent detector changes the outcome.
+
+I ran [nine matched H1 probes](../reviews/science_hull/twin.py) lasting 24 seconds in still fresh water. The powered boat started at 0.30 m/s. The [trial settings](../models/science/mission.sysml) assume a 350 mm² opening at four seconds, a 2 mm wet threshold and 300 ms confirmation. The detector receives the local level at the sump. The controller receives a contact signal or observes a missing report.
+
+| Powered case | Virtual observation |
+| --- | --- |
+| Dry | All 12 sampling opportunities remained eligible. |
+| Leak | Confirmation and retrieval request at 6.1 s. The three earlier opportunities remained eligible and the next nine were missed. |
+| Detector disconnected | Retrieval at 4 s for detector loss, before the coincident sample. Water was never confirmed. |
+| Reporting link lost | Local request and gap retained. No delivery. |
+| Restart while wet | The interruption from 10 to 11 s preserved the gap and retrieval state. |
+| Stuck dry | All 12 opportunities remained eligible with about 5.3 kg of water aboard at the end. |
+| Stuck wet | A false request at 4.3 s with a dry bay. |
+
+The two unpowered probes started with water already in the main bay. Opening a 150 mm² path to steering transferred about 2.37 L during the trial. Both runs ended with the centre of the deck above water. The separate fully flooded calculation on the coarse mesh gives about 4.5 kg of additional displacement with steering sealed and a 3.4 kg deficit if both spaces flood. A short trajectory can end before the floatation margin disappears.
+
+The [dynamic model](../packages/sailing/src/river/ingress.rs) represents two vented rectangular spaces with volumes derived from the hull loft. A pressure difference drives flow in either direction. The water surface stays horizontal as the boat tilts, changing the carried mass, gravity moment and diagonal inertia. Internal waves, intake momentum, trapped air and detailed obstructions remain unresolved. The alarm thresholds, link response and retained memory are hypotheses. Eligibility refers to a simulated sampling instant. No instrument record, physical rescue or verified stability follows from these runs.
 
 ## Will it come back upright?
 
@@ -63,13 +307,28 @@ Without wing buoyancy the restoring arm stayed positive at sampled angles betwee
 
 A sealed elliptical wing of the trial area and span can displace about 12.6 L. With that shape locked fore and aft, I found no stable pitch solution at the sampled heel angles from 124° through inversion. This can drive a large pitch motion even while the roll moment points towards upright. The [numerical review](../reviews/science_hull/C1.md) covers mesh sensitivity, loaded centres and the finite search. I need measured wing displacement at several shaft angles and [supported inversion trials](validation-plan.md#what-happens-if-the-main-bay-floods) before relying on self-righting.
 
+## What changes with a separate keel?
+
+I compared [two SolidCraft assemblies](../cad/hull/K1/README.md#does-independent-sealing-help) with the same downward-looking laboratory. K0 keeps the ballast inside a permanent keel. K1 closes the hull at the shoulder and the blade and shoe separately. Both carry the same dense mass. The K1 insert sits about 16 mm higher and the complete mass centre rises 3.3 mm.
+
+| Freshwater calculation | K0 integral | K1 modular |
+| --- | ---: | ---: |
+| Intact restoring moment at 90° | 31.84 N·m | 31.82 N·m |
+| Bow clearance with the main bay flooded | 31 mm | 45 mm |
+| Surplus displacement with the main bay flooded | 4.42 L | 6.06 L |
+| Restoring moment at 90° with the main bay flooded | 11.45 N·m | 9.22 N·m |
+
+The higher boundary keeps more water out when the main bay floods. The flooded boat also has a weaker restoring moment on its side. If I remove the blade’s buoyancy as well, the model falls 0.90 L short even with the shoe sealed. Losing only the shoe’s buoyancy alongside the main bay leaves 3.88 L spare. I retain the installed mass in each case and ignore displacement by solid contents of failed compartments.
+
+I used the exported displacement surfaces, balanced heave and pitch every 15° of heel and gave no buoyancy credit to the wing or instrument. The intermediate samples have positive restoring arms. This calculation does not inherit the full equilibrium search of the original hull. I need the [joint and flotation tests](validation-plan.md#can-i-transfer-the-ballast) before relying on recovery.
+
 ## Waves, apparent wind and the assistance envelope
 
 The [wave-coupled monitoring configuration](../models/configurations/wave-monitoring.sysml) asks where motor-sailing changes useful river-monitoring performance relative to the same dock-supported electric boat. Apparent wind is the airflow seen by the moving sail; the model recalculates it as propulsion changes speed. It samples heave (vertical motion), pitch (bow-up/down rotation) and roll (side-to-side rotation) over a representative regular-wave cycle. Motion changes the velocity and orientation at the sail, hull clearance and propeller immersion. Mean sail and effective motor thrust balance hull resistance, rig penalty, lateral-force drag and added wave resistance. The [method](mission-simulation.md#dock-supported-sorties) explains the force, motion and docking boundaries.
 
 The paired map separates upriver travel, downriver return and station holding. It varies local wave height and period, wind speed/direction and current. A second comparison changes response periods, damping, sail-force scale and rig drag, while a motion-off control isolates the effect of the assumed response. These are sensitivity cases, not calibrated uncertainty distributions or seasonal river statistics. The same cycle engine evaluates 14 days of return, capture and shore charging; no battery or position reset is introduced.
 
-The common craft remains the conceptual 1.2 m monitoring configuration. Linear response is an explicit hypothesis family, not a transfer of the separate 1.4 m boat's hydrodynamic coefficients. The significant wave height, Hs, is represented by a regular wave of the same height; no spectrum or extreme-crest claim follows. Wave steepness, motion angle, contact and force-balance guards bound interpretation. Separate provisional tilt and vertical-acceleration limits at the hull reference point bound observation opportunity. The sail can be furled when its heel allowance would invalidate an otherwise eligible observation. Actual instrument mounting, intake behavior and chemical quality remain unmodeled.
+This experiment uses a 1.2 m monitoring concept with assumed linear motion responses. The H1 hull above is 1.32 m long and needs its own tests. The significant wave height, Hs, is represented by a regular wave of the same height; no spectrum or extreme-crest claim follows. Wave steepness, motion angle, contact and force-balance guards bound interpretation. Separate provisional tilt and vertical-acceleration limits at the hull reference point bound observation opportunity. The calculation can remove sail force when heel would spoil a reading. I still have to measure what happens when the rigid wing turns into the wind. Actual instrument mounting, intake behavior and chemical quality remain unmodeled.
 
 The operating map supports wind assistance under favorable conditions, but does not establish a special advantage caused by large waves. In 0.8 m regular waves with a 5 s period, propagating upriver against 0.8 m/s current, the following paired cases illustrate the distinction. Wind direction in this table is upriver, from the west. Power is motor bus power only; the common payload and control loads still apply.
 
@@ -109,7 +368,7 @@ Halving the dock-cycle step from 30 to 15 s in eight 8 m/s wind cases preserves 
 
 The [retained review](../reviews/wave_monitoring/README.md) links the 840-run operating map, 96 phase refinements, 864 sensitivity runs, 16 dock campaigns and eight timestep repeats. All 1,824 native consistency assessments replay successfully against their saved model and inputs; physical acceptance remains false. The 48 focused physics, docking and monitoring tests pass. These are virtual and software checks, separate from the planned physical tests.
 
-For the Gorge research track, I would retain dock-supported electric as the reference and let a rig earn credit through accepted measurements delivered, reduced shore energy or fewer missed surveys. Both directions, weak-wind periods and capture/charging cycles belong in the comparison. The next physical test should measure simultaneous thrust and power with synchronized mast wind and motion, then test instrument/intake quality and repeated docking. The [validation plan](validation-plan.md#validating-the-sampling-purpose) and [planned native verification](../models/vehicle/verification/wave-monitoring.sysml) keep those objectives separate from numerical consistency.
+For a survey near shore I would use a dock-supported electric boat as the reference and let a rig earn credit through accepted measurements delivered, reduced shore energy or fewer missed surveys. Both directions, weak-wind periods and capture/charging cycles belong in the comparison. The next physical test should measure simultaneous thrust and power with synchronized mast wind and motion, then test instrument/intake quality and repeated docking. The [validation plan](validation-plan.md#validating-the-sampling-purpose) and [planned native verification](../models/vehicle/verification/wave-monitoring.sysml) keep those objectives separate from numerical consistency.
 
 ## Dock-supported electric and motor-sailing
 
@@ -168,3 +427,43 @@ Sail-actuator duty is not charged separately from the common base load, and the 
 The [retained campaign](../evidence/runs/2026-12-11-persistent-monitoring/provenance.json) contains 48 runs, their exact model/source snapshots, environment histories and [native analysis records](../evidence/runs/2026-12-11-persistent-monitoring/records.sysml). The [review and reproduction notes](../reviews/persistent_monitoring/README.md) distinguish virtual coverage, model checks and missing physical evidence. The run uses one synthetic seed and a seven-day weather-history offset; it supplies no occurrence probability for the stress or fault cases.
 
 The [30-second-step repeat](../evidence/runs/2026-12-11-persistent-monitoring-refinement/provenance.json) covers the eight 14-day baseline cases. Station opportunity and all circuit counts are unchanged. However, hybrid transect motor demand changes from 1,085.72 to 798.34 Wh, a 26.5% reduction, while transect opportunity increases from 38.98 to 43.42 hours. **The hybrid operating metrics are not numerically converged.** They must not size a battery or support a precise energy ranking. Controller switching and maneuver dynamics need further work; the stress and fault cases have not received this step-refinement check.
+
+## Can the mast receiver keep up?
+
+The mast node listens for Automatic Identification System (AIS) position reports on two channels at once. I need both reports even when the frequencies drift or one ship is much closer. In a [paired replay](../packages/n1/README.md) the lean receiver decoded both reports in 505 of 512 equal-power trials at 18 dB. With a common +2 kHz shift on top of independent errors up to 500 Hz it recovered 506 pairs. The full detector recovered 504 and 363 respectively.
+
+To compare sensitivity I looked for the lowest signal energy per bit relative to noise density at which both reports arrived in at least 90% of the trials. On a 0.25 dB grid, reducing interference between neighboring bits and locking the carrier earlier moved that point from 16.5 to 15.25 dB. On fresh inputs at 15.25 dB, 472 of 512 pairs arrived compared with 345 previously. At 24 dB the revised receiver lost a few reports. I still need calibrated radio measurements to translate these results into minimum input power.
+
+With a 60 dB difference between transmitters, the lean firmware recovered 181 weak reports on one channel and 188 on the other, each out of 512. The previous version recovered 95 and 104. A separate simulation with [automatic gain control](../reviews/ais_rf/near_far.py) recovered 286 and 317 compared with 179 and 205 on the same inputs at fixed gain. That result depends on how quickly and smoothly the radio can change gain.
+
+Clipping sometimes made the stronger ship appear on both channels with a valid checksum. I now discard partial weak reports during sustained overload and reject contradictory payloads from different sampling phases. Both checks caught the failures seen in replay. A single incorrect report can still pass a checksum.
+
+The processor has 4.096 milliseconds to consume a buffer. At 64 MHz that allows 262,144 clock cycles. Across 466 emulated buffers the lean receiver peaked at 129,817 instructions on aligned input and 142,261 with unaligned input included. The tests include simultaneous long reports. Instructions can take multiple cycles. I would try the lean build on the board first and [measure timing, overload recovery and power](../reviews/ais_rf/bench.md) before relying on continuous reception.
+
+---
+
+## Would a nearby ship hide a distant one?
+
+I [simulated passing traffic](../packages/n1/README.md#how-often-does-a-weak-vessel-lose-a-report) with the two receivers seeing identical transmissions. I gave the two-radio reference the same quiet sensitivity and perfect rejection of the other channel. This isolates the effect of sharing a radio. I still need to measure both receivers.
+
+In 10,000 simulated river days, 14,012 position reports fell in a ten-second interval with another transmission at least 60 dB stronger. Only 15 shared the same radio time slot on opposite channels. Across all power differences, the single radio lost 57 extra reports without delaying first detection in 149,747 passages. Adding one anchored transmitter 50 m away raised the severe overlap count to 246 in just 1,000 days.
+
+The larger uncertainty is how faint a signal each receiver can hear. If the single radio needed 3 dB more signal, the fraction of passages taking over a minute to detect rose from 3.3% to 8.8%. I would measure that difference and record traffic at the proposed line before choosing between receivers. These synthetic arrivals and radio conditions cannot establish local encounter rates or cover boats without AIS.
+
+## Can the wind head distinguish an echo during transmission?
+
+At the proposed 29 mm reflector gap, the sound returns about 180 µs into a 200 µs burst. I [replayed synthetic waveforms through the wind firmware](../packages/w1f/README.md#synthetic-replay-on-17-december-2026) to see whether subtracting a recording with the reflector removed would expose the echo. Moving the reflector out 4 mm shifted all 64 simulated arrivals by about 22 µs across four fixtures and both receiver assignments.
+
+All 480 nominal estimates met the speed and direction limits. A new reflection at 5% of the main signal caused the single-echo estimator to reject every reading. Fitting a second arrival recovered 360 accurate readings from the same recordings. With extra noise and timing variation, the fit recovered 287 accurate readings but accepted five outside the limits. A check for unexplained energy rejected every frame in a more distant reflection test, preventing ten wrong readings at the cost of fifty good ones.
+
+The transmit timer now starts the sampling timer directly. The actual timing variation matters. Adding 50 ns of random delay to both channels on each shot led to 21 inaccurate readings passing the checks. In a separate [one-second energy estimate](../packages/w1f/README.md#one-second-input-energy), a head drawing 250 µA between observations would average about 2.52 mW at 5 V. I need measured current during sleep, wake and acquisition to judge the 5 mW target.
+
+I would measure timing repeatability and repeat the reflector test with the channels exchanged before building a batch. The simulated echoes have yet to be fitted to real transducers. These trials cannot establish how often spray, vibration or changing temperature will interrupt observations.
+
+## How much air can one propeller move through the wind stand?
+
+I compared [one guarded propeller with four in parallel](../cad/wind/FlowStand/Airflow.md) behind the same 200 mm square test lane. At 10,000 loaded revolutions per minute on each shaft, the central estimates were 2.7 and 6.5 m/s. At the same total mechanical power of 40 W, the estimates were 4.0 and 6.0 m/s. The motor speed at the controller's limit is unknown.
+
+The simulated empty lane showed little difference in uniformity between the outlets. Inlet pressure differences and a leaking seam mattered more. I would keep one fan and add the [adjustable cardboard bypass](../cad/wind/FlowStand/Airflow.md#low-speed-bypass). At 6,000 revolutions per minute the estimated speed falls to 0.24 m/s with the plate and both windows open. A residual crossflow of just 5 mm/s pushes the estimated minimum for a 1° flow angle to about 0.31 m/s with uneven extraction. The steady model omits turbulence, separated flow and the sensor wake. Checking uniformity below 1 m/s needs an independent low-speed reference. The detachable lane also supports still-air drift tests. The [short box](../cad/wind/FlowStand/README.md#first-session) is enough for the first response checks. The flow estimates here assume the longer inlet.
+
+Continue with [From the bench to the river](validation-plan.md).

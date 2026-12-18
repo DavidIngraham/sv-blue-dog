@@ -8,6 +8,8 @@
 
 See the [M1 wing installation](../mast/README.md) for the straight-wire fit, cradle, spar, rib openings and rotating cable exits.
 
+The [JLC geometry report](JLC-layout.json) supplements [project rules](Node_AIS.kicad_dru). U1 is at the 0.40 mm Economy pitch and 0.15 mm different-net pad gap limits. Check the top mask webs and nine exposed-pad paste windows on U1 before assembly. Read 3V, IO and CK under their respective probe pads. The lower probe is GND. Local Node footprints preserve the electrical pad geometry and use the updated front legend.
+
 ## Mechanical and electrical interfaces
 
 The PCB is 40 mm along the span, 24 mm wide and 1.6 mm thick. It uses 74% less laminate area than the 150 × 24 mm [F3](../foil/README.md). The radiator still needs its full span. Recheck the wing cradle for 1.6 mm material, strain relief and the mating housing. No mounting holes are provided.
@@ -23,7 +25,7 @@ J2 is a root-facing [JST GH SM04B-GHS-TB](https://s3.amazonaws.com/snapeda/datas
 | 3 | Node TX, PA9 / USART1 | Host RX, 3.3 V logic |
 | 4 | Node RX, PA8 / USART1 | Host TX, 3.3 V logic |
 
-Use a short harness, keep UART pins undriven when unpowered and verify baud rate and framing with the firmware. J2 has no reverse-polarity protection or differential line driver. Test points TP1 through TP6 are 3.3 V reference, SWDIO (PA2), SWCLK (PA3), reset, boot (PA10) and ground. R1 holds boot low. Drive it high at reset only for the ROM loader. Use an external SWD probe with J2 supplying power.
+Use a short harness, keep UART pins undriven when unpowered and verify baud rate and framing with the firmware. J2 has no reverse-polarity protection or differential line driver. Test points TP1 through TP6 are 3.3 V reference, SWDIO (PA2), SWCLK (PA3), reset, boot (PA10) and ground. R1 holds boot low. Drive it high at reset only for the ROM loader. Use the [SWD1 jig and shared probe](../../SWD.md) with J2 supplying power before installing the antenna. Six rear contacts duplicate the front probes and have no paste.
 
 ## RF assumptions and bench tuning
 

@@ -142,7 +142,7 @@ pub struct Wave {
     pub omega: f64,
     pub phase: f64,
 }
-#[derive(Default, Debug)]
+#[derive(Default, Debug, Serialize)]
 pub struct Sample {
     pub height: f64,
     pub slope: V,

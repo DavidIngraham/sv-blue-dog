@@ -42,7 +42,11 @@ package BlueDogChassis {
         attribute endX : Real = -0.575;
         attribute sternX : Real = -0.380;
         attribute bowX : Real = 0.275;
-        attribute capTop : Real = BlueDogScience::vessel.hull.labBottom - BlueDogScience::vessel.hull.clearance;
+        attribute dryLabFloor : Real = -0.070;
+        attribute capTop : Real = -0.171;
+        doc /* Only the dry tray clears vertically. Below its floor the
+         * inboard space is shared by the F1 receiver, wiring and lower
+         * clearance. The ballast lid stays fixed even when the head moves. */
         attribute capGauge : Real = 0.003;
         attribute capLap : Real = 0.015;
         attribute jointGap : Real = 0.0006;
@@ -105,7 +109,10 @@ package BlueDogChassis {
         part afterpeak;
         part steering;
         part mainBay;
-        part labTrunk;
+        part labTrunk {
+            doc /* F1 dry routing and service space behind an independently
+             * sealed wet pocket. Do not open the lower keel to fit a lab. */
+        }
         part ballastCell;
         doc /* Keep the peaks as separate passive buoyancy volumes. Isolate
          * steering, the central dry service space, lab and captive ballast.

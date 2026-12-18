@@ -1,8 +1,10 @@
 # Which ecological measurements should Blue Dog deliver?
 
-**OOSEM:** Mission needs · Scientific system architecture · Analysis and validation · [Current assessment](current-assessment.md)
+[Series guide](index.md) · Previous · [How Blue Dog found a job on the Columbia](restarting-sv-blue-dog.md)
 
-I want to make affordable measurements that help explain the Columbia River ecosystem. The active mission is **persistent river monitoring for weeks**: remain within an observation area or repeat transects through changing conditions. Harmful algal blooms and reservoir methane pose a common engineering question: **what useful observations can the platform deliver throughout that deployment?** Paired water sampling and repeated dissolved-gas mapping remain candidate tasks. Sailing, powered movement and fixed stations must earn their place through coverage, reference measurements and full campaign cost.
+In [the story of Blue Dog](restarting-sv-blue-dog.md#an-evening-in-hood-river), I wondered how to distinguish a change across the river from a change over the course of a day. A fixed instrument can tell me what happened in one place while the boat was away. What could I learn by adding measurements along a transect, a line the boat follows through the same stretch of water?
+
+I’d like to make those visits affordable over a campaign lasting weeks. My first question concerns harmful algal blooms. A second possibility is mapping dissolved methane in reservoirs. For each I need to work out what the boat can measure, which samples need a laboratory and whether the extra observations justify the cost of putting a boat on the water.
 
 The [SysML study configuration](../models/configurations/hab-study.sysml) bounds this conclusion. It combines seven peer-reviewed sources with a small inventory of existing datasets, reviewed on 10 December 2026. It is a targeted research synthesis, not an exhaustive inventory of the Columbia basin. The [source register](../models/evidence/hab-literature.sysml) records what was inspected, geographic applicability and transfer limits. Regional evidence and studies from other water bodies motivate hypotheses to test locally.
 
@@ -114,18 +116,14 @@ My working comparison is whether wind assistance increases useful coverage enoug
 
 The wave-coupled transect campaigns give both concepts the same 56 provisionally observed surveys in 14 days. In the favorable aligned-wind case the rig saves about 2.96 kWh of shore energy; the weaker and oblique-wind savings are much smaller. No wider observation-eligibility region is demonstrated. Before adding a rig, I would need measured evidence that its energy or schedule benefit exceeds its installation, docking and maintenance burden. Short, steep waves remain outside the available prediction, so large-wave capability cannot justify that choice yet.
 
-For SC-01, I would score accepted spatial coverage and longest gaps over a common period, and disclose mobile propulsion energy, shore energy, dock downtime and human interventions. Dock cycles and motor assistance are candidate means to deliver that product. The sailing passage is archived.
-
 ## How this should shape the campaign
 
-I would begin with a **reference-supported pilot**, built around a shared data product and initially open to different propulsion methods. A HAB task would deliver traceable water samples and paired contact records; a methane task would deliver validated concentration maps or separately qualified flux observations. Each product needs its own reference method and quality criteria. Repeat visits, useful depth and position control, and pairing with fixed stations would address the identified gaps more directly than passage speed alone.
-
-The proposed persistent-observation task would report station-area coverage, the longest observation gap, completed scheduled transects, reserve protection, loss of station, servicing effort and cost per accepted product over weeks. Concentration and flux would be evaluated separately. I would compare the same environmental periods across concepts, including interruptions, before choosing scoring thresholds. The former sailing passage is [archived](archive.md).
+My first choice is to ask **how well a fixed station represents the water around it**. I would agree on a line, sampling depths and matching times with the station operator. Start and finish each pass beside the fixed instrument. At selected points, collect a labeled water sample that a partner can check independently. A fluorescence signal can guide that sampling. A toxin claim needs the corresponding assay.
 
 ```sysml-report BlueDogHABDocuments::Recommendations
 ```
 
-For affordability, I would compare full campaign cost per quality-accepted matched observation and the coverage achieved, within equivalent products and spatial/temporal support. Counting sensor readings alone rewards oversampling. The accounting includes instruments, deployment, recovery, calibration, maintenance, staff time and analysis, with unsuccessful observations retained. The comparator, quality tolerances, cost target and any scoring weights remain to be agreed.
+For affordability, I would compare full campaign cost per quality-accepted matched observation and the coverage achieved, within equivalent products and spatial/temporal support. Counting sensor readings alone rewards oversampling. The accounting includes instruments, deployment, recovery, calibration, maintenance, staff time and analysis, with unsuccessful observations retained. I still need a research partner to define a useful comparison, acceptable error and a realistic cost target.
 
 Bed-material work should begin with a field and laboratory partnership. A surface craft can contribute water and suspended-material samples, but attaching a bottom-contact device is a separate design decision with habitat, handling and safety consequences.
 
@@ -135,7 +133,7 @@ For [SC-01](architecture.md), sailing and motor assistance are alternatives. The
 
 The first investigation is to select one question and data user, reconcile the local dataset inventory, and agree the product with a reference-measurement partner. Then compare prototype collection with independent references. For HAB samples, measure contamination, preservation and carryover. For methane, separately test gas concentration response and flux-method validity, including chamber leakage, disturbance and bubble partitioning. Both need timing/depth accuracy, motion effects, missing records and full operating costs. Samples used to fit a proxy relationship must be separated from observations used to test it.
 
-An installed trial must identify the vessel and payload configuration, including mass, drag, power, storage, retention and recovery effects. The existing IC-01 and NR-01 budgets do not include a selected scientific payload. Native model checks establish that each gap has evidence, a data product, a proposed response and an assigned scientific responsibility. They do not establish chemical accuracy or accept an installation. The [water-trial plan](validation-plan.md) explains how those distinct evidence needs enter development.
+An installed trial must identify the vessel and payload configuration, including mass, drag, power, storage, retention and recovery effects. The [SC-01 budget](results.md) reserves 1 kg and 3.33 Wh a day for the lab. I have yet to show that an instrument can meet both limits while returning a useful measurement. The [water-trial plan](validation-plan.md) explains how those distinct evidence needs enter development.
 
 <details>
 <summary>Source and access register</summary>
@@ -147,3 +145,7 @@ An installed trial must identify the vessel and payload configuration, including
 ```
 
 </details>
+
+---
+
+Continue with [Choosing a reach](site-and-environment-evidence.md).

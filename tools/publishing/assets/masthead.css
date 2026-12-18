@@ -1,0 +1,44 @@
+main h1 {
+  text-wrap: balance;
+}
+
+.masthead {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: .5rem clamp(.85rem, 3vw, 2rem);
+  border-color: #b5cdda;
+  padding: .25rem 0 1.15rem;
+}
+
+.masthead a {
+  text-underline-offset: .24em;
+  text-decoration-thickness: 1px;
+}
+
+.masthead .brand {
+  display: inline-flex;
+  align-items: center;
+  gap: .75rem;
+  margin-right: auto;
+  font: bold 1.6rem/1.1 Georgia, serif;
+  text-decoration: none;
+  color: #163b5a;
+}
+
+.masthead .brand img {
+  width: 5.75rem;
+  flex: none;
+}
+
+.masthead a:hover {
+  color: #0a699c;
+  text-decoration: underline;
+}
+
+@media (max-width: 32rem) {
+  .masthead .brand { flex-basis: 100%; }
+  .masthead .brand img { width: 4.25rem; }
+  .masthead { gap: .8rem 1.4rem; }
+  body:has(.masthead) { margin-top: .75rem; }
+}

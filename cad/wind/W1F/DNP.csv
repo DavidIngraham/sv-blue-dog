@@ -1,0 +1,6 @@
+Ref,Value,X mm right,Y mm down,KiCad deg,Footprint
+C93,100n,36.35,11.95,180.0,C_0402_1005Metric_NoPaste
+C94,4u7,36.35,16.1,-90.0,C_0603_1608Metric_NoPaste
+R90,4k7,20.15,11.4,90.0,R_0402_1005Metric_NoPaste
+R91,4k7,22.15,5.25,0.0,R_0402_1005Metric_NoPaste
+U9,QMC5883P,33.7,14.6,0.0,QMC5883P_LGA16

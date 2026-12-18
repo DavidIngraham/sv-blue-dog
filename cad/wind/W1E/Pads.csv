@@ -1,0 +1,172 @@
+Contact,Net,X mm,Y mm,Purpose
+J1.1,VIN,25.0,34.0,"To dry harness, logic at 3.3 V"
+J1.2,GND,27.0,34.0,"To dry harness, logic at 3.3 V"
+J1.3,UART_TX,29.0,34.0,"To dry harness, logic at 3.3 V"
+J1.4,UART_RX,31.0,34.0,"To dry harness, logic at 3.3 V"
+R1.1,VIN,28.325,22.7,Whole head
+R1.2,V5,26.675,22.7,Whole head
+R2.1,V5,11.1,17.625,Buffer VM
+R2.2,VM,11.1,19.275,Buffer VM
+R3.1,V33,12.0,27.425,AFE incl. switch
+R3.2,AIN,12.0,25.775,AFE incl. switch
+R4.1,TXD,29.09,17.3,
+R4.2,UART_TX,30.11,17.3,
+R5.1,UART_RX,17.81,31.2,
+R5.2,RXD,16.79,31.2,
+R6.1,BOOT,33.9,8.71,
+R6.2,GND,33.9,7.69,
+R7.1,V33,37.4,25.96,
+R7.2,VDDA,37.4,24.94,
+R8.1,SEL,11.9,24.11,
+R8.2,GND,11.9,23.09,
+R9.1,AFE_EN,26.46,27.0,
+R9.2,GND,25.44,27.0,
+R10.1,V5,19.9,12.025,
+R10.2,VB,19.9,10.375,
+R11.1,VB,18.275,20.4,
+R11.2,GND,19.925,20.4,
+R14.1,CA,10.025,30.55,0.1% matched ratios
+R14.2,MINUS,11.675,30.55,0.1% matched ratios
+R15.1,CB,21.5,34.875,0.1% matched ratios
+R15.2,PLUS,21.5,33.225,0.1% matched ratios
+R16.1,MINUS,12.025,28.95,0.1% matched ratios
+R16.2,G1,10.375,28.95,0.1% matched ratios
+R17.1,PLUS,20.675,30.8,0.1% matched ratios
+R17.2,REF,19.025,30.8,0.1% matched ratios
+R24.1,PWMA,28.575,4.85,
+R24.2,DRIVE_A,30.225,4.85,
+R25.1,PWMB,14.65,21.675,
+R25.2,DRIVE_B,14.65,20.025,
+J2.1,A_P,21.3,3.0,"Isolated flying leads, P is square"
+J2.2,A_M,18.7,3.0,"Isolated flying leads, P is square"
+TP21.1,A_A,16.1,6.2,A protected A
+TP22.1,A_B,19.55,14.6,A protected B
+TP30.1,GND,14.6,23.95,A return
+J3.1,C_P,37.0,21.3,"Isolated flying leads, P is square"
+J3.2,C_M,37.0,18.7,"Isolated flying leads, P is square"
+TP23.1,C_A,10.7,4.05,C protected A
+TP24.1,C_B,19.65,38.55,C protected B
+TP31.1,GND,23.8,2.65,C return
+J4.1,B_P,18.7,37.0,"Isolated flying leads, P is square"
+J4.2,B_M,21.3,37.0,"Isolated flying leads, P is square"
+TP25.1,B_A,13.15,17.5,B protected A
+TP26.1,B_B,24.5,35.55,B protected B
+TP32.1,GND,17.0,30.15,B return
+J5.1,D_P,3.0,18.7,"Isolated flying leads, P is square"
+J5.2,D_M,3.0,21.3,"Isolated flying leads, P is square"
+TP27.1,D_A,16.95,11.1,D protected A
+TP28.1,D_B,12.5,20.1,D protected B
+TP33.1,GND,38.55,19.15,D return
+TP1.1,VIN,38.35,17.1,R1 source
+TP2.1,V5,27.55,17.35,R1 load / R2 source
+TP3.1,VM,8.25,34.25,"R2 load, buffer supply"
+TP4.1,V33,17.15,36.5,R3 source / SWD VTref
+TP5.1,AIN,16.05,16.8,R3 load
+TP6.1,AV33,14.95,27.45,Gated analog
+TP7.1,GND,9.0,20.25,Power return
+TP8.1,GND,14.9,26.5,Analog return
+TP9.1,MUX_A,3.55,13.8,Selected P
+TP10.1,MUX_B,5.15,14.05,Selected M
+TP11.1,GND,37.35,23.95,Mux return
+TP12.1,G1,15.55,4.05,Difference output
+TP13.1,G1,6.65,9.2,PGA input
+TP14.1,REF,14.85,22.95,DAC reference
+TP15.1,PGA1_TEST,26.5,35.9,External mode only
+TP16.1,GND,24.1,17.3,ADC return
+TP17.1,MARK,28.0,24.0,PA0 shot marker
+TP18.1,DRIVE_A,13.75,3.1,PWM bus A
+TP19.1,DRIVE_B,17.05,2.05,PWM bus B
+TP20.1,VB,16.0,11.1,Floating piezo bias
+TP34.1,GND,2.65,16.85,SWD GND
+TP35.1,SWCLK,38.15,23.0,SWD SWCLK
+TP36.1,SWDIO,23.85,36.5,SWD SWDIO
+TP37.1,NRST,25.45,26.0,SWD NRST
+TP38.1,V33,31.1,17.7,SWD V33
+R60.1,RUN,25.04,25.0,
+R60.2,GND,26.06,25.0,
+R61.1,TEN,17.09,10.05,
+R61.2,GND,18.11,10.05,
+R62.1,SEL2,6.19,10.65,
+R62.2,GND,7.21,10.65,
+R63.1,DRIVE_A,17.1,17.11,
+R63.2,GND,17.1,16.09,
+R64.1,DRIVE_B,9.69,5.1,
+R64.2,GND,10.71,5.1,
+TP47.1,TXP,12.85,36.15,Shared differential drive
+TP48.1,TXM,7.2,16.2,Shared differential drive
+R74.1,CA2,33.1,15.775,0.1% matched ratios
+R74.2,MINUS2,33.1,14.125,0.1% matched ratios
+R75.1,CB2,21.875,27.7,0.1% matched ratios
+R75.2,PLUS2,23.525,27.7,0.1% matched ratios
+R76.1,MINUS2,16.25,22.125,0.1% matched ratios
+R76.2,G12,16.25,20.475,0.1% matched ratios
+R77.1,PLUS2,18.825,27.7,0.1% matched ratios
+R77.2,REF,17.175,27.7,0.1% matched ratios
+TP39.1,MUX_A2,7.2,13.7,Selected P
+TP40.1,MUX_B2,27.75,18.4,Selected M
+TP41.1,GND,25.5,36.4,Mux return
+TP42.1,G12,1.45,21.35,Difference output
+TP43.1,G12,26.45,24.0,PGA input
+TP44.1,REF,5.9,17.0,DAC reference
+TP45.1,PGA2_TEST,5.5,9.2,External mode only
+TP46.1,GND,18.5,11.1,ADC return
+R12.1,MUX_A,7.59,17.85,Selector bias
+R12.2,VB,8.61,17.85,Selector bias
+R13.1,MUX_B,26.04,21.2,Selector bias
+R13.2,VB,27.06,21.2,Selector bias
+R72.1,MUX_A2,33.24,19.85,Selector bias
+R72.2,VB,34.26,19.85,Selector bias
+R73.1,MUX_B2,25.64,28.05,Selector bias
+R73.2,VB,26.66,28.05,Selector bias
+R30.1,A_1,16.95,3.04,Individual port resistor
+R30.2,A_P,16.95,4.06,Individual port resistor
+R31.1,A_2,19.59,13.35,Individual port resistor
+R31.2,A_M,20.61,13.35,Individual port resistor
+R32.1,C_1,32.85,8.39,Individual port resistor
+R32.2,C_P,32.85,9.41,Individual port resistor
+R33.1,C_2,14.65,17.39,Individual port resistor
+R33.2,C_M,14.65,18.41,Individual port resistor
+R34.1,B_1,21.66,38.6,Individual port resistor
+R34.2,B_P,20.64,38.6,Individual port resistor
+R35.1,B_2,16.1,37.51,Individual port resistor
+R35.2,B_M,16.1,36.49,Individual port resistor
+R36.1,D_1,16.84,9.0,Individual port resistor
+R36.2,D_P,17.86,9.0,Individual port resistor
+R37.1,D_2,2.65,25.56,Individual port resistor
+R37.2,D_M,2.65,24.54,Individual port resistor
+R40.1,A_P,16.09,7.8,Individual port resistor
+R40.2,A_A,17.11,7.8,Individual port resistor
+R41.1,A_M,19.39,1.4,Individual port resistor
+R41.2,A_B,20.41,1.4,Individual port resistor
+R42.1,C_P,25.0,19.89,Individual port resistor
+R42.2,C_A,25.0,20.91,Individual port resistor
+R43.1,C_M,31.26,19.85,Individual port resistor
+R43.2,C_B,30.24,19.85,Individual port resistor
+R44.1,B_P,13.35,24.56,Individual port resistor
+R44.2,B_A,13.35,23.54,Individual port resistor
+R45.1,B_M,28.56,36.0,Individual port resistor
+R45.2,B_B,27.54,36.0,Individual port resistor
+R46.1,D_P,1.35,19.16,Individual port resistor
+R46.2,D_A,1.35,18.14,Individual port resistor
+R47.1,D_M,11.8,22.11,Individual port resistor
+R47.2,D_B,11.8,21.09,Individual port resistor
+R50.1,A_A,29.2,18.34,Individual port resistor
+R50.2,VB,29.2,19.36,Individual port resistor
+R51.1,A_B,6.19,14.7,Individual port resistor
+R51.2,VB,7.21,14.7,Individual port resistor
+R52.1,C_A,19.06,29.2,Individual port resistor
+R52.2,VB,18.04,29.2,Individual port resistor
+R53.1,C_B,31.26,20.9,Individual port resistor
+R53.2,VB,30.24,20.9,Individual port resistor
+R54.1,B_A,22.9,34.01,Individual port resistor
+R54.2,VB,22.9,32.99,Individual port resistor
+R55.1,B_B,8.8,33.26,Individual port resistor
+R55.2,VB,8.8,32.24,Individual port resistor
+R56.1,D_A,1.84,23.25,Individual port resistor
+R56.2,VB,2.86,23.25,Individual port resistor
+R57.1,D_B,3.29,15.6,Individual port resistor
+R57.2,VB,4.31,15.6,Individual port resistor
+R26.1,OUTP,6.19,8.05,Bus series damping
+R26.2,TXP,7.21,8.05,Bus series damping
+R27.1,OUTM,3.84,16.65,Bus series damping
+R27.2,TXM,4.86,16.65,Bus series damping

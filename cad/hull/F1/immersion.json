@@ -1,0 +1,360 @@
+{
+  "configuration": "SC-01 H1 sail, intact, no wing buoyancy, fixed roll, free pitch and heave",
+  "provenance": {
+    "runtime": "df402e904b2d227aef4718b908adcf3630241706",
+    "sources": {
+      "models/project.sysml": "4a86796d87b7d8bd4261903f95aaa2979495118f77ca73def536d78f1758f84f",
+      "models/missions/goals.sysml": "9f29e350b05c1ca63fb188215c2b48c715ed4c37fa608c63061c6a61b7cf8d46",
+      "models/missions/hab-science.sysml": "a41a97ff3098f9a84f76005d2661466fa2310ace3c3deb948b34059625e1442e",
+      "models/missions/methane-science.sysml": "077f02f2f6539f784f38eb77fcb124f03061dcc364c76a8a7a701db05a3c0821",
+      "models/missions/persistent-monitoring.sysml": "72cc61ceadffd7d27c298d6fde04fc1cd9a047e7e9a864e20e06fa4cba62faed",
+      "models/missions/dock-monitoring.sysml": "ae921d9852059208ea20aaf463524b0d680599920fc95e9daac01441e05077cb",
+      "models/missions/wave-monitoring.sysml": "7896d05b1363287bd6d96c02a30310cceeecad3cfe3aedfa051724b189ec94a4",
+      "models/configurations/hab-study.sysml": "ecde213bd6f13a3e76dc2020bef3c5226a2c72ecdb0f40cc3e35a4ae6d702b04",
+      "models/configurations/methane-study.sysml": "9b32d2e44e4e992d1906c646b08b8a55da4a0a359393fc2f7d9ccd6f4a96bc94",
+      "models/configurations/ais.sysml": "ba81944eda321c5206d809e26414cb129028b8d6d6e87ff0dfbf77492812ccdd",
+      "models/configurations/installation-storage.sysml": "3a535f4a77e09f2352aa06073a48181ad84444f96912d218fc267a5c212f8a73",
+      "models/vehicle/architecture/power-supervisor.sysml": "c0b18e895a428cab8f59f90156dfa59b3d3e86e209b79d34fb3b7f2bf166ee2d",
+      "models/evidence/hab-literature.sysml": "ac98580652f7fbaa2fca197394d7db854d20edfb1a460549f9aa0e8d5da565ea",
+      "models/evidence/methane-literature.sysml": "b45ecef985ad6a6638e64658c1eb0bf3256579e309c92d562dcd38a852827553",
+      "models/analyses/hab-data-gaps.sysml": "92aeacb06ff92a51e47fd8e64b5c21ecef8fad11f6cd24e2d7d7096f8805210b",
+      "models/analyses/methane-monitoring.sysml": "1a43058f1b945c4a7835f5dfcd841bfcdd9cdc20f65cb94fdf1df119cfd6bdf2",
+      "models/science/mission.sysml": "4bb5b8bcf593e5aa7160d9412523bc2376a62547947bed92023ad582a34e24e8",
+      "models/science/hull.sysml": "9c6c3e83e68f30764bd204616b70439dcaf429109357b9cd4f2f1488923af396",
+      "models/science/chassis.sysml": "86703ca34b2300a285b5ac47c7664644250112d52c40456ee8ebb89938b24942",
+      "models/science/wet-labs.sysml": "72151d0652d7a612bee653a71a02c0bb89b97e33884c6b29d0264de934444a1f",
+      "models/science/requirements.sysml": "8979ae1913d76420740ddd3b7ad3c3523da52c5129e83c49266eebff89d12ff0",
+      "models/science/budget.sysml": "833b1eb696f21ec0a09cef96a02a286e397672fc39f14a4ca0a31f4d793337df",
+      "models/analyses/analysis-credibility.sysml": "4b51d572122e67c153e528817a07e96b10f374ac512f069b917768bf62cee7a5",
+      "models/vehicle/verification/regression/contracts.sysml": "300589b8ed344b04f8052dd6cc98bb5a5b2704cbf5caecf8584975a671e598ca",
+      "models/vehicle/verification/hab-queries.sysml": "f67c249d3726351e745710c5da527ac61028243e9831160841d9baf3d7ceda92",
+      "models/vehicle/verification/methane-queries.sysml": "74288f3ba5e2e82ea0b6993f1d2841c2d43a9c2bc8f9cd0599b45e3e287cc030",
+      "models/vehicle/architecture/interfaces.sysml": "f7d0fbb28e91df461ba39625055f823462808e2f3ef0ca70f2833cb466a31c0e",
+      "models/science/research.sysml": "e5ad2760b3b72fbd56825ddc841115c42eeb3c05fd74545d31007101c4f9c5d2",
+      "models/science/updates.sysml": "7b10815646990ed080f3c6af9e2a2659e9a071a6519ef038195f9549bed63b6f",
+      "models/science/passage.sysml": "e213d6960c85dc9ccc1d0cb3b3a9f21ef06e894d958dfb407b2703b27be16c8b",
+      "models/science/fairing.sysml": "5a681487827b4948cfb573b4c5c6c46d5592050c48e459a72e31ed812c9233a7",
+      "libraries/failure-analysis/FailureAnalysis.sysml": "0de74977bb67b9493f900ce8a3e37235c46490425351052d4d3ef6dfe55dc6bb",
+      "libraries/failure-analysis/FailureViews.sysml": "bf8d5272af74571782402cb33045efdc88ccbdc31b65d94c9001bc75d2820308",
+      "libraries/failure-analysis/ReviewRows.sysml": "0486366512ebd6c0e2395c876c7e36e4a235d7336ffbed8c9fcb46abf1809740"
+    },
+    "driver": "c9f7a1758bd238cafaba0e0d91294741d108f207d25827e4c7cd960580bf1243"
+  },
+  "sha256": {
+    "fairing.py": "c80f2dfc2e474a75472820af26d24dcfd803f71cb57a42846dcc09181a714ef7",
+    "chassis.py": "a0aa19098f579f6ffdda53e8335a599d4199e2c488f4f0b3feb1d790f60d13e0",
+    "righting.py": "af49442594f6d9453f3a64f19d68129c8c8cad0c27629fc79a2226c968c5ba0a",
+    "immersion.py": "76482edc085fa0a10b2a284b86382084b0d0cdcb64b0cafc648d92af7572b67b"
+  },
+  "massKg": 19.985742672756523,
+  "densityKgM3": 1000.0,
+  "trialMm": {
+    "deeperZ": -230,
+    "aftX": -285,
+    "aftZ": -270,
+    "path": 50,
+    "localFall": 50,
+    "triluxLength": 140,
+    "triluxDiameter": 26.5,
+    "cFluorLength": 132.4
+  },
+  "boxMm": [
+    100.0,
+    22.0,
+    42.0
+  ],
+  "diagonalMm": 110.67068265805538,
+  "f1CentreMm": [
+    -55.0,
+    58.215317299393796,
+    -109.0
+  ],
+  "windowMm": 14.0,
+  "portLimitZmm": {
+    "30": -166.72663559254406,
+    "40": -214.17019760015356,
+    "45": -244.2214505311038
+  },
+  "resolution": [
+    6,
+    12
+  ],
+  "maxChangeMm": 0.06179306810656726,
+  "coverMm": [
+    {
+      "rollDeg": -60.0,
+      "pitchDeg": 1.98047,
+      "levelMm": -55.44437,
+      "centre": 47.50817,
+      "edge": 44.68259,
+      "path": 44.68259,
+      "lowerEdge": 97.57335,
+      "lowerPath": 97.57335,
+      "aftDisk": 58.14873
+    },
+    {
+      "rollDeg": -55.0,
+      "pitchDeg": 1.78356,
+      "levelMm": -53.13769,
+      "centre": 55.30413,
+      "edge": 51.93802,
+      "path": 51.93802,
+      "lowerEdge": 114.12118,
+      "lowerPath": 114.12118,
+      "aftDisk": 81.9263
+    },
+    {
+      "rollDeg": -50.0,
+      "pitchDeg": 1.55322,
+      "levelMm": -49.89771,
+      "centre": 63.22873,
+      "edge": 59.35002,
+      "path": 59.35002,
+      "lowerEdge": 130.34981,
+      "lowerPath": 130.34981,
+      "aftDisk": 105.71342
+    },
+    {
+      "rollDeg": -45.0,
+      "pitchDeg": 1.3033,
+      "levelMm": -46.028,
+      "centre": 70.92952,
+      "edge": 66.56857,
+      "path": 66.56857,
+      "lowerEdge": 145.84411,
+      "lowerPath": 145.84411,
+      "aftDisk": 128.98759
+    },
+    {
+      "rollDeg": -40.0,
+      "pitchDeg": 1.05623,
+      "levelMm": -42.10834,
+      "centre": 77.77619,
+      "edge": 72.96462,
+      "path": 72.96462,
+      "lowerEdge": 159.91569,
+      "lowerPath": 159.91569,
+      "aftDisk": 150.91609
+    },
+    {
+      "rollDeg": -35.0,
+      "pitchDeg": 0.82583,
+      "levelMm": -38.42165,
+      "centre": 83.4514,
+      "edge": 78.22285,
+      "path": 78.22285,
+      "lowerEdge": 172.19292,
+      "lowerPath": 172.19292,
+      "aftDisk": 171.01744
+    },
+    {
+      "rollDeg": -30.0,
+      "pitchDeg": 0.61761,
+      "levelMm": -35.07233,
+      "centre": 87.83207,
+      "edge": 82.22291,
+      "path": 82.22291,
+      "lowerEdge": 182.50263,
+      "lowerPath": 182.50263,
+      "aftDisk": 189.04281
+    },
+    {
+      "rollDeg": -25.0,
+      "pitchDeg": 0.43485,
+      "levelMm": -32.12627,
+      "centre": 90.84317,
+      "edge": 84.89247,
+      "path": 84.89247,
+      "lowerEdge": 190.72481,
+      "lowerPath": 190.72481,
+      "aftDisk": 204.80637
+    },
+    {
+      "rollDeg": -20.0,
+      "pitchDeg": 0.2805,
+      "levelMm": -29.63712,
+      "centre": 92.42946,
+      "edge": 86.1787,
+      "path": 86.1787,
+      "lowerEdge": 196.76489,
+      "lowerPath": 196.76489,
+      "aftDisk": 218.14945
+    },
+    {
+      "rollDeg": -15.0,
+      "pitchDeg": 0.15807,
+      "levelMm": -27.67369,
+      "centre": 92.52726,
+      "edge": 86.01989,
+      "path": 86.01989,
+      "lowerEdge": 200.52578,
+      "lowerPath": 200.52578,
+      "aftDisk": 228.90956
+    },
+    {
+      "rollDeg": -10.0,
+      "pitchDeg": 0.07034,
+      "levelMm": -26.29198,
+      "centre": 91.09345,
+      "edge": 84.37463,
+      "path": 84.37463,
+      "lowerEdge": 201.93699,
+      "lowerPath": 201.93699,
+      "aftDisk": 236.95522
+    },
+    {
+      "rollDeg": -5.0,
+      "pitchDeg": 0.01711,
+      "levelMm": -25.46857,
+      "centre": 88.17403,
+      "edge": 81.29064,
+      "path": 81.29064,
+      "lowerEdge": 201.02305,
+      "lowerPath": 201.02305,
+      "aftDisk": 242.26407
+    },
+    {
+      "rollDeg": 0.0,
+      "pitchDeg": -0.00108,
+      "levelMm": -25.18944,
+      "centre": 83.81159,
+      "edge": 76.81146,
+      "path": 76.81146,
+      "lowerEdge": 197.81146,
+      "lowerPath": 197.81146,
+      "aftDisk": 244.81566
+    },
+    {
+      "rollDeg": 5.0,
+      "pitchDeg": 0.01711,
+      "levelMm": -25.46857,
+      "centre": 78.02643,
+      "edge": 70.92256,
+      "path": 66.56477,
+      "lowerEdge": 192.25811,
+      "lowerPath": 187.90032,
+      "aftDisk": 242.26407
+    },
+    {
+      "rollDeg": 10.0,
+      "pitchDeg": 0.07034,
+      "levelMm": -26.29198,
+      "centre": 70.87549,
+      "edge": 63.72626,
+      "path": 55.04385,
+      "lowerEdge": 184.46497,
+      "lowerPath": 175.78257,
+      "aftDisk": 236.95522
+    },
+    {
+      "rollDeg": 15.0,
+      "pitchDeg": 0.15807,
+      "levelMm": -27.67369,
+      "centre": 62.39291,
+      "edge": 55.25701,
+      "path": 42.31611,
+      "lowerEdge": 174.47117,
+      "lowerPath": 161.53026,
+      "aftDisk": 228.90956
+    },
+    {
+      "rollDeg": 20.0,
+      "pitchDeg": 0.2805,
+      "levelMm": -29.63712,
+      "centre": 52.60832,
+      "edge": 45.54449,
+      "path": 28.44368,
+      "lowerEdge": 162.31743,
+      "lowerPath": 145.21662,
+      "aftDisk": 218.14945
+    },
+    {
+      "rollDeg": 25.0,
+      "pitchDeg": 0.43485,
+      "levelMm": -32.12627,
+      "centre": 41.63887,
+      "edge": 34.70508,
+      "path": 13.57478,
+      "lowerEdge": 148.13884,
+      "lowerPath": 127.00854,
+      "aftDisk": 204.80637
+    },
+    {
+      "rollDeg": 30.0,
+      "pitchDeg": 0.61761,
+      "levelMm": -35.07233,
+      "centre": 29.62014,
+      "edge": 22.87312,
+      "path": -2.12542,
+      "lowerEdge": 132.09541,
+      "lowerPath": 107.09687,
+      "aftDisk": 189.04281
+    },
+    {
+      "rollDeg": 35.0,
+      "pitchDeg": 0.82583,
+      "levelMm": -38.42165,
+      "centre": 16.67647,
+      "edge": 10.17068,
+      "path": -18.50516,
+      "lowerEdge": 114.34211,
+      "lowerPath": 85.66627,
+      "aftDisk": 171.01744
+    },
+    {
+      "rollDeg": 40.0,
+      "pitchDeg": 1.05623,
+      "levelMm": -42.10834,
+      "centre": 2.94874,
+      "edge": -3.26803,
+      "path": -35.40195,
+      "lowerEdge": 95.05658,
+      "lowerPath": 62.92266,
+      "aftDisk": 150.91609
+    },
+    {
+      "rollDeg": 45.0,
+      "pitchDeg": 1.3033,
+      "levelMm": -46.028,
+      "centre": -11.37807,
+      "edge": -17.26254,
+      "path": -52.60873,
+      "lowerEdge": 74.46678,
+      "lowerPath": 39.12059,
+      "aftDisk": 128.98759
+    },
+    {
+      "rollDeg": 50.0,
+      "pitchDeg": 1.55322,
+      "levelMm": -49.89771,
+      "centre": -25.92954,
+      "edge": -31.44219,
+      "path": -69.73034,
+      "lowerEdge": 52.99702,
+      "lowerPath": 14.70887,
+      "aftDisk": 105.71342
+    },
+    {
+      "rollDeg": 55.0,
+      "pitchDeg": 1.78356,
+      "levelMm": -53.13769,
+      "centre": -40.02406,
+      "edge": -45.12746,
+      "path": -86.06522,
+      "lowerEdge": 31.38543,
+      "lowerPath": -9.55232,
+      "aftDisk": 81.9263
+    },
+    {
+      "rollDeg": 60.0,
+      "pitchDeg": 1.98047,
+      "levelMm": -55.44437,
+      "centre": -53.26349,
+      "edge": -57.9207,
+      "path": -101.1961,
+      "lowerEdge": 10.08999,
+      "lowerPath": -33.18542,
+      "aftDisk": 58.14873
+    }
+  ]
+}

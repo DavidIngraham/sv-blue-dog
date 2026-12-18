@@ -1,17 +1,21 @@
-# SV Blue Dog · An autonomous river observatory
+# An autonomous sailboat for the Columbia River
 
-I want to learn where and when conditions change in the Columbia River system, especially around harmful algal blooms. Some observations require an instrument in the water. Blue Dog is my attempt to make repeat visits affordable with a small autonomous sailboat named after my blue heeler, Ozzy.
+I started Blue Dog because I wanted to know if I could build a little boat that would sail down the Gorge, turn around and get itself home. Then I went to a Sense of Place talk about harmful algal blooms. Now I’m wondering what the boat could tell me about the river if it kept coming back to the same stretch of water.
 
-**SC-01 is the working design.** The first question is whether I can pair repeated observations along a short river transect with a fixed reference, including the hours when the boat is charging, being serviced or unable to sail. A skipped visit stays visible in the record.
+[How Blue Dog found a job on the Columbia](restarting-sv-blue-dog.md)
 
-[Start with the personal story](restarting-sv-blue-dog.md) · [Read the current assessment](current-assessment.md)
+My plan is to sail a short survey line several times a day and compare those readings with measurements at a fixed station. Can I afford to do that for weeks? What would I miss when the boat comes ashore to charge? The [working design, SC-01](results.md), is my first attempt to answer those questions.
+
+**[Sail the H1 simulator](https://davidingraham.github.io/sv-blue-dog/sail.html)** · Take the helm, change the swell or try a leak during a survey. [How the simulation works](mission-simulation.md#what-can-the-simulator-exercise)
 
 ## Follow the engineering decisions
 
 | Question | Where I address it |
 | --- | --- |
+| How do the calculations work? | [Explore the hull](restarting-sv-blue-dog.md#try-fitting-the-lab-into-the-boat) · [Try a passage](mission-simulation.md#how-does-the-boat-reach-the-first-station) |
 | Which measurement would help a researcher? | [Ecological sampling](ecological-sampling.md) |
-| How should a campaign work? | [Mission and architecture](architecture.md) · [Operating envelope](operating-constraints.md) |
+| Where could I sample? | [Selecting a reach](site-and-environment-evidence.md) · [Operating limits](operating-constraints.md) |
+| How should a campaign work? | [Mission and architecture](architecture.md) · [Following a decision in SysML](methods/modeling.md) |
 | What must the system deliver? | [SC-01 requirements](requirements.md) |
 | Can I reuse the boat for different measurements? | [Wet-lab options](results.md#which-wet-lab-goes-on-the-boat) · [Workshop exchange](architecture.md#how-do-i-change-laboratories) |
 | What goes in the boat and what stays ashore? | [Configuration](results.md) · [Structure and recovery](structures-and-recovery.md) |
@@ -19,10 +23,10 @@ I want to learn where and when conditions change in the Columbia River system, e
 | How often must I service it? | [Power and energy](energy.md) · [Sizing](sizing.md) · [Reliability](reliability.md) |
 | Where could a motor or dock earn its cost? | [Sailing trade](sail-trade.md) · [Propulsion](recovery-propulsion.md) · [Mission simulation](mission-simulation.md) |
 | How do I account for traffic without an onboard camera? | [Encounter limits](encounter-feasibility.md) |
-| What can I demonstrate today? | [Simulation studies](simulation-studies.md) · [Verification and water trials](validation-plan.md) |
+| What can I demonstrate today? | [Current assessment](current-assessment.md) · [Simulation studies](simulation-studies.md) · [Verification and water trials](validation-plan.md) |
 
 ## Reproduce the work
 
 The [science model](../models/science/mission.sysml), [requirements](../models/science/requirements.sysml) and [budget](../models/science/budget.sysml) define the active configuration. See [model organization](../models/README.md), [engineering methods](methods/modeling.md) and the [authoring guide](reference/authoring.md).
 
-The [study and evidence guide](../reviews/README.md) distinguishes science results from engineering trials. The [Gorge archive](archive.md) preserves the earlier competition, its rules, equipment studies and results. Those results describe the boats that produced them. No camera, independent propulsion bank or sail-only scoring condition carries into SC-01 by default.
+The [study and evidence guide](../reviews/README.md) lists the experiments behind each decision. The [Gorge archive](archive.md) preserves the original sailing challenge and its engineering studies.

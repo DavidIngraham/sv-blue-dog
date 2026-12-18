@@ -1,6 +1,6 @@
 //! V2 short-voyage sensitivity on the installed V1 power boundary.
 //! No actuator or sensor authority here. Electrical limits flag unsupported
-//! trajectories. The physical plant retains its W105 mechanical limits.
+//! trajectories. H1 shares the motor model and retains its own non-drive loads.
 use super::plant::Config;
 use super::power::{Budget, Motion, Watts};
 use blue_sailing::Activity;
@@ -192,6 +192,10 @@ struct Axis {
     enabled_s: f64,
     disabled_s: f64,
     hold_s: f64,
+    hold_wh: f64,
+    moving_wh: f64,
+    stall_wh: f64,
+    disabled_wh: f64,
     moving_s: f64,
     copper_wh: f64,
     driver_wh: f64,
@@ -214,7 +218,8 @@ impl Motor {
         friction: f64,
         enabled: bool,
         jam: bool,
-        p: &Budget,
+        driver_w: f64,
+        threshold: f64,
         d: &Drive,
     ) -> Point {
         let mut x = Point {
@@ -228,10 +233,10 @@ impl Motor {
             x.bus_w = d.disabled_w;
             return x;
         }
-        x.driver_w = p.driver_w;
+        x.driver_w = driver_w;
         x.stalled = jam;
         let speed = rate.abs();
-        let blend = (speed / p.moving_rad_s).min(1.);
+        let blend = (speed / threshold).min(1.);
         let opposing = (friction - load * rate.signum()).max(0.);
         let hold = if self.lock { 0. } else { load.abs() / self.k };
         // A non-backdriving wing unloads when assisting. The active
@@ -292,14 +297,18 @@ impl Axis {
         }
         if !x.enabled {
             self.disabled_s += dt;
+            self.disabled_wh += x.bus_w * dh;
         } else {
             self.enabled_s += dt;
             if x.stalled {
                 self.stall_s += dt;
+                self.stall_wh += x.bus_w * dh;
             } else if x.speed_rad_s.abs() < threshold {
                 self.hold_s += dt;
+                self.hold_wh += x.bus_w * dh;
             } else {
                 self.moving_s += dt;
+                self.moving_wh += x.bus_w * dh;
             }
         }
         self.mechanical_wh += x.output_w * dh;
@@ -468,72 +477,20 @@ impl Meter {
         if at_ms % c.control_ms == 0 {
             self.activity.dispatch(a, e, c.control_ms);
         }
-        let wing = Motor {
-            gear: d.wing_gear,
-            k: d.wing_nm_per_a,
-            ohm: d.wing_ohm,
-            limit: d.wing_limit_a,
-            free: d.wing_free_a,
-            lock: d.wing_locked,
-        };
-        let helm = Motor {
-            gear: d.rudder_gear,
-            k: d.rudder_nm_per_a,
-            ohm: d.rudder_ohm,
-            limit: d.rudder_limit_a,
-            free: d.rudder_free_a,
-            lock: false,
-        };
-        let friction = c
-            .section
-            .as_ref()
-            .and_then(|s| s.installation)
-            .map_or(p.friction, |i| i.friction);
-        let wing_point = match worm {
-            None => wing.evaluate(m.shaft, m.ds, friction, active, m.stalled, p, d),
-            Some(w) => Point {
-                enabled: active,
-                stalled: w.stall,
-                limited: w.limited,
-                load_nm: m.shaft,
-                speed_rad_s: m.ds,
-                current_a: w.peak_a,
-                request_a: w.request_a,
-                effort_nm: w.effort,
-                emf_v: w.emf,
-                output_w: w.mechanical,
-                gear_loss_w: w.gear,
-                copper_w: w.copper,
-                driver_w: w.electronics,
-                conversion_w: w.conversion,
-                bus_w: w.bus,
-                assist_w: (m.ds * m.shaft).max(0.),
-                ..Point::default()
-            },
-        };
-        self.wing.record(
-            wing_point,
+        self.axes(
+            d,
+            c,
+            m,
+            active,
             dt,
-            p.moving_rad_s,
-            c.section
-                .as_ref()
-                .and_then(|s| s.installation)
-                .map(|i| i.rating),
-        );
-        // Positive encoder rate rotates the rudder by *negative* FLU yaw.
-        // The signed force acts ahead of the stock by a fraction of chord.
-        let hinge = -m.rudder_normal * c.rudder / c.rudder_span * p.hinge;
-        self.rudder.record(
-            helm.evaluate(hinge, m.dr, p.friction, active, false, p, d),
-            dt,
-            p.moving_rad_s,
+            worm,
             None,
+            p.friction,
+            p.hinge,
+            p.moving_rad_s,
+            p.driver_w,
         );
-        self.elapsed_s += dt;
         let w = &mut self.watts;
-        w.wing = self.wing.point.bus_w;
-        w.rudder = self.rudder.point.bus_w;
-        w.drives = w.wing + w.rudder;
         w.mcu = self.activity.power(dt, e);
         let rail = 1. / e.rail_efficiency;
         let ma = 0.001 * e.vdd_v * rail;
@@ -592,5 +549,202 @@ impl Meter {
             + w.safety_floor;
         self.bridge_error_w = self.bridge_error_w.max((sum - w.bus).abs());
         w.update(&mut self.wh, &mut self.peak, dt / 3600.);
+    }
+}
+
+#[derive(Clone, Deserialize, Serialize)]
+#[serde(rename_all = "camelCase", deny_unknown_fields)]
+pub struct Steering {
+    drive: Drive,
+    allocation_w: f64,
+    driver_w: f64,
+    moving_rad_s: f64,
+    pub hinge: f64,
+    friction: f64,
+    pub pivot: f64,
+    pub pressure_scale: f64,
+}
+
+impl Steering {
+    pub fn valid(&self, c: &Config) -> bool {
+        let d = &self.drive;
+        c.loft.is_some()
+            && c.load == c.hold
+            && self.allocation_w > 0.
+            && self.allocation_w < c.load
+            && self.pivot == 0.5
+            && (0.0..=1.5).contains(&self.pressure_scale)
+            && self.pressure_scale > 0.
+            && !d.wing_locked
+            && (0.0..=1.).contains(&self.hinge)
+            && [
+                self.driver_w,
+                self.moving_rad_s,
+                self.friction,
+                d.rail_v,
+                d.wing_nm_per_a,
+                d.rudder_nm_per_a,
+                d.wing_ohm,
+                d.rudder_ohm,
+                d.wing_limit_a,
+                d.rudder_limit_a,
+            ]
+            .iter()
+            .all(|x| (1e-6..=1000.).contains(x))
+            && [d.drive_efficiency, d.wing_gear, d.rudder_gear]
+                .iter()
+                .all(|x| (0.01..=1.).contains(x))
+            && d.disabled_w >= 0.
+            && (0.0..d.wing_limit_a).contains(&d.wing_free_a)
+            && (0.0..d.rudder_limit_a).contains(&d.rudder_free_a)
+    }
+}
+
+impl Meter {
+    fn axes(
+        &mut self,
+        d: &Drive,
+        c: &Config,
+        m: Motion,
+        active: bool,
+        dt: f64,
+        worm: Option<super::worm::Interval>,
+        helm_draw: Option<super::worm::Interval>,
+        friction_nm: f64,
+        hinge_fraction: f64,
+        threshold: f64,
+        driver_w: f64,
+    ) {
+        let wing = Motor {
+            gear: d.wing_gear,
+            k: d.wing_nm_per_a,
+            ohm: d.wing_ohm,
+            limit: d.wing_limit_a,
+            free: d.wing_free_a,
+            lock: d.wing_locked,
+        };
+        let helm = Motor {
+            gear: d.rudder_gear,
+            k: d.rudder_nm_per_a,
+            ohm: d.rudder_ohm,
+            limit: d.rudder_limit_a,
+            free: d.rudder_free_a,
+            lock: false,
+        };
+        let friction = c
+            .section
+            .as_ref()
+            .and_then(|s| s.installation)
+            .map_or(friction_nm, |i| i.friction);
+        let wing_point = match worm {
+            None => wing.evaluate(
+                m.shaft, m.ds, friction, active, m.stalled, driver_w, threshold, d,
+            ),
+            Some(w) => servo_point(w, active, m.shaft, m.ds),
+        };
+        self.wing.record(
+            wing_point,
+            dt,
+            threshold,
+            c.section
+                .as_ref()
+                .and_then(|s| s.installation)
+                .map(|i| i.rating),
+        );
+        // Positive encoder rate rotates the rudder by *negative* FLU yaw.
+        // The signed force acts ahead of the stock by a fraction of chord.
+        let hinge = m.hinge(c, hinge_fraction);
+        self.rudder.record(
+            helm_draw.map_or_else(
+                || {
+                    helm.evaluate(
+                        hinge,
+                        m.dr,
+                        friction_nm,
+                        active,
+                        false,
+                        driver_w,
+                        threshold,
+                        d,
+                    )
+                },
+                |w| servo_point(w, active, hinge, m.dr),
+            ),
+            dt,
+            threshold,
+            None,
+        );
+        self.elapsed_s += dt;
+        let w = &mut self.watts;
+        w.wing = self.wing.point.bus_w;
+        w.rudder = self.rudder.point.bus_w;
+        w.drives = w.wing + w.rudder;
+    }
+
+    /// SC-01 pack output. Only the two drives replace an existing allocation.
+    pub fn steering(
+        &mut self,
+        p: &Steering,
+        c: &Config,
+        m: Motion,
+        active: bool,
+        dt: f64,
+        a: Activity,
+        grant: bool,
+        drives: (Option<super::worm::Interval>, Option<super::worm::Interval>),
+    ) -> f64 {
+        self.axes(
+            &p.drive,
+            c,
+            m,
+            active,
+            dt,
+            drives.0,
+            drives.1,
+            p.friction,
+            p.hinge,
+            p.moving_rad_s,
+            p.driver_w,
+        );
+        if grant {
+            self.activity.grants += 1;
+            self.activity.planning += u64::from(a.planning);
+            self.activity.damped += u64::from(a.damped);
+            self.activity.control += u64::from(a.control);
+        }
+        let w = &mut self.watts;
+        w.retained = c.load - p.allocation_w;
+        w.bus = w.retained + w.drives;
+        w.battery = w.bus;
+        w.update(&mut self.wh, &mut self.peak, dt / 3600.);
+        w.battery
+    }
+}
+
+impl Motion {
+    pub fn hinge(self, c: &Config, fraction: f64) -> f64 {
+        -self.rudder_normal * c.rudder / c.rudder_span * fraction
+    }
+}
+
+fn servo_point(w: super::worm::Interval, active: bool, load: f64, speed: f64) -> Point {
+    Point {
+        enabled: active,
+        stalled: w.stall,
+        limited: w.limited,
+        load_nm: load,
+        speed_rad_s: speed,
+        current_a: w.peak_a,
+        request_a: w.request_a,
+        effort_nm: w.effort,
+        emf_v: w.emf,
+        output_w: w.mechanical,
+        gear_loss_w: w.gear,
+        copper_w: w.copper,
+        driver_w: w.electronics,
+        conversion_w: w.conversion,
+        bus_w: w.bus,
+        assist_w: (speed * load).max(0.),
+        ..Point::default()
     }
 }

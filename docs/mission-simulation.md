@@ -1,6 +1,6 @@
 # Simulating a monitoring campaign
 
-[Science mission](index.md) · [Gorge archive](archive.md)
+[Series guide](index.md) · Previous · [Finding gaps in the record](reliability.md)
 
 ## How should a campaign be simulated?
 
@@ -14,19 +14,85 @@ I separate access from sampling. The [passage calculation](simulation-studies.md
 
 I charge the continuous load for both trips. Assisted transits add the full trial motor load while moving. The on-station allowance already includes its own assistance duty. Treat this as a separate one-day sortie screen. Do not add a second full day to the fourteen-day budget. An arrival can miss a scheduled observation, and a timely arrival still needs a valid reference.
 
+Try a launch 5 km from the survey line with a full day on site and no charging. Compare the two upstream departures at 0.4 m/s, then try leaving with the current at 0.7 m/s. The last boat reaches the site in under an hour but makes no headway on the return. These are six synthetic trials with fixed speeds. A reachable appointment still needs a matching observation.
+
+```science-explorer
+{"view":"passage"}
+```
+
+## What can the simulator exercise?
+
+[Open the H1 sailing simulator](https://davidingraham.github.io/sv-blue-dog/sail.html). Try **Coverage → Probes → Run Leak**, then open **Signals** to compare the actual water level with the detector report.
+
+I start with the parts of the [SC-01 vessel](../models/science/mission.sysml), including the members inherited from reusable designs. A sealed case on each of four assemblies appears four times. Each occurrence can fail independently. The count includes references and reserved spaces, so it is unsuitable as a count of installed devices.
+
+The [coverage inventory](../reviews/science_hull/twin.py) records a disposition for each of 72 occurrences. Nine link directly to executable Rust components. Other rows identify approximations, separate studies, missing behavior or features outside the selected configuration. For example, the chassis reserves space for a pump. The sailing trial has no pump, discharge or pumping credit. Its leak monitor does have a simulated contact.
+
+I can follow a part to its implementation, select a signal and inspect its history. The reverse path starts at a block in the diagram. The [verification plan](validation-plan.md#what-happens-if-the-main-bay-floods) identifies intended tests. Only the two objectives with virtual ingress probes have run records in this coverage report. The other eighteen remain visible even when a related analysis exists elsewhere.
+
+## How can I trace a missed reading?
+
+In the [H1 sailing lab](https://davidingraham.github.io/sv-blue-dog/sail.html) I can hold the seed fixed and change the pilot, compass heading or individual shaft commands. I start with the sampling counters. If the tilt check fails, I line up the wave motion and heel with the requested and measured wing angles. The power traces show what the correction cost. The diagram separates simulated motion from delayed sensor packets and the controller's estimate.
+
+Repeating the same setup over consecutive seeds varies wave phases, gusts and observations. Replaying one seed helps explain an unusual result. The experiment covers one eastbound line. I still need the separate return check before admitting a sortie. A simulated opportunity alone cannot establish that a reading meets the scientific acceptance criteria.
+
 ## How does the hull enter each tick?
 
 For [H1](structures-and-recovery.md), I divide the loft into horizontal bands above and below the loaded waterline. Each band spans 32 transverse strips with two vertical columns per strip. The weights preserve volume, longitudinal centre and second moments in plan. The simulator samples wave height in four regions per band, clips each column to the water and applies buoyancy at the wet part’s centre. It also uses the projected keel area and its centroid for the lateral force, and the loaded mass, centre of gravity and approximate diagonal inertia for motion.
 
-The controller still receives synthetic sensor observations. Hull drag, foil lift, damping and added mass remain experimental coefficients. A single mean sailing load represents electrical demand, including during holds. The [paired runs](simulation-studies.md#what-does-the-hull-change) compare the same steering logic and weather. They cannot establish science credit or endurance.
+The controller receives synthetic sensor observations. Hull drag, foil lift, damping and added mass remain experimental coefficients. The [hull comparison](simulation-studies.md#what-does-the-hull-change) holds steering logic and weather fixed and uses a mean sailing load throughout.
+
+## How much does a correction cost?
+
+In the [steering comparison](simulation-studies.md#when-does-steering-save-energy) I keep the parent hull and change the pilot. The wing sits across the boat at encoder zero. The simulated pressure centre moves with wind angle, so even a stationary wing can need current to hold its position. On the rudder, the water force and the offset from its stock set the load.
+
+Every simulation step I charge both drives for motion, winding losses, transmission losses, conversion and electronics. The [trial settings](../models/science/hull.sysml) replace the 1 W actuator allowance. The rest of the boat retains its average load, including the lab duty cycle. The next battery report reflects the resulting withdrawal. A slower passage costs more time running every other load.
+
+The simple motor model flags electrical limits without slowing the simulated shaft. It freezes a disabled shaft even though a real drive could turn under load.
+
+## How do the wing and drives respond to swell?
+
+In the [coupled study](simulation-studies.md#can-a-faster-wing-cost-more-per-reading) both shafts have motors with winding current, rotor inertia, friction, gear play, heating, wake delay and a current limit. Every millisecond the simulated drives respond to the pilot and the external load. I estimate the load halfway through the hull step using temporary copies of the drives. Only the final motion and electrical demand count. The achieved angles determine the next forces. A local monitor can report a wing fault to the pilot.
+
+A polar is a table of lift, drag and turning moment against wind angle. I solved both edges of the crescent wing at H1's aspect ratio of 3.6. The simulator chooses the incoming edge and shifts its moment to the shaft. As the boat heels or the flow leaves the table's range, it blends back toward the simpler foil model.
+
+For the sectional water loads I split each appendage into four bands. Their weights preserve area and the centre of effort at full immersion. At each band I estimate the wetted fraction from the local wave slope and height. Water velocity varies with depth and the boat's rotation changes the flow at the tip. I apply each force at the wet portion's centre. The hull also responds to local water acceleration through its assumed added mass, the water that accelerates along with the hull.
+
+These are deep-water waves with uniform current. The calculation omits breaking waves, air drawn down the foils and a measured dependence of damping on wave frequency. Bench currents and simultaneous wave, heel and shaft measurements are still needed.
+
+### Can the pilot make time for a measurement?
+
+The [survey trial](simulation-studies.md#can-heel-control-improve-coverage) adds one decision to the adaptive pilot. Every tenth of a second it uses estimated roll and pitch to ease the wing towards a tilt target of 0.10 radians (5.7°). It limits the correction at low forward speed. A turn, a contact or a missing motion update interrupts the adjustment.
+
+The routing variant aims for 0.08 radians while seeking a reading. It considers the planned heading and offsets of about 8° to either side. It estimates time to cross the current section and another 10 m, adds penalties for helm motion and lateral error, and favours a course that can also capture the current section. This approximates energy per section at constant mean power. The pilot tracks estimated tilt and the sampling clock. Only the simulator sees the actual gate history and measures pack energy.
+
+The selective variant keeps the adaptive pilot's original trim and route when the estimated wind comes from more than about 135° off the survey line. This lets me check whether easing the wing helps when the wind is already pushing the boat along the route.
+
+I also varied wind along the wing span and airspeed in the [expanded polar grid](../reviews/science_hull/h1-flow.json). I applied changes from the coarse mesh to the finer reference where they overlap. At high incidence I approximate the load with pressure normal to the chord and drag along the flow. Lift recovers over roughly the time it takes air to pass one chord after an edge change. These are hypotheses about separated flow. Changing speed in a panel calculation leaves the onset of viscous stall unresolved.
+
+### How does an upwind pass work?
+
+When sailing diagonally into the wind, the boat can have enough speed to steer even though progress along the line is slow. The [upwind pilot](../packages/sailing/src/survey.rs) projects estimated ground velocity onto the bow direction. At 0.35 m/s or faster it can ease the wing by 0.245 radians (14°) for up to four seconds. It releases the correction after an estimated reading or at low speed. It leaves room to accelerate before a tack and switches to the ordinary selective approach for the last 5 m. The estimate uses the sample clock and tilt. The simulator checks actual motion and deck immersion independently.
+
+The endpoint variant starts preparing 0.6 m before the final section. It also uses a slightly larger easing angle of 0.255 radians in the first and last sections and can start an interval with less speed. Both operate inside the same 55 m line. No extra space or time is available outside the original scoring window.
+
+During a slow tack the controller can bring the wing shaft to neutral when the bow remains on the original side of the wind. It intervenes only between 1.5 and 9.5 seconds into the turn, with live motion estimates and a clear traffic scan. The 18 second turn deadline still applies. The home pilot stops sampling and aims at the recovery point even if the boat has sailed past it.
+
+### How much energy stays available for the way home?
+
+I treat each 55 m line as one leg. The [mission supervisor](../reviews/science_hull/passage.py) checks the current charge, leg estimate, return allowance and reserve with [AdmitSortie](../models/science/mission.sysml) before dispatch. It also requires a valid estimate for the entire leg and positive indications for the reach, watch, recovery, vessel and operator. Those five indications are assumptions in these trials. The sailing controller protects the return allowance together with reserve while the boat is outbound.
+
+The endpoint pilot also requires [four simulations of the home course](../reviews/science_hull/headway.py) with separate weather draws. I divide actual displacement along the route by elapsed time, including time lost in turns. I reduce the slowest progress by 10% and use the [passage calculation](../models/science/passage.sysml) to check whether 55 m fits within six minutes. A failed forecast, missing estimate or excessive duration blocks release. The reduction is a sensitivity assumption. It needs calibration against local weather and water trials.
+
+For the main swell comparison I carry the remaining charge into a fresh decision for the home leg. I reverse the route relative to wind, current and waves. The endpoint pilot repeats the forecast with different draws. The return trial starts in sailing trim, with a new wave realization. The energy cost of turning around, thermal history and continuity of the position estimate remain open. This tests the two energy decisions and the ability to sail both directions under the assumed conditions.
 
 ## Persistent observation execution
 
-The [monitoring mission](../models/missions/persistent-monitoring.sysml) asks whether an observing system can remain useful within a river reach for weeks. The [monitoring execution mode](../tools/boat_analysis/mission/monitoring.py) shares the passage simulator's hourly weather histories, sailing-performance providers, route-current direction and native mission energy arithmetic. It adds bounded electric movement, hybrid assistance, fixed mooring and observation schedules. Its completion measures are independent of sailing qualification, so a permitted motor maneuver in a research scenario does not alter the passage rules.
+The [monitoring simulation](../tools/boat_analysis/mission/monitoring.py) compares an untethered boat with a moored instrument over the same weather history. A mooring can provide an excellent time series at one point. It cannot repeat a survey line. I report time within the station area separately from the number of complete circuits.
 
 The controller tracks either a station area or an ordered out-and-back transect within each revisit window. Motor power depends on speed through the water, including when ground speed is zero. Mooring retention has an explicit current envelope and latched failure; no relocation is credited. Missing sensor intervals reset continuous dwell. Reaching the protected reserve or leaving the analysis reach ends the deployment, with the remaining time retained as missing coverage. No restart, towing or recovery is silently inserted.
 
-The first [configuration](../models/configurations/persistent-monitoring.sysml) uses the existing conceptual polar and a synthetic two-dimensional reach. Battery, solar, motor and payload assumptions belong to that configuration, not IC-01 or NR-01. Common resource allowances isolate mechanisms; they do not establish equal installed mass or cost. Instantaneous steering, idealized depowering and the cubic motor-power hypothesis need replacement with measured behavior. Waves, traffic, mooring dynamics, fouling and scientific sensor validity remain outside these runs.
+This [comparison](../models/configurations/persistent-monitoring.sysml) uses a synthetic reach and a polar, a table of assumed boat speeds at different wind angles and strengths. It has its own battery, solar, motor and payload assumptions. I keep those estimates separate from the H1 loading and SC-01 power budget. Common resource allowances isolate mechanisms; they do not establish equal installed mass or cost. Instantaneous steering, idealized depowering and the cubic motor-power hypothesis need replacement with measured behavior. Waves, traffic, mooring dynamics, fouling and scientific sensor validity remain outside these runs.
 
 The [campaign runner](../tools/boat_analysis/mission/monitoring_study.py) preserves paired weather histories, raw trajectories, the exact model snapshot and native AnalysisRecords. The [study guide](simulation-studies.md#persistent-river-monitoring) states what the executed comparison supports. Temporal resolution is refined separately from field validation.
 
@@ -34,16 +100,20 @@ The [campaign runner](../tools/boat_analysis/mission/monitoring_study.py) preser
 
 The [wave-coupled extension](../models/configurations/wave-monitoring.sysml) tests a more specific question: does assistance remain useful when the motor changes apparent wind and waves move the sail, hull and propeller? Its [numerical adapter](../tools/boat_analysis/mission/wave_monitoring.py) solves mean longitudinal force balance at the requested speed, or a lower speed when thrust saturates. Earth-relative wind is combined with ground velocity, including river current, and the rigid-body velocity at the sail's center. Sail trim stays fixed across each sampled wave cycle. The force law uses the sail-frame horizontal airflow components; vertical airflow is retained in diagnostics, without a three-dimensional aerodynamic solution. Attached-lift and broadside-drag hypotheses compete with furling; provisional keel and heel authority limit side force, and the associated induced drag is charged.
 
-Local wave height and earth-frame period feed a deep-water dispersion calculation with current. A declared family of linear heave, pitch and roll responses supplies phase-dependent point velocities and clearances. The study reuses the existing response impedance and rigid-body geometry, but does not transfer coefficients from the separate 1.4 m boat's boundary-element analysis. Natural periods and damping are sensitivity inputs. Propeller thrust is reduced by a geometric immersed-disk hypothesis while motor power is charged on commanded thrust. This does not model ventilation onset or recovery, nonlinear slamming, surge oscillations or coupled sail-induced roll damping.
+Local wave height and earth-frame period feed a deep-water dispersion calculation with current. A declared family of linear heave, pitch and roll responses supplies phase-dependent point velocities and clearances. This comparison uses the 1.2 m monitoring concept. I would need measured responses for the loaded 1.32 m H1 before applying these estimates to my boat. Natural periods and damping are sensitivity inputs. Propeller thrust is reduced by a geometric immersed-disk hypothesis while motor power is charged on commanded thrust. This does not model ventilation onset or recovery, nonlinear slamming, surge oscillations or coupled sail-induced roll damping.
 
 The same dock-cycle state machine accepts this force provider. Motion beyond the declared model guards stops the screen without implying a physical vessel failure. Instrument tilt and acceleration limits separately remove observation credit while navigation may continue. Those instrument limits remain provisional: a concentration sensor, a water sampler and a floating flux chamber need different motion and intake tests. The [paired operating map and cycle results](simulation-studies.md#waves-apparent-wind-and-the-assistance-envelope) retain this distinction.
 
 The following mean-force version remains available as a simpler comparison with its own retained evidence.
 
-The [dock configuration](../models/configurations/dock-monitoring.sysml) compares electric propulsion with simultaneous motor-sailing on the same observation schedule. The [execution adapter](../tools/boat_analysis/mission/dock_monitoring.py) reuses the hourly weather, conceptual sailing polar, persistent directional sea history, native wave-resistance screen and storage equations. Its local frame has east along positive x and westward river current; this is an explicit configuration difference from the original undocked fixture.
+The [dock configuration](../models/configurations/dock-monitoring.sysml) compares electric propulsion with simultaneous motor-sailing on the same observation schedule. The [execution adapter](../tools/boat_analysis/mission/dock_monitoring.py) reuses the hourly weather, conceptual sailing polar, persistent directional sea history, native wave-resistance screen and storage equations. Here the current flows west and the positive horizontal axis points east. I check the sign of current before comparing these trips with the undocked study.
 
 Sail force is inferred from the unassisted polar and a quadratic resistance hypothesis. Motor thrust supplies the remaining longitudinal demand, bounded by a declared thrust limit. Both forces can act together. This avoids adding independent sail and motor speeds, but it does not solve apparent wind and lateral equilibrium again under motor assistance. Finite heading slew replaces instantaneous turns; acceleration, propeller ventilation, rig actuator demand and six-degree-of-freedom motion remain unresolved. Directional waves add resistance without surfing credit. The locally generated sea does not receive an invented current-transition amplification; ground motion still includes current.
 
-One sortie may launch in each scheduled window. Transects visit start, end and start again; station sorties have a configured maximum duration. The boat returns at completion, the deadline or its return-energy allowance. Near the dock it furls the sail and approaches under motor. Capture requires continuous position, speed, weather and latch availability. Failed attempts consume time and energy; exhausting retries requires recovery. Charging requires confirmed capture, and a shore-power outage does not reset storage or release the latch. Dock waiting, charging and return passages earn no mobile observation credit. A fixed reference sensor is an architectural role, with no simulated scientific coverage credited to it.
+One sortie may launch in each scheduled window. Transects visit start, end and start again; station sorties have a configured maximum duration. The boat returns at completion, the deadline or its return-energy allowance. This simulation switches off sail force near the dock and approaches under motor. On the rigid wing I need to measure the residual load with the wing turned into the wind. Capture requires continuous position, speed, weather and latch availability. Failed attempts consume time and energy; exhausting retries requires recovery. Charging requires confirmed capture, and a shore-power outage does not reset storage or release the latch. Dock waiting, charging and return passages earn no mobile observation credit. A fixed reference sensor is an architectural role, with no simulated scientific coverage credited to it.
 
 The [dock campaign runner](../tools/boat_analysis/mission/dock_study.py) pairs baseline, no-wave, adverse upriver-wave and capture/charger-outage histories. Native assessments and exact source snapshots distinguish this mean-force sensitivity study from a qualified vessel, docking controller or gas instrument.
+
+---
+
+Continue with [What the studies show](simulation-studies.md).

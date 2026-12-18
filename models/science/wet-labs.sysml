@@ -47,13 +47,14 @@ package BlueDogWetLabs {
     part def Carrier {
         part seat;
         part boltedRetainer;
+        part fairing : BlueDogFairing::Installation;
         part dryConnectorBay;
         part sealedFeedthrough;
         doc /* Workshop concept. Locate the lab against a repeatable hull
          * datum with a keyed adapter and accessible fasteners. Share the
-         * mounting pattern, not a fixed external outline. Lead each lab
-         * pigtail through a replaceable gland to a dry connection under a
-         * service cover. A fixed feedthrough separates the sealed core.
+         * mounting pattern, not a fixed external outline. Route a sealed pigtail via the fixed header to
+         * a dry connection under a service cover. Prove header isolation
+         * after disconnect. F1 retention and blank checks precede commissioning. A fixed feedthrough separates the sealed core.
          * Keep cable strain off contacts and water paths inside each lab.
          * Refit the cover and leak test after service. No hot or wet mating. */
     }
@@ -61,6 +62,13 @@ package BlueDogWetLabs {
         part foot;
         part controller;
         part wettedAssembly;
+        part conformalFace;
+        part sealedShoe;
+        doc /* F1 places the optical head or intake in the removable port
+         * surface. Larger electronics, pumps and sample storage can stay
+         * on a separate removable dry tray. Assess the complete lab together.
+         * Water stays outside the dry connector space. No connector or tube
+         * through the ballast lid. Only a packaging trial for the first head. */
         port supply : ~Feed;
         port service : ~Service;
         port data : ~BlueDogScience::Recorder;
@@ -130,8 +138,10 @@ package BlueDogWetLabs {
          * Permit tools, replacement seals, controlled tightening, bench
          * fixtures, calibration and a full leak check. No field exchange
          * or changeover time target. SC-008 applies only to the battery.
-         * Verify isolation
-         * before unmating. Inspection includes decontamination and sample
+         * Verify isolation before unmating. Withdraw the face
+         * laterally on the port side. Check the empty cup and header for
+         * leakage. Inspect hard points and restore all flush well covers.
+         * A blank keeps acquisition disabled. Inspection includes decontamination and sample
          * custody. A failed check leaves acquisition disabled. Never power
          * a wet or open connector. Diagnostic power cannot start pumps. */
     }

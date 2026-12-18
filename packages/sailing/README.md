@@ -1,4 +1,41 @@
-# Sailing the NR-01 observation reach
+# Sailing simulator
+
+## H1 sailing lab
+
+After the toolchain setup below, run these commands from the repository root.
+
+```sh
+uv run python -m reviews.science_hull.studio
+node packages/sailing/replay/studio-check.mjs build/analysis/sailing-loop/studio msedge
+node packages/sailing/replay/twin-check.mjs build/analysis/sailing-loop/studio msedge
+```
+
+Open `build/analysis/sailing-loop/studio/sail.html` locally with WebGL 2 and WebAssembly. The optional smoke test uses an installed browser and writes test outputs beside the page. Substitute `chrome` for `msedge` if needed. The [exporter](../../reviews/science_hull/studio.py) resolves SC-01 H1, the paired drives, crescent polars, strip loads and survey inputs. The rendering illustrates the experiment. Use the physical model for geometry and loads.
+
+1. **Trial setup** starts a new line east from the origin. Choose the scenario before editing weather, pilot, goal, duration and seed. The four wave shortcuts restore the scenario wind and current. Launch clears previous steering changes.
+2. **Helm** applies the next command on a 100 ms grant. Choose Route for automatic guidance, Heading for a compass bearing or Manual for shaft and rudder angles. A slider sends its value immediately for that grant. Avoidance, boundary and stop logic take priority. Use Restart to replay the timed inputs. New input replaces pending future commands.
+3. **Signals** pauses the experiment. Follow an arrow to filter the channels. Select any combination and click a plot to seek. CSV retains separate time stamps for each series. The six sampling rejection counters record the first failed check in enable, tilt, vertical acceleration, cross-track, along-track and wet deck order. Packet payload ordering follows [the receiver](src/observation.rs). Plots sample frames every 100 ms and include the latest state. Electrical peaks between frames require the integrated drive report.
+4. **Monte Carlo** holds configuration and timed inputs fixed across consecutive seeds. A worker runs the same virtual clock to termination with frame and packet logging off. Select a seed to run it again with telemetry. Save results for the base job, seeds, metrics, source fingerprints and runtime. Native jobs exports completed rows with tracing off. Set the batch's `workers` field to the desired native concurrency from 1 through 32.
+
+From Linux or WSL, run `build/analysis/sailing-loop/target/release/river < jobs.json > results.json` from the project root after building `cargo build --release --locked --bin river` in this package. **Telemetry** also exports one native job and the observed trace. The optional job field `changes` contains strictly increasing grant times in milliseconds and tagged helm requests in radians. Heading yaw increases counterclockwise from east. The [session](src/river/session.rs) validates these events and shares the stepping loop across native and browser execution. Simulation steering is excluded from board builds and from released mission jobs.
+
+This lab explores individual legs. The [mission supervisor](../../reviews/science_hull/passage.py) owns admission and the return allowance. The interactive preset carries no mission release. Its displayed reserve margin excludes a planned return.
+
+### SC-01 traceability and ingress experiments
+
+Open **Coverage → Requirements → SC-020 → Leak → Run Leak**. Select **Signals** to inspect the simulated water, contact, controller mode and sampling history. A diagram block opens its coverage entries. A flow filters recorded signals. A disabled flow has no observation in the trace. The virtual probes use fixed jobs. **Trial setup → Water ingress** provides editable variations for one boat or a seeded ensemble. To clear a previous fault, turn ingress off before selecting another experimental setup.
+
+The [model](../../models/science/mission.sysml) owns the telemetry names and units expected for each annotated subject, along with the provisional ingress assumptions. The [requirements](../../models/science/requirements.sysml) attach virtual probe names to the two relevant verification definitions. The release binary emits its [component declarations](src/river/bindings.rs) with the argument `bindings`. Rust resolves the function anchors at compile time. The [coverage exporter](../../reviews/science_hull/twin.py) uses upstream native queries for inherited occurrences, connections, dependencies, allocations and verification targets. It checks the declared signal contract, implementation paths and observed packet-independent frame values. A unit label match cannot detect an incorrectly scaled numerical implementation.
+
+The scope is the SC-01 vessel hierarchy and its mission-level actions and relationships. References can resolve to the same installed article. The seven implementation dimensions are engineering judgments. New unreviewed occurrences remain visible as unassessed. Direct mapping means a matching registry entry exists. It does not confer physical validation. Some dependencies have no implementation assessment. The recovery team is external. Parameter provenance identifies the selected model and executable, without proving every source constant is equivalent.
+
+The build writes `coverage.json`, `ingress-jobs.json`, `ingress-results.json` and `provenance.json` beside the page. Keep these together for the same build. The coverage record carries job and result digests, source hashes, the candidate fingerprint and native and browser executable identities. Compare the original native evidence with an exported job only for the same scenario and revision. Edited trials remain exploratory. The [offline test](replay/twin-check.mjs) replays all nine jobs in WebAssembly and checks terminal state, sampling times, water mass and alarm sequence against native output.
+
+The [ingress implementation](src/river/ingress.rs) uses 32 equal-area columns per equivalent bay. The pressure head is evaluated at the opening, using a quasi-static free surface. The main and steering spaces share a transfer opening only in the failed-barrier probe. Accumulated water contributes weight, moment and diagonal inertia about the dry reference. The approximation omits slosh, changing momentum flux and detailed internal clearances. Centre deck clearance and the separate lost-buoyancy capacity screen have different meanings. Neither proves recovery.
+
+The detector is an opt-in host experiment. A local version 2 channel 7 packet carries one Boolean as 0 or 1 at each 100 ms grant. A missing report triggers conservative retrieval in this trial. A false dry report is indistinguishable from dry. Confirmation precedes sample scoring on the same grant. Local gap and request records survive controller reconstruction in simulator memory. The actuator commands are disabled during power removal. The watch energy is a share of the control budget. The link flag is a delivery proxy, without an actual network, durable journal, lab transaction or shore acknowledgement. These experiments cannot authorize a mission or establish board performance.
+
+## NR-01 observation reach
 
 Can a sail-only controller keep a sampler on a transect through uncertain wind, waves and traffic? This experiment uses [NR-01](../../models/archive/gorge/nr01.sysml), a hypothetical payload withdrawal and team retrieval. The [longer campaign](../../tools/boat_analysis/mission/monitoring.py) retains its own propulsion and scheduling assumptions. The [trial review](../../reviews/sailing_loop/README.md) reports the comparison.
 

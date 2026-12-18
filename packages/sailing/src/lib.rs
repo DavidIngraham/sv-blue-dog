@@ -9,6 +9,8 @@ pub mod guidance;
 mod navigation;
 mod observation;
 mod predictive;
+mod survey;
+pub use survey::SurveySettings;
 mod tracker;
 mod wave;
 pub use current::*;
@@ -61,6 +63,26 @@ pub enum Fault {
     Turn,
     Deadline,
     Domain,
+    #[cfg(feature = "host")]
+    Ingress,
+    #[cfg(feature = "host")]
+    Detector,
+}
+
+/// Local simulation only. Angles in radians, heading counterclockwise from east.
+#[cfg(feature = "host")]
+#[derive(Clone, Copy, Default, serde::Serialize, serde::Deserialize)]
+#[serde(tag = "mode", deny_unknown_fields)]
+pub enum Helm {
+    #[default]
+    Route,
+    Heading {
+        yaw: f32,
+    },
+    Manual {
+        rudder: f32,
+        sail: f32,
+    },
 }
 
 /// The only retained application state. Restart requires an explicit record.
@@ -99,6 +121,8 @@ pub struct Controller {
     pub record: Record,
     pub epoch: u32,
     pub tactics: Tactics,
+    #[cfg(feature = "host")]
+    pub helm: Helm,
     pub goal: Intent,
     pub planner: Planner,
     /// Version 1 feedback proposal, restricted to the same belief as guidance.
@@ -113,6 +137,9 @@ pub struct Controller {
     prediction: Option<predictive::Passing>,
     economy: Option<energy::Economy>,
     low_power: Option<LowPowerControl>,
+    survey: Option<(SurveySettings, survey::Survey)>,
+    pub tack_assists: u32,
+    last_assist: Option<u64>,
     plan: guidance::CourseMemory,
     #[cfg(feature = "host")]
     activity: Activity,
@@ -135,6 +162,8 @@ impl Controller {
             }),
             epoch,
             tactics: Tactics::default(),
+            #[cfg(feature = "host")]
+            helm: Helm::Route,
             goal,
             planner,
             feedback: guidance::track,
@@ -148,6 +177,9 @@ impl Controller {
             prediction: None,
             economy: None,
             low_power: None,
+            survey: None,
+            tack_assists: 0,
+            last_assist: None,
             plan: guidance::CourseMemory::default(),
             #[cfg(feature = "host")]
             activity: Activity::default(),
@@ -234,6 +266,15 @@ impl Controller {
         self.low_power = Some(policy);
         self
     }
+    /// Apply the optional H1 study only on a timed economy installation.
+    pub fn with_survey(mut self, p: SurveySettings) -> Self {
+        if !p.valid() || self.economy.is_none() {
+            self.inhibit(Fault::Safety);
+        } else {
+            self.survey = Some((p, survey::Survey::default()));
+        }
+        self
+    }
     /// Work of the most recent platform grant, for host power analysis.
     #[cfg(feature = "host")]
     pub fn activity(&self) -> Activity {
@@ -257,7 +298,12 @@ impl Controller {
         {
             self.activity.planning = planning;
         }
-        let ok = self.tactics.guide(b, &self.goal, self.planner, now);
+        let planner = if self.survey.as_ref().is_some_and(|(p, _)| p.home) {
+            guidance::home
+        } else {
+            self.planner
+        };
+        let ok = self.tactics.guide(b, &self.goal, planner, now);
         if self.low_power == Some(LowPowerControl::Adaptive) {
             self.plan
                 .record(b, now, ok && planning && self.tactics.started.is_none());
@@ -276,6 +322,14 @@ impl Controller {
         }
     }
     pub fn step(&mut self, now: u64) -> Output {
+        #[cfg(feature = "host")]
+        if let Some(watch) = self.inputs.water_watch {
+            if watch.confirmed {
+                self.inhibit(Fault::Ingress);
+            } else if watch.last != Some(now) {
+                self.inhibit(Fault::Detector);
+            }
+        }
         let mut b = self.inputs.at(now);
         if self.estimators.current == CurrentMode::Trial {
             b.current = self.drift.observe(&b, now, self.inputs.fresh(WIND, now));
@@ -284,6 +338,7 @@ impl Controller {
         // The monitor's wave forecast is for diagnostics only. Neither
         // adaptive route reuse nor the actuator filter can consume it.
         self.inputs.trim_observation(&mut b, now);
+        let mut unload = 0.;
         let mut out = Output {
             epoch: self.epoch,
             issued: now,
@@ -465,6 +520,12 @@ impl Controller {
                     out.mode = Mode::Boundary;
                 } else if hypotf(self.goal.end - b.x, b.y) <= 3.0 {
                     self.record.finished = true;
+                } else if let Some(target) = self.helm_target(b.yaw) {
+                    self.tactics.started = None;
+                    self.tactics.side = 0.;
+                    self.tactics.target = target;
+                    out.mode = Mode::Sail;
+                    out.heading = target;
                 } else if !self.route(&b, &scan, now) {
                     self.inhibit(Fault::Turn);
                 } else {
@@ -480,6 +541,21 @@ impl Controller {
                 #[cfg(feature = "host")]
                 {
                     self.activity.control = true;
+                }
+                let steering = self.helm_target(b.yaw).is_some();
+                if let Some((p, state)) = &mut self.survey {
+                    if steering {
+                        *state = survey::Survey::default();
+                    } else {
+                        state.guide(
+                            *p,
+                            &b,
+                            &self.goal,
+                            &mut out,
+                            scan.count == 0 && timely_scan(&scan, now),
+                        );
+                        unload = out.sail;
+                    }
                 }
                 let proposal = (self.feedback)(
                     &b,
@@ -518,6 +594,9 @@ impl Controller {
             out.fault = self.record.abort;
         }
         if !out.enabled(now, self.epoch) {
+            if let Some((_, state)) = &mut self.survey {
+                *state = survey::Survey::default();
+            }
             if let Some(trim) = self.crescent.as_mut() {
                 *trim = guidance::Crescent::default();
             }
@@ -525,6 +604,10 @@ impl Controller {
             out.sail = 0.;
         }
         let mut _decision = energy::Decision::Unfiltered;
+        #[cfg(feature = "host")]
+        let manual = out.mode == Mode::Sail && matches!(self.helm, Helm::Manual { .. });
+        #[cfg(not(feature = "host"))]
+        let manual = false;
         if let Some(filter) = &mut self.economy {
             // A delayed track leaves less time to correct a changed approach.
             // Restore the reference commands if delivery is a scan period
@@ -532,7 +615,7 @@ impl Controller {
             if let Some(scan) = self
                 .inputs
                 .scan()
-                .filter(|p| timely_scan(p, now) && out.enabled(now, self.epoch))
+                .filter(|p| !manual && timely_scan(p, now) && out.enabled(now, self.epoch))
             {
                 let confirmed = self.prediction.as_ref().is_some_and(|p| p.corroborated());
                 filter.low_power = self.low_power.filter(|_| b.nav_valid && scan.count == 0);
@@ -551,10 +634,57 @@ impl Controller {
                 *filter = energy::Economy::default();
             }
         }
+        if unload != 0. && out.mode == Mode::Sail && out.enabled(now, self.epoch) {
+            out.sail = (out.sail + unload).clamp(-1.57, 1.57);
+        }
+        // Seek shaft neutral on the original side of the wind. The
+        // tactic's deadline and retrieval latch continue uninterrupted.
+        if out.mode == Mode::Tack
+            && self
+                .survey
+                .as_ref()
+                .is_some_and(|(p, _)| p.approach && !p.suppress_assist)
+            && self
+                .tactics
+                .started
+                .is_some_and(|t| (1500..9500).contains(&(now - t)))
+            && b.nav_valid
+            && b.heave_m(now).is_some()
+            && self
+                .inputs
+                .scan()
+                .is_some_and(|s| s.count == 0 && timely_scan(&s, now))
+            && angle(b.yaw - b.wind_from) * self.tactics.side < 0.
+            && b.rate * self.tactics.side < 0.22
+        {
+            if self.last_assist != self.tactics.started {
+                self.tack_assists += 1;
+                self.last_assist = self.tactics.started;
+            }
+            out.sail = 0.;
+        }
+        #[cfg(feature = "host")]
+        if out.mode == Mode::Sail && out.enabled(now, self.epoch) {
+            if let Helm::Manual { rudder, sail } = self.helm {
+                out.rudder = rudder.clamp(-0.52, 0.52);
+                out.sail = sail.clamp(-1.57, 1.57);
+            }
+        }
         #[cfg(feature = "host")]
         self.effects.observe(self.previous, out, _decision);
         self.previous = out;
         out
+    }
+    #[inline]
+    fn helm_target(&self, _yaw: f32) -> Option<f32> {
+        #[cfg(feature = "host")]
+        return match self.helm {
+            Helm::Heading { yaw } => Some(yaw),
+            Helm::Manual { .. } => Some(_yaw),
+            Helm::Route => None,
+        };
+        #[cfg(not(feature = "host"))]
+        None
     }
 }
 

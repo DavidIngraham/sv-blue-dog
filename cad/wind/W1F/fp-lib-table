@@ -1,0 +1,5 @@
+(fp_lib_table
+ (version 7)
+ (lib (name "Wind") (type "KiCad") (uri "${KIPRJMOD}/Wind.pretty") (options "") (descr "W1 Wind F"))
+ (lib (name "BlueDog") (type "KiCad") (uri "${KIPRJMOD}/../../BlueDog.pretty") (options "") (descr "Blue Dog silkscreen"))
+)

@@ -30,14 +30,24 @@ fn write(result: Result<Value, &'static str>) -> *const u8 {
     })
 }
 
-fn load() -> Result<Value, &'static str> {
+fn load(score_only: bool) -> Result<Value, &'static str> {
     let mut batch: Batch = BYTES
         .with_borrow(|data| serde_json::from_slice(data))
         .map_err(|_| "Invalid sailing batch")?;
     if batch.schema != 1 || batch.jobs.len() != 1 || !batch.config.valid() || batch.workers != 1 {
-        return Err("Expected one v1 NR-01 job");
+        return Err("Expected one v1 sailing job");
     }
-    let sim = Simulation::new(batch.config, batch.jobs.remove(0))?;
+    let mut job = batch.jobs.remove(0);
+    if score_only {
+        job.trace = false;
+        job.worm_duty = false;
+        job.bench_trace = false;
+    }
+    let mut sim = Simulation::new(batch.config, job)?;
+    if score_only {
+        sim.advance_to(u64::MAX);
+        return Ok(sim.metrics());
+    }
     let manifest = sim.trace_header();
     RUN.with_borrow_mut(|slot| *slot = Some(sim));
     Ok(manifest)
@@ -45,7 +55,25 @@ fn load() -> Result<Value, &'static str> {
 
 #[no_mangle]
 pub extern "C" fn start() -> *const u8 {
-    write(load())
+    write(load(false))
+}
+
+#[no_mangle]
+pub extern "C" fn score() -> *const u8 {
+    write(load(true))
+}
+
+#[no_mangle]
+pub extern "C" fn steer() -> *const u8 {
+    write(RUN.with_borrow_mut(|slot| {
+        let helm = BYTES
+            .with_borrow(|data| serde_json::from_slice(data))
+            .map_err(|_| "Invalid helm request")?;
+        Ok(json!(slot
+            .as_mut()
+            .ok_or("No active trial")?
+            .schedule(helm)?))
+    }))
 }
 
 // Request an absolute simulation time. Return the first reached integration
@@ -57,9 +85,7 @@ pub extern "C" fn advance(target_ms: u32) -> *const u8 {
         if u64::from(target_ms) < sim.elapsed {
             return Err("Restart before rewinding");
         }
-        while sim.elapsed < u64::from(target_ms) && sim.terminal.is_none() {
-            sim.advance();
-        }
+        sim.advance_to(u64::from(target_ms));
         let value = json!({"frame":sim.snapshot(),"received":sim.io.log,
             "eligible":sim.stats.samples.len(),"metrics":sim.terminal.map(|_|sim.metrics())});
         sim.io.log.clear();

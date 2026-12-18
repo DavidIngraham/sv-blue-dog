@@ -18,6 +18,14 @@ The [selected equipment](energy.md#shared-equipment-and-its-demand) gives the se
 
 A native fixed-equipment check runs before geometry search and confirms that the numerical parameters match the selected installation. Explicit allocation studies can explore incomplete equipment budgets, but their results are separated from installation-screened alternatives. Neither status demonstrates physical qualification.
 
+### Explore the IC-01 geometry
+
+Change the original wing, hull or keel dimensions and save a proposed configuration. The sketch shows geometry only. The sizing calculation runs separately.
+
+```design-explorer
+{"src":"../assets/design-explorer/design.json"}
+```
+
 ## What the calculation means
 
 A **sailing state** is one set of speed, heading, sail trim, leeway, rudder angle and heel for a specified wind and tack. The calculation seeks a state where drive balances resistance and the sideways forces and turning moments balance. A **screen** is a pass/fail check on that result: for example, whether it makes upstream progress, fits the available energy or keeps an assembly within its handling limit.

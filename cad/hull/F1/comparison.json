@@ -1,0 +1,242 @@
+{
+  "marginsMm": {
+    "dryTray": 7.0,
+    "tieSide": 7.0,
+    "insertToCup": 0.5,
+    "bossEdge": 2.7,
+    "headEdge": 4.5,
+    "glass": 5.000000000000028,
+    "aft": 14.0,
+    "fore": 14.0,
+    "seatStock": 6.124918170003866,
+    "overlapX": 14.6,
+    "overlapZ": 9.6,
+    "cupSide": 2.0,
+    "cupTop": 2.0,
+    "header": 3.25,
+    "clearOfLip": 16.284060045517066,
+    "blindFloor": 3.0,
+    "threadEnd": 1.0,
+    "boreClearance": 0.19999999999999996,
+    "headClearance": 0.5,
+    "cover": 2.9071665217127176
+  },
+  "attachment": {
+    "F1": {
+      "peakN": 42.857142857142854,
+      "minN": 7.142857142857146
+    },
+    "F1-six": {
+      "peakN": 34.52380952380952,
+      "minN": -1.1904761904761862
+    },
+    "F1-pins": {
+      "unresolvedPeelNm": 2.4
+    }
+  },
+  "ballastOnly": {
+    "leverM": 0.3068025977887419,
+    "lateralN": 235.44,
+    "rootNm": 72.2336036233814,
+    "coupleN": 902.9200452922674
+  },
+  "heelProbeDeg": 0.7097928381112654,
+  "portFaceDepthMm": 83.79932924067374,
+  "portFaceYmm": 58.215317299393796,
+  "headEnvelopeMl": 92.4,
+  "recessMl": 140.608,
+  "dimensionsMm": {
+    "centreX": -55.0,
+    "centreZ": -109.0,
+    "seatY": 44.0,
+    "length": 136.0,
+    "height": 44.0,
+    "reveal": 0.4,
+    "surroundLength": 166.0,
+    "surroundHeight": 64.0,
+    "backing": 2.0,
+    "socketLength": 104.0,
+    "socketHeight": 26.0,
+    "socketDepth": 52.0,
+    "wall": 2.5,
+    "shoeLength": 100.0,
+    "shoeHeight": 22.0,
+    "shoeDepth": 42.0,
+    "tieWidth": 12.0,
+    "tieGauge": 3.0,
+    "pitchX": 120.0,
+    "pitchZ": 28.0,
+    "bossWidth": 10.0,
+    "bossHeight": 40.0,
+    "bossDepth": 14.0,
+    "pilot": 4.6,
+    "bore": 3.4,
+    "screw": 3.0,
+    "reach": 16.0,
+    "head": 6.0,
+    "headHeight": 2.0,
+    "recess": 7.0,
+    "land": 4.0,
+    "blindDepth": 13.0,
+    "headerDiameter": 10.0,
+    "headerLength": 16.0,
+    "opticSide": 14.0,
+    "withdrawal": 100.0
+  },
+  "probes": {
+    "gravity": 9.81,
+    "transverseFactor": 3.0,
+    "pullN": 100.0,
+    "offset": 0.01,
+    "rootCouple": 0.08,
+    "headMassProbe": 0.2
+  },
+  "provenance": {
+    "runtime": "df402e904b2d227aef4718b908adcf3630241706",
+    "sources": {
+      "models/project.sysml": "4a86796d87b7d8bd4261903f95aaa2979495118f77ca73def536d78f1758f84f",
+      "models/missions/goals.sysml": "9f29e350b05c1ca63fb188215c2b48c715ed4c37fa608c63061c6a61b7cf8d46",
+      "models/missions/hab-science.sysml": "a41a97ff3098f9a84f76005d2661466fa2310ace3c3deb948b34059625e1442e",
+      "models/missions/methane-science.sysml": "077f02f2f6539f784f38eb77fcb124f03061dcc364c76a8a7a701db05a3c0821",
+      "models/missions/persistent-monitoring.sysml": "72cc61ceadffd7d27c298d6fde04fc1cd9a047e7e9a864e20e06fa4cba62faed",
+      "models/missions/dock-monitoring.sysml": "ae921d9852059208ea20aaf463524b0d680599920fc95e9daac01441e05077cb",
+      "models/missions/wave-monitoring.sysml": "7896d05b1363287bd6d96c02a30310cceeecad3cfe3aedfa051724b189ec94a4",
+      "models/configurations/hab-study.sysml": "ecde213bd6f13a3e76dc2020bef3c5226a2c72ecdb0f40cc3e35a4ae6d702b04",
+      "models/configurations/methane-study.sysml": "9b32d2e44e4e992d1906c646b08b8a55da4a0a359393fc2f7d9ccd6f4a96bc94",
+      "models/configurations/ais.sysml": "ba81944eda321c5206d809e26414cb129028b8d6d6e87ff0dfbf77492812ccdd",
+      "models/configurations/installation-storage.sysml": "3a535f4a77e09f2352aa06073a48181ad84444f96912d218fc267a5c212f8a73",
+      "models/vehicle/architecture/power-supervisor.sysml": "c0b18e895a428cab8f59f90156dfa59b3d3e86e209b79d34fb3b7f2bf166ee2d",
+      "models/evidence/hab-literature.sysml": "ac98580652f7fbaa2fca197394d7db854d20edfb1a460549f9aa0e8d5da565ea",
+      "models/evidence/methane-literature.sysml": "b45ecef985ad6a6638e64658c1eb0bf3256579e309c92d562dcd38a852827553",
+      "models/analyses/hab-data-gaps.sysml": "92aeacb06ff92a51e47fd8e64b5c21ecef8fad11f6cd24e2d7d7096f8805210b",
+      "models/analyses/methane-monitoring.sysml": "1a43058f1b945c4a7835f5dfcd841bfcdd9cdc20f65cb94fdf1df119cfd6bdf2",
+      "models/science/mission.sysml": "4bb5b8bcf593e5aa7160d9412523bc2376a62547947bed92023ad582a34e24e8",
+      "models/science/hull.sysml": "9c6c3e83e68f30764bd204616b70439dcaf429109357b9cd4f2f1488923af396",
+      "models/science/chassis.sysml": "86703ca34b2300a285b5ac47c7664644250112d52c40456ee8ebb89938b24942",
+      "models/science/wet-labs.sysml": "72151d0652d7a612bee653a71a02c0bb89b97e33884c6b29d0264de934444a1f",
+      "models/science/requirements.sysml": "8979ae1913d76420740ddd3b7ad3c3523da52c5129e83c49266eebff89d12ff0",
+      "models/science/budget.sysml": "833b1eb696f21ec0a09cef96a02a286e397672fc39f14a4ca0a31f4d793337df",
+      "models/analyses/analysis-credibility.sysml": "4b51d572122e67c153e528817a07e96b10f374ac512f069b917768bf62cee7a5",
+      "models/vehicle/verification/regression/contracts.sysml": "300589b8ed344b04f8052dd6cc98bb5a5b2704cbf5caecf8584975a671e598ca",
+      "models/vehicle/verification/hab-queries.sysml": "f67c249d3726351e745710c5da527ac61028243e9831160841d9baf3d7ceda92",
+      "models/vehicle/verification/methane-queries.sysml": "74288f3ba5e2e82ea0b6993f1d2841c2d43a9c2bc8f9cd0599b45e3e287cc030",
+      "models/vehicle/architecture/interfaces.sysml": "f7d0fbb28e91df461ba39625055f823462808e2f3ef0ca70f2833cb466a31c0e",
+      "models/science/research.sysml": "e5ad2760b3b72fbd56825ddc841115c42eeb3c05fd74545d31007101c4f9c5d2",
+      "models/science/updates.sysml": "7b10815646990ed080f3c6af9e2a2659e9a071a6519ef038195f9549bed63b6f",
+      "models/science/passage.sysml": "e213d6960c85dc9ccc1d0cb3b3a9f21ef06e894d958dfb407b2703b27be16c8b",
+      "models/science/fairing.sysml": "5a681487827b4948cfb573b4c5c6c46d5592050c48e459a72e31ed812c9233a7",
+      "libraries/failure-analysis/FailureAnalysis.sysml": "0de74977bb67b9493f900ce8a3e37235c46490425351052d4d3ef6dfe55dc6bb",
+      "libraries/failure-analysis/FailureViews.sysml": "bf8d5272af74571782402cb33045efdc88ccbdc31b65d94c9001bc75d2820308",
+      "libraries/failure-analysis/ReviewRows.sysml": "0486366512ebd6c0e2395c876c7e36e4a235d7336ffbed8c9fcb46abf1809740"
+    },
+    "driver": "c9f7a1758bd238cafaba0e0d91294741d108f207d25827e4c7cd960580bf1243"
+  },
+  "designs": {
+    "F1": {
+      "bodies": 25,
+      "sections": 39,
+      "volumeCm3": {
+        "fixed": 144.34142294533896,
+        "face": 85.8611811148223,
+        "optic": 4.0568090781484845,
+        "head": 92.4,
+        "web": 20.83676289395044,
+        "steel": 1.1752069798548723
+      },
+      "clashes": 0
+    },
+    "F1-six": {
+      "bodies": 31,
+      "sections": 39,
+      "volumeCm3": {
+        "fixed": 144.274946844789,
+        "face": 85.20055183646713,
+        "optic": 4.0568090781484845,
+        "head": 92.4,
+        "web": 20.47114434092566,
+        "steel": 1.762810469782308
+      },
+      "clashes": 0
+    },
+    "F1-pins": {
+      "bodies": 23,
+      "sections": 39,
+      "volumeCm3": {
+        "fixed": 144.34142294533896,
+        "face": 86.6733434810479,
+        "optic": 4.0568090781484845,
+        "head": 92.4,
+        "web": 20.83676289395044,
+        "steel": 1.0621096443256397
+      },
+      "clashes": 0
+    },
+    "F1-open": {
+      "bodies": 17,
+      "sections": 39,
+      "volumeCm3": {
+        "fixed": 144.34142294533896,
+        "face": 85.86118111482234,
+        "optic": 4.056809078148484,
+        "head": 92.4,
+        "web": 20.83676289395044,
+        "steel": 0.49662296667947897
+      },
+      "clashes": 0
+    },
+    "F1-C1": {
+      "bodies": 60,
+      "sections": 64,
+      "volumeCm3": {
+        "panel": 254.50739095113974,
+        "floor": 155.1141508274374,
+        "rail": 259.1729700438195,
+        "support": 216.82921353852308,
+        "closure": 115.46078697011704,
+        "pump": 468.0,
+        "access": 180.0,
+        "lab": 1934.4,
+        "F1-fixed": 144.34142294533896,
+        "F1-face": 85.8611811148223,
+        "F1-optic": 4.0568090781484845,
+        "F1-head": 92.4,
+        "F1-web": 20.83676289395044,
+        "F1-steel": 1.1752069798548723
+      },
+      "clashes": 0
+    }
+  },
+  "boreProbeMm3": 14.889892540988512,
+  "fixedSolidPETGg": 209.77629601589754,
+  "fixedSolidPETGWithoutRimg": 99.75210066304146,
+  "solidcraft": "solidcraft-cli 0.58.0",
+  "maxOutboardMm": {
+    "Bond rim": 0.12745329078445877,
+    "Port fairing": 0.05579958204811675,
+    "Optical window": 0.0024498792311149487
+  },
+  "driver": "c80f2dfc2e474a75472820af26d24dcfd803f71cb57a42846dcc09181a714ef7",
+  "frameDriver": "a0aa19098f579f6ffdda53e8335a599d4199e2c488f4f0b3feb1d790f60d13e0",
+  "artifacts": {
+    "F1.sc": "e183dd86054ab1ad8ae981beada75c77142a3328e6116369d9134aa011ea260e",
+    "F1.step": "bdd07f1fe2cd295d54b969ea5256566372f71f2f1934fd4d0c0da4758365f063",
+    "F1.obj": "d10629584d5f88871a3630bef5652e9b44d1d9624d9d920eefabf76f4155b42d",
+    "F1.json": "cf3d03f5cd2630089bb89ec2d10b1a9bea317983aceea26ad75261ec7741b4ee",
+    "F1-six.sc": "be610fec78aca7ef94c38a5d38ae60fc88554d0cba87d59238d878c6e1efabe2",
+    "F1-six.step": "70844a17be2206f776dea79b4fae806f589db2e6482bf07af1ba2874504b4faa",
+    "F1-six.obj": "146a05ee98d2c8c3cb020a8baee14fbb99d8b3cd16b4ec17d7d1943800175f85",
+    "F1-six.json": "2f63bc2d1ae32e528eafd51a551b7d884257bdd4be639f52eb0e28f3ba0f64bd",
+    "F1-pins.sc": "529d2ffd8165ac83319a851ea6625ddfed74e98050c66ec0342f96539888f756",
+    "F1-pins.step": "63722356eb4e8ca5a04a3aedfdb4de0d673d54e4927076112a687d4ad76615e0",
+    "F1-pins.obj": "d0e371ffe5ce70e7095f7d55a7d3c71ddef7d20ea4e9b5250e089545b6513478",
+    "F1-pins.json": "d4b90723812a3a622c1f540e2e60f25342f04a8d393473cafae47216623c0c58",
+    "F1-open.sc": "6826f1777443db26cb0fab14bb142e384d4e238af740e5121882d69aa16e6a72",
+    "F1-open.step": "39f51f0ad2447142b44582d36a3cd08864d6785e3db8571e30b40b5b76bf337a",
+    "F1-open.obj": "6639ae5da49853c2527d85e634ff196119b8e6bf0380871aba5fef379edbe63f",
+    "F1-open.json": "922e45201a367e4cab10bd6223cb4065e54b636508e46e06fe28e6997c75fd1a",
+    "F1-C1.sc": "006f539a73d6b8777b0858d900eb4e0e047590167ece00aea84640990ab23d70",
+    "F1-C1.step": "ad7c73ecf353249c39a2b4e8aa8edfb37b36627bc814f9419e0cb5b430729e8f",
+    "F1-C1.obj": "be22e3c849310687871f83784dd225eb367761f9c8b24585c79ca3e5fc282193",
+    "F1-C1.json": "7d08325fa5ada2b9a6753f96510fb131c2cfdbe1eb3de993562c29c20a566f0d"
+  }
+}

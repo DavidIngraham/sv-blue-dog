@@ -1,8 +1,10 @@
-# Mission, context and architecture
+# From a survey plan to a water sample
 
-[Science mission](index.md) · [Gorge archive](archive.md)
+[Series guide](index.md) · Previous · [Following a decision in SysML](methods/modeling.md)
 
 ## How should a monitoring campaign work?
+
+Consider a return pass at noon. I need to bring together the boat’s position, the depth of the optical window and a reading from a station ashore or on a mooring. If the station’s clock was wrong by an hour, a perfect track on the map won’t rescue the comparison.
 
 A researcher and a reference partner choose one question, a reach and a schedule. The operator checks access, traffic coverage and recovery before releasing the boat. Blue Dog repeats a transect or holds an observation area, records conditions and instrument status, then returns before spending its protected recovery energy. Shore review pairs records with the reference and accounts for every missing interval.
 
@@ -17,13 +19,19 @@ The [SC-01 architecture](../models/science/mission.sysml) separates a **visit** 
 | Sail or assist | Wing and rudder drives with an optional electronic speed controller (ESC) | Keep motor power inhibited without authority. Retain independent retrieval. |
 | Validate and service | Investigator, reference partner and retrieval team | Record missed visits, failed sorties and actual labour. |
 
-The [C1 bonded frame](structures-and-recovery.md#what-stays-bonded) stays inside the glassed H1 hull. I can remove each sealed equipment assembly on its own external feet. The two actuators and navigation module have independent enclosures. A fixed mast tube and an isolated rudder compartment separate shaft leakage from the main bay. The forward wall sits 275 mm ahead of mid-length. A permanent lid isolates the lower keel from the sump. Removing the wet lab leaves that lid intact. The wing carries its own protected electronics.
+The [C1 bonded frame](structures-and-recovery.md#what-stays-bonded) stays inside the glassed H1 hull. I can remove each sealed equipment assembly on its own external feet. The two actuators and navigation module have independent enclosures. A fixed mast tube and an isolated rudder compartment separate shaft leakage from the main bay. The forward wall sits 275 mm ahead of mid-length. The integral candidate isolates the lower keel with a permanent lid. The [modular candidate](structures-and-recovery.md#would-i-take-the-entire-keel-off) closes the hull, blade and ballast shoe separately. The lab can come off with both joints locked. The wing carries its own protected electronics.
 
-One sealed enclosure holds the control and power boards. The battery stays removable without opening it. The optional ESC has a separately protected branch. Compare CAN and low-power differential serial on the same actuator workload before choosing a bus. There is no onboard vision processor or camera array. A proposed [power and firmware service](#how-can-the-boat-update-its-own-communications-path) is retained for interface review. The firmware study assumes one controller with an independent local recovery path.
+One sealed enclosure holds the control and power boards. The battery stays removable without opening it. The optional ESC has a separately protected branch. I want to measure the energy cost of a Controller Area Network (CAN) against a simpler serial link under the same actuator workload. The [update procedure](#how-can-the-boat-update-its-own-communications-path) has to work over whichever link I choose. The firmware study assumes one controller with an independent local recovery path.
 
 A leak monitor watches the central sump. The powered response to confirmed ingress is to suspend sampling, record the gap and request recovery. The design reserves space for a future pump. It has no discharge fitting, active pump branch or pumping credit. The current energy allowance includes the leak watch in the control load pending measurement.
 
-[Read the system requirements](requirements.md).
+## Where would solar charging go?
+
+For the [summer trial](energy.md#can-solar-carry-a-two-week-survey) I would add one removable charger board in the core. It would collect eight protected deck branches on one maximum power point tracker, manage charging within pack limits and report generation and faults to VC1. PD1 and the pack retain independent protection. VC1 still decides whether a leg leaves enough energy to return.
+
+If the wing earns its weight, I would test a second tracker on the same board for its two faces. That assumes a suitable separate power path across the rotating joint. A converter aloft may be necessary if contact losses or wiring rule out that path. The [candidate interfaces](../models/science/solar.sysml) leave electrical ratings open. A disconnected charger, an unpowered controller and a battery removed in daylight all need bench checks.
+
+## What stays ashore?
 
 The [ecological sampling study](ecological-sampling.md) places the boat within a scientific observation system: remote imagery, fixed stations, mobile samples, a benthic field team, laboratory assays and data curation. The methane extension adds mobile gas mapping, chamber flux observations and fixed event references, with separate typed concentration and flux records. The [candidate labs](results.md#which-wet-lab-goes-on-the-boat) share a vessel interface. The instrument models and detailed connectors are still open.
 
@@ -31,20 +39,18 @@ The [persistent river mission](../models/missions/persistent-monitoring.sysml) a
 
 The [dock-supported concept](../models/missions/dock-monitoring.sysml) allocates scheduling, return guidance, capture confirmation, charging, fixed reference observations and human servicing to distinct roles. A sheltered floating dock receives shore power; the mobile craft performs sorties and returns with energy for retries. Electric and motor-sailing boats share that arrangement. Localization, mechanical capture, electrical connection and sensor servicing remain unselected interfaces. The simulator exercises a conceptual cycle, not these physical interfaces.
 
-The [wave-monitoring allocation](../models/missions/wave-monitoring.sysml) asks guidance to resolve motion relative to air and water. The payload must decide whether motion permits an observation. The campaign study supplies environmental conditions directly. In the [sailing experiment](archive/simulation-studies.md#what-can-the-boat-infer-while-turning), the controller instead estimates its own vertical motion from delayed measurements. Testing either responsibility on the river would need synchronized attitude, apparent wind, water-relative speed, position, propulsion and instrument status.
+Waves complicate the handoff. The boat may still be steering well while the inlet draws air. I need the lab to report when motion spoils a measurement. The [wave study](simulation-studies.md#waves-apparent-wind-and-the-assistance-envelope) uses assumed motion limits. I’ll need synchronized records of attitude, wind, water speed, propulsion and instrument status to replace those assumptions.
 
 ## How do I change laboratories?
 
 I would change labs on a workshop bench between campaigns. That lets me use fasteners, replace seals and run a leak test before launch. The separate battery service target still applies to the battery. A lab change has no turnaround target.
 
-In the [H1 swept keel](structures-and-recovery.md) I would lower the lab into the keel root through a deck opening. A replaceable window or blank would sit flush with the fixed outer skin. The following sketch shows the generic service boundaries. Its external mounting example is a bench fixture. H1 moves the retainer inside the fairing.
-
-![Bench fixture showing the bolted lab and dry cable connection separated from the sealed electronics.](figures/workshop-lab.svg)
+The [F1 port fairing](structures-and-recovery.md#where-does-the-science-payload-go) separates the instrument from its dry support equipment. The trial head comes out through the side of the keel. The [HAB-01A packaging check](results.md#can-i-fit-the-bloom-sensors) leaves the actual optical mount open. Its closed receiver remains bonded to the hull. I lift the dry tray through the deck. I have to register both pieces as one laboratory before using any readings.
 
 | What stays on the boat | What travels with the lab |
 | --- | --- |
-| Mounting seat with a defined alignment surface and bolted retainer | Matching foot, fairing, measured sensor offset and a known installed mass |
-| Dry connector compartment behind a service cover, separate from the sealed electronics core | Cable tail, replaceable cable seal and strain relief |
+| Fixed frame, sealed pocket and blind seats | Shaped panel, sealed head, measured sensor offset and wet mass |
+| Potted header and a separate dry connector bay | Mating interface, protected wiring and removable dry tray |
 | PD1 protected power output under PS1 supervision | Local conversion, instrument controller and any pumps or wipers |
 | VC1 controller, position, time, attitude and observation journal | Sensor serials, channel definitions, calibration history and raw readings |
 | Dry boundary around the hull electronics | All tubing, membranes, sample vessels and surfaces that contact the sample |
@@ -53,7 +59,7 @@ For a change I first secure the specimens and close the observation log. I verif
 
 The [wet-lab model](../models/science/wet-labs.sysml) separates the power feed, identification and scheduling messages, and observation records. VC1 checks the reported hardware, firmware, calibration and load profile against the campaign plan. It issues a new installation number after a change, restart or disconnect. A late record keeps the original number for review. It cannot earn credit under the replacement. Reset recovery can recheck an unchanged fit without physically exchanging it.
 
-The next mechanical decisions are seat location, clear water flow, cable routing, loading and fastener pattern. The general carrier allows different fairings. On H1 I would hold the outer shape fixed and change the internal adapter. I would compare an isolated serial link and CAN using measured load and actual cable lengths before choosing the electrical connector.
+The first head has 92 mL of gross instrument space. I need to compare that with actual optics and electronics. An intake or a membrane would require a different panel and a new sealing test. The six proposed labs do not all fit by assumption.
 
 ## Which equipment moves with the wing?
 
@@ -73,9 +79,9 @@ package Page_science {
 
 SC-011 applies to every fitted image that supports replacement and all project firmware. The gateway, vessel controller and power supervisor must each be recoverable when their normal communication partner is unavailable.
 
-The [bank supervisor](../cad/power/PS1/README.md) can power the vessel controller with its drive outputs inhibited. Its own update must survive loss of that controller. Stage locally, update only one supervisor at a time and retain a known-good boot path. The [primary and recovery links](../models/vehicle/architecture/power-supervisor.sysml) carry expiring requests and independent voltage feedback. Reset invalidates the previous authority.
+The [bank supervisor](../cad/power/PS1/README.md) can power the vessel controller with its drive outputs inhibited. Its own update must survive loss of that controller. Stage locally, update only one supervisor at a time and retain a known-good boot path. The [supervisor interface](../models/vehicle/architecture/power-supervisor.sysml) carries expiring requests and independent voltage feedback. The proposed boat has one main controller. I need to demonstrate recovery while that controller is offline. Reset invalidates the previous authority.
 
-I selected the [SARA-R510S-01B LTE-M module](../models/configurations/installation-shared.sysml) for the combined mast carrier. The gateway owns its local 1.8 V serial interface, with hardware flow control and wake signals. The proposed two-contact rotary link multiplexes traffic between the gateway and the hull. A report from the N1 travels over a local serial port and through the gateway to the vessel controller. The [service model](../models/science/updates.sysml) defines logical sessions over those links. The detailed electrical routing, timing, storage capacity and fault containment still need proof.
+I selected the [SARA-R510S-01B cellular module](../models/science/mission.sysml) for the combined mast carrier. The gateway owns its local 1.8 V serial interface, with hardware flow control and wake signals. The proposed two-contact rotary link multiplexes traffic between the gateway and the hull. A report from the N1 travels over a local serial port and through the gateway to the vessel controller. The [service model](../models/science/updates.sysml) defines logical sessions over those links. The detailed electrical routing, timing, storage capacity and fault containment still need proof.
 
 | Boundary | Data and authority | Consequence of loss |
 |---|---|---|
@@ -89,7 +95,7 @@ The [MAX-M10S production notice](https://content.u-blox.com/sites/default/files/
 
 The [SARA integration guide](https://content.u-blox.com/sites/default/files/SARA-R5_SysIntegrManual_UBX-19041356.pdf) describes host-driven firmware transfer. I still need to prove recovery when the modem itself stops responding. For the optional [ExpressLRS receiver](https://www.expresslrs.org/quick-start/receivers/updating/), the gateway needs access to boot entry and power even after a failed flash. The current N1 four-pin plug carries no independent reset or boot selection.
 
-The [W1 Rev B bench candidate](../models/configurations/ultrasonic-wind-w1b.sysml) uses an STM32G431 instead of the W1 Rev A STM32L432. If fitted, register it as a separate hardware and image identity, reject the other revision’s image and repeat the recovery test. Classify vendor support before deciding whether a hardware change is necessary.
+The ultrasonic wind head illustrates why the hardware revision matters. Two boards can report wind over the same link and need different firmware. I would try an incompatible image on the bench and check that the head refuses it while keeping its working software. For now I carry the [60 mW wind allowance](../models/science/budget.sysml) until I can measure the complete head, including its interface.
 
 These six sequences describe proposed interactions. The [acceptance plan](../models/science/requirements.sysml) requires an installed test for each applicable image. Neither a sequence nor a successful download establishes that the boat can recover.
 
@@ -152,3 +158,7 @@ Apply this sequence to one modem, gateway, coordinator or boot stage at a time. 
 ```
 
 </details>
+
+---
+
+Continue with [What goes aboard?](results.md).

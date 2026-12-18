@@ -8,6 +8,10 @@ Each method article starts with a question about the active campaign. Explain a 
 
 Use scoped `sysml-view` fences for diagrams and `sysml-report` for a named native document. See the [architecture](../architecture.md) and [passage comparison](../simulation-studies.md#can-the-boat-get-to-the-reach-and-back). The public build resolves these against the [SC-01 sources](../../models/science/sources.json). Missing dependencies should fail the build. Keep the facts and calculations in the model.
 
+## Interactive studies
+
+The [hull comparison](../restarting-sv-blue-dog.md#try-fitting-the-lab-into-the-boat) and [passage cases](../mission-simulation.md#how-does-the-boat-reach-the-first-station) use `science-explorer` fences. The `view` field selects `hull` or `passage`. The [exporter](../../tools/publishing/science_explorer.py) writes the H1 geometry and SC-01 passage results to `assets/science.json` with their source fingerprints and runtime. It checks both studies used the same model. The controls display calculated cases only. Keep a worked example in the text so the conclusion survives without JavaScript.
+
 ## Reproduce the publication
 
 Run `uv run python -m tools.boat_analysis.cli prepare` and `uv run python -m tools.publishing.build`. The HTML site and Markdown imports under `build/site` contain the active methods and a single [archive guide](../archive.md). Material under `docs/archive/` remains available in the repository. Historical source links resolve against the build revision.

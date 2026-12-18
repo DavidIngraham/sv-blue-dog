@@ -193,4 +193,5 @@ package BlueDogStudyApplicability {
     metadata w1cTime : WindInstrument about BlueDogAnalysisUltrasonicWindW1C::Timing;
     metadata w1cCost : WindInstrument about BlueDogAnalysisUltrasonicWindW1C::Cost;
     metadata w1cPower : WindInstrument about BlueDogAnalysisUltrasonicWindW1C::Power;
+    metadata w1eScreen : WindInstrument about BlueDogAnalysisUltrasonicWindW1E::Screen;
 }

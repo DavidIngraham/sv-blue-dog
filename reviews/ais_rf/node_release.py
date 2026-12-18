@@ -74,7 +74,17 @@ def bundle(name, paths):
     """Create a flat fab ZIP or preserve local libraries for KiCad."""
     with zipfile.ZipFile(D / name, "w", zipfile.ZIP_DEFLATED) as z:
         for f in sorted(paths):
-            z.write(f, f.relative_to(D) if f.is_relative_to(D) else f.name)
+            if f.name == "fp-lib-table":
+                logo = D.parents[1] / "BlueDog.pretty/BlueDog_18mm.kicad_mod"
+                z.write(logo, logo.relative_to(D.parents[1]))
+                swd = logo.with_name("SWD_Pogo_6.kicad_mod")
+                z.write(swd, swd.relative_to(D.parents[1]))
+                z.writestr(
+                    f.name,
+                    f.read_text().replace("../../BlueDog.pretty", "BlueDog.pretty"),
+                )
+            else:
+                z.write(f, f.relative_to(D) if f.is_relative_to(D) else f.name)
     with zipfile.ZipFile(D / name) as z:
         assert z.testzip() is None
 
@@ -189,16 +199,30 @@ def main():
                 ],
             ]
         )
+    pcb = D / "Node_AIS.kicad_pcb"
+    layout = json.loads(pcb.with_name("JLC-layout.json").read_text())
+    if (
+        layout["issues"]
+        or layout["sha256"] != hashlib.sha256(pcb.read_bytes()).hexdigest()
+    ):
+        raise ValueError("Refresh tools/jlc_layout.py checks before packaging")
+    for ext in (".kicad_pro", ".kicad_dru"):
+        if (
+            hashlib.sha256(pcb.with_suffix(ext).read_bytes()).hexdigest()
+            != layout["ruleHashes"][ext]
+        ):
+            raise ValueError("JLC layout rules changed")
     bundle("N1-bare.zip", files)
     bundle("N1-stencil.zip", [paste])
     bundle(
         "N1-KiCad.zip",
         [
             D / "fp-lib-table",
+            D / "JLC-layout.json",
             D / "sym-lib-table",
             D / "Node.kicad_sym",
             *D.glob("Node.pretty/*.kicad_mod"),
-            *(D / ("Node_AIS.kicad_" + ext) for ext in ["sch", "pcb", "pro"]),
+            *(D / ("Node_AIS.kicad_" + ext) for ext in ["sch", "pcb", "pro", "dru"]),
             *(D / (s + ".step") for s in ["WL33", "TPS62162", "TPD1E01", "ADT1"]),
         ],
     )

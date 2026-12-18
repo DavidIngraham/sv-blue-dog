@@ -1,10 +1,14 @@
 # W1: compact reflected-path masthead wind sensor
 
+For the Rev F wind-only first article see the [board](../../cad/wind/W1F/README.md) and [firmware, waveform replay and bench procedure](../../packages/w1f/README.md).
+
 The [Rev B bench design](../../cad/wind/W1B/README.md) uses a single central support, four adjacent chords and two simultaneous receivers. See the [fixture drawing](../../cad/wind/W1B/W1-Geometry.pdf), [circuit](../../cad/wind/W1B/W1-Schematic.pdf), [probe map](../../cad/wind/W1B/W1-Bench.pdf) and [reproduction steps](rev_b/README.md). The [configuration](../../models/configurations/ultrasonic-wind-w1b.sysml) and [native study](../../models/analyses/ultrasonic-wind-w1b.sysml) put the four-shot estimate at 1.40 mW at 1 Hz and $99.73 with contingency. The next test is whether both neighboring returns follow a 4 mm reflector displacement despite drive leakage. No installed credit applies.
 
 The [Rev C bench design](../../cad/wind/W1C/README.md) implements the hybrid option from the [receiver investigation](frontend/README.md) with 470 Ω drive arms. It retains both raw channels and fits 82 placements. See the [reproduction steps](rev_c/README.md) and [audited board](../../cad/wind/W1C/Checks.json). Rev B remains the comparison board.
 
 The [Rev D assembly comparison](../../cad/wind/W1D/README.md) evaluates a leaded buffer and discrete resistors for top-only JLC assembly. The [reproduction steps](rev_d/README.md) cover the shared Rev C inputs, separate driver assumptions and supplier files.
+
+The [43 mm Rev E study](../../cad/wind/W1E/README.md) pairs a 40 mm Economic assembly candidate with 10 mm sealed elements. The [gap sweep](../../cad/wind/W1E/Geometry.csv) favors a 29 mm gap. Confirm the simultaneous 22 µs shift with and without the post before ordering a batch. The [cost cases](../../cad/wind/W1E/After-layout.csv) include the entire 50-piece minimum and import assumptions. See [reproduction notes](rev_e/README.md).
 
 ## Rev A opposite-pair baseline
 

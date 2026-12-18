@@ -1,6 +1,21 @@
 #ifndef BLUE_DOG_N1_RECEIVER_H
 #define BLUE_DOG_N1_RECEIVER_H
 
+#if defined(N1_LEAN) && defined(N1_FIXED_ONLY)
+#error "Choose one N1 receiver configuration"
+#endif
+
+#ifdef N1_LEAN
+#define N1_DECIMATION 5
+#define N1_WINDOW 31
+#ifndef N1_LEGACY
+#define N1_EQ
+#endif
+#else
+#define N1_DECIMATION 4
+#define N1_WINDOW 39
+#endif
+
 #include <stdint.h>
 #include <stddef.h>
 
@@ -8,21 +23,69 @@
  * 161.9875 MHz. Reset on every discontinuity. Never combine clock epochs.
  * No dynamic memory. One instance per ADC stream. */
 typedef struct {
-    uint16_t phase, bits, history;
-    uint8_t last, collecting, raw[51];
+    uint16_t phase, bits;
+#ifdef N1_LEAN
+    uint32_t history;
+#else
+    uint16_t history;
+#endif
+    uint8_t last, collecting;
+#ifdef N1_LEAN
+    uint16_t decoded, crc;
+    uint8_t ones, raw[41];
+#else
+    uint8_t raw[51];
+#endif
 } n1_lane;
 
 typedef struct {
     /* Mirrored delay lines keep the FIR inner loop free of wrap tests. */
-    int16_t i[66], q[66], last_i, last_q;
+#ifdef N1_LEAN
+    uint16_t clock, phase;
+#else
+    int16_t i[66], q[66];
+#endif
+    int16_t last_i, last_q;
     uint32_t delivered, last_sample;
+#ifndef N1_LEAN
     n1_lane lane[12];
+#endif
+#ifndef N1_FIXED_ONLY
+    /* Approximately twelve training symbols at the decimated rate. */
+    int32_t cross[N1_WINDOW], dot[N1_WINDOW];
+    unsigned cursor;
+#ifdef N1_LEAN
+    int32_t sum_cross, sum_dot, ref_cross, ref_dot, previous;
+    unsigned hold, scale;
+#ifdef N1_EQ
+    int16_t delay[6];
+    uint8_t pending, length, winner;
+    uint32_t conflicts;
+#endif
+    n1_lane adaptive[4];
+#else
+    int64_t sum_cross, sum_dot;
+    struct {
+        n1_lane lane;
+        int32_t cross, dot;
+        unsigned hold;
+    } adaptive[4];
+#endif
+#endif
 } n1_channel;
 
 typedef struct {
-    n1_channel channel[2];
+#ifdef N1_LEAN
+    /* Both channels use the same raw window, mirrored at wrap. */
+    int32_t i[70], q[70];
+#ifdef N1_EQ
+    uint32_t overload_windows;
+    uint8_t rails, observed;
+#endif
+#endif
     uint32_t samples;
-    uint8_t head, oscillator;
+    uint8_t head, oscillator, decimator;
+    n1_channel channel[2];
 } n1_receiver;
 
 /* Payload valid only during callback. Channel 0 is 161.975 MHz and 1 is

@@ -1,6 +1,6 @@
 # Power and energy for repeated visits
 
-[Science mission](index.md) · [Gorge archive](archive.md)
+[Series guide](index.md) · Previous · [When a motor helps](recovery-propulsion.md)
 
 ## How many visits can one charge support?
 
@@ -17,11 +17,46 @@ A removable 4S8P pack is a sizing probe. Its 501.12 Wh nameplate gives 350.78 Wh
 
 Even perfect scheduling would require at least three full pack allocations under sail or four with that assistance, with very little margin. These are lower bounds. No credit is taken for a dock or solar panel. Signaling, payload warmup, bulk transfers, pack overhead, rotary losses and survival demand still need measurements. The screen cannot prove peak capability, a return route or a battery exchange interval.
 
-Measure power at the battery while recording instrument state and actuator commands. Then replay full sorties with missed docking, lost radio, wind shifts and service delays. The [bank supervisor](../cad/power/PS1/README.md) handles voltage recovery separately from the energy reserve.
+## Can solar carry a two-week survey?
+
+I would try **two deck strips feeding one charger**. A full pack leaves a gap of 39.66 Wh per day under sail or 59.66 Wh with daily assistance. Those are average contributions needed over 14 days after losses. Repeating indefinitely would take the full daily load. Surplus energy spills when the battery fills, so the order of sunny and overcast days matters.
+
+I tried a midnight departure every day with enough weather left for a fortnight in a [three-year river proxy](simulation-studies.md#how-often-would-solar-keep-the-pack-above-reserve). Each count records starts that stayed strictly above reserve.
+
+| H1 option | Peak at 1,000 W/m² | Added mass | June–August, 276 starts | December–February, 258 starts | All 1,083 starts |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Battery alone | 0 W | 0 | 0 | 0 | 0 |
+| Deck | 21.6 W | 416 g | 276 | 0 | 629 |
+| Wing | 20 W per face | 600 g | 276 | 106 | 833 |
+| Both | Deck plus one directly lit face | 816 g | 276 | 166 | 964 |
+
+![Worst energy above reserve by start month. Deck clears April through August, wing April through September and combined February through September.](figures/h1-solar.svg)
+
+The wing catches low sun but puts mass high above the water. Its opposite faces cannot both point at the sun. With both faces fitted, the upright stability measure called metacentric height falls from 47 to 34 mm. With deck cells alone it stays near 46 mm. Even the combined case ran short by 245 Wh in the worst fortnight. I would plan for battery service or shorter campaigns in winter.
+
+### How many panels need separate tracking?
+
+Cells connected in series carry the same current, so one shaded cell can limit its neighbours. I would divide each 600 × 90 mm strip into **four 150 × 90 mm electrical sections**. Bring out the eight branches separately, block reverse current and parallel them at matched voltage. Two sealed laminates could contain all eight sections.
+
+A maximum power point tracker (MPPT) adjusts operating voltage to extract power. On the finer shadow grid one tracker gave 85.9 Wh per summer day before curtailment. One per side gave 85.6 Wh. That small difference depends on voltage matching and controller losses. I would leave the two sides separable for a bench comparison. The [charger allocation](architecture.md#where-would-solar-charging-go) leaves room to test the wing separately.
+
+## How much of the load comes from steering?
+
+The 1 W allowance for both drives accounts for 24 Wh per day. In [short H1 trials](simulation-studies.md#when-does-steering-save-energy) the economy pilot averaged 655 mW and the adaptive pilot averaged 597 mW across the same courses. Only the difference between pilots measures savings from control. The gap below 1 W also reflects the assumed motors, weather and time spent on each course. I retain the full allowance until I have measured a representative duty cycle.
+
+With the [crescent and two worm drives](simulation-studies.md#can-a-faster-wing-cost-more-per-reading), the adaptive pilot averaged 246 mW in swell. The combined drives reached 8.40 W over a 10 ms step. The motors can sleep under load in this model. I need to verify that holding behavior and measure shorter peaks before sizing the supply. The faster passages also yielded fewer sampling opportunities.
+
+With the [expanded wing response](simulation-studies.md#can-heel-control-improve-coverage), selective survey steering increased average wing demand from 130 to 249 mW in swell. Rudder demand changed from 97 to 100 mW. The highest combined 10 ms demand reached 9.20 W. Sailing the same lines took an extra 556 seconds. The other loads averaged 1.49 W throughout, so the extra time accounts for 0.23 Wh of the 0.38 Wh increase. The boat covered more of each line and spent 12.20 mWh per covered section against 14.39 for adaptive.
+
+In the [upwind comparison](simulation-studies.md#can-the-boat-sample-while-sailing-upwind), mean drive demand rose from 472 to 487 mW. The wing took 378 mW and the rudder 109 mW during the new passes. Of the extra 0.147 Wh spent on eight upwind lines, 0.106 Wh went to other loads during the extra 256 seconds at sea. More stable sampling can cost more even when peak drive power falls.
+
+The [endpoint pilot](simulation-studies.md#can-the-pilot-cover-both-ends-of-the-line) spent 1.206 Wh over eight upwind lines in swell. Mean wing and rudder demand reached 411 and 116 mW. On the full set of 32 outward runs its drive demand averaged 393 mW and reached 9.20 W over a 10 ms step. The battery cost of covering an upwind section fell by 16%. Across all courses, the cost per covered section increased slightly from 11.28 to 11.48 mWh.
+
+The [leg-release trial](simulation-studies.md#what-changes-when-the-pilot-checks-headway) checks return progress separately from the 8 Wh allowance. On [twelve new returns](simulation-studies.md#which-assumptions-matter-most-before-building-h1), a 0.30 m/s adverse change in current raised total home energy from 0.569 to 1.353 Wh. Other onboard loads accounted for 0.654 Wh of the increase as the boat spent longer on the water. I still need measured pack current and return times in adverse current. Then I can replay full sorties with missed docking, lost radio, wind shifts and service delays. The [bank supervisor](../cad/power/PS1/README.md) handles voltage recovery separately from the energy reserve.
 
 ## How does the boat recover from a voltage dip?
 
-The [PS1 design](../cad/power/PS1/README.md) puts a small supervisor on each protected bank. Its [control contract](../models/vehicle/architecture/power-supervisor.sysml) separates supply qualification from the vessel controller’s permission to move. The [KiCad circuit](../cad/power/PS1/PS1.kicad_sch) clears drive permission in hardware. Restoring voltage leaves the latch off until the controller grants a fresh start. The proposed 20 mW standby target per island must fit inside the existing support allowance.
+The [PS1 design](../cad/power/PS1/README.md) provides the supervisor for the removable pack. Its [control contract](../models/vehicle/architecture/power-supervisor.sysml) separates supply qualification from the vessel controller’s permission to move. The [KiCad circuit](../cad/power/PS1/PS1.kicad_sch) clears drive permission in hardware. Restoring voltage leaves the latch off until the controller grants a fresh start. The proposed 20 mW supervisor standby target must fit inside the existing support allowance.
 
 A motor start or a radio burst may pull a supply below the regulator’s operating range while the battery still has enough energy for the voyage. Once the load drops out, the voltage rises. Restarting on that rebound can repeat the failure. [Analog Devices explains the effect of supply resistance on lockout](https://www.analog.com/en/resources/analog-dialogue/articles/2021/02/18/14/04/adding-hysteresis-for-smooth-undervoltage-and-overvoltage-lockout.html).
 
@@ -32,7 +67,7 @@ I would qualify each load rail against the removable trial pack. Average pack vo
 | A cell or rail reaches its falling threshold, protection trips or observations expire | Inhibit affected loads immediately. Keep independent protection active. Record the cause and block firmware activation. |
 | Voltage rebounds after shedding the load | Stay inhibited. Require both cell and rail to reach their higher release limits continuously under a representative test load. A gap or dip restarts the timer. |
 | The supply passes the test | Restore the controller and safety observations first. Reconcile the update journal and control ownership, then restore required services in stages. Check the rail after each step. Defer batch transfers and optional loads. |
-| A stage collapses or the controller resets | Drop qualification. Retain failed starts across resets. Lock out automatic retries at the configured limit until local inspection and recommissioning. Check the independent bank separately. |
+| A stage collapses or the controller resets | Drop qualification. Retain failed starts across resets. Lock out automatic retries at the configured limit until local inspection and recommissioning. Keep the drive inhibited until the controller can establish fresh authority. |
 
 A qualified rail grants no permission to move. The controller must still evaluate return and reserve energy and require fresh authority. The [passage screen](simulation-studies.md#can-the-boat-get-to-the-reach-and-back) charges for the return before counting any on-station time.
 
@@ -45,13 +80,17 @@ The proposed modes apply to the whole vessel. A controller restart cannot cancel
 | Mode | Allowed activity and exit condition |
 | --- | --- |
 | Storage | Disconnect discretionary loads and inhibit motion. Measure standing drain and verify a local wake path. |
-| Isolated exchange | Between attempts, hold local isolation and verify no energy at the accessible interface from either pack, charger, solar or service leads. The removed pack remains live internally. No hot swap. |
+| Isolated exchange | With the boat ashore, hold local isolation and verify that the pack, charger and any generation or service leads cannot energize the accessible interface. The removed pack remains live internally. No hot swap. |
 | Charge only | Permit protected charging within cell and temperature limits in dry conditions. Inhibit motion and exchange. |
 | Powered diagnostics | Supply only the intended service circuits with limited current. Prevent backfeed and keep drives inhibited. |
 | Recommissioning | Require local release. Check pack identity, polarity, retention, seals and protection. Qualify the rails in stages before a controlled actuator check. |
 | Operation | Apply normal authority, reserve and fault rules. An ordinary brownout can recover autonomously within the retry budget. |
 
 I would time the complete exchange against [SC-008](requirements.md), including isolation, seal inspection, local release and reinstatement with hand tools.
+
+## What happens to the survey during an exchange?
+
+A pack change can take a perfectly good instrument off the water at the wrong time. I’d log the last accepted reading, isolation time, new pack identity and the first verified reading after restart. A window missed during service stays in the [record of gaps](reliability.md).
 
 ## Where does the energy decision sit?
 
@@ -66,3 +105,7 @@ package SciencePowerArticle {
 ```
 
 The pack and power supervisor protect the supply. The controller decides whether an extra leg still leaves enough energy for return. A working supply alone cannot settle that decision.
+
+---
+
+Continue with [Finding gaps in the record](reliability.md).

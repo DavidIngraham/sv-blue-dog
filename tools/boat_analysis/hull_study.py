@@ -103,6 +103,24 @@ def ticks(args, p, r, key, out):
     )
 
 
+def candidate(index):
+    """Return the live installation and the fingerprint used by every H1 tick job."""
+    base, native = hull.baseline()
+    p = hull.variant(base, index)
+    data = dict(
+        chassis=chassis.inputs(),
+        configuration="SC-01-H1",
+        index=index,
+        inputs=p,
+        native=native,
+        geometry=hull.evaluate(p),
+    )
+    key = hashlib.sha256(
+        json.dumps(data, sort_keys=True, allow_nan=False).encode()
+    ).hexdigest()
+    return base, dict(**data, fingerprint=key)
+
+
 def run(args):
     """Export a new directory, refusing to mix candidates or reuse previous outputs."""
     out = (
@@ -132,23 +150,11 @@ def run(args):
             ]
         )
     hashes = source_hashes(drivers)
-    base, native = hull.baseline()
-    p = hull.variant(base, args.index)
-    r = hull.evaluate(p)
-    c = chassis.inputs()
-    data = dict(
-        chassis=c,
-        configuration="SC-01-H1",
-        index=args.index,
-        inputs=p,
-        native=native,
-        geometry=r,
-    )
-    key = hashlib.sha256(
-        json.dumps(data, sort_keys=True, allow_nan=False).encode()
-    ).hexdigest()
+    base, data = candidate(args.index)
+    p, r, c = data["inputs"], data["geometry"], data["chassis"]
+    key, native = data["fingerprint"], data["native"]
     out.mkdir(parents=True, exist_ok=False)
-    loop.write(out / "candidate.json", dict(**data, fingerprint=key))
+    loop.write(out / "candidate.json", data)
     provenance = dict(fingerprint=key, sources=hashes, runtime=native["runtime"])
     hull_drawing.draw(out, p, r)
     if args.grid:

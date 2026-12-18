@@ -27,6 +27,8 @@ pub struct Installation {
 #[serde(rename_all = "camelCase", deny_unknown_fields)]
 pub struct Section {
     #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub flow: Option<Flow>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
     pub installation: Option<Installation>,
     pub version: u8,
     pub scale: f64,
@@ -44,8 +46,38 @@ pub struct Section {
     nu: f64,
     min_re: f64,
 }
+/// Four corners in order: nominal, spanwise, slow, slow with spanwise
+/// flow. Each row gives alpha and CL/CD/CM on the two physical edges.
+#[derive(Deserialize, Serialize, Debug, Clone)]
+#[serde(deny_unknown_fields)]
+pub struct Flow {
+    speeds: [f64; 2],
+    beta_deg: f64,
+    tables: [Vec<[f64; 7]>; 4],
+}
+impl Flow {
+    fn valid(&self) -> bool {
+        self.speeds[0] > self.speeds[1]
+            && self.speeds[1] > 0.
+            && (1.0..=60.).contains(&self.beta_deg)
+            && self.tables.iter().all(|rows| {
+                rows.len() >= 3
+                    && rows.len() == self.tables[0].len()
+                    && rows.windows(2).all(|p| p[0][0] < p[1][0])
+                    && rows.iter().zip(&self.tables[0]).all(|(r, first)| {
+                        r[0] == first[0]
+                            && r[0].abs() < 90.
+                            && r[2] >= 0.
+                            && r[5] >= 0.
+                            && r[1..].iter().all(|x| x.abs() < 5.)
+                    })
+            })
+    }
+}
 #[derive(Serialize, Clone, Copy, Debug, Default)]
 pub struct Sample {
+    #[serde(skip)]
+    pub recovery_rate: f64,
     pub incidence_deg: f64,
     pub reverse: bool,
     pub reynolds: f64,
@@ -62,6 +94,13 @@ fn ramp(x: f64) -> f64 {
 }
 
 impl Section {
+    pub fn outside(&self, s: &Sample, roll: f64) -> (bool, bool, bool) {
+        (
+            s.reynolds < self.min_re,
+            roll.to_degrees().abs() > self.heel,
+            !(self.low..=self.high).contains(&s.incidence_deg),
+        )
+    }
     pub fn neutral(&self) -> f64 {
         self.installation.and_then(|i| i.neutral_rad).unwrap_or(0.)
     }
@@ -117,6 +156,14 @@ impl Section {
             && self.limit > 0.
             && self.nu > 0.
             && self.min_re > 0.
+            && self.flow.as_ref().is_none_or(|g| {
+                c.loft.is_some()
+                    && self.version == 2
+                    && g.valid()
+                    && self.forward.len() >= 2
+                    && g.tables[0][0][0] < self.forward[0][0]
+                    && g.tables[0].last().unwrap()[0] > self.forward.last().unwrap()[0]
+            })
             && self.shape.len() >= 3
             && self.shape[0][0] == 0.
             && self.shape.last().unwrap()[0] == 1.
@@ -160,30 +207,62 @@ impl Section {
         } else {
             &self.forward
         };
-        let lo = table[0][0];
-        let hi = table.last().unwrap()[0];
+        let (lo, hi) = if let Some(g) = &self.flow {
+            (g.tables[0][0][0], g.tables[0].last().unwrap()[0])
+        } else {
+            (table[0][0], table.last().unwrap()[0])
+        };
         if a <= lo || a >= hi {
             return output;
         }
-        let i = table.partition_point(|r| r[0] < a);
-        let (x, y) = (table[i - 1], table[i]);
-        let t = (a - x[0]) / (y[0] - x[0]);
-        let interp = |j: usize| x[j] + t * (y[j] - x[j]);
-        output.cl = interp(1);
-        output.cd = interp(2);
-        output.cm = interp(3);
+        let mut envelope = 1.;
+        let mut pressure = 1.;
+        if let Some(g) = &self.flow {
+            let beta = wind.z.abs().atan2(along.hypot(normal)).to_degrees();
+            let span = (beta / g.beta_deg).min(1.);
+            let slow = ((g.speeds[0] - wind.length()) / (g.speeds[0] - g.speeds[1])).clamp(0., 1.);
+            let i = g.tables[0].partition_point(|r| r[0] < a);
+            let component = |k: usize| {
+                let col = if reverse { k + 3 } else { k };
+                let v = g.tables.each_ref().map(|rows| {
+                    let (x, y) = (rows[i - 1], rows[i]);
+                    x[col] + (a - x[0]) / (y[0] - x[0]) * (y[col] - x[col])
+                });
+                (1. - slow) * (v[0] + span * (v[1] - v[0])) + slow * (v[2] + span * (v[3] - v[2]))
+            };
+            output.cl = component(1);
+            output.cd = component(2);
+            output.cm = component(3);
+            // Solver coefficients use full speed. Convert to the projected
+            // dynamic pressure used by load(), then fade beyond the last ray.
+            pressure = 1. / beta.min(g.beta_deg).to_radians().cos().powi(2);
+            envelope = ramp(2. - beta / g.beta_deg);
+        } else {
+            let i = table.partition_point(|r| r[0] < a);
+            let (x, y) = (table[i - 1], table[i]);
+            let t = (a - x[0]) / (y[0] - x[0]);
+            let interp = |j: usize| x[j] + t * (y[j] - x[j]);
+            output.cl = interp(1);
+            output.cd = interp(2);
+            output.cm = interp(3);
+        }
         let degrees = heel.to_degrees().abs();
         output.supported = (self.low..=self.high).contains(&a)
             && re >= self.min_re
             && degrees <= self.heel
-            && output.cl.abs() <= self.limit;
+            && output.cl.abs() <= self.limit
+            && envelope == 1.;
         // Out-of-policy samples are always counted. Smoothly rejoin the
         // original separated-flow proxy by the last available table node.
         output.weight = ramp((a - lo) / (self.low - lo))
             * ramp((hi - a) / (hi - self.high))
             * ramp((2. * self.heel - degrees) / self.heel)
             * ramp(re / self.min_re)
-            * ramp(2. - output.cl.abs() / self.limit);
+            * ramp(2. - output.cl.abs() / self.limit)
+            * envelope;
+        output.cl *= pressure;
+        output.cd *= pressure;
+        output.cm *= pressure;
         output
     }
 }
@@ -210,6 +289,7 @@ fn incidence_edge_and_transfer() {
         [16., -0.7, 0.1, 0.],
     ];
     let wing = Section {
+        flow: None,
         installation: None,
         version: 1,
         scale: 1.,
@@ -244,4 +324,27 @@ fn incidence_edge_and_transfer() {
     assert_eq!(wing.sample(V::Y, 0., 0., 0.4).weight, 0.);
     let edge = wing.sample(flow, 10f64.to_radians(), 0., 0.4);
     assert!(!edge.supported && edge.weight > 0. && edge.weight < 1.);
+    let grid = Flow {
+        speeds: [5., 1.8],
+        beta_deg: 30.,
+        tables: [0.1, 0.2, 0.3, 0.4].map(|c| {
+            [-20., 0., 24.]
+                .map(|alpha| [alpha, c, 0.1, 0., -c, 0.1, 0.])
+                .to_vec()
+        }),
+    };
+    assert!(grid.valid());
+    let expanded = Section {
+        flow: Some(grid),
+        ..wing
+    };
+    let ray = 3.4 * (V::X * 15f64.to_radians().cos() + V::Z * 15f64.to_radians().sin());
+    let expected = 0.25 / 15f64.to_radians().cos().powi(2);
+    for sign in [1., -1.] {
+        let s = expanded.sample(sign * ray, 0., 0., 0.4);
+        assert!((s.cl - sign * expected).abs() < 1e-8);
+        assert_eq!(expanded.sample(sign * V::Y, 0., 0., 0.4).weight, 0.);
+    }
+    let slow = expanded.sample(1.8 * V::X, 0., 0., 0.4);
+    assert!(!slow.supported && slow.weight > 0. && slow.weight < 1.);
 }

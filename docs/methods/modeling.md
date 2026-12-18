@@ -1,8 +1,8 @@
 # Reading the design through the model
 
-**OOSEM:** Methods · [Maturity assessment](../current-assessment.md)
+[Series guide](../index.md) · Previous · [What counts as a usable observation?](../requirements.md)
 
-I want to be able to follow a design decision back to the mission that caused it. This is how I use SysML to keep requirements, rationale, architecture and verification connected in the [current assessment](../current-assessment.md). It starts with mission intent and ends with links that make later design decisions and test results easier to interpret.
+I use the Object-Oriented Systems Engineering Method (OOSEM) to work from the question a researcher wants to answer to the tests I can actually run. The Systems Modeling Language (SysML) lets me keep those connections in the design.
 
 For SC-01 I begin with a question about the river. If the boat visits a station but the reference instrument is offline, can I still compare the two sites? The [requirements](../requirements.md) keep the observation and its missing reference visible. The [verification plan](../validation-plan.md) identifies how I intend to check that behavior. A planned check tells me what evidence I still need.
 
@@ -27,4 +27,8 @@ package ScienceMethods {
 
 A [paired calculation](../simulation-studies.md#can-the-boat-get-to-the-reach-and-back) can show that one direction is blocked, or that a feasible round trip misses the first slot. It cannot tell me whether the assumed progress is achievable in the chosen reach. That calls for [measurements in both directions](../validation-plan.md#can-the-boat-deploy-itself).
 
-The [source list](../../models/science/sources.json) identifies the active design and its dependencies. The [study guide](../../reviews/README.md) separates design calculations, synthetic campaigns and field observations. The [historical model examples](../archive/methods/modeling.md) use a different objective and configuration.
+The [source list](../../models/science/sources.json) identifies the active design and its dependencies. The [study guide](../../reviews/README.md) separates design calculations, synthetic campaigns and field observations.
+
+---
+
+Continue with [From a survey plan to a water sample](../architecture.md).

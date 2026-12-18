@@ -1,0 +1,57 @@
+{
+  "source": "0e06a4d14d3106760d56488f73e0e0976fdecc60e22433323a684392579a0423",
+  "base": "e14bb0585e6e2593b80d766d0e915e55b768dfa17560ed87426575594ef01c1d",
+  "positions": 12,
+  "shim_combinations": 16,
+  "diameter_limit_mm": 50,
+  "parts": {
+    "17-mini-wheel": {
+      "bounds": [
+        130.0,
+        129.963,
+        3.2
+      ],
+      "sha256": "a8bb9050e070b786f4a4b27690b83d156f97ab30d694e585196d97ead1077628"
+    },
+    "18-tripod": {
+      "bounds": [
+        42.0,
+        42.0,
+        80.0
+      ],
+      "sha256": "8ec6d93b1b89d3ed464c4e283bc3fe4531acd3f88b3f5a5919c9505a65acf598"
+    },
+    "19-shim-1": {
+      "bounds": [
+        42.0,
+        42.0,
+        1.0
+      ],
+      "sha256": "0e11778039f8c52cd943e30bd1f6b05faa61912b5f52a2bfc6c65f643d343b97"
+    },
+    "19-shim-2": {
+      "bounds": [
+        42.0,
+        42.0,
+        2.0
+      ],
+      "sha256": "47d34d477363eb0dd905c82fd0417ea923bb3ca8e7b521c3faf65e25a8139d9f"
+    },
+    "19-shim-4": {
+      "bounds": [
+        42.0,
+        42.0,
+        4.0
+      ],
+      "sha256": "5868b683e39183e27292e0afd90e44c4216eb1bba58a0461d36590b11da4a673"
+    },
+    "19-shim-8": {
+      "bounds": [
+        42.0,
+        42.0,
+        8.0
+      ],
+      "sha256": "a39ea429f03295e297719cffb270ee9da9350b751b30caff4680a450a673b300"
+    }
+  }
+}

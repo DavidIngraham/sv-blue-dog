@@ -1,0 +1,30 @@
+{
+  "variant": "Rev F wind only",
+  "inheritedSnapshot": "9A891D6764B31A794A0795539C7C0352196805F1E81597C8D295AFE81F4F9D97",
+  "modelHash": "d923ade61622773b44c76a8b35fbde8bcd7952c9ad7de20d404bc3edcb97b875",
+  "runtime": "df402e904b2d227aef4718b908adcf3630241706",
+  "kicad": "10.0.8",
+  "numberedPads": 423,
+  "schematicPins": 417,
+  "rearSwdContacts": 6,
+  "testPoints": 48,
+  "frontPastePads": 333,
+  "rearPastePads": 0,
+  "minViaDrillToFrontAssemblySmdBoxMm": 0.125,
+  "vias": 448,
+  "dnp": [
+    "C93",
+    "C94",
+    "R90",
+    "R91",
+    "U9"
+  ],
+  "smdParts": 104,
+  "sha256": {
+    "W1F_Wind.kicad_pcb": "5afd2a716e740c7ac3944560ef2f3348a5eba3813f43168fb3b48db8b6c57997",
+    "W1F_Wind.kicad_sch": "5caa4b9d4fd599f6cd7c1d3894c827dc2de10c321b8d31377ac088d9f516cd40",
+    "W1.xml": "0d49d0a9cbd59aac03dfe080c740ff55d820c5429fbbcf8b72df309be652b2f3",
+    "erc.rpt": "fa3acb2be5733af24773ff0b7b97db4aa95ffc89890fa8249f4e85d339348080",
+    "drc.rpt": "f49e56d6ac2ea52b9416f9d3eab8e0891ccf00eb9d34ed32cb24c1e2997bcaf3"
+  }
+}

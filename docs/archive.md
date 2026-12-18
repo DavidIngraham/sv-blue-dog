@@ -12,7 +12,7 @@ For the current mission, start with [SC-01](index.md). It has a separate require
 
 The full engineering workspace retains passage calculations and their dependency mappings so that the hull, wind, actuator and monitoring studies remain reproducible. Names such as `BlueDogMission::Scope::current` and `BlueDogAudit::CurrentRequirements` refer to the archived study baseline. Use `BlueDogScience::mission` and `BlueDogScienceRequirements::Coverage` for SC-01.
 
-The old IC-01, NR-01 and IC-03 studies remain useful for comparing hulls, signal installations and recovery arrangements. Their installed loads, traffic detection, reliability and righting evidence cannot be transferred by renaming a configuration. Reassess each result against the actual payload, trim, route and duty cycle.
+For historical comparisons, keep each boat with its own loading, traffic sensors, control assumptions and operating rules. A new installation needs its own evidence.
 
 Read the historical [architecture](archive/architecture.md), [sizing](archive/sizing.md), [sailing and traffic studies](archive/simulation-studies.md), [verification plan](archive/validation-plan.md) and [assessment](archive/current-assessment.md) together. The [model archive](../models/archive/gorge/README.md) identifies the configuration inputs. See the [evidence guide](../evidence/README.md) for original run locations.
 

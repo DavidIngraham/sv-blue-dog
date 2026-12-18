@@ -33,7 +33,7 @@ package BlueDogHABDocuments {
         part entries : Table { calc rows : BlueDogHABQueries::GapRegister; }
     }
     part def Recommendations :> Document {
-        attribute redefines title = "Proposed Gorge Challenge science tasks";
+        attribute redefines title = "Candidate observations for the Columbia River pilot";
         part entries : Table { calc rows : BlueDogHABQueries::RecommendationRegister; }
     }
     part def Sources :> Document {

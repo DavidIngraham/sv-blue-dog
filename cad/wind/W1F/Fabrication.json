@@ -1,0 +1,20 @@
+{
+  "status": "Local export checks only. Supplier orientation, availability and first article pending.",
+  "codes": 26,
+  "placements": 104,
+  "paste": 333,
+  "maskTop": 417,
+  "maskBottom": 18,
+  "vias": 448,
+  "platedWireHoles": 12,
+  "sha256": {
+    "JLC-Gerbers.zip": "6d3cc1e133005fee4b039dc09f90402cc401f1d660e00218499d8f9215737f7f",
+    "JLC-BOM.csv": "acbfd7b4155faedf7ca25d9dc2bf86f1822ddc812e2adce5e60fb496fa337bc6",
+    "JLC-CPL.csv": "72f002524615e49e005f2a9351e9204ebc250032d9bacc6b13d60d75fb3f7988",
+    "Pin-one.csv": "ecbf8c3cfd65209dcc925a09c6ef60852a448b25818abef95bd82462f8859bd0",
+    "Assembly-options.csv": "faa0dac90d66aa989cbe58a91d0bf9158d684aa3a829c5bc71e387bee2cf25f0",
+    "Checks.json": "15ca576f70a9894c9ae72d0a3a58088a2cc9474b40b7c1033d3bfd81f92012ad",
+    "W1F_Wind.kicad_pcb": "5afd2a716e740c7ac3944560ef2f3348a5eba3813f43168fb3b48db8b6c57997",
+    "W1F_Wind.kicad_sch": "5caa4b9d4fd599f6cd7c1d3894c827dc2de10c321b8d31377ac088d9f516cd40"
+  }
+}

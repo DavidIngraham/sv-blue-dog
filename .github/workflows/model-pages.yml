@@ -53,6 +53,10 @@ jobs:
         with:
           node-version: "22"
       - run: uv sync --locked
+      - name: Prepare the H1 simulator for tests and Pages
+        run: |
+          rustup target add wasm32-unknown-unknown
+          npm ci --prefix packages/sailing/replay --no-audit --no-fund
       - name: Select the pinned compiler
         run: python3 -c 'from tools.boat_analysis.model.install import binary_path; print("OPENSYSML_BINARY=" + str(binary_path()))' >> "$GITHUB_ENV"
       - name: Validate SC-01, deployment and observation budgets

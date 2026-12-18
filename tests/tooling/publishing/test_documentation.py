@@ -115,11 +115,50 @@ def test_public_site_uses_only_the_science_manifest(tmp_path):
     build(ROOT / "docs", site)
     info = json.loads((site / "build.json").read_text())
     assert info["modelScope"] == "SC-01"
+    for page in ("index", "mission-simulation", "simulation-studies"):
+        assert 'href="sail.html"' in (site / f"{page}.html").read_text(encoding="utf8")
+    lab = (site / "sail.html").read_text(encoding="utf8")
+    payload = json.loads(lab.split('id="data">', 1)[1].split("</script>", 1)[0])
+    assert payload["blogHome"] == "index.html"
+    assert payload["wasm"] and payload["coverage"]["results"]["Leak"]
+    assert not (site / "ingress-jobs.json").exists()
     assert "archive.md" in info["pages"]
     assert not any(p.startswith("archive/") for p in info["pages"])
     assert not (site / "archive").exists()
     assert not (site / "assets/risk").exists()
-    assert (site / "assets/design-explorer/design.json").is_file()
+    assert not list((site / "assets").glob("design-explorer*"))
+    assert not list((site / "assets").glob("risk-explorer*"))
+    study = json.loads((site / "assets/science.json").read_text(encoding="utf8"))
+    assert study["configuration"] == info["modelScope"]
+    assert len({tuple(h["index"]) for h in study["hulls"]}) == 27
+    assert sum(h["screened"] for h in study["hulls"]) == 18
+    assert study["passages"]["blockedReturn"]["returnHours"] is None
+    assert study["passages"]["late"]["fits"]
+    assert not study["passages"]["late"]["firstSlotReachable"]
+    for page, view in (
+        ("restarting-sv-blue-dog", "hull"),
+        ("mission-simulation", "passage"),
+    ):
+        source = (site / f"imports/docs/{page}.md").read_text(encoding="utf8")
+        assert f'```science-explorer\n{{"view":"{view}"}}' in source
+        assert "language-science-explorer" in (site / f"{page}.html").read_text(
+            encoding="utf8"
+        )
+    for page in (site / "imports/docs").rglob("*.md"):
+        article = page.read_text(encoding="utf8")
+        assert not re.search(
+            r"\b(?:IC-?0[123]|NR-?01)\b|\x60{3}design-explorer", article, re.I
+        ), page
+        if page.name != "archive.md":
+            assert "Gorge Challenge" not in article, page
+    for asset in ("blue-dog.svg", "masthead.css"):
+        assert (site / "assets" / asset).is_file()
+    for name, prefix in (("index.html", ""), ("methods/modeling.html", "../")):
+        html = (site / name).read_text(encoding="utf8")
+        assert f'src="{prefix}assets/blue-dog.svg"' in html
+        assert f'href="{prefix}assets/blue-dog.svg"' in html
+        assert f'href="{prefix}assets/masthead.css"' in html
+        assert f'href="{prefix}restarting-sv-blue-dog.html"' in html
     pages = site / "imports/docs"
     assert not any(
         "## Archived passage" in p.read_text(encoding="utf8")

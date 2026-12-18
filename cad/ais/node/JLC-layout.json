@@ -1,0 +1,128 @@
+{
+  "board": "Node_AIS.kicad_pcb",
+  "sha256": "9be307e6e1f479a6a2014c1d1e8dcbbe3a7e146800369fec41ee2f982f5ad176",
+  "checks": {
+    "SMD land": [
+      0.25,
+      0.25,
+      "U1.1"
+    ],
+    "track": [
+      0.15,
+      0.1,
+      "/SWDIO"
+    ],
+    "unfilled legend stroke": [
+      0.15,
+      0.15,
+      "U1"
+    ],
+    "parallel same-net tracks": [
+      0.525,
+      0.25,
+      "F.Cu GND"
+    ],
+    "IC pitch": [
+      0.4,
+      0.4,
+      "U1"
+    ],
+    "pad drill": [
+      1.35,
+      0.2,
+      "J1.1"
+    ],
+    "pad annulus": [
+      0.625,
+      0.15,
+      "J1.1"
+    ],
+    "pad drills": [
+      3.73,
+      0.45,
+      "J1.1 J1.2"
+    ],
+    "via drills": [
+      0.48791,
+      0.2,
+      "via via"
+    ],
+    "PTH drill to via copper": [
+      4.22884,
+      0.3,
+      "J1.1 via"
+    ],
+    "via drill to PTH copper": [
+      3.75384,
+      0.2,
+      "J1.1 via"
+    ],
+    "via drill": [
+      0.3,
+      0.2,
+      "via"
+    ],
+    "via annulus": [
+      0.15,
+      0.075,
+      "via"
+    ],
+    "F silk to mask": [
+      0.16,
+      0.15,
+      "U1 U1.1"
+    ],
+    "F mask web": [
+      0.15,
+      0.1,
+      "U1.46 U1.47"
+    ],
+    "F mask to adjacent trace": [
+      0.14,
+      0.09,
+      "L7.1 +3V3"
+    ],
+    "SMD pad gap": [
+      0.15,
+      0.15,
+      "U1.46 U1.47"
+    ],
+    "B silk to mask": [
+      0.54182,
+      0.15,
+      "board SWD1.6"
+    ],
+    "B mask web": [
+      0.27,
+      0.1,
+      "SWD1.5 SWD1.6"
+    ],
+    "B mask to adjacent trace": [
+      0.19221,
+      0.09,
+      "SWD1.6 /SWCLK"
+    ],
+    "via drill to front opening": [
+      0.11,
+      0.001,
+      "/NRST TP4.1"
+    ],
+    "via drill to rear opening": [
+      0.365,
+      0.001,
+      "/SWDIO SWD1.2"
+    ]
+  },
+  "ruleHashes": {
+    ".kicad_pro": "3aed0335b1768f8e3a09e0d62af5fb5e6cd7162620191c4ef2b224fb821506a1",
+    ".kicad_dru": "9d93262f06995ea26fd25924609a86f700bd5eaad4549793684a7dc27c73b618"
+  },
+  "source": "https://jlcpcb.com/capabilities/pcb-capabilities",
+  "process": "FR4 4-layer, 1 oz outside, green mask, 1.6 mm, routed, top Economy",
+  "columns": [
+    "minimum observed mm",
+    "screen floor mm",
+    "location"
+  ],
+  "issues": []
+}

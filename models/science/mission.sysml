@@ -77,6 +77,11 @@ package BlueDogScience {
     port def Recorder { in item record : WindowRecord; }
     part def Core :> BlueDogChassis::DryPod {
         part vc1 {
+            metadata twin : SimulationBinding {
+                key = "controller";
+                signals = "command.mode command.fault supervisor.enabled";
+                units = "enum enum bool";
+            }
             port payload : Recorder;
             port labService : BlueDogWetLabs::Service;
             port supply : BlueDogPowerSupervisor::HostPort;
@@ -101,21 +106,78 @@ package BlueDogScience {
         doc /* Removable 4S8P mass and energy probe only. Support and current
          * are trial assumptions. No installed pack, ESC or thermal rating. */
     }
+    metadata def SimulationBinding {
+        attribute key : String;
+        attribute signals : String;
+        attribute units : String;
+        doc /* Ordered minimum telemetry contract for the H1 simulation.
+         * Each signal path has a corresponding unit or value kind. */
+    }
+    metadata def VirtualProbes {
+        attribute cases : String;
+    }
     part vessel {
         part core : Core;
-        ref part battery = trialPack;
-        part hull : BlueDogScienceHull::Parent;
+        ref part battery = trialPack {
+            metadata twin : SimulationBinding {
+                key = "battery";
+                signals = "energy_j dynamic_power.watts.battery";
+                units = "J W";
+            }
+        }
+        part hull : BlueDogScienceHull::Parent {
+            metadata twin : SimulationBinding {
+                key = "hull";
+                signals = "p.2 roll forces_flu.flotation.force.2";
+                units = "m rad N";
+            }
+        }
         part chassis : BlueDogChassis::Backbone;
-        part compartments : BlueDogChassis::Boundaries;
-        part leakMonitor;
-        part wingDrive : BlueDogChassis::DryPod;
-        part rudderDrive : BlueDogChassis::DryPod;
+        part compartments : BlueDogChassis::Boundaries {
+            metadata twin : SimulationBinding {
+                key = "compartments";
+                signals = "ingress.main_m3 ingress.steering_m3 ingress.inflow_m3_s ingress.freeboard_m";
+                units = "m³ m³ m³/s m";
+            }
+        }
+        part leakMonitor {
+            metadata twin : SimulationBinding {
+                key = "monitor";
+                signals = "ingress.contact ingress.depth_m ingress.watch_wh";
+                units = "bool m Wh";
+            }
+        }
+        part wingDrive : BlueDogChassis::DryPod {
+            metadata twin : SimulationBinding {
+                key = "wing";
+                signals = "worm.busW encoder";
+                units = "W rad";
+            }
+        }
+        part rudderDrive : BlueDogChassis::DryPod {
+            metadata twin : SimulationBinding {
+                key = "helm";
+                signals = "helm_drive.busW rudder";
+                units = "W rad";
+            }
+        }
         part navigation : BlueDogChassis::DryPod {
+            metadata twin : SimulationBinding {
+                key = "navigation";
+                signals = "estimate.yaw estimate.nav_valid";
+                units = "rad bool";
+            }
             attribute selection : String = "MAX-M10S GNSS and attitude sensing. Verify compass placement away from drive currents.";
         }
         part rotatingMast {
             ref part ais = BlueDogAisConfiguration::n1;
-            part wind;
+            part wind {
+                metadata twin : SimulationBinding {
+                    key = "wind";
+                    signals = "wind.0 wind.1";
+                    units = "m/s m/s";
+                }
+            }
             part gateway;
             attribute radio : String = "SARA-R510S-01B LTE-M, optional switched ExpressLRS, two-wire rotary link candidate";
         }
@@ -130,6 +192,8 @@ package BlueDogScience {
         attribute mode : String = "Sail by default. Optional ESC for permitted hybrid or recovery use. No propulsion credit until installed and tested.";
     }
     part options {
+        part modularKeel : BlueDogKeels::Modular;
+        ref part integralTail = BlueDogKeels::integral;
         part motorAndESC : BlueDogChassis::DryPod;
         part solar;
         part dock;
@@ -151,9 +215,17 @@ package BlueDogScience {
     dependency waterAlarm from vessel::leakMonitor to vessel::core::vc1;
     dependency monitoredSpace from vessel::leakMonitor to vessel::chassis::sump;
     dependency isolation from vessel::compartments to vessel::chassis;
+    dependency instrumentSeat from vessel::instrument::sealedShoe to vessel::labCarrier::fairing::closedCup;
+    dependency profile from vessel::instrument::conformalFace to vessel::hull;
+    dependency fixedBoundary from vessel::labCarrier::fairing::sealedHeader to vessel::labCarrier::sealedFeedthrough;
     dependency labTrunk from vessel::labCarrier to vessel::compartments::labTrunk;
     dependency massProvision from BlueDogChassis::allowance to vessel::chassis;
     action ingressResponse {
+        metadata twin : SimulationBinding {
+            key = "ingress";
+            signals = "ingress.missed_slots ingress.powered ingress.requested_ms";
+            units = "count bool ms";
+        }
         action detectWater;
         then action suspendAndReport;
         then action arrangeRecovery;
@@ -165,6 +237,29 @@ package BlueDogScience {
     allocate ingressResponse.suspendAndReport to vessel.core.vc1;
     allocate ingressResponse.arrangeRecovery to operations.retrievalTeam;
     dependency ingressScenario from ingressResponse to pilot;
+    part ingressTrial {
+        doc /* H1 virtual sensitivity inputs only. No installed detector
+         * rating or departure rule. Vented equivalent rectangular spaces.
+         * Exercise a discontinuous detector as an independent fault and
+         * evaluate conservative retrieval on loss of monitoring. Watch
+         * consumption is a share of controlW, never an extra load.
+         * A sample in progress at confirmation is an uncredited gap.
+         * Restart wet retains the request and gap for this trial. */
+        attribute openingMm2 : Real = 350;
+        attribute transferMm2 : Real = 150;
+        attribute discharge : Real = 0.62;
+        attribute thresholdM : Real = 0.002;
+        attribute releaseM : Real = 0.001;
+        attribute confirmationMs : Integer = 300;
+        attribute watchW : Real = 0.015;
+        attribute durationS : Integer = 24;
+        attribute launchMps : Real = 0.30;
+        attribute onsetSlot : Integer = 2;
+        attribute interruptSlot : Integer = 5;
+        attribute cycleMs : Integer = 1000;
+        attribute detectorX : Real = -0.05;
+        attribute detectorY : Real = 0.0;
+    }
     dependency deployment from vessel to mission;
     dependency docking from options to BlueDogDockMission::operatingConcept;
     allocate operations.scheduler to vessel.core.vc1;

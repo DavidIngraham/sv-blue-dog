@@ -11,13 +11,16 @@ export async function engine(binary) {
     if (v.error) throw Error(v.error);
     return v;
   }
+  function send(fn, batch) {
+    const data = new TextEncoder().encode(JSON.stringify(batch));
+    const p = e.input(data.length);
+    new Uint8Array(e.memory.buffer, p, data.length).set(data);
+    return read(fn());
+  }
   return {
-    start(batch) {
-      const data = new TextEncoder().encode(JSON.stringify(batch));
-      const p = e.input(data.length);
-      new Uint8Array(e.memory.buffer, p, data.length).set(data);
-      return read(e.start());
-    },
+    start: (batch) => send(e.start, batch),
+    score: (batch) => send(e.score, batch),
+    steer: (helm) => send(e.steer, helm),
     advance(ms) {
       if (!Number.isSafeInteger(ms) || ms < 0 || ms > 3600000)
         throw Error("Invalid virtual time");

@@ -1,0 +1,26 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Blue Dog • F1 lab fairing</title><style>
+*{box-sizing:border-box}body{max-width:1340px;margin:auto;padding:2.4vw;font:16px/1.48 system-ui;color:#173849;background:#f9faf8}
+h1{font:600 clamp(24px,3vw,40px) Georgia;margin:.3rem 0 1rem}header{font-size:13px;font-weight:700;color:#17646c;letter-spacing:2px}
+main{display:grid;grid-template-columns:minmax(0,1fr) 290px;background:white;border:1px solid #c0d3d9;border-radius:12px;overflow:hidden}
+#stage{height:clamp(440px,67vh,790px);background:linear-gradient(150deg,#f6fafb,#d8e6eb);position:relative}
+canvas{display:block}aside{padding:22px}button{color:#174453;background:white;font:inherit;border:1px solid #aac6cb;border-radius:6px;padding:.35rem .7rem;margin:0 5px 8px 0;cursor:pointer}
+button[aria-pressed=true]{color:white;background:#164959}label{display:block;margin:12px 0}input{vertical-align:middle;accent-color:#166270}
+input[type=range]{width:100%}output{font-weight:bold;float:right}p,small{font-size:14px;color:#405d6c}
+#name{position:absolute;bottom:12px;left:16px;pointer-events:none;background:#fffffff0;border-radius:6px;padding:7px 12px;font-size:14px}
+@media(max-width:760px){main{display:block}#stage{height:380px}aside{padding:14px}}
+</style>
+<header>SV BLUE DOG &nbsp; / &nbsp; SC-01 &nbsp; / &nbsp; H1 + C1</header>
+<h1>F1 &nbsp; The removable lab fairing</h1>
+<nav><button id="assembled">Installed</button><button id="apart">Withdrawn</button><button id="rear">Inside</button><button id="support">Floor ties</button><button id="whole">Full chassis</button></nav>
+<main><div id="stage"><div id="name">Drag to rotate · Scroll to zoom · Select a part</div></div>
+<aside><b>Port-side exchange</b><label>Withdrawal <output id="mm"></output><input id="pull" type="range" min="0" step="1"></label>
+<p>Remove the four screws before pulling the gold panel out. The blue pocket stays bonded to the boat. The turquoise window marks the trial sensing face.</p>
+<label><input type="checkbox" id="frame"> C1 chassis and keel lid</label>
+<label><input type="checkbox" id="dry"> Dry tray and pump space</label>
+<label><input type="checkbox" id="shell"> H1 hull waterlines</label>
+<label><input type="checkbox" id="hide"> Hide removable parts</label>
+<p><b>Fit study only</b><br>The gold block represents sensor space. The covers, cable connection, fillets and glass reinforcement still need detailing.</p>
+</aside></main>
+<p>SolidCraft assembly in millimetres · The viewing controls illustrate access. Prove retention, sealing and strength on hardware before use.</p>
+<script type="application/json" id="source">/*DATA*/</script><script>/*JS*/</script></html>

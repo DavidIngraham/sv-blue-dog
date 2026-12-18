@@ -1,15 +1,19 @@
 //! JSON batch adapter. One process, no graphics, no wall time in state updates.
+#[cfg(not(target_arch = "wasm32"))]
+mod bindings;
 mod contacts;
 mod current;
 mod dynamic;
 mod forecast;
 mod heave;
+mod ingress;
 mod mems;
 mod navigation;
 mod plant;
 mod power;
 mod section;
 mod sensors;
+mod session;
 mod world;
 mod worm;
 use blue_sailing::{guidance::*, *};
@@ -27,7 +31,24 @@ use world::*;
 
 #[derive(Deserialize, Serialize, Clone)]
 #[serde(deny_unknown_fields)]
+struct Leg {
+    start_wh: f64,
+    return_wh: f64,
+    segment_wh: f64,
+    permitted: bool,
+    valid_ms: u64,
+}
+#[derive(Deserialize, Serialize, Clone)]
+#[serde(deny_unknown_fields)]
 struct Job {
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    ingress: Option<Box<ingress::Trial>>,
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    changes: Vec<session::Change>,
+    #[serde(default, skip_serializing_if = "is_false")]
+    bench_trace: bool,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    leg: Option<Leg>,
     #[serde(default, skip_serializing_if = "is_false")]
     estimation_trial: bool,
     #[serde(default, skip_serializing_if = "Option::is_none")]
@@ -44,7 +65,13 @@ struct Job {
     #[serde(default, skip_serializing_if = "Option::is_none")]
     dynamic_power: Option<dynamic::Profile>,
     #[serde(default, skip_serializing_if = "Option::is_none")]
+    h1_steering: Option<dynamic::Steering>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
     worm: Option<worm::Profile>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    helm_drive: Option<worm::Profile>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    span_strips: Option<usize>,
     #[serde(default, skip_serializing_if = "Option::is_none")]
     worm_health: Option<sensors::HealthScript>,
     #[serde(default, skip_serializing_if = "is_false")]
@@ -65,6 +92,10 @@ struct Job {
     rig: Option<Rig>,
     #[serde(default, skip_serializing_if = "Option::is_none")]
     section: Option<section::Section>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    survey: Option<SurveySettings>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    settle_ms: Option<u64>,
 }
 impl Job {
     fn tracking(&self) -> bool {
@@ -118,19 +149,31 @@ fn frame(b: &State, p: &Plant, ctrl: &Controller, io: &Sim) -> Value {
     let t = io.now as f64 * 0.001;
     let w = p.world;
     let (yaw, pitch, roll) = b.angles();
+    let water = w.sample(b.p, t);
     json!({"ns":io.now*1_000_000,"p":b.p,"frd":[b.q*V::X,b.q*V::NEG_Y,b.q*V::NEG_Z],
  "yaw":yaw,"pitch":pitch,"roll":roll,"ground":b.ground(w),"body_rate_flu":b.w,"water_relative_flu":b.v,
  "wind":w.wind(b.p,t),"sail":b.chord_angle(p.c),"encoder":b.sail,"rudder":b.rudder,"energy_j":b.wh*3600.,"az":b.az,
- "eta":w.elevation(b.p,t),"actor":w.scenario.actor.map(|a|a.pos(t)),
+ "eta":water.height,"water_cg":water,"apparent_flu_mps":b.apparent(p.c.rig(),w,t),
+ "actor":w.scenario.actor.map(|a|a.pos(t)),
  "forces_flu":p.loads(b,t),"command":io.output,"estimate":ctrl.inputs.at(io.now)})
 }
 
 #[derive(Default)]
 struct Stats {
+    bench: Vec<Value>,
     edges: EdgeChecks,
     samples: Vec<u64>,
     cells: BTreeSet<u32>,
     attempts: u32,
+    steady_since: Option<u64>,
+    settled_samples: u32,
+    settled_cells: BTreeSet<u32>,
+    low_re: u64,
+    high_heel: u64,
+    off_angle: u64,
+    table_weight: f64,
+    // First failed condition in sampling order. One rejection per missed check.
+    rejected: [u32; 6],
     last: u64,
     longest: u64,
     max_tilt: f64,
@@ -219,9 +262,12 @@ fn make_plant<'a>(c: &'a Config, world: &'a World, j: &Job) -> Plant<'a> {
     }
 }
 struct Simulation {
+    damage: Option<Box<ingress::StateLog>>,
+    next_change: usize,
     meter: power::Meter,
     dynamic: dynamic::Meter,
     worm: Option<worm::Drive>,
+    helm_drive: Option<worm::Drive>,
     duty: Option<worm::Duty>,
     tracking: worm::Tracking,
     c: Config,
@@ -236,8 +282,75 @@ struct Simulation {
 }
 impl Simulation {
     fn new(mut c: Config, j: Job) -> Result<Self, &'static str> {
-        if c.loft.is_some() && (j.rig.is_some() || j.section.is_some() || j.power.is_some()) {
-            return Err("H1 loading cannot be overridden by a legacy installation");
+        j.validate_changes(c.control_ms)?;
+        // Admission belongs to the native mission supervisor. Bind the
+        // released budget to the actual pack and lifetime of this leg.
+        let mut protected = c.reserve;
+        if let Some(plan) = &j.leg {
+            if !plan.permitted
+                || j.h1_steering.is_none()
+                || plan.start_wh > c.initial
+                || plan.return_wh < 0.
+                || plan.segment_wh <= 0.
+                || plan.start_wh <= c.reserve + plan.return_wh + plan.segment_wh
+                || plan.valid_ms < j.scenario.seconds.saturating_mul(1000)
+                || j.scenario.fault == FaultCase::Reserve
+            {
+                return Err("Invalid H1 mission release");
+            }
+            c.initial = plan.start_wh;
+            protected += plan.return_wh;
+        } else if j.survey.is_some_and(|p| p.beat_ease_rad > 0.) {
+            return Err("Missing H1 mission release");
+        }
+        if let Some(n) = j.span_strips {
+            let h = c.loft.as_ref().ok_or("Strip loads require H1")?;
+            if !(2..=32).contains(&n)
+                || j.h1_steering.is_none()
+                || (h.keel_z + c.depth + c.span * 0.5).abs() > c.span / 6.
+            {
+                return Err("Invalid H1 strip geometry");
+            }
+            c.span_strips = n;
+        }
+        if c.loft.is_none() && j.helm_drive.is_some() {
+            return Err("Paired drives require H1");
+        }
+        if c.loft.is_some() {
+            if j.power.is_some()
+                || j.worm.is_some() != j.helm_drive.is_some()
+                || j.section.is_some() != j.rig.is_some()
+            {
+                return Err("H1 requires paired drives and unchanged loading");
+            }
+            if let Some(r) = j.rig {
+                let h = j
+                    .section
+                    .as_ref()
+                    .and_then(|s| s.installation)
+                    .ok_or("Missing H1 mount")?;
+                let p = j
+                    .h1_steering
+                    .as_ref()
+                    .ok_or("Missing H1 electrical account")?;
+                if r.mast != c.mast
+                    || r.keel_x != c.keel_x
+                    || r.arm != c.arm
+                    || r.cg_x != c.cg.x
+                    || h.mass != c.mass
+                    || h.cg != c.cg
+                    || r.pivot != p.pivot
+                    || r.pressure_scale != p.pressure_scale
+                    || j.section.as_ref().unwrap().neutral() == 0.
+                {
+                    return Err("Crescent must preserve H1 geometry, loading and transverse mount");
+                }
+            }
+            if j.helm_drive.is_some_and(|h| {
+                !h.valid() || !h.has_health() || h.loaded_rate_rad_s != c.rudder_rate
+            }) {
+                return Err("Invalid H1 helm profile");
+            }
         }
         if let Some(rig) = j.rig {
             rig.apply(&mut c)?;
@@ -277,7 +390,8 @@ impl Simulation {
                 .as_ref()
                 .and_then(|s| s.installation)
                 .ok_or("Missing worm installation")?;
-            if j.dynamic_power.is_none()
+            if (j.dynamic_power.is_none() && j.h1_steering.is_none())
+                || (j.helm_drive.is_some() && !health)
                 || h.rating != 2.25
                 || h.rate != 1.45
                 || h.friction != 0.02
@@ -295,7 +409,18 @@ impl Simulation {
                 );
             }
         }
-        if (j.dynamic_power.is_some() || j.low_power_control.is_some())
+        if let Some(p) = &j.h1_steering {
+            if !p.valid(&c)
+                || j.sensor.is_none()
+                || j.policy != "economy"
+                || j.dynamic_power.is_some()
+            {
+                return Err("H1 steering requires a transverse H1 economy trial with MEMS");
+            }
+            if j.section.is_none() {
+                c.transverse = Some((p.pivot, p.pressure_scale));
+            }
+        } else if (j.dynamic_power.is_some() || j.low_power_control.is_some())
             && (j.sensor.is_none()
                 || j.policy != "economy"
                 || j.power.is_none()
@@ -323,9 +448,73 @@ impl Simulation {
         {
             return Err("Expected a valid MEMS estimation or traffic experiment");
         }
+        let ctrl = Self::controller(&c, &j, s, protected, health, Record::default())?;
+        let mut damage = None;
+        if let Some(p) = &j.ingress {
+            if j.h1_steering.is_none() || j.leg.is_some() || !p.valid(&c, s.seconds * 1000) {
+                return Err("Invalid H1 ingress study");
+            }
+            damage = Some(Box::new(ingress::StateLog {
+                main_m3: p.initial_m3,
+                ..Default::default()
+            }));
+        }
+        let io = Sim {
+            trace: j.trace,
+            ..Sim::default()
+        };
+
+        let b = make_plant(&c, &world, &j).initial();
+        let stats = Stats {
+            close: f64::INFINITY,
+            shore: s.bank - c.length / 2.,
+            min_dist: s.end,
+            ..Stats::default()
+        };
+        let mut sim = Self {
+            damage,
+            next_change: 0,
+            meter: power::Meter::default(),
+            dynamic: dynamic::Meter::default(),
+            helm_drive: j
+                .helm_drive
+                .as_ref()
+                .map(|p| worm::Drive::rudder(p, b.rudder)),
+            worm: j
+                .worm
+                .as_ref()
+                .map(|profile| worm::Drive::new(profile, b.sail)),
+            duty: j.worm_duty.then(|| worm::Duty {
+                initial_rad: b.sail,
+                step_ms: j.step_ms,
+                samples: Vec::new(),
+            }),
+            tracking: worm::Tracking::default(),
+            c,
+            job: j,
+            world,
+            ctrl,
+            io,
+            b,
+            stats,
+            elapsed: 0,
+            terminal: None,
+        };
+        sim.grant();
+        Ok(sim)
+    }
+    fn controller(
+        c: &Config,
+        j: &Job,
+        s: &Scenario,
+        protected: f64,
+        health: bool,
+        record: Record,
+    ) -> Result<Controller, &'static str> {
         let planner = match j.policy.as_str() {
             "line" => line,
             "ensemble" => ensemble,
+            "economy" if c.transverse.is_some() => upwind,
             "upwind" | "predictive" | "economy"
                 if c.section
                     .as_ref()
@@ -337,19 +526,21 @@ impl Simulation {
         };
         let mut ctrl = Controller::new(
             1,
-            Some(Record::default()),
+            Some(record),
             Intent {
                 end: s.end as f32,
                 corridor: 12.,
                 limit: (s.permit - s.margin) as f32,
-                reserve: c.reserve as f32,
+                reserve: protected as f32,
             },
             planner,
         );
         if j.sensor.is_none() {
             ctrl = ctrl.with_legacy_navigation();
         }
-        if let Some(p) = c.section.as_ref().filter(|p| p.version == 2) {
+        if c.transverse.is_some() {
+            ctrl = ctrl.with_economy(c.sail_rate as f32);
+        } else if let Some(p) = c.section.as_ref().filter(|p| p.version == 2) {
             // Share the yaw law with the longitudinal trim comparison.
             ctrl.feedback = crescent_track;
             if p.neutral() != 0. {
@@ -375,43 +566,29 @@ impl Simulation {
         if health {
             ctrl = ctrl.with_drive_health();
         }
-        let io = Sim {
-            trace: j.trace,
-            ..Sim::default()
-        };
+        if j.settle_ms
+            .is_some_and(|ms| j.h1_steering.is_none() || !(100..=10000).contains(&ms))
+        {
+            return Err("Invalid H1 dwell check");
+        }
+        if let Some(p) = j.survey {
+            if !p.valid()
+                || j.h1_steering.is_none()
+                || j.helm_drive.is_none()
+                || Some(p.settle_ms) != j.settle_ms
+                || p.period_ms != 1000 * c.sample_period_s
+                || p.cell_m != c.cell_m as f32
+                || p.tilt_rad != c.tilt as f32
+            {
+                return Err("Survey control does not match the H1 sampling profile");
+            }
+            ctrl = ctrl.with_survey(p);
+        }
 
-        let b = make_plant(&c, &world, &j).initial();
-        let stats = Stats {
-            close: f64::INFINITY,
-            shore: s.bank - c.length / 2.,
-            min_dist: s.end,
-            ..Stats::default()
-        };
-        let mut sim = Self {
-            meter: power::Meter::default(),
-            dynamic: dynamic::Meter::default(),
-            worm: j
-                .worm
-                .as_ref()
-                .map(|profile| worm::Drive::new(profile, b.sail)),
-            duty: j.worm_duty.then(|| worm::Duty {
-                initial_rad: b.sail,
-                step_ms: j.step_ms,
-                samples: Vec::new(),
-            }),
-            tracking: worm::Tracking::default(),
-            c,
-            job: j,
-            world,
-            ctrl,
-            io,
-            b,
-            stats,
-            elapsed: 0,
-            terminal: None,
-        };
-        sim.grant();
-        Ok(sim)
+        if j.ingress.is_some() {
+            ctrl.inputs.water_watch = Some(WaterWatch::default());
+        }
+        Ok(ctrl)
     }
     fn trace_header(&self) -> Value {
         let mut header = json!({"schema":1, "world":self.world,
@@ -466,10 +643,27 @@ impl Simulation {
             &self.ctrl,
             &self.io,
         );
+        f["operator"] = json!(self.ctrl.helm);
+        if let Some(x) = &self.damage {
+            f["ingress"] = json!(x);
+        }
+        f["supervisor"] = json!({"enabled":self.io.output.enabled(self.elapsed,self.ctrl.epoch),
+            "abort":self.ctrl.record.abort,"lost":self.ctrl.record.lost,
+            "finished":self.ctrl.record.finished,"reserve_wh":self.ctrl.goal.reserve,
+            "margin_wh":self.b.wh-self.ctrl.goal.reserve as f64});
+        f["tactics"] = json!(self.ctrl.tactics);
+        f["current"] = json!(self.world.scenario.current);
+        f["sampling"] = json!({"eligible":self.stats.samples.len(),"cells":self.stats.cells.len(),
+            "settled":self.stats.settled_samples,"steady_since_ms":self.stats.steady_since,
+            "attempts":self.stats.attempts,"rejected":self.stats.rejected,
+            "grounded":self.stats.grounded,"hit":self.stats.hit});
+        if let Some(drive) = &self.helm_drive {
+            f["helm_drive"] = json!(drive.sample);
+        }
         if self.job.power.is_some() {
             f["power"] = json!(self.meter);
         }
-        if self.job.dynamic_power.is_some() {
+        if self.job.dynamic_power.is_some() || self.job.h1_steering.is_some() {
             f["dynamic_power"] = json!(self.dynamic);
             f["activity"] = json!(self.ctrl.activity());
         }
@@ -511,6 +705,38 @@ impl Simulation {
     }
     /// All due captures precede dispatch. The initial grant occurs exactly once.
     fn grant(&mut self) {
+        let mut powered = true;
+        if let (Some(p), Some(x)) = (&self.job.ingress, &mut self.damage) {
+            x.update(p, &self.b, &mut self.c, &self.world, self.elapsed, 0.);
+            powered = p.powered(self.elapsed);
+            if !powered {
+                self.io.output = Output::default();
+                self.io.queue.clear();
+                x.since_ms = None;
+                x.contact = false;
+                if x.gap_ms.is_some() && self.elapsed % (self.c.sample_period_s * 1000) == 0 {
+                    x.missed_slots += 1
+                }
+            } else if p.restart_ms == Some(self.elapsed) {
+                self.ctrl = Self::controller(
+                    &self.c,
+                    &self.job,
+                    &self.world.scenario,
+                    self.c.reserve,
+                    self.job
+                        .worm
+                        .as_ref()
+                        .is_some_and(worm::Profile::has_health),
+                    self.io.record,
+                )
+                .expect("validated trial");
+                x.restarted = true;
+            }
+            x.powered = powered;
+        }
+        if self.next_change < self.job.changes.len() {
+            self.apply_changes();
+        }
         let c = &self.c;
         let j = &self.job;
         let world = &self.world;
@@ -524,7 +750,7 @@ impl Simulation {
         self.stats.max_y = self.stats.max_y.max(self.b.p.y.abs());
         let dist = (s.end - self.b.p.x).hypot(self.b.p.y);
         self.stats.min_dist = self.stats.min_dist.min(dist);
-        if self.elapsed % IMU_PERIOD_MS == 0 {
+        if powered && self.elapsed % IMU_PERIOD_MS == 0 {
             self.stats.heave.capture(self.elapsed, self.b.p.z - c.cg.z);
             if j.sensor.is_some() {
                 self.stats.navigation.capture(self.elapsed, &self.b, world);
@@ -550,10 +776,22 @@ impl Simulation {
                 }
             }
         }
-        if self.elapsed % c.control_ms == 0 {
+        if powered && self.elapsed % c.control_ms == 0 {
+            if let (Some(p), Some(x)) = (&j.ingress, &mut self.damage) {
+                x.sense(p, &mut self.io);
+            }
             #[cfg(not(target_arch = "wasm32"))]
             let begin = Instant::now();
             let out = execute(&mut self.ctrl, &mut self.io);
+            if let (Some(p), Some(x)) = (&j.ingress, &mut self.damage) {
+                x.record(
+                    p,
+                    self.elapsed,
+                    out,
+                    c.sample_period_s * 1000,
+                    self.ctrl.inputs.water_watch.expect("ingress receiver"),
+                );
+            }
             #[cfg(not(target_arch = "wasm32"))]
             let cost = begin.elapsed().as_nanos() as u64;
             #[cfg(target_arch = "wasm32")]
@@ -564,6 +802,30 @@ impl Simulation {
             if let Some(rig) = j.rig {
                 let loads = plant.loads(&self.b, t);
                 if let Some(a) = loads.section {
+                    // Same pre-step forces and achieved angles as the meter.
+                    // Remove the mast offset to obtain torque at the shaft.
+                    if j.bench_trace {
+                        let sail = &loads.sail;
+                        let r = c.rig();
+                        self.stats.bench.push(json!({
+                            "ms":self.elapsed, "mode":out.mode, "position_m":self.b.p,
+                            "air_flu_mps":self.b.apparent(r,world,t),
+                            "chord_rad":self.b.chord_angle(c),"heel_rad":roll,
+                            "yaw_rad":self.b.angles().0,"yaw_rate_rad_s":self.b.w.z,
+                            "force_flu_n":sail.force,"shaft_nm":(sail.moment-r.cross(sail.force)).z,
+                            "incidence_deg":a.incidence_deg,"in_range":a.supported,
+                            "reverse":a.reverse,"encoder_rad":self.b.sail,"requested_rad":out.sail,
+                            "assists":self.ctrl.tack_assists,"completed":self.ctrl.tactics.tacks,
+                            "pack_wh":self.b.wh
+                        }));
+                    }
+                    if let Some(section) = &j.section {
+                        let (low, heel, angle) = section.outside(&a, roll);
+                        self.stats.low_re += u64::from(low);
+                        self.stats.high_heel += u64::from(heel);
+                        self.stats.off_angle += u64::from(angle);
+                        self.stats.table_weight += a.weight;
+                    }
                     self.stats.supported += u64::from(a.supported);
                     self.stats.blended += u64::from(!a.supported && a.weight > 0.);
                     self.stats.reversed += u64::from(a.reverse);
@@ -635,17 +897,39 @@ impl Simulation {
             self.stats.armed |= out.enabled(self.elapsed, 1);
             if !self.stats.hit
                 && !self.stats.grounded
+                && !j.survey.is_some_and(|p| p.home)
                 && self.elapsed % (c.sample_period_s * 1000) == 0
             {
                 self.stats.attempts += 1;
-                if out.enabled(self.elapsed, 1)
-                    && tilt <= c.tilt
-                    && self.b.az.abs() <= c.vertical
-                    && self.b.p.y.abs() <= c.sample_width_m
-                    && (0.0..=s.end).contains(&self.b.p.x)
-                    && !plant.loads(&self.b, t).immersed_deck
-                {
+                let gates = [
+                    out.enabled(self.elapsed, 1),
+                    tilt <= c.tilt,
+                    self.b.az.abs() <= c.vertical,
+                    self.b.p.y.abs() <= c.sample_width_m,
+                    (0.0..=s.end).contains(&self.b.p.x),
+                ];
+                if let Some(i) = gates.iter().position(|pass| !pass) {
+                    self.stats.rejected[i] += 1;
+                } else if plant.loads(&self.b, t).immersed_deck {
+                    self.stats.rejected[5] += 1;
+                } else {
                     self.stats.samples.push(self.elapsed);
+                    if let Some(x) = &mut self.damage {
+                        if x.gap_ms.is_some() {
+                            x.post_gap_samples += 1;
+                        }
+                    }
+                    if j.settle_ms.is_some_and(|ms| {
+                        self.stats
+                            .steady_since
+                            .is_some_and(|t| self.elapsed - t >= ms)
+                    }) {
+                        self.stats.settled_samples += 1;
+                        self.stats.settled_cells.insert(
+                            ((self.b.p.x / c.cell_m).floor() as u32)
+                                .min((s.end / c.cell_m).ceil() as u32 - 1),
+                        );
+                    }
                     self.stats.cells.insert(
                         ((self.b.p.x / c.cell_m).floor() as u32)
                             .min((s.end / c.cell_m).ceil() as u32 - 1),
@@ -653,6 +937,23 @@ impl Simulation {
                     self.stats.longest = self.stats.longest.max(self.elapsed - self.stats.last);
                     self.stats.last = self.elapsed;
                 }
+            }
+        }
+        // Continuous dwell is evaluated on every physics step, independently
+        // of the pilot's estimate. Any failed gate breaks the interval.
+        if j.settle_ms.is_some() {
+            if self.io.output.enabled(self.elapsed, 1)
+                && tilt <= c.tilt
+                && self.b.az.abs() <= c.vertical
+                && self.b.p.y.abs() <= c.sample_width_m
+                && (0.0..=s.end).contains(&self.b.p.x)
+                && !self.stats.hit
+                && !self.stats.grounded
+                && !plant.loads(&self.b, t).immersed_deck
+            {
+                self.stats.steady_since.get_or_insert(self.elapsed);
+            } else {
+                self.stats.steady_since = None;
             }
         }
         self.terminal = if self.stats.hit {
@@ -669,10 +970,14 @@ impl Simulation {
             Some("empty")
         } else if self.io.output.mode == Mode::Finish {
             Some(if dist <= 4. { "finish" } else { "false_finish" })
-        } else if self.stats.abort.is_some_and(|a| self.elapsed >= a + 15000) {
+        } else if self.damage.is_none()
+            && self.stats.abort.is_some_and(|a| self.elapsed >= a + 15000)
+        {
             Some("await_team")
         } else if self.elapsed >= s.seconds * 1000 {
-            Some(if self.stats.abort.is_some() {
+            Some(if j.ingress.as_ref().is_some_and(|p| p.unpowered) {
+                "unpowered_trial"
+            } else if self.stats.abort.is_some() {
                 "await_team"
             } else if self.stats.armed {
                 "timeout"
@@ -701,12 +1006,16 @@ impl Simulation {
             .enabled(self.elapsed, 1)
             .then_some(self.io.output);
         let seconds = dt as f64 * 0.001;
-        let (mut next, motion, drive) = if let Some(w) = &mut self.worm {
-            let (next, m, draw) = plant.advance_worm(self.b, t, seconds, cmd, w);
-            (next, m, Some(draw))
+        let (mut next, motion, drive, helm) = if let Some(w) = &mut self.worm {
+            let rudder = self
+                .helm_drive
+                .as_mut()
+                .zip(j.h1_steering.as_ref().map(|p| p.hinge));
+            let (next, m, draw, helm) = plant.advance_worm(self.b, t, seconds, cmd, w, rudder);
+            (next, m, Some(draw), helm)
         } else {
             let (next, m) = plant.advance(self.b, t, seconds, cmd);
-            (next, m, None)
+            (next, m, None, None)
         };
         if j.worm_duty || j.worm_tracking || self.worm.is_some() {
             let demand = plant.demand(self.b.sail, t + seconds * 0.5, cmd, motion.shaft);
@@ -715,7 +1024,21 @@ impl Simulation {
                 d.samples.push(demand);
             }
         }
-        if let Some(p) = &j.power {
+        if self.damage.as_ref().is_some_and(|x| !x.powered) {
+            next.wh = self.b.wh;
+        } else if let Some(p) = &j.h1_steering {
+            let watts = self.dynamic.steering(
+                p,
+                c,
+                motion,
+                cmd.is_some(),
+                seconds,
+                self.ctrl.activity(),
+                self.elapsed % c.control_ms == 0,
+                (drive, helm),
+            );
+            next.wh = (self.b.wh - watts * seconds / 3600.).max(0.);
+        } else if let Some(p) = &j.power {
             if self.elapsed % c.control_ms == 0 {
                 self.meter.light(p, c, &self.b);
             }
@@ -771,6 +1094,9 @@ impl Simulation {
         if self.elapsed % c.control_ms == 0 {
             self.stats.forecast.clear_matches();
         }
+        if let (Some(p), Some(x)) = (&j.ingress, &mut self.damage) {
+            x.update(p, &self.b, &mut self.c, world, self.elapsed, seconds);
+        }
         self.elapsed += dt;
         self.b = next;
 
@@ -797,14 +1123,38 @@ impl Simulation {
  "eligible":self.stats.samples.len(),"attempts":self.stats.attempts,"cells":self.stats.cells.len(),"total_cells":(s.end/c.cell_m).ceil()as u32,
  "longest_gap_ms":longest,"samples_ms":self.stats.samples});
         metrics["guidance_error"] = self.stats.guidance_error.metrics();
+        if let Some(x) = &self.damage {
+            metrics["ingress"] = json!(x);
+        }
+        if j.bench_trace {
+            metrics["bench"] = json!(&self.stats.bench);
+        }
+        if j.survey.is_some_and(|p| p.approach) {
+            metrics["tack_assists"] = json!(self.ctrl.tack_assists);
+        }
+        if j.settle_ms.is_some() {
+            let st = &self.stats;
+            metrics["survey"] = json!({"settled":st.settled_samples,"cells":st.settled_cells,
+                "low_re":st.low_re,"high_heel":st.high_heel,"off_angle":st.off_angle,
+                "mean_weight":st.table_weight/st.ticks.max(1) as f64});
+        }
         if j.sensor.is_some() {
             metrics["navigation"] = self.stats.navigation.metrics();
             if matches!(j.policy.as_str(), "predictive" | "economy") && j.contacts() {
                 metrics["contact_estimation"] = self.stats.contacts.metrics(&self.io, j.tracking());
             }
         }
-        if j.dynamic_power.is_some() {
+        if j.dynamic_power.is_some() || j.h1_steering.is_some() {
             metrics["dynamic_power"] = json!(self.dynamic);
+        }
+        if j.h1_steering.is_some() {
+            let [disabled, tilt, vertical, cross, along, deck] = self.stats.rejected;
+            metrics["first_rejection"] = json!({ "disabled":disabled, "tilt":tilt,
+                "vertical":vertical, "cross":cross, "along":along, "deck":deck });
+            metrics["effects"] = json!(self.ctrl.effects());
+        }
+        if let Some(w) = &self.helm_drive {
+            metrics["helm_drive"] = json!(w.report());
         }
         if let Some(w) = &self.worm {
             metrics["worm"] = json!(w.report());
@@ -857,14 +1207,18 @@ impl Simulation {
 fn run(c: &Config, j: &Job) -> Value {
     let mut sim = Simulation::new(c.clone(), j.clone()).expect("unsupported job");
     let mut frames = vec![];
-    loop {
-        if j.trace && (sim.elapsed % 100 == 0 || sim.terminal.is_some()) {
-            frames.push(sim.snapshot());
+    if !j.trace {
+        sim.advance_to(u64::MAX);
+    } else {
+        loop {
+            if sim.elapsed % 100 == 0 || sim.terminal.is_some() {
+                frames.push(sim.snapshot());
+            }
+            if sim.terminal.is_some() {
+                break;
+            }
+            sim.advance();
         }
-        if sim.terminal.is_some() {
-            break;
-        }
-        sim.advance();
     }
     let metrics = sim.metrics();
     let trace = if j.trace {
@@ -876,12 +1230,16 @@ fn run(c: &Config, j: &Job) -> Value {
         Value::Null
     };
     let stats = &sim.stats;
-    json!({"job":j,"metrics":metrics,"trace":trace,"host":{"ticks":stats.ticks,"max_ns":stats.peak_ns,"mean_ns":stats.cmd_ns/stats.ticks}})
+    json!({"job":j,"metrics":metrics,"trace":trace,"host":{"ticks":stats.ticks,"max_ns":stats.peak_ns,"mean_ns":stats.cmd_ns/stats.ticks.max(1)}})
 }
 #[cfg(target_arch = "wasm32")]
 fn main() {}
 #[cfg(not(target_arch = "wasm32"))]
 fn main() {
+    if std::env::args().nth(1).as_deref() == Some("bindings") {
+        println!("{}", bindings::catalog());
+        return;
+    }
     if std::env::args().nth(1).as_deref() == Some("worm") {
         return worm::sweep();
     }

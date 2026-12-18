@@ -69,6 +69,6 @@ def test_printed_set(current, tmp_path):
     assert audit["modeledKg"] == pytest.approx(sum(b["massKg"] for b in audit["parts"]))
     assert all(
         b["name"]
-        not in ("Pump reserve only", "Pump lift clearance", "Lab lift clearance")
+        not in ("Pump reserve only", "Pump lift clearance", "Dry tray lift clearance")
         for b in audit["parts"]
     )

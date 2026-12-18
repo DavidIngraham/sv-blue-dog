@@ -1,6 +1,26 @@
 # From virtual evidence to water trials
 
-[Science mission](index.md) · [Gorge archive](archive.md)
+[Series guide](index.md) · Previous · [What the studies show](simulation-studies.md)
+
+## How would I check a steering decision?
+
+Replay the [H1 courses](simulation-studies.md#when-does-steering-save-energy) with the same loads on both axes. Synchronize battery current and voltage with commanded and measured angles. Separate disabled, holding, moving and stalled intervals. Check simultaneous peaks, motion after power removal and the delay between a jam and isolation. Repeat on new load histories after fitting the motor constants.
+
+The [leg-release checks](../tests/tooling/runtime/test_h1_steering.py) challenge missing, expired and increased return estimates and a battery exactly at the sum of leg, return and reserve demand. Repeat them on the installed controller. Withdraw a valid estimate during a pass and verify the local contingency. Carry the measured battery state through the turnaround, including a delay and a restart. Increase the adverse current until the boat loses headway and check when the operator requests retrieval.
+
+For upwind sampling, compare the estimated speed along the bow with speed through water. Measure how much speed the boat loses during each unloading interval and how reliably it completes the next tack. Check both line ends independently. Record bow angle, yaw rate and shaft position when the wing moves to neutral during a stalled turn. Inject a contact and stale motion data during recovery and confirm the turn deadline still applies. Compare actual instrument quality with tilt, acceleration and immersion before using any simulated opportunity as a planning target.
+
+Compare [predicted return progress](mission-simulation.md#how-much-energy-stays-available-for-the-way-home) with supervised passes in the same wind and current. Include forecast errors, rapid changes after release and a missed recovery point. Measure how often actual progress falls below the estimate before adopting a speed allowance.
+
+For the [heel-control comparison](simulation-studies.md#can-heel-control-improve-coverage), sweep both leading edges through broadside and back at 1.8 and 5 m/s. Measure forces and shaft moment at several inclinations, including beyond 20° of heel. Check the delay before lift returns. On matched supervised passes, synchronize instrument flags with motion and battery draw. Check whether one second inside the motion limits predicts an acceptable reading, especially upwind and in crossing seas.
+
+### Which wing measurements come first?
+
+The [prebuild checks](simulation-studies.md#which-assumptions-matter-most-before-building-h1) put the highest priority on wing force and shaft moment. I would start with both signs of load on each incoming edge and compare the results with the [simulated load cases](../reviews/science_hull/README.md#repeat-the-prebuild-checks). The largest sampled nominal force was 9.22 N and the largest absolute shaft moment was 0.92 N·m. They occurred at different instants outside the nominal aerodynamic range. Neither value establishes a fixture rating or a design limit.
+
+Record the unloaded zero, mounting geometry, calibration, clock offsets and uncertainty. Measure force along the bow and to port, torque about the vertical shaft, air velocity, heel and encoder angle on one clock. Repeat the same conditions from opposite directions to check hysteresis. Keep one set of runs separate from any parameter fitting.
+
+Next compare the recorded turn histories with a moving wing. Check how long the actuator takes to reach neutral, whether lift recovers on the other edge and how much battery energy the turn costs. The simulator exports one point per 100 ms control update. Resolve faster shaft and electrical transients separately. Use these tests to choose the next simulation inputs before attempting to validate a return forecast on the water.
 
 ## What would establish a useful campaign?
 
@@ -21,17 +41,31 @@ For an authorized trial record current, wind, speed over ground, energy at the p
 
 ## What happens if the main bay floods?
 
+The [ingress probes](simulation-studies.md#can-the-controller-recognize-a-leak) expose a distinction I need to preserve in the experiment. A disconnected monitor can go silent, while a failed contact can keep reporting dry. Record the actual water level, reported state and sampling timeline independently. Repeat with a false wet report and a broken shore link. The computer simulation retains the request in memory across a modeled restart. A bench trial must demonstrate actual persistence.
+
 I would first load and cycle a printed joint with an insert, then a through-bolted joint with sleeves. Refit the actual equipment without opening other modules. Check the gland paths, the deck opening and the [pump reservation](structures-and-recovery.md#what-stays-bonded) with a rigid dummy.
 
 Before covering the lower keel, inspect the backing strips and glass transitions. Check the closed cell for leakage under representative immersion and after cycling the ballast loads. Repeat after removing and refitting the independent lab. Weigh the wing dry, measure its immersed displacement at different orientations and weigh it again after draining.
 
 Measure the volume that remains sealed after loss of the main bay. Then use a supported tank fixture with inert battery and payload masses. Flood that bay, check the steering and lab boundaries and record freeboard, pitch and roll with power removed. Record the lowest opening as well as both deck ends. Repeat for each loading. Use a restrained fixture to measure righting moments from both sides through inversion at several wing positions. Check whether the released hull returns without assistance, including after water retention. Test secondary losses with controlled compartment surrogates and independent support. In a powered bench test, inject a leak during sampling and interrupt the alarm link. Check the recorded gap and retrieval request even after a restart. These are the planned checks for SC-018 through SC-020.
 
+## Can I transfer the ballast?
+
+On a supported fixture I would move the **same serialised shoe** between the [K1 and K2 blades](../cad/hull/K1/README.md). First check each closed volume with the parts separated and wet the empty sockets. Record the mass, centre, key clearance and alignment. Apply combined bending, shear and torsion to the supported joint after agreeing the load cases. Measure slip, bearing damage, pin loads and leakage before and after repeated assembly, grit, grounding loads and fatigue cycling.
+
+Try a wrong shoe, one partially inserted pin, an unsecured lock and a power interruption partway through service. Require independent support and a fresh inspection before releasing the fixture. Recover the original laboratory records, repeat commissioning and verify that a blank inhibits acquisition. Then repeat the supported flood and inversion checks with the sockets wet. Simulate blade and shoe leakage separately with the main bay flooded. Test the restored profile across both seams and the lab tail.
+
 ## Will weed slide clear?
 
 For SC-017 I would start by dragging a soft line along the finished bow, keel root, sampling faces and toe. Repeat across the stern at full steering travel. Check the powered variant separately. A smooth hull can still collect strands in a rudder gap. Then tow the loaded hull through representative vegetation, with a blank and with each fitted lab. Record what stays attached, steering effort and any interruption to flow or optical measurements. Set acceptable limits before the trial.
 
 ## Can two labs share the same boat?
+
+I’d first build a glassed section spanning the two floors around [F1](../cad/hull/F1/README.md). Load it without a face installed. Measure strain around the aperture, displacement at the floors and any permanent set. Inspect the inner glass and check for leakage at the cup, header and keel lid separately before and after cycling. Establish proof loads, fatigue exposure and acceptance criteria from the actual installation before the test.
+
+Compare four and six screws on the same fixture. Measure retained clamp load after wet cycling and repeated removal. Try a missing screw, a fouled seat and a blank. Check that a lost retainer or failed seal inhibits acquisition. The [commercial probes](results.md#can-i-fit-the-bloom-sensors) need a separate trial. First agree the depth band, acceptable bias, dwell time and allowable gaps per tack. Compare the aft fixture with an independent probe clear of the wake at the same measured depth. Repeat at several depths with discrete pigment samples and a fixed reference. Check the optical field for reflections from the keel.
+
+Repeat upright, at 30°, 35°, 40° and 45° both ways, during turns and after a wave uncovers the face. Synchronise surface video, motion, local pressure corrected for air pressure and port offset, wetness and all five channels. Test bubbles with the face wet, a blocked port, lost pressure readings and a return to water mid-window. Measure time to settle again. Keep invalid intervals as gaps and compare accepted coverage by tack, speed and depth. A high-resolution pressure reading alone cannot certify that the optics see clean water.
 
 For [SC-015 and SC-016](requirements.md) I would run an optical lab, recover it and fit a sampler in the workshop. Repeat in the reverse order. Keep an independent list of module serials, firmware, calibration records, specimen IDs and expected windows.
 
@@ -52,12 +86,18 @@ The [dock study](../models/configurations/dock-monitoring.sysml) also needs inde
 
 The [wave-coupled comparison](../models/vehicle/verification/wave-monitoring.sysml) needs three linked physical experiments before it can support a propulsion selection:
 
-1. Measure each installed configuration's mass, center of gravity, drag and motor thrust/power over advance speed. Include the furled rig and actual appendages. Measure sail forces and actuator demand under steady apparent wind before attributing an energy benefit to combined propulsion.
+1. Measure each installed configuration's mass, center of gravity, drag and motor thrust/power over advance speed. Include the rigid wing turned into the wind and the actual appendages. Measure sail forces and actuator demand under steady apparent wind before attributing an energy benefit to combined propulsion.
 2. Identify heave, pitch and roll amplitude and phase with free-decay and controlled-wave tests. Synchronize motion, mast apparent wind, speed through water, GNSS, rig loads, motor electrical power and propeller immersion. Test both directions and oblique waves, including ventilation and re-entry. Use separate calibration and validation cases; changing damping until one run agrees is not independent validation.
 3. Pair mobile measurements with independent scientific references. Measure intake air entrainment, response lag, motion bias, fouling and calibration drift, then exercise sheltered capture/charge cycles and progressively longer river deployments with recovery support. Navigation speed, valid concentration measurements and flux accuracy need separate verdicts.
 
 Published work supports these test mechanisms, not the study's numerical coefficients: [Akiyama et al.](https://doi.org/10.3390/jmse11061104) couple sailboat dynamics with environmental and control models, [Augier et al.](https://doi.org/10.1016/j.jweia.2011.11.006) measure unsteady apparent wind and rig loads, and [Huijgens et al.](https://doi.org/10.1080/20464177.2022.2138736) demonstrate ventilation/propulsion interactions. The [source register](../models/evidence/wave-monitoring.sysml) records access and transfer limits.
 
-The longer-term [environmental sampling goal](../models/missions/goals.sysml) needs a separate validation argument: do the measurements answer a useful Columbia River ecological question at an affordable cost? I will compare a harmful-algal-bloom use case and the methane pilot with prospective data users. For methane, compare the incremental value of repeated mobile maps with fixed-only observations and conventional collection under the same spatial/event support. Local holdings, useful products and acceptance criteria remain to be agreed before choosing the first pilot.
+## Would the extra trips be worth it?
 
-Before a sampling demonstration, I need an identified payload and vessel configuration, a protocol, measurement and sample-handling quality criteria, calibration and location/time/depth records as applicable, an independent reference method, and a full cost basis covering deployment, retrieval, servicing and analysis. There is no selected payload or executed scientific validation procedure yet. A successful Gorge passage establishes neither ecological data quality nor affordability.
+I’d give the same researcher two records for the same period. One contains the fixed station alone. The other adds the boat’s checked observations, including the gaps. Can they identify a change across the reach that the station missed? How often would a person have had to visit by boat to get comparable information?
+
+I need a named data user, an agreed protocol and independent measurements before running that comparison. I’d count the time spent retrieving the boat, maintaining the instruments and processing samples alongside the hardware and laboratory costs. I haven’t demonstrated the value or cost of that product on the river yet.
+
+---
+
+Continue with [What the evidence supports](current-assessment.md).

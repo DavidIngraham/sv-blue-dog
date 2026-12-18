@@ -37,8 +37,8 @@ def test_link(tmp_path):
     subprocess.run([exe], check=True)
 
 
-@pytest.fixture(scope="module")
-def replay(tmp_path_factory):
+@pytest.fixture(scope="module", params=[(), ("-DN1_LEAN",)], ids=["adaptive", "lean"])
+def replay(tmp_path_factory, request):
     """Build the production C core with a stdin adapter for a little-endian host."""
     exe = tmp_path_factory.mktemp("n1") / "receive.exe"
     subprocess.run(
@@ -49,6 +49,7 @@ def replay(tmp_path_factory):
             "-Werror",
             "-std=c11",
             "-O2",
+            *request.param,
             "receiver.c",
             "replay.c",
             "-o",
@@ -142,3 +143,23 @@ def test_loss_and_reset(replay):
     assert [p for _, _, p in replay(np.concatenate([good, good]), reset=1024)] == [
         payload
     ]
+
+
+@pytest.mark.parametrize("hz", [-2000, 2000])
+def test_acquire_and_reverse(replay, hz):
+    """Independent offsets must reacquire after a reversal and a sample gap."""
+    a, x = burst(1, 0)
+    b, y = burst(19, 1)
+    z = np.exp(2j * np.pi * hz * np.arange(len(a)) / 125000)
+    first = a * z + b * z.conj()
+    second = a * z.conj() + b * z
+    both = np.concatenate([first, second])
+    for block in (1, 127, 512):
+        assert [(ch, p) for ch, _, p in replay(both, block)] == [(0, x), (1, y)] * 2
+    assert [(ch, p) for ch, _, p in replay(both, reset=1024)] == [(0, x), (1, y)]
+
+
+def test_full_scale(replay):
+    """Alternating rails and sustained DC must not fabricate frames."""
+    rails = np.array([32767 + 32767j, -32768 - 32768j, -32768 + 32767j, 32767 - 32768j])
+    assert not replay(np.concatenate([np.tile(rails, 4096), np.repeat(rails, 4096)]))

@@ -1,0 +1,1074 @@
+{
+  "configuration": "SC-01 sail H1 C1 K0/K1",
+  "provenance": {
+    "runtime": "df402e904b2d227aef4718b908adcf3630241706",
+    "sources": {
+      "models/project.sysml": "4a86796d87b7d8bd4261903f95aaa2979495118f77ca73def536d78f1758f84f",
+      "models/missions/goals.sysml": "9f29e350b05c1ca63fb188215c2b48c715ed4c37fa608c63061c6a61b7cf8d46",
+      "models/missions/hab-science.sysml": "a41a97ff3098f9a84f76005d2661466fa2310ace3c3deb948b34059625e1442e",
+      "models/missions/methane-science.sysml": "077f02f2f6539f784f38eb77fcb124f03061dcc364c76a8a7a701db05a3c0821",
+      "models/missions/persistent-monitoring.sysml": "72cc61ceadffd7d27c298d6fde04fc1cd9a047e7e9a864e20e06fa4cba62faed",
+      "models/missions/dock-monitoring.sysml": "ae921d9852059208ea20aaf463524b0d680599920fc95e9daac01441e05077cb",
+      "models/missions/wave-monitoring.sysml": "7896d05b1363287bd6d96c02a30310cceeecad3cfe3aedfa051724b189ec94a4",
+      "models/configurations/hab-study.sysml": "ecde213bd6f13a3e76dc2020bef3c5226a2c72ecdb0f40cc3e35a4ae6d702b04",
+      "models/configurations/methane-study.sysml": "9b32d2e44e4e992d1906c646b08b8a55da4a0a359393fc2f7d9ccd6f4a96bc94",
+      "models/configurations/ais.sysml": "ba81944eda321c5206d809e26414cb129028b8d6d6e87ff0dfbf77492812ccdd",
+      "models/configurations/installation-storage.sysml": "3a535f4a77e09f2352aa06073a48181ad84444f96912d218fc267a5c212f8a73",
+      "models/vehicle/architecture/power-supervisor.sysml": "c0b18e895a428cab8f59f90156dfa59b3d3e86e209b79d34fb3b7f2bf166ee2d",
+      "models/evidence/hab-literature.sysml": "ac98580652f7fbaa2fca197394d7db854d20edfb1a460549f9aa0e8d5da565ea",
+      "models/evidence/methane-literature.sysml": "b45ecef985ad6a6638e64658c1eb0bf3256579e309c92d562dcd38a852827553",
+      "models/analyses/hab-data-gaps.sysml": "92aeacb06ff92a51e47fd8e64b5c21ecef8fad11f6cd24e2d7d7096f8805210b",
+      "models/analyses/methane-monitoring.sysml": "1a43058f1b945c4a7835f5dfcd841bfcdd9cdc20f65cb94fdf1df119cfd6bdf2",
+      "models/science/mission.sysml": "1f06870ae75ca6f25975e2f6709e932b370ae9d2c1e6c94f7af618e1ccdf7df1",
+      "models/science/hull.sysml": "9c6c3e83e68f30764bd204616b70439dcaf429109357b9cd4f2f1488923af396",
+      "models/science/chassis.sysml": "86703ca34b2300a285b5ac47c7664644250112d52c40456ee8ebb89938b24942",
+      "models/science/wet-labs.sysml": "72151d0652d7a612bee653a71a02c0bb89b97e33884c6b29d0264de934444a1f",
+      "models/science/requirements.sysml": "2ab193b1e8b0052d5860a8cfbad8f284dea15ce9dbb767b743041db832821e7d",
+      "models/science/budget.sysml": "833b1eb696f21ec0a09cef96a02a286e397672fc39f14a4ca0a31f4d793337df",
+      "models/analyses/analysis-credibility.sysml": "4b51d572122e67c153e528817a07e96b10f374ac512f069b917768bf62cee7a5",
+      "models/vehicle/verification/regression/contracts.sysml": "300589b8ed344b04f8052dd6cc98bb5a5b2704cbf5caecf8584975a671e598ca",
+      "models/vehicle/verification/hab-queries.sysml": "f67c249d3726351e745710c5da527ac61028243e9831160841d9baf3d7ceda92",
+      "models/vehicle/verification/methane-queries.sysml": "74288f3ba5e2e82ea0b6993f1d2841c2d43a9c2bc8f9cd0599b45e3e287cc030",
+      "models/vehicle/architecture/interfaces.sysml": "f7d0fbb28e91df461ba39625055f823462808e2f3ef0ca70f2833cb466a31c0e",
+      "models/science/research.sysml": "e5ad2760b3b72fbd56825ddc841115c42eeb3c05fd74545d31007101c4f9c5d2",
+      "models/science/updates.sysml": "7b10815646990ed080f3c6af9e2a2659e9a071a6519ef038195f9549bed63b6f",
+      "models/science/passage.sysml": "e213d6960c85dc9ccc1d0cb3b3a9f21ef06e894d958dfb407b2703b27be16c8b",
+      "models/science/fairing.sysml": "e62b4c0c104c3aa43565abd1bd54f345a475113ff28879c53aaf6fdd1ba481e0",
+      "models/science/keels.sysml": "bc338880a57b55b42bd7de576cf378ff4330e926218fa077a3edf10f7df95c9c",
+      "libraries/failure-analysis/FailureAnalysis.sysml": "0de74977bb67b9493f900ce8a3e37235c46490425351052d4d3ef6dfe55dc6bb",
+      "libraries/failure-analysis/FailureViews.sysml": "bf8d5272af74571782402cb33045efdc88ccbdc31b65d94c9001bc75d2820308",
+      "libraries/failure-analysis/ReviewRows.sysml": "0486366512ebd6c0e2395c876c7e36e4a235d7336ffbed8c9fcb46abf1809740"
+    },
+    "driver": "c9f7a1758bd238cafaba0e0d91294741d108f207d25827e4c7cd960580bf1243"
+  },
+  "dimensionsMmAndSI": {
+    "rootZ": -105.0,
+    "shoeZ": -335.0,
+    "rootAft": -155.0,
+    "rootFore": 45.0,
+    "shoeAft": -175.0,
+    "shoeFore": -80.0,
+    "rootEngagement": 64.0,
+    "shoeEngagement": 36.0,
+    "keyLength": 28.0,
+    "keyWidth": 30.0,
+    "wall": 2.0,
+    "gap": 0.4,
+    "pin": 6.0,
+    "bore": 6.4,
+    "sleeve": 10.0,
+    "plug": 5.0,
+    "splitTravel": 90.0,
+    "capGauge": 1.5,
+    "probeX": -285.0,
+    "probeZ": -270.0,
+    "probeLength": 140.0,
+    "probeDiameter": 26.5,
+    "tailTop": -113.0,
+    "tailEnd": -340.0,
+    "tailSeat": -235.0,
+    "tailWidth": 44.0,
+    "bondBand": 10.0,
+    "extraWidth": 6.0,
+    "laminateDensity": 1700.0,
+    "hardwareDensity": 7900.0,
+    "fittingsKg": 0.08,
+    "replacedLidKg": 0.1466,
+    "netTargetKg": 0.4,
+    "probeKg": 0.19,
+    "coreChordRatio": 0.86,
+    "gravity": 9.81,
+    "transverseFactor": 3.0
+  },
+  "joints": [
+    {
+      "name": "rootAft",
+      "x": -155.0,
+      "z": -105.0,
+      "sign": -1,
+      "h": -137.0,
+      "pinHalf": 42.56286177657728,
+      "depth": 64.0,
+      "sideMm": 26.343044170070414
+    },
+    {
+      "name": "rootFore",
+      "x": 45.0,
+      "z": -105.0,
+      "sign": -1,
+      "h": -137.0,
+      "pinHalf": 45.87222640843783,
+      "depth": 64.0,
+      "sideMm": 25.78273692010137
+    },
+    {
+      "name": "shoeAft",
+      "x": -175.0,
+      "z": -335.0,
+      "sign": 1,
+      "h": -317.0,
+      "pinHalf": 33.74936576827259,
+      "depth": 36.0,
+      "sideMm": 17.738018526198353
+    },
+    {
+      "name": "shoeFore",
+      "x": -80.0,
+      "z": -335.0,
+      "sign": 1,
+      "h": -317.0,
+      "pinHalf": 38.40606341859888,
+      "depth": 36.0,
+      "sideMm": 22.863298197582544
+    }
+  ],
+  "core": {
+    "cgMm": [
+      -115.80413146914502,
+      0,
+      -395.872923838528
+    ],
+    "sideStockMm": 7.625298579093982,
+    "rows": [
+      [
+        -458.99999999999994,
+        -237.55359401252807,
+        -0.11387609597403525,
+        41.55984779700559
+      ],
+      [
+        -429.49999999999994,
+        -236.67387502113002,
+        12.73852250137756,
+        44.03364826111307
+      ],
+      [
+        -400.0,
+        -235.70740488338512,
+        26.85832617072211,
+        46.50744872522054
+      ],
+      [
+        -370.5,
+        -234.66448222958314,
+        42.095075387161216,
+        48.98124918932802
+      ],
+      [
+        -341.0,
+        -233.5247102360626,
+        58.746760884531255,
+        51.4550496534355
+      ]
+    ]
+  },
+  "coreKg": 7.999882661715485,
+  "loads": {
+    "root": {
+      "shearN": 235.44,
+      "momentNm": 68.48312118854302,
+      "bandSpacingMm": 54.0,
+      "highPadN": 692.9629739679909,
+      "meanMPa": 2.474867764171396
+    },
+    "shoe": {
+      "shearN": 235.44,
+      "momentNm": 14.331921188543028,
+      "bandSpacingMm": 26.0,
+      "highPadN": 334.47386901044285,
+      "meanMPa": 1.1945495321801531
+    }
+  },
+  "cad": {
+    "K1-frame": {
+      "bodies": 29,
+      "sections": 6,
+      "clashes": 0,
+      "groups": {
+        "core": [
+          "Dense insert"
+        ],
+        "web": [
+          "rootAft floor tie",
+          "rootFore floor tie"
+        ],
+        "key": [
+          "rootAft key",
+          "rootAft bridge",
+          "rootFore key",
+          "rootFore bridge",
+          "shoeAft key",
+          "shoeAft bridge",
+          "shoeFore key",
+          "shoeFore bridge"
+        ],
+        "metal": [
+          "rootAft lock",
+          "rootFore lock",
+          "shoeAft lock",
+          "shoeFore lock"
+        ],
+        "socket": [
+          "rootAft socket",
+          "rootAft sleeve 0",
+          "rootAft sleeve 1",
+          "rootFore socket",
+          "rootFore sleeve 0",
+          "rootFore sleeve 1",
+          "shoeAft socket",
+          "shoeAft sleeve 0",
+          "shoeAft sleeve 1",
+          "shoeFore socket",
+          "shoeFore sleeve 0",
+          "shoeFore sleeve 1"
+        ],
+        "tail": [
+          "Lab cover"
+        ],
+        "optic": [
+          "Optical probe"
+        ]
+      },
+      "mm3": {
+        "Dense insert": 1025625.982271216,
+        "rootAft floor tie": 10560.0,
+        "rootFore floor tie": 10560.0,
+        "rootAft key": 16005.840734641022,
+        "rootAft bridge": 1391.097227009571,
+        "rootAft lock": 2406.8731297149443,
+        "rootAft socket": 18352.080734640975,
+        "rootAft sleeve 0": 1259.5393898346967,
+        "rootAft sleeve 1": 1259.5393898346965,
+        "rootFore key": 16005.840734641022,
+        "rootFore bridge": 1391.097227009568,
+        "rootFore lock": 2594.013290793996,
+        "rootFore socket": 18352.08073464103,
+        "rootFore sleeve 0": 1412.9943219195202,
+        "rootFore sleeve 1": 1412.9943219195202,
+        "shoeAft key": 9957.840734641024,
+        "shoeAft bridge": 1391.0972270095501,
+        "shoeAft lock": 1908.4816720965396,
+        "shoeAft socket": 11228.880734640987,
+        "shoeAft sleeve 0": 850.8583945875981,
+        "shoeAft sleeve 1": 850.8583945875981,
+        "shoeFore key": 9957.840734641024,
+        "shoeFore bridge": 1391.0972270095492,
+        "shoeFore lock": 2171.8117204051005,
+        "shoeFore socket": 11228.880734641023,
+        "shoeFore sleeve 0": 1066.7890342006247,
+        "shoeFore sleeve 1": 1066.7890342006244,
+        "Lab cover": 515908.69431211625,
+        "Optical probe": 77216.42043442013
+      }
+    },
+    "K1-C1": {
+      "bodies": 59,
+      "sections": 26,
+      "clashes": 0,
+      "groups": {
+        "core": [
+          "Dense insert"
+        ],
+        "web": [
+          "rootAft floor tie",
+          "rootFore floor tie"
+        ],
+        "key": [
+          "rootAft key",
+          "rootAft bridge",
+          "rootFore key",
+          "rootFore bridge",
+          "shoeAft key",
+          "shoeAft bridge",
+          "shoeFore key",
+          "shoeFore bridge"
+        ],
+        "metal": [
+          "rootAft lock",
+          "rootFore lock",
+          "shoeAft lock",
+          "shoeFore lock"
+        ],
+        "socket": [
+          "rootAft socket",
+          "rootAft sleeve 0",
+          "rootAft sleeve 1",
+          "rootFore socket",
+          "rootFore sleeve 0",
+          "rootFore sleeve 1",
+          "shoeAft socket",
+          "shoeAft sleeve 0",
+          "shoeAft sleeve 1",
+          "shoeFore socket",
+          "shoeFore sleeve 0",
+          "shoeFore sleeve 1"
+        ],
+        "tail": [
+          "Lab cover"
+        ],
+        "optic": [
+          "Optical probe"
+        ],
+        "C1-panel": [
+          "Aft peak Port",
+          "Aft peak Starboard",
+          "Steering wall Port",
+          "Steering wall Starboard",
+          "Bow wall Port",
+          "Bow wall Starboard"
+        ],
+        "C1-floor": [
+          "AftFrame Port",
+          "AftFrame Starboard",
+          "MidFrame Port",
+          "MidFrame Starboard",
+          "ForeFrame Port",
+          "ForeFrame Starboard",
+          "Stock bearer Port",
+          "Stock bearer Starboard"
+        ],
+        "C1-rail": [
+          "Port rail 1",
+          "Port rail 2",
+          "Port rail 3",
+          "Port rail 4",
+          "Starboard rail 1",
+          "Starboard rail 2",
+          "Starboard rail 3",
+          "Starboard rail 4",
+          "Pump shelf"
+        ],
+        "C1-support": [
+          "Mast bridge",
+          "Mast sleeve",
+          "Rudder bridge",
+          "Rudder sleeve"
+        ],
+        "C1-pump": [
+          "Pump reserve only"
+        ],
+        "C1-access": [
+          "Pump lift clearance"
+        ],
+        "C1-lab": [
+          "Dry tray lift clearance"
+        ]
+      },
+      "mm3": {
+        "Aft peak Port": 23881.28262178843,
+        "Aft peak Starboard": 23881.28262178843,
+        "Steering wall Port": 55053.34359034352,
+        "Steering wall Starboard": 55053.343590343524,
+        "Bow wall Port": 48319.069263437916,
+        "Bow wall Starboard": 48319.06926343791,
+        "AftFrame Port": 20305.7252984355,
+        "AftFrame Starboard": 20305.7252984355,
+        "MidFrame Port": 19391.74490413545,
+        "MidFrame Starboard": 19391.74490413545,
+        "ForeFrame Port": 15903.205211147759,
+        "ForeFrame Starboard": 15903.205211147759,
+        "Port rail 1": 38096.870811399,
+        "Port rail 2": 34384.07081139897,
+        "Port rail 3": 28144.070811398968,
+        "Port rail 4": 13916.870811398963,
+        "Starboard rail 1": 38096.870811398985,
+        "Starboard rail 2": 34384.07081139897,
+        "Starboard rail 3": 28144.070811398975,
+        "Starboard rail 4": 13916.870811398963,
+        "Stock bearer Port": 21956.4,
+        "Stock bearer Starboard": 21956.4,
+        "Mast bridge": 68483.18386465665,
+        "Mast sleeve": 83409.28495280906,
+        "Rudder bridge": 35248.694144633824,
+        "Rudder sleeve": 29688.050576423528,
+        "Pump shelf": 30089.203552627696,
+        "Pump reserve only": 468000.0,
+        "Pump lift clearance": 180000.0,
+        "Dry tray lift clearance": 1934400.0,
+        "Dense insert": 1025625.982271216,
+        "rootAft floor tie": 10560.0,
+        "rootFore floor tie": 10560.0,
+        "rootAft key": 16005.840734641022,
+        "rootAft bridge": 1391.097227009571,
+        "rootAft lock": 2406.8731297149443,
+        "rootAft socket": 18352.080734640975,
+        "rootAft sleeve 0": 1259.5393898346967,
+        "rootAft sleeve 1": 1259.5393898346965,
+        "rootFore key": 16005.840734641022,
+        "rootFore bridge": 1391.097227009568,
+        "rootFore lock": 2594.013290793996,
+        "rootFore socket": 18352.08073464103,
+        "rootFore sleeve 0": 1412.9943219195202,
+        "rootFore sleeve 1": 1412.9943219195202,
+        "shoeAft key": 9957.840734641024,
+        "shoeAft bridge": 1391.0972270095501,
+        "shoeAft lock": 1908.4816720965396,
+        "shoeAft socket": 11228.880734640987,
+        "shoeAft sleeve 0": 850.8583945875981,
+        "shoeAft sleeve 1": 850.8583945875981,
+        "shoeFore key": 9957.840734641024,
+        "shoeFore bridge": 1391.0972270095492,
+        "shoeFore lock": 2171.8117204051005,
+        "shoeFore socket": 11228.880734641023,
+        "shoeFore sleeve 0": 1066.7890342006247,
+        "shoeFore sleeve 1": 1066.7890342006244,
+        "Lab cover": 515908.69431211625,
+        "Optical probe": 77216.42043442013
+      }
+    },
+    "K0": {
+      "bodies": 4,
+      "sections": 15,
+      "clashes": 0,
+      "groups": {
+        "hull": [
+          "Closed hull"
+        ],
+        "blade": [
+          "Sealed blade"
+        ],
+        "tail": [
+          "Lab cover"
+        ],
+        "optic": [
+          "Optical probe"
+        ]
+      },
+      "mm3": {
+        "Closed hull": 59291017.27594673,
+        "Sealed blade": 9327821.231108887,
+        "Lab cover": 515908.69431211625,
+        "Optical probe": 77216.42043442013
+      }
+    },
+    "K1": {
+      "bodies": 17,
+      "sections": 17,
+      "clashes": 0,
+      "groups": {
+        "hull": [
+          "Closed hull"
+        ],
+        "shoe": [
+          "Ballast shoe"
+        ],
+        "blade": [
+          "Sealed blade"
+        ],
+        "key": [
+          "rootAft key",
+          "rootAft bridge",
+          "rootFore key",
+          "rootFore bridge",
+          "shoeAft key",
+          "shoeAft bridge",
+          "shoeFore key",
+          "shoeFore bridge"
+        ],
+        "metal": [
+          "rootAft lock",
+          "rootFore lock",
+          "shoeAft lock",
+          "shoeFore lock"
+        ],
+        "tail": [
+          "Lab cover"
+        ],
+        "optic": [
+          "Optical probe"
+        ]
+      },
+      "mm3": {
+        "Closed hull": 59291017.27594673,
+        "Ballast shoe": 2179160.9017257346,
+        "Sealed blade": 6962273.701365657,
+        "rootAft key": 16005.840734641022,
+        "rootAft bridge": 1391.097227009571,
+        "rootAft lock": 2406.8731297149443,
+        "rootFore key": 16005.840734641022,
+        "rootFore bridge": 1391.097227009568,
+        "rootFore lock": 2594.013290793996,
+        "shoeAft key": 9957.840734641024,
+        "shoeAft bridge": 1391.0972270095501,
+        "shoeAft lock": 1908.4816720965396,
+        "shoeFore key": 9957.840734641024,
+        "shoeFore bridge": 1391.0972270095492,
+        "shoeFore lock": 2171.8117204051005,
+        "Lab cover": 515908.69431211625,
+        "Optical probe": 77216.42043442013
+      }
+    },
+    "K2": {
+      "bodies": 17,
+      "sections": 17,
+      "clashes": 0,
+      "groups": {
+        "hull": [
+          "Closed hull"
+        ],
+        "shoe": [
+          "Ballast shoe"
+        ],
+        "blade": [
+          "Sealed blade"
+        ],
+        "key": [
+          "rootAft key",
+          "rootAft bridge",
+          "rootFore key",
+          "rootFore bridge",
+          "shoeAft key",
+          "shoeAft bridge",
+          "shoeFore key",
+          "shoeFore bridge"
+        ],
+        "metal": [
+          "rootAft lock",
+          "rootFore lock",
+          "shoeAft lock",
+          "shoeFore lock"
+        ],
+        "tail": [
+          "Lab cover"
+        ],
+        "optic": [
+          "Optical probe"
+        ]
+      },
+      "mm3": {
+        "Closed hull": 59291017.27594673,
+        "Ballast shoe": 2179160.9017257346,
+        "Sealed blade": 7164242.596712021,
+        "rootAft key": 16005.840734641022,
+        "rootAft bridge": 1391.097227009571,
+        "rootAft lock": 2406.8731297149443,
+        "rootFore key": 16005.840734641022,
+        "rootFore bridge": 1391.097227009568,
+        "rootFore lock": 2594.013290793996,
+        "shoeAft key": 9957.840734641024,
+        "shoeAft bridge": 1391.0972270095501,
+        "shoeAft lock": 1908.4816720965396,
+        "shoeFore key": 9957.840734641024,
+        "shoeFore bridge": 1391.0972270095492,
+        "shoeFore lock": 2171.8117204051005,
+        "Lab cover": 515908.69431211625,
+        "Optical probe": 77216.42043442013
+      }
+    }
+  },
+  "sha256": {
+    "reviews/science_hull/keel.py": "0f5fb193f769bbe23b48cb6756016eea1650574efe73ee9898d43fd8684742aa",
+    "tools/boat_analysis/geometry/keel.py": "d671ba8b8b01cf0a84afcde9f5d7226dd361855d313d37fa0bb2d09605295204",
+    "tools/boat_analysis/geometry/chassis.py": "a0aa19098f579f6ffdda53e8335a599d4199e2c488f4f0b3feb1d790f60d13e0",
+    "reviews/science_hull/righting.py": "af49442594f6d9453f3a64f19d68129c8c8cad0c27629fc79a2226c968c5ba0a",
+    "K1-frame.sc": "cc4855084c7de10e4fba2f74edd495a5c749435764f07794aa48031693b4133d",
+    "K1-frame.step": "0713a454a0c6f8221d34c6f2d52486df9caa5c669f2addc9f9862255f8426d00",
+    "K1-frame.obj": "03811055527808091b2bab4f2e381627cfdf278ca9c8e35cba3de290910159dc",
+    "K1-frame.json": "ea25ea4984fe91e5f3a42ade1ff0410963313c1288ade68b0b62be3be6960142",
+    "K1-C1.sc": "0ed44ceffa992b777838d6e6b76c8af4cbf4bf12d8b1abdebc661be7d4949ca6",
+    "K1-C1.step": "f0d3d73fdf3928e32d3deed7b641c373ac9d243b5e4b3f47574fc5c9e4ef09b0",
+    "K1-C1.obj": "3008335b904ca5e421739c5eac5e6a34d83f985481b71138cf4ac8c7b8a9f087",
+    "K1-C1.json": "8410f9568ed254860bdd6d65ebc4228e2cc75daa7bfbc3dc230bb1d57453b435",
+    "K0.sc": "1e4a056fa8c70d745120457d54c2ab6ebd1e689cc6c8648f782137d809d1a2de",
+    "K0.step": "c3ed5536b8af5a921797e1c23c489c8a4b8fcf2a4b450c2669652f911eae88cb",
+    "K0.obj": "576e6fc95cf9fdd54127c1daf50fb613b917b3e70a0efb0c594c4ed088aafe4a",
+    "K0.json": "f60a35c9a5cc1066d07d74708931f6d7d3346ae99d59b4727ec8daa0eec33a0c",
+    "K1.sc": "cfeba01ad11de6973112a5b903f6eccd3e1cf068786dc543f023b92019c2b9d5",
+    "K1.step": "2632de728cefbd5bf533e2335832d7addc548c8ba53ff743626cf482e4dc3e2f",
+    "K1.obj": "ef1b72d92833dbca19729834382fff10671d8135fb9e20f0d2ca16d52d706dd6",
+    "K1.json": "a66f98eaa6391295e00e224e284a8b9cea080120d737f8f5217f1585e47c1a16",
+    "K2.sc": "3b2473175963656186b7d8ce3b0c3f49627b6f74501fd34349573fafe05f4b43",
+    "K2.step": "4aea9c7ea34bc2627d4fb1c43796622d305f84129a90749b879628fb8a6fbcdc",
+    "K2.obj": "54e53809b30f65ee83ebbf87383802f0c8d20076000d977c17a56c35aecd323a",
+    "K2.json": "94b6a7e06cb4ef27cb36f6acecc5aa51f1f76ec27a829bb908313bb59985fd8a"
+  },
+  "K0": {
+    "installedKg": 19.985742672756523,
+    "kgByItem": {},
+    "deltaKg": 0,
+    "cgM": [
+      -0.051906703387073365,
+      0.0,
+      -0.1263251084645297
+    ],
+    "float": {
+      "intact": {
+        "excessL": 48.61294899191651,
+        "curve": [
+          {
+            "rollDeg": 0.0,
+            "pitchDeg": -0.20722702723141279,
+            "levelM": -0.025167626429195483,
+            "gzM": -3.6936229849593556e-07
+          },
+          {
+            "rollDeg": 15.0,
+            "pitchDeg": -0.05737813270737046,
+            "levelM": -0.027591971324892984,
+            "gzM": 0.012550261887302256
+          },
+          {
+            "rollDeg": 30.0,
+            "pitchDeg": 0.38383237975201745,
+            "levelM": -0.034899154586491,
+            "gzM": 0.023112262223623826
+          },
+          {
+            "rollDeg": 45.0,
+            "pitchDeg": 1.0620443242292366,
+            "levelM": -0.045839003451506474,
+            "gzM": 0.03414739759532308
+          },
+          {
+            "rollDeg": 60.0,
+            "pitchDeg": 1.7601092242668865,
+            "levelM": -0.055259871897384655,
+            "gzM": 0.05085222935419164
+          },
+          {
+            "rollDeg": 75.0,
+            "pitchDeg": 2.0346128378583015,
+            "levelM": -0.054303658757919086,
+            "gzM": 0.08316931079679277
+          },
+          {
+            "rollDeg": 90.0,
+            "pitchDeg": 1.3556610930074395,
+            "levelM": -0.039934103453989664,
+            "gzM": 0.16238412346459974
+          },
+          {
+            "rollDeg": 105.0,
+            "pitchDeg": 1.2853980103200409,
+            "levelM": -0.044834666659151236,
+            "gzM": 0.1467821895852139
+          },
+          {
+            "rollDeg": 120.0,
+            "pitchDeg": 1.0674772190021746,
+            "levelM": -0.05039502486733939,
+            "gzM": 0.11729314421653561
+          },
+          {
+            "rollDeg": 135.0,
+            "pitchDeg": 0.776514819958197,
+            "levelM": -0.05464704186670044,
+            "gzM": 0.08187634025331672
+          },
+          {
+            "rollDeg": 150.0,
+            "pitchDeg": 0.5240734047472873,
+            "levelM": -0.05853594758022602,
+            "gzM": 0.046289952534616284
+          },
+          {
+            "rollDeg": 165.0,
+            "pitchDeg": 0.4805844510564258,
+            "levelM": -0.0643106387459666,
+            "gzM": 0.02097553126835016
+          },
+          {
+            "rollDeg": 180.0,
+            "pitchDeg": 0.5137920225216365,
+            "levelM": -0.0672916498231222,
+            "gzM": -4.397800173685458e-07
+          }
+        ],
+        "bowMm": 152.55388764092046,
+        "sternMm": 147.77973006946664,
+        "moment90Nm": 31.837053268962272,
+        "minGzMm": 12.550261887302256
+      },
+      "mainFlood": {
+        "excessL": 4.420900286390462,
+        "curve": [
+          {
+            "rollDeg": 0.0,
+            "pitchDeg": 0.4257573532587039,
+            "levelM": 0.0895119778003739,
+            "gzM": -5.749793066575213e-07
+          },
+          {
+            "rollDeg": 15.0,
+            "pitchDeg": 0.4246975548270069,
+            "levelM": 0.08612098131241289,
+            "gzM": 0.019109336400846867
+          },
+          {
+            "rollDeg": 30.0,
+            "pitchDeg": 0.3257009207107084,
+            "levelM": 0.07990667795661213,
+            "gzM": 0.03506270030483225
+          },
+          {
+            "rollDeg": 45.0,
+            "pitchDeg": 0.10319343441419876,
+            "levelM": 0.07345641129088107,
+            "gzM": 0.04651264196443015
+          },
+          {
+            "rollDeg": 60.0,
+            "pitchDeg": -0.14186737439084368,
+            "levelM": 0.06555690235413404,
+            "gzM": 0.054102309468568185
+          },
+          {
+            "rollDeg": 75.0,
+            "pitchDeg": -0.32315854750189643,
+            "levelM": 0.0559700322444657,
+            "gzM": 0.05781664263299855
+          },
+          {
+            "rollDeg": 90.0,
+            "pitchDeg": -0.3859463572521303,
+            "levelM": 0.0455696741562321,
+            "gzM": 0.058375482545991744
+          },
+          {
+            "rollDeg": 105.0,
+            "pitchDeg": -0.9060165131789112,
+            "levelM": 0.07772751087129873,
+            "gzM": 0.11634588037304447
+          },
+          {
+            "rollDeg": 120.0,
+            "pitchDeg": 10.438929110046212,
+            "levelM": 0.15012595363714415,
+            "gzM": 0.11319677760428451
+          },
+          {
+            "rollDeg": 135.0,
+            "pitchDeg": 29.158762628981304,
+            "levelM": 0.25558039679898714,
+            "gzM": 0.07429282638386452
+          },
+          {
+            "rollDeg": 150.0,
+            "pitchDeg": 45.09018053208064,
+            "levelM": 0.33648239527544405,
+            "gzM": 0.03881444216524158
+          },
+          {
+            "rollDeg": 165.0,
+            "pitchDeg": -32.48752781548648,
+            "levelM": 0.2248303639329044,
+            "gzM": 0.02836607900915787
+          },
+          {
+            "rollDeg": 180.0,
+            "pitchDeg": -34.4372159895136,
+            "levelM": 0.231967094619638,
+            "gzM": 5.653695584966971e-07
+          }
+        ],
+        "bowMm": 30.58024360294596,
+        "sternMm": 40.3888986038518,
+        "moment90Nm": 11.445105024834993,
+        "minGzMm": 19.109336400846868
+      },
+      "allLowerLost": {
+        "excessL": -2.2498782781596205
+      }
+    }
+  },
+  "K1": {
+    "installedKg": 20.575082514645427,
+    "kgByItem": {
+      "removedC1Lid": -0.1466,
+      "rootCaps": 0.22769357807201912,
+      "shoeCaps": 0.10668308028147343,
+      "rootAftmetal": 0.01901429772474806,
+      "rootAftkey": 0.02957479453480601,
+      "rootAftsocket": 0.03548097117432763,
+      "rootAftweb": 0.017952,
+      "rootForemetal": 0.02049270499727257,
+      "rootForekey": 0.029574794534806003,
+      "rootForesocket": 0.03600271794341612,
+      "rootForeweb": 0.017952,
+      "shoeAftmetal": 0.015077005209562663,
+      "shoeAftkey": 0.019293194534805977,
+      "shoeAftsocket": 0.02198201579048751,
+      "shoeForemetal": 0.01715731259120029,
+      "shoeForekey": 0.019293194534805977,
+      "shoeForesocket": 0.022716179965171862,
+      "remainingFittings": 0.08
+    },
+    "deltaKg": 0.5893398418889033,
+    "cgM": [
+      -0.04978539634581415,
+      0.0,
+      -0.12298182666758242
+    ],
+    "float": {
+      "intact": {
+        "excessL": 47.837897141891084,
+        "curve": [
+          {
+            "rollDeg": 0.0,
+            "pitchDeg": -0.07804199477272744,
+            "levelM": -0.021961485565318076,
+            "gzM": 2.0563722633291913e-07
+          },
+          {
+            "rollDeg": 15.0,
+            "pitchDeg": 0.06531641554162108,
+            "levelM": -0.02433990777503284,
+            "gzM": 0.013439782958837132
+          },
+          {
+            "rollDeg": 30.0,
+            "pitchDeg": 0.49001860023165267,
+            "levelM": -0.03162107344559329,
+            "gzM": 0.02487362648719813
+          },
+          {
+            "rollDeg": 45.0,
+            "pitchDeg": 1.1468301758489925,
+            "levelM": -0.04281315065154471,
+            "gzM": 0.036412315937951883
+          },
+          {
+            "rollDeg": 60.0,
+            "pitchDeg": 1.82384566054919,
+            "levelM": -0.05251283170257672,
+            "gzM": 0.05190249789253161
+          },
+          {
+            "rollDeg": 75.0,
+            "pitchDeg": 2.0998260565172573,
+            "levelM": -0.052226062975214364,
+            "gzM": 0.08099177861730807
+          },
+          {
+            "rollDeg": 90.0,
+            "pitchDeg": 1.4158716148127726,
+            "levelM": -0.037860784398156364,
+            "gzM": 0.15765138587626915
+          },
+          {
+            "rollDeg": 105.0,
+            "pitchDeg": 1.3352500610655629,
+            "levelM": -0.042294053082401695,
+            "gzM": 0.143526673010693
+          },
+          {
+            "rollDeg": 120.0,
+            "pitchDeg": 1.128669187494286,
+            "levelM": -0.04791744347758617,
+            "gzM": 0.11472437347051335
+          },
+          {
+            "rollDeg": 135.0,
+            "pitchDeg": 0.8520335142861406,
+            "levelM": -0.052352663174513134,
+            "gzM": 0.08016699465033243
+          },
+          {
+            "rollDeg": 150.0,
+            "pitchDeg": 0.613191413971648,
+            "levelM": -0.056510172772173996,
+            "gzM": 0.04560947798414208
+          },
+          {
+            "rollDeg": 165.0,
+            "pitchDeg": 0.5857097294852547,
+            "levelM": -0.0625026443730344,
+            "gzM": 0.021096045889322915
+          },
+          {
+            "rollDeg": 180.0,
+            "pitchDeg": 0.6228369588640796,
+            "levelM": -0.0654436633855336,
+            "gzM": -3.8164376120507955e-07
+          }
+        ],
+        "bowMm": 147.8603485758071,
+        "sternMm": 146.06239064379938,
+        "moment90Nm": 31.82060157766348,
+        "minGzMm": 13.439782958837132
+      },
+      "mainFlood": {
+        "excessL": 6.059319318302739,
+        "curve": [
+          {
+            "rollDeg": 0.0,
+            "pitchDeg": 0.4359958027542908,
+            "levelM": 0.07529003110965805,
+            "gzM": -9.120581805421244e-08
+          },
+          {
+            "rollDeg": 15.0,
+            "pitchDeg": 0.44089290216083227,
+            "levelM": 0.07226363308900684,
+            "gzM": 0.012385412043456473
+          },
+          {
+            "rollDeg": 30.0,
+            "pitchDeg": 0.41835280551531084,
+            "levelM": 0.06441885958097784,
+            "gzM": 0.02382588546515814
+          },
+          {
+            "rollDeg": 45.0,
+            "pitchDeg": 0.2851051213670261,
+            "levelM": 0.056017218090356286,
+            "gzM": 0.031491582643185634
+          },
+          {
+            "rollDeg": 60.0,
+            "pitchDeg": 0.11723574664808241,
+            "levelM": 0.04686977095859731,
+            "gzM": 0.03595060756854684
+          },
+          {
+            "rollDeg": 75.0,
+            "pitchDeg": -0.012800444370641317,
+            "levelM": 0.03673865552684366,
+            "gzM": 0.03758857299115887
+          },
+          {
+            "rollDeg": 90.0,
+            "pitchDeg": -0.18907025926416843,
+            "levelM": 0.03423344878860726,
+            "gzM": 0.04569710968282599
+          },
+          {
+            "rollDeg": 105.0,
+            "pitchDeg": -0.8370389469264272,
+            "levelM": 0.06757141382732258,
+            "gzM": 0.10796846989452448
+          },
+          {
+            "rollDeg": 120.0,
+            "pitchDeg": 4.430968472274901,
+            "levelM": 0.10848855860872654,
+            "gzM": 0.11423278501031146
+          },
+          {
+            "rollDeg": 135.0,
+            "pitchDeg": 19.06461313269707,
+            "levelM": 0.1843462067951984,
+            "gzM": 0.0830140546051701
+          },
+          {
+            "rollDeg": 150.0,
+            "pitchDeg": 31.857858614189404,
+            "levelM": 0.2549042364710854,
+            "gzM": 0.04931863747413311
+          },
+          {
+            "rollDeg": 165.0,
+            "pitchDeg": 40.73213342736583,
+            "levelM": 0.2999862690838233,
+            "gzM": 0.021717721553880704
+          },
+          {
+            "rollDeg": 180.0,
+            "pitchDeg": 43.70214319307184,
+            "levelM": 0.31346786562239987,
+            "gzM": 1.067058476025985e-08
+          }
+        ],
+        "bowMm": 44.684087180896725,
+        "sternMm": 54.72861245494737,
+        "moment90Nm": 9.223575881592533,
+        "minGzMm": 12.385412043456473
+      },
+      "allLowerLost": {
+        "excessL": -3.0776487368452643
+      },
+      "bladeLost": {
+        "excessL": -0.9002428497070191
+      },
+      "shoeLost": {
+        "excessL": 3.881913431164494,
+        "curve": [
+          {
+            "rollDeg": 0.0,
+            "pitchDeg": 0.22634381840097623,
+            "levelM": 0.09336611244956121,
+            "gzM": -6.31301666173501e-08
+          },
+          {
+            "rollDeg": 15.0,
+            "pitchDeg": 0.22413211882761452,
+            "levelM": 0.08995309483215595,
+            "gzM": 0.025764168486572325
+          },
+          {
+            "rollDeg": 30.0,
+            "pitchDeg": 0.06483707445178676,
+            "levelM": 0.08458884904409936,
+            "gzM": 0.04736946154142756
+          },
+          {
+            "rollDeg": 45.0,
+            "pitchDeg": -0.2129452331370239,
+            "levelM": 0.07876279086952277,
+            "gzM": 0.06396205597324678
+          },
+          {
+            "rollDeg": 60.0,
+            "pitchDeg": -0.5029473657868129,
+            "levelM": 0.07118239219584917,
+            "gzM": 0.0756623727029132
+          },
+          {
+            "rollDeg": 75.0,
+            "pitchDeg": -0.721380077548782,
+            "levelM": 0.06164721809945391,
+            "gzM": 0.08209639716166317
+          },
+          {
+            "rollDeg": 90.0,
+            "pitchDeg": -0.8046858189345094,
+            "levelM": 0.05095493173981499,
+            "gzM": 0.08346998839706132
+          },
+          {
+            "rollDeg": 105.0,
+            "pitchDeg": -0.8813137277966259,
+            "levelM": 0.06849296241602089,
+            "gzM": 0.10971139018397971
+          },
+          {
+            "rollDeg": 120.0,
+            "pitchDeg": 4.4309684722797495,
+            "levelM": 0.10848855860873545,
+            "gzM": 0.11423278501030625
+          },
+          {
+            "rollDeg": 135.0,
+            "pitchDeg": 19.064613132679796,
+            "levelM": 0.18434620679508087,
+            "gzM": 0.08301405460520625
+          },
+          {
+            "rollDeg": 150.0,
+            "pitchDeg": 33.12676578750582,
+            "levelM": 0.26272034882737116,
+            "gzM": 0.04854156426111114
+          },
+          {
+            "rollDeg": 165.0,
+            "pitchDeg": -25.948330749285475,
+            "levelM": 0.18930631496653322,
+            "gzM": 0.030863094950627844
+          },
+          {
+            "rollDeg": 180.0,
+            "pitchDeg": -28.06829160458657,
+            "levelM": 0.1976589715264697,
+            "gzM": -6.9945455069823505e-09
+          }
+        ],
+        "bowMm": 29.025625341422934,
+        "sternMm": 34.24019901015513,
+        "moment90Nm": 16.847712626894786,
+        "minGzMm": 25.764168486572324
+      }
+    }
+  },
+  "netOverTargetKg": 0.1893398418889033,
+  "breakEvenCapMm": 0.6506292208557551
+}

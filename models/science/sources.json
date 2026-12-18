@@ -21,6 +21,7 @@
   "science/wet-labs.sysml",
   "science/requirements.sysml",
   "science/budget.sysml",
+  "science/solar.sysml",
   "analyses/analysis-credibility.sysml",
   "vehicle/verification/regression/contracts.sysml",
   "vehicle/verification/hab-queries.sysml",
@@ -28,5 +29,7 @@
   "vehicle/architecture/interfaces.sysml",
   "science/research.sysml",
   "science/updates.sysml",
-  "science/passage.sysml"
+  "science/passage.sysml",
+  "science/fairing.sysml",
+  "science/keels.sysml"
 ]

@@ -17,7 +17,7 @@ from scipy.optimize import brentq
 from .science_hull import plan
 from ..science import science_model
 
-PARAMS = """endX sternX bowX aftFrameX midFrameX foreFrameX web railY railBase railHeight flangeWidth flangeGauge stemGauge padLength padDepth pilotDiameter pilotDepth panelInset frameHeight frameGauge tubeRadius tubeWall pumpX pumpY pumpLength pumpWidth pumpHeight stockRadius printLimit printDensity capTop capGauge jointGap capLap capFinish tabRise wingThicknessRatio retainedWingWaterKg""".split()
+PARAMS = """endX sternX bowX aftFrameX midFrameX foreFrameX web railY railBase railHeight flangeWidth flangeGauge stemGauge padLength padDepth pilotDiameter pilotDepth panelInset frameHeight frameGauge tubeRadius tubeWall pumpX pumpY pumpLength pumpWidth pumpHeight stockRadius printLimit printDensity dryLabFloor capTop capGauge jointGap capLap capFinish tabRise wingThicknessRatio retainedWingWaterKg""".split()
 COLORS = dict(
     closure="#BD684E",
     panel="#438793",
@@ -81,7 +81,16 @@ def layout(p, c, r):
         v <= 0
         for k, v in d.items()
         if k
-        not in ("endX", "sternX", "aftFrameX", "pumpX", "labBottom", "labX", "capTop")
+        not in (
+            "endX",
+            "sternX",
+            "aftFrameX",
+            "pumpX",
+            "labBottom",
+            "labX",
+            "capTop",
+            "dryLabFloor",
+        )
     ):
         raise ValueError("Invalid C1 dimensions")
     if (
@@ -103,7 +112,8 @@ def layout(p, c, r):
     ):
         raise ValueError("Blind insert stock")
     if (
-        not np.isclose(c["capTop"], p["labBottom"] - p["clearance"])
+        c["capTop"] > p["labBottom"] - p["clearance"] + 1e-10
+        or not p["labBottom"] < c["dryLabFloor"] < p["deck"]
         or c["capTop"] + c["capFinish"] >= p["labBottom"]
         or c["capTop"] - 2 * c["capGauge"] - c["jointGap"]
         <= p["ballastHeight"] - p["depth"] - p["span"]
@@ -468,12 +478,12 @@ def commands(p, c, r):
         "Deck - Shelf - PumpHeight",
     )
     box(
-        "Lab lift clearance",
+        "Dry tray lift clearance",
         "lab",
-        ["LabX - LabLength/2", "-LabWidth/2", "LabBottom"],
+        ["LabX - LabLength/2", "-LabWidth/2", "DryLabFloor"],
         "LabLength",
         "LabWidth",
-        "Deck - LabBottom",
+        "Deck - DryLabFloor",
     )
     for group in ("pump", "access", "lab"):
         color(group)

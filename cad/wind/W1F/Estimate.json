@@ -1,0 +1,32 @@
+{
+  "modelHash": "d923ade61622773b44c76a8b35fbde8bcd7952c9ad7de20d404bc3edcb97b875",
+  "runtime": "df402e904b2d227aef4718b908adcf3630241706",
+  "parts": 9.642100000000003,
+  "paidCodes": 10,
+  "setupAndFeeders": 40.41,
+  "assembly": 0.5328,
+  "bareBoardAllowance": 8.0,
+  "ceilingFiveBare": 1.8048283950617332,
+  "notes": "Planning only. Verify quantities, stock, orientation, duty and freight at quote.",
+  "sha256": {
+    "C:\\Users\\davin\\OneDrive\\Documentos\\Personal Projects\\SV Bluedog\\reviews\\ultrasonic_wind\\rev_e\\catalog.csv": "16d78b55bc8a9be7ab91970b228b29a2940d50985406b4c24cdc71818f2c6af0",
+    "C:\\Users\\davin\\OneDrive\\Documentos\\Personal Projects\\SV Bluedog\\reviews\\ultrasonic_wind\\rev_e\\economy.py": "968d27ee0cdd7a1a8adf24f5f13607d2b0be03bd7a6d6f42c3ca7532cf2399e5",
+    "cad\\wind\\W1F\\Checks.json": "15ca576f70a9894c9ae72d0a3a58088a2cc9474b40b7c1033d3bfd81f92012ad",
+    "cad\\wind\\W1F\\After-layout.csv": "317db888b2f64599182149e59aa828502e526bebedd774e39cdcfd85fb30a96a",
+    "cad\\wind\\W1F\\Assembly-options.csv": "faa0dac90d66aa989cbe58a91d0bf9158d684aa3a829c5bc71e387bee2cf25f0",
+    "cad\\wind\\W1F\\Bypass.csv": "4822edff4a00155c384e7376eb44746fd7fad0c027d9668fad7c9f99c7ecfc47",
+    "cad\\wind\\W1F\\Catalog.csv": "16d78b55bc8a9be7ab91970b228b29a2940d50985406b4c24cdc71818f2c6af0",
+    "cad\\wind\\W1F\\Cost-lines.csv": "42aaa92ff3fa74ccc2433477279d6e0a2630e50dcd787fe9e2ef9db069aa1401",
+    "cad\\wind\\W1F\\DNP.csv": "ccc12d6a21248f486633d3aca7488928f6f85776615acfd944132e8f52d3156c",
+    "cad\\wind\\W1F\\JLC-BOM.csv": "acbfd7b4155faedf7ca25d9dc2bf86f1822ddc812e2adce5e60fb496fa337bc6",
+    "cad\\wind\\W1F\\JLC-CPL.csv": "72f002524615e49e005f2a9351e9204ebc250032d9bacc6b13d60d75fb3f7988",
+    "cad\\wind\\W1F\\Pads.csv": "bcca38850eff47a705b4db7d83c90271360deb44ddfc0b0c12f3ef6213f66ae4",
+    "cad\\wind\\W1F\\Pin-one.csv": "ecbf8c3cfd65209dcc925a09c6ef60852a448b25818abef95bd82462f8859bd0",
+    "cad\\wind\\W1F\\Placement.csv": "c79845c69394de1e15787f3bc81f514c2197467884da91a44f9dc07038862c47",
+    "cad\\wind\\W1F\\Proximity.csv": "b33d5efe4e44447ad9f579daeb7847cefca5c5d489c5a53cef08a12828a4cf2a",
+    "cad\\wind\\W1F\\Routing.csv": "eacb4ec9bd2516ebc604d78c3c175b7dc555e8305fa46265905635ba00b86fd3",
+    "cad\\wind\\W1F\\W1-BOM.csv": "3f94612cfdd2447c41f72e2037fd1654f1d177ba3edd4a95a698cb1ee320e9dd",
+    "cad\\wind\\W1F\\W1-Frame.csv": "bca94918597ec900cc200697cca22c6a563164dbcb30878e28da1642422d215f",
+    "cad\\wind\\W1F\\JLC-Gerbers.zip": "6d3cc1e133005fee4b039dc09f90402cc401f1d660e00218499d8f9215737f7f"
+  }
+}

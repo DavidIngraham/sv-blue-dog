@@ -1,65 +1,61 @@
-# SV Blue Dog: learning through an autonomous sailboat
+# How Blue Dog found a job on the Columbia
 
-**Introduction** · [Current assessment](current-assessment.md)
+I wanted to learn more about sailing. I also wanted an excuse to try SysML v2, the new version of the Systems Modeling Language, on a real project. Building a little boat that could sail itself seemed like a good way to get into trouble with both.
 
-SV Blue Dog is my personal project to design and build a small autonomous sailboat for repeat visits to the Columbia River. I want to help develop affordable environmental sampling technologies for measurements that cannot be conducted remotely, and learn more about the ecology of the Columbia River system, especially harmful algal blooms. It brings together things I want to learn—sailing, desktop manufacturing and digital engineering—with the fun of building a complete robot that can look after itself on the water. The name comes from my blue heeler, Ozzy: another small, independent creature with plenty of energy and ideas of his own.
+I named the boat after Ozzy, my blue heeler. He was small, independent and full of ideas of his own. Ozzy has since passed away. I’m glad I still get to see those ears every time I look at the Blue Dog logo.
 
-Microtransat—the challenge of sending an autonomous sailing boat across the Atlantic—gave me an idea for something closer to home: an even more micro “trans-gorge” boat.
+## Microtransat, Gorge style
 
-I first imagined a sail-only round trip from Bingen to buoy 16 near Stevenson. That [challenge](archive.md) gave me a concrete sailing problem. What I want to find out on the water is how much useful information I can collect by returning to the same area over and over.
+What I really wanted to try was my own version of Microtransat, the challenge of sending an autonomous sailboat across the Atlantic. I had a perfectly good stretch of water much closer to home. What would an even more micro “trans-Gorge” look like?
 
-My initial inspiration was the Gorge Blowout course. Adding a return journey made it a much more demanding challenge: the boat would have to sail both ways and make progress against the river current. For that study, I chose a finite round trip. A faster boat might tolerate a higher hourly failure rate and still be more likely to finish because it spends less time exposed; that [speed–reliability trade](archive/reliability.md#can-a-faster-boat-be-more-likely-to-finish) is part of what makes the challenge interesting.
+I borrowed the idea for a course from the Gorge Blowout and added a return leg. I’d launch at Bingen, sail down the Columbia to buoy 16 near Stevenson, turn around and sail home. On a typical westerly day the current would help on the way out, but the boat would have to tack into the wind. Turn the boat around and suddenly it has all that wind behind it and a river to climb.
 
-The shorter distance does not make every part of the problem easier. I expect traffic avoidance to be more demanding here than during the open-ocean portion of a Microtransat crossing: commercial traffic, recreational boats, paddlers, windsurfers, wingfoilers and kiters share a confined river corridor. Blue Dog has less room to resolve encounters, and some of those users move quickly or are difficult to detect. Ocean crossings have shipping lanes and busy coastal approaches too, but the Gorge puts shared-water navigation at the center of that course. I need to establish where and when that traffic concentrates through the [location and traffic assessment](archive/site-and-environment-evidence.md#traffic-risk-by-location-and-arrival-window).
+![The proposed round trip down the Columbia River Gorge from Bingen to Stevenson and back.](figures/gorge-course-map.svg)
 
-The picture in my head is the classic westerly Gorge day. With wind from the west, the outbound leg toward Stevenson is windward with the current; the return is downwind against it. I had planned to choose a favorable weather window for the qualifying attempt, even though I also want to test in winter. Easterlies reverse that sailing problem and deserve much more attention in winter. The [seasonal weather study](archive/operating-constraints.md#gorge-weather-and-launch-windows) gives those cases an observed context, rather than treating every wind direction as equally representative. Year-round unattended operation remains a later goal.
+*My [original challenge](archive.md). The turn at Stevenson was where I’d find out whether I’d built a boat that could get home. Map based on NOAA electronic navigational charts.*
 
-![Map of the Columbia River Gorge challenge, from Bingen past Hood River to Stevenson, then back upstream.](figures/gorge-course-map.svg)
+## How much boat does a bigger sail need?
 
-*The challenge follows the Columbia through the Gorge: downstream from Bingen to Stevenson, then back upstream. Water extent and course references: NOAA electronic navigational charts. [See the start/finish and turnaround in satellite views](archive/architecture.md#start-finish-and-turnaround-in-shore-context).*
+I started sketching a test boat in SolidWorks. I wanted to see what I could print at home, how to build a rigid wing and how to get the boat to steer itself.
 
-![Bingen–Stevenson round trip, with downstream current and a westerly wind.](figures/route-context.svg)
+![Early SolidWorks design with a translucent hull, a tall ribbed wing and a deep ballasted keel.](figures/testbed-solidworks.png)
 
-*With a westerly, the outbound leg is windward with the current; the return is downwind against it.*
+*The [first sketch in SolidWorks](../cad/SV%20Bluedog.SLDASM). I got a lot further with the shape of the boat than I did with deciding how big it ought to be.*
 
-## A maze of decisions
+A little more wing might get me home against the current. It would also give the wind more leverage to knock the boat over. So I’d add ballast. Now the hull had to carry more weight, and I was back to wondering whether I had enough wing. I went around that loop enough times that I stalled out.
 
-I began sketching a testbed in SolidWorks to reduce risk around manufacturing techniques, wing-sail design and ArduSail control systems. The [existing CAD](../cad) comes from that work. It was supposed to help me learn how to print and assemble the boat, explore the rig and get the control system working. That separate testbed is no longer my build plan. My intended first boat is a refined version of the IC-01 integration candidate described below; focused component experiments will support that build.
+Here was a problem I could try to untangle with SysML. I could write down what the boat had to do, connect the parts of the design that depended on one another and put calculations alongside them. If I changed the wing, I wanted to be able to follow that change all the way to the trip home.
 
-![SolidWorks rendering of the testbed: a translucent slender hull, tall crescent wing with internal ribs, mast drive, sensor mast, and deep keel with ballast bulb.](figures/testbed-solidworks.png)
+I’m also curious how far I can get building a boat with software agents. I can ask an agent to try a dozen variations on a keel. It’s a lot easier to make sense of the answers if I can tell which boat each keel went on and what I was trying to accomplish with it.
 
-*My original manufacturing, wing-sail and control testbed, rendered from [the SolidWorks assembly](../cad/SV%20Bluedog.SLDASM).*
+## An evening in Hood River
 
-Then I got lost in the configuration decisions. A larger wing could provide more drive, but it also changed the loads, ballast, actuator and recovery problem. More battery could help endurance while making the hull heavier. Changing the hull changed the sailing performance I needed from the wing. I could make individual choices, but I struggled to manage the consequences across the whole design.
+On December 9, 2026, I went to a [Sense of Place talk about harmful algal blooms in the Columbia](https://www.columbiariverkeeper.org/event/sense-of-place-whats-blooming-in-the-columbia-river-and-why-should-you-care/) by Columbia Riverkeeper’s Lorri Epstein and Miles Johnson.
 
-This is a surprisingly complex, high-performance system for something I hope will be small and inexpensive to manufacture. I was trying to push the edge of what was possible, and I stalled out.
+Until then I’d spent a lot of time thinking about what the river would do to my boat. I came away wondering what I could learn about the river *with* the boat.
 
-## Using a model to get moving again
+Suppose I measure water temperature near shore in the morning and find warmer water farther out in the afternoon. How much of that difference is where I was, and how much is what happened in the hours between visits? I could sail the same short line several times a day and compare each trip with an instrument that stays put.
 
-I realized that open-source tools and SysML v2 could give the project some structure. SysML is a systems modeling language: it lets me record requirements, component responsibilities, relationships and calculations in a connected model. That also made Blue Dog a good excuse to dive into digital engineering: could I connect the mission, requirements, architecture, analysis and eventual tests closely enough to make the next decision clearer?
+That’s a job I’d like to give Blue Dog. It changes even the simplest decisions. For the trip to Stevenson I could pick a good day to sail. If I’m trying to understand what happens on a still afternoon, that’s exactly when I’d like the boat to be out there taking measurements.
 
-I am especially interested in how that model can structure an agent-driven development project. Agents can help explore alternatives and implement analyses quickly. I still need a shared description of what I am trying to achieve, why a choice was made and what would count as convincing evidence. Otherwise, producing more analysis can simply make the maze bigger.
+## When the wind dies
 
-The [current assessment](current-assessment.md) connects the mission, requirements, architecture, analyses and experiments. I use it to understand what the evidence supports, where the gaps are and which question to tackle next. Those layers develop together as I learn more about the boat.
+I still want to sail. I’d like to [sail out to the study area and back](simulation-studies.md#can-the-boat-get-to-the-reach-and-back), and I want to know how much longer wind power could keep an instrument on the water. I’m also willing to try a small motor if it gets me an observation I’d otherwise miss. Every watt-hour I spend doing that comes out of the budget for the next visit.
 
-### Try the configuration decisions
+My [working design, SC-01](results.md), has a removable battery and space for a small underwater laboratory that I can change in the workshop. I want to be able to launch and recover the boat on my own. The next thing I need to work out with someone who studies the river is **which measurement would be worth coming back for** and how to check it against an independent sample.
 
-This is the web of choices I was trying to hold in my head. Start with the archived IC-01 and change its wing, hull or appendages. The sketch follows the geometry inputs; the other controls expose the construction and equipment assumptions that feed the full sizing analysis. Its rigid wing is the geometry used in this calculation, not a selected rig.
+## Try fitting the lab into the boat
 
-```design-explorer
-{"src":"https://davidingraham.github.io/sv-blue-dog/assets/design-explorer/design.json"}
+I want a smooth keel that sheds weeds, with the instruments tucked inside and the ballast low down. Give the front of the keel more sweep and the weeds have a gentler slope to slide along. But what happens to the room for ballast?
+
+Try changing the sweep from 36° to 40° and then shortening the keel. The drawing follows the [H1 hull study](simulation-studies.md#what-does-the-hull-change). Each of the 27 shapes carries the same trial load, including a kilogram for the lab. The dashed outline is the dry tray’s path through the deck. The gold panel is the [removable sensor face](structures-and-recovery.md#where-does-the-science-payload-go). It comes out towards you from the port side. I checked the detailed fit on the original hull only. The initial stability value, GM, describes the tendency to come upright after a small tilt. A negative margin rules out a shape. Even a shape that passes still needs a [physical trial](validation-plan.md#will-weed-slide-clear).
+
+```science-explorer
+{"view":"hull"}
 ```
 
-The interesting part is what the sketch cannot tell me on its own. More wing area changes drive and overturning loads. More ballast changes recovery, displacement and drag. A bigger battery changes available energy and the weight the hull has to carry. Those consequences have to agree in the same candidate.
+[How I size the keel](sizing.md) · [How I’d run a campaign](architecture.md)
 
-The [sizing analysis](sizing.md) connects those choices: changing battery capacity changes mass, which changes the hull and sailing performance, which changes passage duration and energy demand. I use it to compare feasible configurations, then challenge them with [mission simulations](mission-simulation.md).
+---
 
-The applet lets you explore and save a proposed configuration. It does not run that coupled optimization in your browser, and a plausible-looking sketch is not a feasible design.
-
-## The boat I intend to build
-
-My working design is [SC-01](results.md). I want one person to be able to carry it to an accessible reach, launch it, retrieve it and exchange a pack. The wing should earn its place by helping me return for another observation. A small motor may make a visit possible in a calm or get the boat back to shore. I need to measure the cost of both choices.
-
-My first step is to agree on a useful observation with someone who can check it independently. That determines how closely I need to return to the same place and how much time I can afford to spend charging or repairing the boat.
-
-[Which observations matter?](ecological-sampling.md) · [Series guide](index.md)
+Continue with [Which observations would help?](ecological-sampling.md).

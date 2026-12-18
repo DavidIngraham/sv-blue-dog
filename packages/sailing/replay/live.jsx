@@ -2,12 +2,17 @@ import React, { useState, useEffect, useRef } from "react";
 import { createRoot } from "react-dom/client";
 import { river } from "./river.mjs";
 import { engine } from "./engine.mjs";
+import { Helm, Ensemble } from "./Trials.jsx";
+import { Signals } from "./Signals.jsx";
+import { Coverage } from "./Coverage.jsx";
 import { HeavePlot } from "./HeavePlot.jsx";
 import { WormDrive } from "./WormDrive.jsx";
 import { profile, mounted, outline, dimensions } from "./section.mjs";
 
 const {
   batch,
+  blogHome,
+  coverage,
   presets,
   wasm,
   provenance,
@@ -189,7 +194,11 @@ function Setup({ job, close, start }) {
             value={Number(v.toFixed(5))}
             min={min}
             max={max}
-            step="any"
+            step={
+              ["seconds", "directions", "latency", "bins"].includes(key)
+                ? step
+                : "any"
+            }
             onChange={(e) => update(obj, key, Number(e.target.value) / factor)}
           />
           {unit}
@@ -216,19 +225,183 @@ function Setup({ job, close, start }) {
         onSubmit={(e) => {
           e.preventDefault();
           try {
-            start(d);
+            const { changes, ...next } = d;
+            start(next);
           } catch (e) {
             warn(e.message);
           }
         }}
       >
         <div className="scroll">
+          <h3>Objective · eastbound line</h3>
+          {num("Goal east", s, "end", 5, 500, 1, "m")}
+          {num("Time limit", s, "seconds", 1, 3600, 1, "s")}
+          {coverage && (
+            <>
+              <label>
+                Water ingress
+                <select
+                  aria-label="Water ingress"
+                  value={d.ingress ? "enabled" : "off"}
+                  onChange={(e) =>
+                    set({
+                      ...d,
+                      ingress:
+                        e.target.value === "off"
+                          ? undefined
+                          : structuredClone(coverage.cases.Leak),
+                    })
+                  }
+                >
+                  <option value="off">Off</option>
+                  <option value="enabled">Enabled</option>
+                </select>
+              </label>
+              {d.ingress && (
+                <details open>
+                  <summary>Flooding and detector</summary>
+                  {num("Opening", d.ingress, "opening_mm2", 0, 5000, 1, "mm²")}
+                  {num(
+                    "Steering breach",
+                    d.ingress,
+                    "transfer_mm2",
+                    0,
+                    5000,
+                    1,
+                    "mm²",
+                  )}
+                  {num(
+                    "Leak start",
+                    d.ingress,
+                    "onset_ms",
+                    0,
+                    s.seconds * 1000 - 1,
+                    100,
+                    "ms",
+                  )}
+                  {num(
+                    "Threshold",
+                    d.ingress,
+                    "threshold_m",
+                    0.1,
+                    100,
+                    0.1,
+                    "mm",
+                    1000,
+                  )}
+                  {num(
+                    "Release",
+                    d.ingress,
+                    "release_m",
+                    0,
+                    100,
+                    0.1,
+                    "mm",
+                    1000,
+                  )}
+                  {num(
+                    "Confirmation",
+                    d.ingress,
+                    "confirmation_ms",
+                    0,
+                    10000,
+                    100,
+                    "ms",
+                  )}
+                  <label>
+                    Detector
+                    <select
+                      value={d.ingress.detector}
+                      onChange={(e) =>
+                        update(d.ingress, "detector", e.target.value)
+                      }
+                    >
+                      {["Normal", "Disconnected", "StuckDry", "StuckWet"].map(
+                        (k) => (
+                          <option key={k}>{k}</option>
+                        ),
+                      )}
+                    </select>
+                  </label>
+                  <label>
+                    Reporting link lost
+                    <input
+                      type="checkbox"
+                      checked={d.ingress.link_lost}
+                      onChange={(e) =>
+                        update(d.ingress, "link_lost", e.target.checked)
+                      }
+                    />
+                  </label>
+                  <label>
+                    Remove power
+                    <input
+                      type="checkbox"
+                      checked={d.ingress.unpowered}
+                      onChange={(e) =>
+                        set({
+                          ...d,
+                          ingress: {
+                            ...d.ingress,
+                            unpowered: e.target.checked,
+                            cycle_ms: null,
+                            restart_ms: null,
+                          },
+                        })
+                      }
+                    />
+                  </label>
+                  <p>
+                    Initial water {(1000 * d.ingress.initial_m3).toFixed(2)} L ·{" "}
+                    {d.ingress.cycle_ms
+                      ? "power off at " +
+                        d.ingress.cycle_ms +
+                        " ms, restart at " +
+                        d.ingress.restart_ms +
+                        " ms"
+                      : "no restart"}
+                    . Switch off and enable again to reset.
+                  </p>
+                </details>
+              )}
+            </>
+          )}
+          {d.changes?.length > 0 && (
+            <p>Launching a new trial clears recorded helm inputs.</p>
+          )}
+          {d.h1_steering && (
+            <label>
+              Pilot
+              <select
+                aria-label="Pilot"
+                value={
+                  d.survey ? "selective" : d.low_power_control || "economy"
+                }
+                onChange={(e) => {
+                  const next = { ...d };
+                  delete next.survey;
+                  delete next.low_power_control;
+                  const v = e.target.value;
+                  if (v === "selective") {
+                    next.survey = batch.jobs[0].survey;
+                    next.low_power_control = "adaptive";
+                  } else if (v !== "economy") next.low_power_control = v;
+                  set(next);
+                }}
+              >
+                {["economy", "damped", "adaptive", "selective"].map((v) => (
+                  <option key={v}>{v}</option>
+                ))}
+              </select>
+            </label>
+          )}
           {batch.jobs[0].sensor && (
             <label>
               Navigation
               <select
                 aria-label="Navigation"
                 disabled={Boolean(
+                  d.h1_steering ||
                   d.estimation_trial ||
                   d.traffic ||
                   d.estimators ||
@@ -436,13 +609,30 @@ function Setup({ job, close, start }) {
           {d.worm && (
             <p>
               W105 · brushless wing · {d.worm.ratio}∶1 reduction
-              {d.worm.v2 && <><br />V2 · monitored drive · {(d.worm.v2.switchHz / 1000).toFixed(0)} kHz PWM</>}
-              {d.worm_health?.dropFromMs != null && <><br />Health report gap {d.worm_health.dropFromMs}–{d.worm_health.dropToMs} ms</>}
-              <br />Loaded rate {d.worm.loadedRateRadS} rad/s · {d.worm.ratingNm} N m
-              <br />Rig, guidance and power model fixed for this drive trial.
+              {d.worm.v2 && (
+                <>
+                  <br />
+                  V2 · monitored drive ·{" "}
+                  {(d.worm.v2.switchHz / 1000).toFixed(0)} kHz PWM
+                </>
+              )}
+              {d.worm_health?.dropFromMs != null && (
+                <>
+                  <br />
+                  Health report gap {d.worm_health.dropFromMs}–
+                  {d.worm_health.dropToMs} ms
+                </>
+              )}
+              <br />
+              Loaded rate {d.worm.loadedRateRadS} rad/s · {d.worm.ratingNm} N m
+              <br />
+              {d.h1_steering
+                ? "H1 · paired drives · single-leg experiment without mission release."
+                : "Rig, guidance and power model fixed for this drive trial."}
             </p>
           )}
-          {d.section?.version === 2 && !d.worm &&
+          {d.section?.version === 2 &&
+            !d.worm &&
             num(
               "Loaded wing rate",
               d.section.installation,
@@ -507,6 +697,47 @@ function Setup({ job, close, start }) {
               onChange={(e) => update(d, "seed", Number(e.target.value))}
             />
           </label>
+          <h3>Weather presets</h3>
+          <div className="tabs">
+            {["Calm", "Chop", "Swell", "Cross sea"].map((name, i) => (
+              <button
+                key={name}
+                type="button"
+                onClick={() => {
+                  const { period, direction, wind, current, gust } =
+                    presets[s.name];
+                  set({
+                    ...d,
+                    scenario: {
+                      ...s,
+                      period,
+                      direction,
+                      wind: [...wind],
+                      current: [...current],
+                      gust,
+                      hs: [0, 0.16, 0, 0.14][i],
+                      jonswap: {
+                        ...j,
+                        swell:
+                          i >= 2
+                            ? {
+                                ...swell,
+                                direction:
+                                  i === 3
+                                    ? direction - Math.PI / 2
+                                    : swell.direction,
+                              }
+                            : null,
+                      },
+                    },
+                  });
+                }}
+              >
+                {name}
+              </button>
+            ))}
+          </div>
+          <p>Presets restore scenario wind and current. Calm removes waves.</p>
           <h3>JONSWAP · wind sea</h3>
           {num("Significant height", s, "hs", 0, 0.6, 0.01, "m")}
           {num("Peak period", s, "period", 1, 15, 0.1, "s")}
@@ -522,20 +753,10 @@ function Setup({ job, close, start }) {
             180 / Math.PI,
           )}
           {num("Spreading exponent", j, "exponent", 0, 32, 1)}
-          <label>
-            Modes per system
-            <select
-              aria-label="Modes"
-              value={d.bins}
-              onChange={(e) => update(d, "bins", Number(e.target.value))}
-            >
-              {[16, 32, 64].map((n) => (
-                <option key={n} value={n}>
-                  {n * j.directions}
-                </option>
-              ))}
-            </select>
-          </label>
+          {num("Frequency bins", d, "bins", 8, 128, 1)}
+          {num("Directions", j, "directions", 1, 16, 1)}
+          {num("Low frequency ratio", j, "lower", 0.3, 0.9, 0.01)}
+          {num("High frequency ratio", j, "upper", 1.2, 4, 0.01)}
           <label className="check">
             Independent swell
             <input
@@ -565,11 +786,96 @@ function Setup({ job, close, start }) {
             </>
           )}
           <h3>Flow · east / north</h3>
-          {num("Wind east", s.wind, 0, -12, 12, 0.1, "m/s")}
-          {num("Wind north", s.wind, 1, -12, 12, 0.1, "m/s")}
+          {num("Wind east", s.wind, 0, -16, 16, 0.1, "m/s")}
+          {num("Wind north", s.wind, 1, -16, 16, 0.1, "m/s")}
           {num("Gust fraction", s, "gust", 0, 1, 0.01)}
           {num("Current east", s.current, 0, -2, 2, 0.01, "m/s")}
           {num("Current north", s.current, 1, -2, 2, 0.01, "m/s")}
+          <p>Vector limits · wind 16 m/s · current 2 m/s</p>
+          <details>
+            <summary>Launch, banks and sensing</summary>
+            {num("Launch yaw", s, "heading", -180, 180, 1, "°", 180 / Math.PI)}
+            {num("Launch speed", s, "launch_speed", 0, 2, 0.01, "m/s")}
+            {num("Launch trim", s, "launch_trim", -1.57, 1.57, 0.01, "rad")}
+            {num("Bank distance", s, "bank", 5, 1000, 1, "m")}
+            {num("Permit width per side", s, "permit", 0.1, 999, 0.1, "m")}
+            {num("Boundary margin", s, "margin", 0.01, 998, 0.1, "m")}
+            {num("Visibility", s, "visibility", 0, 1, 0.01)}
+            {num("Detection range", s, "range", 0.1, 1000, 1, "m")}
+            {num("False alarm", s, "false_alarm", 0, 1, 0.001)}
+            {num("Latency", s, "latency", 0, 5000, 10, "ms")}
+            {num("Noise", s, "noise", 0, 5, 0.01)}
+            <label>
+              Fault
+              <select
+                value={s.fault}
+                onChange={(e) => update(s, "fault", e.target.value)}
+              >
+                {[
+                  "None",
+                  "Stuck",
+                  "Dropout",
+                  "Combined",
+                  "Reserve",
+                  "ScanLoss",
+                ].map((v) => (
+                  <option key={v}>{v}</option>
+                ))}
+              </select>
+            </label>
+            {num("Fault onset", s, "onset", 0, 3600, 0.1, "s")}
+            <label>
+              Traffic
+              <input
+                type="checkbox"
+                checked={!!s.actor}
+                onChange={(e) =>
+                  update(
+                    s,
+                    "actor",
+                    e.target.checked
+                      ? {
+                          start: [25, -15, 0],
+                          velocity: [0, 1, 0],
+                          radius: 1,
+                          class: "Boat",
+                        }
+                      : null,
+                  )
+                }
+              />
+            </label>
+            {s.actor && (
+              <>
+                <label>
+                  Class
+                  <select
+                    value={s.actor.class}
+                    onChange={(e) => update(s.actor, "class", e.target.value)}
+                  >
+                    {["Boat", "Kayak", "Debris"].map((v) => (
+                      <option key={v}>{v}</option>
+                    ))}
+                  </select>
+                </label>
+                {num("Radius", s.actor, "radius", 0.01, 29.99, 0.1, "m")}
+                {["East", "North"].map((n, i) => (
+                  <React.Fragment key={n}>
+                    {num(n + " start", s.actor.start, i, -1000, 1000, 1, "m")}
+                    {num(
+                      n + " velocity",
+                      s.actor.velocity,
+                      i,
+                      -19.99,
+                      19.99,
+                      0.1,
+                      "m/s",
+                    )}
+                  </React.Fragment>
+                ))}
+              </>
+            )}
+          </details>
           <p>
             Directions run from east toward north. Deep water, uniform current
             and synthetic banks. Changing the scenario restores its weather.
@@ -878,7 +1184,17 @@ function Inspect({ f, history, run, close }) {
         <RigPlan f={f} />
         <WingSection section={job.section} flow={f.forces_flu.section} />
         <WormDrive frame={f} job={job} metrics={metrics} />
-        {f.dynamic_power && <EnergyBudget meter={f.dynamic_power} job={job} />}
+        {job.h1_steering ? (
+          <>
+            <h3>H1 · paired drives</h3>
+            <p>
+              Wing {f.worm.busW.toFixed(3)} W · helm{" "}
+              {f.helm_drive.busW.toFixed(3)} W
+            </p>
+          </>
+        ) : (
+          f.dynamic_power && <EnergyBudget meter={f.dynamic_power} job={job} />
+        )}
         {f.power && (
           <>
             <h3>Power · load bus</h3>
@@ -1060,7 +1376,8 @@ function Inspect({ f, history, run, close }) {
           modes
         </p>
         <p>
-          NR-01 · synthetic reach · Rust / WebAssembly
+          {job.h1_steering ? "SC-01 H1" : "NR-01"} · synthetic reach · Rust /
+          WebAssembly
           <br />
           Measurements are virtual. No field qualification.
         </p>
@@ -1116,7 +1433,7 @@ function App({ sim }) {
   function publish() {
     show({ f: r.f, playing: r.playing, rate: r.rate, view: r.view });
   }
-  function start(job) {
+  function start(job, probe) {
     const {
       world,
       heave_profile,
@@ -1146,6 +1463,17 @@ function App({ sim }) {
       });
     }
     r.scene.setup(world, job.traffic?.second);
+    r.probe = probe;
+    if (job.ingress)
+      r.plots = [
+        "ingress.water_kg",
+        "ingress.depth_m",
+        "ingress.contact",
+        "command.mode",
+        "sampling.eligible",
+        "ingress.missed_slots",
+      ];
+    else if (r.job?.ingress) delete r.plots;
     Object.assign(r, {
       world,
       heave_profile,
@@ -1198,7 +1526,7 @@ function App({ sim }) {
     publish();
   }
   function handlePanel(key) {
-    r.playing = false;
+    if (key !== "helm") r.playing = false;
     open(panel === key ? null : key);
     publish();
   }
@@ -1289,24 +1617,59 @@ function App({ sim }) {
                 <path d="M22 9V29H36ZM2 32L8 36H30L38 32Z" fill="white" />
               </svg>
               <div>
-                <b>BLUE DOG</b>
+                <b>
+                  {blogHome ? (
+                    <a href={blogHome} title="Return to the blog">
+                      ← BLUE DOG
+                    </a>
+                  ) : (
+                    "BLUE DOG"
+                  )}
+                </b>
                 <small>
-                  NR-01　 /　{" "}
-                  {r.job.section?.installation
-                    ? "WING TRIAL"
-                    : isTrial(r.job.rig)
-                      ? "TRIAL RIG"
-                      : "REFERENCE"}
+                  {r.job.h1_steering ? "H1 / SIMULATION" : "NR-01 / "}
+                  {r.job.h1_steering
+                    ? ""
+                    : r.job.section?.installation
+                      ? "WING TRIAL"
+                      : isTrial(r.job.rig)
+                        ? "TRIAL RIG"
+                        : "REFERENCE"}
                 </small>
               </div>
             </div>
             <span className="case">
               {label(s.name)}{" "}
               <em>
-                {r.job.policy} · {r.job.sensor ? "EKF" : "V1"}
+                {r.job.survey
+                  ? "selective"
+                  : r.job.low_power_control || r.job.policy}{" "}
+                · {r.job.sensor ? "EKF" : "V1"}
               </em>
             </span>
             <nav>
+              <button
+                disabled={
+                  !!m || r.cursor !== null || !!r.job.leg || !!r.job.bench_trace
+                }
+                onClick={() => handlePanel("helm")}
+              >
+                Helm
+              </button>
+              <button onClick={() => handlePanel("signals")}>Signals</button>
+              {coverage && (
+                <button
+                  onClick={() => {
+                    r.subject = "";
+                    handlePanel("coverage");
+                  }}
+                >
+                  Coverage
+                </button>
+              )}
+              <button onClick={() => handlePanel("ensemble")}>
+                Monte Carlo
+              </button>
               <button onClick={() => handlePanel("inspect")}>Telemetry</button>
               <button className="primary" onClick={() => handlePanel("setup")}>
                 Trial setup
@@ -1427,6 +1790,43 @@ function App({ sim }) {
               ))}
             </select>
           </div>
+          {panel === "helm" && (
+            <Helm r={r} sim={sim} publish={publish} close={() => open(null)} />
+          )}
+          {panel === "coverage" && (
+            <Coverage
+              {...{ coverage, save, provenance, batch, start }}
+              initial={r.probe}
+              subject={r.subject}
+              activeIngress={!!r.job.ingress}
+              close={() => open(null)}
+              plot={(name) => {
+                r.plots = [name];
+                open("signals");
+              }}
+            />
+          )}
+          {panel === "signals" && (
+            <Signals
+              r={r}
+              seek={seek}
+              inspect={
+                coverage
+                  ? (key) => {
+                      r.subject = key;
+                      open("coverage");
+                    }
+                  : null
+              }
+              close={() => open(null)}
+            />
+          )}
+          {panel === "ensemble" && (
+            <Ensemble
+              {...{ r, batch, wasm, start, save, provenance }}
+              close={() => open(null)}
+            />
+          )}
           {panel === "setup" && (
             <Setup job={r.job} close={() => open(null)} start={start} />
           )}

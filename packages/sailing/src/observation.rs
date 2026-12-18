@@ -169,6 +169,8 @@ impl Heave {
 
 #[derive(Default)]
 pub struct Receiver {
+    #[cfg(feature = "host")]
+    pub water_watch: Option<WaterWatch>,
     pub estimate: Belief,
     #[cfg(any(feature = "host", feature = "drive-health"))]
     pub drive_health: Option<crate::DriveHealth>,
@@ -275,6 +277,26 @@ impl Receiver {
     /// still face time alignment and innovation checks before granting freshness.
     pub fn receive(&mut self, mut p: Packet, now: u64, epoch: u32) -> bool {
         let i = p.channel as usize;
+        #[cfg(feature = "host")]
+        if i == WATER {
+            let Some(w) = &mut self.water_watch else {
+                return false;
+            };
+            if p.version != 2
+                || p.epoch != epoch
+                || p.capture != now
+                || p.received != now
+                || p.valid != 1
+                || p.count != 1
+                || !matches!(p.data[0], 0.0 | 1.0)
+                || w.last.is_some_and(|t| t >= now)
+            {
+                return false;
+            }
+            w.last = Some(now);
+            w.confirmed |= p.data[0] == 1.;
+            return true;
+        }
         #[cfg(any(feature = "host", feature = "drive-health"))]
         if i == crate::DRIVE_HEALTH {
             return self
@@ -639,4 +661,14 @@ mod tests {
             assert_eq!(last[0] == 40000, !spike);
         }
     }
+}
+
+/// Experimental synchronous local contact. Silence is distinct from dry.
+#[cfg(feature = "host")]
+pub const WATER: usize = 7;
+#[cfg(feature = "host")]
+#[derive(Default, Clone, Copy)]
+pub struct WaterWatch {
+    pub last: Option<u64>,
+    pub confirmed: bool,
 }

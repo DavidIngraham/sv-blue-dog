@@ -77,11 +77,11 @@ def plan():
     )
 
 
-def solve(path, workers):
-    """Use isolated processes and file trees. Never overwrite solver output."""
+def solve(path, workers, *, study_plan=None):
+    """Solve the native grid or an explicitly supplied study plan in a fresh tree."""
     path = path.resolve()
     path.mkdir(parents=True, exist_ok=False)
-    p = plan()
+    p = plan() if study_plan is None else study_plan
     loop.write(path / "plan.json", p)
     count = min(workers, 4)
 

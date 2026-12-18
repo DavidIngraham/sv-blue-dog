@@ -1,12 +1,14 @@
 # SV Blue Dog
 
-Named after my blue heeler, Ozzy, Blue Dog is an autonomous sailboat project exploring sailing, desktop manufacturing and complete-system design. I want a small, dog-sized vessel to help develop affordable environmental sampling technologies for measurements that cannot be conducted remotely, and to learn more about Columbia River system ecology, especially harmful algal blooms. The active mission is **SC-01**, repeat observations in a Columbia River reach with a fixed reference, explicit quality checks and a recovery plan.
+I named this autonomous sailboat after my late blue heeler, Ozzy. [The story of Blue Dog](docs/restarting-sv-blue-dog.md) starts with sailing, SysML and a local take on Microtransat. A Sense of Place talk about harmful algal blooms gave me a reason to keep coming back to the same stretch of the Columbia. The working design, **SC-01**, pairs repeated surveys with a fixed reference, checks the quality of each observation and plans for recovery.
 
 Start with the [project journey](docs/restarting-sv-blue-dog.md), [development series](docs/index.md), and [focused requirements](docs/requirements.md).
 
 The [running OOSEM maturity assessment](docs/current-assessment.md) connects each engineering layer to its current evidence, unresolved questions and next useful investigation.
 
 ## Run the science mission
+
+[Open the H1 simulator](https://davidingraham.github.io/sv-blue-dog/sail.html) or [read the simulation guide](docs/mission-simulation.md). The Pages build also requires Rust with `rustup target add wasm32-unknown-unknown` and the locked frontend dependencies from `npm ci --prefix packages/sailing/replay --no-audit --no-fund`. Run these in Ubuntu WSL for Windows builds.
 
 After setup, run `uv run python -m tools.boat_analysis.cli prepare`. It validates the [science source list](models/science/sources.json), checks requirement allocations and planned verification, then writes a source-stamped report to `build/analysis/SC-01/mission.json`. The report includes wet labs, sail and hybrid budgets and the [self-deployment study](models/science/passage.sysml). Use `uv run python -m tools.boat_analysis.cli passage` to compare outbound, work and return on a synthetic reach. The [H1/C1 study](cad/hull/C1/README.md) covers the hull and removable equipment.
 

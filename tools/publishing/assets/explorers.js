@@ -1,21 +1,29 @@
-// Shared with the Markdown import: local Pages builds use their own data assets.
-import {renderExplorer} from './design-explorer.js';
-import {renderRiskExplorer} from './risk-explorer.js';
+// Only the archive edition ships the historical widgets and their datasets.
+if (document.querySelector('.language-design-explorer, .language-risk-explorer')) {
+  await import('./design-explorers.js');
+}
 
-for (const [kind, render, path] of [
-  ['design-explorer', renderExplorer, './design-explorer/design.json'],
-  ['risk-explorer', renderRiskExplorer, './risk/risks.json'],
-]) {
-  for (const code of document.querySelectorAll(`code.language-${kind}`)) {
+const illustrations = document.querySelectorAll('code.language-science-explorer');
+if (illustrations.length) {
+  const style = document.createElement('link');
+  style.rel = 'stylesheet';
+  style.href = new URL('./science.css', import.meta.url);
+  document.head.append(style);
+  const dataset = fetch(new URL('./science.json', import.meta.url)).then(response => {
+    if (!response.ok) throw new Error('Missing SC-01 data');
+    return response.json();
+  });
+  for (const code of illustrations) {
     const root = document.createElement('section');
-    root.setAttribute('aria-label', kind === 'design-explorer' ? 'Explore candidate geometry' : 'Explore project risks');
-    root.textContent = 'Loading interactive view…';
+    root.className = 'science';
     code.parentElement.replaceWith(root);
     try {
-      await render(root, new URL(path, import.meta.url));
+      const view = JSON.parse(code.textContent).view;
+      const {renderScience} = await import('./science.js');
+      renderScience(root, await dataset, view);
       root.dataset.explorer = 'ready';
     } catch (error) {
-      root.textContent = 'The interactive view could not load. Reload this page to try again.';
+      root.textContent = 'The interactive study could not load. The article includes the study results.';
       root.dataset.explorer = 'failed';
       console.error(error);
     }

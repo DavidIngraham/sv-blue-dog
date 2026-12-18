@@ -1,0 +1,116 @@
+{
+  "source": "bd5e4a41fceb6ea0650f83d1ef311bdc649b4e04eae9c77d848af73a8768eb41",
+  "versions": {
+    "manifold3d": "3.3.2",
+    "trimesh": "4.9.0",
+    "numpy": "2.3.3"
+  },
+  "parts": {
+    "01-coupon": {
+      "quantity": 1,
+      "bounds_mm": [
+        64.0,
+        24.0,
+        8.0
+      ],
+      "solid_g": 12.4,
+      "sha256": "823c2b0dd12f66b74cf9897e67b6885c5e272a6119708a99cc14d316d614f73d"
+    },
+    "02-base": {
+      "quantity": 1,
+      "bounds_mm": [
+        124.0,
+        20.0,
+        8.0
+      ],
+      "solid_g": 24.15,
+      "sha256": "3340e9b3f8076a19d1706d741ee116d2be688363682b7f48f850903d936669cc"
+    },
+    "03-wheel": {
+      "quantity": 1,
+      "bounds_mm": [
+        130.0,
+        129.96,
+        75.2
+      ],
+      "solid_g": 70.14,
+      "sha256": "a7c4350df8e86c79f6f7f58ffb8c575d8f64d257e71ba86e2379945de6f05f93"
+    },
+    "04-saddle": {
+      "quantity": 1,
+      "bounds_mm": [
+        43.0,
+        43.0,
+        18.4
+      ],
+      "solid_g": 11.52,
+      "sha256": "b24d48a3619d6a244fba41f790dc3c8652f0d2c968ec621b460cfa90ccf82746"
+    },
+    "05-grille": {
+      "quantity": 2,
+      "bounds_mm": [
+        200.0,
+        200.0,
+        4.4
+      ],
+      "solid_g": 73.52,
+      "sha256": "9e7efb849baadc3a1062cbec1c0b5281cb17cfab4ebe5341f610e2f288efd1f5"
+    },
+    "06-inlet": {
+      "quantity": 1,
+      "bounds_mm": [
+        177.2,
+        177.2,
+        80.0
+      ],
+      "solid_g": 123.07,
+      "sha256": "37caeb2a843a6a64a5c6845982581e71085e8c236c6240fdf88efa8ba57111bc"
+    },
+    "07-outlet": {
+      "quantity": 1,
+      "bounds_mm": [
+        200.0,
+        200.0,
+        36.0
+      ],
+      "solid_g": 55.38,
+      "sha256": "2f3d120eee51370daa41ecdc5636832e25f8d095a5acce3069fe49368f9469fb"
+    },
+    "08-motor-16x16": {
+      "quantity": 1,
+      "bounds_mm": [
+        200.0,
+        200.0,
+        4.4
+      ],
+      "solid_g": 121.3,
+      "sha256": "abeedbe58780cae8ddec5cbfee09684cc21c4a367915d66a8b8ca8a057f17184"
+    },
+    "08-motor-16x19": {
+      "quantity": 1,
+      "bounds_mm": [
+        200.0,
+        200.0,
+        4.4
+      ],
+      "solid_g": 121.3,
+      "sha256": "8eaebb5a4503f5a4da181ab347433e00c4be09854221faa00835d071643949ea"
+    },
+    "08-motor-19x19": {
+      "quantity": 1,
+      "bounds_mm": [
+        200.0,
+        200.0,
+        4.4
+      ],
+      "solid_g": 121.3,
+      "sha256": "2f286ecea0bea33b6c5593ca0bd3c327aa0a658bc35f611d470c3fce0ed19748"
+    }
+  },
+  "checks": {
+    "indexed_positions": 12,
+    "fan_variants": 3,
+    "prop_radial_clearance_mm": 10.799999999999997,
+    "grille_open_fraction": 0.6762
+  }
+}

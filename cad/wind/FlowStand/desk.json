@@ -1,0 +1,98 @@
+{
+  "source": "e3d2bc6efa5ed6fd2c8341e9f95beb0511c69d24615ed6e893288f15f76628e6",
+  "base": "a76f5ebd87a7ff1fc220c057f18b654ad9544a42fb6ba84dedc5410915aaecad",
+  "open_fraction": 0.8997,
+  "parts": {
+    "09-trestle": {
+      "bounds": [
+        188.0,
+        40.0,
+        24.0
+      ],
+      "sha256": "db6c061bc319109893300ddc60fcfd6d5136fdeef2ceef62a6a17db1092b26fb"
+    },
+    "10-station": {
+      "bounds": [
+        124.0,
+        20.0,
+        44.0
+      ],
+      "sha256": "a36d373ac37228642d930067d285b0cd0ed67c5da78baaf20f7fa30de22185c0"
+    },
+    "11-near": {
+      "bounds": [
+        158.0,
+        239.0,
+        40.0
+      ],
+      "sha256": "b8a9778cef537c43e1f15748ec79fe30a8185c52609079bd8434668b7afbeae4"
+    },
+    "11-far": {
+      "bounds": [
+        158.0,
+        239.0,
+        40.0
+      ],
+      "sha256": "2967f61b8a83a8f68fc03f1392ec8a4abe69215ed2d814f574a7f0b2d239adf8"
+    },
+    "12-honeycomb": {
+      "bounds": [
+        198.0,
+        198.0,
+        36.0
+      ],
+      "sha256": "05e3564f52cb42a6e316a36e6d584c932f741c77cf0f15f91ba8fd64939ebada"
+    },
+    "13-backing": {
+      "bounds": [
+        16.0,
+        16.0,
+        8.0
+      ],
+      "sha256": "7d2f2b5d09e84afe2ee75fc90ebdfd41a2eee2cfa0f1b1ec8fc85c228c40a4cd"
+    },
+    "14-roof-wheel": {
+      "bounds": [
+        130.0,
+        129.963,
+        87.2
+      ],
+      "sha256": "e1c7ea1a253bd06fb122f2ba149d43ae8ff26a6063d78d11007d933acb2398ab"
+    },
+    "15-roof-beam": {
+      "bounds": [
+        208.0,
+        68.0,
+        8.0
+      ],
+      "sha256": "65a73ddf6288c03144da204768260b4886592da407449aca51d4bf9044b7290e"
+    },
+    "16-near": {
+      "bounds": [
+        158.0,
+        199.0,
+        40.0
+      ],
+      "sha256": "fa3482c67ed4c6d75d68ed612c579685f67692b06d82309449641873736c9898"
+    },
+    "16-far": {
+      "bounds": [
+        158.0,
+        199.0,
+        40.0
+      ],
+      "sha256": "eab19833083cd26b1ebe11bd414393dc53c4171186c74a3aefafa856d5223d54"
+    }
+  },
+  "checks": {
+    "fan_variants": 3,
+    "axis_height_mm": 144,
+    "roof_axis_mm": 104,
+    "roof_index_positions": 12,
+    "clamp_flat_mm": [
+      30,
+      30
+    ],
+    "tile_depth_mm": 36
+  }
+}

@@ -156,13 +156,13 @@ package BlueDogScienceRequirements {
     }
 
     requirement def <'SC-015'> LabExchange {
-        doc /* The vessel shall support workshop exchange of the isolated wet laboratory without disturbing the sealed electronics core. Preserve specimens and records and verify watertightness before redeployment. */
+        doc /* The vessel shall support workshop exchange of the isolated wet laboratory without disturbing the sealed electronics core. Exchange the nonstructural fairing without releasing the ballast, opening its cell or interrupting the permanent load path. Preserve specimens and records and verify watertightness before redeployment. */
     }
     requirement labExchange : LabExchange;
     dependency labExchangeNeed from labExchange to mission;
     satisfy labExchange by vessel;
     verification def <'V-SC-015'> VerifyLabExchange {
-        doc /* Exchange two unlike labs on a bench. Verify isolation, dry mating, keying, retention, contamination control, post-service leak tightness and data continuity. Test maximum wet load, leak, drag, trim and righting with each fit. */
+        doc /* Exchange two unlike labs on a bench. Withdraw the F1 fixture to port or a tail aft without releasing the keel or ballast. Leak test the empty recess and header. Proof load the supported keel with the face removed. Test lost clamp, blank inhibition, repeat fit and cable clearance. Verify isolation, dry mating, keying, retention, contamination control, post-service leak tightness and data continuity. Test maximum wet load, leak, drag, trim and righting with each fit. */
         objective acceptance { verify BlueDogScienceRequirements::labExchange; }
     }
 
@@ -178,24 +178,25 @@ package BlueDogScienceRequirements {
     }
 
     requirement def <'SC-017'> WeedShedding {
-        doc /* Provide a continuous swept path from the forebody down the integral keel to the toe. Keep ballast inside and fitted lab faces and blanks flush. Avoid weed traps at steering and any fitted propulsion interface. */
+        doc /* Provide a continuous swept path from the forebody down the assembled keel to the toe, including any removable seams. Keep ballast enclosed and fitted lab faces and blanks flush. Avoid weed traps at steering and any fitted propulsion interface. */
     }
     requirement weedShedding : WeedShedding;
     dependency weedNeed from weedShedding to mission;
     satisfy weedShedding by vessel;
     verification def <'V-SC-017'> VerifyWeedShedding {
-        doc /* Inspect each installed profile, seams, blanks and steering sweep. Tow through representative vegetation at agreed speeds and heel, including turns. Record retained weed, control loss and obstructed sampling for each fit. Agree pass limits with the operator before testing. */
+        doc /* Inspect each installed profile, seams, recessed fastener covers, blanks and steering sweep. Tow through representative vegetation at agreed speeds and heel, including turns. Record retained weed, control loss and obstructed sampling for each fit. Agree pass limits with the operator before testing. */
         objective acceptance { verify BlueDogScienceRequirements::weedShedding; }
     }
 
     requirement def <'SC-018'> ModularService {
-        doc /* Remove and refit each service module from the bonded chassis without piercing the outer skin, opening unrelated sealed enclosures or disturbing the permanent glass structure. */
+        doc /* Remove and refit each service module from the bonded chassis without piercing the outer skin, opening unrelated sealed enclosures or disturbing the permanent glass structure. For a modular keel, keep hull, keel and reusable ballast shoe independently sealed throughout workshop transfer. Provide positive retention independent of the laboratory. */
     }
     requirement modularService : ModularService;
     dependency serviceNeed from modularService to packaging;
     satisfy modularService by vessel.chassis;
+    dependency modularServiceTrial from modularService to BlueDogScience::options::modularKeel;
     verification def <'V-SC-018'> VerifyModularService {
-        doc /* Demonstrate access, disconnect and withdrawal for each installed module. Inspect blind seats and metal load paths. Refit, load test and leak test each affected boundary. Gauge the reserved pump space and withdrawal path with the pump absent and no discharge hole. */
+        doc /* Transfer the same identified ballast shoe between two compatible sealed keels on a cradle. Check independent leak tightness while apart. Challenge incompatible keys, partially retained pins, wear, power loss and interrupted service. Require fresh wet load and commissioning checks. Demonstrate access, disconnect and withdrawal for each installed module. Inspect blind seats and metal load paths. Refit, load test and leak test each affected boundary. Gauge the reserved pump space and withdrawal path with the pump absent and no discharge hole. */
         objective acceptance { verify BlueDogScienceRequirements::modularService; }
     }
 
@@ -206,7 +207,10 @@ package BlueDogScienceRequirements {
     dependency flotationNeed from passiveFlotation to retrieval;
     satisfy passiveFlotation by vessel.compartments;
     verification def <'V-SC-019'> VerifyPassiveFlotation {
-        doc /* Check leakage at seams and penetrations. With each declared load and power removed, flood the main compartment on a tether. Measure freeboard and trim, inspect adjacent volumes and demonstrate retrieval. Check free heel and trim with the lower keel sealed, then with a failed closure or steering barrier. Evaluate inversion separately with declared wing buoyancy, water retention and load. Record stable attitudes and observe unpowered return from both sides without presuming self-righting. */
+        metadata screening : BlueDogScience::VirtualProbes {
+            cases = "Passive Barrier";
+        }
+        doc /* Check leakage at seams and penetrations. With each declared load and power removed, flood the main compartment on a tether. Measure freeboard and trim, inspect adjacent volumes and demonstrate retrieval. Check free heel and trim with the lower keel sealed, then with a failed closure or steering barrier. For a split keel repeat with flooded socket clearances and independent keel or shoe failure. Evaluate inversion separately with declared wing buoyancy, water retention and load. Record stable attitudes and observe unpowered return from both sides without presuming self-righting. */
         objective acceptance { verify BlueDogScienceRequirements::passiveFlotation; }
     }
 
@@ -218,6 +222,9 @@ package BlueDogScienceRequirements {
     dependency alarmProcedure from BlueDogScience::ingressResponse to ingressResponse;
     satisfy ingressResponse by vessel.core.vc1;
     verification def <'V-SC-020'> VerifyIngressResponse {
+        metadata screening : BlueDogScience::VirtualProbes {
+            cases = "Dry Leak Disconnected Link Restart StuckDry StuckWet";
+        }
         doc /* Inject water during a sample, loss of the detector, loss of the reporting link and power cycling while wet. Observe alarm delivery or local recording, retrieval requests, inhibited sampling and the retained uncredited interval. */
         objective acceptance { verify BlueDogScienceRequirements::ingressResponse; }
     }
