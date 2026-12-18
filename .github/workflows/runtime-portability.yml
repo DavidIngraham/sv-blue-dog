@@ -20,7 +20,7 @@ jobs:
             python: .venv/bin/python
             shell: bash
             generated: true
-          - os: macos-14
+          - os: macos-15
             compiler: clang
             python: .venv/bin/python
             shell: bash
