@@ -67,6 +67,42 @@ def sources(original, live):
     return changes
 
 
+def same_option(current, recorded):
+    """Compare W105 exactly except for roundoff in resolved forces and moments.
+
+    Linux and Windows trigonometric libraries differ by up to 1.78e-15 N
+    on the signed grid. Allow 1e-14 N or N m only after the live screen
+    has made its choices. Never round inputs, limits or returned results.
+    """
+    if current.keys() != recorded.keys() or any(
+        current[k] != recorded[k] for k in current if k != "points"
+    ):
+        return False
+    if len(current["points"]) != len(recorded["points"]):
+        return False
+    loads = {"driveN", "sideN", "shaftNm", "designNm"}
+    for point, reference in zip(current["points"], recorded["points"], strict=True):
+        if point.keys() != reference.keys():
+            return False
+        for key, value in point.items():
+            expected = reference[key]
+            if value == expected:
+                continue
+            if key not in ("limited", "free") or value is None or expected is None:
+                return False
+            if value.keys() != expected.keys():
+                return False
+            for field, actual in value.items():
+                if field in loads:
+                    if not math.isclose(
+                        actual, expected[field], rel_tol=0, abs_tol=1e-14
+                    ):
+                        return False
+                elif actual != expected[field]:
+                    return False
+    return True
+
+
 def current_option(c, old, trial, candidate):
     """Rebuild the mass-shifted layout, then solve the static and structural grid anew."""
     check(c == old["config"] | CONFIG, "NR-01 configuration")
@@ -102,7 +138,7 @@ def current_option(c, old, trial, candidate):
     )
     option = options[index] | dict(slowRate=search["driveRate"])
     check(
-        option == old["option"] and old["sealedScreen"] is False,
+        same_option(option, old["option"]) and old["sealedScreen"] is False,
         "full installation, polar tables, trim and recovery scope",
     )
     limited = rows[index]["limited"]

@@ -1,10 +1,35 @@
 """Rejection cases for the equipment-specific W105 demonstration."""
 
+from copy import deepcopy
 import json
+import math
 
 import pytest
 
 from reviews.sailing_loop import assembly_current as trial
+
+
+def test_only_resolved_loads_allow_roundoff():
+    """Preserve trim choices, missing branches and signed geometry across platforms."""
+    old = json.loads(trial.loop.UPWIND_WING.read_text())["option"]
+    live = deepcopy(old)
+    trim = live["points"][6]["limited"]
+    trim["driveN"] = math.nextafter(trim["driveN"], 0.0)
+    assert trial.same_option(live, old)
+    for name, value in (
+        ("driveN", trim["driveN"] + 1e-12),
+        ("shaftNm", math.nan),
+        ("incidenceDeg", math.nextafter(trim["incidenceDeg"], math.inf)),
+        ("edge", "invalid"),
+    ):
+        changed = deepcopy(live)
+        changed["points"][6]["limited"][name] = value
+        assert not trial.same_option(changed, old)
+    live["points"][6]["free"] = None
+    assert not trial.same_option(live, old)
+    live = deepcopy(old)
+    live["rig"]["mast"] = math.nextafter(live["rig"]["mast"], 0.0)
+    assert not trial.same_option(live, old)
 
 
 def test_original_selection_is_pinned_and_extra_config_changes_are_rejected():
