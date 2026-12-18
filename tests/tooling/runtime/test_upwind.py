@@ -45,6 +45,24 @@ def rig():
     return c, j, run
 
 
+def test_rebuilt_wing_isolated_from_rate_override_and_stale_power(rig):
+    """Require fresh layouts and reject substitution of the historical budget."""
+    from tools.boat_analysis.optimization import wing
+
+    c, job, _ = rig
+    layout = wing.voyage_layout(loop.UPWIND_WING, c, False)
+    assert job["section"]["installation"]["rate"] == 0.85
+    original = json.loads(loop.UPWIND_WING.read_text())
+    assert layout["section"] == original["option"]["profiles"][0]
+    layout["section"]["installation"]["rate"] = -1
+    assert (
+        wing.voyage_layout(loop.UPWIND_WING, c, False)["section"]
+        == original["option"]["profiles"][0]
+    )
+    with pytest.raises(ValueError, match="live NR-01"):
+        wing.voyage_layout(loop.UPWIND_WING, original["config"], False)
+
+
 def test_balance_and_native_storage(rig):
     """Reconcile every metered category and the native one-bus discharge law."""
     c, j, run = rig

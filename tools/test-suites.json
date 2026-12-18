@@ -9,7 +9,8 @@
   },
   "moduleBudgetsSeconds": {
     "tests/tooling/analysis/test_native_benchmarks.py": 1200,
-    "tests/tooling/publishing/test_documentation.py": 1200
+    "tests/tooling/publishing/test_documentation.py": 1200,
+    "tests/tooling/runtime/test_model_regression_runner.py": 1200
   },
   "fast": [
     "tests/tooling/analysis/test_concept_mission.py",

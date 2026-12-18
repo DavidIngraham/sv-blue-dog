@@ -8,6 +8,7 @@ input binding before running the frozen design on the host or in WebAssembly.
 
 from collections import Counter
 from copy import copy
+from functools import lru_cache
 import hashlib
 import itertools
 import json
@@ -497,6 +498,58 @@ def rank(row, metrics):
         m["requests"],
         *static_key(row),
     )
+
+
+def candidate_sources():
+    """Return the W105 reconstruction inputs in addition to the live model."""
+    from reviews.sailing_loop import assembly_current as trial
+
+    return [
+        loop.UPWIND_WING,
+        Path(trial.__file__),
+        trial.HERE / "rig-selection.json",
+        trial.HERE / "crescent-polars.json",
+        Path(rig.__file__),
+        *section.sources(),
+        *sources(),
+    ]
+
+
+@lru_cache(maxsize=1)
+def _reconstructed(model_hash, fingerprints, config):
+    """Cache immutable JSON for one model, trial input snapshot and NR-01 configuration."""
+    from reviews.sailing_loop import assembly_current as trial
+    from ..wing_feedback import CANDIDATE
+
+    old = json.loads(loop.UPWIND_WING.read_text())
+    if old.pop("signature") != trial.SIGNED or signature(old) != trial.SIGNED:
+        raise ValueError("Modified W105 selection")
+    current, _ = trial.current_option(
+        json.loads(config), old, analysis_values(rig.TRIAL), analysis_values(CANDIDATE)
+    )
+    return json.dumps(current["option"], allow_nan=False)
+
+
+def voyage_layout(path, c, stress):
+    """Rebuild the built-in W105 under current loads, preserving strict external replay.
+
+    Return fresh rig and section records so rate overrides cannot alter a later
+    voyage. The historical selection constrains the reconstruction only.
+    """
+    from ..evidence.records import digest
+    from ..model.runtime import load_model
+
+    if path.resolve() != loop.UPWIND_WING.resolve():
+        return selected(path, c, stress)
+    if c != loop.configuration():
+        raise ValueError("W105 requires the live NR-01 configuration")
+    payload = _reconstructed(
+        load_model().hash,
+        tuple(digest(p) for p in candidate_sources()),
+        json.dumps(c, sort_keys=True, allow_nan=False),
+    )
+    option = json.loads(payload)
+    return dict(rig=option["rig"], section=option["profiles"][int(stress)])
 
 
 def selected(path, c, stress):

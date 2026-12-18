@@ -680,6 +680,8 @@ def _inputs(args):
     ]
     if args.wing:
         sources.extend([*wing.sources(), args.wing.resolve()])
+        if args.wing.resolve() == loop.UPWIND_WING.resolve():
+            sources.extend(wing.candidate_sources())
     if args.worm_drive or args.repeat:
         sources.append(Path(wing.__file__).with_name("worm.py"))
     return source_hashes(sources)

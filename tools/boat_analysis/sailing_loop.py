@@ -344,9 +344,9 @@ def jobs(args, c, water=None):
     w = water or spectrum()
     layout = {} if args.legacy_waves else dict(rig=rig.resolve(c, args.rig))
     if args.wing:
-        from .optimization.wing import selected
+        from .optimization.wing import voyage_layout
 
-        layout = selected(args.wing, c, args.section_stress)
+        layout = voyage_layout(args.wing, c, args.section_stress)
         if args.drive_rate is not None:
             if not 0 < args.drive_rate <= c["sailRate"]:
                 raise ValueError("Loaded shaft rate outside modeled bounds")

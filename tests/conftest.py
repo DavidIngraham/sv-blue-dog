@@ -7,7 +7,7 @@ import subprocess
 import pytest
 
 from tools.boat_analysis.model.install import binary_path
-from tests.native_cases import MODELS
+from tests.native_cases import MODELS, ROOT
 
 
 @pytest.fixture(scope="session")
@@ -62,8 +62,11 @@ def run_model(tmp_path):
     def run(source, *arguments):
         path = tmp_path / "case.sysml"
         path.write_text(source, encoding="utf-8")
+        # Keep the combined checkout below the Windows CreateProcess limit.
+        files = [p.relative_to(ROOT) if p.is_relative_to(ROOT) else p for p in MODELS]
         result = subprocess.run(
-            [str(binary_path()), *map(str, MODELS), str(path), *arguments, "-json"],
+            [str(binary_path()), *map(str, files), str(path), *arguments, "-json"],
+            cwd=ROOT,
             capture_output=True,
             text=True,
             encoding="utf-8",

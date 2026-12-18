@@ -76,9 +76,7 @@ def _inputs():
         raise ValueError("Mismatched wing candidate, controller or power source")
     profiles = []
     for stress in (False, True):
-        # selected() checks the archived signature, source hashes, live geometry
-        # and search grid. Only the experimental loaded rate overrides the archive.
-        selected = wing.selected(loop.UPWIND_WING, config, stress)
+        selected = wing.voyage_layout(loop.UPWIND_WING, config, stress)
         layout, profile = selected["rig"], selected["section"]
         inst = profile["installation"]
         if profile["stress"] != stress:
@@ -324,11 +322,9 @@ def _assess(model, block, candidate_id, index, rows, records, prior_record=None)
 
 def _sources():
     """Include every current model file as well as all selected installation inputs."""
-    selection = traffic.read(loop.UPWIND_WING)
     return source_hashes(
         [
-            *selection["sources"],
-            loop.UPWIND_WING,
+            *wing.candidate_sources(),
             Path(__file__),
             Path(__file__).with_name("cli.py"),
             Path(loop.__file__),

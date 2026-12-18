@@ -1,6 +1,7 @@
 """Check the physical wing path from VSPAERO to native structure, motion and replay."""
 
 import argparse
+import json
 from copy import deepcopy
 import json
 import math
@@ -78,7 +79,14 @@ def installed(grid):
         plan=dict(panels=[panel]),
         rows=[r | dict(index=0) for r in grid["rows"] if r["index"] == k],
     )
-    layout = rig.resolve(c, REVIEW / "rig-selection.json")
+    # The archived binding includes the previous electronics budget. Rebuild
+    # the same station from live mass properties and require identical geometry.
+    station = json.loads((REVIEW / "rig-selection.json").read_text())
+    layouts, _ = rig.layouts(
+        c, analysis_values(rig.TRIAL), analysis_values(loop.MASS)["properties"]
+    )
+    layout = layouts[station["id"]]
+    assert layout == station["rig"]
     with execution_session():
         rows, options, controls, _ = wing.scan(c, w, policy, layout, partial)
     assert not controls
