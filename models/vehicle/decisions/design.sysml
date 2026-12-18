@@ -87,6 +87,13 @@ package BlueDogDecisions {
             reopenTrigger = "Changed traffic/rule context, sensing/planning capability or contrary encounter evidence.";
             ownerRole = "Project owner";
         }
+        metadata simulatorRenderer : Context about BlueDogAnalysisSimulatorTrade::recommendation {
+            kind = "Open simulator trade";
+            scope = "Sensor rendering adapter for the shared Rust simulation core.";
+            criteriaBasis = "Closed-loop controls, rendered perception, numerical portability and unattended campaign execution.";
+            comparisonBasis = "Compare renderer effort, replay repeatability and parity on the same wave, control and sensor fixtures.";
+            reopenTrigger = "Backend comparison results, changed interface requirements or new source and license evidence.";
+        }
         metadata trafficAcceptance : Context about BlueDogDecisions::OpenQuestions::trafficAcceptance {
             kind = "Open acceptance question";
             scope = "Current Gorge class-specific traffic/rule applicability and installed response evidence.";

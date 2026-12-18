@@ -28,6 +28,7 @@
   "vehicle/verification/methane-queries.sysml",
   "vehicle/architecture/interfaces.sysml",
   "science/research.sysml",
+  "science/hab-documents.sysml",
   "science/updates.sysml",
   "science/passage.sysml",
   "science/fairing.sysml",

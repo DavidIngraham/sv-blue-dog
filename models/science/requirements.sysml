@@ -8,6 +8,7 @@ package BlueDogScienceRequirements {
     dependency campaignPlanNeed from campaignPlan to mission;
     satisfy campaignPlan by operations.investigator;
     verification def <'V-SC-001'> VerifyCampaignPlan {
+        metadata plannedInspect : VerificationCases::VerificationMethod { kind = VerificationCases::VerificationMethodKind::inspect; }
         doc /* Reject absent user agreement, unmatched reference support and incomplete limits before scheduling. */
         objective acceptance { verify BlueDogScienceRequirements::campaignPlan; }
     }
@@ -19,6 +20,7 @@ package BlueDogScienceRequirements {
     dependency reachAdmissionNeed from reachAdmission to mission;
     satisfy reachAdmission by operations.dutyOperator;
     verification def <'V-SC-002'> VerifyReachAdmission {
+        metadata plannedTest : VerificationCases::VerificationMethod { kind = VerificationCases::VerificationMethodKind::test; }
         doc /* Inject unseen traffic, lost watch, weather exceedance and link loss together. Demonstrate the site-specific abort and interception within energy and exposure bounds. */
         objective acceptance { verify BlueDogScienceRequirements::reachAdmission; }
     }
@@ -30,6 +32,7 @@ package BlueDogScienceRequirements {
     dependency scheduledCoverageNeed from scheduledCoverage to mission;
     satisfy scheduledCoverage by vessel.core.vc1;
     verification def <'V-SC-003'> VerifyScheduledCoverage {
+        metadata plannedTest : VerificationCases::VerificationMethod { kind = VerificationCases::VerificationMethodKind::test; }
         doc /* Replay duplicate visits, outage, abort and relaunch. Compare scheduled coverage and longest gap including both campaign ends with an independent timeline. */
         objective acceptance { verify BlueDogScienceRequirements::scheduledCoverage; }
     }
@@ -41,6 +44,7 @@ package BlueDogScienceRequirements {
     dependency observationIntegrityNeed from observationIntegrity to mission;
     satisfy observationIntegrity by vessel.instrument;
     verification def <'V-SC-004'> VerifyObservationIntegrity {
+        metadata plannedTest : VerificationCases::VerificationMethod { kind = VerificationCases::VerificationMethodKind::test; }
         doc /* Remove each field, inject stale position and interrupt storage. Reconcile with independent records. Reject unmatched data from matched-window counts. */
         objective acceptance { verify BlueDogScienceRequirements::observationIntegrity; }
     }
@@ -52,6 +56,7 @@ package BlueDogScienceRequirements {
     dependency scientificYieldNeed from scientificYield to mission;
     satisfy scientificYield by operations.shoreReview;
     verification def <'V-SC-005'> VerifyScientificYield {
+        metadata plannedAnalyze : VerificationCases::VerificationMethod { kind = VerificationCases::VerificationMethodKind::analyze; }
         doc /* Compare equal products and reference support. Include failed sorties. For zero accepted windows report undefined unit cost and energy. */
         objective acceptance { verify BlueDogScienceRequirements::scientificYield; }
     }
@@ -63,6 +68,7 @@ package BlueDogScienceRequirements {
     dependency protectedReturnNeed from protectedReturn to mission;
     satisfy protectedReturn by vessel.core.vc1;
     verification def <'V-SC-006'> VerifyProtectedReturn {
+        metadata plannedTest : VerificationCases::VerificationMethod { kind = VerificationCases::VerificationMethodKind::test; }
         doc /* Challenge equality, stale estimates, lost charging and increased current. Replay the full interval history including dock waits and restart. For self-deployment check both transit directions, headway lost on the return leg, missed windows and independent retrieval. */
         objective acceptance { verify BlueDogScienceRequirements::protectedReturn; }
     }
@@ -74,6 +80,7 @@ package BlueDogScienceRequirements {
     dependency propulsionNeed from propulsion to mission;
     satisfy propulsion by vessel.core.pd1;
     verification def <'V-SC-007'> VerifyPropulsion {
+        metadata plannedTest : VerificationCases::VerificationMethod { kind = VerificationCases::VerificationMethodKind::test; }
         doc /* Exercise sail, assist and recovery, a frozen controller and an absent ESC. Demonstrate independent local isolation within one second and deliberate local reset before restart. */
         objective acceptance { verify BlueDogScienceRequirements::propulsion; }
     }
@@ -85,6 +92,7 @@ package BlueDogScienceRequirements {
     dependency serviceIsolationNeed from serviceIsolation to mission;
     satisfy serviceIsolation by vessel;
     verification def <'V-SC-008'> VerifyServiceIsolation {
+        metadata plannedTest : VerificationCases::VerificationMethod { kind = VerificationCases::VerificationMethodKind::test; }
         doc /* Verify storage, isolated exchange, charge only, powered diagnosis, recommissioning and operation. Inject backfeed and reset during service. Test the seal and controlled travel after replacement. */
         objective acceptance { verify BlueDogScienceRequirements::serviceIsolation; }
     }
@@ -96,6 +104,7 @@ package BlueDogScienceRequirements {
     dependency supplyRecoveryNeed from supplyRecovery to mission;
     satisfy supplyRecovery by vessel.core.pd1.ps1;
     verification def <'V-SC-009'> VerifySupplyRecovery {
+        metadata plannedTest : VerificationCases::VerificationMethod { kind = VerificationCases::VerificationMethodKind::test; }
         doc /* Test weakest cell, rebound, stalled host, lost state and exhausted retries. Verify the local isolation latch survives reset. */
         objective acceptance { verify BlueDogScienceRequirements::supplyRecovery; }
     }
@@ -107,6 +116,7 @@ package BlueDogScienceRequirements {
     dependency dataServiceNeed from dataService to mission;
     satisfy dataService by vessel.rotatingMast.gateway;
     verification def <'V-SC-010'> VerifyDataService {
+        metadata plannedTest : VerificationCases::VerificationMethod { kind = VerificationCases::VerificationMethodKind::test; }
         doc /* Test low-power reporting and log retrieval over the rotating joint with intermittent contacts, backlog and storage resets. Verify sequence completeness. */
         objective acceptance { verify BlueDogScienceRequirements::dataService; }
     }
@@ -118,6 +128,7 @@ package BlueDogScienceRequirements {
     dependency firmwareServiceNeed from firmwareService to mission;
     satisfy firmwareService by vessel.core;
     verification def <'V-SC-011'> VerifyFirmwareService {
+        metadata plannedTest : VerificationCases::VerificationMethod { kind = VerificationCases::VerificationMethodKind::test; }
         doc /* Reconcile per-device revisions including boot stages and fitted options. Only documented unsupported vendor images are exempt. Interrupt each stage, lose LTE, force a failed trial and confirm independent recovery before reauthorization. */
         objective acceptance { verify BlueDogScienceRequirements::firmwareService; }
     }
@@ -129,6 +140,7 @@ package BlueDogScienceRequirements {
     dependency dockChargingNeed from dockCharging to mission;
     satisfy dockCharging by options.dock;
     verification def <'V-SC-012'> VerifyDockCharging {
+        metadata plannedTest : VerificationCases::VerificationMethod { kind = VerificationCases::VerificationMethodKind::test; }
         doc /* Break capture, interrupt supply and vary temperature. Verify no fictitious recharge and no release into an unsafe leg. */
         objective acceptance { verify BlueDogScienceRequirements::dockCharging; }
     }
@@ -140,6 +152,7 @@ package BlueDogScienceRequirements {
     dependency retrievalNeed from retrieval to mission;
     satisfy retrieval by operations.retrievalTeam;
     verification def <'V-SC-013'> VerifyRetrieval {
+        metadata plannedTest : VerificationCases::VerificationMethod { kind = VerificationCases::VerificationMethodKind::test; }
         doc /* Demonstrate retrieval after inversion, failed steering and unpowered drift. Show the agreed response effort, access, personnel, interception and energy bounds. */
         objective acceptance { verify BlueDogScienceRequirements::retrieval; }
     }
@@ -151,6 +164,8 @@ package BlueDogScienceRequirements {
     dependency packagingNeed from packaging to mission;
     satisfy packaging by vessel;
     verification def <'V-SC-014'> VerifyPackaging {
+        metadata plannedInspect : VerificationCases::VerificationMethod { kind = VerificationCases::VerificationMethodKind::inspect; }
+        metadata plannedTest : VerificationCases::VerificationMethod { kind = VerificationCases::VerificationMethodKind::test; }
         doc /* Inspect the complete loaded article, hatch and battery access. Print structural segments within the 250 mm cube and demonstrate handling and sealing with the payload fitted. */
         objective acceptance { verify BlueDogScienceRequirements::packaging; }
     }
@@ -162,6 +177,7 @@ package BlueDogScienceRequirements {
     dependency labExchangeNeed from labExchange to mission;
     satisfy labExchange by vessel;
     verification def <'V-SC-015'> VerifyLabExchange {
+        metadata plannedTest : VerificationCases::VerificationMethod { kind = VerificationCases::VerificationMethodKind::test; }
         doc /* Exchange two unlike labs on a bench. Withdraw the F1 fixture to port or a tail aft without releasing the keel or ballast. Leak test the empty recess and header. Proof load the supported keel with the face removed. Test lost clamp, blank inhibition, repeat fit and cable clearance. Verify isolation, dry mating, keying, retention, contamination control, post-service leak tightness and data continuity. Test maximum wet load, leak, drag, trim and righting with each fit. */
         objective acceptance { verify BlueDogScienceRequirements::labExchange; }
     }
@@ -173,6 +189,7 @@ package BlueDogScienceRequirements {
     dependency labIdentityNeed from labIdentity to observationIntegrity;
     satisfy labIdentity by vessel.core.vc1;
     verification def <'V-SC-016'> VerifyLabIdentity {
+        metadata plannedTest : VerificationCases::VerificationMethod { kind = VerificationCases::VerificationMethodKind::test; }
         doc /* Exchange, reconnect and restart mid-window. Inject a wrong module, expired calibration, missing manifest, duplicate and delayed old records. Require fresh checks, preserve gaps and prevent credit under a new installation. */
         objective acceptance { verify BlueDogScienceRequirements::labIdentity; }
     }
@@ -184,6 +201,8 @@ package BlueDogScienceRequirements {
     dependency weedNeed from weedShedding to mission;
     satisfy weedShedding by vessel;
     verification def <'V-SC-017'> VerifyWeedShedding {
+        metadata plannedInspect : VerificationCases::VerificationMethod { kind = VerificationCases::VerificationMethodKind::inspect; }
+        metadata plannedTest : VerificationCases::VerificationMethod { kind = VerificationCases::VerificationMethodKind::test; }
         doc /* Inspect each installed profile, seams, recessed fastener covers, blanks and steering sweep. Tow through representative vegetation at agreed speeds and heel, including turns. Record retained weed, control loss and obstructed sampling for each fit. Agree pass limits with the operator before testing. */
         objective acceptance { verify BlueDogScienceRequirements::weedShedding; }
     }
@@ -196,6 +215,8 @@ package BlueDogScienceRequirements {
     satisfy modularService by vessel.chassis;
     dependency modularServiceTrial from modularService to BlueDogScience::options::modularKeel;
     verification def <'V-SC-018'> VerifyModularService {
+        metadata plannedInspect : VerificationCases::VerificationMethod { kind = VerificationCases::VerificationMethodKind::inspect; }
+        metadata plannedTest : VerificationCases::VerificationMethod { kind = VerificationCases::VerificationMethodKind::test; }
         doc /* Transfer the same identified ballast shoe between two compatible sealed keels on a cradle. Check independent leak tightness while apart. Challenge incompatible keys, partially retained pins, wear, power loss and interrupted service. Require fresh wet load and commissioning checks. Demonstrate access, disconnect and withdrawal for each installed module. Inspect blind seats and metal load paths. Refit, load test and leak test each affected boundary. Gauge the reserved pump space and withdrawal path with the pump absent and no discharge hole. */
         objective acceptance { verify BlueDogScienceRequirements::modularService; }
     }
@@ -207,6 +228,7 @@ package BlueDogScienceRequirements {
     dependency flotationNeed from passiveFlotation to retrieval;
     satisfy passiveFlotation by vessel.compartments;
     verification def <'V-SC-019'> VerifyPassiveFlotation {
+        metadata plannedTest : VerificationCases::VerificationMethod { kind = VerificationCases::VerificationMethodKind::test; }
         metadata screening : BlueDogScience::VirtualProbes {
             cases = "Passive Barrier";
         }
@@ -222,6 +244,7 @@ package BlueDogScienceRequirements {
     dependency alarmProcedure from BlueDogScience::ingressResponse to ingressResponse;
     satisfy ingressResponse by vessel.core.vc1;
     verification def <'V-SC-020'> VerifyIngressResponse {
+        metadata plannedTest : VerificationCases::VerificationMethod { kind = VerificationCases::VerificationMethodKind::test; }
         metadata screening : BlueDogScience::VirtualProbes {
             cases = "Dry Leak Disconnected Link Restart StuckDry StuckWet";
         }

@@ -4,7 +4,7 @@ package BlueDogSimulationVerification {
      * rendering or full-mission Monte Carlo validation is implemented. */
     verification def FirmwareInterfaceVerification {
         metadata plannedTest : VerificationCases::VerificationMethod { kind = VerificationCases::VerificationMethodKind::test; }
-        subject simulator : BlueDogSimulationArchitecture::Simulator;
+        subject simulator = BlueDogSimulationArchitecture::simulator;
         doc /* Compare the shared Rust application built for SimulationTargetRust
          * and HardwareTargetRust on identical production-schema observations.
          * Verify platform-only substitutions for clocks/executors, drivers,
@@ -32,7 +32,7 @@ package BlueDogSimulationVerification {
     verification def SceneAndPlantVerification {
         metadata plannedTest : VerificationCases::VerificationMethod { kind = VerificationCases::VerificationMethodKind::test; }
         metadata plannedAnalyze : VerificationCases::VerificationMethod { kind = VerificationCases::VerificationMethodKind::analyze; }
-        subject simulator : BlueDogSimulationArchitecture::Simulator;
+        subject simulator = BlueDogSimulationArchitecture::simulator;
         doc /* Benchmark achieved motion, resource integration and swept contact;
          * compare synchronized rendered/emulated observations with independent
          * measurements under declared fidelity tolerances. Exercise target classes,
@@ -58,7 +58,7 @@ package BlueDogSimulationVerification {
     }
     verification def MissionAndRecoveryVerification {
         metadata plannedTest : VerificationCases::VerificationMethod { kind = VerificationCases::VerificationMethodKind::test; }
-        subject simulator : BlueDogSimulationArchitecture::Simulator;
+        subject simulator = BlueDogSimulationArchitecture::simulator;
         doc /* Run complete IC and NR histories with waits, encounter sequences,
          * deterioration, shared faults and restored inputs. Observe persistent
          * abort, qualification and achieved response through retrieval/censoring.
@@ -81,7 +81,7 @@ package BlueDogSimulationVerification {
     verification def CampaignEvidenceVerification {
         metadata plannedTest : VerificationCases::VerificationMethod { kind = VerificationCases::VerificationMethodKind::test; }
         metadata plannedAnalyze : VerificationCases::VerificationMethod { kind = VerificationCases::VerificationMethodKind::analyze; }
-        subject simulator : BlueDogSimulationArchitecture::Simulator;
+        subject simulator = BlueDogSimulationArchitecture::simulator;
         doc /* Exercise the React/Rust operator API for rejected unauthorized or
          * malformed requests, repeated request IDs, reconnect, explicit cancellation
          * and artifact access. Browser disconnect must not terminate unattended
@@ -103,7 +103,7 @@ package BlueDogSimulationVerification {
     verification def AssessmentCredibilityVerification {
         metadata plannedInspect : VerificationCases::VerificationMethod { kind = VerificationCases::VerificationMethodKind::inspect; }
         metadata plannedAnalyze : VerificationCases::VerificationMethod { kind = VerificationCases::VerificationMethodKind::analyze; }
-        subject simulator : BlueDogSimulationArchitecture::Simulator;
+        subject simulator = BlueDogSimulationArchitecture::simulator;
         doc /* Trace recorded outputs to pinned native criteria and inspect the
          * independent oracle boundary. Review numerical benchmarks, convergence,
          * calibration/held-out validation, uncertainty and transfer evidence for

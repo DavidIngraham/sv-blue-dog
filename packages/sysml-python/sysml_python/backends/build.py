@@ -99,9 +99,14 @@ def build_libraries(sources, *, dependencies=()):
               "cc = meson.get_compiler('c')", "math = cc.find_library('m', required: false)"]
     if os.name == "nt":
         contents["sysml_python_windows.h"] = WINDOWS_COMPAT
-        recipe.append(
-            "add_project_arguments('-include', meson.current_source_dir() / 'sysml_python_windows.h', language: 'c')"
-        )
+        recipe.extend([
+            "compat = meson.current_source_dir() / 'sysml_python_windows.h'",
+            "if cc.get_argument_syntax() == 'msvc'",
+            "  add_project_arguments('/FI' + compat, language: 'c')",
+            "else",
+            "  add_project_arguments('-include', compat, language: 'c')",
+            "endif",
+        ])
     for i, source in enumerate(sources):
         if "'" in source.name or '\n' in source.name:
             raise ValueError('Unsupported native source filename')

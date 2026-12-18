@@ -78,6 +78,7 @@ package BlueDogWaterSpeedTrade {
          * flow correction. Trips can combine maintenance and manual charging. */
     }
     verification def WaterSpeedCheck {
+        metadata plannedTest : VerificationCases::VerificationMethod { kind = VerificationCases::VerificationMethodKind::test; }
         subject simulator : BlueDogSimulationArchitecture::Simulator;
         doc /* Check missing and stale observations, low-speed limits, offset,
          * calibration and fouling. Compare current error, valid time, energy

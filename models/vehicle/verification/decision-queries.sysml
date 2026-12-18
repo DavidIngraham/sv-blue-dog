@@ -7,7 +7,7 @@ package BlueDogDecisionQueries {
     }
     calc def OpenRecords :> Query {
 
-        Project(source = WhereType(source = WhereType(source = Descendants(source = Named(qualifiedName = ("BlueDogDecisions::OpenQuestions"))), type = "ItemUsage"), type = "EngineeringDecisions::DecisionRecord"), columns = (Column(name = "Record", path = "qualifiedName"), Column(name = "Kind", path = "BlueDogDecisions::Context::Context::kind"), Column(name = "Question", path = "question"), Column(name = "Scope", path = "BlueDogDecisions::Context::Context::scope"), Column(name = "Responsible role", path = "owner"), Column(name = "Mandatory basis", path = "BlueDogDecisions::Context::Context::criteriaBasis"), Column(name = "Comparison basis", path = "BlueDogDecisions::Context::Context::comparisonBasis"), Column(name = "Reopening trigger", path = "BlueDogDecisions::Context::Context::reopenTrigger"), Column(name = "Needed evidence", path = "evidenceNeeded"), Column(name = "Actual disposition record", path = "BlueDogDecisions::Context::Context::dispositionRecord"), Column(name = "Actual authority", path = "BlueDogDecisions::Context::Context::authorityIdentity"), Column(name = "Actual decision date", path = "BlueDogDecisions::Context::Context::decisionDate"), Column(name = "Implementation evidence", path = "BlueDogDecisions::Context::Context::implementationEvidence"), Column(name = "Open-question acceptance", path = "accepted")))
+        Project(source = WhereType(source = WhereType(source = Descendants(source = Named(qualifiedName = ("BlueDogDecisions::OpenQuestions", "BlueDogAnalysisSimulatorTrade"))), type = "ItemUsage"), type = "EngineeringDecisions::DecisionRecord"), columns = (Column(name = "Record", path = "qualifiedName"), Column(name = "Kind", path = "BlueDogDecisions::Context::Context::kind"), Column(name = "Question", path = "question"), Column(name = "Scope", path = "BlueDogDecisions::Context::Context::scope"), Column(name = "Responsible role", path = "owner"), Column(name = "Mandatory basis", path = "BlueDogDecisions::Context::Context::criteriaBasis"), Column(name = "Comparison basis", path = "BlueDogDecisions::Context::Context::comparisonBasis"), Column(name = "Reopening trigger", path = "BlueDogDecisions::Context::Context::reopenTrigger"), Column(name = "Needed evidence", path = "evidenceNeeded"), Column(name = "Actual disposition record", path = "BlueDogDecisions::Context::Context::dispositionRecord"), Column(name = "Actual authority", path = "BlueDogDecisions::Context::Context::authorityIdentity"), Column(name = "Actual decision date", path = "BlueDogDecisions::Context::Context::decisionDate"), Column(name = "Implementation evidence", path = "BlueDogDecisions::Context::Context::implementationEvidence"), Column(name = "Open-question acceptance", path = "accepted")))
     }
     calc def BasisRecords :> Query {
 
@@ -15,7 +15,7 @@ package BlueDogDecisionQueries {
     }
     calc def RecordStates :> Query {
 
-        Project(source = WhereType(source = Descendants(source = Named(qualifiedName = ("BlueDogDecisions::Design", "BlueDogDecisions::OpenQuestions", "BlueDogRequirementsBasis", "BlueDogOperationalAllocations", "BlueDogEnvironmentalAllocations"))), type = "EngineeringDecisions::DecisionRecord"), columns = (Column(name = "Record", path = "qualifiedName"), Column(name = "Record state", path = "recordState"), Column(name = "Recorded disposition", path = "disposition"), Column(name = "Question", path = "question"), Column(name = "Needed evidence", path = "evidenceNeeded")))
+        Project(source = WhereType(source = Descendants(source = Named(qualifiedName = ("BlueDogDecisions::Design", "BlueDogDecisions::OpenQuestions", "BlueDogAnalysisSimulatorTrade", "BlueDogRequirementsBasis", "BlueDogOperationalAllocations", "BlueDogEnvironmentalAllocations"))), type = "EngineeringDecisions::DecisionRecord"), columns = (Column(name = "Record", path = "qualifiedName"), Column(name = "Record state", path = "recordState"), Column(name = "Recorded disposition", path = "disposition"), Column(name = "Question", path = "question"), Column(name = "Needed evidence", path = "evidenceNeeded")))
     }
     calc def Criteria :> Query {
 
@@ -39,11 +39,11 @@ package BlueDogDecisionQueries {
     }
     calc def Registered :> Query {
 
-        WhereType(source = WhereType(source = Descendants(source = Named(qualifiedName = ("BlueDogDecisions::Design", "BlueDogDecisions::OpenQuestions", "BlueDogRequirementsBasis", "BlueDogOperationalAllocations", "BlueDogEnvironmentalAllocations"))), type = "ItemUsage"), type = "EngineeringDecisions::DecisionRecord")
+        WhereType(source = WhereType(source = Descendants(source = Named(qualifiedName = ("BlueDogDecisions::Design", "BlueDogDecisions::OpenQuestions", "BlueDogAnalysisSimulatorTrade", "BlueDogRequirementsBasis", "BlueDogOperationalAllocations", "BlueDogEnvironmentalAllocations"))), type = "ItemUsage"), type = "EngineeringDecisions::DecisionRecord")
     }
     calc def ActiveRecords :> Query {
 
-        WhereType(source = WhereType(source = Descendants(source = Named(qualifiedName = ("BlueDogDecisions::Design", "BlueDogDecisions::OpenQuestions"))), type = "ItemUsage"), type = "EngineeringDecisions::DecisionRecord")
+        WhereType(source = WhereType(source = Descendants(source = Named(qualifiedName = ("BlueDogDecisions::Design", "BlueDogDecisions::OpenQuestions", "BlueDogAnalysisSimulatorTrade"))), type = "ItemUsage"), type = "EngineeringDecisions::DecisionRecord")
     }
     calc def Assessments :> Query {
 

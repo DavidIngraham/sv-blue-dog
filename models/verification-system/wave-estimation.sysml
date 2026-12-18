@@ -56,6 +56,7 @@ package BlueDogWaveEstimation {
          * unavailable forecast as calm water. */
     }
     verification def ResponseCheck {
+        metadata plannedTest : VerificationCases::VerificationMethod { kind = VerificationCases::VerificationMethodKind::test; }
         subject simulator : BlueDogSimulationArchitecture::Simulator;
         doc /* Compare the compiled assumptions to Inputs. With identical
          * timestamped acceleration and velocity observations compare the

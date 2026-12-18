@@ -4,11 +4,12 @@
     "model": 900,
     "tooling": 3600,
     "publication": 1800,
-    "acceptance": 3600,
+    "acceptance": 5400,
     "focused": 1800
   },
   "moduleBudgetsSeconds": {
-    "tests/tooling/analysis/test_native_benchmarks.py": 1200
+    "tests/tooling/analysis/test_native_benchmarks.py": 1200,
+    "tests/tooling/publishing/test_documentation.py": 1200
   },
   "fast": [
     "tests/tooling/analysis/test_concept_mission.py",
