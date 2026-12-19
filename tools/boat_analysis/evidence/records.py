@@ -150,7 +150,7 @@ def source_hashes(sources):
 
     paths = [
         *source_files(),
-        *(ROOT / "packages/sysml-python/sysml_python").rglob("*.py"),
+        *(ROOT / "libraries/sysml-python/sysml_python").rglob("*.py"),
         ROOT / "pyproject.toml",
         ROOT / "uv.lock",
         ROOT / "tools/boat_analysis/evidence/records.py",

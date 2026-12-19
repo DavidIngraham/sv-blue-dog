@@ -34,8 +34,8 @@ package BlueDogLowPowerControl {
         ref part installation = BlueDogWingFeedback::trial105;
         ref part controller : BlueDogFirmwareArchitecture::VesselControlRust;
         attribute selector : String = "low_power_control";
-        attribute implementation : String = "packages/sailing/src/energy.rs";
-        attribute interpretation : String = "reviews/sailing_loop/low_power_control.md";
+        attribute implementation : String = "projects/sailing/src/energy.rs";
+        attribute interpretation : String = "projects/sailing/analysis/low_power_control.md";
         doc /* Damped filters bounded wave-excited demands on stable legs.
          * Adaptive also changes settling and hold bands during steady
          * reaches and runs and permits brief reuse of a course away from

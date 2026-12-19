@@ -97,7 +97,7 @@ def outer_profile(section, count=161):
 
 
 if __name__ == "__main__":
-    source = ROOT / "cad/SweptCrescentWing.STEP"
+    source = ROOT / "projects/boat_assembly/cad/SweptCrescentWing.STEP"
     shape = load_shape(source)
     profiles = [outer_profile(s) for s in sections(shape, [1, 50, 150, 250, 299])]
     result = {

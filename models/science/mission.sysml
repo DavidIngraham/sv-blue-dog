@@ -75,8 +75,62 @@ package BlueDogScience {
          * Preserve original timestamps, provenance and raw data. */
     }
     port def Recorder { in item record : WindowRecord; }
+    port def Rail {
+        doc /* A supply and its return. Connections describe conductors,
+         * not proof of current capability or one-way energy transfer. */
+    }
+    port def Protected4S :> Rail;
+    port def SwitchedVM :> Rail;
+    port def Service5V :> Rail;
+    port def Navigation3V3 :> Rail;
+    port def AlwaysOn3V3 :> Rail;
+    port def Permit;
+    part def ServoInput {
+        attribute motor : String = BlueDogScienceBudget::servoHardware.motorSku;
+        attribute pwmFrequencyHz : Real = BlueDogScienceBudget::servoHardware.pwmHz;
+        attribute vectorLimitV : Real = BlueDogScienceBudget::servoHardware.voltageLimitV;
+        attribute commandLimitA : Real = BlueDogScienceBudget::servoHardware.commandA;
+        attribute peakLimitA : Real = BlueDogScienceBudget::servoHardware.phaseLimitA;
+        attribute positiveTripA : Real = BlueDogScienceBudget::servoHardware.tripA;
+        attribute reduction : Real;
+        doc /* J2 TX to host RX, RX from host TX, active-high PERMIT and
+         * common return. No UART or PERMIT drive while VIN is absent.
+         * Both J1 feeds are shared. Never infer stop closure from VM. */
+        port logic4S : ~Protected4S;
+        port motorVM : ~SwitchedVM;
+        part localBuck {
+            port vin : ~Protected4S;
+            port logic : AlwaysOn3V3;
+        }
+        part localLatch {
+            port vdd : ~AlwaysOn3V3;
+            port enable : Permit;
+        }
+        part bridge {
+            port vm : ~SwitchedVM;
+            port inhibitChain : ~Permit;
+        }
+        connect logic4S to localBuck.vin;
+        connect localBuck.logic to localLatch.vdd;
+        part localBrake {
+            doc /* S1 D.3 U9 senses the interrupted rail independently of
+             * logic power. Q1 connects R38 through R41 to the common return.
+             * This branch dissipates returned energy even with J50 open.
+             * No qualified thermal capacity or charger function. */
+            port vm : ~SwitchedVM;
+            attribute thresholdV : Real = BlueDogScienceBudget::servoHardware.riseV;
+            attribute loadOhm : Real = BlueDogScienceBudget::servoHardware.bankOhm;
+        }
+        connect motorVM to localBrake.vm;
+        connect motorVM to bridge.vm;
+        connect localLatch.enable to bridge.inhibitChain;
+        doc /* S1 direct 4S candidate. J1.1 feeds TPS560430X and J1.3
+         * feeds DRV8313. Common return. VM may rise on backdrive. Require
+         * local PERMIT, WAKE and fresh ARM. No V2 motor qualification. */
+    }
     part def Core :> BlueDogChassis::DryPod {
         part vc1 {
+            port host5V : ~Service5V;
             metadata twin : SimulationBinding {
                 key = "controller";
                 signals = "command.mode command.fault supervisor.enabled";
@@ -88,18 +142,113 @@ package BlueDogScience {
             attribute processor : String = "STM32U575 candidate. Local journal and industrial removable storage.";
         }
         part pd1 {
+            port portJ10 : ~BlueDogScienceSolar::Lane;
+            port starboardJ11 : ~BlueDogScienceSolar::Lane;
+            port packJ1 : ~Protected4S;
+            port hostJ42 : Service5V;
+            port navJ43 : Navigation3V3;
+            port mastJ44 : Service5V;
+            port escJ41 : Protected4S;
+            port wingLogic : Protected4S;
+            port helmLogic : Protected4S;
+            port wingVM : SwitchedVM;
+            port helmVM : SwitchedVM;
+            part solarCharger : BlueDogScienceSolar::DeckCharger;
+            part bank {
+                port battery : ~Protected4S;
+                port solar : ~Protected4S;
+                port bus4S : Protected4S;
+                attribute lowV : Real = trialPack.lowVoltage;
+                attribute highV : Real = trialPack.highVoltage;
+                doc /* BANK may be live from F20 after J1 opens. Isolate both
+                 * sources for service. BQ76922 pack protection stays external. */
+            }
+            part alwaysOnU1 {
+                port vin : ~Protected4S;
+                port aon : AlwaysOn3V3;
+            }
+            part buck5V {
+                port vin : ~Protected4S;
+                port shared5V : Service5V;
+                doc /* TPS62932 U40. HOST_EN or RADIO_EN. 2 A combined. */
+            }
+            part hostGate { port vin : ~Service5V; port host : Service5V; }
+            part mastGate { port vin : ~Service5V; port rotary : Service5V; }
+            part navBuckAndGate {
+                port vin : ~Protected4S;
+                port nav : Navigation3V3;
+                doc /* U41 and Q43 follow NAV_EN. */
+            }
+            part axisFeed {
+                port vin : ~Protected4S;
+                port logic4S : Protected4S;
+                doc /* F50 and Q50 supply AXIS_4S when LOGIC_EN is asserted. */
+            }
+            part driveLatch {
+                port vin : ~Protected4S;
+                port permit : ~Permit;
+                port switched : SwitchedVM;
+                doc /* PS1 U6, F52 and Q52. Reset dominant, fresh ARM required. */
+            }
+            part stopJ50 {
+                port loopOut : ~SwitchedVM;
+                port vm : SwitchedVM;
+                doc /* External physical interruption. Releasing the stop does
+                 * not grant authority. Check regenerative voltage at both S1s. */
+            }
+            part escGateAndStop {
+                port vin : ~Protected4S;
+                port interrupted : Protected4S;
+                doc /* F41, Q41 and independent J40 external interruption.
+                 * ESC_EN is separate from DRIVE_EN. */
+            }
+            part isolatedLab {
+                port vin : ~Protected4S;
+                port floating12V : BlueDogWetLabs::Feed;
+                doc /* F51, Q51, REC15E-2412SZ U51 and F53. LAB_EN gates
+                 * the primary. Keep LAB_RTN isolated through telemetry. */
+            }
+            connect portJ10 to solarCharger.portInput;
+            connect starboardJ11 to solarCharger.starboardInput;
+            connect packJ1 to bank.battery;
+            connect solarCharger.chargeF20 to bank.solar;
+            connect bank.bus4S to alwaysOnU1.vin;
+            connect alwaysOnU1.aon to ps1.supply3V3;
+            connect bank.bus4S to buck5V.vin;
+            connect buck5V.shared5V to hostGate.vin;
+            connect buck5V.shared5V to mastGate.vin;
+            connect hostGate.host to hostJ42;
+            connect mastGate.rotary to mastJ44;
+            connect bank.bus4S to navBuckAndGate.vin;
+            connect navBuckAndGate.nav to navJ43;
+            connect bank.bus4S to axisFeed.vin;
+            connect axisFeed.logic4S to wingLogic;
+            connect axisFeed.logic4S to helmLogic;
+            connect axisFeed.logic4S to driveLatch.vin;
+            connect ps1.drivePermission to driveLatch.permit;
+            connect driveLatch.switched to stopJ50.loopOut;
+            connect stopJ50.vm to wingVM;
+            connect stopJ50.vm to helmVM;
+            connect bank.bus4S to escGateAndStop.vin;
+            connect escGateAndStop.interrupted to escJ41;
+            connect bank.bus4S to isolatedLab.vin;
+            connect isolatedLab.floating12V to labSupply;
             port labSupply : BlueDogWetLabs::Feed;
             part ps1 : BlueDogPowerSupervisor::BankSupervisor {
+                port supply3V3 : ~AlwaysOn3V3;
+                port drivePermission : Permit;
                 ref part :>> source = BlueDogScience::trialPack;
             }
             attribute interfaces : String = "Isolated switched payload supply, monitored drive branch and rotary coupler. Direct local power inhibit independent of command wiring.";
         }
+        connect pd1.hostJ42 to vc1.host5V;
         interface supervisor : BlueDogPowerSupervisor::PowerLink connect vc1.supply to pd1.ps1.localHost;
         doc /* One sealed serviceable core. Keep magnetic sensing away from
          * motor currents. Compare CAN with differential serial at equal load
          * before fixing connectors. No installed communication savings. */
     }
     part trialPack : Pack {
+        port protectedBus : Protected4S;
         attribute :>> parallelCount = 8;
         attribute :>> supportKg = 0.60;
         attribute :>> currentLimitA = 10;
@@ -118,6 +267,9 @@ package BlueDogScience {
     }
     part vessel {
         part core : Core;
+        part deckSolar : BlueDogScienceSolar::DeckArray;
+        connect deckSolar.portLane to core.pd1.portJ10;
+        connect deckSolar.starboardLane to core.pd1.starboardJ11;
         ref part battery = trialPack {
             metadata twin : SimulationBinding {
                 key = "battery";
@@ -148,6 +300,7 @@ package BlueDogScience {
             }
         }
         part wingDrive : BlueDogChassis::DryPod {
+            part s1 : ServoInput { attribute :>> reduction = BlueDogScienceBudget::servoHardware.wingRatio; }
             metadata twin : SimulationBinding {
                 key = "wing";
                 signals = "worm.busW encoder";
@@ -155,6 +308,7 @@ package BlueDogScience {
             }
         }
         part rudderDrive : BlueDogChassis::DryPod {
+            part s1 : ServoInput { attribute :>> reduction = BlueDogScienceBudget::servoHardware.helmRatio; }
             metadata twin : SimulationBinding {
                 key = "helm";
                 signals = "helm_drive.busW rudder";
@@ -162,6 +316,7 @@ package BlueDogScience {
             }
         }
         part navigation : BlueDogChassis::DryPod {
+            port nav3V3 : ~Navigation3V3;
             metadata twin : SimulationBinding {
                 key = "navigation";
                 signals = "estimate.yaw estimate.nav_valid";
@@ -170,6 +325,7 @@ package BlueDogScience {
             attribute selection : String = "MAX-M10S GNSS and attitude sensing. Verify compass placement away from drive currents.";
         }
         part rotatingMast {
+            port rotary5V : ~Service5V;
             ref part ais = BlueDogAisConfiguration::n1;
             part wind {
                 metadata twin : SimulationBinding {
@@ -187,7 +343,15 @@ package BlueDogScience {
         connect core.pd1.labSupply to instrument.supply;
         interface service : BlueDogWetLabs::LabService connect core.vc1.labService to instrument.service;
         flow observation from instrument.data.record to core.vc1.payload.record;
-        part propulsionInterface;
+        part propulsionInterface { port escSupply : ~Protected4S; }
+        connect battery.protectedBus to core.pd1.packJ1;
+        connect core.pd1.wingLogic to wingDrive.s1.logic4S;
+        connect core.pd1.wingVM to wingDrive.s1.motorVM;
+        connect core.pd1.helmLogic to rudderDrive.s1.logic4S;
+        connect core.pd1.helmVM to rudderDrive.s1.motorVM;
+        connect core.pd1.navJ43 to navigation.nav3V3;
+        connect core.pd1.mastJ44 to rotatingMast.rotary5V;
+        connect core.pd1.escJ41 to propulsionInterface.escSupply;
         attribute onboardTrafficSource : String = "AIS only. No cameras, inference computer or independent recovery stack.";
         attribute mode : String = "Sail by default. Optional ESC for permitted hybrid or recovery use. No propulsion credit until installed and tested.";
     }
@@ -195,7 +359,6 @@ package BlueDogScience {
         part modularKeel : BlueDogKeels::Modular;
         ref part integralTail = BlueDogKeels::integral;
         part motorAndESC : BlueDogChassis::DryPod;
-        part solar;
         part dock;
         doc /* Alternatives. Dock capture, shore supply and harvested energy
          * require separate installed evidence. No default generation credit. */
@@ -325,5 +488,12 @@ package BlueDogScience {
             packAllowsCharge and dry and motionIsolated;
         doc /* Dock mode only. Record delivered energy independently. A
          * connection or power restoration cannot reset stored energy. */
+    }
+    view PowerDistribution : StandardViewDefinitions::InterconnectionView {
+        expose Core::pd1;
+        filter @SysML::PartUsage or @SysML::PortUsage or @SysML::ConnectionUsage;
+    }
+    view ServoPower : StandardViewDefinitions::InterconnectionView {
+        expose ServoInput;
     }
 }

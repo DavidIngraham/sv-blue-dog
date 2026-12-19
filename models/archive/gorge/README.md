@@ -84,14 +84,14 @@ The [W1 Rev B configuration](../../configurations/ultrasonic-wind-w1b.sysml) own
 adjacent-path schedule, shared transmit selector and dual acquisition assumptions.
 Its [analysis](../../analyses/ultrasonic-wind-w1b.sysml) reuses the reflected-path
 calculations and compares four concurrent shots with eight sequential shots.
-The [Rev B fixture](../../../cad/wind/W1B/README.md) remains experimental.
+The [Rev B fixture](../../../projects/wind/cad/W1B/README.md) remains experimental.
 
-The [Rev C configuration](../../configurations/ultrasonic-wind-w1c.sysml) keeps the adjacent paths and specifies the hybrid receiver and 470 Ω drive arms. Its [analysis](../../analyses/ultrasonic-wind-w1c.sysml) supplies timing, cost and power estimates for the [bench board](../../../cad/wind/W1C/README.md).
+The [Rev C configuration](../../configurations/ultrasonic-wind-w1c.sysml) keeps the adjacent paths and specifies the hybrid receiver and 470 Ω drive arms. Its [analysis](../../analyses/ultrasonic-wind-w1c.sysml) supplies timing, cost and power estimates for the [bench board](../../../projects/wind/cad/W1C/README.md).
 
 The [Rev A W1 masthead prototype configuration](../../configurations/ultrasonic-wind-w1.sysml)
 owns the reflected geometry, electronics, procurement allowances and power inputs.
 Its [native study](../../analyses/ultrasonic-wind-w1.sysml) checks conditional timing,
-cost and energy arithmetic. The [bench plan](../../../reviews/ultrasonic_wind/README.md)
+cost and energy arithmetic. The [bench plan](../../../projects/wind/analysis/README.md)
 separates those calculations from unexecuted acoustic and installed qualification.
 
 Keep source files below 1,000 lines, usually below 500. Split a growing package

@@ -556,7 +556,7 @@ provides-extras = ["fmi", "dev"]
 [[package]]
 name = "opensysml-python-extensions"
 version = "0.1.0"
-source = { editable = "packages/opensysml-python-extensions" }
+source = { editable = "libraries/opensysml-python-extensions" }
 dependencies = [
     { name = "opensysml" },
 ]
@@ -1071,10 +1071,10 @@ dev = [
 [package.metadata]
 requires-dist = [
     { name = "opensysml", directory = ".tools/stock-v0.13.0-df402e904/source/client/python" },
-    { name = "opensysml-python-extensions", editable = "packages/opensysml-python-extensions" },
+    { name = "opensysml-python-extensions", editable = "libraries/opensysml-python-extensions" },
     { name = "pydantic", specifier = ">=2.14,<3" },
     { name = "pyyaml", specifier = ">=6.0.2,<7" },
-    { name = "sysml-python-runtime", extras = ["opensysml"], editable = "packages/sysml-python" },
+    { name = "sysml-python-runtime", extras = ["opensysml"], editable = "libraries/sysml-python" },
 ]
 
 [package.metadata.requires-dev]
@@ -1091,7 +1091,7 @@ dev = [
 [[package]]
 name = "sysml-python-runtime"
 version = "0.1.0"
-source = { editable = "packages/sysml-python" }
+source = { editable = "libraries/sysml-python" }
 dependencies = [
     { name = "filelock" },
     { name = "meson" },

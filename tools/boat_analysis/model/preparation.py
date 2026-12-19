@@ -38,7 +38,7 @@ def prepare_mass():
     sources = [
         "models/analyses/sizing.sysml",
         "tools/boat_analysis/geometry/vessel.py",
-        "packages/sysml-python/sysml_python/execution.py",
+        "libraries/sysml-python/sysml_python/execution.py",
         "build/analysis/wing-geometry.json",
     ]
     saved = {

@@ -8,7 +8,7 @@ package BlueDogWormDrive {
      * data and common Inputs for the Rust simulator. The comparison holds
      * rig mass, CG and rudder fixed. Separate limits, equations, catalogue
      * conventions, test fixtures and unresolved fit/thermal issues in
-     * reviews/sailing_loop/worm_design.md. No installation or policy change. */
+     * projects/sailing/analysis/worm_design.md. No installation or policy change. */
 
     part experiment {
         ref part rig = BlueDogWingFeedback::trial105;

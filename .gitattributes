@@ -21,7 +21,12 @@ evidence/vsp-geometry/*.vsp3 -text
 # Versioned library checksums cover exact bytes, including the license.
 /libraries/failure-analysis/** -text
 
+# These two released layouts have JLC-layout.json hashes over CRLF bytes.
+/projects/ais/cad/node/Node_AIS.kicad_pcb text eol=crlf
+/projects/wind/cad/W1F/W1F_Wind.kicad_pcb text eol=crlf
+
 # Run the firmware cross-builds under Linux from this checkout.
-/packages/boot/*.sh text eol=lf
-/packages/w1f/arm.sh text eol=lf
-/reviews/ais_rf/arm.sh text eol=lf
+/libraries/boot/*.sh text eol=lf
+/projects/wind/firmware/arm.sh text eol=lf
+/projects/ais/analysis/arm.sh text eol=lf
+/projects/servo/firmware/arm.sh text eol=lf

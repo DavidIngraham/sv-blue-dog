@@ -1,7 +1,7 @@
 # OpenSysML v0.13.0 compatibility review
 
 This is the historical 12863d72 compatibility baseline, before domain extraction.
-The [completed portable migration](../../docs/failure-analysis-migration.md)
+The [completed portable migration](../../docs/archive/failure-analysis-migration.md)
 supersedes its active pin, library boundary and bootstrap instructions. Its
 measurements below retain their original runtime identity.
 
@@ -13,8 +13,8 @@ remains `38097bbc0198767590c58f89796a436678319924`.
 
 The eight authoritative model files, study equations and SciPy/SLSQP optimizer
 are unchanged. The previous tested compiler `5578dbc8b56b4f892d9cbf3fd137a1a0cb52cf9c`
-and its [acceptance receipt](../opensysml-upgrade/validation-summary.json) remain
-available for rollback. The original validation [A/B harness](../opensysml-ab/README.md)
+and its [acceptance receipt](../archive/opensysml-upgrade/validation-summary.json) remain
+available for rollback. The original validation [A/B harness](../archive/opensysml-ab/README.md)
 remains unchanged.
 
 From a clean checkout, install the pinned compiler before resolving its Python
@@ -26,7 +26,7 @@ uv sync --locked
 uv run python -m tools.boat_analysis.cli prepare
 uv run python -m tools.testing
 export OPENSYSML_BINARY="$PWD/.tools/develop-12863d72c/sysml"
-uv run pytest packages/sysml-python/tests
+uv run pytest libraries/sysml-python/tests
 (cd examples/thermal && uv run --project ../.. pytest)
 PYTHONPATH=. uv run python reviews/standalone-gorge-challenge/validate_numerics.py
 uv run python -m tools.publishing.build

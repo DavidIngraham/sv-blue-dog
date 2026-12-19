@@ -36,10 +36,10 @@ package BlueDogTrackingConfidence {
         ref part controller : BlueDogFirmwareArchitecture::VesselControlRust;
         item scan : BlueDogContactEstimation::ContactReport;
         item estimate : SupportedContact [0..4];
-        attribute implementation : String = "packages/sailing/src/tracker.rs";
-        attribute guidance : String = "packages/sailing/src/predictive.rs";
-        attribute procedure : String = "reviews/sailing_loop/tracking_confidence.py";
-        attribute interpretation : String = "reviews/sailing_loop/tracking_confidence.md";
+        attribute implementation : String = "projects/sailing/src/tracker.rs";
+        attribute guidance : String = "projects/sailing/src/predictive.rs";
+        attribute procedure : String = "projects/sailing/analysis/tracking_confidence.py";
+        attribute interpretation : String = "projects/sailing/analysis/tracking_confidence.md";
         doc /* Update once per new, usable scan with own motion at capture.
          * A missing, unaligned or invalid scan cannot lower the odds.
          * Keep the raw threat check even without a track. Preserve the
@@ -56,7 +56,7 @@ package BlueDogTrackingConfidence {
          * detected loss and blind controls. Inspect clearance through
          * return, time diverted, finishes, sample loss, actuator energy,
          * false track persistence and missed hazards independently.
-         * Repeat tests/tooling/runtime/test_tracking_confidence.py.
+         * Repeat projects/sailing/tests/test_tracking_confidence.py.
          * Existing predictionScreen targets still apply. */
         objective acceptance {
             verify BlueDogPredictivePassing::predictionScreen;

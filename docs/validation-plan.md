@@ -6,7 +6,7 @@
 
 Replay the [H1 courses](simulation-studies.md#when-does-steering-save-energy) with the same loads on both axes. Synchronize battery current and voltage with commanded and measured angles. Separate disabled, holding, moving and stalled intervals. Check simultaneous peaks, motion after power removal and the delay between a jam and isolation. Repeat on new load histories after fitting the motor constants.
 
-The [leg-release checks](../tests/tooling/runtime/test_h1_steering.py) challenge missing, expired and increased return estimates and a battery exactly at the sum of leg, return and reserve demand. Repeat them on the installed controller. Withdraw a valid estimate during a pass and verify the local contingency. Carry the measured battery state through the turnaround, including a delay and a restart. Increase the adverse current until the boat loses headway and check when the operator requests retrieval.
+The [leg-release checks](../projects/hull/tests/test_h1_steering.py) challenge missing, expired and increased return estimates and a battery exactly at the sum of leg, return and reserve demand. Repeat them on the installed controller. Withdraw a valid estimate during a pass and verify the local contingency. Carry the measured battery state through the turnaround, including a delay and a restart. Increase the adverse current until the boat loses headway and check when the operator requests retrieval.
 
 For upwind sampling, compare the estimated speed along the bow with speed through water. Measure how much speed the boat loses during each unloading interval and how reliably it completes the next tack. Check both line ends independently. Record bow angle, yaw rate and shaft position when the wing moves to neutral during a stalled turn. Inject a contact and stale motion data during recovery and confirm the turn deadline still applies. Compare actual instrument quality with tilt, acceleration and immersion before using any simulated opportunity as a planning target.
 
@@ -16,7 +16,7 @@ For the [heel-control comparison](simulation-studies.md#can-heel-control-improve
 
 ### Which wing measurements come first?
 
-The [prebuild checks](simulation-studies.md#which-assumptions-matter-most-before-building-h1) put the highest priority on wing force and shaft moment. I would start with both signs of load on each incoming edge and compare the results with the [simulated load cases](../reviews/science_hull/README.md#repeat-the-prebuild-checks). The largest sampled nominal force was 9.22 N and the largest absolute shaft moment was 0.92 N·m. They occurred at different instants outside the nominal aerodynamic range. Neither value establishes a fixture rating or a design limit.
+The [prebuild checks](simulation-studies.md#which-assumptions-matter-most-before-building-h1) put the highest priority on wing force and shaft moment. I would start with both signs of load on each incoming edge and compare the results with the [simulated load cases](../projects/hull/analysis/README.md#repeat-the-prebuild-checks). The largest sampled nominal force was 9.22 N and the largest absolute shaft moment was 0.92 N·m. They occurred at different instants outside the nominal aerodynamic range. Neither value establishes a fixture rating or a design limit.
 
 Record the unloaded zero, mounting geometry, calibration, clock offsets and uncertainty. Measure force along the bow and to port, torque about the vertical shaft, air velocity, heel and encoder angle on one clock. Repeat the same conditions from opposite directions to check hysteresis. Keep one set of runs separate from any parameter fitting.
 
@@ -51,7 +51,7 @@ Measure the volume that remains sealed after loss of the main bay. Then use a su
 
 ## Can I transfer the ballast?
 
-On a supported fixture I would move the **same serialised shoe** between the [K1 and K2 blades](../cad/hull/K1/README.md). First check each closed volume with the parts separated and wet the empty sockets. Record the mass, centre, key clearance and alignment. Apply combined bending, shear and torsion to the supported joint after agreeing the load cases. Measure slip, bearing damage, pin loads and leakage before and after repeated assembly, grit, grounding loads and fatigue cycling.
+On a supported fixture I would move the **same serialised shoe** between the [K1 and K2 blades](../projects/hull/cad/K1/README.md). First check each closed volume with the parts separated and wet the empty sockets. Record the mass, centre, key clearance and alignment. Apply combined bending, shear and torsion to the supported joint after agreeing the load cases. Measure slip, bearing damage, pin loads and leakage before and after repeated assembly, grit, grounding loads and fatigue cycling.
 
 Try a wrong shoe, one partially inserted pin, an unsecured lock and a power interruption partway through service. Require independent support and a fresh inspection before releasing the fixture. Recover the original laboratory records, repeat commissioning and verify that a blank inhibits acquisition. Then repeat the supported flood and inversion checks with the sockets wet. Simulate blade and shoe leakage separately with the main bay flooded. Test the restored profile across both seams and the lab tail.
 
@@ -61,7 +61,7 @@ For SC-017 I would start by dragging a soft line along the finished bow, keel ro
 
 ## Can two labs share the same boat?
 
-I’d first build a glassed section spanning the two floors around [F1](../cad/hull/F1/README.md). Load it without a face installed. Measure strain around the aperture, displacement at the floors and any permanent set. Inspect the inner glass and check for leakage at the cup, header and keel lid separately before and after cycling. Establish proof loads, fatigue exposure and acceptance criteria from the actual installation before the test.
+I’d first build a glassed section spanning the two floors around [F1](../projects/hull/cad/F1/README.md). Load it without a face installed. Measure strain around the aperture, displacement at the floors and any permanent set. Inspect the inner glass and check for leakage at the cup, header and keel lid separately before and after cycling. Establish proof loads, fatigue exposure and acceptance criteria from the actual installation before the test.
 
 Compare four and six screws on the same fixture. Measure retained clamp load after wet cycling and repeated removal. Try a missing screw, a fouled seat and a blank. Check that a lost retainer or failed seal inhibits acquisition. The [commercial probes](results.md#can-i-fit-the-bloom-sensors) need a separate trial. First agree the depth band, acceptable bias, dwell time and allowable gaps per tack. Compare the aft fixture with an independent probe clear of the wake at the same measured depth. Repeat at several depths with discrete pigment samples and a fixed reference. Check the optical field for reflections from the keel.
 

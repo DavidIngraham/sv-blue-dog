@@ -12,7 +12,7 @@ of sensor capability, or a change to IC-01's archived geometry/battery inputs.
 - [Candidate definitions](../../models/configurations/perception-architecture.sysml)
 - [Timing and motion hypotheses](../../models/configurations/perception-timing.sysml)
 - [Native analyses](../../models/analyses/perception-architecture.sysml)
-- [Engineering interpretation](../../docs/reference/sensing-configurations.md)
+- [Engineering interpretation](../../docs/archive/reference/sensing-configurations.md)
 - [Source register](../../evidence/sensing/2026-11-29-architecture/sources.json)
 
 Run `uv run python -m reviews.perception-architecture.run` from the repository

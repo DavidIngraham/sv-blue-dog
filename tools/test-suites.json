@@ -4,15 +4,19 @@
     "model": 900,
     "tooling": 3600,
     "publication": 1800,
-    "acceptance": 5400,
+    "acceptance": 6900,
+    "regression": 5100,
+    "benchmarks": 1860,
     "focused": 1800
   },
   "moduleBudgetsSeconds": {
-    "tests/tooling/analysis/test_native_benchmarks.py": 1200,
+    "tests/tooling/analysis/test_native_benchmarks.py": 1800,
     "tests/tooling/publishing/test_documentation.py": 1200,
     "tests/tooling/runtime/test_model_regression_runner.py": 1200
   },
+  "benchmarks": ["tests/tooling/analysis/test_native_benchmarks.py"],
   "fast": [
+    "tests/tooling/runtime/test_ci.py",
     "tests/tooling/analysis/test_concept_mission.py",
     "tests/tooling/analysis/test_coupled_evidence.py",
     "tests/tooling/analysis/test_design_frontier.py",

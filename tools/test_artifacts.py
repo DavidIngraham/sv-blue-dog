@@ -33,7 +33,7 @@ def source_identity(root=ROOT):
         .decode()
         .split("\0")
     )
-    prefixes = ("docs/", "models/", "libraries/", "tools/", "packages/", "evidence/")
+    prefixes = ("docs/", "models/", "libraries/", "tools/", "projects/", "evidence/")
     paths = {
         root / name
         for name in names

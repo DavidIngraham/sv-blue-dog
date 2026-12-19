@@ -26,7 +26,11 @@ dev = [
 ]
 
 [tool.pytest.ini_options]
-testpaths = ["tests/model", "tests/tooling", "experiments/inland-navigation/test_navigation.py"]
+testpaths = [
+    "tests/model", "tests/tooling",
+    "projects/hull/tests", "projects/power_supervisor/tests", "projects/servo/tests", "projects/sailing/tests",
+    "experiments/inland-navigation/test_navigation.py",
+]
 pythonpath = ["."]
 addopts = "--strict-config --strict-markers"
 
@@ -55,8 +59,8 @@ materials = "BlueDogAnalysisSizing::Inputs.materialValues"
 
 [tool.uv.sources]
 opensysml = { path = ".tools/stock-v0.13.0-df402e904/source/client/python" }
-opensysml-python-extensions = { path = "packages/opensysml-python-extensions", editable = true }
-sysml-python-runtime = { path = "packages/sysml-python", editable = true }
+opensysml-python-extensions = { path = "libraries/opensysml-python-extensions", editable = true }
+sysml-python-runtime = { path = "libraries/sysml-python", editable = true }
 
 [tool.sysml_python.exports.structure]
 definition = "MechanicsStructuresCalculations::DesignMargins"

@@ -130,9 +130,9 @@ package BlueDogStatePower {
         ref part positioning = BlueDogConfigurationSharedInstallation::navigation;
         ref part attitude = BlueDogConfigurationSharedInstallation::primary;
         ref part wind = BlueDogConfigurationWindEquipment::challenge;
-        attribute implementation : String = "reviews/sailing_loop/state_power.py";
-        attribute procedure : String = "tests/tooling/runtime/test_state_power.py";
-        attribute interpretation : String = "reviews/sailing_loop/state_power.md";
+        attribute implementation : String = "projects/sailing/analysis/state_power.py";
+        attribute procedure : String = "projects/sailing/tests/test_state_power.py";
+        attribute interpretation : String = "projects/sailing/analysis/state_power.md";
     }
 
     verification def EnergyCheck {

@@ -19,6 +19,8 @@ FILTERS = {
     "tooling": "",
     "publication": "",
     "acceptance": "",
+    "regression": "",
+    "benchmarks": "",
     "focused": "",
 }
 
@@ -33,6 +35,15 @@ def inventory(root=ROOT):
     if not modules or len(modules) != len(set(modules)):
         raise ValueError("Expected a nonempty, unique regression inventory")
     return [path.relative_to(root).as_posix() for path in modules]
+
+
+def partition(modules, benchmarks, suite):
+    """Split the full inventory without dropping new modules or hiding stale entries."""
+    if not benchmarks or not set(benchmarks) <= set(modules):
+        raise ValueError(
+            "Benchmark list must match the configured acceptance inventory"
+        )
+    return [m for m in modules if (m in benchmarks) == (suite == "benchmarks")]
 
 
 def selectors(values, root=ROOT):
@@ -137,9 +148,7 @@ def main(argv=None):
         nargs="*",
         help="Files, directories or pytest node IDs for focused checks",
     )
-    parser.add_argument(
-        "--suite", choices=("fast", "model", "tooling", "publication", "acceptance")
-    )
+    parser.add_argument("--suite", choices=tuple(k for k in FILTERS if k != "focused"))
     parser.add_argument(
         "--list",
         action="store_true",
@@ -179,13 +188,14 @@ def main(argv=None):
         selected = ["tests/model"]
     elif suite == "tooling":
         selected = [
-            "tests/tooling",
-            "packages/sysml-python/tests",
-            "packages/opensysml-python-extensions/tests",
-            "experiments/inland-navigation/test_navigation.py",
+            *(path for path in inventory() if not path.startswith("tests/model/")),
+            "libraries/sysml-python/tests",
+            "libraries/opensysml-python-extensions/tests",
         ]
     elif suite == "publication":
         selected = ["tests/tooling/publishing"]
+    elif suite in ("regression", "benchmarks"):
+        selected = partition(inventory(), policy["benchmarks"], suite)
     else:
         selected = inventory()
     selected = selectors(selected)

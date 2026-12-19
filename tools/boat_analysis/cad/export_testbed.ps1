@@ -4,7 +4,7 @@ param([string]$Output = '')
 $ErrorActionPreference = 'Stop'
 $repo = (Resolve-Path (Join-Path $PSScriptRoot '../../..')).Path
 if (!$Output) { $Output = Join-Path $repo 'docs/figures/testbed-solidworks.png' }
-$source = Join-Path $repo 'cad/SV Bluedog.SLDASM'
+$source = Join-Path $repo 'projects/boat_assembly/cad/SV Bluedog.SLDASM'
 $interop = 'C:/Program Files/Dassault Systemes/SOLIDWORKS 3DEXPERIENCE R2026x/SOLIDWORKS/api/redist/SolidWorks.Interop.sldworks.dll'
 Add-Type -Path $interop
 Add-Type -AssemblyName System.Drawing

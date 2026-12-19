@@ -8,9 +8,9 @@ The [running OOSEM maturity assessment](docs/current-assessment.md) connects eac
 
 ## Run the science mission
 
-[Open the H1 simulator](https://davidingraham.github.io/sv-blue-dog/sail.html) or [read the simulation guide](docs/mission-simulation.md). The Pages build also requires Rust with `rustup target add wasm32-unknown-unknown` and the locked frontend dependencies from `npm ci --prefix packages/sailing/replay --no-audit --no-fund`. Run these in Ubuntu WSL for Windows builds.
+[Open the H1 simulator](https://davidingraham.github.io/sv-blue-dog/sail.html) or [read the simulation guide](docs/mission-simulation.md). The Pages build also requires Rust with `rustup target add wasm32-unknown-unknown` and the locked frontend dependencies from `npm ci --prefix projects/sailing/replay --no-audit --no-fund`. Run these in Ubuntu WSL for Windows builds.
 
-After setup, run `uv run python -m tools.boat_analysis.cli prepare`. It validates the [science source list](models/science/sources.json), checks requirement allocations and planned verification, then writes a source-stamped report to `build/analysis/SC-01/mission.json`. The report includes wet labs, sail and hybrid budgets and the [self-deployment study](models/science/passage.sysml). Use `uv run python -m tools.boat_analysis.cli passage` to compare outbound, work and return on a synthetic reach. The [H1/C1 study](cad/hull/C1/README.md) covers the hull and removable equipment.
+After setup, run `uv run python -m tools.boat_analysis.cli prepare`. It validates the [science source list](models/science/sources.json), checks requirement allocations and planned verification, then writes a source-stamped report to `build/analysis/SC-01/mission.json`. The report includes wet labs, sail and hybrid budgets and the [self-deployment study](models/science/passage.sysml). Use `uv run python -m tools.boat_analysis.cli passage` to compare outbound, work and return on a synthetic reach. The [H1/C1 study](projects/hull/cad/C1/README.md) covers the hull and removable equipment.
 
 Use the [experiment guide](reviews/README.md) and [evidence guide](evidence/README.md) to distinguish a planning case from measured performance. The [Gorge archive](docs/archive.md) preserves the historical course and scoring. Reproduce numerical exports and run historical regressions with `uv run python -m tools.boat_analysis.cli prepare --scope combined`. The old resistance audit is available via `audit --scope combined`.
 
@@ -23,7 +23,9 @@ Use the [experiment guide](reviews/README.md) and [evidence guide](evidence/READ
 - `evidence/`: immutable recorded runs with provenance.
 - `tests/model/`: native model consistency and engineering objectives.
 - `tests/tooling/`: runtime adapters, external numerical methods, evidence and publishing checks.
-- [CAD](cad/): wing, radio, wind and power prototypes. Installed qualification remains open.
+- [Prototype projects](projects/README.md) group CAD, fabrication files, analysis, source code and tests by physical assembly or test rig.
+- [Shared libraries](libraries/README.md) contain the runtime packages, common boot code, KiCad footprints and failure analysis library.
+- [Testing and deployment](TESTING.md) explains which changes run the historical studies and how to reproduce each check.
 
 ## Work locally
 
@@ -40,10 +42,10 @@ See [testing workflow](TESTING.md) for focused checks and explicit full acceptan
 Python uses the package-free uv project. The Python client, CLI, service, LSP and
 MCP server use unmodified upstream **OpenSysML v0.13.0**, commit
 `df402e904b2d227aef4718b908adcf3630241706`. The generic
-[Python extension](packages/opensysml-python-extensions/README.md) lives in this
+[Python extension](libraries/opensysml-python-extensions/README.md) lives in this
 repository and generates standalone records through the stock client's public
 APIs. It neither replaces nor patches OpenSysML. The numerical adapter remains
-in `packages/sysml-python`.
+in `libraries/sysml-python`.
 
 Failure Analysis 0.1.0 is an explicit package under `libraries/failure-analysis`;
 its companion extracts, validates and renders fault trees. All profiles now use
@@ -68,7 +70,7 @@ See [modeling conventions](models/README.md), [publishing](docs/reference/author
 
 ## Historical simulation and search
 
-For the [NR-01 sailing simulator](packages/sailing/README.md), follow the Rust and Node setup there. Run `uv run python -m tools.boat_analysis.cli sail rough --swell --browser` for a self-contained live 3D trial, or `uv run python -m tools.boat_analysis.cli sail batch --held-out --swell --count 6 --workers 4` for a graphics-free Monte Carlo run.
+For the [NR-01 sailing simulator](projects/sailing/README.md), follow the Rust and Node setup there. Run `uv run python -m tools.boat_analysis.cli sail rough --swell --browser` for a self-contained live 3D trial, or `uv run python -m tools.boat_analysis.cli sail batch --held-out --swell --count 6 --workers 4` for a graphics-free Monte Carlo run.
 
 Generated pages belong in build artifacts. The model owns design facts; documentation explains how we reason about them. Historical sizing used conservative aerodynamic assumptions and refined scenario replay. VSPAERO supplies exploratory finite-wing trends. Recorded outcomes are conditional evidence, not a qualified vessel design.
 

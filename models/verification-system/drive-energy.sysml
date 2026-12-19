@@ -64,9 +64,9 @@ package BlueDogDriveEnergy {
     }
     part trial {
         ref part control : BlueDogFirmwareArchitecture::VesselControlRust;
-        attribute simulator : String = "packages/sailing/src/river/dynamic.rs";
-        attribute procedure : String = "reviews/sailing_loop/drive_energy.md";
-        attribute checks : String = "tests/tooling/runtime/test_drive_energy.py";
+        attribute simulator : String = "projects/sailing/src/river/dynamic.rs";
+        attribute procedure : String = "projects/sailing/analysis/drive_energy.md";
+        attribute checks : String = "projects/sailing/tests/test_drive_energy.py";
         doc /* Compare state estimation, planning, control and both axes
          * independently of the complete bus. Charge activity on actual
          * dispatches, not on displayed frames. Include disabled and fault

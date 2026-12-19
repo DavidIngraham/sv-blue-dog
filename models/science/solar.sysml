@@ -1,8 +1,8 @@
 package BlueDogScienceSolar {
     private import ScalarValues::*;
     private import BlueDogScience::*;
-    doc /* SC-01 H1 optional photovoltaic study. Compare battery, deck,
-     * wing and both on one protected sail schedule. No generation credit
+    doc /* SC-01 H1 deck-only working design. Retain battery, deck,
+     * wing and both as comparison cases on one protected sail schedule. No generation credit
      * for launch, propulsion, retrieval or an installed load. */
     part trial {
         ref part parent = vessel.hull;
@@ -50,19 +50,70 @@ package BlueDogScienceSolar {
         attribute lossFactor : Real = 0.75;
         attribute extraW : Real = 0.25;
     }
-    dependency scope from trial to options::solar;
+    dependency scope from trial to vessel::deckSolar;
     dependency reserve from trial to BlueDogScienceRequirements::protectedReturn;
-    part chargerCandidate {
-        part deckInputs;
-        part wingInputs;
-        part tracking;
-        part chargeControl;
-        doc /* Compare equal-voltage isolated parallel strings per tracker.
-         * Proposed removable charger board. PD1 retains load protection,
-         * VC1 receives status. Verify reverse isolation, temperature, pack
-         * limits, interrupted rotary contacts and loss of telemetry. */
+    port def Lane {
+        doc /* Four individually terminated sections per side. Keep the
+         * two poles of each accessible for configuration and fault tests.
+         * Isolate illuminated leads before pack service. */
     }
-    dependency integration from chargerCandidate to vessel::core::pd1;
-    dependency reporting from chargerCandidate to vessel::core::vc1;
-    dependency wingTransfer from chargerCandidate::wingInputs to vessel::rotatingMast;
+    part def DeckArray {
+        port portLane : Lane;
+        port starboardLane : Lane;
+        attribute perSide : Integer = 4;
+        attribute sectionLengthM : Real = trial.deckLength / perSide;
+        attribute sectionWidthM : Real = trial.deckWidth;
+        doc /* Two passive laminates. Section leads allow series links
+         * on PD1 or independent parallel strings with a higher voltage cut.
+         * No wing generation or rotary charging interface. */
+    }
+    part def DeckCharger {
+        port chargeF20 : Protected4S;
+        port portInput : ~Lane;
+        port starboardInput : ~Lane;
+        part branchProtection {
+            port leftLane : ~Lane;
+            port rightLane : ~Lane;
+            port combined;
+            doc /* Four paired 8S paths or eight independent 12S paths.
+             * Fused and reverse blocked before the J12 interruption. */
+        }
+        part tracker { port pvSum; port regulation; }
+        part chargeStage { port controlled; port output4S : Protected4S; }
+        connect portInput to branchProtection.leftLane;
+        connect starboardInput to branchProtection.rightLane;
+        connect branchProtection.combined to tracker.pvSum;
+        connect tracker.regulation to chargeStage.controlled;
+        connect chargeStage.output4S to chargeF20;
+        ref part protectedPack = trialPack;
+        attribute controller : String = "TI BQ25756ERRVR candidate";
+        attribute minimumInputV : Real = 4.2;
+        attribute maximumInputV : Real = 36;
+        doc /* One PD1 converter. Keep reverse and bypass off. Hold charging
+         * disabled through reset, stale or absent pack permission, submersion,
+         * invalid temperature, isolation or protection fault. Require fresh
+         * configuration and permission before restart. Separate pack and PV
+         * disconnects. No PV backfeed to PS1 or load bus during exchange.
+         * PS1 retains load authority. VC1 receives status only for planning.
+         * Verify termination with concurrent loads and loss of either source. */
+    }
+    part cutStudy {
+        doc /* LinkSolar 125 mm Ne3 sixths are nominal bare-cell catalogue
+         * values. Narrow strips are an unquoted area scaling sensitivity.
+         * All gap, bypass and voltage retention values are trial assumptions. */
+        attribute lengthM : Real = 0.125;
+        attribute widthM : Real = 0.0208;
+        attribute count : Integer = 4;
+        attribute narrowWidthM : Real = 0.00625;
+        attribute narrowCount : Integer = 12;
+        attribute cellV : Real = 0.625;
+        attribute cellW : Real = 0.63;
+        attribute cellG : Real = 1.1;
+        attribute gapM : Real = 0.0005;
+        attribute hotFraction : Real = 0.85;
+        attribute bypassV : Real = 0.35;
+        attribute blockingV : Real = 0.05;
+    }
+    dependency reporting from vessel::core::pd1::solarCharger to vessel::core::vc1;
+    dependency service from vessel::core::pd1::solarCharger to BlueDogConfigurationInstalledStorage::ExchangePermitted;
 }

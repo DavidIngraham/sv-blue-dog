@@ -7,7 +7,7 @@ package BlueDogWormAssembly {
      * adapter binds motor columns, Hardware and Inputs. Use Search to
      * extend the existing grid. The physical article and the controller
      * clock remain unchanged. Component assumptions, margin calculations
-     * and calibration plan in reviews/sailing_loop/worm_assembly.md. */
+     * and calibration plan in projects/sailing/analysis/worm_assembly.md. */
 
     part bench {
         ref part rig = BlueDogWingFeedback::trial105;

@@ -19,7 +19,7 @@ package BlueDogConfigurationUltrasonicWindW1 {
          * reciprocal transducers and one flat reflector. Not a replacement
          * allocated into IC-01/NR-01; no installed performance or power credit.
          * Distances, currents and durations use SI scalar conventions. */
-        attribute status : String = "W1 Wind revision A bench design in cad/wind/W1. Fabrication review, calibration and physical qualification remain open";
+        attribute status : String = "W1 Wind revision A bench design in projects/wind/cad/W1. Fabrication review, calibration and physical qualification remain open";
         attribute benchAccess : String = "Separate total 5 V, bridge VM and analog input links. Lift both series arms to disconnect a driver or a receive tap. Compare the two mux drains, first and second gain outputs and ADC against the burst marker and local ground.";
         attribute transducer : String = "Same Sky CUSA-TR65-065-2200-TH68";
         attribute controller : String = "STM32L432KCU6";

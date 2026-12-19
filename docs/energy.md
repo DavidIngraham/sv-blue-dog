@@ -19,11 +19,11 @@ Even perfect scheduling would require at least three full pack allocations under
 
 ## Can solar carry a two-week survey?
 
-I would try **two deck strips feeding one charger**. A full pack leaves a gap of 39.66 Wh per day under sail or 59.66 Wh with daily assistance. Those are average contributions needed over 14 days after losses. Repeating indefinitely would take the full daily load. Surplus energy spills when the battery fills, so the order of sunny and overcast days matters.
+I chose **two deck strips feeding one charger on PD1**. A full pack leaves a gap of 39.66 Wh per day under sail or 59.66 Wh with daily assistance. Those are average contributions needed over 14 days after losses. Repeating indefinitely would take the full daily load. Surplus energy spills when the battery fills, so the order of sunny and overcast days matters.
 
 I tried a midnight departure every day with enough weather left for a fortnight in a [three-year river proxy](simulation-studies.md#how-often-would-solar-keep-the-pack-above-reserve). Each count records starts that stayed strictly above reserve.
 
-| H1 option | Peak at 1,000 W/m² | Added mass | June–August, 276 starts | December–February, 258 starts | All 1,083 starts |
+| H1 sizing comparison | Assumed peak at 1,000 W/m² | Added mass | June–August, 276 starts | December–February, 258 starts | All 1,083 starts |
 | --- | ---: | ---: | ---: | ---: | ---: |
 | Battery alone | 0 W | 0 | 0 | 0 | 0 |
 | Deck | 21.6 W | 416 g | 276 | 0 | 629 |
@@ -36,13 +36,19 @@ The wing catches low sun but puts mass high above the water. Its opposite faces 
 
 ### How many panels need separate tracking?
 
-Cells connected in series carry the same current, so one shaded cell can limit its neighbours. I would divide each 600 × 90 mm strip into **four 150 × 90 mm electrical sections**. Bring out the eight branches separately, block reverse current and parallel them at matched voltage. Two sealed laminates could contain all eight sections.
+Cells connected in series carry the same current, so one shaded cell can limit its neighbours. Each 600 × 90 mm strip has **four 150 × 90 mm electrical sections**. A maximum power point tracker (MPPT) adjusts operating voltage to extract power. One tracker on [PD1](architecture.md#where-would-solar-charging-go) can serve several matched strings in parallel.
 
-A maximum power point tracker (MPPT) adjusts operating voltage to extract power. On the finer shadow grid one tracker gave 85.9 Wh per summer day before curtailment. One per side gave 85.6 Wh. That small difference depends on voltage matching and controller losses. I would leave the two sides separable for a bench comparison. The [charger allocation](architecture.md#where-would-solar-charging-go) leaves room to test the wing separately.
+Four [catalogue strips](https://linksolar.net/products/sunpower-solar-cells-125mm-cut) fit each section as bare silicon. They supply only 2.5 V at peak power, below the [candidate charger's](https://www.ti.com/product/BQ25756E) 4.2 V input floor. Pairing adjacent sections gives four strings at 5 V. A 15% voltage drop and 0.05 V of blocking loss use up the entire margin. I would test that arrangement on the bench and ask for a higher-voltage cut with twelve narrower cells per section. That would keep all eight strings independent.
+
+The [cell comparison](../projects/power_distribution/cad/README.md) gives about 72 Wh per summer day for the catalogue layout and 73 Wh for the proposed custom cut before curtailment. Both fall below the idealized deck estimate of 86 Wh on the finer grid. A second tracker did not improve summer coverage. I still need measured hot-cell voltage, seal clearances and actual charging losses before choosing the laminate.
 
 ## How much of the load comes from steering?
 
 The 1 W allowance for both drives accounts for 24 Wh per day. In [short H1 trials](simulation-studies.md#when-does-steering-save-energy) the economy pilot averaged 655 mW and the adaptive pilot averaged 597 mW across the same courses. Only the difference between pilots measures savings from control. The gap below 1 W also reflects the assumed motors, weather and time spent on each course. I retain the full allowance until I have measured a representative duty cycle.
+
+The [electrical model](../models/science/budget.sysml) separates the two motor controllers from their shared switches. At 14.4 V the partial estimate for both axes is 7.37 mW asleep with motor supply disconnected, or 178 mW awake before producing torque. The latter leaves about 822 mW of the 1 W allocation for motion and omitted losses. The higher bridge bias case takes 293 mW. I count each shared circuit once. Neither case includes a measured duty cycle. Sleep excludes processor and communication leakage and assumes stationary shafts.
+
+I give braking zero energy credit. One stop from the fast trial speeds releases about 12.47 mJ from the two modeled plates. Even a stop every minute for 14 days would recover only 0.070 Wh from those plates at perfect efficiency. The estimated open-circuit line peaks of 11.33 V and 5.21 V also fall below the nominal 14.4 V battery. Recovering that energy would require active switching and a receptive pack. Rotor inertia and sustained wind or water backdrive could change the result. I need synchronized motor and pack power measurements to quantify either effect.
 
 With the [crescent and two worm drives](simulation-studies.md#can-a-faster-wing-cost-more-per-reading), the adaptive pilot averaged 246 mW in swell. The combined drives reached 8.40 W over a 10 ms step. The motors can sleep under load in this model. I need to verify that holding behavior and measure shorter peaks before sizing the supply. The faster passages also yielded fewer sampling opportunities.
 
@@ -52,11 +58,11 @@ In the [upwind comparison](simulation-studies.md#can-the-boat-sample-while-saili
 
 The [endpoint pilot](simulation-studies.md#can-the-pilot-cover-both-ends-of-the-line) spent 1.206 Wh over eight upwind lines in swell. Mean wing and rudder demand reached 411 and 116 mW. On the full set of 32 outward runs its drive demand averaged 393 mW and reached 9.20 W over a 10 ms step. The battery cost of covering an upwind section fell by 16%. Across all courses, the cost per covered section increased slightly from 11.28 to 11.48 mWh.
 
-The [leg-release trial](simulation-studies.md#what-changes-when-the-pilot-checks-headway) checks return progress separately from the 8 Wh allowance. On [twelve new returns](simulation-studies.md#which-assumptions-matter-most-before-building-h1), a 0.30 m/s adverse change in current raised total home energy from 0.569 to 1.353 Wh. Other onboard loads accounted for 0.654 Wh of the increase as the boat spent longer on the water. I still need measured pack current and return times in adverse current. Then I can replay full sorties with missed docking, lost radio, wind shifts and service delays. The [bank supervisor](../cad/power/PS1/README.md) handles voltage recovery separately from the energy reserve.
+The [leg-release trial](simulation-studies.md#what-changes-when-the-pilot-checks-headway) checks return progress separately from the 8 Wh allowance. On [twelve new returns](simulation-studies.md#which-assumptions-matter-most-before-building-h1), a 0.30 m/s adverse change in current raised total home energy from 0.569 to 1.353 Wh. Other onboard loads accounted for 0.654 Wh of the increase as the boat spent longer on the water. I still need measured pack current and return times in adverse current. Then I can replay full sorties with missed docking, lost radio, wind shifts and service delays. The [bank supervisor](../projects/power_supervisor/cad/README.md) handles voltage recovery separately from the energy reserve.
 
 ## How does the boat recover from a voltage dip?
 
-The [PS1 design](../cad/power/PS1/README.md) provides the supervisor for the removable pack. Its [control contract](../models/vehicle/architecture/power-supervisor.sysml) separates supply qualification from the vessel controller’s permission to move. The [KiCad circuit](../cad/power/PS1/PS1.kicad_sch) clears drive permission in hardware. Restoring voltage leaves the latch off until the controller grants a fresh start. The proposed 20 mW supervisor standby target must fit inside the existing support allowance.
+The [PS1 design](../projects/power_supervisor/cad/README.md) provides the supervisor for the removable pack. Its [control contract](../models/vehicle/architecture/power-supervisor.sysml) separates supply qualification from the vessel controller’s permission to move. The [KiCad circuit](../projects/power_supervisor/cad/PS1.kicad_sch) clears drive permission in hardware. Restoring voltage leaves the latch off until the controller grants a fresh start. The proposed 20 mW supervisor standby target must fit inside the existing support allowance.
 
 A motor start or a radio burst may pull a supply below the regulator’s operating range while the battery still has enough energy for the voyage. Once the load drops out, the voltage rises. Restarting on that rebound can repeat the failure. [Analog Devices explains the effect of supply resistance on lockout](https://www.analog.com/en/resources/analog-dialogue/articles/2021/02/18/14/04/adding-hysteresis-for-smooth-undervoltage-and-overvoltage-lockout.html).
 

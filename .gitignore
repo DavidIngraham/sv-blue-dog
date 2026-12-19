@@ -23,7 +23,7 @@ build/
 
 # Generated independent example exports
 examples/**/generated/
-packages/**/build/
-packages/**/*.egg-info/
+libraries/**/build/
+libraries/**/*.egg-info/
 
 tools/boat_analysis/generated/

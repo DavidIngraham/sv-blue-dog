@@ -26,7 +26,7 @@ print(run.to_mapping())
 ## Start another project
 
 Copy `.gitignore`, `models`, `tests` and `pyproject.toml` to a new project directory. Rename the project in `pyproject.toml`. Remove the `[tool.uv.sources]` section that points to this repository's editable package, then add both local wheels in one command:
-`uv add /absolute/path/to/sysml_python_runtime-0.1.0-py3-none-any.whl /absolute/path/to/opensysml_python_extensions-0.1.0-py3-none-any.whl`. The runtime has not been published to a package index. Install the companion wheel built from `packages/opensysml-python-extensions`
+`uv add /absolute/path/to/sysml_python_runtime-0.1.0-py3-none-any.whl /absolute/path/to/opensysml_python_extensions-0.1.0-py3-none-any.whl`. The runtime has not been published to a package index. Install the companion wheel built from `libraries/opensysml-python-extensions`
 as well; it depends on the unmodified OpenSysML 0.13.0 Python client. Use
 `uv sync` and `uv run pytest` to manage and test the new environment.
 

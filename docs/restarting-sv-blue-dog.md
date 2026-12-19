@@ -20,7 +20,7 @@ I started sketching a test boat in SolidWorks. I wanted to see what I could prin
 
 ![Early SolidWorks design with a translucent hull, a tall ribbed wing and a deep ballasted keel.](figures/testbed-solidworks.png)
 
-*The [first sketch in SolidWorks](../cad/SV%20Bluedog.SLDASM). I got a lot further with the shape of the boat than I did with deciding how big it ought to be.*
+*The [first sketch in SolidWorks](../projects/boat_assembly/cad/SV%20Bluedog.SLDASM). I got a lot further with the shape of the boat than I did with deciding how big it ought to be.*
 
 A little more wing might get me home against the current. It would also give the wind more leverage to knock the boat over. So I’d add ballast. Now the hull had to carry more weight, and I was back to wondering whether I had enough wing. I went around that loop enough times that I stalled out.
 

@@ -10,6 +10,12 @@ def test_repository_markdown_links_resolve():
     """Resolve local authoring links against the files they actually reference."""
     pages = [
         ROOT / "README.md",
+        ROOT / "TESTING.md",
+        ROOT / "libraries/README.md",
+        *ROOT.joinpath("projects").glob("*/cad/**/*.md"),
+        *ROOT.joinpath("projects").glob("*/analysis/**/*.md"),
+        *ROOT.joinpath("projects").glob("*/firmware/**/*.md"),
+        ROOT / "projects/README.md",
         *ROOT.joinpath("docs").rglob("*.md"),
         *ROOT.joinpath("models").rglob("*.md"),
     ]
@@ -108,11 +114,17 @@ def test_science_is_the_published_design(rendered_site):
 
 def test_public_site_uses_only_the_science_manifest(tmp_path):
     """Exercise the deployment build independently of the combined regression site."""
-    import json
     from tools.publishing.build import build
 
     site = tmp_path / "science"
     build(ROOT / "docs", site)
+    check_public_site(site)
+
+
+def check_public_site(site):
+    """Check the exact SC-01 directory selected for upload, including all local links."""
+    import json
+
     info = json.loads((site / "build.json").read_text())
     assert info["modelScope"] == "SC-01"
     for page in ("index", "mission-simulation", "simulation-studies"):

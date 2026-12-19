@@ -48,6 +48,7 @@ def test_recorded_consequence_fields_bind_without_reinterpreting_native_verdict(
 
 def test_parallel_operating_worker_binds_the_complete_candidate(monkeypatch):
     """Each worker receives the complete parameter vector and a fresh model."""
+    from tools.boat_analysis.model import vessel
     from tools.boat_analysis.optimization import replay
 
     seen = []
@@ -56,7 +57,7 @@ def test_parallel_operating_worker_binds_the_complete_candidate(monkeypatch):
         def __init__(self):
             seen.append(self)
 
-    monkeypatch.setattr(replay, "CoupledModel", Model)
+    monkeypatch.setattr(vessel, "CoupledModel", Model)
     monkeypatch.setattr(
         replay, "operating_case", lambda m, *args: (m.parameters.tolist(), args)
     )

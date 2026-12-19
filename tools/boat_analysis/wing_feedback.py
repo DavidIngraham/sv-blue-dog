@@ -13,7 +13,7 @@ from pathlib import Path
 
 from sysml_python import execution_session
 
-from reviews.sailing_loop import avoidance_challenge as traffic
+from projects.sailing.analysis import avoidance_challenge as traffic
 
 from . import sailing_loop as loop
 from .evidence.records import source_hashes, validate

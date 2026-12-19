@@ -1,0 +1,61 @@
+{
+  "source": "a0985941de6842d7e12e506e4978f113d447b93600b7325bcc55bd4e6ad8ebb6",
+  "tile_source": "e3d2bc6efa5ed6fd2c8341e9f95beb0511c69d24615ed6e893288f15f76628e6",
+  "base": "a76f5ebd87a7ff1fc220c057f18b654ad9544a42fb6ba84dedc5410915aaecad",
+  "openings_mm": 40,
+  "spacer_mm": 94,
+  "lane_exit_frame_mm": 6,
+  "centres_mm": [
+    [
+      -50,
+      -50
+    ],
+    [
+      -50,
+      50
+    ],
+    [
+      50,
+      -50
+    ],
+    [
+      50,
+      50
+    ]
+  ],
+  "open_fraction": 0.16,
+  "parts": {
+    "21-frame": {
+      "bounds": [
+        212.0,
+        216.0,
+        18.0
+      ],
+      "sha256": "429726a60936178614ecdcff31446f0cbd0c6ad1b59778962e3625f2a169070a",
+      "open_fraction": 1,
+      "tab_gap_mm": 210,
+      "entry_mm": 213,
+      "desk_clearance_mm": 0
+    },
+    "22-grid": {
+      "bounds": [
+        212.0,
+        216.0,
+        36.0
+      ],
+      "sha256": "10d098d553581604744fa63d0f506711b1ed1897a16d1f0f287c2e6957056545",
+      "open_fraction": 0.8818,
+      "tab_gap_mm": 210,
+      "entry_mm": 213,
+      "desk_clearance_mm": 0
+    },
+    "20-spreader": {
+      "bounds": [
+        208.0,
+        216.0,
+        13.2
+      ],
+      "sha256": "6406e31980c0c6fa0fc60e72363fefef0659e7d50dbbab3d7aed9d05e831262f"
+    }
+  }
+}

@@ -1,7 +1,7 @@
 package BlueDogLoopVerification {
     private import ScalarValues::*;
     doc /* Scoped implementation of existing SIM obligations for code development.
-     * Firmware algorithms live in packages/sailing/src. Native operating policy
+     * Firmware algorithms live in projects/sailing/src. Native operating policy
      * remains authoritative. These interfaces refine payloads for this experiment. */
     item def ContactScan :> BlueDogFirmwareArchitecture::PlatformObservation {
         attribute rangeM : Real [0..2] ordered nonunique;
@@ -23,8 +23,8 @@ package BlueDogLoopVerification {
         ref part profile = BlueDogPlanningConfiguration::nr01;
         part control : BlueDogFirmwareArchitecture::VesselControlRust;
         part field : BlueDogSimulationEnvironment::SharedFieldRust;
-        attribute code : String = "packages/sailing/src, tools/boat_analysis/sailing_loop.py";
-        attribute evidence : String = "reviews/sailing_loop/README.md";
+        attribute code : String = "projects/sailing/src, tools/boat_analysis/sailing_loop.py";
+        attribute evidence : String = "projects/sailing/analysis/README.md";
         attribute scope : String = "Sailing and team abort on synthetic reach. U575ZI link fixture only. No assigned pins, RTOS, independent motor, rendered sensing or mission qualification.";
     }
     requirement def LoopContract {
@@ -34,7 +34,7 @@ package BlueDogLoopVerification {
     verification def LoopCheck {
         subject simulator : BlueDogSimulationArchitecture::Simulator;
         metadata plannedTest : VerificationCases::VerificationMethod { kind = VerificationCases::VerificationMethodKind::test; }
-        doc /* Run cargo tests and tests/tooling/runtime/test_sailing_loop.py.
+        doc /* Run cargo tests and projects/sailing/tests/test_sailing_loop.py.
          * Compare matched seeds and half/quarter steps, compare sampled surface at
          * recorded positions, inject loss plus prior abort and newer/older packets.
          * Inspect swept contacts, achieved coverage, retrieval requests and gaps
@@ -65,14 +65,14 @@ package BlueDogLoopVerification {
     verification def BrowserCheck {
         subject simulator : BlueDogSimulationArchitecture::Simulator;
         metadata plannedTest : VerificationCases::VerificationMethod { kind = VerificationCases::VerificationMethodKind::test; }
-        doc /* Run tests/tooling/runtime/test_sailing_loop.py and
-         * packages/sailing/replay/check.mjs. Check phase and spectral moments,
+        doc /* Run projects/sailing/tests/test_sailing_loop.py and
+         * projects/sailing/replay/check.mjs. Check phase and spectral moments,
          * crest and stationary calm, paired short crossing and fault jobs,
          * identical grants, terminal and retrieval decisions, position error
          * below 0.01 m on test cases and sampled mesh elevation error within
          * Inputs.parity. Measure headless throughput separately. No claim for
          * arbitrary chaotic paths, installed sensors or generated C portability.
-         * See packages/sailing/README.md and reviews/sailing_loop/browser.md. */
+         * See projects/sailing/README.md and projects/sailing/analysis/browser.md. */
         objective acceptance { verify portableTrial; }
         return verdict : VerificationCases::VerdictKind = VerificationCases::VerdictKind::inconclusive;
     }
@@ -90,9 +90,9 @@ package BlueDogLoopVerification {
          * mode. Check equal case lists, mass translation and pressure signs,
          * reject safety regressions, replay the frozen finalist with finer
          * steps and untouched weather/fault seeds. Retain unsuccessful rows.
-         * See tools/boat_analysis/optimization/rig.py, packages/sailing/src/river/plant.rs,
+         * See tools/boat_analysis/optimization/rig.py, projects/sailing/src/river/plant.rs,
          * tests/tooling/analysis/test_design_frontier.py,
-         * tests/tooling/runtime/test_sailing_loop.py and reviews/sailing_loop/rig.md.
+         * projects/sailing/tests/test_sailing_loop.py and projects/sailing/analysis/rig.md.
          * No inferred hardware fit, global optimum or mission qualification. */
         objective acceptance { verify rigComparison; }
         return verdict : VerificationCases::VerdictKind = VerificationCases::VerdictKind::inconclusive;
@@ -132,8 +132,8 @@ package BlueDogLoopVerification {
         doc /* Check forward and reverse table signs, moment transfer, support
          * limits, matched cases and browser section geometry. Run sail airfoil
          * through tools/boat_analysis/optimization/section.py. See
-         * packages/sailing/src/river/section.rs, tests/tooling/runtime/test_sailing_loop.py
-         * and reviews/sailing_loop/section.md. A passing software check alone
+         * projects/sailing/src/river/section.rs, projects/sailing/tests/test_sailing_loop.py
+         * and projects/sailing/analysis/section.md. A passing software check alone
          * cannot establish aerodynamic performance or a physical installation. */
         objective acceptance { verify sectionComparison; }
         return verdict : VerificationCases::VerdictKind = VerificationCases::VerdictKind::inconclusive;

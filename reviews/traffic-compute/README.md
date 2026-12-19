@@ -18,7 +18,7 @@ appendage revision is not adopted or mixed into the study.
 
 - [Study inputs and supplier facts](../../models/configurations/traffic-compute.sysml)
 - [Native analyses](../../models/analyses/traffic-compute.sysml): `Resources`, `Workload`
-- [Interpretation and measurement priority](../../docs/reference/sensing-configurations.md#central-npus-and-the-compute-budget)
+- [Interpretation and measurement priority](../../docs/archive/reference/sensing-configurations.md#central-npus-and-the-compute-budget)
 - [Supplier source register](../../evidence/sensing/2026-11-28-compute/sources.json)
 
 Run `uv run python -m reviews.traffic-compute.run` from the repository root in

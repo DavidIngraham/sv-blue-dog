@@ -15,7 +15,7 @@ import subprocess
 import time
 
 ROOT = Path(__file__).resolve().parents[2]
-CRATE = ROOT / "packages/sailing"
+CRATE = ROOT / "projects/sailing"
 WORK = ROOT / "build/analysis/sailing-loop"
 SCENARIOS = (
     "straight",
@@ -37,7 +37,7 @@ CONFIG = "BlueDogSailingLoop::Inputs"
 SPECTRUM = "BlueDogSailingLoop::Spectrum"
 MASS = "BlueDogAnalysisConfigurationMass::NR01"
 POWER = "BlueDogUpwind::Power"
-UPWIND_WING = ROOT / "reviews/sailing_loop/predictive-selection.json"
+UPWIND_WING = ROOT / "projects/sailing/analysis/predictive-selection.json"
 
 
 def arguments(parser):

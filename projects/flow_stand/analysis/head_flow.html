@@ -1,0 +1,96 @@
+<!doctype html><html lang="en"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>FlowStand • Two heads in light air</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f4f4ef;color:#162f39;font:16px/1.48 system-ui,sans-serif}
+main{max-width:1180px;margin:auto;padding:24px}header,section,.pair,article,footer{margin-bottom:17px}
+small,label,.tag{font:bold 11px/1.6 ui-monospace,monospace;text-transform:uppercase;letter-spacing:.08em}
+h1{font:500 clamp(32px,5vw,54px)/1.08 Georgia,serif;letter-spacing:-.03em;margin:12px 0}
+h2{font-size:20px;margin:0}p{margin:6px 0}header p{max-width:83ch}a{color:#05625e}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+article,section,details{background:#fff;border:1px solid #d8dfde;border-radius:10px;padding:16px;min-width:0}
+article{margin:0}.bar,.line{display:flex;align-items:center;gap:14px;flex-wrap:wrap;justify-content:space-between}
+.bar label{display:grid;gap:4px;flex:1;min-width:150px}.bar label:nth-child(2){flex:1.6}
+select,button{font:500 15px system-ui;background:#f7faf9;color:#123441;padding:9px;border:1px solid #bccdcc;border-radius:6px}
+button{cursor:pointer}button[aria-pressed=true]{background:#173947;color:white}input{accent-color:#0c756e;width:100%;height:30px}
+canvas{width:100%;display:block;touch-action:pan-y;border-radius:4px}article canvas{margin:10px 0 6px}
+.nums{font-variant-numeric:tabular-nums;font-size:15px}.nums b{font-size:23px;letter-spacing:-.04em}
+.muted,footer,details{color:#45606a;font-size:14px}.legend{display:flex;align-items:center;gap:8px;font-size:13px}
+#scale{max-width:300px;flex:1;height:11px;background:linear-gradient(90deg,#9d4166,#1e294e,#21699b,#1caa9a,#f8e87f,#ef873d)}
+.warning{border-left:3px solid #b55d23;padding:4px 10px;background:#fff5e6;margin:12px 0;font-size:14px}
+.key{display:inline-block;height:10px;width:10px;border-radius:50%;margin-right:6px}
+details p{max-width:95ch;margin:12px 0}summary{cursor:pointer;font-weight:bold}table{border-collapse:collapse;width:100%;font-size:14px;font-variant-numeric:tabular-nums}td,th{text-align:right;padding:6px;border-bottom:1px solid #ddd}td:first-child,th:first-child{text-align:left}
+@media(max-width:730px){main{padding:12px}.pair{grid-template-columns:1fr}.line{gap:6px}article,section{padding:11px}.bar label{min-width:130px}td,th{padding:4px;font-size:12px}}
+</style>
+<main><header><div class="tag">Blue Dog &nbsp;/&nbsp; FlowStand &nbsp; • &nbsp; 3D CFD &nbsp; / &nbsp; design study</div>
+<h1>How the heads disturb the wind</h1>
+<p>Two separate runs in the same 200 mm square lane. Air moves left to right. Turn the sensing paths through each mean flow field to see how the wakes affect a like-for-like acoustic comparison.</p></header>
+<section class="bar"><label>Approach speed<select id="speed"></select></label>
+<label><span>Path yaw &nbsp; <output id="yawLabel"></output></span><input id="yaw" type="range" min="0" max="90" step="5" value="30"></label>
+<label>Flow slice<select id="slice"><option value="plan">Across gap centre</option><option value="section">Side · through post</option><option value="offset">Side · 10.6 mm off axis</option></select></label>
+<button id="empty" aria-pressed="false">Empty lane</button></section>
+<div class="line"><b>Axial speed / approach speed</b><span class="muted">Black = solid &nbsp; • &nbsp; White = projected flow lines</span></div>
+<div class="legend">−0.5×<div id="scale"></div>1.5× &nbsp; · &nbsp; rose shows reverse flow</div>
+<div class="warning" id="note"></div>
+<div class="pair" id="panels"></div>
+<section><div class="line"><h2>Yaw sweep</h2><select id="metric" aria-label="Comparison metric"><option value="0">Speed departure (%)</option><option value="1">Direction offset (°)</option><option value="2">Opposite paths mismatch (% of inlet)</option></select></div>
+<div class="line"><div id="delta"></div><span class="muted">Dashed line = empty lane</span></div>
+<canvas id="chart" aria-label="Comparison across yaw"></canvas>
+<p class="muted">Select a point on the chart or use the yaw slider. The dashed diamond in plan view connects the four assumed transducer centres. The gold edge is the positive first axis. The fields stay fixed because the head envelopes are axisymmetric.</p></section>
+<section><h2>What if the Mini dimensions differ?</h2>
+<p class="muted">Separate runs at 0.2 and 1 m/s, at the selected yaw. Same virtual paths and numerical settings within each column. Values are apparent speed as a percentage of the inlet.</p>
+<table id="sensitivity"></table></section>
+<details open><summary>Assumptions and limits</summary>
+<p>Maps span 130 × 90 mm, centred vertically on the acoustic gap. The lane extends 200 mm upstream and downstream. The solver uses a uniform inlet, slip duct walls and a half-width symmetry plane. The flow lines follow only the two components in the slice. These are short averages, with coarse wall and wake resolution. No fan, honeycomb wake, safety cords or room draft is imposed.</p>
+<p>W1F uses the 29 mm Rev E mechanical envelope and the roof post. The Mini uses the published 43 × 47 mm outline with an estimated 10 mm gap, 9 mm central post and the tripod stem. Its transducer spacing, azimuth and processing are unknown. The virtual comparison uses a shared 15 mm radius and each head’s own gap. The results are flow sensitivities, not displayed readings or correction factors.</p>
+<p>See the <a href="Head-flow.md">study notes and numerical checks</a>, <a href="https://www.calypsoinstruments.com/web/content/68427">Mini manual</a> and <a href="https://www.calypsoinstruments.com/web/content/68779">Mini specifications</a>.</p></details>
+</main>
+<script>
+const db=__DATA__, $=id=>document.getElementById(id), colors=['#04766d','#b34720'], titles=['W1F · 29 mm gap','Mini estimate · 10 mm gap'];
+let blank=false;
+$('speed').innerHTML=db.speeds.map((v,i)=>'<option value="'+i+'">'+v.toFixed(2)+' m/s</option>').join('');$('speed').value=3;
+$('panels').innerHTML=titles.map((title,i)=>'<article><h2><i class="key" style="background:'+colors[i]+'"></i>'+title+'</h2><canvas id="map'+i+'" width="655" height="455" aria-label="'+title+' flow map"></canvas><div class="muted" id="hover'+i+'"></div><div class="nums line" id="nums'+i+'"></div></article>').join('');
+const stops=[[157,65,102],[30,41,78],[33,105,155],[28,170,154],[248,232,127],[239,135,61]];
+function paint(v){let f=Math.max(0,Math.min(4.999,(v+.5)*2.5)),i=Math.floor(f);return 'rgb('+stops[i].map((c,k)=>Math.round(c+(f-i)*(stops[i+1][k]-c))).join(',')+')'}
+function map(i,row,angle,U){
+ let c=$('map'+i),ctx=c.getContext('2d'),slice=$('slice').value,field=row.field[slice],at=(x,y)=>blank?[1000,0]:field[Math.round(y)]?.[Math.round(x)];
+ for(let y=0;y<91;y++)for(let x=0;x<131;x++){
+ let v=at(x,y)[0];ctx.fillStyle=v===-9000?'#101921':paint(v/1000);ctx.fillRect(5*x,5*y,5,5)}
+ ctx.strokeStyle='rgba(255,255,255,.62)';ctx.lineWidth=1.25;
+ for(let b=3;b<91;b+=6){let x=0,y=b;ctx.beginPath();ctx.moveTo(0,5*y+2.5);
+ for(let k=0;k<440;k++){let v=at(x,y);if(!v||v[0]<50||x>130||y<0||y>90)break;
+ let l=Math.hypot(...v);x+=.45*v[0]/l;y-=.45*v[1]/l;ctx.lineTo(x*5+2.5,y*5+2.5)}ctx.stroke()}
+ if(!blank&&slice==='plan'){
+ ctx.save();ctx.translate(252.5,227.5);ctx.rotate(-angle*Math.PI/180);ctx.lineWidth=3;let r=75/Math.sqrt(2);
+ ctx.strokeStyle='#fff';ctx.setLineDash([6,5]);ctx.strokeRect(-r,-r,2*r,2*r);ctx.setLineDash([]);ctx.strokeStyle='#ffc445';ctx.beginPath();ctx.moveTo(-r,r);ctx.lineTo(r,r);ctx.stroke();
+ for(let x of [-r,r])for(let y of [-r,r]){ctx.fillStyle='#fff';ctx.beginPath();ctx.arc(x,y,5,0,7);ctx.fill();ctx.strokeStyle='#223445';ctx.stroke()}ctx.restore()}
+ ctx.fillStyle='#102233da';ctx.fillRect(11,410,120,33);ctx.fillStyle='#fff';ctx.font='16px system-ui';ctx.fillText('10 mm',18,433);ctx.fillRect(74,425,50,3);
+ let info=$('hover'+i);info.textContent='Move over the slice to sample axial speed.';
+ c.onpointermove=e=>{let r=c.getBoundingClientRect(),x=Math.floor((e.clientX-r.left)*131/r.width),y=Math.floor((e.clientY-r.top)*91/r.height),v=at(x,y);if(!v)return;
+ info.textContent='x '+(x-50)+' mm · '+(slice==='plan'?'y ':'z ')+(45-y)+' mm · '+(v[0]===-9000?'solid':(v[0]*U/1000).toFixed(3)+' m/s axial')};
+}
+function chart(rows,j){
+ const c=$('chart'),w=c.clientWidth,h=230,k=+($('metric').value);
+ c.width=w*2;c.height=h*2;c.style.height=h+'px';let ctx=c.getContext('2d');ctx.scale(2,2);
+ const f=r=>k===0?100*(r[0]-1):k===1?r[1]:100*r[2],data=rows.map(row=>row.rays.map(r=>blank?0:f(r)));
+ let lo=Math.floor((Math.min(0,...data.flat())-1)/5)*5,hi=Math.ceil((Math.max(0,...data.flat())+1)/5)*5;
+ let X=i=>45+i*(w-65)/18,Y=v=>h-33-(v-lo)*(h-51)/(hi-lo);
+ ctx.font='12px system-ui';ctx.fillStyle='#345161';ctx.textAlign='right';
+ for(let v=lo;v<=hi;v+=hi-lo>40?10:5){ctx.fillText(v,36,Y(v)+4);ctx.strokeStyle=v?'#dbe4e5':'#495e66';ctx.setLineDash(v?[]:[4,4]);ctx.beginPath();ctx.moveTo(X(0),Y(v));ctx.lineTo(X(18),Y(v));ctx.stroke()}
+ ctx.setLineDash([]);ctx.textAlign='center';for(let i=0;i<=18;i+=3)ctx.fillText(i*5+'°',X(i),h-10);
+ ctx.strokeStyle='#586e76';ctx.beginPath();ctx.moveTo(X(j),15);ctx.lineTo(X(j),h-32);ctx.stroke();
+ data.forEach((vals,i)=>{ctx.strokeStyle=ctx.fillStyle=colors[i];ctx.lineWidth=2.6;ctx.beginPath();vals.forEach((v,n)=>ctx.lineTo(X(n),Y(v)));ctx.stroke();ctx.beginPath();ctx.arc(X(j),Y(vals[j]),5,0,7);ctx.fill()});
+ c.onclick=e=>{$('yaw').value=5*Math.round((e.clientX-c.getBoundingClientRect().left-45)*18/(w-65));draw()};
+}
+const signed=x=>(x>0?'+':'')+x.toFixed(1);
+function draw(){
+ const s=+$('speed').value,U=db.speeds[s],a=+$('yaw').value,j=a/5,rows=db.main[s],vals=rows.map(r=>blank?[1,0,0]:r.rays[j]);
+ $('yawLabel').textContent=a+'°';$('empty').setAttribute('aria-pressed',blank);
+ $('note').textContent=blank?'Uniform empty-lane control. Turn off Empty lane to compare the heads.':U<1?'Below the Mini’s published 1 m/s threshold. Compare the flow only.':'Virtual readings only. The Mini’s internal calibration and sensing paths are unknown.';
+ rows.forEach((r,i)=>{map(i,r,a,U);let v=vals[i];$('nums'+i).innerHTML='<span><b>'+(U*v[0]).toFixed(3)+'</b> m/s proxy</span><span>'+signed(100*(v[0]-1))+'% speed</span><span>'+signed(v[1])+'° direction</span><div class="muted">Mid-gap axial mean '+(100*(blank?1:r.mean_axial)).toFixed(1)+'% of inlet · spatial SD '+(blank?0:100*r.spatial_sd).toFixed(1)+'%<br>Sampled 8–16 mm from the centre, independent of yaw.</div>'});
+ $('delta').textContent='W1F minus Mini at '+a+'° · '+signed(100*(vals[0][0]-vals[1][0]))+'% of inlet · '+signed(vals[0][1]-vals[1][1])+'°';
+ chart(rows,j);
+ $('sensitivity').innerHTML='<tr><th>Gap / post Ø</th><th>0.2 m/s</th><th>1 m/s</th></tr>'+db.test.map(pair=>'<tr><td>'+pair[0].model.replace('-',' / ')+' mm</td>'+pair.map(r=>'<td>'+(100*r.rays[j][0]).toFixed(1)+'%</td>').join('')+'</tr>').join('');
+}
+for(let id of ['speed','yaw','slice','metric'])$(id).oninput=draw;$('empty').onclick=()=>{blank=!blank;draw()};window.onresize=draw;draw();
+</script></html>

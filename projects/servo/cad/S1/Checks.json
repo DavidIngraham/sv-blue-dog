@@ -1,0 +1,33 @@
+{
+  "kicad": "10.0.8",
+  "schematic_sha256": "accad245ed2a9633876f62472e00831e6e78f1ecc97a13a60007ca31b7ff76b8",
+  "pcb_sha256": "bb5cce838560a73bcdcfef5af62c53cf3a8faa43619b345f133df525adf6fd32",
+  "references": 100,
+  "populated": 81,
+  "rear_smt": [
+    "Q1",
+    "R33",
+    "R34",
+    "R35",
+    "R36",
+    "R37",
+    "R38",
+    "R39",
+    "R40",
+    "R41",
+    "U9"
+  ],
+  "bom_lines": 35,
+  "numbered_pads_checked": 308,
+  "netlist_matches_pin_schedule": true,
+  "physical_tests": false,
+  "erc_errors": 0,
+  "erc_warnings": 0,
+  "parity_issues": 0,
+  "unconnected": 0,
+  "board_layout": "6 layers, through vias, filled and capped",
+  "min_pillar_to_footprint_bbox_mm": [
+    0.2251,
+    "C21"
+  ]
+}

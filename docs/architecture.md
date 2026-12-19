@@ -13,7 +13,7 @@ The [SC-01 architecture](../models/science/mission.sysml) separates a **visit** 
 | Responsibility | Proposed hardware or operator | Response to a lost input |
 | --- | --- | --- |
 | Schedule and record | VC1 vessel controller, local journal and removable storage | Retain the window identifier, record the gap and reconcile after reset. |
-| Protect and switch power | PD1 with [PS1](../cad/power/PS1/README.md) and a removable protected pack | Drop affected loads and require fresh readiness before restart. |
+| Protect and switch power | PD1 with [PS1](../projects/power_supervisor/cad/README.md) and a removable protected pack | Drop affected loads and require fresh readiness before restart. |
 | Observe traffic and report | Rotating wing with N1 AIS, wind sensor and LTE gateway | Suspend unsupported work. Require a separately reviewed watch for hazards outside AIS coverage. |
 | Collect the observation | Workshop-fitted wet lab on a protected supply | Keep the raw record and rejection reason. Never substitute an old reading. |
 | Sail or assist | Wing and rudder drives with an optional electronic speed controller (ESC) | Keep motor power inhibited without authority. Retain independent retrieval. |
@@ -27,9 +27,36 @@ A leak monitor watches the central sump. The powered response to confirmed ingre
 
 ## Where would solar charging go?
 
-For the [summer trial](energy.md#can-solar-carry-a-two-week-survey) I would add one removable charger board in the core. It would collect eight protected deck branches on one maximum power point tracker, manage charging within pack limits and report generation and faults to VC1. PD1 and the pack retain independent protection. VC1 still decides whether a leg leaves enough energy to return.
+I chose **deck-only solar** for H1. The [PD1 bench layout](../projects/power_distribution/cad/README.md) combines the PS1 supervisor, one maximum power point tracker, battery charging and switched supplies on one board. That keeps solar current out of the rotating mast joint. The [eight deck sections](energy.md#how-many-panels-need-separate-tracking) have separate leads. The same board supports both cell cuts. I fit four blocking channels for paired sections or eight for independent sections, with different links and fuses.
 
-If the wing earns its weight, I would test a second tracker on the same board for its two faces. That assumes a suitable separate power path across the rotating joint. A converter aloft may be necessary if contact losses or wiring rule out that path. The [candidate interfaces](../models/science/solar.sysml) leave electrical ratings open. A disconnected charger, an unpowered controller and a battery removed in daylight all need bench checks.
+The [charging interface](../models/science/solar.sysml) keeps PS1 responsible for load protection and the pack responsible for cell protection. VC1 receives charge status and decides whether a leg leaves enough energy to return. Removing the battery in daylight leaves a live source on deck. I need to prove local isolation of both sources and check that a charger fault cannot restart the drives.
+
+## How does PD1 distribute power?
+
+The [Rev D power board](../projects/power_distribution/cad/README.md) has two energy sources. The protected four-cell series pack and the deck charger meet at BANK. The local supervisor stays powered whenever that bus is live. A fault can therefore remove motor authority while position feedback and diagnostics remain available. I need to disconnect both sources before service.
+
+```sysml-view BlueDogScience::PowerDistribution direction=LR
+```
+
+J51 feeds the wing and J52 feeds the helm. Both [S1 controllers](../projects/servo/cad/S1/README.md) use protected battery voltage for their local logic converters. A second wire carries motor power through the latched drive switch and physical stop. Opening that path removes the supply, but a moving motor can still generate voltage. I need to test braking with a full battery and an open stop.
+
+| Load | Source and switching |
+| --- | --- |
+| VC1 and rotating mast | A shared 5 V converter wakes for either request. Each branch has its own switch. |
+| Navigation | A separate 3.3 V converter follows the navigation request. |
+| Wet laboratory | The laboratory request switches an isolated 12 V converter. Its return stays separate through the data interface. |
+| Optional propeller | The speed controller has its own command and physical interruption loop. |
+
+The [S1 bench profiles](../projects/servo/cad/S1/README.md) use a 2804 motor with 180:1 wing and 60:1 helm reduction. These are sizing candidates. The [coupled H1 study](simulation-studies.md) uses a different motor and transmission. Its 2.90 A phase peak is outside the S1 profile. The [S1 current loop](../projects/servo/firmware/README.md) limits the torque-producing command to 0.45 A. The remaining 0.10 A below the phase ceiling allows for switching ripple and measurement error. The positive shunt trip is a separate backup.
+
+Both axes share their supplies. A controller that has permission to move one axis must keep the other locally inhibited. Each S1 needs its own command link and permission line. Before cutting logic power, remove permission, confirm both bridges disabled, open motor power and release the signal lines. A reset requires fresh authorization.
+
+Each S1 has its own brake across the motor bus downstream of the physical stop. A voltage reference turns on a resistor bank even if the logic supply is off. I sized each bank to take the first pulse alone because one may switch before the other. This dissipates electrical energy that reaches the bus. It cannot guarantee deceleration while the motor phases coast.
+
+I selected the [DFRobot FIT1034](https://www.dfrobot.com/product-3005.html) with its integrated rotor encoder for both axes. The four-cell pack feeds the motor bridge directly. The supplier lists operation up to 16 V. The controller accepts a fully charged 16.8 V pack and limits the effective voltage command to 16 V. Reserving 2 µs per cycle for current measurement lowers the full-charge ceiling to 15.96 V. The winding still sees individual full-bus pulses. I need to verify those pulses and the [thermal margins](simulation-studies.md#how-much-current-can-s1-command) in the assembled drive.
+
+```sysml-view BlueDogScience::ServoPower direction=LR
+```
 
 ## What stays ashore?
 
@@ -79,7 +106,7 @@ package Page_science {
 
 SC-011 applies to every fitted image that supports replacement and all project firmware. The gateway, vessel controller and power supervisor must each be recoverable when their normal communication partner is unavailable.
 
-The [bank supervisor](../cad/power/PS1/README.md) can power the vessel controller with its drive outputs inhibited. Its own update must survive loss of that controller. Stage locally, update only one supervisor at a time and retain a known-good boot path. The [supervisor interface](../models/vehicle/architecture/power-supervisor.sysml) carries expiring requests and independent voltage feedback. The proposed boat has one main controller. I need to demonstrate recovery while that controller is offline. Reset invalidates the previous authority.
+The [bank supervisor](../projects/power_supervisor/cad/README.md) can power the vessel controller with its drive outputs inhibited. Its own update must survive loss of that controller. Stage locally, update only one supervisor at a time and retain a known-good boot path. The [supervisor interface](../models/vehicle/architecture/power-supervisor.sysml) carries expiring requests and independent voltage feedback. The proposed boat has one main controller. I need to demonstrate recovery while that controller is offline. Reset invalidates the previous authority.
 
 I selected the [SARA-R510S-01B cellular module](../models/science/mission.sysml) for the combined mast carrier. The gateway owns its local 1.8 V serial interface, with hardware flow control and wake signals. The proposed two-contact rotary link multiplexes traffic between the gateway and the hull. A report from the N1 travels over a local serial port and through the gateway to the vessel controller. The [service model](../models/science/updates.sysml) defines logical sessions over those links. The detailed electrical routing, timing, storage capacity and fault containment still need proof.
 

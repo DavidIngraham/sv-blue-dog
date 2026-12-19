@@ -8,7 +8,10 @@ from tools.boat_analysis.model.runtime import ROOT
 
 def test_wing_geometry_preserves_missing_data_and_source_identity():
     r = baseline_record("wing-geometry.json")
-    assert hashlib.sha256((ROOT / r["source"]).read_bytes()).hexdigest() == r["sha256"]
+    # The acquisition record retains the path at the original revision.
+    assert r["source"] == "cad/SweptCrescentWing.STEP"
+    source = ROOT / "projects/boat_assembly" / r["source"]
+    assert hashlib.sha256(source.read_bytes()).hexdigest() == r["sha256"]
     assert r["units"] == "mm"
     for p in r["profiles"]:
         assert len(p["x_mm"]) == len(p["upper_mm"]) == len(p["lower_mm"])

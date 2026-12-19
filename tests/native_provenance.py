@@ -19,7 +19,7 @@ def native_run_provenance(record_testsuite_property):
         ROOT / "uv.lock",
         *(
             path
-            for folder in ("tools/boat_analysis", "packages/sysml-python")
+            for folder in ("tools/boat_analysis", "libraries/sysml-python")
             for path in (ROOT / folder).rglob("*.py")
             if not {".venv", "generated", "__pycache__"}.intersection(path.parts)
         ),

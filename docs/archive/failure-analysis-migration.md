@@ -10,7 +10,7 @@ Failure analysis connects loss of a safety function to the events and common cau
 
 The [Failure Analysis library](../../libraries/failure-analysis/README.md) is an explicit SysML dependency under `libraries/failure-analysis`. It defines events, executable AND/OR gates, review readiness and the `FailureAnalysisViews::ReviewRows` query. The project loader includes its sources with the Blue Dog model, and standalone snapshots retain dependency sources and hashes.
 
-Blue Dog uses the pinned stock OpenSysML runtime identified in [opensysml.json](../../tools/boat_analysis/model/opensysml.json). Native execution evaluates the model logic and tables. The [Python companion](../../tools/failure_analysis) reads public native model facts, validates the supported fault-tree structure and renders Mermaid. Ordinary model views use OpenSysML's renderer. The generic record extension is a separate package in `packages/opensysml-python-extensions`; it does not own Blue Dog failure logic.
+Blue Dog uses the pinned stock OpenSysML runtime identified in [opensysml.json](../../tools/boat_analysis/model/opensysml.json). Native execution evaluates the model logic and tables. The [Python companion](../../tools/failure_analysis) reads public native model facts, validates the supported fault-tree structure and renders Mermaid. Ordinary model views use OpenSysML's renderer. The generic record extension is a separate package in `libraries/opensysml-python-extensions`; it does not own Blue Dog failure logic.
 
 The MCP workspace and runtime revision must match the CLI/client configuration before their results are combined. The [runtime reference](reference/model-runtime.md) explains the native and compiled numerical execution paths.
 

@@ -32,11 +32,11 @@ The [sail subtotal](results.md) includes the battery support, core enclosure, ha
 
 ### Can I afford a removable panel?
 
-**The fixed [F1 receiver](../cad/hull/F1/README.md) would exceed that allowance by about 106 g if printed solid.** Even excluding its entire shaped rim leaves about 100 g for the pocket, flange, insert supports and ties. I want to use the rim as a pattern for a lightweight glass return and weigh a section before changing the hull budget. I need the net change after subtracting the skin it replaces. The removable panel, instrument, cable and retained water draw on the lab allowance.
+**The fixed [F1 receiver](../projects/hull/cad/F1/README.md) would exceed that allowance by about 106 g if printed solid.** Even excluding its entire shaped rim leaves about 100 g for the pocket, flange, insert supports and ties. I want to use the rim as a pattern for a lightweight glass return and weigh a section before changing the hull budget. I need the net change after subtracting the skin it replaces. The removable panel, instrument, cable and retained water draw on the lab allowance.
 
 ## How heavy are two keel joints?
 
-The [K1 estimate](../cad/hull/K1/README.md#what-does-the-separation-cost) adds **589 g** to the 19.99 kg integral reference, keeping 8 kg of ballast. The assembled boat would weigh about **20.58 kg**. This alternative replaces the C1 keel lid and uses an aft lab instead of F1. I subtract the 147 g lid and straps once.
+The [K1 estimate](../projects/hull/cad/K1/README.md#what-does-the-separation-cost) adds **589 g** to the 19.99 kg integral reference, keeping 8 kg of ballast. The assembled boat would weigh about **20.58 kg**. This alternative replaces the C1 keel lid and uses an aft lab instead of F1. I subtract the 147 g lid and straps once.
 
 Four new closing faces account for 334 g. Keys, sockets, pins and floor ties add another 322 g. I allowed 80 g for the remaining fittings and bonds. That leaves a 189 g gap to the provisional 400 g target. I would weigh a cored panel with reinforced bearing lands before reducing the thickness of a loaded joint.
 

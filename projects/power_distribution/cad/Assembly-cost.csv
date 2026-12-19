@@ -1,0 +1,85 @@
+Assembly,Scenario,Cost per usable board,USD
+8S4P,Low,Control,32.3112
+8S4P,Low,Converters,26.163
+8S4P,Low,Headers,6.975
+8S4P,Low,Passives,23.8612
+8S4P,Low,Protection,8.4225
+8S4P,Low,Solar ORing,14.2092
+8S4P,Low,Switches,9.2267
+8S4P,Low,Procurement reserve,2.9029
+8S4P,Low,Bare PCB,7.02
+8S4P,Low,"Setup, stencil, fixtures, review",10.128
+8S4P,Low,Feeder loading,24.174
+8S4P,Low,"SMT, X-ray and packing",5.0342
+8S4P,Low,Local THT and inspection,10.0
+8S4P,Low,TOTAL,180.43
+8S4P,Base,Control,36.318
+8S4P,Base,Converters,29.07
+8S4P,Base,Headers,9.3
+8S4P,Base,Passives,31.815
+8S4P,Base,Protection,11.23
+8S4P,Base,Solar ORing,15.788
+8S4P,Base,Switches,10.3944
+8S4P,Base,Procurement reserve,7.0078
+8S4P,Base,Bare PCB,12
+8S4P,Base,"Setup, stencil, fixtures, review",10.128
+8S4P,Base,Feeder loading,24.174
+8S4P,Base,"SMT, X-ray and packing",5.0342
+8S4P,Base,Local THT and inspection,22.5
+8S4P,Base,TOTAL,224.76
+8S4P,High,Control,42.6407
+8S4P,High,Converters,33.4305
+8S4P,High,Headers,13.95
+8S4P,High,Passives,47.7225
+8S4P,High,Protection,16.845
+8S4P,High,Solar ORing,18.1562
+8S4P,High,Switches,12.2528
+8S4P,High,Procurement reserve,18.4574
+8S4P,High,Bare PCB,24
+8S4P,High,"Setup, stencil, fixtures, review",10.128
+8S4P,High,Feeder loading,24.174
+8S4P,High,"SMT, X-ray and packing",5.0342
+8S4P,High,Local THT and inspection,54.1667
+8S4P,High,TOTAL,320.96
+12S8P,Low,Control,32.3112
+12S8P,Low,Converters,26.163
+12S8P,Low,Headers,6.975
+12S8P,Low,Passives,24.1012
+12S8P,Low,Protection,10.1025
+12S8P,Low,Solar ORing,26.1965
+12S8P,Low,Switches,11.3068
+12S8P,Low,Procurement reserve,3.3825
+12S8P,Low,Bare PCB,7.02
+12S8P,Low,"Setup, stencil, fixtures, review",10.128
+12S8P,Low,Feeder loading,24.174
+12S8P,Low,"SMT, X-ray and packing",5.1622
+12S8P,Low,Local THT and inspection,10.0
+12S8P,Low,TOTAL,197.02
+12S8P,Base,Control,36.318
+12S8P,Base,Converters,29.07
+12S8P,Base,Headers,9.3
+12S8P,Base,Passives,32.135
+12S8P,Base,Protection,13.47
+12S8P,Base,Solar ORing,29.1072
+12S8P,Base,Switches,12.7056
+12S8P,Base,Procurement reserve,8.0993
+12S8P,Base,Bare PCB,12
+12S8P,Base,"Setup, stencil, fixtures, review",10.128
+12S8P,Base,Feeder loading,24.174
+12S8P,Base,"SMT, X-ray and packing",5.1622
+12S8P,Base,Local THT and inspection,22.5
+12S8P,Base,TOTAL,244.17
+12S8P,High,Control,42.6407
+12S8P,High,Converters,33.4305
+12S8P,High,Headers,13.95
+12S8P,High,Passives,48.2025
+12S8P,High,Protection,20.205
+12S8P,High,Solar ORing,33.4733
+12S8P,High,Switches,14.9107
+12S8P,High,Procurement reserve,21.0752
+12S8P,High,Bare PCB,24
+12S8P,High,"Setup, stencil, fixtures, review",10.128
+12S8P,High,Feeder loading,24.174
+12S8P,High,"SMT, X-ray and packing",5.1622
+12S8P,High,Local THT and inspection,54.1667
+12S8P,High,TOTAL,345.52

@@ -19,9 +19,9 @@ The C6490 SOM exposes five MIPI interfaces; the two-port RUBIK development board
 
 ## How little power can AIS use?
 
-I selected the [N1 mast receiver](../../../cad/ais/node/README.md) for primary traffic watch. Its STM32WL33 samples both frequencies together and decodes reports at the antenna. Four wires carry power and serial data through the moving wing. The vessel controller checks report age and receiver health before associating reports with optical tracks from the C6490.
+I selected the [N1 mast receiver](../../../projects/ais/cad/node/README.md) for primary traffic watch. Its STM32WL33 samples both frequencies together and decodes reports at the antenna. Four wires carry power and serial data through the moving wing. The vessel controller checks report age and receiver health before associating reports with optical tracks from the C6490.
 
-I kept the [dual Si4362](../../../cad/ais/README.md) as the performance benchmark. Its two independent receive paths let me measure how much N1 loses when one ship is much louder than another. Both designs must deliver overlapping reports without scanning.
+I kept the [dual Si4362](../../../projects/ais/cad/README.md) as the performance benchmark. Its two independent receive paths let me measure how much N1 loses when one ship is much louder than another. Both designs must deliver overlapping reports without scanning.
 
 I retained **150 mW continuously** for N1 and the extra vessel processing together. The node alone has a 35 mW target and a provisional 50 mW allowance at its 5 V connector. That leaves 100 mW for host work at the node allowance. The [power budget](../energy.md#current-candidate-budget) takes no credit for unmeasured savings.
 
@@ -42,7 +42,7 @@ The [study inputs](../../../models/configurations/ais.sysml) and [power calculat
 | [Quark A024](https://www.quark-elec.com/product/a024-wireless-ais-receiver/) | $132.15 receiver | 600 mW maximum from the [manual](https://quark-elec.com/doc/QK-A026_manual.pdf#page=15) | Measure actual USB load and buffering. Reference for savings. |
 | [Wegmatt dAISy Mini](https://shop.wegmatt.com/collections/frontpage/products/daisy-mini-ais-receiver) | $85 module | 180 or 350 mW | Integrate 3.3 V serial data and 5 V power. Check availability and time stamping. |
 | [CML CMX7042L4](https://www.digikey.com/en/products/detail/cml-micro/CMX7042L4/9989951) dedicated baseband chip | $23.25 chip | 66 mW at 3.3 V using [20 mA typical](https://cmlmicro.com/products/baseband-processors/) | Supply two radio channel signals, filtering, clocks, control and the correct dual-receive firmware image. Confirm current in that mode. |
-| **Selected** [N1](../../../cad/ais/node/README.md) | Awaiting complete parts quote | 35 mW target at 5 V | Measure continuous local decoding, serial delivery and incremental vessel load. |
+| **Selected** [N1](../../../projects/ais/cad/node/README.md) | Awaiting complete parts quote | 35 mW target at 5 V | Measure continuous local decoding, serial delivery and incremental vessel load. |
 | **Benchmark** dual [Si4362-C2A-GM](https://www.digikey.com/en/products/detail/silicon-labs/SI4362-C2A-GM/6165741) radios | $13.34 pair | 90.4 mW at 3.3 V using 13.7 mA each | Split the antenna feed, filter, recover bits and decode frames on the vessel STM32. The [open dAISy project](https://github.com/astuder/daisy) demonstrates the principle on one radio. Dual reception needs a new test. |
 | [RTL-SDR Blog V4](https://www.rtl-sdr.com/wp-content/uploads/2024/12/RTLSDR_V4_Datasheet_V_1_0.pdf) USB software-defined radio (SDR) | [$29.95 at launch](https://www.rtl-sdr.com/rtl-sdr-blog-v4-dongle-initial-release/) | 1,250–1,350 mW typical at 5 V | Add USB and host processing. Useful for recording and replay. The dongle alone exceeds the A024 allowance. |
 
@@ -56,7 +56,7 @@ An embedded SDR could sample both channels together. Tune to 162 MHz and separat
 
 ### Would an amplifier compensate for a short antenna?
 
-The dual benchmark can accommodate a bypassable low-noise amplifier between the filter and splitter. N1 has neither a splitter nor an external amplifier. The [receiver simulation](../../../reviews/ais_rf/README.md) uses the [KiCad circuit](../../../cad/ais/README.md) and measured splitter data. Both passive paths lose about 4.6 dB. A 15 dB amplifier improves the modeled weak-signal threshold by 7 dB in quiet conditions. With input noise 10 dB above thermal, the improvement falls to 2.6 dB.
+The dual benchmark can accommodate a bypassable low-noise amplifier between the filter and splitter. N1 has neither a splitter nor an external amplifier. The [receiver simulation](../../../projects/ais/analysis/README.md) uses the [KiCad circuit](../../../projects/ais/cad/README.md) and measured splitter data. Both passive paths lose about 4.6 dB. A 15 dB amplifier improves the modeled weak-signal threshold by 7 dB in quiet conditions. With input noise 10 dB above thermal, the improvement falls to 2.6 dB.
 
 The antenna can matter more. At 162 MHz a half wavelength is about 0.93 m, close to the 0.97 m span of the IC-01 wing model. A mast antenna with 50% radiation efficiency and modest mismatch would beat an amplified 1% compact antenna by about 11 dB, even with the mast receiver unamplified. Both efficiencies are examples. The available straight run, conductive structure and wet installation could change the result.
 
@@ -64,9 +64,9 @@ For the dual benchmark I would test 12 dB of gain first. At a nominal 2.5 mA tha
 
 ### Could one radio listen to both AIS channels?
 
-The [40 × 24 mm N1 board](../../../cad/ais/node/README.md) places the radio and processor on a single chip, with two wire arms at the top and a four-pin power and serial connector at the root. Its routed design passes KiCad checks. Continuous decoding and the proposed 35 mW input still need a working prototype.
+The [40 × 24 mm N1 board](../../../projects/ais/cad/node/README.md) places the radio and processor on a single chip, with two wire arms at the top and a four-pin power and serial connector at the root. Its routed design passes KiCad checks. Continuous decoding and the proposed 35 mW input still need a working prototype.
 
-The [single-radio experiment](../../../reviews/ais_rf/single/README.md) digitizes both channels together and separates them in software. This would remove the passive splitter. Both signals then share the gain setting, so a nearby ship can hide a weaker report. I would test the STM32WL33 with its tuning shifted 12.5 kHz below the midpoint and compare it with the dual receiver under identical conditions. The [hand-reflow plan](../../../cad/ais/node/production.md) defines the first build and measurements.
+The [single-radio experiment](../../../projects/ais/analysis/single/README.md) digitizes both channels together and separates them in software. This would remove the passive splitter. Both signals then share the gain setting, so a nearby ship can hide a weaker report. I would test the STM32WL33 with its tuning shifted 12.5 kHz below the midpoint and compare it with the dual receiver under identical conditions. The [hand-reflow plan](../../../projects/ais/cad/node/production.md) defines the first build and measurements.
 
 ### Can the antenna and both radios share a mast board?
 
@@ -74,13 +74,13 @@ For comparison with the N1 wire dipole, the W1 concept fits a **600 × 24 mm AIS
 
 ![Trial board locations on either side of the spar station](../../figures/ais-wing-section.png)
 
-The [KiCad W1 prototype](../../../cad/ais/wing/README.md) turns the AIS board 90 degrees about its vertical axis. The colored areas show assumed populated dimensions. Dashed outlines include 3 mm per face. The board centers are 266 mm apart along the chord, each 5 mm inboard of its calculated limit. Check the mated header, actual wing guides and simultaneous reception before fixing the printed slots.
+The [KiCad W1 prototype](../../../projects/ais/cad/wing/README.md) turns the AIS board 90 degrees about its vertical axis. The colored areas show assumed populated dimensions. Dashed outlines include 3 mm per face. The board centers are 266 mm apart along the chord, each 5 mm inboard of its calculated limit. Check the mated header, actual wing guides and simultaneous reception before fixing the printed slots.
 
 ![Single-board mast receiver concepts and the modeled cost of shortening the radiator](../../figures/ais-mast.png)
 
-The [antenna trade study](../../../reviews/ais_rf/mast.md) compares 19 thin-wire geometries. The 600 mm straight option came within 1.8 dB of the long dipole reference. On a 450 mm board a custom winding and straight tip could recover much of the difference. Its tuning changed substantially when I refined the model. A flat zigzag trace bought only about 0.3 dB over the straight 450 mm version.
+The [antenna trade study](../../../projects/ais/analysis/mast.md) compares 19 thin-wire geometries. The 600 mm straight option came within 1.8 dB of the long dipole reference. On a 450 mm board a custom winding and straight tip could recover much of the difference. Its tuning changed substantially when I refined the model. A flat zigzag trace bought only about 0.3 dB over the straight 450 mm version.
 
-I would compare the [150 mm F3 folded prototype](../../../cad/ais/foil/README.md) to the [171 mm F2 reference](../../../cad/ais/folded/README.md). Each uses two [Taoglas HA.10.A springs](https://cdn.taoglas.com/datasheets/HA.10.A.pdf#page=11), a root-facing header and optional shields. The [installed simulation](../../../reviews/ais_rf/counterpoise.md) puts F3 within 0.66 dB of F2 in the modeled dry and wet wing. I would leave the foil off initially and check both channels with the final harness. If the wing can carry a separate 400 mm radiator, it offers a larger predicted reception margin at the cost of installation length.
+I would compare the [150 mm F3 folded prototype](../../../projects/ais/cad/foil/README.md) to the [171 mm F2 reference](../../../projects/ais/cad/folded/README.md). Each uses two [Taoglas HA.10.A springs](https://cdn.taoglas.com/datasheets/HA.10.A.pdf#page=11), a root-facing header and optional shields. The [installed simulation](../../../projects/ais/analysis/counterpoise.md) puts F3 within 0.66 dB of F2 in the modeled dry and wet wing. I would leave the foil off initially and check both channels with the final harness. If the wing can carry a separate 400 mm radiator, it offers a larger predicted reception margin at the cost of installation length.
 
 ### What I would measure first
 

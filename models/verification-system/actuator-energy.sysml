@@ -14,9 +14,9 @@ package BlueDogActuatorEnergy {
     }
     part experiment {
         ref part control : BlueDogFirmwareArchitecture::VesselControlRust;
-        attribute source : String = "packages/sailing/src/energy.rs";
-        attribute comparison : String = "reviews/sailing_loop/actuator_energy.py";
-        attribute report : String = "reviews/sailing_loop/actuator_energy.md";
+        attribute source : String = "projects/sailing/src/energy.rs";
+        attribute comparison : String = "projects/sailing/analysis/actuator_energy.py";
+        attribute report : String = "projects/sailing/analysis/actuator_energy.md";
         doc /* Bound changes to tracking demand during steady sailing.
          * Retain full maneuver, traffic, boundary, fault and reserve authority.
          * Controller uses estimates, commands and boot time only. */

@@ -10,9 +10,9 @@ package BlueDogUpwindVerification {
     verification def VerifyRates {
         subject simulator : BlueDogSimulationArchitecture::Simulator;
         metadata plannedTest : VerificationCases::VerificationMethod { kind = VerificationCases::VerificationMethodKind::test; }
-        doc /* packages/sailing/src/guidance.rs and river/power.rs.
-         * tests/tooling/runtime/test_upwind.py and reviews/sailing_loop/upwind.py.
-         * See reviews/sailing_loop/upwind.md for virtual evidence. No physical
+        doc /* projects/sailing/src/guidance.rs and river/power.rs.
+         * projects/sailing/tests/test_upwind.py and projects/sailing/analysis/upwind.py.
+         * See projects/sailing/analysis/upwind.md for virtual evidence. No physical
          * actuator, power, solar installation or recovery validation inferred. */
         objective applicability { verify pairedStudy; }
         return verdict : VerificationCases::VerdictKind = VerificationCases::VerdictKind::inconclusive;

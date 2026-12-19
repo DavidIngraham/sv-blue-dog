@@ -47,8 +47,8 @@ package BlueDogWaveEstimation {
     }
     part trial {
         ref part navigation = BlueDogMemsNavigation::primaryTrial;
-        attribute algorithm : String = "packages/sailing/src/wave.rs";
-        attribute study : String = "reviews/sailing_loop/wave_estimation.md";
+        attribute algorithm : String = "projects/sailing/src/wave.rs";
+        attribute study : String = "projects/sailing/analysis/wave_estimation.md";
         attribute selection : String = "estimation_trial";
         doc /* Retain the three-pole V2 comparison. With the trial selected,
          * provide the same heave contract to steady trim. No forecasts
@@ -65,7 +65,7 @@ package BlueDogWaveEstimation {
          * phase and error distributions against held-out trajectories. Pair
          * each issued prediction with CG motion at the exact target instant.
          * Count missing, censored and usable estimates separately. Assess
-         * empirical two-sigma coverage. See packages/sailing/tests/wave.rs.
+         * empirical two-sigma coverage. See projects/sailing/tests/wave.rs.
          * Independent reference motion, uncertainty calibration and limits
          * for specific uses remain open. */
         objective acceptance {

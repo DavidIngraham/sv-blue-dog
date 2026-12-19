@@ -41,9 +41,9 @@ package BlueDogEstimatorEffects {
         ref part installation = BlueDogWingFeedback::trial105;
         ref part controller : BlueDogFirmwareArchitecture::VesselControlRust;
         attribute interfaceName : String = "estimators";
-        attribute implementation : String = "packages/sailing/src/estimators.rs";
-        attribute procedure : String = "reviews/sailing_loop/estimator_effects.py";
-        attribute interpretation : String = "reviews/sailing_loop/estimator_effects.md";
+        attribute implementation : String = "projects/sailing/src/estimators.rs";
+        attribute procedure : String = "projects/sailing/analysis/estimator_effects.py";
+        attribute interpretation : String = "projects/sailing/analysis/estimator_effects.md";
         doc /* Only V2 jobs can supply explicit selectors. Omission preserves
          * the old default or the original estimation_trial combination.
          * Wave monitor sends the three-pole signal to the economy controller

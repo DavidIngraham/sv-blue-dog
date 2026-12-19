@@ -26,7 +26,7 @@ response escalation. [`inland-obligations.sysml`](../../models/libraries/navigat
 traffic separation, restricted visibility, lights/shapes, signals, selected
 annex calculations, special display alternatives, bounded passage agreement,
 distress-signal families, exemption eligibility and combined candidate assessment.
-The [composition model](../../models/vehicle/verification/regression/navigation/composition.sysml)
+The [composition model](../../models/vehicle/verification/regression/navigation/integration-cases.sysml)
 binds assessed observations and native domain results into consistency and combined
 candidate assessments. `run.py` discovers native fixture inputs and invokes the
 shared case runner. Production rule inputs remain required; synthetic fixtures

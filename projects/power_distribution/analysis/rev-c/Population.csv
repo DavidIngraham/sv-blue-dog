@@ -1,0 +1,272 @@
+Ref,Value,Footprint,8S4P,12S8P,Block,Connections by pin number
+J10,P SOLAR,Connector_JST:JST_XH_B8B-XH-A_1x08_P2.50mm_Vertical,fit,fit,P  /  Port,P1P GND P2P P2N P3P GND P4P P4N
+D100,SS24,Diode_SMD:D_SMA,fit,fit,P1   /   Selectable tap,P1P GND
+F100,1.5A 32V,Fuse:Fuse_1206_3216Metric,omit,fit,P1   /   Selectable tap,P1P P1F
+U100,LTC4412,Package_TO_SOT_SMD:TSOT-23-6,omit,fit,P1   /   Selectable tap,P1F GND GND - P1G PV_SUM
+C100,1u 25V,Capacitor_SMD:C_0603_1608Metric,omit,fit,P1   /   Selectable tap,P1F GND
+Q100,AO4407A,Package_SO:SOIC-8_3.9x4.9mm_P1.27mm,omit,fit,P1   /   Selectable tap,PV_SUM PV_SUM PV_SUM P1G P1F P1F P1F P1F
+R100,470k,Resistor_SMD:R_0805_2012Metric,omit,fit,P1   /   Selectable tap,P1F GND
+D101,SS24,Diode_SMD:D_SMA,fit,fit,P2   /   Selectable return,P2P P2N
+R111,0R  PAIR,Resistor_SMD:R_1206_3216Metric,fit,omit,P2   /   Selectable return,P1P P2N
+R121,0R  SOLO,Resistor_SMD:R_1206_3216Metric,omit,fit,P2   /   Selectable return,P2N GND
+F101,1.5A 32V,Fuse:Fuse_1206_3216Metric,fit,fit,P2   /   Selectable return,P2P P2F
+U101,LTC4412,Package_TO_SOT_SMD:TSOT-23-6,fit,fit,P2   /   Selectable return,P2F GND GND - P2G PV_SUM
+C101,1u 25V,Capacitor_SMD:C_0603_1608Metric,fit,fit,P2   /   Selectable return,P2F GND
+Q101,AO4407A,Package_SO:SOIC-8_3.9x4.9mm_P1.27mm,fit,fit,P2   /   Selectable return,PV_SUM PV_SUM PV_SUM P2G P2F P2F P2F P2F
+R101,470k,Resistor_SMD:R_0805_2012Metric,fit,fit,P2   /   Selectable return,P2F GND
+D102,SS24,Diode_SMD:D_SMA,fit,fit,P3   /   Selectable tap,P3P GND
+F102,1.5A 32V,Fuse:Fuse_1206_3216Metric,omit,fit,P3   /   Selectable tap,P3P P3F
+U102,LTC4412,Package_TO_SOT_SMD:TSOT-23-6,omit,fit,P3   /   Selectable tap,P3F GND GND - P3G PV_SUM
+C102,1u 25V,Capacitor_SMD:C_0603_1608Metric,omit,fit,P3   /   Selectable tap,P3F GND
+Q102,AO4407A,Package_SO:SOIC-8_3.9x4.9mm_P1.27mm,omit,fit,P3   /   Selectable tap,PV_SUM PV_SUM PV_SUM P3G P3F P3F P3F P3F
+R102,470k,Resistor_SMD:R_0805_2012Metric,omit,fit,P3   /   Selectable tap,P3F GND
+D103,SS24,Diode_SMD:D_SMA,fit,fit,P4   /   Selectable return,P4P P4N
+R113,0R  PAIR,Resistor_SMD:R_1206_3216Metric,fit,omit,P4   /   Selectable return,P3P P4N
+R123,0R  SOLO,Resistor_SMD:R_1206_3216Metric,omit,fit,P4   /   Selectable return,P4N GND
+F103,1.5A 32V,Fuse:Fuse_1206_3216Metric,fit,fit,P4   /   Selectable return,P4P P4F
+U103,LTC4412,Package_TO_SOT_SMD:TSOT-23-6,fit,fit,P4   /   Selectable return,P4F GND GND - P4G PV_SUM
+C103,1u 25V,Capacitor_SMD:C_0603_1608Metric,fit,fit,P4   /   Selectable return,P4F GND
+Q103,AO4407A,Package_SO:SOIC-8_3.9x4.9mm_P1.27mm,fit,fit,P4   /   Selectable return,PV_SUM PV_SUM PV_SUM P4G P4F P4F P4F P4F
+R103,470k,Resistor_SMD:R_0805_2012Metric,fit,fit,P4   /   Selectable return,P4F GND
+J11,S SOLAR,Connector_JST:JST_XH_B8B-XH-A_1x08_P2.50mm_Vertical,fit,fit,S  /  Starboard,S1P GND S2P S2N S3P GND S4P S4N
+D104,SS24,Diode_SMD:D_SMA,fit,fit,S1   /   Selectable tap,S1P GND
+F104,1.5A 32V,Fuse:Fuse_1206_3216Metric,omit,fit,S1   /   Selectable tap,S1P S1F
+U104,LTC4412,Package_TO_SOT_SMD:TSOT-23-6,omit,fit,S1   /   Selectable tap,S1F GND GND - S1G PV_SUM
+C104,1u 25V,Capacitor_SMD:C_0603_1608Metric,omit,fit,S1   /   Selectable tap,S1F GND
+Q104,AO4407A,Package_SO:SOIC-8_3.9x4.9mm_P1.27mm,omit,fit,S1   /   Selectable tap,PV_SUM PV_SUM PV_SUM S1G S1F S1F S1F S1F
+R104,470k,Resistor_SMD:R_0805_2012Metric,omit,fit,S1   /   Selectable tap,S1F GND
+D105,SS24,Diode_SMD:D_SMA,fit,fit,S2   /   Selectable return,S2P S2N
+R115,0R  PAIR,Resistor_SMD:R_1206_3216Metric,fit,omit,S2   /   Selectable return,S1P S2N
+R125,0R  SOLO,Resistor_SMD:R_1206_3216Metric,omit,fit,S2   /   Selectable return,S2N GND
+F105,1.5A 32V,Fuse:Fuse_1206_3216Metric,fit,fit,S2   /   Selectable return,S2P S2F
+U105,LTC4412,Package_TO_SOT_SMD:TSOT-23-6,fit,fit,S2   /   Selectable return,S2F GND GND - S2G PV_SUM
+C105,1u 25V,Capacitor_SMD:C_0603_1608Metric,fit,fit,S2   /   Selectable return,S2F GND
+Q105,AO4407A,Package_SO:SOIC-8_3.9x4.9mm_P1.27mm,fit,fit,S2   /   Selectable return,PV_SUM PV_SUM PV_SUM S2G S2F S2F S2F S2F
+R105,470k,Resistor_SMD:R_0805_2012Metric,fit,fit,S2   /   Selectable return,S2F GND
+D106,SS24,Diode_SMD:D_SMA,fit,fit,S3   /   Selectable tap,S3P GND
+F106,1.5A 32V,Fuse:Fuse_1206_3216Metric,omit,fit,S3   /   Selectable tap,S3P S3F
+U106,LTC4412,Package_TO_SOT_SMD:TSOT-23-6,omit,fit,S3   /   Selectable tap,S3F GND GND - S3G PV_SUM
+C106,1u 25V,Capacitor_SMD:C_0603_1608Metric,omit,fit,S3   /   Selectable tap,S3F GND
+Q106,AO4407A,Package_SO:SOIC-8_3.9x4.9mm_P1.27mm,omit,fit,S3   /   Selectable tap,PV_SUM PV_SUM PV_SUM S3G S3F S3F S3F S3F
+R106,470k,Resistor_SMD:R_0805_2012Metric,omit,fit,S3   /   Selectable tap,S3F GND
+D107,SS24,Diode_SMD:D_SMA,fit,fit,S4   /   Selectable return,S4P S4N
+R117,0R  PAIR,Resistor_SMD:R_1206_3216Metric,fit,omit,S4   /   Selectable return,S3P S4N
+R127,0R  SOLO,Resistor_SMD:R_1206_3216Metric,omit,fit,S4   /   Selectable return,S4N GND
+F107,1.5A 32V,Fuse:Fuse_1206_3216Metric,fit,fit,S4   /   Selectable return,S4P S4F
+U107,LTC4412,Package_TO_SOT_SMD:TSOT-23-6,fit,fit,S4   /   Selectable return,S4F GND GND - S4G PV_SUM
+C107,1u 25V,Capacitor_SMD:C_0603_1608Metric,fit,fit,S4   /   Selectable return,S4F GND
+Q107,AO4407A,Package_SO:SOIC-8_3.9x4.9mm_P1.27mm,fit,fit,S4   /   Selectable return,PV_SUM PV_SUM PV_SUM S4G S4F S4F S4F S4F
+R107,470k,Resistor_SMD:R_0805_2012Metric,fit,fit,S4   /   Selectable return,S4F GND
+J12,PV ISOLATE,Connector_Molex:Molex_Mini-Fit_Jr_5566-04A_2x02_P4.20mm_Vertical,fit,fit,Solar isolation / service loop,PV_SUM PV_SUM PV_LINK PV_LINK
+Q12,AO4407A,Package_SO:SOIC-8_3.9x4.9mm_P1.27mm,fit,fit,Solar isolation / service loop,PV_MID PV_MID PV_MID PV_GATE PV_LINK PV_LINK PV_LINK PV_LINK
+Q13,AO4407A,Package_SO:SOIC-8_3.9x4.9mm_P1.27mm,fit,fit,Solar isolation / service loop,PV_MID PV_MID PV_MID PV_GATE PV_IN PV_IN PV_IN PV_IN
+R132,47k,Resistor_SMD:R_0805_2012Metric,fit,fit,Solar isolation / service loop,PV_MID PV_GATE
+D110,10V,Diode_SMD:D_SOD-123,fit,fit,Solar isolation / service loop,PV_MID PV_GATE
+R133,1k,Resistor_SMD:R_0805_2012Metric,fit,fit,Solar isolation / service loop,PV_GATE PV_PULL
+Q14,2N7002,Package_TO_SOT_SMD:SOT-23,fit,fit,Solar isolation / service loop,CHG_ALLOW GND PV_PULL
+R134,100k,Resistor_SMD:R_0805_2012Metric,fit,fit,Solar isolation / service loop,CHG_ALLOW GND
+U20,BQ25756ERRVR,Package_DFN_QFN:QFN-36-1EP_5x6mm_P0.5mm_EP3.6x4.6mm,fit,fit,MPPT / four-switch charge control,CH_SCL CH_SDA CH_INT ST1 ST2 PV_OK CE_N TS ICHG ILIM FBG FB BAT_SNS OUT_SNS - - GND SW_B GH_B BST_B GL_B GND REGN REGN GL_A BST_A GH_A SW_A IN_SNS PV_SNS - PV_IN PV_IN PV_IN OV FREQ GND
+Q20,AOSP36326C,Package_SO:SOIC-8_3.9x4.9mm_P1.27mm,fit,fit,Power bridge / low ESR,SW_A SW_A SW_A GH_A BUCK_IN BUCK_IN BUCK_IN BUCK_IN
+Q21,AOSP36326C,Package_SO:SOIC-8_3.9x4.9mm_P1.27mm,fit,fit,Power bridge / low ESR,GND GND GND GL_A SW_A SW_A SW_A SW_A
+Q22,AOSP36326C,Package_SO:SOIC-8_3.9x4.9mm_P1.27mm,fit,fit,Power bridge / low ESR,SW_B SW_B SW_B GH_B BOOST_OUT BOOST_OUT BOOST_OUT BOOST_OUT
+Q23,AOSP36326C,Package_SO:SOIC-8_3.9x4.9mm_P1.27mm,fit,fit,Power bridge / low ESR,GND GND GND GL_B SW_B SW_B SW_B SW_B
+L20,10uH XAL7070,Inductor_SMD:L_Coilcraft_XAL7070-XXX,fit,fit,Power bridge / low ESR,SW_A SW_B
+C200,22u 35V,Capacitor_SMD:C_1206_3216Metric,fit,fit,Power bridge / low ESR,BUCK_IN GND
+C201,22u 35V,Capacitor_SMD:C_1206_3216Metric,fit,fit,Power bridge / low ESR,BUCK_IN GND
+C202,22u 35V,Capacitor_SMD:C_1206_3216Metric,fit,fit,Power bridge / low ESR,BOOST_OUT GND
+C203,22u 35V,Capacitor_SMD:C_1206_3216Metric,fit,fit,Power bridge / low ESR,BOOST_OUT GND
+C204,100n 50V,Capacitor_SMD:C_0603_1608Metric,fit,fit,Power bridge / low ESR,BUCK_IN GND
+C205,100n 50V,Capacitor_SMD:C_0603_1608Metric,fit,fit,Power bridge / low ESR,BOOST_OUT GND
+R200,2m 1%,Resistor_SMD:R_2512_6332Metric,fit,fit,Power bridge / low ESR,PV_IN BUCK_IN
+R201,5m 1%,Resistor_SMD:R_2512_6332Metric,fit,fit,Power bridge / low ESR,BOOST_OUT BAT_CHG
+R202,0R sense,Resistor_SMD:R_0603_1608Metric,fit,fit,Kelvin filter / output and input,PV_IN PV_SNS
+R203,0R sense,Resistor_SMD:R_0603_1608Metric,fit,fit,Kelvin filter / output and input,BUCK_IN IN_SNS
+R204,0R sense,Resistor_SMD:R_0603_1608Metric,fit,fit,Kelvin filter / output and input,BAT_CHG BAT_SNS
+R205,0R sense,Resistor_SMD:R_0603_1608Metric,fit,fit,Kelvin filter / output and input,BOOST_OUT OUT_SNS
+C206,470n 25V,Capacitor_SMD:C_0603_1608Metric,fit,fit,Kelvin filter / output and input,PV_SNS IN_SNS
+C207,470n 25V,Capacitor_SMD:C_0603_1608Metric,fit,fit,Kelvin filter / output and input,BAT_SNS OUT_SNS
+C208,100n 50V,Capacitor_SMD:C_0603_1608Metric,fit,fit,Kelvin filter / output and input,PV_SNS GND
+C209,100n 50V,Capacitor_SMD:C_0603_1608Metric,fit,fit,Kelvin filter / output and input,OUT_SNS GND
+C210,1u 35V,Capacitor_SMD:C_0603_1608Metric,fit,fit,Kelvin filter / output and input,PV_IN GND
+C211,4u7 16V,Capacitor_SMD:C_0805_2012Metric,fit,fit,Kelvin filter / output and input,REGN GND
+C212,4u7 16V,Capacitor_SMD:C_0805_2012Metric,fit,fit,Kelvin filter / output and input,REGN GND
+C213,100n 16V,Capacitor_SMD:C_0603_1608Metric,fit,fit,Kelvin filter / output and input,BST_A SW_A
+C214,100n 16V,Capacitor_SMD:C_0603_1608Metric,fit,fit,Kelvin filter / output and input,BST_B SW_B
+R210,133k,Resistor_SMD:R_0603_1608Metric,fit,fit,Regulation / temperature,FREQ GND
+R211,100k,Resistor_SMD:R_0603_1608Metric,fit,fit,Regulation / temperature,PV_IN OV
+R212,10k,Resistor_SMD:R_0603_1608Metric,fit,fit,Regulation / temperature,OV GND
+R213,24k9,Resistor_SMD:R_0603_1608Metric,fit,fit,Regulation / temperature,ICHG GND
+R214,11k,Resistor_SMD:R_0603_1608Metric,fit,fit,Regulation / temperature,ILIM GND
+R215,240k 0.1%,Resistor_SMD:R_0603_1608Metric,fit,fit,Regulation / temperature,BAT_SNS FB
+R216,24k9 0.1%,Resistor_SMD:R_0603_1608Metric,fit,fit,Regulation / temperature,FB FBG
+R217,5k23,Resistor_SMD:R_0603_1608Metric,fit,fit,Regulation / temperature,REGN TS
+R218,30k1,Resistor_SMD:R_0603_1608Metric,fit,fit,Regulation / temperature,TS GND
+R219,10k,Resistor_SMD:R_0603_1608Metric,fit,fit,Regulation / temperature,REGN CE_N
+R220,22k,Resistor_SMD:R_0603_1608Metric,fit,fit,Regulation / temperature,CE_N GND
+J20,PACK NTC,Connector_JST:JST_XH_B2B-XH-A_1x02_P2.50mm_Vertical,fit,fit,Regulation / temperature,TS GND
+Q24,2N7002,Package_TO_SOT_SMD:SOT-23,fit,fit,Regulation / temperature,CHG_ALLOW GND CE_N
+F20,3A 32V,Fuse:Fuse_1206_3216Metric,fit,fit,Regulation / temperature,BAT_CHG BANK
+R230,10k,Resistor_SMD:R_0603_1608Metric,fit,fit,Supervisory interface,AON_3V3 CH_SCL
+R231,10k,Resistor_SMD:R_0603_1608Metric,fit,fit,Supervisory interface,AON_3V3 CH_SDA
+R232,10k,Resistor_SMD:R_0603_1608Metric,fit,fit,Supervisory interface,AON_3V3 CH_INT
+R233,10k,Resistor_SMD:R_0603_1608Metric,fit,fit,Supervisory interface,AON_3V3 ST1
+R234,10k,Resistor_SMD:R_0603_1608Metric,fit,fit,Supervisory interface,AON_3V3 ST2
+R235,10k,Resistor_SMD:R_0603_1608Metric,fit,fit,Supervisory interface,AON_3V3 PV_OK
+U21,SN74LVC1G08,Package_TO_SOT_SMD:SOT-23-5,fit,fit,Supervisory interface,CHG_REQ PACK_PERMIT GND CHG_ALLOW AON_3V3
+C215,100n,Capacitor_SMD:C_0603_1608Metric,fit,fit,Supervisory interface,AON_3V3 GND
+R236,100k,Resistor_SMD:R_0805_2012Metric,fit,fit,Supervisory interface,CHG_REQ GND
+R237,100k,Resistor_SMD:R_0805_2012Metric,fit,fit,Supervisory interface,PACK_PERMIT GND
+U1,TPS62177DQC,Package_DFN_QFN:TDFN-10-1EP_2x3mm_P0.5mm_EP0.9x2mm,fit,fit,Always-on regulator,GND BANK BANK GND GND GND RESET_N AON_3V3 SW_PS AON_3V3 GND
+C1,10u 50V,Capacitor_SMD:C_1206_3216Metric,fit,fit,Always-on regulator,BANK GND
+L1,10uH LPS4018,Inductor_SMD:L_Coilcraft_LPS4018,fit,fit,Always-on regulator,SW_PS AON_3V3
+C2,22u 10V,Capacitor_SMD:C_1206_3216Metric,fit,fit,Always-on regulator,AON_3V3 GND
+U2,TPS3808G01,Package_TO_SOT_SMD:SOT-23-6,fit,fit,Brownout / reset,BUS_OK GND RESET_N - VSENSE AON_3V3
+C3,100n,Capacitor_SMD:C_0603_1608Metric,fit,fit,Brownout / reset,AON_3V3 GND
+R1,47k,Resistor_SMD:R_0805_2012Metric,fit,fit,Brownout / reset,AON_3V3 RESET_N
+R2,267k 0.1%,Resistor_SMD:R_0805_2012Metric,fit,fit,Brownout / reset,BANK VSENSE
+R3,10k 0.1%,Resistor_SMD:R_0805_2012Metric,fit,fit,Brownout / reset,VSENSE GND
+R4,47k,Resistor_SMD:R_0805_2012Metric,fit,fit,Brownout / reset,AON_3V3 BUS_OK
+R5,100k,Resistor_SMD:R_0805_2012Metric,fit,fit,Brownout / reset,KICK GND
+U3,TPS3431SDRB,Package_DFN_QFN:Texas_DRB0008A,fit,fit,Independent scan and host watchdogs,AON_3V3 - AON_3V3 GND AON_3V3 KICK RESET_N - GND
+C4,100n,Capacitor_SMD:C_0603_1608Metric,fit,fit,Independent scan and host watchdogs,AON_3V3 GND
+U7,TPS3431SDRB,Package_DFN_QFN:Texas_DRB0008A,fit,fit,Independent scan and host watchdogs,AON_3V3 - HOST_EN GND AON_3V3 HEART HOST_WD - GND
+C8,100n,Capacitor_SMD:C_0603_1608Metric,fit,fit,Independent scan and host watchdogs,AON_3V3 GND
+R14,47k,Resistor_SMD:R_0805_2012Metric,fit,fit,Independent scan and host watchdogs,AON_3V3 HOST_WD
+R15,100k,Resistor_SMD:R_0805_2012Metric,fit,fit,Independent scan and host watchdogs,HEART GND
+U8,SN74LVC1G08,Package_TO_SOT_SMD:SOT-23-5,fit,fit,Independent scan and host watchdogs,HOST_WD HOST_EN GND HOST_OK AON_3V3
+C9,100n,Capacitor_SMD:C_0603_1608Metric,fit,fit,Independent scan and host watchdogs,AON_3V3 GND
+U4,SN74HCS21PW,Package_SO:TSSOP-14_4.4x5mm_P0.65mm,fit,fit,Reset-dominant hardware permit,BUS_OK RESET_N - LOCAL_RUN HOST_OK OK_A GND OK_B RAIL_OK OWNER_OK - MOTION_OK PS1_OK AON_3V3
+U5,SN74LVC1G08,Package_TO_SOT_SMD:SOT-23-5,fit,fit,Reset-dominant hardware permit,OK_A OK_B GND CLEAR_N AON_3V3
+U6,SN74LVC1G74DCT,Package_SO:SSOP-8_2.95x2.8mm_P0.65mm,fit,fit,Reset-dominant hardware permit,ARM AON_3V3 - GND DRIVE_EN CLEAR_N AON_3V3 AON_3V3
+C5,100n,Capacitor_SMD:C_0603_1608Metric,fit,fit,Reset-dominant hardware permit,AON_3V3 GND
+C6,100n,Capacitor_SMD:C_0603_1608Metric,fit,fit,Reset-dominant hardware permit,AON_3V3 GND
+C7,100n,Capacitor_SMD:C_0603_1608Metric,fit,fit,Reset-dominant hardware permit,AON_3V3 GND
+R6,100k,Resistor_SMD:R_0603_1608Metric,fit,fit,Reset-dominant hardware permit,LOCAL_RUN GND
+R7,100k,Resistor_SMD:R_0603_1608Metric,fit,fit,Reset-dominant hardware permit,HOST_OK GND
+R8,100k,Resistor_SMD:R_0603_1608Metric,fit,fit,Reset-dominant hardware permit,RAIL_OK GND
+R9,100k,Resistor_SMD:R_0603_1608Metric,fit,fit,Reset-dominant hardware permit,OWNER_OK GND
+R10,100k,Resistor_SMD:R_0603_1608Metric,fit,fit,Reset-dominant hardware permit,MOTION_OK GND
+R11,100k,Resistor_SMD:R_0603_1608Metric,fit,fit,Reset-dominant hardware permit,PS1_OK GND
+R12,100k,Resistor_SMD:R_0603_1608Metric,fit,fit,Reset-dominant hardware permit,ARM GND
+R13,10k,Resistor_SMD:R_0603_1608Metric,fit,fit,Reset-dominant hardware permit,DRIVE_EN GND
+J3,PERMITS,Connector_JST:JST_XH_B6B-XH-A_1x06_P2.50mm_Vertical,fit,fit,Reset-dominant hardware permit,LOCAL_RUN HEART RAIL_OK OWNER_OK MOTION_OK GND
+U30,STM32U575RIT6Q,Package_QFP:LQFP-64_10x10mm_P0.5mm,fit,fit,PS1 / internal clock,AON_3V3 PACK_ALERT PV_OK ST1 ST2 CH_INT RESET_N ADC_BANK ADC_5 ADC_3 ADC_12 GND AON_3V3 ADC_VM ADC_ESC KICK BUS_OK GND AON_3V3 FR_CS FR_CLK FR_DI FR_DO HOST_EN NAV_EN RADIO_EN LAB_EN LX AON_3V3 GND CORE11 GND AON_3V3 LOGIC_EN PS1_OK ARM CHG_REQ ESC_EN HOST_OK LOCAL_RUN MOTION_OK HOST_TX HOST_RX RAIL_OK OWNER_OK SWDIO GND AON_3V3 SWCLK PACK_PERMIT DRIVE_EN PACK_SCL PACK_SDA - - - - CH_SCL CH_SDA BOOT - CORE11 GND AON_3V3
+C300,100n,Capacitor_SMD:C_0603_1608Metric,fit,fit,PS1 / internal clock,AON_3V3 GND
+C301,100n,Capacitor_SMD:C_0603_1608Metric,fit,fit,PS1 / internal clock,AON_3V3 GND
+C302,100n,Capacitor_SMD:C_0603_1608Metric,fit,fit,PS1 / internal clock,AON_3V3 GND
+C303,100n,Capacitor_SMD:C_0603_1608Metric,fit,fit,PS1 / internal clock,AON_3V3 GND
+C304,100n,Capacitor_SMD:C_0603_1608Metric,fit,fit,PS1 / internal clock,AON_3V3 GND
+C305,100n,Capacitor_SMD:C_0603_1608Metric,fit,fit,PS1 / internal clock,AON_3V3 GND
+C306,100n,Capacitor_SMD:C_0603_1608Metric,fit,fit,PS1 / internal clock,AON_3V3 GND
+C307,100n,Capacitor_SMD:C_0603_1608Metric,fit,fit,PS1 / internal clock,RESET_N GND
+C308,1u,Capacitor_SMD:C_0603_1608Metric,fit,fit,PS1 / internal clock,AON_3V3 GND
+C309,4u7 10V,Capacitor_SMD:C_0805_2012Metric,fit,fit,PS1 / internal clock,AON_3V3 GND
+L30,2u2 0.6A,Inductor_SMD:L_0805_2012Metric,fit,fit,PS1 / internal clock,LX CORE11
+C310,2u2 10V,Capacitor_SMD:C_0805_2012Metric,fit,fit,PS1 / internal clock,CORE11 GND
+C311,2u2 10V,Capacitor_SMD:C_0805_2012Metric,fit,fit,PS1 / internal clock,CORE11 GND
+R300,47k,Resistor_SMD:R_0805_2012Metric,fit,fit,PS1 / internal clock,BOOT GND
+U31,FM25V02A,Package_SO:SOIC-8_3.9x4.9mm_P1.27mm,fit,fit,SPI journal / local debug,FR_CS FR_DI AON_3V3 GND FR_DO FR_CLK AON_3V3 AON_3V3
+C312,100n,Capacitor_SMD:C_0603_1608Metric,fit,fit,SPI journal / local debug,AON_3V3 GND
+R301,47k,Resistor_SMD:R_0805_2012Metric,fit,fit,SPI journal / local debug,AON_3V3 FR_CS
+J30,PS1 SWD,Connector_JST:JST_XH_B6B-XH-A_1x06_P2.50mm_Vertical,fit,fit,SPI journal / local debug,AON_3V3 SWDIO GND RESET_N SWCLK BOOT
+J31,VC1 UART,Connector_JST:JST_XH_B4B-XH-A_1x04_P2.50mm_Vertical,fit,fit,SPI journal / local debug,HOST_TX HOST_RX GND HEART
+J32,BMS LOCAL,Connector_JST:JST_XH_B5B-XH-A_1x05_P2.50mm_Vertical,fit,fit,SPI journal / local debug,PACK_SCL PACK_SDA PACK_ALERT PACK_PERMIT GND
+R302,4k7,Resistor_SMD:R_0805_2012Metric,fit,fit,SPI journal / local debug,AON_3V3 PACK_SCL
+R303,4k7,Resistor_SMD:R_0805_2012Metric,fit,fit,SPI journal / local debug,AON_3V3 PACK_SDA
+R304,4k7,Resistor_SMD:R_0805_2012Metric,fit,fit,SPI journal / local debug,AON_3V3 PACK_ALERT
+R310,150k,Resistor_SMD:R_0805_2012Metric,fit,fit,Load verification / telemetry,BANK ADC_BANK
+R311,22k,Resistor_SMD:R_0805_2012Metric,fit,fit,Load verification / telemetry,ADC_BANK GND
+C320,10n,Capacitor_SMD:C_0603_1608Metric,fit,fit,Load verification / telemetry,ADC_BANK GND
+R312,150k,Resistor_SMD:R_0805_2012Metric,fit,fit,Load verification / telemetry,HOST5 ADC_5
+R313,22k,Resistor_SMD:R_0805_2012Metric,fit,fit,Load verification / telemetry,ADC_5 GND
+C321,10n,Capacitor_SMD:C_0603_1608Metric,fit,fit,Load verification / telemetry,ADC_5 GND
+R314,150k,Resistor_SMD:R_0805_2012Metric,fit,fit,Load verification / telemetry,NAV3 ADC_3
+R315,22k,Resistor_SMD:R_0805_2012Metric,fit,fit,Load verification / telemetry,ADC_3 GND
+C322,10n,Capacitor_SMD:C_0603_1608Metric,fit,fit,Load verification / telemetry,ADC_3 GND
+R316,150k,Resistor_SMD:R_0805_2012Metric,fit,fit,Load verification / telemetry,SERVO12 ADC_12
+R317,22k,Resistor_SMD:R_0805_2012Metric,fit,fit,Load verification / telemetry,ADC_12 GND
+C323,10n,Capacitor_SMD:C_0603_1608Metric,fit,fit,Load verification / telemetry,ADC_12 GND
+R318,150k,Resistor_SMD:R_0805_2012Metric,fit,fit,Load verification / telemetry,VM ADC_VM
+R319,22k,Resistor_SMD:R_0805_2012Metric,fit,fit,Load verification / telemetry,ADC_VM GND
+C324,10n,Capacitor_SMD:C_0603_1608Metric,fit,fit,Load verification / telemetry,ADC_VM GND
+R320,150k,Resistor_SMD:R_0805_2012Metric,fit,fit,Load verification / telemetry,ESC ADC_ESC
+R321,22k,Resistor_SMD:R_0805_2012Metric,fit,fit,Load verification / telemetry,ADC_ESC GND
+C325,10n,Capacitor_SMD:C_0603_1608Metric,fit,fit,Load verification / telemetry,ADC_ESC GND
+J1,4S PACK,Connector_Molex:Molex_Mini-Fit_Jr_5566-04A_2x02_P4.20mm_Vertical,fit,fit,Protected pack interface,BANK BANK GND GND
+D40,SMBJ17A,Diode_SMD:D_SMB,fit,fit,Protected pack interface,BANK GND
+C400,22u 35V,Capacitor_SMD:C_1206_3216Metric,fit,fit,Protected pack interface,BANK GND
+J40,ESC SAFE LOOP,Connector_Molex:Molex_Mini-Fit_Jr_5566-04A_2x02_P4.20mm_Vertical,fit,fit,Protected pack interface,ESC_SW ESC_SW ESC ESC
+J41,ESC OUT,Connector_Molex:Molex_Mini-Fit_Jr_5566-04A_2x02_P4.20mm_Vertical,fit,fit,Protected pack interface,ESC ESC GND GND
+F41,5A 32V,Fuse:Fuse_1206_3216Metric,fit,fit,Protected pack interface,BANK S41
+Q41,AO4407A,Package_SO:SOIC-8_3.9x4.9mm_P1.27mm,fit,fit,Protected pack interface,S41 S41 S41 G41 ESC_SW ESC_SW ESC_SW ESC_SW
+Q81,2N7002,Package_TO_SOT_SMD:SOT-23,fit,fit,Protected pack interface,ESC_EN GND PD41
+R410,47k,Resistor_SMD:R_0603_1608Metric,fit,fit,Protected pack interface,S41 G41
+R411,4k7,Resistor_SMD:R_0603_1608Metric,fit,fit,Protected pack interface,G41 PD41
+R412,100k,Resistor_SMD:R_0603_1608Metric,fit,fit,Protected pack interface,ESC_EN GND
+D41,10V,Diode_SMD:D_SOD-123,fit,fit,Protected pack interface,S41 G41
+F42,1.5A 32V,Fuse:Fuse_1206_3216Metric,fit,fit,Host / navigation / mast,BUS5 S42
+Q42,AO4407A,Package_SO:SOIC-8_3.9x4.9mm_P1.27mm,fit,fit,Host / navigation / mast,S42 S42 S42 G42 HOST5 HOST5 HOST5 HOST5
+Q82,2N7002,Package_TO_SOT_SMD:SOT-23,fit,fit,Host / navigation / mast,HOST_EN GND PD42
+R420,47k,Resistor_SMD:R_0603_1608Metric,fit,fit,Host / navigation / mast,S42 G42
+R421,4k7,Resistor_SMD:R_0603_1608Metric,fit,fit,Host / navigation / mast,G42 PD42
+R422,100k,Resistor_SMD:R_0603_1608Metric,fit,fit,Host / navigation / mast,HOST_EN GND
+J42,HOST5,Connector_JST:JST_XH_B2B-XH-A_1x02_P2.50mm_Vertical,fit,fit,Host / navigation / mast,HOST5 GND
+C410,10u 16V,Capacitor_SMD:C_0805_2012Metric,fit,fit,Host / navigation / mast,HOST5 GND
+F43,1A 32V,Fuse:Fuse_1206_3216Metric,fit,fit,Host / navigation / mast,BUS3 S43
+Q43,AO4407A,Package_SO:SOIC-8_3.9x4.9mm_P1.27mm,fit,fit,Host / navigation / mast,S43 S43 S43 G43 NAV3 NAV3 NAV3 NAV3
+Q83,2N7002,Package_TO_SOT_SMD:SOT-23,fit,fit,Host / navigation / mast,NAV_EN GND PD43
+R430,47k,Resistor_SMD:R_0603_1608Metric,fit,fit,Host / navigation / mast,S43 G43
+R431,4k7,Resistor_SMD:R_0603_1608Metric,fit,fit,Host / navigation / mast,G43 PD43
+R432,100k,Resistor_SMD:R_0603_1608Metric,fit,fit,Host / navigation / mast,NAV_EN GND
+J43,NAV3,Connector_JST:JST_XH_B2B-XH-A_1x02_P2.50mm_Vertical,fit,fit,Host / navigation / mast,NAV3 GND
+C411,10u 16V,Capacitor_SMD:C_0805_2012Metric,fit,fit,Host / navigation / mast,NAV3 GND
+F44,1.5A 32V,Fuse:Fuse_1206_3216Metric,fit,fit,Host / navigation / mast,BUS5 S44
+Q44,AO4407A,Package_SO:SOIC-8_3.9x4.9mm_P1.27mm,fit,fit,Host / navigation / mast,S44 S44 S44 G44 MAST5 MAST5 MAST5 MAST5
+Q84,2N7002,Package_TO_SOT_SMD:SOT-23,fit,fit,Host / navigation / mast,RADIO_EN GND PD44
+R440,47k,Resistor_SMD:R_0603_1608Metric,fit,fit,Host / navigation / mast,S44 G44
+R441,4k7,Resistor_SMD:R_0603_1608Metric,fit,fit,Host / navigation / mast,G44 PD44
+R442,100k,Resistor_SMD:R_0603_1608Metric,fit,fit,Host / navigation / mast,RADIO_EN GND
+J44,MAST5,Connector_JST:JST_XH_B2B-XH-A_1x02_P2.50mm_Vertical,fit,fit,Host / navigation / mast,MAST5 GND
+C412,10u 16V,Capacitor_SMD:C_0805_2012Metric,fit,fit,Host / navigation / mast,MAST5 GND
+U40,TSR 2-2450,Converter_DCDC:Converter_DCDC_TRACO_TSR2-xxxx_THT,fit,fit,DC service conversion,BANK GND BUS5
+C420,10u 35V,Capacitor_SMD:C_1206_3216Metric,fit,fit,DC service conversion,BANK GND
+C422,10u 16V,Capacitor_SMD:C_0805_2012Metric,fit,fit,DC service conversion,BUS5 GND
+U41,TSR 2-2433,Converter_DCDC:Converter_DCDC_TRACO_TSR2-xxxx_THT,fit,fit,DC service conversion,BANK GND BUS3
+C421,10u 35V,Capacitor_SMD:C_1206_3216Metric,fit,fit,DC service conversion,BANK GND
+C423,10u 16V,Capacitor_SMD:C_0805_2012Metric,fit,fit,DC service conversion,BUS3 GND
+F50,4A 32V,Fuse:Fuse_1206_3216Metric,fit,fit,Drive supply and local interruption,BANK S50
+Q50,AO4407A,Package_SO:SOIC-8_3.9x4.9mm_P1.27mm,fit,fit,Drive supply and local interruption,S50 S50 S50 G50 DRV_IN DRV_IN DRV_IN DRV_IN
+Q90,2N7002,Package_TO_SOT_SMD:SOT-23,fit,fit,Drive supply and local interruption,LOGIC_EN GND PD50
+R500,47k,Resistor_SMD:R_0603_1608Metric,fit,fit,Drive supply and local interruption,S50 G50
+R501,4k7,Resistor_SMD:R_0603_1608Metric,fit,fit,Drive supply and local interruption,G50 PD50
+R502,100k,Resistor_SMD:R_0603_1608Metric,fit,fit,Drive supply and local interruption,LOGIC_EN GND
+C500,100n 25V,Capacitor_SMD:C_0603_1608Metric,fit,fit,Drive supply and local interruption,G50 DRV_IN
+D50,10V,Diode_SMD:D_SOD-123,fit,fit,Drive supply and local interruption,S50 G50
+F51,2A 32V,Fuse:Fuse_1206_3216Metric,fit,fit,Drive supply and local interruption,BANK S51
+Q51,AO4407A,Package_SO:SOIC-8_3.9x4.9mm_P1.27mm,fit,fit,Drive supply and local interruption,S51 S51 S51 G51 LAB_IN LAB_IN LAB_IN LAB_IN
+Q91,2N7002,Package_TO_SOT_SMD:SOT-23,fit,fit,Drive supply and local interruption,LAB_EN GND PD51
+R510,47k,Resistor_SMD:R_0603_1608Metric,fit,fit,Drive supply and local interruption,S51 G51
+R511,4k7,Resistor_SMD:R_0603_1608Metric,fit,fit,Drive supply and local interruption,G51 PD51
+R512,100k,Resistor_SMD:R_0603_1608Metric,fit,fit,Drive supply and local interruption,LAB_EN GND
+C510,100n 25V,Capacitor_SMD:C_0603_1608Metric,fit,fit,Drive supply and local interruption,G51 LAB_IN
+D51,10V,Diode_SMD:D_SOD-123,fit,fit,Drive supply and local interruption,S51 G51
+F52,3A 32V,Fuse:Fuse_1206_3216Metric,fit,fit,Drive supply and local interruption,SERVO12 S52
+Q52,AO4407A,Package_SO:SOIC-8_3.9x4.9mm_P1.27mm,fit,fit,Drive supply and local interruption,S52 S52 S52 G52 VM_SW VM_SW VM_SW VM_SW
+Q92,2N7002,Package_TO_SOT_SMD:SOT-23,fit,fit,Drive supply and local interruption,DRIVE_EN GND PD52
+R520,47k,Resistor_SMD:R_0603_1608Metric,fit,fit,Drive supply and local interruption,S52 G52
+R521,4k7,Resistor_SMD:R_0603_1608Metric,fit,fit,Drive supply and local interruption,G52 PD52
+R522,100k,Resistor_SMD:R_0603_1608Metric,fit,fit,Drive supply and local interruption,DRIVE_EN GND
+J50,VM STOP,Connector_Molex:Molex_Mini-Fit_Jr_5566-04A_2x02_P4.20mm_Vertical,fit,fit,Drive supply and local interruption,VM_SW VM_SW VM VM
+J51,WING,Connector_JST:JST_XH_B4B-XH-A_1x04_P2.50mm_Vertical,fit,fit,Drive supply and local interruption,SERVO12 GND VM GND
+J52,HELM,Connector_JST:JST_XH_B4B-XH-A_1x04_P2.50mm_Vertical,fit,fit,Drive supply and local interruption,SERVO12 GND VM GND
+J53,LAB ISO,Connector_JST:JST_XH_B2B-XH-A_1x02_P2.50mm_Vertical,fit,fit,Drive supply and local interruption,LAB_F LAB_RTN
+D59,SMBJ13A,Diode_SMD:D_SMB,fit,fit,Drive supply and local interruption,VM GND
+U50,THN 30-1212,Converter_DCDC:Converter_DCDC_TRACO_THN30-xxxx_THT,fit,fit,Regulated 12 V / isolated laboratory,DRV_IN GND SERVO12 - GND -
+C530,22u 35V,Capacitor_SMD:C_1206_3216Metric,fit,fit,Regulated 12 V / isolated laboratory,DRV_IN GND
+C534,22u 25V,Capacitor_SMD:C_1206_3216Metric,fit,fit,Regulated 12 V / isolated laboratory,SERVO12 GND
+C535,22u 25V,Capacitor_SMD:C_1206_3216Metric,fit,fit,Regulated 12 V / isolated laboratory,SERVO12 GND
+U51,THN 30-1212,Converter_DCDC:Converter_DCDC_TRACO_THN30-xxxx_THT,fit,fit,Regulated 12 V / isolated laboratory,LAB_IN GND LAB12 - LAB_RTN -
+C531,22u 35V,Capacitor_SMD:C_1206_3216Metric,fit,fit,Regulated 12 V / isolated laboratory,LAB_IN GND
+C536,22u 25V,Capacitor_SMD:C_1206_3216Metric,fit,fit,Regulated 12 V / isolated laboratory,LAB12 LAB_RTN
+C537,22u 25V,Capacitor_SMD:C_1206_3216Metric,fit,fit,Regulated 12 V / isolated laboratory,LAB12 LAB_RTN
+F53,1.25A 32V,Fuse:Fuse_1206_3216Metric,fit,fit,Regulated 12 V / isolated laboratory,LAB12 LAB_F

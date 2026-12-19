@@ -2,15 +2,15 @@
 
 29 November 2026. NR-01 is a team-kayak recovery candidate under the owner-approved
 challenge rule requiring a recovery means, with onboard autonomous recovery optional.
-Its [team plan](../../models/missions/team-recovery.sysml) allocates retrieval to
-team members with a kayak; the [configuration allocation](../../models/configurations/recovery-allocation.sysml)
+Its [team plan](../../models/archive/gorge/team-recovery.sysml) allocates retrieval to
+team members with a kayak; the [configuration allocation](../../models/archive/gorge/recovery-allocation.sysml)
 retains primary safety and the provisional onboard hold reserve. Personnel, kayak
 capacity, access, communications-loss search, conditions and response time need
 evidence. IC-01 keeps its selected onboard recovery. Earlier optimization receipts
 belong to their original counterfactual study; this policy change does not rerun
 or qualify those results.
 
-The native [study inputs](study.sysml) reference the complete [NR-01 seed](../../models/configurations/nr01.sysml). Its selected shared assemblies total **3.917 kg**; recovery-only mass, storage, standby and powered-recovery reserve are absent. IC-01 adds **4.9902 kg** of independent propulsion, sensing, support and storage. Sailing attachments remain separate.
+The native [study inputs](study.sysml) reference the complete [NR-01 seed](../../models/archive/gorge/nr01.sysml). Its selected shared assemblies total **3.917 kg**; recovery-only mass, storage, standby and powered-recovery reserve are absent. IC-01 adds **4.9902 kg** of independent propulsion, sensing, support and storage. Sailing attachments remain separate.
 
 NR-01 uses the selected **2,004.48 Wh / 10.16 kg** main pack. The unchanged-geometry whole-vessel estimate is **20.62348 kg**. Its two-hour primary safety hold uses the complete restricted-visibility nighttime demand, actuator estimate, losses and 1.2 uncertainty. It does not use the backup path's power. These are selected engineering estimates, not physical qualification or a converged smaller geometry. Earlier receipts retain their original inputs.
 

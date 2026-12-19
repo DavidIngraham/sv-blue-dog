@@ -2,7 +2,7 @@
 
 Blue Dog now selects the unmodified upstream 0.13.0 compiler and Python client.
 Standalone record generation lives in the generic
-[`opensysml-python-extensions`](../../packages/opensysml-python-extensions/README.md)
+[`opensysml-python-extensions`](../../libraries/opensysml-python-extensions/README.md)
 package in this repository. It uses a separate namespace and public native APIs,
 with no boat imports, replacement parser, monkey patches or compiler changes.
 SysPresent and the globally connected MCP service are outside this change.

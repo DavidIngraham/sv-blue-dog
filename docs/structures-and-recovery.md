@@ -8,11 +8,11 @@
 
 I want weed to slide down the forebody and off the bottom without catching on a bulb, cable or sensor. My [H1 candidate](../models/science/hull.sysml) blends the hull into a single swept keel. The leading edge moves aft by 262 mm over 360 mm of depth. The nearly vertical back edge leaves a long sole for internal ballast. The deck is flat for this first fit study.
 
-The 1,320 × 380 mm envelope describes the finished surface after glassing. Thirteen horizontal sections define the [SolidCraft parent](../cad/hull/H1/README.md). For a printed shell I would offset the substrate inward by the measured cured glass thickness, then add internal structure, split joints and service openings. I would keep joint steps, exposed fasteners and projecting sample fittings out of the weed path.
+The 1,320 × 380 mm envelope describes the finished surface after glassing. Thirteen horizontal sections define the [SolidCraft parent](../projects/hull/cad/H1/README.md). For a printed shell I would offset the substrate inward by the measured cured glass thickness, then add internal structure, split joints and service openings. I would keep joint steps, exposed fasteners and projecting sample fittings out of the weed path.
 
 ## What stays bonded?
 
-I chose a glassed outer shell and a bonded PET-G chassis. The [C1 assembly](../cad/hull/C1/README.md) uses three solid transverse partitions split on the centreline. A pair of longitudinal rails meets three transverse floor frames. Each rail breaks into four pieces at the frame stations. The printed parts fit the 250 mm build envelope individually. The native model includes the printed joints. The cured bonds and the wall thickness of the outer shell still need to be measured.
+I chose a glassed outer shell and a bonded PET-G chassis. The [C1 assembly](../projects/hull/cad/C1/README.md) uses three solid transverse partitions split on the centreline. A pair of longitudinal rails meets three transverse floor frames. Each rail breaks into four pieces at the frame stations. The printed parts fit the 250 mm build envelope individually. The native model includes the printed joints. The cured bonds and the wall thickness of the outer shell still need to be measured.
 
 ![C1 chassis showing bulkheads, transverse floors, rails, tube supports and reserved equipment volumes.](figures/c1-chassis.png)
 
@@ -30,7 +30,7 @@ The port rail carries a saddle for a 120 × 60 × 65 mm pump envelope. The fit s
 
 ## Where does the science payload go?
 
-I want to be able to change the part of the boat that touches the water. The [F1 fairing](../cad/hull/F1/README.md) puts a removable 136 × 44 mm panel on the port side of the keel root. Its small window sits about 84 mm below the estimated upright waterline. The gold block reserves space for a sealed head. Both [commercial optical options](results.md#can-i-fit-the-bloom-sensors) exceed that space, and the [window starts to emerge](simulation-studies.md#will-the-optics-stay-underwater) as port rises. I would use a dummy head here for the first mechanical trial. In the workshop it pulls out sideways. A separate dry tray lifts out through the deck.
+I want to be able to change the part of the boat that touches the water. The [F1 fairing](../projects/hull/cad/F1/README.md) puts a removable 136 × 44 mm panel on the port side of the keel root. Its small window sits about 84 mm below the estimated upright waterline. The gold block reserves space for a sealed head. Both [commercial optical options](results.md#can-i-fit-the-bloom-sensors) exceed that space, and the [window starts to emerge](simulation-studies.md#will-the-optics-stay-underwater) as port rises. I would use a dummy head here for the first mechanical trial. In the workshop it pulls out sideways. A separate dry tray lifts out through the deck.
 
 ![F1 instrument head withdrawn to port, showing the curved gold face and permanent blue receiver.](figures/f1-open.png)
 
@@ -42,7 +42,7 @@ The keel has to support the ballast with the instrument on the bench. I’d carr
 
 ![Upright ties from the fixed surround to two transverse floor frames with the ballast lid below.](figures/f1-support.png)
 
-I would start with four recessed screws in blind inserts. The [attachment study](../cad/hull/F1/README.md#attachment-comparison) compares a six-screw layout and a pair of screws with locating pins. The pins let the upper edge peel away under an outward pull. The extra screws lower the peak reaction in the simple model, but add two holes to cover and inspect. I’d try them if the face bows in the first fixture.
+I would start with four recessed screws in blind inserts. The [attachment study](../projects/hull/cad/F1/README.md#attachment-comparison) compares a six-screw layout and a pair of screws with locating pins. The pins let the upper edge peel away under an outward pull. The extra screws lower the peak reaction in the simple model, but add two holes to cover and inspect. I’d try them if the face bows in the first fixture.
 
 ## Would I take the entire keel off?
 
@@ -50,7 +50,7 @@ I would start with four recessed screws in blind inserts. The [attachment study]
 
 ![Exploded SolidCraft assembly showing the sealed hull, blue keel blade, orange ballast shoe and green lab.](figures/k1-apart.png)
 
-The [K1 assembly](../cad/hull/K1/README.md) closes the hull across the shoulder. Two keys extend down from the hull into closed sockets in the blade. Two more rise from the shoe. Each pair has transverse pins in sealed sleeves. Water can get into the sockets without gaining a path into the boat. I need to prove that on a fixture with the pins removed. The removable tail sits behind the blade, clear of the keys.
+The [K1 assembly](../projects/hull/cad/K1/README.md) closes the hull across the shoulder. Two keys extend down from the hull into closed sockets in the blade. Two more rise from the shoe. Each pair has transverse pins in sealed sleeves. Water can get into the sockets without gaining a path into the boat. I need to prove that on a fixture with the pins removed. The removable tail sits behind the blade, clear of the keys.
 
 ![Two floor ties and the blind sockets, transverse pins and dense insert with the outer envelopes hidden.](figures/k1-frame.png)
 

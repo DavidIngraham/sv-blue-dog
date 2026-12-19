@@ -19,7 +19,7 @@ package BlueDogWingVerification {
         doc /* Run sail codesign via tools/boat_analysis/optimization/wing.py.
          * Check source/configuration mismatches, both edges, transmitted loads,
          * static free pitch recovery, paired sampling and adverse faults with
-         * tests/tooling/runtime/test_wing_search.py. See reviews/sailing_loop/wing.md.
+         * projects/sailing/tests/test_wing_search.py. See projects/sailing/analysis/wing.md.
          * No dynamic release or structural qualification inferred. */
         objective applicability {
             verify coupledTrial;

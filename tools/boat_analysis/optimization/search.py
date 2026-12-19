@@ -18,9 +18,6 @@ from types import SimpleNamespace
 from dataclasses import fields
 import numpy as np
 from scipy.optimize import least_squares, minimize
-from tools.boat_analysis.model.vessel import CoupledModel
-from tools.boat_analysis.generated import AppendageLoads, Design, OperatingState
-from tools.boat_analysis.generated import structure, concept, Passage, route
 from tools.boat_analysis.model.hydrostatic_mesh import equilibrium
 from tools.boat_analysis.model.runtime import ROOT, load_model, scalar_calculation
 from tools.boat_analysis.evidence.records import digest, validate
@@ -37,6 +34,16 @@ class Problem:
     def __init__(
         self, resolution=12, route_profile="challenge", overall_length_limit_m=None
     ):
+        # Pure ranking and gradient checks run before combined model preparation.
+        from tools.boat_analysis.model.vessel import CoupledModel
+        from tools.boat_analysis.generated import (
+            Design,
+            OperatingState,
+            structure,
+            concept,
+            route,
+        )
+
         if route_profile not in ("challenge", "all-season"):
             raise ValueError("Unknown route profile")
         self.installation_context = "Reference"
@@ -267,6 +274,8 @@ class Problem:
                 )
             )
         reference_mass, g, upright, righting = self.design_data(x)
+        from tools.boat_analysis.generated import AppendageLoads, Passage
+
         loads = AppendageLoads(
             **{
                 name: max(row[name] for row in rows)
@@ -567,7 +576,7 @@ def run(
         "tools/boat_analysis/optimization/search.py",
         "tools/boat_analysis/optimization/operating.py",
         "tools/boat_analysis/model/vessel.py",
-        "packages/sysml-python/sysml_python/execution.py",
+        "libraries/sysml-python/sysml_python/execution.py",
         "tools/boat_analysis/model/hydrostatics.py",
         "tools/boat_analysis/geometry/hydro.py",
         "tools/boat_analysis/geometry/vessel.py",

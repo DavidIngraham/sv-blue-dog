@@ -12,12 +12,12 @@ package BlueDogWingFeedback {
      * trial changes rig, mass properties and loaded speed. No change to the
      * design baseline, installed equipment, science acceptance or reserve.
      * tools/boat_analysis/wing_feedback.py binds the candidate and submits
-     * observations. See reviews/sailing_loop/wing_feedback.md for replay. */
+     * observations. See projects/sailing/analysis/wing_feedback.md for replay. */
 
     part trial105 {
         ref part baseline = BlueDogConfigurationNR01::design;
         ref part controller : BlueDogFirmwareArchitecture::VesselControlRust;
-        attribute selection : String = "reviews/sailing_loop/predictive-selection.json";
+        attribute selection : String = "projects/sailing/analysis/predictive-selection.json";
         attribute number : Integer = 105;
         // Preserve selected values when a search grid changes order.
         attribute mastFraction : Real = 0.15;

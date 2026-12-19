@@ -72,11 +72,12 @@ package BlueDogScienceHull {
          * threshold as explicit surrogates. Charge active holding and
          * braking on both axes. Disabled angles frozen by the simulation.
          * Driver input per enabled axis from the common 2804 component
-         * screen, including its higher bias case. No installed motor,
+         * screen, splitting shared feed overhead equally at nominal pack voltage. No installed motor,
          * mechanical fit, service interval or science credit inferred. */
         attribute allocationW : Real = BlueDogScienceBudget::inputs.actuatorW;
-        attribute driverW : Real = 0.072;
-        attribute highBiasW : Real = 0.120;
+        attribute driverW : Real = BlueDogScienceBudget::nominalFeed.pairW / 2;
+        attribute highBiasW : Real = (BlueDogScienceBudget::nominalFeed.feedMW
+            + 2 * BlueDogScienceBudget::nominalFeed.higherMW) / 2000;
         attribute pressureScale : Real = 1;
         attribute pivot : Real = 0.5;
         attribute wingLocked : Boolean = false;

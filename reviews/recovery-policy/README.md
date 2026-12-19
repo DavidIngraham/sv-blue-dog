@@ -2,13 +2,13 @@
 
 Owner decision, 29 November 2026: every team must provide a means of recovery.
 An onboard system is optional when a separate team plan is provided; autonomous
-recovery is not mandatory. The [challenge](../../models/gorge-challenge.sysml)
+recovery is not mandatory. The [challenge](../../models/archive/gorge/gorge-challenge.sysml)
 keeps C-013 as the team recovery-means obligation and updates capsize retrieval,
 reserve protection, abort response and recovery indications consistently.
 
-[Configuration allocations](../../models/configurations/recovery-allocation.sysml)
+[Configuration allocations](../../models/archive/gorge/recovery-allocation.sysml)
 retain IC-01's voluntary onboard recovery and assign NR-01 retrieval to
-[team members with a kayak](../../models/missions/team-recovery.sysml). IC-02 and
+[team members with a kayak](../../models/archive/gorge/team-recovery.sysml). IC-02 and
 IC-03 retain the onboard allocation without transferring physical qualification.
 R-005 identifies the project-specific autonomous-recovery obligation; R-001/R-002
 and propulsion-specific leaves apply to that allocation. Primary safety,

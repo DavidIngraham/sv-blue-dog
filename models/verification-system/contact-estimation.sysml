@@ -57,9 +57,9 @@ package BlueDogContactEstimation {
         ref part controller : BlueDogFirmwareArchitecture::VesselControlRust;
         item observation : ContactReport;
         item solution : ContactState [0..4];
-        attribute implementation : String = "packages/sailing/src/tracker.rs";
-        attribute procedure : String = "reviews/sailing_loop/contact_estimation.py";
-        attribute interpretation : String = "reviews/sailing_loop/contact_estimation.md";
+        attribute implementation : String = "projects/sailing/src/tracker.rs";
+        attribute procedure : String = "projects/sailing/analysis/contact_estimation.py";
+        attribute interpretation : String = "projects/sailing/analysis/contact_estimation.md";
         doc /* Reconstruct sensor returns with buffered own motion at capture.
          * Use gated one-to-one assignment and constant-velocity filtering.
          * Include coasting uncertainty in passing and route return. Retain
@@ -75,7 +75,7 @@ package BlueDogContactEstimation {
          * command veto. Score keyed association swaps, reacquisition, false
          * track occupancy and matched position and velocity separately from
          * collision, nearest clearance through return, sample loss and
-         * abort behavior. Use tests/tooling/runtime/test_contact_estimation.py.
+         * abort behavior. Use projects/sailing/tests/test_contact_estimation.py.
          * Field coverage, safe envelopes and deadlines remain unverified. */
         objective acceptance {
             verify BlueDogPredictivePassing::predictionScreen;

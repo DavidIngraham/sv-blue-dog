@@ -41,7 +41,7 @@ def properties(shape):
 
 
 if __name__ == "__main__":
-    path = ROOT / "cad/SweptCrescentWing.STEP"
+    path = ROOT / "projects/boat_assembly/cad/SweptCrescentWing.STEP"
     shape = load_shape(path)
     solids = []
     it = TopExp_Explorer(shape, TopAbs_SOLID)

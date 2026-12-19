@@ -68,9 +68,9 @@ package BlueDogWaterSpeedTrade {
         ref part installation = BlueDogWingFeedback::trial105;
         ref part alternateDrive = BlueDogMonitoringConfiguration::hybrid;
         ref part stationReference = BlueDogMonitoringConfiguration::moored;
-        attribute adapter : String = "reviews/sailing_loop/water_speed_trade.py";
-        attribute procedure : String = "tests/tooling/runtime/test_water_speed_trade.py";
-        attribute interpretation : String = "reviews/sailing_loop/water_speed_trade.md";
+        attribute adapter : String = "projects/sailing/analysis/water_speed_trade.py";
+        attribute procedure : String = "projects/sailing/tests/test_water_speed_trade.py";
+        attribute interpretation : String = "projects/sailing/analysis/water_speed_trade.md";
         doc /* Use identical replay times and separate truth from observations.
          * Compare unaided inference, one-axis and paired-axis speed logs in
          * a host sensitivity. Decisions have no vessel authority. A fixed

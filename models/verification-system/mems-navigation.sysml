@@ -103,9 +103,9 @@ package BlueDogMemsNavigation {
 
     part primaryTrial {
         ref part loopTrial = BlueDogLoopVerification::experiment;
-        attribute implementation : String = "packages/sailing/src";
-        attribute procedure : String = "reviews/sailing_loop/mems_navigation.py";
-        attribute assumptions : String = "reviews/sailing_loop/heave.md";
+        attribute implementation : String = "projects/sailing/src";
+        attribute procedure : String = "projects/sailing/analysis/mems_navigation.py";
+        attribute assumptions : String = "projects/sailing/analysis/heave.md";
         doc /* Software trial. A right-multiplicative extended Kalman filter
          * propagates a quaternion, velocity, position and two bias vectors.
          * Matched aiding measurements correct the buffered capture and later
@@ -130,7 +130,7 @@ package BlueDogMemsNavigation {
          * at matched captures and report unavailable grants independently.
          * Pair complete closed loops across weather, waves, fault and traffic
          * cases on trial 105. Compare coverage, hazards, energy and recovery
-         * through termination. See tests/tooling/runtime/test_mems_navigation.py.
+         * through termination. See projects/sailing/tests/test_mems_navigation.py.
          * A hardware reference, magnetic survey, sensor calibration, timing,
          * parity and independent field data remain required for qualification. */
         objective acceptance {

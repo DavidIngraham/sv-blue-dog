@@ -310,7 +310,7 @@ def _build(source_dir, output_dir, *, include_archive=False):
 
         render_science(assets / "science.json")
     if any(SAILING_LAB in s for s in sources):
-        from reviews.science_hull import studio
+        from projects.hull.analysis import studio
 
         # Keep native job files and verification intermediates out of Pages.
         with tempfile.TemporaryDirectory(prefix="lab-", dir=ROOT / ".tools") as scratch:

@@ -10,7 +10,6 @@ from tools.boat_analysis.evidence.records import (
 import argparse, json, time
 import numpy as np
 from scipy.optimize import least_squares, minimize
-from tools.boat_analysis.model.vessel import CoupledModel
 from tools.boat_analysis.model.runtime import ROOT
 from tools.boat_analysis.evidence.records import digest
 
@@ -152,6 +151,8 @@ def solve_state(
 
 def run(budget):
     """Solve reference-design wind and tack cases and write a provenance-bearing report."""
+    from tools.boat_analysis.model.vessel import CoupledModel
+
     model = CoupledModel()
     design = model.c["referenceDesign"]
     rows = []
@@ -182,7 +183,7 @@ def run(budget):
         "uv.lock",
         "tools/boat_analysis/model/vessel.py",
         "tools/boat_analysis/optimization/operating.py",
-        "packages/sysml-python/sysml_python/execution.py",
+        "libraries/sysml-python/sysml_python/execution.py",
         "tools/boat_analysis/geometry/vessel.py",
         "tools/boat_analysis/aerodynamics/polar.py",
         "build/analysis/wing-polar-grid.json",

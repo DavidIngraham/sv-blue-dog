@@ -7,8 +7,8 @@ package BlueDogPredictivePassing {
         ref part control : BlueDogFirmwareArchitecture::VesselControlRust;
         item contact : BlueDogLoopVerification::ContactScan;
         attribute policy : String = "predictive";
-        attribute code : String = "packages/sailing/src/predictive.rs";
-        attribute evidence : String = "reviews/sailing_loop/predictive.md";
+        attribute code : String = "projects/sailing/src/predictive.rs";
+        attribute evidence : String = "projects/sailing/analysis/predictive.md";
         doc /* Temporal tracking and bounded predictions from received
          * contact scans and own estimated motion only. Compare clearance
          * through turn, pass and return to the sampling strip. Navigation

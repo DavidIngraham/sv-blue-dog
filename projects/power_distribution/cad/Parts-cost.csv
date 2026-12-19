@@ -1,0 +1,545 @@
+Assembly,Reference,Value,Stage,Group,USD each,Basis
+8S4P,J10,P SOLAR,Local THT,Headers,0.35,Allowance
+8S4P,D100,SS24,SMT,Protection,0.19,Allowance
+8S4P,D101,SS24,SMT,Protection,0.19,Allowance
+8S4P,R111,0R  PAIR,SMT,Passives,0.025,Allowance
+8S4P,F101,1.5A 32V,SMT,Protection,0.56,Allowance
+8S4P,U101,LTC4412,SMT,Solar ORing,3.947,https://www.digikey.com/en/products/detail/analog-devices-inc/LTC4412ES6-TRPBF/960173
+8S4P,C101,1u 25V,SMT,Passives,0.055,Allowance
+8S4P,Q101,AO4407A,SMT,Switches,0.5778,https://www.digikey.com/en/products/detail/alpha-omega-semiconductor-inc/AO4407A/1855794
+8S4P,R101,470k,SMT,Passives,0.025,Allowance
+8S4P,D102,SS24,SMT,Protection,0.19,Allowance
+8S4P,D103,SS24,SMT,Protection,0.19,Allowance
+8S4P,R113,0R  PAIR,SMT,Passives,0.025,Allowance
+8S4P,F103,1.5A 32V,SMT,Protection,0.56,Allowance
+8S4P,U103,LTC4412,SMT,Solar ORing,3.947,https://www.digikey.com/en/products/detail/analog-devices-inc/LTC4412ES6-TRPBF/960173
+8S4P,C103,1u 25V,SMT,Passives,0.055,Allowance
+8S4P,Q103,AO4407A,SMT,Switches,0.5778,https://www.digikey.com/en/products/detail/alpha-omega-semiconductor-inc/AO4407A/1855794
+8S4P,R103,470k,SMT,Passives,0.025,Allowance
+8S4P,J11,S SOLAR,Local THT,Headers,0.35,Allowance
+8S4P,D104,SS24,SMT,Protection,0.19,Allowance
+8S4P,D105,SS24,SMT,Protection,0.19,Allowance
+8S4P,R115,0R  PAIR,SMT,Passives,0.025,Allowance
+8S4P,F105,1.5A 32V,SMT,Protection,0.56,Allowance
+8S4P,U105,LTC4412,SMT,Solar ORing,3.947,https://www.digikey.com/en/products/detail/analog-devices-inc/LTC4412ES6-TRPBF/960173
+8S4P,C105,1u 25V,SMT,Passives,0.055,Allowance
+8S4P,Q105,AO4407A,SMT,Switches,0.5778,https://www.digikey.com/en/products/detail/alpha-omega-semiconductor-inc/AO4407A/1855794
+8S4P,R105,470k,SMT,Passives,0.025,Allowance
+8S4P,D106,SS24,SMT,Protection,0.19,Allowance
+8S4P,D107,SS24,SMT,Protection,0.19,Allowance
+8S4P,R117,0R  PAIR,SMT,Passives,0.025,Allowance
+8S4P,F107,1.5A 32V,SMT,Protection,0.56,Allowance
+8S4P,U107,LTC4412,SMT,Solar ORing,3.947,https://www.digikey.com/en/products/detail/analog-devices-inc/LTC4412ES6-TRPBF/960173
+8S4P,C107,1u 25V,SMT,Passives,0.055,Allowance
+8S4P,Q107,AO4407A,SMT,Switches,0.5778,https://www.digikey.com/en/products/detail/alpha-omega-semiconductor-inc/AO4407A/1855794
+8S4P,R107,470k,SMT,Passives,0.025,Allowance
+8S4P,J12,PV ISOLATE,Local THT,Headers,0.95,Allowance
+8S4P,Q12,AO4407A,SMT,Switches,0.5778,https://www.digikey.com/en/products/detail/alpha-omega-semiconductor-inc/AO4407A/1855794
+8S4P,Q13,AO4407A,SMT,Switches,0.5778,https://www.digikey.com/en/products/detail/alpha-omega-semiconductor-inc/AO4407A/1855794
+8S4P,R132,47k,SMT,Passives,0.025,Allowance
+8S4P,D110,10V,SMT,Protection,0.19,Allowance
+8S4P,R133,1k,SMT,Passives,0.025,Allowance
+8S4P,Q14,2N7002,SMT,Switches,0.095,Allowance
+8S4P,R134,100k,SMT,Passives,0.025,Allowance
+8S4P,U20,BQ25756ERRVR,SMT,Control,6.98,https://www.digikey.com/en/products/detail/texas-instruments/BQ25756ERRVR/22147138
+8S4P,Q20,AOSP36326C,SMT,Switches,0.507,https://www.digikey.com/en/products/detail/alpha-omega-semiconductor-inc/AOSP36326C/11567507
+8S4P,Q21,AOSP36326C,SMT,Switches,0.507,https://www.digikey.com/en/products/detail/alpha-omega-semiconductor-inc/AOSP36326C/11567507
+8S4P,Q22,AOSP36326C,SMT,Switches,0.507,https://www.digikey.com/en/products/detail/alpha-omega-semiconductor-inc/AOSP36326C/11567507
+8S4P,Q23,AOSP36326C,SMT,Switches,0.507,https://www.digikey.com/en/products/detail/alpha-omega-semiconductor-inc/AOSP36326C/11567507
+8S4P,L20,10uH XAL7070,SMT,Passives,4.5,Allowance
+8S4P,C200,22u 35V,SMT,Passives,0.65,Allowance
+8S4P,C201,22u 35V,SMT,Passives,0.65,Allowance
+8S4P,C202,22u 35V,SMT,Passives,0.65,Allowance
+8S4P,C203,22u 35V,SMT,Passives,0.65,Allowance
+8S4P,C204,100n 50V,SMT,Passives,0.055,Allowance
+8S4P,C205,100n 50V,SMT,Passives,0.055,Allowance
+8S4P,R200,2m 1%,SMT,Passives,0.95,Allowance
+8S4P,R201,5m 1%,SMT,Passives,0.95,Allowance
+8S4P,R202,0R sense,SMT,Passives,0.025,Allowance
+8S4P,R203,0R sense,SMT,Passives,0.025,Allowance
+8S4P,R204,0R sense,SMT,Passives,0.025,Allowance
+8S4P,R205,0R sense,SMT,Passives,0.025,Allowance
+8S4P,C206,470n 25V,SMT,Passives,0.055,Allowance
+8S4P,C207,470n 25V,SMT,Passives,0.055,Allowance
+8S4P,C208,100n 50V,SMT,Passives,0.055,Allowance
+8S4P,C209,100n 50V,SMT,Passives,0.055,Allowance
+8S4P,C210,1u 35V,SMT,Passives,0.055,Allowance
+8S4P,C211,4u7 16V,SMT,Passives,0.13,Allowance
+8S4P,C212,4u7 16V,SMT,Passives,0.13,Allowance
+8S4P,C213,100n 16V,SMT,Passives,0.055,Allowance
+8S4P,C214,100n 16V,SMT,Passives,0.055,Allowance
+8S4P,R210,133k,SMT,Passives,0.025,Allowance
+8S4P,R211,100k,SMT,Passives,0.025,Allowance
+8S4P,R212,10k,SMT,Passives,0.025,Allowance
+8S4P,R213,24k9,SMT,Passives,0.025,Allowance
+8S4P,R214,11k,SMT,Passives,0.025,Allowance
+8S4P,R215,240k 0.1%,SMT,Passives,0.12,Allowance
+8S4P,R216,24k9 0.1%,SMT,Passives,0.12,Allowance
+8S4P,R217,5k23,SMT,Passives,0.025,Allowance
+8S4P,R218,30k1,SMT,Passives,0.025,Allowance
+8S4P,R219,10k,SMT,Passives,0.025,Allowance
+8S4P,R220,22k,SMT,Passives,0.025,Allowance
+8S4P,J20,PACK NTC,Local THT,Headers,0.35,Allowance
+8S4P,Q24,2N7002,SMT,Switches,0.095,Allowance
+8S4P,F20,3A 32V,SMT,Protection,0.56,Allowance
+8S4P,R230,10k,SMT,Passives,0.025,Allowance
+8S4P,R231,10k,SMT,Passives,0.025,Allowance
+8S4P,R232,10k,SMT,Passives,0.025,Allowance
+8S4P,R233,10k,SMT,Passives,0.025,Allowance
+8S4P,R234,10k,SMT,Passives,0.025,Allowance
+8S4P,R235,10k,SMT,Passives,0.025,Allowance
+8S4P,U21,SN74LVC1G08,SMT,Control,0.5,Allowance
+8S4P,C215,100n,SMT,Passives,0.055,Allowance
+8S4P,R236,100k,SMT,Passives,0.025,Allowance
+8S4P,R237,100k,SMT,Passives,0.025,Allowance
+8S4P,U1,TPS62177DQC,SMT,Control,2.01,https://www.digikey.com/en/products/detail/texas-instruments/TPS62177DQCT/3726994
+8S4P,C1,10u 50V,SMT,Passives,0.65,Allowance
+8S4P,L1,10uH LPS4018,SMT,Passives,1.65,Allowance
+8S4P,C2,22u 10V,SMT,Passives,0.65,Allowance
+8S4P,U2,TPS3808G01,SMT,Control,1.96,https://www.digikey.com/en/products/detail/texas-instruments/TPS3808G01DBVR/666712
+8S4P,C3,100n,SMT,Passives,0.055,Allowance
+8S4P,R1,47k,SMT,Passives,0.025,Allowance
+8S4P,R2,267k 0.1%,SMT,Passives,0.12,Allowance
+8S4P,R3,10k 0.1%,SMT,Passives,0.12,Allowance
+8S4P,R4,47k,SMT,Passives,0.025,Allowance
+8S4P,R5,100k,SMT,Passives,0.025,Allowance
+8S4P,U3,TPS3431SDRB,SMT,Control,1.534,https://www.digikey.com/en/products/detail/texas-instruments/TPS3431SDRBR/9597847
+8S4P,C4,100n,SMT,Passives,0.055,Allowance
+8S4P,U7,TPS3431SDRB,SMT,Control,1.534,https://www.digikey.com/en/products/detail/texas-instruments/TPS3431SDRBR/9597847
+8S4P,C8,100n,SMT,Passives,0.055,Allowance
+8S4P,R14,47k,SMT,Passives,0.025,Allowance
+8S4P,R15,100k,SMT,Passives,0.025,Allowance
+8S4P,U8,SN74LVC1G08,SMT,Control,0.5,Allowance
+8S4P,C9,100n,SMT,Passives,0.055,Allowance
+8S4P,U4,SN74HCS21PW,SMT,Control,0.5,Allowance
+8S4P,U5,SN74LVC1G08,SMT,Control,0.5,Allowance
+8S4P,U6,SN74LVC1G74DCT,SMT,Control,0.5,Allowance
+8S4P,C5,100n,SMT,Passives,0.055,Allowance
+8S4P,C6,100n,SMT,Passives,0.055,Allowance
+8S4P,C7,100n,SMT,Passives,0.055,Allowance
+8S4P,R6,100k,SMT,Passives,0.025,Allowance
+8S4P,R7,100k,SMT,Passives,0.025,Allowance
+8S4P,R8,100k,SMT,Passives,0.025,Allowance
+8S4P,R9,100k,SMT,Passives,0.025,Allowance
+8S4P,R10,100k,SMT,Passives,0.025,Allowance
+8S4P,R11,100k,SMT,Passives,0.025,Allowance
+8S4P,R12,100k,SMT,Passives,0.025,Allowance
+8S4P,R13,10k,SMT,Passives,0.025,Allowance
+8S4P,J3,PERMITS,Local THT,Headers,0.35,Allowance
+8S4P,U30,STM32U575RIT6Q,SMT,Control,11.05,https://www.digikey.com/en/products/detail/stmicroelectronics/STM32U575RIT6Q/18085716
+8S4P,C300,100n,SMT,Passives,0.055,Allowance
+8S4P,C301,100n,SMT,Passives,0.055,Allowance
+8S4P,C302,100n,SMT,Passives,0.055,Allowance
+8S4P,C303,100n,SMT,Passives,0.055,Allowance
+8S4P,C304,100n,SMT,Passives,0.055,Allowance
+8S4P,C305,100n,SMT,Passives,0.055,Allowance
+8S4P,C306,100n,SMT,Passives,0.055,Allowance
+8S4P,C307,100n,SMT,Passives,0.055,Allowance
+8S4P,C308,1u,SMT,Passives,0.055,Allowance
+8S4P,C309,4u7 10V,SMT,Passives,0.13,Allowance
+8S4P,L30,2u2 0.6A,SMT,Passives,0.45,Allowance
+8S4P,C310,2u2 10V,SMT,Passives,0.13,Allowance
+8S4P,C311,2u2 10V,SMT,Passives,0.13,Allowance
+8S4P,R300,47k,SMT,Passives,0.025,Allowance
+8S4P,U31,FM25V02A,SMT,Control,8.75,https://www.digikey.com/en/products/detail/infineon-technologies/FM25V02A-GTR/5210536
+8S4P,C312,100n,SMT,Passives,0.055,Allowance
+8S4P,R301,47k,SMT,Passives,0.025,Allowance
+8S4P,J30,PS1 SWD,Local THT,Headers,0.35,Allowance
+8S4P,J31,VC1 UART,Local THT,Headers,0.35,Allowance
+8S4P,J32,BMS LOCAL,Local THT,Headers,0.35,Allowance
+8S4P,R302,4k7,SMT,Passives,0.025,Allowance
+8S4P,R303,4k7,SMT,Passives,0.025,Allowance
+8S4P,R304,4k7,SMT,Passives,0.025,Allowance
+8S4P,R310,300k,SMT,Passives,0.025,Allowance
+8S4P,R311,33k,SMT,Passives,0.025,Allowance
+8S4P,C320,10n,SMT,Passives,0.055,Allowance
+8S4P,R312,150k,SMT,Passives,0.025,Allowance
+8S4P,R313,22k,SMT,Passives,0.025,Allowance
+8S4P,C321,10n,SMT,Passives,0.055,Allowance
+8S4P,R314,150k,SMT,Passives,0.025,Allowance
+8S4P,R315,22k,SMT,Passives,0.025,Allowance
+8S4P,C322,10n,SMT,Passives,0.055,Allowance
+8S4P,R316,300k,SMT,Passives,0.025,Allowance
+8S4P,R317,33k,SMT,Passives,0.025,Allowance
+8S4P,C323,10n,SMT,Passives,0.055,Allowance
+8S4P,R318,300k,SMT,Passives,0.025,Allowance
+8S4P,R319,33k,SMT,Passives,0.025,Allowance
+8S4P,C324,10n,SMT,Passives,0.055,Allowance
+8S4P,R320,300k,SMT,Passives,0.025,Allowance
+8S4P,R321,33k,SMT,Passives,0.025,Allowance
+8S4P,C325,10n,SMT,Passives,0.055,Allowance
+8S4P,J1,4S PACK,Local THT,Headers,0.95,Allowance
+8S4P,D40,SMBJ17A,SMT,Protection,0.55,Allowance
+8S4P,C400,22u 35V,SMT,Passives,0.65,Allowance
+8S4P,J40,ESC SAFE LOOP,Local THT,Headers,0.95,Allowance
+8S4P,J41,ESC OUT,Local THT,Headers,0.95,Allowance
+8S4P,F41,5A 32V,SMT,Protection,0.56,Allowance
+8S4P,Q41,AO4407A,SMT,Switches,0.5778,https://www.digikey.com/en/products/detail/alpha-omega-semiconductor-inc/AO4407A/1855794
+8S4P,Q81,2N7002,SMT,Switches,0.095,Allowance
+8S4P,R410,47k,SMT,Passives,0.025,Allowance
+8S4P,R411,4k7,SMT,Passives,0.025,Allowance
+8S4P,R412,100k,SMT,Passives,0.025,Allowance
+8S4P,D41,10V,SMT,Protection,0.19,Allowance
+8S4P,F42,1.5A 32V,SMT,Protection,0.56,Allowance
+8S4P,Q42,AO4407A,SMT,Switches,0.5778,https://www.digikey.com/en/products/detail/alpha-omega-semiconductor-inc/AO4407A/1855794
+8S4P,Q82,2N7002,SMT,Switches,0.095,Allowance
+8S4P,R420,47k,SMT,Passives,0.025,Allowance
+8S4P,R421,4k7,SMT,Passives,0.025,Allowance
+8S4P,R422,100k,SMT,Passives,0.025,Allowance
+8S4P,J42,HOST5,Local THT,Headers,0.35,Allowance
+8S4P,C410,10u 16V,SMT,Passives,0.13,Allowance
+8S4P,F43,1A 32V,SMT,Protection,0.56,Allowance
+8S4P,Q43,AO4407A,SMT,Switches,0.5778,https://www.digikey.com/en/products/detail/alpha-omega-semiconductor-inc/AO4407A/1855794
+8S4P,Q83,2N7002,SMT,Switches,0.095,Allowance
+8S4P,R430,47k,SMT,Passives,0.025,Allowance
+8S4P,R431,4k7,SMT,Passives,0.025,Allowance
+8S4P,R432,100k,SMT,Passives,0.025,Allowance
+8S4P,J43,NAV3,Local THT,Headers,0.35,Allowance
+8S4P,C411,10u 16V,SMT,Passives,0.13,Allowance
+8S4P,F44,1.5A 32V,SMT,Protection,0.56,Allowance
+8S4P,Q44,AO4407A,SMT,Switches,0.5778,https://www.digikey.com/en/products/detail/alpha-omega-semiconductor-inc/AO4407A/1855794
+8S4P,Q84,2N7002,SMT,Switches,0.095,Allowance
+8S4P,R440,47k,SMT,Passives,0.025,Allowance
+8S4P,R441,4k7,SMT,Passives,0.025,Allowance
+8S4P,R442,100k,SMT,Passives,0.025,Allowance
+8S4P,J44,MAST5,Local THT,Headers,0.35,Allowance
+8S4P,C412,10u 16V,SMT,Passives,0.13,Allowance
+8S4P,U40,TPS62932DRLR,SMT,Converters,0.976,https://www.digikey.com/en/products/detail/texas-instruments/TPS62932DRLR/16186271
+8S4P,L40,10uH,SMT,Passives,2.25,Allowance
+8S4P,C420,10u 35V,SMT,Passives,0.65,Allowance
+8S4P,C422,22u 16V,SMT,Passives,0.65,Allowance
+8S4P,C424,22u 16V,SMT,Passives,0.65,Allowance
+8S4P,C426,100n,SMT,Passives,0.055,Allowance
+8S4P,C428,10n,SMT,Passives,0.055,Allowance
+8S4P,R450,105k 0.1%,SMT,Passives,0.12,Allowance
+8S4P,R451,20k 0.1%,SMT,Passives,0.12,Allowance
+8S4P,U41,TPS62932DRLR,SMT,Converters,0.976,https://www.digikey.com/en/products/detail/texas-instruments/TPS62932DRLR/16186271
+8S4P,L41,10uH,SMT,Passives,2.25,Allowance
+8S4P,C421,10u 35V,SMT,Passives,0.65,Allowance
+8S4P,C423,22u 16V,SMT,Passives,0.65,Allowance
+8S4P,C425,22u 16V,SMT,Passives,0.65,Allowance
+8S4P,C427,100n,SMT,Passives,0.055,Allowance
+8S4P,C429,10n,SMT,Passives,0.055,Allowance
+8S4P,R452,62k4 0.1%,SMT,Passives,0.12,Allowance
+8S4P,R453,20k 0.1%,SMT,Passives,0.12,Allowance
+8S4P,D42,1N4148W,SMT,Protection,0.19,Allowance
+8S4P,D43,1N4148W,SMT,Protection,0.19,Allowance
+8S4P,R454,100k,SMT,Passives,0.025,Allowance
+8S4P,F50,4A 32V,SMT,Protection,0.56,Allowance
+8S4P,Q50,AO4407A,SMT,Switches,0.5778,https://www.digikey.com/en/products/detail/alpha-omega-semiconductor-inc/AO4407A/1855794
+8S4P,Q90,2N7002,SMT,Switches,0.095,Allowance
+8S4P,R500,100k,SMT,Passives,0.025,Allowance
+8S4P,R501,47k,SMT,Passives,0.025,Allowance
+8S4P,R502,100k,SMT,Passives,0.025,Allowance
+8S4P,C500,22n 50V,SMT,Passives,0.055,Allowance
+8S4P,D50,10V,SMT,Protection,0.19,Allowance
+8S4P,F51,2A 32V,SMT,Protection,0.56,Allowance
+8S4P,Q51,AO4407A,SMT,Switches,0.5778,https://www.digikey.com/en/products/detail/alpha-omega-semiconductor-inc/AO4407A/1855794
+8S4P,Q91,2N7002,SMT,Switches,0.095,Allowance
+8S4P,R510,100k,SMT,Passives,0.025,Allowance
+8S4P,R511,22k,SMT,Passives,0.025,Allowance
+8S4P,R512,100k,SMT,Passives,0.025,Allowance
+8S4P,C510,22n 50V,SMT,Passives,0.055,Allowance
+8S4P,D51,10V,SMT,Protection,0.19,Allowance
+8S4P,F52,3A 32V,SMT,Protection,0.56,Allowance
+8S4P,Q52,AO4407A,SMT,Switches,0.5778,https://www.digikey.com/en/products/detail/alpha-omega-semiconductor-inc/AO4407A/1855794
+8S4P,Q92,2N7002,SMT,Switches,0.095,Allowance
+8S4P,R520,47k,SMT,Passives,0.025,Allowance
+8S4P,R521,22k,SMT,Passives,0.025,Allowance
+8S4P,R522,100k,SMT,Passives,0.025,Allowance
+8S4P,D52,10V,SMT,Protection,0.19,Allowance
+8S4P,J50,VM STOP,Local THT,Headers,0.95,Allowance
+8S4P,J51,WING,Local THT,Headers,0.35,Allowance
+8S4P,J52,HELM,Local THT,Headers,0.35,Allowance
+8S4P,J53,LAB ISO,Local THT,Headers,0.35,Allowance
+8S4P,D59,SMBJ18A,SMT,Protection,0.55,Allowance
+8S4P,U51,REC15E-2412SZ,Local THT,Converters,27.118,https://www.digikey.com/en/products/detail/recom-power/REC15E-2412SZ/9598229
+8S4P,C530,22u 35V,SMT,Passives,0.65,Allowance
+8S4P,C531,22u 35V,SMT,Passives,0.65,Allowance
+8S4P,C534,22u 35V,SMT,Passives,0.65,Allowance
+8S4P,C536,22u 25V,SMT,Passives,0.65,Allowance
+8S4P,C535,22u 35V,SMT,Passives,0.65,Allowance
+8S4P,C537,22u 25V,SMT,Passives,0.65,Allowance
+8S4P,F53,1.25A 32V,SMT,Protection,0.56,Allowance
+12S8P,J10,P SOLAR,Local THT,Headers,0.35,Allowance
+12S8P,D100,SS24,SMT,Protection,0.19,Allowance
+12S8P,F100,1.5A 32V,SMT,Protection,0.56,Allowance
+12S8P,U100,LTC4412,SMT,Solar ORing,3.6384,https://www.digikey.com/en/products/detail/analog-devices-inc/LTC4412ES6-TRPBF/960173
+12S8P,C100,1u 25V,SMT,Passives,0.055,Allowance
+12S8P,Q100,AO4407A,SMT,Switches,0.5778,https://www.digikey.com/en/products/detail/alpha-omega-semiconductor-inc/AO4407A/1855794
+12S8P,R100,470k,SMT,Passives,0.025,Allowance
+12S8P,D101,SS24,SMT,Protection,0.19,Allowance
+12S8P,R121,0R  SOLO,SMT,Passives,0.025,Allowance
+12S8P,F101,1.5A 32V,SMT,Protection,0.56,Allowance
+12S8P,U101,LTC4412,SMT,Solar ORing,3.6384,https://www.digikey.com/en/products/detail/analog-devices-inc/LTC4412ES6-TRPBF/960173
+12S8P,C101,1u 25V,SMT,Passives,0.055,Allowance
+12S8P,Q101,AO4407A,SMT,Switches,0.5778,https://www.digikey.com/en/products/detail/alpha-omega-semiconductor-inc/AO4407A/1855794
+12S8P,R101,470k,SMT,Passives,0.025,Allowance
+12S8P,D102,SS24,SMT,Protection,0.19,Allowance
+12S8P,F102,1.5A 32V,SMT,Protection,0.56,Allowance
+12S8P,U102,LTC4412,SMT,Solar ORing,3.6384,https://www.digikey.com/en/products/detail/analog-devices-inc/LTC4412ES6-TRPBF/960173
+12S8P,C102,1u 25V,SMT,Passives,0.055,Allowance
+12S8P,Q102,AO4407A,SMT,Switches,0.5778,https://www.digikey.com/en/products/detail/alpha-omega-semiconductor-inc/AO4407A/1855794
+12S8P,R102,470k,SMT,Passives,0.025,Allowance
+12S8P,D103,SS24,SMT,Protection,0.19,Allowance
+12S8P,R123,0R  SOLO,SMT,Passives,0.025,Allowance
+12S8P,F103,1.5A 32V,SMT,Protection,0.56,Allowance
+12S8P,U103,LTC4412,SMT,Solar ORing,3.6384,https://www.digikey.com/en/products/detail/analog-devices-inc/LTC4412ES6-TRPBF/960173
+12S8P,C103,1u 25V,SMT,Passives,0.055,Allowance
+12S8P,Q103,AO4407A,SMT,Switches,0.5778,https://www.digikey.com/en/products/detail/alpha-omega-semiconductor-inc/AO4407A/1855794
+12S8P,R103,470k,SMT,Passives,0.025,Allowance
+12S8P,J11,S SOLAR,Local THT,Headers,0.35,Allowance
+12S8P,D104,SS24,SMT,Protection,0.19,Allowance
+12S8P,F104,1.5A 32V,SMT,Protection,0.56,Allowance
+12S8P,U104,LTC4412,SMT,Solar ORing,3.6384,https://www.digikey.com/en/products/detail/analog-devices-inc/LTC4412ES6-TRPBF/960173
+12S8P,C104,1u 25V,SMT,Passives,0.055,Allowance
+12S8P,Q104,AO4407A,SMT,Switches,0.5778,https://www.digikey.com/en/products/detail/alpha-omega-semiconductor-inc/AO4407A/1855794
+12S8P,R104,470k,SMT,Passives,0.025,Allowance
+12S8P,D105,SS24,SMT,Protection,0.19,Allowance
+12S8P,R125,0R  SOLO,SMT,Passives,0.025,Allowance
+12S8P,F105,1.5A 32V,SMT,Protection,0.56,Allowance
+12S8P,U105,LTC4412,SMT,Solar ORing,3.6384,https://www.digikey.com/en/products/detail/analog-devices-inc/LTC4412ES6-TRPBF/960173
+12S8P,C105,1u 25V,SMT,Passives,0.055,Allowance
+12S8P,Q105,AO4407A,SMT,Switches,0.5778,https://www.digikey.com/en/products/detail/alpha-omega-semiconductor-inc/AO4407A/1855794
+12S8P,R105,470k,SMT,Passives,0.025,Allowance
+12S8P,D106,SS24,SMT,Protection,0.19,Allowance
+12S8P,F106,1.5A 32V,SMT,Protection,0.56,Allowance
+12S8P,U106,LTC4412,SMT,Solar ORing,3.6384,https://www.digikey.com/en/products/detail/analog-devices-inc/LTC4412ES6-TRPBF/960173
+12S8P,C106,1u 25V,SMT,Passives,0.055,Allowance
+12S8P,Q106,AO4407A,SMT,Switches,0.5778,https://www.digikey.com/en/products/detail/alpha-omega-semiconductor-inc/AO4407A/1855794
+12S8P,R106,470k,SMT,Passives,0.025,Allowance
+12S8P,D107,SS24,SMT,Protection,0.19,Allowance
+12S8P,R127,0R  SOLO,SMT,Passives,0.025,Allowance
+12S8P,F107,1.5A 32V,SMT,Protection,0.56,Allowance
+12S8P,U107,LTC4412,SMT,Solar ORing,3.6384,https://www.digikey.com/en/products/detail/analog-devices-inc/LTC4412ES6-TRPBF/960173
+12S8P,C107,1u 25V,SMT,Passives,0.055,Allowance
+12S8P,Q107,AO4407A,SMT,Switches,0.5778,https://www.digikey.com/en/products/detail/alpha-omega-semiconductor-inc/AO4407A/1855794
+12S8P,R107,470k,SMT,Passives,0.025,Allowance
+12S8P,J12,PV ISOLATE,Local THT,Headers,0.95,Allowance
+12S8P,Q12,AO4407A,SMT,Switches,0.5778,https://www.digikey.com/en/products/detail/alpha-omega-semiconductor-inc/AO4407A/1855794
+12S8P,Q13,AO4407A,SMT,Switches,0.5778,https://www.digikey.com/en/products/detail/alpha-omega-semiconductor-inc/AO4407A/1855794
+12S8P,R132,47k,SMT,Passives,0.025,Allowance
+12S8P,D110,10V,SMT,Protection,0.19,Allowance
+12S8P,R133,1k,SMT,Passives,0.025,Allowance
+12S8P,Q14,2N7002,SMT,Switches,0.095,Allowance
+12S8P,R134,100k,SMT,Passives,0.025,Allowance
+12S8P,U20,BQ25756ERRVR,SMT,Control,6.98,https://www.digikey.com/en/products/detail/texas-instruments/BQ25756ERRVR/22147138
+12S8P,Q20,AOSP36326C,SMT,Switches,0.507,https://www.digikey.com/en/products/detail/alpha-omega-semiconductor-inc/AOSP36326C/11567507
+12S8P,Q21,AOSP36326C,SMT,Switches,0.507,https://www.digikey.com/en/products/detail/alpha-omega-semiconductor-inc/AOSP36326C/11567507
+12S8P,Q22,AOSP36326C,SMT,Switches,0.507,https://www.digikey.com/en/products/detail/alpha-omega-semiconductor-inc/AOSP36326C/11567507
+12S8P,Q23,AOSP36326C,SMT,Switches,0.507,https://www.digikey.com/en/products/detail/alpha-omega-semiconductor-inc/AOSP36326C/11567507
+12S8P,L20,10uH XAL7070,SMT,Passives,4.5,Allowance
+12S8P,C200,22u 35V,SMT,Passives,0.65,Allowance
+12S8P,C201,22u 35V,SMT,Passives,0.65,Allowance
+12S8P,C202,22u 35V,SMT,Passives,0.65,Allowance
+12S8P,C203,22u 35V,SMT,Passives,0.65,Allowance
+12S8P,C204,100n 50V,SMT,Passives,0.055,Allowance
+12S8P,C205,100n 50V,SMT,Passives,0.055,Allowance
+12S8P,R200,2m 1%,SMT,Passives,0.95,Allowance
+12S8P,R201,5m 1%,SMT,Passives,0.95,Allowance
+12S8P,R202,0R sense,SMT,Passives,0.025,Allowance
+12S8P,R203,0R sense,SMT,Passives,0.025,Allowance
+12S8P,R204,0R sense,SMT,Passives,0.025,Allowance
+12S8P,R205,0R sense,SMT,Passives,0.025,Allowance
+12S8P,C206,470n 25V,SMT,Passives,0.055,Allowance
+12S8P,C207,470n 25V,SMT,Passives,0.055,Allowance
+12S8P,C208,100n 50V,SMT,Passives,0.055,Allowance
+12S8P,C209,100n 50V,SMT,Passives,0.055,Allowance
+12S8P,C210,1u 35V,SMT,Passives,0.055,Allowance
+12S8P,C211,4u7 16V,SMT,Passives,0.13,Allowance
+12S8P,C212,4u7 16V,SMT,Passives,0.13,Allowance
+12S8P,C213,100n 16V,SMT,Passives,0.055,Allowance
+12S8P,C214,100n 16V,SMT,Passives,0.055,Allowance
+12S8P,R210,133k,SMT,Passives,0.025,Allowance
+12S8P,R211,100k,SMT,Passives,0.025,Allowance
+12S8P,R212,10k,SMT,Passives,0.025,Allowance
+12S8P,R213,24k9,SMT,Passives,0.025,Allowance
+12S8P,R214,11k,SMT,Passives,0.025,Allowance
+12S8P,R215,240k 0.1%,SMT,Passives,0.12,Allowance
+12S8P,R216,24k9 0.1%,SMT,Passives,0.12,Allowance
+12S8P,R217,5k23,SMT,Passives,0.025,Allowance
+12S8P,R218,30k1,SMT,Passives,0.025,Allowance
+12S8P,R219,10k,SMT,Passives,0.025,Allowance
+12S8P,R220,22k,SMT,Passives,0.025,Allowance
+12S8P,J20,PACK NTC,Local THT,Headers,0.35,Allowance
+12S8P,Q24,2N7002,SMT,Switches,0.095,Allowance
+12S8P,F20,3A 32V,SMT,Protection,0.56,Allowance
+12S8P,R230,10k,SMT,Passives,0.025,Allowance
+12S8P,R231,10k,SMT,Passives,0.025,Allowance
+12S8P,R232,10k,SMT,Passives,0.025,Allowance
+12S8P,R233,10k,SMT,Passives,0.025,Allowance
+12S8P,R234,10k,SMT,Passives,0.025,Allowance
+12S8P,R235,10k,SMT,Passives,0.025,Allowance
+12S8P,U21,SN74LVC1G08,SMT,Control,0.5,Allowance
+12S8P,C215,100n,SMT,Passives,0.055,Allowance
+12S8P,R236,100k,SMT,Passives,0.025,Allowance
+12S8P,R237,100k,SMT,Passives,0.025,Allowance
+12S8P,U1,TPS62177DQC,SMT,Control,2.01,https://www.digikey.com/en/products/detail/texas-instruments/TPS62177DQCT/3726994
+12S8P,C1,10u 50V,SMT,Passives,0.65,Allowance
+12S8P,L1,10uH LPS4018,SMT,Passives,1.65,Allowance
+12S8P,C2,22u 10V,SMT,Passives,0.65,Allowance
+12S8P,U2,TPS3808G01,SMT,Control,1.96,https://www.digikey.com/en/products/detail/texas-instruments/TPS3808G01DBVR/666712
+12S8P,C3,100n,SMT,Passives,0.055,Allowance
+12S8P,R1,47k,SMT,Passives,0.025,Allowance
+12S8P,R2,267k 0.1%,SMT,Passives,0.12,Allowance
+12S8P,R3,10k 0.1%,SMT,Passives,0.12,Allowance
+12S8P,R4,47k,SMT,Passives,0.025,Allowance
+12S8P,R5,100k,SMT,Passives,0.025,Allowance
+12S8P,U3,TPS3431SDRB,SMT,Control,1.534,https://www.digikey.com/en/products/detail/texas-instruments/TPS3431SDRBR/9597847
+12S8P,C4,100n,SMT,Passives,0.055,Allowance
+12S8P,U7,TPS3431SDRB,SMT,Control,1.534,https://www.digikey.com/en/products/detail/texas-instruments/TPS3431SDRBR/9597847
+12S8P,C8,100n,SMT,Passives,0.055,Allowance
+12S8P,R14,47k,SMT,Passives,0.025,Allowance
+12S8P,R15,100k,SMT,Passives,0.025,Allowance
+12S8P,U8,SN74LVC1G08,SMT,Control,0.5,Allowance
+12S8P,C9,100n,SMT,Passives,0.055,Allowance
+12S8P,U4,SN74HCS21PW,SMT,Control,0.5,Allowance
+12S8P,U5,SN74LVC1G08,SMT,Control,0.5,Allowance
+12S8P,U6,SN74LVC1G74DCT,SMT,Control,0.5,Allowance
+12S8P,C5,100n,SMT,Passives,0.055,Allowance
+12S8P,C6,100n,SMT,Passives,0.055,Allowance
+12S8P,C7,100n,SMT,Passives,0.055,Allowance
+12S8P,R6,100k,SMT,Passives,0.025,Allowance
+12S8P,R7,100k,SMT,Passives,0.025,Allowance
+12S8P,R8,100k,SMT,Passives,0.025,Allowance
+12S8P,R9,100k,SMT,Passives,0.025,Allowance
+12S8P,R10,100k,SMT,Passives,0.025,Allowance
+12S8P,R11,100k,SMT,Passives,0.025,Allowance
+12S8P,R12,100k,SMT,Passives,0.025,Allowance
+12S8P,R13,10k,SMT,Passives,0.025,Allowance
+12S8P,J3,PERMITS,Local THT,Headers,0.35,Allowance
+12S8P,U30,STM32U575RIT6Q,SMT,Control,11.05,https://www.digikey.com/en/products/detail/stmicroelectronics/STM32U575RIT6Q/18085716
+12S8P,C300,100n,SMT,Passives,0.055,Allowance
+12S8P,C301,100n,SMT,Passives,0.055,Allowance
+12S8P,C302,100n,SMT,Passives,0.055,Allowance
+12S8P,C303,100n,SMT,Passives,0.055,Allowance
+12S8P,C304,100n,SMT,Passives,0.055,Allowance
+12S8P,C305,100n,SMT,Passives,0.055,Allowance
+12S8P,C306,100n,SMT,Passives,0.055,Allowance
+12S8P,C307,100n,SMT,Passives,0.055,Allowance
+12S8P,C308,1u,SMT,Passives,0.055,Allowance
+12S8P,C309,4u7 10V,SMT,Passives,0.13,Allowance
+12S8P,L30,2u2 0.6A,SMT,Passives,0.45,Allowance
+12S8P,C310,2u2 10V,SMT,Passives,0.13,Allowance
+12S8P,C311,2u2 10V,SMT,Passives,0.13,Allowance
+12S8P,R300,47k,SMT,Passives,0.025,Allowance
+12S8P,U31,FM25V02A,SMT,Control,8.75,https://www.digikey.com/en/products/detail/infineon-technologies/FM25V02A-GTR/5210536
+12S8P,C312,100n,SMT,Passives,0.055,Allowance
+12S8P,R301,47k,SMT,Passives,0.025,Allowance
+12S8P,J30,PS1 SWD,Local THT,Headers,0.35,Allowance
+12S8P,J31,VC1 UART,Local THT,Headers,0.35,Allowance
+12S8P,J32,BMS LOCAL,Local THT,Headers,0.35,Allowance
+12S8P,R302,4k7,SMT,Passives,0.025,Allowance
+12S8P,R303,4k7,SMT,Passives,0.025,Allowance
+12S8P,R304,4k7,SMT,Passives,0.025,Allowance
+12S8P,R310,300k,SMT,Passives,0.025,Allowance
+12S8P,R311,33k,SMT,Passives,0.025,Allowance
+12S8P,C320,10n,SMT,Passives,0.055,Allowance
+12S8P,R312,150k,SMT,Passives,0.025,Allowance
+12S8P,R313,22k,SMT,Passives,0.025,Allowance
+12S8P,C321,10n,SMT,Passives,0.055,Allowance
+12S8P,R314,150k,SMT,Passives,0.025,Allowance
+12S8P,R315,22k,SMT,Passives,0.025,Allowance
+12S8P,C322,10n,SMT,Passives,0.055,Allowance
+12S8P,R316,300k,SMT,Passives,0.025,Allowance
+12S8P,R317,33k,SMT,Passives,0.025,Allowance
+12S8P,C323,10n,SMT,Passives,0.055,Allowance
+12S8P,R318,300k,SMT,Passives,0.025,Allowance
+12S8P,R319,33k,SMT,Passives,0.025,Allowance
+12S8P,C324,10n,SMT,Passives,0.055,Allowance
+12S8P,R320,300k,SMT,Passives,0.025,Allowance
+12S8P,R321,33k,SMT,Passives,0.025,Allowance
+12S8P,C325,10n,SMT,Passives,0.055,Allowance
+12S8P,J1,4S PACK,Local THT,Headers,0.95,Allowance
+12S8P,D40,SMBJ17A,SMT,Protection,0.55,Allowance
+12S8P,C400,22u 35V,SMT,Passives,0.65,Allowance
+12S8P,J40,ESC SAFE LOOP,Local THT,Headers,0.95,Allowance
+12S8P,J41,ESC OUT,Local THT,Headers,0.95,Allowance
+12S8P,F41,5A 32V,SMT,Protection,0.56,Allowance
+12S8P,Q41,AO4407A,SMT,Switches,0.5778,https://www.digikey.com/en/products/detail/alpha-omega-semiconductor-inc/AO4407A/1855794
+12S8P,Q81,2N7002,SMT,Switches,0.095,Allowance
+12S8P,R410,47k,SMT,Passives,0.025,Allowance
+12S8P,R411,4k7,SMT,Passives,0.025,Allowance
+12S8P,R412,100k,SMT,Passives,0.025,Allowance
+12S8P,D41,10V,SMT,Protection,0.19,Allowance
+12S8P,F42,1.5A 32V,SMT,Protection,0.56,Allowance
+12S8P,Q42,AO4407A,SMT,Switches,0.5778,https://www.digikey.com/en/products/detail/alpha-omega-semiconductor-inc/AO4407A/1855794
+12S8P,Q82,2N7002,SMT,Switches,0.095,Allowance
+12S8P,R420,47k,SMT,Passives,0.025,Allowance
+12S8P,R421,4k7,SMT,Passives,0.025,Allowance
+12S8P,R422,100k,SMT,Passives,0.025,Allowance
+12S8P,J42,HOST5,Local THT,Headers,0.35,Allowance
+12S8P,C410,10u 16V,SMT,Passives,0.13,Allowance
+12S8P,F43,1A 32V,SMT,Protection,0.56,Allowance
+12S8P,Q43,AO4407A,SMT,Switches,0.5778,https://www.digikey.com/en/products/detail/alpha-omega-semiconductor-inc/AO4407A/1855794
+12S8P,Q83,2N7002,SMT,Switches,0.095,Allowance
+12S8P,R430,47k,SMT,Passives,0.025,Allowance
+12S8P,R431,4k7,SMT,Passives,0.025,Allowance
+12S8P,R432,100k,SMT,Passives,0.025,Allowance
+12S8P,J43,NAV3,Local THT,Headers,0.35,Allowance
+12S8P,C411,10u 16V,SMT,Passives,0.13,Allowance
+12S8P,F44,1.5A 32V,SMT,Protection,0.56,Allowance
+12S8P,Q44,AO4407A,SMT,Switches,0.5778,https://www.digikey.com/en/products/detail/alpha-omega-semiconductor-inc/AO4407A/1855794
+12S8P,Q84,2N7002,SMT,Switches,0.095,Allowance
+12S8P,R440,47k,SMT,Passives,0.025,Allowance
+12S8P,R441,4k7,SMT,Passives,0.025,Allowance
+12S8P,R442,100k,SMT,Passives,0.025,Allowance
+12S8P,J44,MAST5,Local THT,Headers,0.35,Allowance
+12S8P,C412,10u 16V,SMT,Passives,0.13,Allowance
+12S8P,U40,TPS62932DRLR,SMT,Converters,0.976,https://www.digikey.com/en/products/detail/texas-instruments/TPS62932DRLR/16186271
+12S8P,L40,10uH,SMT,Passives,2.25,Allowance
+12S8P,C420,10u 35V,SMT,Passives,0.65,Allowance
+12S8P,C422,22u 16V,SMT,Passives,0.65,Allowance
+12S8P,C424,22u 16V,SMT,Passives,0.65,Allowance
+12S8P,C426,100n,SMT,Passives,0.055,Allowance
+12S8P,C428,10n,SMT,Passives,0.055,Allowance
+12S8P,R450,105k 0.1%,SMT,Passives,0.12,Allowance
+12S8P,R451,20k 0.1%,SMT,Passives,0.12,Allowance
+12S8P,U41,TPS62932DRLR,SMT,Converters,0.976,https://www.digikey.com/en/products/detail/texas-instruments/TPS62932DRLR/16186271
+12S8P,L41,10uH,SMT,Passives,2.25,Allowance
+12S8P,C421,10u 35V,SMT,Passives,0.65,Allowance
+12S8P,C423,22u 16V,SMT,Passives,0.65,Allowance
+12S8P,C425,22u 16V,SMT,Passives,0.65,Allowance
+12S8P,C427,100n,SMT,Passives,0.055,Allowance
+12S8P,C429,10n,SMT,Passives,0.055,Allowance
+12S8P,R452,62k4 0.1%,SMT,Passives,0.12,Allowance
+12S8P,R453,20k 0.1%,SMT,Passives,0.12,Allowance
+12S8P,D42,1N4148W,SMT,Protection,0.19,Allowance
+12S8P,D43,1N4148W,SMT,Protection,0.19,Allowance
+12S8P,R454,100k,SMT,Passives,0.025,Allowance
+12S8P,F50,4A 32V,SMT,Protection,0.56,Allowance
+12S8P,Q50,AO4407A,SMT,Switches,0.5778,https://www.digikey.com/en/products/detail/alpha-omega-semiconductor-inc/AO4407A/1855794
+12S8P,Q90,2N7002,SMT,Switches,0.095,Allowance
+12S8P,R500,100k,SMT,Passives,0.025,Allowance
+12S8P,R501,47k,SMT,Passives,0.025,Allowance
+12S8P,R502,100k,SMT,Passives,0.025,Allowance
+12S8P,C500,22n 50V,SMT,Passives,0.055,Allowance
+12S8P,D50,10V,SMT,Protection,0.19,Allowance
+12S8P,F51,2A 32V,SMT,Protection,0.56,Allowance
+12S8P,Q51,AO4407A,SMT,Switches,0.5778,https://www.digikey.com/en/products/detail/alpha-omega-semiconductor-inc/AO4407A/1855794
+12S8P,Q91,2N7002,SMT,Switches,0.095,Allowance
+12S8P,R510,100k,SMT,Passives,0.025,Allowance
+12S8P,R511,22k,SMT,Passives,0.025,Allowance
+12S8P,R512,100k,SMT,Passives,0.025,Allowance
+12S8P,C510,22n 50V,SMT,Passives,0.055,Allowance
+12S8P,D51,10V,SMT,Protection,0.19,Allowance
+12S8P,F52,3A 32V,SMT,Protection,0.56,Allowance
+12S8P,Q52,AO4407A,SMT,Switches,0.5778,https://www.digikey.com/en/products/detail/alpha-omega-semiconductor-inc/AO4407A/1855794
+12S8P,Q92,2N7002,SMT,Switches,0.095,Allowance
+12S8P,R520,47k,SMT,Passives,0.025,Allowance
+12S8P,R521,22k,SMT,Passives,0.025,Allowance
+12S8P,R522,100k,SMT,Passives,0.025,Allowance
+12S8P,D52,10V,SMT,Protection,0.19,Allowance
+12S8P,J50,VM STOP,Local THT,Headers,0.95,Allowance
+12S8P,J51,WING,Local THT,Headers,0.35,Allowance
+12S8P,J52,HELM,Local THT,Headers,0.35,Allowance
+12S8P,J53,LAB ISO,Local THT,Headers,0.35,Allowance
+12S8P,D59,SMBJ18A,SMT,Protection,0.55,Allowance
+12S8P,U51,REC15E-2412SZ,Local THT,Converters,27.118,https://www.digikey.com/en/products/detail/recom-power/REC15E-2412SZ/9598229
+12S8P,C530,22u 35V,SMT,Passives,0.65,Allowance
+12S8P,C531,22u 35V,SMT,Passives,0.65,Allowance
+12S8P,C534,22u 35V,SMT,Passives,0.65,Allowance
+12S8P,C536,22u 25V,SMT,Passives,0.65,Allowance
+12S8P,C535,22u 35V,SMT,Passives,0.65,Allowance
+12S8P,C537,22u 25V,SMT,Passives,0.65,Allowance
+12S8P,F53,1.25A 32V,SMT,Protection,0.56,Allowance

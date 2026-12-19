@@ -23,20 +23,43 @@ selection without executing fixtures. Fast-suite membership is explicit in
 | --- | --- |
 | `--suite fast` | Listed low-cost modules; excludes live-service and publication checks |
 | `--suite model` | `tests/model`: native consistency, identified configurations and model-defined objectives |
-| `--suite tooling` | `tests/tooling`, reusable package tests and the navigation adapter |
+| `--suite tooling` | `tests/tooling`, project tests and reusable Python library tests |
 | `--suite publication` | All `tests/tooling/publishing` checks; full-site consumers share one build |
-| `--suite acceptance` | Complete configured application inventory, with isolated native services |
+| `--suite regression` | All application modules except the separately scheduled native benchmark module |
+| `--suite benchmarks` | Only the native implementation benchmarks |
+| `--suite acceptance` | All application modules including native benchmarks, with isolated native services |
 
-Every invocation has a wall-clock budget declared in `tools/test-suites.json`:
-120 seconds for fast checks, 900 for model, 3,600 for tooling/acceptance, and 1,800
-for publication/focused runs. `--budget-seconds` overrides it. Modules normally
-have 300 seconds; the external implementation benchmarks share a 1,200-second
-module budget based on their observed subprocess cost. `--module-timeout`
-overrides the configured module budget. A timeout, interruption or incomplete selection is never reported
-as passing acceptance. `--keep-going` explicitly opts into collecting further
-failures. Full acceptance remains the CI/release gate; package and installed-wheel
-checks are separate CI stages. Do not automatically run the full inventory after
-every local edit.
+Suite and module time limits live in [tools/test-suites.json](tools/test-suites.json).
+Use `--budget-seconds` or `--module-timeout` for a local override. A timeout
+fails the run and retains its partial results. Use `--keep-going` to collect
+additional assertion failures.
+
+## What runs on GitHub
+
+| Change | Checks | Publish on main |
+| --- | --- | --- |
+| Public articles or browser UI | Fast suite, SC-01 preparation and a real site build with link and browser checks | Yes |
+| Electronics, firmware, test equipment and shared footprints | Fast suite, prototype host tests and hardware contracts | No |
+| Repository guides | Fast suite and SC-01 preparation | No |
+| Models, native simulator, H1, archive, tooling, dependencies or unknown paths | Regression, prototype tests, native Rust, wheels, combined exports and public site checks | Yes |
+| Monday schedule or manual dispatch | Full acceptance including benchmarks, plus public site and prototype checks | No |
+
+Every route checks repository links and prepares SC-01. The hardware route
+also checks both SWD adapters against their released board layouts with
+`uv run python projects/swd/analysis/check.py --check`, leaving the kit intact.
+[Routing](tools/ci.py) combines all changed paths. Pushes compare with the last
+successful push so a failed or superseded change remains in scope. Pull requests
+use the base commit. Both sides of renames count. A missing comparison runs
+regression. Preview the committed diff with `python -m tools.ci --base <full-sha>`.
+
+The workflow checks the actual Pages directory before upload. The browser follows
+the homepage link, compares the native and WebAssembly probes, exercises a leak
+and checks mobile coverage. Browser screenshots stay in `build/analysis/browser`.
+Run locally after building the site with
+`node projects/sailing/replay/twin-check.mjs build/site chrome build/analysis/browser`.
+Use `msedge` for Edge. The optional manual Gorge replay also regenerates the
+expensive historical plots. The portability matrix runs on runtime and dependency
+changes, weekly and on demand.
 
 Each run retains its own collection, logs, JUnit files and `summary.json` under
 `build/test-results/`; `latest.json` identifies the newest run. The summary records

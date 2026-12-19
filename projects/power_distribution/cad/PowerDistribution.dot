@@ -1,0 +1,251 @@
+// view: BlueDogScience::PowerDistribution
+// kind: interconnection
+// stated: view def InterconnectionView
+// layout: dot
+digraph "BlueDogScience::PowerDistribution" {
+  graph [fontname="Arial", fontcolor="#424242", rankdir=LR, compound=true];
+  node [shape=box, style=filled, fillcolor="#FFCC99:#FFFAD4", gradientangle=0, color="#99795C", fontname="Arial", fontsize=11, fontcolor="#424242", penwidth=1];
+  edge [color="#424242", fontname="Arial", fontsize=9, fontcolor="#424242", penwidth=1, arrowhead=open];
+  subgraph "cluster_frame" {
+    label=<<b>ibd</b> [Block] pd1 [ PowerDistribution ]>;
+    labeljust=l;
+    labelloc=t;
+    fontsize=11;
+    color="#5B5B59";
+    penwidth=1;
+    margin=8;
+    subgraph "cluster_n0" {
+      label="";
+      style=filled;
+      fillcolor="#FFCC99:#FFFAD4";
+      gradientangle=0;
+      color="#99795C";
+      penwidth=1;
+      "n0" [shape=point, style=invis, width=0, height=0, label=""];
+      "n1" [fillcolor="#B4E4D6", color="#44BB99", label=<<font point-size="9">«port»</font><br/><b>portJ10</b>>];
+      "n2" [fillcolor="#B4E4D6", color="#44BB99", label=<<font point-size="9">«port»</font><br/><b>starboardJ11</b>>];
+      "n3" [fillcolor="#B4E4D6", color="#44BB99", label=<<font point-size="9">«port»</font><br/><b>packJ1</b>>];
+      "n4" [fillcolor="#B4E4D6", color="#44BB99", label=<<font point-size="9">«port»</font><br/><b>hostJ42</b>>];
+      "n5" [fillcolor="#B4E4D6", color="#44BB99", label=<<font point-size="9">«port»</font><br/><b>navJ43</b>>];
+      "n6" [fillcolor="#B4E4D6", color="#44BB99", label=<<font point-size="9">«port»</font><br/><b>mastJ44</b>>];
+      "n7" [fillcolor="#B4E4D6", color="#44BB99", label=<<font point-size="9">«port»</font><br/><b>escJ41</b>>];
+      "n8" [fillcolor="#B4E4D6", color="#44BB99", label=<<font point-size="9">«port»</font><br/><b>wingLogic</b>>];
+      "n9" [fillcolor="#B4E4D6", color="#44BB99", label=<<font point-size="9">«port»</font><br/><b>helmLogic</b>>];
+      "n10" [fillcolor="#B4E4D6", color="#44BB99", label=<<font point-size="9">«port»</font><br/><b>wingVM</b>>];
+      "n11" [fillcolor="#B4E4D6", color="#44BB99", label=<<font point-size="9">«port»</font><br/><b>helmVM</b>>];
+      subgraph "cluster_n12" {
+        label=<<font point-size="9">«part»</font><br/><b>solarCharger</b>>;
+        style=filled;
+        fillcolor="#FFCC99:#FFFAD4";
+        gradientangle=0;
+        color="#99795C";
+        penwidth=1;
+        "n12" [shape=point, style=invis, width=0, height=0, label=""];
+        "n12.0" [shape=box, label="", xlabel="^chargeF20", fontsize=8, width=0.16666666666666666, height=0.16666666666666666, fixedsize=true, fillcolor="#FFFFFF", color="#424242"];
+        "n12.1" [shape=box, label="", xlabel="^portInput", fontsize=8, width=0.16666666666666666, height=0.16666666666666666, fixedsize=true, fillcolor="#FFFFFF", color="#424242"];
+        "n12.2" [shape=box, label="", xlabel="^starboardInput", fontsize=8, width=0.16666666666666666, height=0.16666666666666666, fixedsize=true, fillcolor="#FFFFFF", color="#424242"];
+        subgraph "cluster_n13" {
+          label=<<font point-size="9">«part»</font><br/><b>^branchProtection</b>>;
+          style=filled;
+          fillcolor="#FFCC99:#FFFAD4";
+          gradientangle=0;
+          color="#99795C";
+          penwidth=1;
+          "n13" [shape=point, style=invis, width=0, height=0, label=""];
+          "n14" [fillcolor="#B4E4D6", color="#44BB99", label=<<font point-size="9">«port»</font><br/><b>leftLane</b>>];
+          "n15" [fillcolor="#B4E4D6", color="#44BB99", label=<<font point-size="9">«port»</font><br/><b>rightLane</b>>];
+          "n16" [fillcolor="#B4E4D6", color="#44BB99", label=<<font point-size="9">«port»</font><br/><b>combined</b>>];
+        }
+        subgraph "cluster_n17" {
+          label=<<font point-size="9">«part»</font><br/><b>^tracker</b>>;
+          style=filled;
+          fillcolor="#FFCC99:#FFFAD4";
+          gradientangle=0;
+          color="#99795C";
+          penwidth=1;
+          "n17" [shape=point, style=invis, width=0, height=0, label=""];
+          "n18" [fillcolor="#B4E4D6", color="#44BB99", label=<<font point-size="9">«port»</font><br/><b>pvSum</b>>];
+          "n19" [fillcolor="#B4E4D6", color="#44BB99", label=<<font point-size="9">«port»</font><br/><b>regulation</b>>];
+        }
+        subgraph "cluster_n20" {
+          label=<<font point-size="9">«part»</font><br/><b>^chargeStage</b>>;
+          style=filled;
+          fillcolor="#FFCC99:#FFFAD4";
+          gradientangle=0;
+          color="#99795C";
+          penwidth=1;
+          "n20" [shape=point, style=invis, width=0, height=0, label=""];
+          "n21" [fillcolor="#B4E4D6", color="#44BB99", label=<<font point-size="9">«port»</font><br/><b>controlled</b>>];
+          "n22" [fillcolor="#B4E4D6", color="#44BB99", label=<<font point-size="9">«port»</font><br/><b>output4S</b>>];
+        }
+        "n23" [fillcolor="#C9DDF1", color="#77AADD", label=<<font point-size="9">«part»</font><br/><b>^protectedPack</b>>];
+      }
+      subgraph "cluster_n24" {
+        label=<<font point-size="9">«part»</font><br/><b>bank</b>>;
+        style=filled;
+        fillcolor="#FFCC99:#FFFAD4";
+        gradientangle=0;
+        color="#99795C";
+        penwidth=1;
+        "n24" [shape=point, style=invis, width=0, height=0, label=""];
+        "n25" [fillcolor="#B4E4D6", color="#44BB99", label=<<font point-size="9">«port»</font><br/><b>battery</b>>];
+        "n26" [fillcolor="#B4E4D6", color="#44BB99", label=<<font point-size="9">«port»</font><br/><b>solar</b>>];
+        "n27" [fillcolor="#B4E4D6", color="#44BB99", label=<<font point-size="9">«port»</font><br/><b>bus4S</b>>];
+      }
+      subgraph "cluster_n28" {
+        label=<<font point-size="9">«part»</font><br/><b>alwaysOnU1</b>>;
+        style=filled;
+        fillcolor="#FFCC99:#FFFAD4";
+        gradientangle=0;
+        color="#99795C";
+        penwidth=1;
+        "n28" [shape=point, style=invis, width=0, height=0, label=""];
+        "n29" [fillcolor="#B4E4D6", color="#44BB99", label=<<font point-size="9">«port»</font><br/><b>vin</b>>];
+        "n30" [fillcolor="#B4E4D6", color="#44BB99", label=<<font point-size="9">«port»</font><br/><b>aon</b>>];
+      }
+      subgraph "cluster_n31" {
+        label=<<font point-size="9">«part»</font><br/><b>buck5V</b>>;
+        style=filled;
+        fillcolor="#FFCC99:#FFFAD4";
+        gradientangle=0;
+        color="#99795C";
+        penwidth=1;
+        "n31" [shape=point, style=invis, width=0, height=0, label=""];
+        "n32" [fillcolor="#B4E4D6", color="#44BB99", label=<<font point-size="9">«port»</font><br/><b>vin</b>>];
+        "n33" [fillcolor="#B4E4D6", color="#44BB99", label=<<font point-size="9">«port»</font><br/><b>shared5V</b>>];
+      }
+      subgraph "cluster_n34" {
+        label=<<font point-size="9">«part»</font><br/><b>hostGate</b>>;
+        style=filled;
+        fillcolor="#FFCC99:#FFFAD4";
+        gradientangle=0;
+        color="#99795C";
+        penwidth=1;
+        "n34" [shape=point, style=invis, width=0, height=0, label=""];
+        "n35" [fillcolor="#B4E4D6", color="#44BB99", label=<<font point-size="9">«port»</font><br/><b>vin</b>>];
+        "n36" [fillcolor="#B4E4D6", color="#44BB99", label=<<font point-size="9">«port»</font><br/><b>host</b>>];
+      }
+      subgraph "cluster_n37" {
+        label=<<font point-size="9">«part»</font><br/><b>mastGate</b>>;
+        style=filled;
+        fillcolor="#FFCC99:#FFFAD4";
+        gradientangle=0;
+        color="#99795C";
+        penwidth=1;
+        "n37" [shape=point, style=invis, width=0, height=0, label=""];
+        "n38" [fillcolor="#B4E4D6", color="#44BB99", label=<<font point-size="9">«port»</font><br/><b>vin</b>>];
+        "n39" [fillcolor="#B4E4D6", color="#44BB99", label=<<font point-size="9">«port»</font><br/><b>rotary</b>>];
+      }
+      subgraph "cluster_n40" {
+        label=<<font point-size="9">«part»</font><br/><b>navBuckAndGate</b>>;
+        style=filled;
+        fillcolor="#FFCC99:#FFFAD4";
+        gradientangle=0;
+        color="#99795C";
+        penwidth=1;
+        "n40" [shape=point, style=invis, width=0, height=0, label=""];
+        "n41" [fillcolor="#B4E4D6", color="#44BB99", label=<<font point-size="9">«port»</font><br/><b>vin</b>>];
+        "n42" [fillcolor="#B4E4D6", color="#44BB99", label=<<font point-size="9">«port»</font><br/><b>nav</b>>];
+      }
+      subgraph "cluster_n43" {
+        label=<<font point-size="9">«part»</font><br/><b>axisFeed</b>>;
+        style=filled;
+        fillcolor="#FFCC99:#FFFAD4";
+        gradientangle=0;
+        color="#99795C";
+        penwidth=1;
+        "n43" [shape=point, style=invis, width=0, height=0, label=""];
+        "n44" [fillcolor="#B4E4D6", color="#44BB99", label=<<font point-size="9">«port»</font><br/><b>vin</b>>];
+        "n45" [fillcolor="#B4E4D6", color="#44BB99", label=<<font point-size="9">«port»</font><br/><b>logic4S</b>>];
+      }
+      subgraph "cluster_n46" {
+        label=<<font point-size="9">«part»</font><br/><b>driveLatch</b>>;
+        style=filled;
+        fillcolor="#FFCC99:#FFFAD4";
+        gradientangle=0;
+        color="#99795C";
+        penwidth=1;
+        "n46" [shape=point, style=invis, width=0, height=0, label=""];
+        "n47" [fillcolor="#B4E4D6", color="#44BB99", label=<<font point-size="9">«port»</font><br/><b>vin</b>>];
+        "n48" [fillcolor="#B4E4D6", color="#44BB99", label=<<font point-size="9">«port»</font><br/><b>permit</b>>];
+        "n49" [fillcolor="#B4E4D6", color="#44BB99", label=<<font point-size="9">«port»</font><br/><b>switched</b>>];
+      }
+      subgraph "cluster_n50" {
+        label=<<font point-size="9">«part»</font><br/><b>stopJ50</b>>;
+        style=filled;
+        fillcolor="#FFCC99:#FFFAD4";
+        gradientangle=0;
+        color="#99795C";
+        penwidth=1;
+        "n50" [shape=point, style=invis, width=0, height=0, label=""];
+        "n51" [fillcolor="#B4E4D6", color="#44BB99", label=<<font point-size="9">«port»</font><br/><b>loopOut</b>>];
+        "n52" [fillcolor="#B4E4D6", color="#44BB99", label=<<font point-size="9">«port»</font><br/><b>vm</b>>];
+      }
+      subgraph "cluster_n53" {
+        label=<<font point-size="9">«part»</font><br/><b>escGateAndStop</b>>;
+        style=filled;
+        fillcolor="#FFCC99:#FFFAD4";
+        gradientangle=0;
+        color="#99795C";
+        penwidth=1;
+        "n53" [shape=point, style=invis, width=0, height=0, label=""];
+        "n54" [fillcolor="#B4E4D6", color="#44BB99", label=<<font point-size="9">«port»</font><br/><b>vin</b>>];
+        "n55" [fillcolor="#B4E4D6", color="#44BB99", label=<<font point-size="9">«port»</font><br/><b>interrupted</b>>];
+      }
+      subgraph "cluster_n56" {
+        label=<<font point-size="9">«part»</font><br/><b>isolatedLab</b>>;
+        style=filled;
+        fillcolor="#FFCC99:#FFFAD4";
+        gradientangle=0;
+        color="#99795C";
+        penwidth=1;
+        "n56" [shape=point, style=invis, width=0, height=0, label=""];
+        "n57" [fillcolor="#B4E4D6", color="#44BB99", label=<<font point-size="9">«port»</font><br/><b>vin</b>>];
+        "n58" [fillcolor="#B4E4D6", color="#44BB99", label=<<font point-size="9">«port»</font><br/><b>floating12V</b>>];
+      }
+      "n59" [fillcolor="#B4E4D6", color="#44BB99", label=<<font point-size="9">«port»</font><br/><b>labSupply</b>>];
+      subgraph "cluster_n60" {
+        label=<<font point-size="9">«part»</font><br/><b>ps1</b>>;
+        style=filled;
+        fillcolor="#FFCC99:#FFFAD4";
+        gradientangle=0;
+        color="#99795C";
+        penwidth=1;
+        "n60" [shape=point, style=invis, width=0, height=0, label=""];
+        "n61" [fillcolor="#B4E4D6", color="#44BB99", label=<<font point-size="9">«port»</font><br/><b>supply3V3</b>>];
+        "n62" [fillcolor="#B4E4D6", color="#44BB99", label=<<font point-size="9">«port»</font><br/><b>drivePermission</b>>];
+        "n63" [fillcolor="#C9DDF1", color="#77AADD", label=<<font point-size="9">«part»</font><br/><b>source</b>>];
+      }
+    }
+  }
+  "n12.1" -> "n14" [arrowhead=none];
+  "n12.2" -> "n15" [arrowhead=none];
+  "n16" -> "n18" [arrowhead=none];
+  "n19" -> "n21" [arrowhead=none];
+  "n22" -> "n12.0" [arrowhead=none];
+  "n1" -> "n12.1" [arrowhead=none];
+  "n2" -> "n12.2" [arrowhead=none];
+  "n3" -> "n25" [arrowhead=none];
+  "n12.0" -> "n26" [arrowhead=none];
+  "n27" -> "n29" [arrowhead=none];
+  "n30" -> "n61" [arrowhead=none];
+  "n27" -> "n32" [arrowhead=none];
+  "n33" -> "n35" [arrowhead=none];
+  "n33" -> "n38" [arrowhead=none];
+  "n36" -> "n4" [arrowhead=none];
+  "n39" -> "n6" [arrowhead=none];
+  "n27" -> "n41" [arrowhead=none];
+  "n42" -> "n5" [arrowhead=none];
+  "n27" -> "n44" [arrowhead=none];
+  "n45" -> "n8" [arrowhead=none];
+  "n45" -> "n9" [arrowhead=none];
+  "n45" -> "n47" [arrowhead=none];
+  "n62" -> "n48" [arrowhead=none];
+  "n49" -> "n51" [arrowhead=none];
+  "n52" -> "n10" [arrowhead=none];
+  "n52" -> "n11" [arrowhead=none];
+  "n27" -> "n54" [arrowhead=none];
+  "n55" -> "n7" [arrowhead=none];
+  "n27" -> "n57" [arrowhead=none];
+  "n58" -> "n59" [arrowhead=none];
+}

@@ -56,10 +56,10 @@ package BlueDogCurrentEstimation {
 
     part combinedTrial {
         ref part primary = BlueDogMemsNavigation::primaryTrial;
-        attribute source : String = "packages/sailing/src/current.rs";
-        attribute evaluation : String = "packages/sailing/src/river/current.rs";
-        attribute procedure : String = "reviews/sailing_loop/estimation_trial.py";
-        attribute recipe : String = "reviews/sailing_loop/estimation_trial.md";
+        attribute source : String = "projects/sailing/src/current.rs";
+        attribute evaluation : String = "projects/sailing/src/river/current.rs";
+        attribute procedure : String = "projects/sailing/analysis/estimation_trial.py";
+        attribute recipe : String = "projects/sailing/analysis/estimation_trial.md";
         doc /* Job estimation_trial=true. At each grant consider only fresh
          * navigation and wind. Project velocity over ground onto the port
          * normal and fit one current vector and an uncertain wind-dependent

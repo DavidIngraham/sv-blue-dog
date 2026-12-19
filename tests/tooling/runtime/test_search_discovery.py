@@ -7,6 +7,7 @@ import numpy as np
 import pytest
 
 from tools.boat_analysis.generated import Design, OperatingState
+from tools.boat_analysis.model import vessel
 from tools.boat_analysis.optimization import search
 
 
@@ -45,7 +46,7 @@ def fake_model():
 
 def test_reordered_native_parameters_retain_density_and_gravity(monkeypatch):
     model = fake_model()
-    monkeypatch.setattr(search, "CoupledModel", lambda: model)
+    monkeypatch.setattr(vessel, "CoupledModel", lambda: model)
     densities = []
 
     def equilibrium(*args, **kwargs):
@@ -65,7 +66,7 @@ def test_reordered_native_parameters_retain_density_and_gravity(monkeypatch):
 def test_search_rejects_bounds_without_a_native_field(monkeypatch, bound):
     model = fake_model()
     model.operating_contract[bound] = model.operating_contract[bound][:-1]
-    monkeypatch.setattr(search, "CoupledModel", lambda: model)
+    monkeypatch.setattr(vessel, "CoupledModel", lambda: model)
     with pytest.raises(ValueError, match="bounds must match"):
         search.Problem()
 
@@ -73,7 +74,7 @@ def test_search_rejects_bounds_without_a_native_field(monkeypatch, bound):
 def test_search_rejects_duplicate_native_parameter_names(monkeypatch):
     model = fake_model()
     model.c["parameterNames"][0] = model.c["parameterNames"][1]
-    monkeypatch.setattr(search, "CoupledModel", lambda: model)
+    monkeypatch.setattr(vessel, "CoupledModel", lambda: model)
     with pytest.raises(ValueError, match="parameter names must be unique"):
         search.Problem()
 
@@ -81,6 +82,6 @@ def test_search_rejects_duplicate_native_parameter_names(monkeypatch):
 def test_search_cannot_infer_an_empty_operating_coverage(monkeypatch):
     model = fake_model()
     model.operating_contract["windSpeeds"] = []
-    monkeypatch.setattr(search, "CoupledModel", lambda: model)
+    monkeypatch.setattr(vessel, "CoupledModel", lambda: model)
     with pytest.raises(ValueError, match="at least one model wind speed"):
         search.Problem()

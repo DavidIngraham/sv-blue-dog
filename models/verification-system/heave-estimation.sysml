@@ -44,11 +44,11 @@ package BlueDogHeaveEstimation {
     }
     part trial {
         ref part loopTrial = BlueDogLoopVerification::experiment;
-        attribute implementation : String = "packages/sailing/src/observation.rs";
-        attribute consumer : String = "packages/sailing/src/energy.rs";
-        attribute simulation : String = "packages/sailing/src/river/sensors.rs";
-        attribute scoring : String = "packages/sailing/src/river/heave.rs";
-        attribute procedure : String = "reviews/sailing_loop/heave.md";
+        attribute implementation : String = "projects/sailing/src/observation.rs";
+        attribute consumer : String = "projects/sailing/src/energy.rs";
+        attribute simulation : String = "projects/sailing/src/river/sensors.rs";
+        attribute scoring : String = "projects/sailing/src/river/heave.rs";
+        attribute procedure : String = "projects/sailing/analysis/heave.md";
         doc /* Three leaky integrations of vertical acceleration. Transfer from
          * acceleration to displacement is s/(s+p)^3 with p = Inputs.poleRadPerS.
          * Apply the trapezoidal rule with consecutive capture intervals.
@@ -105,7 +105,7 @@ package BlueDogHeaveEstimation {
          * magnitude and phase on known sinusoids and inspect bias transients.
          * Verify grant accounting and reject time-shifted truth using
          * river/heave.rs::compare_capture_not_grant_time_and_skip_reused_estimates
-         * and tests/tooling/runtime/test_sailing_loop.py::test_heave_capture_alignment_and_gaps.
+         * and projects/sailing/tests/test_sailing_loop.py::test_heave_capture_alignment_and_gaps.
          * These checks address part of SceneAndPlantVerification. Independent
          * reference motion, installed sensors, acceptable error and bandwidth,
          * target operation and fault qualification remain open. */

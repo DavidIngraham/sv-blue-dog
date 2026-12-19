@@ -21,9 +21,7 @@ from sysml_python import execution_session
 
 from .. import sailing_loop as loop
 from ..evidence.records import validate
-from ..generated import structure
 from ..model.runtime import analysis_values
-from ..model.vessel import CoupledModel
 from ..model.hydrostatic_mesh import free_pitch_equilibrium
 from ..geometry.hydro import DisplacementBody
 from . import rig, section, wing_grid
@@ -162,6 +160,8 @@ def material(model, x, params, load):
     """
     model.parameters[:] = params
     _, mass, g, _ = model.configuration(x, 0, resolution=8)
+    from ..generated import structure
+
     margins = structure(
         design=x,
         parameters=params,
@@ -180,6 +180,8 @@ def vessel(w, radius, offset):
     """Create a separate geometry cache for a fixed section family and shaft location."""
     if radius not in w["edgeRadii"]:
         raise ValueError("Unknown crescent edge radius")
+    from ..model.vessel import CoupledModel
+
     model = CoupledModel(edge_radius=radius, shaft_y=offset)
     model.parameters[:] = w["parameters"]
     return model
@@ -502,7 +504,7 @@ def rank(row, metrics):
 
 def candidate_sources():
     """Return the W105 reconstruction inputs in addition to the live model."""
-    from reviews.sailing_loop import assembly_current as trial
+    from projects.sailing.analysis import assembly_current as trial
 
     return [
         loop.UPWIND_WING,
@@ -518,7 +520,7 @@ def candidate_sources():
 @lru_cache(maxsize=1)
 def _reconstructed(model_hash, fingerprints, config):
     """Cache immutable JSON for one model, trial input snapshot and NR-01 configuration."""
-    from reviews.sailing_loop import assembly_current as trial
+    from projects.sailing.analysis import assembly_current as trial
     from ..wing_feedback import CANDIDATE
 
     old = json.loads(loop.UPWIND_WING.read_text())

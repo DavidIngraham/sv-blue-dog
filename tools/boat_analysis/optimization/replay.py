@@ -10,13 +10,6 @@ from tools.boat_analysis.evidence.records import (
 import argparse, json
 from concurrent.futures import ProcessPoolExecutor, as_completed
 import numpy as np
-from tools.boat_analysis.model.vessel import CoupledModel
-from tools.boat_analysis.generated import (
-    structure,
-    concept as concept_model,
-    Passage,
-    route,
-)
 from tools.boat_analysis.geometry.hydro import DisplacementBody
 from tools.boat_analysis.model.hydrostatic_mesh import free_pitch_equilibrium
 from tools.boat_analysis.optimization.operating import (
@@ -70,6 +63,8 @@ def operating_case(model, design, wind, up, tack, state, budget):
 
 
 def _operating_worker(arguments):
+    from tools.boat_analysis.model.vessel import CoupledModel
+
     parameters, design, wind, up, tack, state, budget = arguments
     model = CoupledModel()
     model.parameters = np.asarray(parameters)
@@ -83,6 +78,14 @@ def verify(
 
     Return operating, route, structure, and recovery findings. These sampled screens
     support review but do not establish vessel qualification."""
+    from tools.boat_analysis.model.vessel import CoupledModel
+    from tools.boat_analysis.generated import (
+        structure,
+        concept as concept_model,
+        Passage,
+        route,
+    )
+
     if route_profile not in ("challenge", "all-season"):
         raise ValueError("Unknown route profile")
     model = CoupledModel()

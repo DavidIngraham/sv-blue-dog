@@ -30,8 +30,8 @@ package BlueDogWingHealth {
         ref part installation = BlueDogWingFeedback::trial105;
         ref part controller : BlueDogFirmwareArchitecture::VesselControlRust;
         attribute selector : String = "worm.v2";
-        attribute implementation : String = "packages/sailing/src/drive_health.rs";
-        attribute interpretation : String = "reviews/sailing_loop/worm_physics.md";
+        attribute implementation : String = "projects/sailing/src/drive_health.rs";
+        attribute interpretation : String = "projects/sailing/analysis/worm_physics.md";
         doc /* No arming before a valid report. After arming, stale or
          * missing evidence inhibits actuation and requests retrieval.
          * Reject malformed evidence and never clear a detected trip on
