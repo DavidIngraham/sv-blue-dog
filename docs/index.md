@@ -6,7 +6,7 @@ I started Blue Dog because I wanted to know if I could build a little boat that 
 
 My plan is to sail a short survey line several times a day and compare those readings with measurements at a fixed station. Can I afford to do that for weeks? What would I miss when the boat comes ashore to charge? The [working design, SC-01](results.md), is my first attempt to answer those questions.
 
-**[Sail the H1 simulator](https://davidingraham.github.io/sv-blue-dog/sail.html)** · Take the helm, change the swell or try a leak during a survey. [How the simulation works](mission-simulation.md#what-can-the-simulator-exercise)
+**[Sail the solar boat](https://davidingraham.github.io/sv-blue-dog/solar.html)** · Watch the deck charge the pack, change the swell or try a leak. [How the simulation works](mission-simulation.md#what-can-the-simulator-exercise) · [H1 reference](https://davidingraham.github.io/sv-blue-dog/sail.html)
 
 ## Follow the engineering decisions
 

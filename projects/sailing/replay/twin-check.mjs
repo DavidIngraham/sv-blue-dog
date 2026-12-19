@@ -24,6 +24,38 @@ try {
   const site = process.argv[2];
   if (process.argv[4]) {
     await page.goto(pathToFileURL(resolve(site, "index.html")).href);
+    await page.locator('a[href="solar.html"]').first().click();
+    await page.waitForURL(pathToFileURL(resolve(site, "solar.html")).href);
+    const pv = await page
+      .locator("#data")
+      .evaluate((e) => JSON.parse(e.textContent));
+    const installed = await engine(Buffer.from(pv.wasm, "base64"));
+    const day = pv.installedScenes.clear;
+    day.scenario.seconds = 20;
+    const draw = (j) => installed.score({ ...pv.batch, jobs: [j] });
+    const sun = draw(day);
+    const night = draw({
+      ...day,
+      integrated: { ...day.integrated, irradiance: 0 },
+    });
+    assert.ok(sun.integrated.solar_wh > 0 && sun.used_wh < night.used_wh);
+    assert.equal(night.integrated.solar_wh, 0);
+    await page.getByRole("button", { name: "Trial setup" }).click();
+    await page.getByLabel("Scenario", { exact: true }).selectOption("upwind");
+    assert.equal(await page.getByLabel("Wing experiment").inputValue(), "pv1");
+    await page.getByRole("button", { name: "Launch trial" }).click();
+    await page.waitForFunction(
+      () => +document.querySelector("canvas").dataset.ns >= 1000000000,
+    );
+    await page.getByRole("button", { name: "Twin", exact: true }).click();
+    await page.getByRole("button", { name: "Pack → branches" }).click();
+    await page.locator(".signals").waitFor();
+    assert.ok(
+      (await page.locator(".signals").innerText()).includes(
+        "integrated.solar_w",
+      ),
+    );
+    await page.goto(pathToFileURL(resolve(site, "index.html")).href);
     await page.locator('a[href="sail.html"]').first().click();
     await page.waitForURL(pathToFileURL(resolve(site, "sail.html")).href);
   } else {

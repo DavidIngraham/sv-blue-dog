@@ -4,6 +4,7 @@ import { river } from "./river.mjs";
 import { engine } from "./engine.mjs";
 import { Helm, Ensemble } from "./Trials.jsx";
 import { Signals } from "./Signals.jsx";
+import { Installation } from "./Installation.jsx";
 import { Coverage } from "./Coverage.jsx";
 import { HeavePlot } from "./HeavePlot.jsx";
 import { WormDrive } from "./WormDrive.jsx";
@@ -14,6 +15,8 @@ const {
   blogHome,
   coverage,
   presets,
+  installedScenes,
+  installedWiring,
   wasm,
   provenance,
   swell,
@@ -24,6 +27,36 @@ const {
   wingStudy,
 } = JSON.parse(document.getElementById("data").textContent);
 const c = { ...batch.config, pivot };
+const driveTrials = installedWiring?.driveTrials;
+function trialName(job) {
+  return Object.keys(driveTrials ?? {}).find((k) => {
+    const v = driveTrials[k];
+    return (
+      v.worm.leadRad === job.worm.leadRad &&
+      v.worm.pregearEfficiency === job.worm.pregearEfficiency &&
+      v.worm.planetary?.brakeNm === job.worm.planetary?.brakeNm &&
+      v.worm.planetary?.shortFraction === job.worm.planetary?.shortFraction &&
+      v.worm.wakeBandRad === job.worm.wakeBandRad &&
+      v.worm.planetary?.correctionTauS === job.worm.planetary?.correctionTauS &&
+      v.motor === job.integrated.motor &&
+      JSON.stringify(v.beat ?? null) ===
+        JSON.stringify(job.survey?.beat ?? null)
+    );
+  });
+}
+function trialJob(job, k) {
+  const v = driveTrials[k];
+  const survey = { ...batch.jobs[0].survey };
+  if (v.beat) survey.beat = structuredClone(v.beat);
+  else delete survey.beat;
+  return {
+    ...job,
+    survey,
+    low_power_control: "adaptive",
+    worm: structuredClone(v.worm),
+    integrated: { ...job.integrated, motor: v.motor },
+  };
+}
 const trialRig = batch.jobs[0].rig;
 const isTrial = (rig) =>
   rig &&
@@ -195,7 +228,15 @@ function Setup({ job, close, start }) {
             min={min}
             max={max}
             step={
-              ["seconds", "directions", "latency", "bins"].includes(key)
+              [
+                "seconds",
+                "directions",
+                "latency",
+                "bins",
+                "reportMs",
+                "staleMs",
+                "radioDelayMs",
+              ].includes(key)
                 ? step
                 : "any"
             }
@@ -369,13 +410,43 @@ function Setup({ job, close, start }) {
           {d.changes?.length > 0 && (
             <p>Launching a new trial clears recorded helm inputs.</p>
           )}
+          {driveTrials && (
+            <>
+              <label>
+                Wing experiment
+                <select
+                  aria-label="Wing experiment"
+                  value={trialName(d) ?? ""}
+                  onChange={(e) => set(trialJob(d, e.target.value))}
+                >
+                  <option value="" disabled>
+                    Custom
+                  </option>
+                  {Object.entries(driveTrials).map(([key, v]) => (
+                    <option value={key} key={key}>
+                      {v.label}
+                    </option>
+                  ))}
+                </select>
+              </label>
+              <small>
+                {d.integrated.motor} · {d.worm.ratio}∶1 · {d.worm.stallMs} ms
+                trip. Selecting a wing experiment restores its pilot.
+                Alternative motors use fixed mass and provisional losses.
+              </small>
+            </>
+          )}
           {d.h1_steering && (
             <label>
               Pilot
               <select
                 aria-label="Pilot"
                 value={
-                  d.survey ? "selective" : d.low_power_control || "economy"
+                  d.survey?.beat
+                    ? "beat"
+                    : d.survey
+                      ? "selective"
+                      : d.low_power_control || "economy"
                 }
                 onChange={(e) => {
                   const next = { ...d };
@@ -389,6 +460,11 @@ function Setup({ job, close, start }) {
                   set(next);
                 }}
               >
+                {d.survey?.beat && (
+                  <option value="beat" disabled>
+                    Upwind experiment
+                  </option>
+                )}
                 {["economy", "damped", "adaptive", "selective"].map((v) => (
                   <option key={v}>{v}</option>
                 ))}
@@ -429,6 +505,12 @@ function Setup({ job, close, start }) {
               aria-label="Scenario"
               value={s.name}
               onChange={(e) => {
+                if (installedScenes) {
+                  const next = structuredClone(installedScenes[e.target.value]);
+                  next.seed = d.seed;
+                  set(next);
+                  return;
+                }
                 const next = {
                   ...d,
                   scenario: structuredClone(presets[e.target.value]),
@@ -800,10 +882,108 @@ function Setup({ job, close, start }) {
             {num("Bank distance", s, "bank", 5, 1000, 1, "m")}
             {num("Permit width per side", s, "permit", 0.1, 999, 0.1, "m")}
             {num("Boundary margin", s, "margin", 0.01, 998, 0.1, "m")}
-            {num("Visibility", s, "visibility", 0, 1, 0.01)}
-            {num("Detection range", s, "range", 0.1, 1000, 1, "m")}
-            {num("False alarm", s, "false_alarm", 0, 1, 0.001)}
-            {num("Latency", s, "latency", 0, 5000, 10, "ms")}
+            {d.integrated ? (
+              <>
+                <h3>N1 reports and deck solar</h3>
+                {num("Report loss", d.integrated, "loss", 0, 1, 0.01)}
+                {num(
+                  "Report interval",
+                  d.integrated,
+                  "reportMs",
+                  500,
+                  d.integrated.staleMs - 500,
+                  500,
+                  "ms",
+                )}
+                {num(
+                  "Track expiry",
+                  d.integrated,
+                  "staleMs",
+                  d.integrated.reportMs + 500,
+                  60000,
+                  500,
+                  "ms",
+                )}
+                {num(
+                  "Position error",
+                  d.integrated,
+                  "fixErrorM",
+                  0,
+                  10,
+                  0.1,
+                  "m",
+                )}
+                {num(
+                  "Sun elevation",
+                  d.integrated,
+                  "sunElevationRad",
+                  -90,
+                  90,
+                  1,
+                  "°",
+                  180 / Math.PI,
+                )}
+                {num("Radio range", d.integrated, "rangeM", 1, 5000, 1, "m")}
+                {num(
+                  "Transport delay",
+                  d.integrated,
+                  "radioDelayMs",
+                  0,
+                  d.integrated.reportMs - 1,
+                  10,
+                  "ms",
+                )}
+                {installedWiring?.array && (
+                  <p>
+                    PV1 · {installedWiring.array.cellsInSeries}S
+                    {installedWiring.array.parallelStrings}P ·{" "}
+                    {installedWiring.array.peakW.toFixed(1)} W peak · one
+                    tracker. Set irradiance to zero for the same loaded boat in
+                    darkness.
+                  </p>
+                )}
+                {num(
+                  "Irradiance",
+                  d.integrated,
+                  "irradiance",
+                  0,
+                  1400,
+                  10,
+                  "W/m²",
+                )}
+                {num(
+                  "Sun elevation",
+                  d.integrated,
+                  "sunElevationRad",
+                  0,
+                  1.57,
+                  0.01,
+                  "rad",
+                )}
+                {num(
+                  "Sun bearing",
+                  d.integrated,
+                  "sunBearingRad",
+                  0,
+                  6.28,
+                  0.01,
+                  "rad",
+                )}
+                {num("Shadow strength", d.integrated, "shadow", 0, 1, 0.01)}
+                <p>
+                  Unreleased encounter trial. A quiet receiver cannot establish
+                  a clear reach. Scenario changes reset the installation and
+                  faults.
+                </p>
+              </>
+            ) : (
+              <>
+                {num("Visibility", s, "visibility", 0, 1, 0.01)}
+                {num("Detection range", s, "range", 0.1, 1000, 1, "m")}
+                {num("False alarm", s, "false_alarm", 0, 1, 0.001)}
+                {num("Latency", s, "latency", 0, 5000, 10, "ms")}
+              </>
+            )}
             {num("Noise", s, "noise", 0, 5, 0.01)}
             <label>
               Fault
@@ -829,6 +1009,7 @@ function Setup({ job, close, start }) {
               <input
                 type="checkbox"
                 checked={!!s.actor}
+                disabled={!!d.traffic?.second}
                 onChange={(e) =>
                   update(
                     s,
@@ -1186,7 +1367,7 @@ function Inspect({ f, history, run, close }) {
         <WormDrive frame={f} job={job} metrics={metrics} />
         {job.h1_steering ? (
           <>
-            <h3>H1 · paired drives</h3>
+            <h3>{job.integrated?.version ?? "H1"} · paired drives</h3>
             <p>
               Wing {f.worm.busW.toFixed(3)} W · helm{" "}
               {f.helm_drive.busW.toFixed(3)} W
@@ -1464,7 +1645,16 @@ function App({ sim }) {
     }
     r.scene.setup(world, job.traffic?.second);
     r.probe = probe;
-    if (job.ingress)
+    if (job.integrated)
+      r.plots = [
+        "integrated.age_ms.0",
+        "integrated.cpa_m.0",
+        "integrated.healthy",
+        "integrated.pack_v",
+        "integrated.drive_w",
+        "integrated.valid",
+      ];
+    else if (job.ingress)
       r.plots = [
         "ingress.water_kg",
         "ingress.depth_m",
@@ -1487,6 +1677,7 @@ function App({ sim }) {
       worm_profile,
       worm_health_profile,
       job,
+      ensemble: null,
       history: [],
       packets: [],
       metrics: null,
@@ -1567,7 +1758,7 @@ function App({ sim }) {
       }
     }
     try {
-      r.scene = river(canvas.current, c);
+      r.scene = river(canvas.current, c, installedWiring?.array);
       start(batch.jobs[0]);
       id = requestAnimationFrame(tick);
     } catch (e) {
@@ -1627,7 +1818,13 @@ function App({ sim }) {
                   )}
                 </b>
                 <small>
-                  {r.job.h1_steering ? "H1 / SIMULATION" : "NR-01 / "}
+                  {r.job.integrated
+                    ? installedWiring?.array
+                      ? "I1 / PV1"
+                      : "I1 / SINGLE LEG"
+                    : r.job.h1_steering
+                      ? "H1 / SIMULATION"
+                      : "NR-01 / "}
                   {r.job.h1_steering
                     ? ""
                     : r.job.section?.installation
@@ -1641,9 +1838,11 @@ function App({ sim }) {
             <span className="case">
               {label(s.name)}{" "}
               <em>
-                {r.job.survey
-                  ? "selective"
-                  : r.job.low_power_control || r.job.policy}{" "}
+                {r.job.survey?.beat
+                  ? (trialName(r.job) ?? "beat")
+                  : r.job.survey
+                    ? "selective"
+                    : r.job.low_power_control || r.job.policy}{" "}
                 · {r.job.sensor ? "EKF" : "V1"}
               </em>
             </span>
@@ -1657,6 +1856,11 @@ function App({ sim }) {
                 Helm
               </button>
               <button onClick={() => handlePanel("signals")}>Signals</button>
+              {installedWiring && (
+                <button onClick={() => handlePanel("installation")}>
+                  Twin
+                </button>
+              )}
               {coverage && (
                 <button
                   onClick={() => {
@@ -1730,6 +1934,14 @@ function App({ sim }) {
             <b>JONSWAP</b>　Hs{" "}
             {Math.hypot(s.hs, s.jonswap.swell?.hs || 0).toFixed(2)} m　·　
             {r.world.waves.length} modes　·　{f.eligible} eligible
+            {f.integrated && (
+              <>
+                {" "}
+                · {f.integrated.valid} valid · {f.integrated.reports} AIS ·{" "}
+                {f.integrated.pack_v.toFixed(2)} V ·{" "}
+                {f.integrated.solar_w.toFixed(2)} W solar
+              </>
+            )}
           </div>
           {m && r.cursor === null && (
             <article className="panel">
@@ -1741,6 +1953,19 @@ function App({ sim }) {
                 <br />
                 {m.rms_cross_m.toFixed(2)} m cross-track RMS　·　
                 {m.retrieval_requests} retrieval requests
+                {m.integrated && (
+                  <>
+                    <br />
+                    {m.integrated.valid} valid · {m.used_wh.toFixed(4)} Wh net
+                  </>
+                )}
+                {m.worm?.tripSample && (
+                  <>
+                    <br />
+                    Wing {m.worm_health.reason} at{" "}
+                    {(m.worm_health.tripMs / 1000).toFixed(3)} s
+                  </>
+                )}
               </p>
               <button onClick={() => start(r.job)}>Run again</button>{" "}
               <button onClick={() => handlePanel("inspect")}>
@@ -1793,6 +2018,19 @@ function App({ sim }) {
           {panel === "helm" && (
             <Helm r={r} sim={sim} publish={publish} close={() => open(null)} />
           )}
+          {panel === "installation" && (
+            <Installation
+              r={r}
+              wiring={installedWiring}
+              scenes={installedScenes}
+              start={start}
+              close={() => open(null)}
+              plot={(keys) => {
+                r.plots = keys;
+                open("signals");
+              }}
+            />
+          )}
           {panel === "coverage" && (
             <Coverage
               {...{ coverage, save, provenance, batch, start }}
@@ -1824,6 +2062,12 @@ function App({ sim }) {
           {panel === "ensemble" && (
             <Ensemble
               {...{ r, batch, wasm, start, save, provenance }}
+              experiments={
+                driveTrials &&
+                Object.fromEntries(
+                  Object.keys(driveTrials).map((k) => [k, trialJob(r.job, k)]),
+                )
+              }
               close={() => open(null)}
             />
           )}

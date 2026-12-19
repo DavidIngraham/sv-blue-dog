@@ -151,4 +151,151 @@ package BlueDogScienceHull {
         attribute largerErrorMps : Real = 0.30;
     }
     dependency prebuildLoading from prebuildTrial to passageTrial;
+    part integratedTrial {
+        doc /* SC-01-I1 virtual equipment and environment probes for SC-002, SC-004, SC-006, SC-009 and SC-020. Use K1 joint increments and the F1 face in the H1 frame. Mechanical compatibility unverified. Timing, propagation, battery sag, solar shading, acoustic error, drag and normalized lab response are synthetic sensitivity inputs. Pump off unless explicitly fitted for comparison. No launch, charging forecast or product credit.*/
+        attribute version : String = "SC-01-I1";
+        attribute keelVariant : String = "K1";
+        attribute windVariant : String = "W1F";
+        attribute lab : String = "HAB-01A";
+        attribute ais : String = "STM32WL33CCV6A";
+        attribute motor : String = "DFRobot FIT1034";
+        attribute fullV : Real = 16.8;
+        attribute emptyV : Real = 12;
+        attribute packOhm : Real = 0.12;
+        attribute tripA : Real = 4;
+        attribute radioDelayMs : Real = 250;
+        attribute reportMs : Real = 2000;
+        attribute staleMs : Real = 6500;
+        attribute rangeM : Real = 1500;
+        attribute loss : Real = 0.02;
+        attribute nearFarDb : Real = 18;
+        attribute fixErrorM : Real = 1.2;
+        attribute driftMps : Real = 0.25;
+        attribute windArmM : Real = 1;
+        attribute acousticPathM : Real = 0.029;
+        attribute clockHz : Real = 1000000;
+        attribute soundMps : Real = 343;
+        attribute echoS : Real = 0.0000001;
+        attribute magBiasUT : Real = 2;
+        attribute pumpW : Real = 5;
+        attribute pumpLpm : Real = 1;
+        attribute pickupM : Real = 0.004;
+        attribute primeM : Real = 0.008;
+        attribute probeCd : Real = 0.9;
+        attribute responseS : Real = 3;
+        attribute warmupS : Real = 5;
+        attribute sampleDepthM : Real = 0.03;
+        attribute calibrationScale : Real = 1;
+        attribute foulingPerHour : Real = 0.03;
+        attribute queueDepth : Real = 16;
+        attribute uploadMs : Real = 2000;
+        attribute airC : Real = 20;
+        attribute irradiance : Real = 600;
+        attribute sunElevationRad : Real = 0.9;
+        attribute sunBearingRad : Real = 0.4;
+        attribute shadow : Real = 0.55;
+        attribute seaDrag : Real = 0.3;
+        attribute deckFraction : Real = 1;
+        attribute receiverRecoveryMs : Real = 1000;
+        attribute watchIntervalMs : Real = 500;
+        attribute reportJ : Real = 0.002;
+        attribute positionRateMps : Real = 0.08;
+        attribute voltageHysteresisV : Real = 0.4;
+        attribute statusMs : Real = 30000;
+        attribute minimumTestW : Real = 1;
+        attribute hostStartMs : Real = 500;
+        attribute branchStartMs : Real = 500;
+        attribute fixArmM : Real = 0.105;
+        attribute fixHeightM : Real = 0.12;
+        attribute windClockDivisions : Real = 16;
+        attribute simulatedLoadProof : Boolean = true;
+    }
+    part beatTrade {
+        doc /* SC-006 virtual transmission comparison only. FIT1034 stays installed. Compare one-start worms by diameter quotient, same overall ratio, retention and loss sensitivity. Maxon terminal data are surrogate electrical alternatives on the same limited bus and mass allowance, no installation or rating credit. See projects/hull/analysis/integrated.md for sources and limits.*/
+        attribute wheelTeeth : Real = 60;
+        attribute moduleMm : Real = 0.4;
+        attribute compactQuotient : Real = 21;
+        attribute marginQuotient : Real = 16;
+        attribute wingBayMm : Real = 18;
+        attribute phaseConvention : Real = 1.103086578651014;
+        attribute reliefRad : Real = 0.135;
+        attribute trimLeadS : Real = 0.28;
+        attribute strokeRad : Real = 0.2;
+        attribute holdPeriods : Real = 2;
+        attribute rebuildPeriods : Real = 4;
+        attribute releaseRangeM : Real = 25;
+        attribute roughFactor : Real = 1.2;
+        attribute wideSku : String = "Maxon EC45 251601";
+        attribute wideTerminalOhm : Real = 1.03;
+        attribute wideTerminalMH : Real = 0.572;
+        attribute wideKt : Real = 0.0335;
+        attribute widePairs : Real = 8;
+        attribute wideInertia : Real = 1.35e-05;
+        attribute wideFreeA : Real = 0.185;
+        attribute wideG : Real = 110;
+        attribute wideDiameterMm : Real = 42.8;
+        attribute highSku : String = "Maxon EC32 339269";
+        attribute highTerminalOhm : Real = 53.1;
+        attribute highTerminalMH : Real = 27.7;
+        attribute highKt : Real = 0.0928;
+        attribute highPairs : Real = 4;
+        attribute highInertia : Real = 3.5e-06;
+        attribute highFreeA : Real = 0.0199;
+        attribute highG : Real = 57;
+        attribute highDiameterMm : Real = 32;
+        attribute movingA : Real = 0.32;
+        attribute fastQuotient : Real = 6;
+        attribute ratioStage : Real = 3;
+        attribute stageEta : Real = 0.94 {
+            doc /* S1 wing gearbox trade assumptions only. Bidirectional planetary stages and offset transfer, spring brake release at bus, envelope allowances and holding fixture. See integrated.md. No measured or acceptance credit.*/
+        }
+        attribute transferEta : Real = 0.96;
+        attribute planetStartFactor : Real = 0.94;
+        attribute planetLashRad : Real = 0.005;
+        attribute releaseW : Real = 1.5;
+        attribute releaseMs : Real = 20;
+        attribute brakeNm : Real = 2.5;
+        attribute hybridQ : Real = 16;
+        attribute hybridTeeth : Real = 30;
+        attribute hybridModuleMm : Real = 0.6;
+        attribute stageDepthMm : Real = 5;
+        attribute transferDepthMm : Real = 4;
+        attribute brakeDepthMm : Real = 5;
+        attribute stageDiameterMm : Real = 28;
+        attribute axisSpacingMm : Real = 27.5;
+        attribute wallMm : Real = 1.5;
+        attribute holdTestNm : Real = 0.75;
+        attribute outputXMm : Real = 17;
+        attribute bodyLengthMm : Real = 60;
+        attribute bodyWidthMm : Real = 40;
+        attribute transferPitchMm : Real = 18;
+        attribute holdDurationS : Real = 10;
+        attribute shortFraction : Real = 0.8 {
+            doc /* Virtual S1 planetary only. Maximum back EMF divided by path resistance as a fraction of available current before selecting the three low sides. FOC resumes at the outer drift band. Shorting requires permission and an awake bridge. No retention credit on disable.*/
+        }
+        attribute tightWakeRad : Real = 0.008 {
+            doc /* S1 virtual hold tuning and drive loss study. Keep the inner hold band and stall timer fixed. Alignment is a diagnostic for both chord directions, not an acceptance rule. See projects/hull/analysis/integrated.md.*/
+        }
+        attribute wideWakeRad : Real = 0.018 {
+            doc /* S1 virtual hold tuning and drive loss study. Keep the inner hold band and stall timer fixed. Alignment is a diagnostic for both chord directions, not an acceptance rule. See projects/hull/analysis/integrated.md.*/
+        }
+        attribute correctionTauS : Real = 0.09 {
+            doc /* S1 virtual hold tuning and drive loss study. Keep the inner hold band and stall timer fixed. Alignment is a diagnostic for both chord directions, not an acceptance rule. See projects/hull/analysis/integrated.md.*/
+        }
+        attribute cutEarlyMs : Real = 10000 {
+            doc /* S1 virtual hold tuning and drive loss study. Keep the inner hold band and stall timer fixed. Alignment is a diagnostic for both chord directions, not an acceptance rule. See projects/hull/analysis/integrated.md.*/
+        }
+        attribute cutLateMs : Real = 40000 {
+            doc /* S1 virtual hold tuning and drive loss study. Keep the inner hold band and stall timer fixed. Alignment is a diagnostic for both chord directions, not an acceptance rule. See projects/hull/analysis/integrated.md.*/
+        }
+        attribute coastMs : Real = 10000 {
+            doc /* S1 virtual hold tuning and drive loss study. Keep the inner hold band and stall timer fixed. Alignment is a diagnostic for both chord directions, not an acceptance rule. See projects/hull/analysis/integrated.md.*/
+        }
+        attribute coastTailMs : Real = 2000 {
+            doc /* S1 virtual hold tuning and drive loss study. Keep the inner hold band and stall timer fixed. Alignment is a diagnostic for both chord directions, not an acceptance rule. See projects/hull/analysis/integrated.md.*/
+        }
+        attribute alignmentDeg : Real = 10 {
+            doc /* S1 virtual hold tuning and drive loss study. Keep the inner hold band and stall timer fixed. Alignment is a diagnostic for both chord directions, not an acceptance rule. See projects/hull/analysis/integrated.md.*/
+        }
+    }
 }

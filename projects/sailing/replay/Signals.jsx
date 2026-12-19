@@ -148,6 +148,21 @@ function series(data, key) {
   return { min, max, states, values, packet };
 }
 function flowOf(k) {
+  if (k.startsWith("integrated.")) {
+    const field = k.split(".")[1];
+    if (
+      /^wind|tracks|age_ms|cpa|uncertainty|^reports|healthy|^missed|^stale/.test(
+        field,
+      )
+    )
+      return "Packets";
+    if (/pumped|pumping/.test(field)) return "Ingress";
+    if (/wh$|pack_v|bus_a|solar_w/.test(field)) return "Charge";
+    if (/_w$|peak_a/.test(field)) return "Demand";
+    if (/valid|rejected|carry|depth|uploaded|dropped/.test(field))
+      return "Gates";
+    return "Feedback";
+  }
   return group.get(k) ?? group.get(k.split(".")[0]);
 }
 function exportPlots(data, picked) {

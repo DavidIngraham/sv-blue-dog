@@ -6,6 +6,145 @@ Will the lab fit? Can the boat get to a scheduled visit and back? Can it steer e
 
 The [HAB and methane research study](ecological-sampling.md) uses literature and a bounded HAB dataset snapshot to identify sampling needs. Its methane extension compares mobile dissolved-gas maps, floating chambers and fixed stations, with no methane dataset reanalysis or numerical ranking. It is a qualitative scientific-system analysis, not an ecological simulation or evidence of a vessel payload's performance.
 
+## What happens when the equipment sails together?
+
+I tried the [SC-01-I1 installation](../projects/hull/analysis/integrated.md) in a synthetic reach with swell. Its 20.99 kg loading includes the K1 joint changes and deck solar. The hull, instrument mounting and paired drives share a clock and battery. One matched weather draw (seed 6521) tests the logic. It gives no estimate of reliability.
+
+| Encounter | Outward result | Return result |
+| --- | --- | --- |
+| Clear | 35 usable synthetic readings, 0.139 Wh net draw | Finished, 0.091 Wh |
+| Crossing vessel | 8.2 m closest separation, five readings, 0.109 Wh | Finished, 0.091 Wh |
+| Two transmitting vessels | 8.2 m closest separation, four readings, 0.111 Wh | Finished, 0.091 Wh |
+| Upwind | Servo retrieval request at 43.6 s, no usable readings | No return leg |
+| Receiver restart or loss of watch | Retrieval request at 8 s | No return leg |
+| Low battery or absent watch before departure | Departure withheld | No return leg |
+
+On the clear outward leg, the laboratory consumed 0.217 Wh of the 0.257 Wh gross draw. Both drives together used 0.005 Wh. Solar supplied 0.118 Wh. Shading the deck after departure raised net draw from 0.139 to 0.243 Wh in the paired single-leg trial. I would measure laboratory warmup time and deck shading before trying to save energy by reducing steering activity.
+
+The crossing took less time and energy than the clear run, but delivered far fewer readings. I would compare usable coverage and return margin together. None of these samples earns science credit without commissioning and a matched reference. Replaying synthetic radio and acoustic signals through the prototype firmware changed the two-vessel single-leg trial from 68 to 76 reports and from four to seven usable readings. A vessel sending no reports passed within 3.9 m in a separate single-leg trial. Silence leaves a gap that requires independent watch.
+
+The most misleading finish involved a detector stuck dry. Water accumulated from 18.8 kg at the turn to 27.3 kg at home without a retrieval request. In a separate 150 s leak trial the optional pump removed 2.30 L and left 29.6 kg aboard. Blocking discharge left 31.2 kg aboard while still drawing power. The opening and pump curve are hypothetical. At these flood loads the compartment approximation is useful for exposing missed alarms, and cannot establish survival or a recoverable attitude.
+
+### Why does the wing stop upwind?
+
+I ran [matched single legs](../projects/hull/analysis/integrated.md#repeat-the-matched-study) on 24 wind, swell and sensor draws per case. The four I1 pilots shared each seed. A clear reach, a crossing vessel and two vessels each produced 24 finishes per pilot. Upwind, every pilot finished once and stalled on the same 23 draws. The H1 reference with selective control finished all 24 upwind legs. Several things change together between boats, including loading, sensors and energy accounting. I therefore varied individual I1 assumptions to investigate the cause.
+
+| Upwind test with selective control | Wing stalls | Finishes |
+| --- | --- | --- |
+| Installed I1 assumptions | 23 | 1 |
+| Gentler position response | 24 | 0 |
+| No crossing vessel | 24 | 0 |
+| Halve the hull step from 10 to 5 ms | 21 | 3 |
+| Use running friction at startup | 0 | 22 |
+| Model 65% total forward efficiency | 0 | 24 |
+
+At 43.497 s on seed 6521, the drive had spent half a second without the required encoder progress. The winding was at 25.8 °C and the drive reached its 0.45 A command ceiling. The opposing load was 0.760 N·m. After motor drag, static worm loss and shaft friction, only 0.631 N·m was available to start moving. All 23 trips reached the current limit and none reached the voltage limit. In 21 cases the load still exceeded static capacity at the instant of the trip. A finer hull step changed two counts in the total, so I would use this test to identify a mechanism rather than estimate a failure probability.
+
+The [sizing calculation](../models/science/budget.sysml) assumes 80% efficiency for the whole transmission. I1 passes that value to the stage ahead of the inherited worm, which reduces combined efficiency to 23.6% at rest and 29.6% in motion. The [gear train](../projects/servo/cad/README.md) remains undesigned. The 65% sensitivity also permits backdriving. I would measure breakaway torque, running loss and holding slip under load before choosing a larger motor.
+
+### Which pilot makes better use of the battery?
+
+On the clear reach, selective control averaged 34.5 valid synthetic readings for 0.139 Wh. Economy and damped each averaged 2.6 for 0.099 Wh, and adaptive averaged 2.9 for 0.099 Wh. Selective control spent longer collecting readings and used about 89% less energy per valid reading than economy. The advantage disappeared in traffic. All four averaged 5.7 readings in the crossing and 5.4 with two vessels.
+
+Even the 65% transmission case produced zero valid upwind readings across 24 finishes. Of 2,136 scheduled attempts, 67 passed the instantaneous gates. None met the one-second continuous dwell. These are single-leg experiments without sortie admission, return or scientific acceptance. An early retrieval can reduce energy use by ending a trial.
+
+### Can the boat collect useful readings between tacks?
+
+I tried a [different reduction and two control changes](../projects/hull/analysis/integrated.md#compare-upwind-drives-and-control) on the same hull. The Q16 worm has a steeper lead than the inherited Q34. It retains the 180∶1 total reduction and raises modeled starting torque from 0.63 to 1.02 N·m. The pilot eases the wing toward neutral as a tack starts, then bounds the change requested from the measured shaft position. Between tacks it aims for a four-second interval of lower heel and allows time to regain steerage. An opening contact beyond 25 m can permit sampling if the scan is fresh. The usual avoidance, boundary and retrieval logic takes priority.
+
+Gear alone finished 24 of 24 development legs with no valid samples. New controls with the inherited gear finished none. The combination finished 23 and returned 186 valid synthetic readings at the outward endpoint. A second block of 24 new seeds gave 22 finishes with 212 readings. Both blocks kept the original 500 ms progress monitor.
+
+| Upwind arrangement over 48 seeds | Finishes | Valid readings on finishes | Net Wh per valid reading |
+| --- | ---: | ---: | ---: |
+| Original selective pilot and worm | 2 | 0 | Undefined |
+| FIT1034, Q16, both assists | 45 | 398 | 0.0449 |
+| Same with 0.32 A moving cap | 42 | 353 | 0.0503 |
+| FIT1034, Q6, moving cap | 42 | 381 | 0.0455 |
+| EC32 high-torque winding, Q16, moving cap | 48 | 384 | 0.0487 |
+
+I count energy spent on interrupted attempts against the readings from finished legs. The additional moving cap saved less than 1% of total battery energy while losing 45 readings. I would retain the ordinary current ceiling and the bounded tack commands. The three remaining Q16 trips without the extra cap occurred at small position errors and below the current ceiling. The next control check is encoder progress through small reversals.
+
+On the 24 development seeds, adding the bounded tack to settled sampling cut energy per valid reading by 21.6% and raised the count from 151 to 186. In a separate virtual mission with the SC-006 energy check before each leg, 23 boats reached the endpoint and all 23 returned. One attempt ended awaiting recovery. Including that attempt and the returns, the battery supplied 10.67 Wh, or 0.0574 Wh per valid outward reading. None earned scientific credit.
+
+The result is sensitive to friction and numerical resolution. With the moving cap, increasing friction by 20% reduced finishes from 22 to 18 of 24. Halving the hull step gave 21. Every pilot finished the clear reach and both traffic cases. The original and revised selective arrangements produced the same 828 clear-reach readings. The revised arrangement lost one reading across each 24-run traffic set.
+
+### Would a larger motor save power?
+
+On the 45 completed Q16 legs with the FIT1034 and both assists, the laboratory averaged 0.590 Wh of the 0.692 Wh gross consumption. The wing used 0.0176 Wh and the two drives together used 0.0238 Wh. Net battery draw averaged 0.388 Wh after solar input. A quicker tack can save more by shortening the time the laboratory stays on than by reducing motor current alone.
+
+I replayed the same 23 complete shaft histories at 16 V under a common current ceiling. The FIT1034 on Q16 averaged 17.65 mWh per history. The higher-torque EC32 used 19.47 mWh, including 8.76 mWh of winding loss against 5.31 mWh for the FIT1034. Both completed every replay. The larger EC45 tripped on all 23. Its winding inductance left little current headroom on this drive. A different inverter or winding could change that result.
+
+I would keep the FIT1034 for the [gearbox comparison](#which-gearbox-should-drive-the-wing). The EC32 finished more legs but could not sustain the target speed under the modeled voltage limit. The faster Q6 worm gave up passive holding. The [drive comparison](../projects/hull/analysis/integrated.md#electrical-choices) keeps the alternate motor mass and thermal assumptions separate from any claim of fit. All three still need measured torque, backlash and holding tests.
+
+### Which gearbox should drive the wing?
+
+I held the S1 2804 motor, 180∶1 reduction, sampling pilot and 500 ms protection fixed. The [transmission and control options](../projects/hull/analysis/integrated.md#compare-s1-gearbox-architectures) differ in friction, backlash and how they hold the wing. The older Q34 worm provides a reference. These are the same 48 upwind draws as the motor study.
+
+| Transmission | Finished | Stalls | Valid on finishes | Wing mWh per attempt | Net Wh per valid reading |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Q16 worm | 45 | 3 | 398 | 16.91 | 0.0449 |
+| Planetary, powered hold | 44 | 4 | 282 | 14.51 | 0.0603 |
+| Planetary, phase shorting and intermittent control | 41 | 7 | 359 | 13.59 | 0.0474 |
+| Planetary, spring brake | 41 | 7 | 338 | 70.29 | 0.0584 |
+| Planetary and Q16 worm | 36 | 12 | 322 | 14.61 | 0.0513 |
+| Q34 reference | 0 | 48 | 0 | 3.87 | Undefined |
+
+The continuously powered planetary saved wing energy, but averaged only 6.4 valid readings on completed legs against 8.8 for Q16. Slight differences in trim can interrupt the continuous dwell. The difference was small on the clear reach, where all five contenders finished every leg and returned 825 to 830 valid readings across 24 seeds.
+
+I applied 0.75 N·m for ten seconds to a stationary wing. Powered planetary holding drew 0.241 W. Without power it reached the 90° travel stop. The spring brake held at 0.0037 W of electronics standby. Its release coil consumed 58.1 mWh per upwind attempt, included in the table. That result depends on the assumed 1.5 W coil and the time the servo stays awake. The Q16 worm held within 0.09° of its initial position at standby power. Its static friction margin is small.
+
+The planetary designs provided 1.78 N·m at 1.45 rad/s against 1.11 for the hybrid and 0.98 for Q16. All missed the 2.25 N·m sizing challenge. The [housing](../projects/servo/cad/README.md) also changes the choice. The 24 mm worm wheel intrudes 0.5 mm into the assumed wall at the pitch circle. Estimated planetary stacks need 19 mm without a brake and 24 mm with one in an 18 mm bay. The hybrid's smaller wheel clears that screen, but the input stage and right-angle transfer still need a layout.
+
+I ran the first 24 draws again with a return-energy decision before each leg. Every boat that reached the outward endpoint returned. Including all attempts and returns, Q16 used 0.0573 Wh per valid reading (23 returns), the spring brake 0.0645 (22), the hybrid 0.0682 (15) and the powered planetary 0.0790 (21). These virtual missions earned no scientific credit.
+
+The nominal result favors Q16, but the ordering changes. At a 5 ms hull step instead of 10 ms, the hybrid finished 21 of 24 against 18 for Q16 and used 0.0515 Wh per valid outward reading against 0.0541. Increasing worm friction by 20% also favored the hybrid, 19 finishes against 17. I would retain both for a physical comparison. Measure breakaway, coast during a power cut and small reversals under load before relying on either drive.
+
+I replayed 45 Q16 command and load histories on each drive. All five contenders completed them. Average wing energy was 14.82 mWh for the intermittent planetary, 16.13 for continuously powered planetary, 16.50 for the hybrid, 17.58 for Q16 and 77.44 for the braked planetary. The shaft could follow a different path on each replay, but the applied loads could no longer change with the boat. The lowest wing consumption did not give the lowest net energy per reading in the sailing trials.
+
+Holding a stationary wing also differs from stopping it. Cutting power at 1.45 rad/s under a 0.75 N·m assisting load produced 0.91° of travel for Q16, 0.94° for the hybrid and 4.83° for the spring brake. The unbraked planetary went to the travel stop. The brake model assumes immediate engagement, and the worm model depends on when backlash closes. These angles need a physical coast test.
+
+### Can electrical braking replace the spring brake?
+
+I tried [phase shorting with intermittent field-oriented control](../projects/hull/analysis/integrated.md#how-phase-shorting-works) on the same planetary drive. The bridge stays awake and connects the windings together at low speed near the target angle. Motion generates a current that opposes rotation. The servo corrects drift when the error reaches about 0.69°. This mode uses no release coil.
+
+Under 0.75 N·m for ten seconds, this reduced average holding power from 241 to 168 mW. The price was more movement. Peak error rose from 0.18° to 0.71°. The controller entered the shorted state 16 times and spent 6.50 seconds there. Both unbraked drives ran to the travel stop without permission. A position that must be retained through a power cut still needs a passive mechanism.
+
+Reducing the electrical step from 1 to 0.1 ms gave 170 mW and 0.70° peak error. The wing still reached the travel stop when permission was removed after the loaded hold. Actual switching current, shaft friction and impact at the stop remain unmeasured.
+
+The intermittent option and the spring brake each finished 41 of 48 upwind legs. Intermittent control used 18.7% less net energy per valid reading. All seven of its stops reached the 500 ms progress limit below current saturation. I would examine the encoder trace at small reversals before changing the motor or relaxing protection.
+
+In the 24 round trips with energy checks, intermittent control returned 19 boats with 149 valid readings at 0.0629 Wh each. The spring brake returned 22 with 179 at 0.0645 Wh each. The 2.6% saving per reading came with three fewer returns. Removing the brake frees an estimated 5 mm but still leaves the planetary stack 1 mm over the housing allowance. I would keep intermittent control as a powered option and resolve how the wing should move after loss of power before giving up passive retention.
+
+### Does the wing turn into the wind by itself?
+
+I cut drive permission after 10 and 40 seconds on the original intermittent profile. The [power-loss experiment](../projects/hull/analysis/integrated.md#power-loss-and-recapture) continued each state for ten seconds with the planetary drive coupled, an ideal clutch released, or the wing held at its starting angle. I counted alignment when either edge remained within 10° of apparent wind throughout the final two seconds.
+
+| Course | Available cuts | Aligned with drive coupled | Aligned with clutch released | Stops with clutch released |
+| --- | ---: | ---: | ---: | ---: |
+| Upwind | 44 | 2 | 0 | 44 |
+| Clear reach | 48 | 2 | 0 | 48 |
+
+Four upwind cuts lacked an enabled running boat. Of the 92 usable cuts, 81 started within the alignment band. None of the 11 starting outside it achieved sustained alignment with the drive coupled. The coupled shaft never reached a stop here. The constant-load bench experiment had driven it to the stop because torque persisted even as the shaft rotated. These two tests answer different questions.
+
+On the upwind cuts the coupled wing averaged 1.65 N of force over the final two seconds, against 2.45 N when held and 2.50 N when disconnected. The disconnected wing reached the stop at up to 8.06 rad/s. The model has no compliant contact or measured impact response. I would reject a simple free release as a way to feather this wing. Test a restoring mechanism or a different pivot before relying on passive alignment.
+
+### How often should the servo correct drift?
+
+I screened six settings on 24 upwind draws. All kept the 3 mrad inner band, current limits and 500 ms stall protection. I prioritized completed legs, then energy per valid reading. The setting that finished all 24 allowed 18 mrad of drift (about 1°) and used a 90 ms position response near target. The original allowed 12 mrad and used 240 ms. The faster correction tapers away on larger movements.
+
+I froze the choice before testing 24 new seeds. Each row counts readings on finished legs and includes energy spent on interrupted attempts.
+
+| Upwind profile | Finished | Valid readings | Net Wh per reading |
+| --- | ---: | ---: | ---: |
+| Original intermittent control | 17 | 147 | 0.0531 |
+| Wider band and quicker correction | 24 | 176 | 0.0519 |
+| Q16 worm | 20 | 162 | 0.0519 |
+| Spring brake | 17 | 137 | 0.0677 |
+
+At a 5 ms hull step the tuned pilot still finished 24 against 19 for the original, but energy per reading rose to 0.0532 against 0.0473. The completion gain held up better than the energy ranking. All six settings tripped at 500 ms under a hard jam. At 0.75 N·m the tuned setting allowed 1.03° peak error against 0.71° originally. The [instrumented dropout procedure](../projects/servo/analysis/backdrive.md) is ready for planning. No hardware has been tested.
+
+With an energy decision before each leg on the fresh draws, the tuned setting returned all 24 boats with 176 valid outward readings. The original returned 17 with 147. Including the return, energy per reading increased by 0.7%, from 0.0619 to 0.0623 Wh. I would take the tuned setting into a controlled bench comparison for its completion rate. None of the synthetic readings earned scientific credit.
+
 ## SC-01 campaign screen
 
 The [active comparison](energy.md) asks whether either trial configuration can serve 56 planned windows in 14 days without replenishment. Both reach reserve in under five days. The calculation uses a constant daily allowance. It provides no prediction of arrival times, accepted observations or docking success.
@@ -23,6 +162,28 @@ Under sail the eight-section deck kept at least 179 Wh above reserve across summ
 The [trial assumptions](../models/science/solar.sysml) and [reproduction notes](../projects/hull/analysis/solar.md) describe the panel wiring, losses and failed branches. The upright trial omits riverbank shadows, heel, actual maneuvers and charger transients. It cannot establish the energy needed to get home or whether the boat can collect the observations.
 
 The [deck cell study](../projects/power_distribution/cad/README.md) replaces the uniform coverage assumption with rectangles for individual silicon strips and rejects operating points outside the charger voltage range. Four paired catalogue strings cleared 580 of the 1,083 starts. Eight independently wired custom strings cleared 578. Both cleared all 276 summer starts at nominal voltage and 265 after a quarter of the production was lost. The small difference gives little basis for choosing a supplier. The low voltage of the paired strings makes hot-panel measurements especially important.
+
+## How does PV1 change the survey?
+
+I selected eight independent strings and one tracker for the [solar simulator](https://davidingraham.github.io/sv-blue-dog/solar.html). Each string uses twelve narrow cells in series. With voltage reduced by 15% and output cut by another quarter, this layout cleared 216 of 276 summer starts. Pairing catalogue sections cleared 211 and wiring each entire side in series cleared 120. A second tracker on the custom layout reduced the count to 214 after controller demand. The custom cells are an unquoted area estimate. I prefer their hot voltage margin even though the paired cells cleared two more starts across the full nominal record.
+
+The [installed simulation](../projects/hull/analysis/integrated.md#solar-candidate) uses the resulting 18.17 W bare-cell estimate. Blocking, derating and conversion leave 13.81 W at normal incidence and 1,000 W/m² before shade. The short trials use 600 W/m² with changing attitude and a simplified wing shadow. The weather replay above resolves individual cell shadows. Neither captures the charger's startup dynamics.
+
+I compared five drive and sampling settings on twelve upwind seeds. Three finished every leg without a stall. Holding the sampling trim for six seconds and rebuilding speed for eight used the least pack energy per valid reading among those three. I then ran twelve fresh seeds through both departure and return decisions. Both boats carried PV1 and the same S1 planetary drive with phase shorting, intermittent powered holding and stall protection.
+
+| Fresh virtual sorties | Reference | Longer hold and faster correction |
+|---|---:|---:|
+| Shaft wake threshold and correction time | 12 mrad, 240 ms | 18 mrad, 90 ms |
+| Sampling hold and recovery | 4 s, 8 s | 6 s, 8 s |
+| Returns | 10/12 | 12/12 |
+| Valid simulated readings on returned boats | 82 | 129 |
+| Solar generation across attempts | 3.48 Wh | 4.05 Wh |
+| Net pack draw across attempts | 5.88 Wh | 6.70 Wh |
+| Net pack draw per returned reading | 71.7 mWh | 52.0 mWh |
+
+The tuned boat spent 9.21 Wh on the lab, 0.91 Wh on services, 0.32 Wh on drives, 0.30 Wh on radio and 0.02 Wh on internal losses. It used **28% less pack energy per returned reading** and 14% more total energy while finishing two more trips. I counted energy spent on interrupted attempts and excluded eleven readings from those boats. No reading received scientific credit.
+
+To isolate sunlight, I also ran just the tuned outbound leg on the same seeds with the panels aboard. Mean net draw fell from 0.740 Wh in darkness to 0.472 Wh in daylight. All twelve legs finished in each case, with 117 and 129 simulated readings respectively. The battery state can change drive response, so the two trajectories can differ. This short sample cannot predict winter endurance or the probability of a safe return.
 
 ## Can the boat get to the reach and back?
 

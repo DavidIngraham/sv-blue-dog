@@ -57,6 +57,45 @@ summary {
 .sheet.ensemble {
   width: min(560px, calc(100% - 32px));
 }
+.sheet.installation {
+  width: min(810px, calc(100% - 32px));
+  background: #081f30fc;
+}
+.fitGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 290px), 1fr));
+  gap: 22px;
+}
+.fitBar {
+  display: grid;
+  grid-template-columns: 86px 1fr 61px;
+  gap: 10px;
+  align-items: center;
+  font: 13px monospace;
+  margin: 7px 0;
+}
+.fitBar i {
+  height: 7px;
+  border-radius: 3px;
+}
+.fitLinks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.installation details {
+  overflow-wrap: anywhere;
+  margin: 10px 0;
+}
+.installation table {
+  width: 100%;
+  font-size: 13px;
+  text-align: left;
+}
+.installation p {
+  line-height: 1.45;
+  font-size: 14px;
+}
 .ensemble form {
   gap: 14px;
 }

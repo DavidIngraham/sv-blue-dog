@@ -283,11 +283,13 @@ def band_model(lines, wl):
     ).tolist()
 
 
-def evaluate(p, n=8):
+def evaluate(p, n=8, *, installation=()):
     """Evaluate upright equilibrium by moving the non-lab equipment group in x.
 
     Return a JSON-compatible study record. Raise on invalid dimensions, lost
-    volume, or an undefined loading. Negative margins are retained for trades.
+    volume, or an undefined loading. Optional signed (kg, x m, z m) changes
+    use the construction datum and precede trim and inertia calculation.
+    Negative margins are retained for trades.
     """
     if (
         set(p) != set(SHAPE + LOAD + C1_MASS)
@@ -339,6 +341,23 @@ def evaluate(p, n=8):
             [0, 0, p["machineryZ"]],
         ]
     )
+    if installation:
+        additions = np.asarray(installation, dtype=float)
+        if (
+            additions.shape != (len(installation), 3)
+            or not np.isfinite(additions).all()
+        ):
+            raise ValueError("Invalid installation load")
+        masses = np.r_[masses[:-1], additions[:, 0], masses[-1]]
+        points = np.vstack(
+            (
+                points[:-1],
+                np.column_stack(
+                    (additions[:, 1], np.zeros(len(additions)), additions[:, 2])
+                ),
+                points[-1],
+            )
+        )
     mass = masses.sum()
     volume = mass / p["waterDensity"]
 

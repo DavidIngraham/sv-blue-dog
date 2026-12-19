@@ -22,6 +22,7 @@ PARSER = MarkdownIt("commonmark", {"html": True}).enable("table")
 KINDS = {"sysml-view", "sysml-report"}
 REPOSITORY = "https://github.com/DavidIngraham/sv-blue-dog"
 SAILING_LAB = "https://davidingraham.github.io/sv-blue-dog/sail.html"
+SOLAR_LAB = "https://davidingraham.github.io/sv-blue-dog/solar.html"
 
 
 def blocks(source):
@@ -172,8 +173,8 @@ def revision():
 
 def page_link(page, target, image, redirects, rev, *, include_archive=True):
     """Resolve authored links against redirects, generated pages, and revision-pinned sources."""
-    if target == SAILING_LAB:
-        return posixpath.relpath("sail.html", page.parent.as_posix())
+    if target in (SAILING_LAB, SOLAR_LAB):
+        return posixpath.relpath(target.rsplit("/", 1)[1], page.parent.as_posix())
     url = urlsplit(target)
     if url.scheme or url.netloc or not url.path:
         return target
@@ -317,6 +318,13 @@ def _build(source_dir, output_dir, *, include_archive=False):
             lab = Path(scratch)
             studio.build(lab, blog_home="index.html")
             shutil.copyfile(lab / "sail.html", output_dir / "sail.html")
+    if any(SOLAR_LAB in s for s in sources):
+        from projects.hull.analysis import solar_studio
+
+        with tempfile.TemporaryDirectory(prefix="pv1-", dir=ROOT / ".tools") as scratch:
+            lab = Path(scratch)
+            solar_studio.build(lab)
+            shutil.copyfile(lab / "sail.html", output_dir / "solar.html")
     redirects = (
         json.loads(
             (ROOT / "tools/publishing/redirects.json").read_text(encoding="utf-8")

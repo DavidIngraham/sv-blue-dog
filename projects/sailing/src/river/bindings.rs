@@ -2,6 +2,31 @@
 //! string tables or reflection into the integration loop or board target.
 use super::*;
 
+/// Candidate-only approximations. Keep the published H1 registry unchanged.
+pub fn installed() -> Value {
+    use integrated::Equipment;
+    macro_rules! link {
+        ($part:literal,$method:ident,$signals:tt,$faults:tt) => {{
+            let _ = Equipment::$method;
+            json!({"path":$part,"symbol":concat!("Equipment::",stringify!($method)),
+              "source":"river/integrated.rs","signals":$signals,"faults":$faults})
+        }};
+    }
+    json!([
+        link!("rotatingMast.ais",scan,{"integrated.reports":"count","integrated.healthy":"bool"},["silent","restart","two","near-far","unreported"]),
+        link!("rotatingMast.gateway",interlock,{"integrated.link":"bool","integrated.uploaded":"count"},["mast","link","compound"]),
+        link!("rotatingMast.wind",wind,{"integrated.wind_mps.0":"m/s","integrated.rejected_wind":"count"},["wind"]),
+        link!("navigation",antenna,{"integrated.nav":"bool"},["compass","navigation"]),
+        link!("deckSolar",step,{"integrated.solar_w":"W"},["shade"]),
+        link!("core.pd1",step,{"integrated.bus_a":"A","integrated.pack_v":"V"},["short"]),
+        link!("core.pd1.ps1",interlock,{"integrated.boot":"count","integrated.motion_latched":"bool"},["brownout","lockout"]),
+        link!("wingDrive.s1",feed,{"worm.busW":"W"},["jam","axis"]),
+        link!("rudderDrive.s1",feed,{"helm_drive.busW":"W"},["brake","axis"]),
+        link!("instrument",observe,{"integrated.depth_m":"m","integrated.valid":"count"},["lab","calibration"]),
+        link!("chassis.pumpSpace",step,{"integrated.pumped_l":"L","integrated.pump_wh":"Wh"},["pump","blocked","dry-run"])
+    ])
+}
+
 pub fn catalog() -> Value {
     macro_rules! link {
         ($key:literal,$func:path,$file:literal,$ports:tt,$faults:tt) => {{

@@ -4,9 +4,12 @@ mod bindings;
 mod contacts;
 mod current;
 mod dynamic;
+#[cfg(not(target_arch = "wasm32"))]
+mod feather;
 mod forecast;
 mod heave;
 mod ingress;
+mod integrated;
 mod mems;
 mod navigation;
 mod plant;
@@ -41,6 +44,8 @@ struct Leg {
 #[derive(Deserialize, Serialize, Clone)]
 #[serde(deny_unknown_fields)]
 struct Job {
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    integrated: Option<Box<integrated::Installation>>,
     #[serde(default, skip_serializing_if = "Option::is_none")]
     ingress: Option<Box<ingress::Trial>>,
     #[serde(default, skip_serializing_if = "Vec::is_empty")]
@@ -168,6 +173,7 @@ struct Stats {
     steady_since: Option<u64>,
     settled_samples: u32,
     settled_cells: BTreeSet<u32>,
+    valid_cells: BTreeSet<u32>,
     low_re: u64,
     high_heel: u64,
     off_angle: u64,
@@ -283,6 +289,12 @@ struct Simulation {
 impl Simulation {
     fn new(mut c: Config, j: Job) -> Result<Self, &'static str> {
         j.validate_changes(c.control_ms)?;
+        if let Some(p) = &j.integrated {
+            if !p.validate(&c, &j) {
+                return Err("Invalid SC-01 integrated profile or fingerprint");
+            }
+            c.hydro = Some(p.hydro());
+        }
         // Admission belongs to the native mission supervisor. Bind the
         // released budget to the actual pack and lifetime of this leg.
         let mut protected = c.reserve;
@@ -451,15 +463,23 @@ impl Simulation {
         let ctrl = Self::controller(&c, &j, s, protected, health, Record::default())?;
         let mut damage = None;
         if let Some(p) = &j.ingress {
-            if j.h1_steering.is_none() || j.leg.is_some() || !p.valid(&c, s.seconds * 1000) {
+            if j.h1_steering.is_none()
+                || (j.leg.is_some() && j.integrated.is_none())
+                || !p.valid(&c, s.seconds * 1000)
+            {
                 return Err("Invalid H1 ingress study");
             }
             damage = Some(Box::new(ingress::StateLog {
                 main_m3: p.initial_m3,
+                steering_m3: j.integrated.as_ref().map_or(0., |p| p.carry.steering_m3),
                 ..Default::default()
             }));
         }
         let io = Sim {
+            equipment: j
+                .integrated
+                .clone()
+                .map(|p| Box::new(integrated::Equipment::new(p, c.initial))),
             trace: j.trace,
             ..Sim::default()
         };
@@ -644,6 +664,9 @@ impl Simulation {
             &self.io,
         );
         f["operator"] = json!(self.ctrl.helm);
+        if let Some(x) = &self.io.equipment {
+            f["integrated"] = json!(x);
+        }
         if let Some(x) = &self.damage {
             f["ingress"] = json!(x);
         }
@@ -665,6 +688,14 @@ impl Simulation {
         }
         if self.job.dynamic_power.is_some() || self.job.h1_steering.is_some() {
             f["dynamic_power"] = json!(self.dynamic);
+            if let Some(e) = &self.io.equipment {
+                // Replace the legacy hotel allowance in the exported channels.
+                f["dynamic_power"]["watts"] = json!({"battery":e.battery_w,"drives":e.drive_w,
+                    "wing":f["dynamic_power"]["watts"]["wing"],"rudder":f["dynamic_power"]["watts"]["rudder"],
+                    "retained":e.service_w+e.radio_w+e.lab_w,"solar":e.solar_w});
+                f["dynamic_power"].as_object_mut().unwrap().remove("wh");
+                f["dynamic_power"].as_object_mut().unwrap().remove("peak");
+            }
             f["activity"] = json!(self.ctrl.activity());
         }
         if let Some(drive) = &self.worm {
@@ -705,10 +736,24 @@ impl Simulation {
     }
     /// All due captures precede dispatch. The initial grant occurs exactly once.
     fn grant(&mut self) {
+        if let Some(x) = &mut self.io.equipment {
+            x.return_margin_wh = self.b.wh - self.ctrl.goal.reserve as f64;
+            if self.elapsed % self.c.control_ms == 0 {
+                x.interlock(self.elapsed);
+                if x.motion_latched {
+                    self.io.record.abort = if self.io.record.abort == Fault::None {
+                        Fault::Safety
+                    } else {
+                        self.io.record.abort
+                    };
+                    self.io.record.lost = true;
+                }
+            }
+        }
         let mut powered = true;
         if let (Some(p), Some(x)) = (&self.job.ingress, &mut self.damage) {
             x.update(p, &self.b, &mut self.c, &self.world, self.elapsed, 0.);
-            powered = p.powered(self.elapsed);
+            powered = p.powered(self.elapsed) && self.io.equipment.as_ref().is_none_or(|e| e.host);
             if !powered {
                 self.io.output = Output::default();
                 self.io.queue.clear();
@@ -717,12 +762,18 @@ impl Simulation {
                 if x.gap_ms.is_some() && self.elapsed % (self.c.sample_period_s * 1000) == 0 {
                     x.missed_slots += 1
                 }
-            } else if p.restart_ms == Some(self.elapsed) {
+            } else if p.restart_ms == Some(self.elapsed)
+                || self
+                    .io
+                    .equipment
+                    .as_ref()
+                    .is_some_and(|e| e.recovered && self.elapsed % self.c.control_ms == 0)
+            {
                 self.ctrl = Self::controller(
                     &self.c,
                     &self.job,
                     &self.world.scenario,
-                    self.c.reserve,
+                    self.c.reserve + self.job.leg.as_ref().map_or(0., |leg| leg.return_wh),
                     self.job
                         .worm
                         .as_ref()
@@ -782,10 +833,20 @@ impl Simulation {
             }
             #[cfg(not(target_arch = "wasm32"))]
             let begin = Instant::now();
+            if let Some(x) = &self.io.equipment {
+                if x.inhibit.is_some() {
+                    self.ctrl.inhibit(Fault::Safety);
+                }
+                if self.b.wh <= self.ctrl.goal.reserve as f64 {
+                    self.ctrl.inhibit(Fault::Reserve);
+                }
+            }
             let out = execute(&mut self.ctrl, &mut self.io);
             if let (Some(p), Some(x)) = (&j.ingress, &mut self.damage) {
+                let mut contact = **p;
+                contact.link_lost |= self.io.equipment.as_ref().is_some_and(|e| !e.link);
                 x.record(
-                    p,
+                    &contact,
                     self.elapsed,
                     out,
                     c.sample_period_s * 1000,
@@ -914,6 +975,23 @@ impl Simulation {
                     self.stats.rejected[5] += 1;
                 } else {
                     self.stats.samples.push(self.elapsed);
+                    if let Some(x) = &mut self.io.equipment {
+                        let before = x.valid;
+                        x.observe(
+                            self.elapsed,
+                            j.settle_ms.is_none_or(|ms| {
+                                self.stats
+                                    .steady_since
+                                    .is_some_and(|a| self.elapsed - a >= ms)
+                            }),
+                        );
+                        if x.valid > before {
+                            self.stats.valid_cells.insert(
+                                ((self.b.p.x / c.cell_m).floor() as u32)
+                                    .min((s.end / c.cell_m).ceil() as u32 - 1),
+                            );
+                        }
+                    }
                     if let Some(x) = &mut self.damage {
                         if x.gap_ms.is_some() {
                             x.post_gap_samples += 1;
@@ -966,11 +1044,18 @@ impl Simulation {
             || self.b.v.length() > 10.
         {
             Some("outside_model")
+        } else if self.io.equipment.as_ref().is_some_and(|e| e.locked_out()) {
+            Some("supply_lockout")
         } else if self.b.wh <= 0. {
             Some("empty")
         } else if self.io.output.mode == Mode::Finish {
             Some(if dist <= 4. { "finish" } else { "false_finish" })
-        } else if self.damage.is_none()
+        } else if (self.damage.is_none()
+            || j.integrated.is_some()
+                && self
+                    .damage
+                    .as_ref()
+                    .is_some_and(|x| x.requested_ms.is_none()))
             && self.stats.abort.is_some_and(|a| self.elapsed >= a + 15000)
         {
             Some("await_team")
@@ -1006,6 +1091,20 @@ impl Simulation {
             .enabled(self.elapsed, 1)
             .then_some(self.io.output);
         let seconds = dt as f64 * 0.001;
+        let cmd = if let Some(x) = &mut self.io.equipment {
+            x.feed(
+                self.worm.as_mut().unwrap(),
+                self.helm_drive.as_mut().unwrap(),
+            );
+            if let Some(q) = j.survey.and_then(|p| p.beat) {
+                if x.enabled && cmd.is_some_and(|o| matches!(o.mode, Mode::Sail | Mode::Tack)) {
+                    self.worm.as_mut().unwrap().moving_limit(q.motion_a as f64);
+                }
+            }
+            cmd.filter(|_| x.enabled)
+        } else {
+            cmd
+        };
         let (mut next, motion, drive, helm) = if let Some(w) = &mut self.worm {
             let rudder = self
                 .helm_drive
@@ -1024,7 +1123,7 @@ impl Simulation {
                 d.samples.push(demand);
             }
         }
-        if self.damage.as_ref().is_some_and(|x| !x.powered) {
+        if j.integrated.is_none() && self.damage.as_ref().is_some_and(|x| !x.powered) {
             next.wh = self.b.wh;
         } else if let Some(p) = &j.h1_steering {
             let watts = self.dynamic.steering(
@@ -1037,7 +1136,19 @@ impl Simulation {
                 self.elapsed % c.control_ms == 0,
                 (drive, helm),
             );
-            next.wh = (self.b.wh - watts * seconds / 3600.).max(0.);
+            next.wh = if let Some(x) = &mut self.io.equipment {
+                x.step(
+                    self.elapsed,
+                    seconds,
+                    &self.b,
+                    world,
+                    drive.unwrap().bus + helm.unwrap().bus,
+                    self.damage.as_deref_mut(),
+                    self.io.output.mode,
+                )
+            } else {
+                (self.b.wh - watts * seconds / 3600.).max(0.)
+            };
         } else if let Some(p) = &j.power {
             if self.elapsed % c.control_ms == 0 {
                 self.meter.light(p, c, &self.b);
@@ -1125,6 +1236,11 @@ impl Simulation {
         metrics["guidance_error"] = self.stats.guidance_error.metrics();
         if let Some(x) = &self.damage {
             metrics["ingress"] = json!(x);
+            if let Some(e) = &self.io.equipment {
+                metrics["integrated"] = e.summary(self.elapsed);
+                metrics["integrated"]["valid_cells"] = json!(self.stats.valid_cells);
+                metrics["integrated"]["carry"]["steering_m3"] = json!(x.steering_m3);
+            }
         }
         if j.bench_trace {
             metrics["bench"] = json!(&self.stats.bench);
@@ -1145,7 +1261,14 @@ impl Simulation {
             }
         }
         if j.dynamic_power.is_some() || j.h1_steering.is_some() {
-            metrics["dynamic_power"] = json!(self.dynamic);
+            if j.integrated.is_some() {
+                // The old account includes a static hotel-load allowance.
+                // Only expose its disjoint axis partitions on the new boat.
+                let axes = json!(self.dynamic);
+                metrics["axes"] = json!({"wing":axes["wing"],"rudder":axes["rudder"]});
+            } else {
+                metrics["dynamic_power"] = json!(self.dynamic);
+            }
         }
         if j.h1_steering.is_some() {
             let [disabled, tilt, vertical, cross, along, deck] = self.stats.rejected;
@@ -1240,8 +1363,15 @@ fn main() {
         println!("{}", bindings::catalog());
         return;
     }
+    if std::env::args().nth(1).as_deref() == Some("installed-bindings") {
+        println!("{}", bindings::installed());
+        return;
+    }
     if std::env::args().nth(1).as_deref() == Some("worm") {
         return worm::sweep();
+    }
+    if std::env::args().nth(1).as_deref() == Some("feather") {
+        return feather::study();
     }
     let batch: Batch =
         serde_json::from_reader(io::stdin().lock()).expect("invalid v1 sailing batch");

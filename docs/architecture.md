@@ -29,6 +29,8 @@ A leak monitor watches the central sump. The powered response to confirmed ingre
 
 I chose **deck-only solar** for H1. The [PD1 bench layout](../projects/power_distribution/cad/README.md) combines the PS1 supervisor, one maximum power point tracker, battery charging and switched supplies on one board. That keeps solar current out of the rotating mast joint. The [eight deck sections](energy.md#how-many-panels-need-separate-tracking) have separate leads. The same board supports both cell cuts. I fit four blocking channels for paired sections or eight for independent sections, with different links and fuses.
 
+The [PV1 deck overlay](../projects/hull/cad/PV1/README.md) uses the eight independent inputs. Each section places twelve narrow cells in series. The port lane overlaps the reserved pump access, so I would isolate and remove it for service. The simulated installation includes 216 g for both laminates and 200 g for support equipment. The full battery stays aboard.
+
 The [charging interface](../models/science/solar.sysml) keeps PS1 responsible for load protection and the pack responsible for cell protection. VC1 receives charge status and decides whether a leg leaves enough energy to return. Removing the battery in daylight leaves a live source on deck. I need to prove local isolation of both sources and check that a charger fault cannot restart the drives.
 
 ## How does PD1 distribute power?
@@ -52,6 +54,10 @@ The [S1 bench profiles](../projects/servo/cad/S1/README.md) use a 2804 motor wit
 Both axes share their supplies. A controller that has permission to move one axis must keep the other locally inhibited. Each S1 needs its own command link and permission line. Before cutting logic power, remove permission, confirm both bridges disabled, open motor power and release the signal lines. A reset requires fresh authorization.
 
 Each S1 has its own brake across the motor bus downstream of the physical stop. A voltage reference turns on a resistor bank even if the logic supply is off. I sized each bank to take the first pulse alone because one may switch before the other. This dissipates electrical energy that reaches the bus. It cannot guarantee deceleration while the motor phases coast.
+
+The spring brake in the [wing gearbox study](simulation-studies.md#which-gearbox-should-drive-the-wing) is a separate mechanical option. It would need a release circuit and space in the housing. A reversible planetary train without that brake can lose wing position when the bridge is disabled. The alternative worm drives rely on friction to hold a stationary wing. I need to measure holding and coast under load before choosing the transmission.
+
+I also modeled [shorting the three motor phases](simulation-studies.md#can-electrical-braking-replace-the-spring-brake) during small corrections. This uses the existing bridge while it has permission. The motor resists rotation, then field-oriented control corrects drift. A fault that disables the bridge removes both effects. In the [power-loss experiment](simulation-studies.md#does-the-wing-turn-into-the-wind-by-itself) a disconnected wing reached a mechanical stop in every available case. The unpowered position remains a mechanical design question.
 
 I selected the [DFRobot FIT1034](https://www.dfrobot.com/product-3005.html) with its integrated rotor encoder for both axes. The four-cell pack feeds the motor bridge directly. The supplier lists operation up to 16 V. The controller accepts a fully charged 16.8 V pack and limits the effective voltage command to 16 V. Reserving 2 µs per cycle for current measurement lowers the full-charge ceiling to 15.96 V. The winding still sees individual full-bus pulses. I need to verify those pulses and the [thermal margins](simulation-studies.md#how-much-current-can-s1-command) in the assembled drive.
 

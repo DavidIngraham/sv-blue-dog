@@ -85,6 +85,7 @@ fn local_health_disturbances_follow_capture_clock() {
 
 #[derive(Default)]
 pub struct Sim {
+    pub(super) equipment: Option<Box<super::integrated::Equipment>>,
     pub errors: mems::Errors,
     pub now: u64,
     pub queue: VecDeque<Packet>,
@@ -110,6 +111,11 @@ impl Platform for Sim {
             return None;
         }
         let p = self.queue.pop_front()?;
+        if p.channel as usize == GNSS && p.valid == 1 {
+            if let Some(e) = &mut self.equipment {
+                e.own_fix(&p);
+            }
+        }
         if self.trace {
             self.log.push(p);
         }
@@ -206,6 +212,13 @@ impl Sim {
                 ..Packet::default()
             };
             let v = &mut p.data;
+            if self
+                .equipment
+                .as_ref()
+                .is_some_and(|e| !e.nav && matches!(i, GNSS | IMU | MAG))
+            {
+                continue;
+            }
             match i {
                 GNSS => {
                     if fault && matches!(s.fault, FaultCase::Dropout | FaultCase::Combined) {
@@ -223,6 +236,17 @@ impl Sim {
                         v[4] = (b.p.z + pos.z * n(4)) as f32;
                         v[5] = (ground.z + vel.z * n(5)) as f32;
                     }
+                    if let Some(e) = &self.equipment {
+                        let arm = e.antenna(plant.c);
+                        let offset = b.q * arm;
+                        let rate = b.q * b.w.cross(arm);
+                        for (i, x) in [offset.x, offset.y, rate.x, rate.y, offset.z, rate.z]
+                            .into_iter()
+                            .enumerate()
+                        {
+                            v[i] += x as f32;
+                        }
+                    }
                 }
                 IMU if sensors.is_some() => {
                     let cfg = sensors.unwrap();
@@ -231,9 +255,13 @@ impl Sim {
                         continue;
                     }
                 }
-                MAG => self
-                    .errors
-                    .mag(&mut p, sensors.unwrap(), seed, s.noise, b.q),
+                MAG => {
+                    self.errors
+                        .mag(&mut p, sensors.unwrap(), seed, s.noise, b.q);
+                    if let Some(e) = &self.equipment {
+                        p.data[0] += e.magnetic(now);
+                    }
+                }
                 IMU => {
                     // V1 only. CG vertical acceleration is the plant's preceding
                     // integration midpoint (zero at launch). Timestamp the
@@ -248,8 +276,16 @@ impl Sim {
                     ]);
                 }
                 WIND => {
-                    v[0] = angle(((-wind.y).atan2(-wind.x) + 0.06 * n(0)) as f32);
-                    v[1] = (wind.with_z(0.).length() + 0.3 * n(1)).max(0.) as f32;
+                    if let Some(e) = &mut self.equipment {
+                        let Some(measured) = e.wind(b, plant, now, n(0)) else {
+                            continue;
+                        };
+                        v[0] = angle((-measured.y).atan2(-measured.x) as f32);
+                        v[1] = measured.length() as f32;
+                    } else {
+                        v[0] = angle(((-wind.y).atan2(-wind.x) + 0.06 * n(0)) as f32);
+                        v[1] = (wind.with_z(0.).length() + 0.3 * n(1)).max(0.) as f32;
+                    }
                 }
                 STATUS => {
                     v[..4].copy_from_slice(&[
@@ -268,7 +304,17 @@ impl Sim {
                     // is a health signal. V2 cannot encode a reason code.
                     let blind = traffic.is_some_and(|t| t.blind(now));
                     let mut labels = [None; 2];
-                    if blind {
+                    if let Some(e) = &mut self.equipment {
+                        labels = e.scan(
+                            now,
+                            seed,
+                            [s.actor, traffic.and_then(|t| t.second)],
+                            traffic,
+                            &mut p,
+                        );
+                        self.hits += p.count as u32;
+                        self.blind_scans += u32::from(p.valid == 0);
+                    } else if blind {
                         p.valid = 0;
                         self.blind_scans += 1;
                     } else {

@@ -66,6 +66,17 @@ package BlueDogScienceSolar {
         doc /* Two passive laminates. Section leads allow series links
          * on PD1 or independent parallel strings with a higher voltage cut.
          * No wing generation or rotary charging interface. */
+        attribute arrayId : String = "PV1" {
+            doc /* Primary SC-01 deck candidate. Removable port lane for service. Unquoted narrow cut, one PD1 tracker. No forward energy credit.*/
+        }
+        attribute cellsInSeries : Integer = cutStudy.narrowCount;
+        attribute parallelStrings : Integer = 2 * perSide;
+        attribute peakW : Real = parallelStrings * cellsInSeries * cutStudy.cellW * cutStudy.narrowWidthM / cutStudy.widthM {
+            doc /* Bare cell area scaling before blocking, shade and conversion.*/
+        }
+        attribute thicknessM : Real = 0.002 {
+            doc /* Assumed laminate envelope in metres above deck. Support allocation includes removable mounting and wiring.*/
+        }
     }
     part def DeckCharger {
         port chargeF20 : Protected4S;

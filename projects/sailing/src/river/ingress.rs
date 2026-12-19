@@ -47,7 +47,7 @@ pub struct Bay {
     pub roof: f64,
 }
 impl Bay {
-    fn volume(self) -> f64 {
+    pub(super) fn volume(self) -> f64 {
         self.length * self.width * (self.roof - self.floor)
     }
     fn valid(self, c: &Config) -> bool {

@@ -22,13 +22,25 @@ Try a launch 5 km from the survey line with a full day on site and no charging. 
 
 ## What can the simulator exercise?
 
+In the [solar I1 simulator](https://davidingraham.github.io/sv-blue-dog/solar.html), **Twin** overlays last received positions on actual traffic and shows the power account, wing load, observations and floodwater at the selected time. Choose a flow to plot it. The equipment list opens individual signals and the requirement list launches fault scenarios. **Monte Carlo** can run four pilots against each seed and replay a particular result. The matched summary counts only complete sets.
+
+In **Trial setup**, select **Upwind** and leave the wing experiment on PV1. Run a seed in daylight and again at zero irradiance. **Twin → Pack → branches** plots deck generation and battery draw together. Both runs carry the same panels. The browser runs single legs. The [native comparison](simulation-studies.md#how-does-pv1-change-the-survey) checks the return decision too.
+
+In the [wing study](simulation-studies.md#can-the-boat-collect-useful-readings-between-tacks), choose **Upwind** and then **Wing experiment** to compare drive and pilot settings. The [gearbox simulator](../projects/hull/analysis/integrated.md#compare-s1-gearbox-architectures) shows release energy, time spent shorting the motor phases and travel during sleep or disable. Choose **Twin → Wing → stall monitor** to plot the shorted state alongside current and encoder progress. Keep each comparison on one runtime. On seed 6521 the browser and native runner agreed on finish or recovery for all six gearbox profiles, but valid counts differed by up to three readings. The tables use native runs throughout.
+
+In the [power-loss report and tuning simulator](../projects/hull/analysis/integrated.md#power-loss-and-recapture), compare the 12 mrad / 240 ms reference with 18 mrad / 90 ms. The first number controls how far the shaft may drift before the servo corrects it. The second controls how quickly it responds near the target. The report overlays three possible mechanical responses to the same loss of power.
+
 [Open the H1 sailing simulator](https://davidingraham.github.io/sv-blue-dog/sail.html). Try **Coverage → Probes → Run Leak**, then open **Signals** to compare the actual water level with the detector report.
 
 I start with the parts of the [SC-01 vessel](../models/science/mission.sysml), including the members inherited from reusable designs. A sealed case on each of four assemblies appears four times. Each occurrence can fail independently. The count includes references and reserved spaces, so it is unsuitable as a count of installed devices.
 
 The [coverage inventory](../projects/hull/analysis/twin.py) records a disposition for each of 99 part occurrences. Nine link directly to executable Rust components. Other rows identify approximations, separate studies, missing behavior or features outside the selected configuration. For example, the chassis reserves space for a pump. The sailing trial has no pump, discharge or pumping credit. Its leak monitor does have a simulated contact.
 
-The [PD1 power board](../projects/power_distribution/analysis/README.md) and [S1 servo](../projects/servo/cad/README.md) illustrate the boundary. The simulator accounts for energy at the bus and actuator. It cannot tell me whether an individual power switch opens or a servo brake absorbs returned energy. The [deck study](../projects/hull/analysis/solar.md) evaluates solar collection separately.
+The published H1 trial accounts for energy at the bus and actuator. It cannot tell me whether an individual [PD1 power board](../projects/power_distribution/analysis/README.md) switch opens or an [S1 servo](../projects/servo/cad/README.md) brake absorbs returned energy. The [deck study](../projects/hull/analysis/solar.md) evaluates solar collection separately.
+
+I use the installed configuration, [SC-01-I1](../projects/hull/analysis/integrated.md), to ask how one failure changes the rest of the boat. A shared battery supplies both drives, the mast, the sampling head and communications. Solar input varies with attitude and shade. A power interruption can leave the host running again while motion remains inhibited. Injecting a brake or branch fault exercises the controller response. Switch transients and brake dissipation still need bench measurements.
+
+The [encounter study](simulation-studies.md#what-happens-when-the-equipment-sails-together) separates where other vessels actually travel from what their Automatic Identification System (AIS) messages reveal. It also follows the sampling head through the waves. Signals include report age, pack voltage, submergence and queued observations. Its separate coverage file checks ten equipment links against live signals, or eleven with a trial pump fitted. These overlap the H1 inventory. Adding the two counts would overstate coverage.
 
 I can follow a part to its implementation, select a signal and inspect its history. The reverse path starts at a block in the diagram. The [verification plan](validation-plan.md#what-happens-if-the-main-bay-floods) identifies intended tests. Only the two objectives with virtual ingress probes have run records in this coverage report. The other eighteen remain visible even when a related analysis exists elsewhere.
 

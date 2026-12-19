@@ -106,7 +106,7 @@ def home_course(s, t):
     )
     if s["name"] == "jibe":
         reverse.update(heading=1.04, launch_trim=-0.7)
-    elif s["name"] == "beat":
+    elif s["name"] in ("beat", "upwind"):
         reverse.update(heading=-0.92, launch_trim=1.15)
     else:
         reverse.update(launch_trim=-s["launch_trim"])
@@ -156,6 +156,30 @@ def release(index, c, t, *, returning=False, forecasts=None):
             home=0.0 if returning else watts * t["homeLimitS"] / 3600,
             reserve=c["reserve"],
         )
+        if "integrated" in j:
+            # Only present observations enter this decision. Future faults
+            # remain in the scenario, invisible to the planning probes.
+            active = {e["fault"] for e in j["integrated"]["events"] if e["start"] == 0}
+            for i, faults in enumerate(
+                (
+                    {"Weather"},
+                    {"Watch"},
+                    {"Recovery"},
+                    {
+                        "Host",
+                        "Nav",
+                        "Mast",
+                        "Axis",
+                        "Short",
+                        "Receiver",
+                        "Brake",
+                        "Jam",
+                    },
+                    {"Link"},
+                )
+            ):
+                if faults & active:
+                    inputs["ready"][i] = False
         if j.get("survey", {}).get("approach"):
             course = s if returning else home_course(s, t)
             forecast = (forecasts or {}).get((s["name"], j["seed"]))

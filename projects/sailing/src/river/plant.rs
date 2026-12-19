@@ -80,7 +80,7 @@ pub struct Loft {
     // Area weights and dimensionless waterline offsets, one side only.
     strips: Vec<[f64; 4]>,
     pub(super) keel_z: f64,
-    fingerprint: String,
+    pub(super) fingerprint: String,
 }
 
 impl Loft {
@@ -223,6 +223,8 @@ pub struct Config {
     pub section: Option<super::section::Section>,
     #[serde(skip)]
     pub(super) water: Option<super::ingress::Ballast>,
+    #[serde(skip)]
+    pub(super) hydro: Option<(V, f64, f64)>,
 }
 impl Config {
     pub fn valid(&self) -> bool {
@@ -462,6 +464,18 @@ impl Plant<'_> {
         f.hull.force =
             self.drag_scale * c.drag * water * water.abs() + V::Z * c.heave_damping * water.z;
         f.hull.moment = -c.damping * b.w;
+        if let Some((arm, cd_area, wave_drag)) = c.hydro {
+            // Face load and wave encounter resistance in body coordinates.
+            let point = b.point(arm);
+            let wave = world.sample(point, t);
+            if wave.height > point.z {
+                let flow = b.q.conjugate() * wave.orbital - b.v - b.w.cross(arm);
+                f.hull
+                    .add(arm, 0.5 * c.rho * cd_area * flow.length() * flow);
+            }
+            let orbital = (b.q.conjugate() * sample.orbital).x;
+            f.hull.force.x -= wave_drag * c.drag.x * b.v.x * orbital.abs();
+        }
         if c.span_strips > 0 {
             // Relative acceleration term for the existing diagonal added
             // mass. Buoyancy already accounts for wave elevation.

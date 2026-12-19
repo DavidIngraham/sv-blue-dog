@@ -10,7 +10,7 @@ mod navigation;
 mod observation;
 mod predictive;
 mod survey;
-pub use survey::SurveySettings;
+pub use survey::{Beat, SurveySettings};
 mod tracker;
 mod wave;
 pub use current::*;
@@ -138,6 +138,7 @@ pub struct Controller {
     economy: Option<energy::Economy>,
     low_power: Option<LowPowerControl>,
     survey: Option<(SurveySettings, survey::Survey)>,
+    maneuver: survey::Maneuver,
     pub tack_assists: u32,
     last_assist: Option<u64>,
     plan: guidance::CourseMemory,
@@ -178,6 +179,7 @@ impl Controller {
             economy: None,
             low_power: None,
             survey: None,
+            maneuver: survey::Maneuver::default(),
             tack_assists: 0,
             last_assist: None,
             plan: guidance::CourseMemory::default(),
@@ -662,6 +664,20 @@ impl Controller {
                 self.last_assist = self.tactics.started;
             }
             out.sail = 0.;
+        }
+        if let Some((p, _)) = &self.survey {
+            if out.enabled(now, self.epoch) && self.helm_target(b.yaw).is_none() {
+                self.maneuver.apply(
+                    *p,
+                    &b,
+                    &mut out,
+                    self.inputs.scan().as_ref(),
+                    self.tactics.started,
+                    &self.goal,
+                );
+            } else {
+                self.maneuver = survey::Maneuver::default();
+            }
         }
         #[cfg(feature = "host")]
         if out.mode == Mode::Sail && out.enabled(now, self.epoch) {

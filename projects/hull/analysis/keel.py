@@ -21,31 +21,42 @@ def digest(file):
     return hashlib.sha256(Path(file).read_bytes()).hexdigest()
 
 
-def load_case(p, c, r, d, case, results):
+def load_case(p, c, r, d, case, results, *, installation=None):
     """Return loading in H1 coordinates, explicit debits and component masses.
 
     The common probe is moved out of the existing lab allowance. Keep the
     remaining lab at its original datum. Replace the lumped C1 lid once.
-    Caps are charged gross without rebates for socket mouths.
+    Caps are charged gross without rebates for socket mouths. Supply an empty
+    list to collect signed K1 changes in kg and metres for the H1 solver.
+    In that case the installed F1 lab stays in its own mass allowance.
     """
     mass = r["massKg"]
     moment = mass * (np.array(r["cgM"]) + [0, 0, r["waterlineM"]])
     changes = {}
 
     def book(name, kg, x, z):
+        if installation is not None:
+            installation.append((kg, x / 1000, z / 1000))
         changes[name] = kg
         moment[:] += kg * np.array([x, 0, z]) / 1000
 
     def move(kg, before, after):
         moment[:] += kg * (np.asarray(after) - np.asarray(before)) / 1000
 
-    move(
-        d["probeKg"],
-        [1000 * p["labX"], 0, 1000 * p["labZ"]],
-        [d["probeX"], 0, d["probeZ"] + d["probeLength"] / 2],
-    )
+    if installation is None:
+        move(
+            d["probeKg"],
+            [1000 * p["labX"], 0, 1000 * p["labZ"]],
+            [d["probeX"], 0, d["probeZ"] + d["probeLength"] / 2],
+        )
     slug = keel.core(p, r, d)
     if case == "K1":
+        if installation is not None:
+            for sign, pt in [
+                (-1, r["ballastCenterM"]),
+                (1, np.array(slug["cgMm"]) / 1000),
+            ]:
+                installation.append((sign * p["ballastKg"], pt[0], pt[2]))
         move(p["ballastKg"], 1000 * np.array(r["ballastCenterM"]), slug["cgMm"])
         book("removedC1Lid", -d["replacedLidKg"], 0, 1000 * p["fixedZ"])
         lines = keel.section_lines(r)

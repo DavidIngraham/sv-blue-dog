@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Blue Dog · Wing drive trials</title>
+<style>
+body{max-width:1120px;margin:auto;background:#eff4f2;color:#173446;font:16px/1.5 system-ui;padding:4vw}
+h1,h2{line-height:1.12;letter-spacing:-.035em;margin:10px 0}h1{font-size:clamp(32px,5vw,54px)}h2{font-size:25px}
+small{font-weight:700;color:#147267;letter-spacing:.11em}p{max-width:85ch}
+section{background:white;border-radius:16px;padding:22px;margin:18px 0;border:1px solid #d0deda;overflow:auto}
+select{color:inherit;background:#fff;padding:7px;border:1px solid #a4bab7;font:inherit;border-radius:7px;margin:4px}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums;font-size:14px}
+td,th{text-align:right;white-space:nowrap;padding:7px 9px;border-bottom:1px solid #e5eceb}
+td:first-child,th:first-child{text-align:left}
+button{border:none;background:#e7f1ef;color:#11554c;font:inherit;cursor:pointer;border-radius:6px;padding:6px 10px}
+tr.active,button:hover{background:#e4f6f0} .bar{display:flex;min-width:110px;height:10px;border-radius:3px;overflow:hidden;background:#ecdfc7}
+.done{background:#177c70}.stall{background:#c75436}.gold{color:#94580e}
+strong{color:#167367}b{color:#a44329}.grid{display:flex;gap:10px;flex-wrap:wrap}.grid span{background:#f0f6f4;padding:12px 18px;border-radius:9px;flex:auto}.grid strong{display:block;font-size:26px}
+</style>
+<small>BLUE DOG　/　SC-01-I1　/　VIRTUAL DRIVE STUDY</small>
+<h1>What does a useful reading cost?</h1>
+<p>Compare the same weather and sensor seeds. Choose a trial to see the outcome of each leg. Every profile retains the 500 ms stall trip.</p>
+<section><h2>Paired sailing trials</h2>
+<label>Case <select id="scenario"><option value="upwind">Upwind</option><option value="clear">Clear reach</option><option value="crossing">Crossing vessel</option><option value="two">Two vessels</option><option value="holdout">Upwind · new seeds</option></select></label>
+<p><strong>Finished</strong> · <b>wing stall</b> · <span class="gold">other interruption</span>. Wh per useful reading includes energy spent on all attempts and counts only valid readings from finished legs. Dashes mean no qualifying result.</p>
+<table><thead><tr><th>Trial</th><th>Outcomes</th><th>Finish</th><th>Stall</th><th>Valid on finishes</th><th>Wh / finish¹</th><th>Wing mWh¹</th><th>Wh / useful</th></tr></thead><tbody id="results"></tbody></table>
+<p>¹ Mean among finishes only. An earlier stop can make an energy average look better. Valid readings are synthetic and carry no science credit.</p></section>
+<section><h2 id="title"></h2><div id="metrics" class="grid"></div>
+<details><summary>Inspect individual seeds</summary><table><thead><tr><th>Seed</th><th>Outcome</th><th>Time s</th><th>Valid</th><th>Cells</th><th>Wing Wh</th><th>Lab Wh</th><th>Solar Wh</th><th>Net Wh</th><th>Peak A</th></tr></thead><tbody id="seeds"></tbody></table></details>
+<p>Q is worm pitch diameter divided by module. Q16 uses a 3∶1 input reduction and a one-start worm with a 60-tooth wheel. Both assists means bounded wing reversal and timed survey trim. Cap adds a 0.32 A moving-current ceiling to that profile. The EC32 and EC45 cases use Q16 with the cap.</p></section>
+<section><h2>Drive comparison under identical loads</h2>
+<p>The same external torque and position requests are replayed at 16 V. Energy and tracking error include only pairs without trips. Check how many pairs survived before comparing costs.</p>
+<table><thead><tr><th>Profile</th><th>Static N·m</th><th>At 1.45 rad/s</th><th>Static lock</th><th>Untripped</th><th>Bus mWh</th><th>Q16 mWh</th><th>RMS error rad</th></tr></thead><tbody id="drives"></tbody></table>
+<p>Static lock is a friction assumption. Shaft holding, cooling, real losses and packaging are unverified. The drive fixture uses the full command ceiling with no optional moving cap.</p></section>
+<section><h2>Gated upwind mission</h2><p id="summary"></p><div class="grid" id="gate"></div>
+<p>Return admission uses independent weather probes. The reciprocal frame restarts the dynamics and omits the physical turnaround. All results remain virtual.</p></section>
+<script>
+const {groups,bench,gated,variant,replay}=/*DATA*/;
+const el=k=>document.getElementById(k),fmt=(x,n=3)=>x==null?"—":x.toFixed(n);
+const names={"original":"Original · selective","combined":"Q16 · both assists","limited":"Q16 · both + cap","compact":"Q21 + cap","fast":"Q6 + cap","wide":"Maxon EC45","high":"Maxon EC32","fine":"Q16 + cap · 5 ms","rough":"Q16 + cap · +20% friction","control-only":"Original · both + cap","gear-only":"Q16 · selective","tack":"Q16 · tack only","sampling":"Q16 · sampling only"};
+const name=k=>names[k]||k;
+function row(id,values){let tr=el(id).insertRow();for(const x of values)tr.insertCell().textContent=x;return tr}
+function tiles(id,items){el(id).innerHTML=items.map(([v,k])=>'<span><strong>'+v+'</strong>'+k+'</span>').join("")}
+function draw(){
+ const c=el("scenario").value,h=c==="holdout";el("results").replaceChildren();
+ for(const a of groups[+h].filter(x=>h||x.case===c)){
+ const tr=row("results",["","",a.finishes+"/"+a.n,a.stalls,a.validOnFinishes,fmt(a.finishWh),fmt(a.finishWing==null?null:1000*a.finishWing,2),fmt(a.whPerFinishedReading,4)]);
+ tr.cells[1].innerHTML='<div class="bar"><div class="done" style="width:'+100*a.finishes/a.n+'%"></div><div class="stall" style="width:'+100*a.stalls/a.n+'%"></div></div>';
+ const button=document.createElement("button");button.textContent=name(a.arm);tr.cells[0].append(button);
+ button.onclick=()=>{for(const t of el("results").rows)t.classList.toggle("active",t===tr);el("title").textContent=name(a.arm);el("seeds").replaceChildren();
+ tiles("metrics",[[a.productive,"Finishes with data"],[fmt(a.validCells,2),"Cells / attempt"],[fmt(a.wh),"Net Wh / attempt"],[fmt(a.seconds,1),"Seconds / attempt"]]);
+ for(const r of a.rows)row("seeds",[r.seed,r.fault==="None"?r.terminal:r.fault,fmt(r.seconds,1),r.valid,r.validCells,...["wingWh","labWh","solarWh","wh","peakPhase"].map(k=>fmt(r[k],4))]);
+ };
+ }
+ el("results").querySelector("button").click()
+}
+el("scenario").onchange=draw;draw();
+for(const [k,r] of Object.entries(replay)){const b=bench[k];row("drives",[name(k),fmt(b.governedBreakawayNm),fmt(b.availableNmAtTarget),b.locked?"Yes":"No",r.untripped+"/"+r.total,fmt(r.busWh==null?null:1000*r.busWh,2),fmt(r.refWh==null?null:1000*r.refWh,2),fmt(r.rmsErrorRad)])}
+const ok=gated.filter(r=>r.home==="finish"),sum=(a,k)=>a.reduce((s,x)=>s+x[k],0);
+el("summary").textContent=name(variant)+" · "+gated.length+" seeds · "+gated.filter(x=>x.out==="withheld").length+" departures withheld";
+tiles("gate",[[gated.filter(r=>r.out==="finish").length,"Outward finishes"],[ok.length,"Returns"],[sum(ok,"valid"),"Valid on returns"],[fmt(sum(gated,"netWh")),"Total net Wh"]]);
+</script></html>

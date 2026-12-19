@@ -1,6 +1,7 @@
 """Keep reader navigation valid when documents are consolidated or regenerated."""
 
 import re
+from math import isclose
 from urllib.parse import unquote, urlsplit
 
 from tools.boat_analysis.model.runtime import ROOT
@@ -129,6 +130,16 @@ def check_public_site(site):
     assert info["modelScope"] == "SC-01"
     for page in ("index", "mission-simulation", "simulation-studies"):
         assert 'href="sail.html"' in (site / f"{page}.html").read_text(encoding="utf8")
+        assert 'href="solar.html"' in (site / f"{page}.html").read_text(encoding="utf8")
+    solar = (site / "solar.html").read_text(encoding="utf8")
+    deck = json.loads(solar.split('id="data">', 1)[1].split("</script>", 1)[0])
+    assert deck["blogHome"] == "index.html" and deck["wasm"]
+    a = deck["installedWiring"]["array"]
+    assert a["arrayId"] == "PV1"
+    for j in deck["installedScenes"].values():
+        p = j["integrated"]
+        assert isclose(p["deckArea"] * p["efficiency"] * 1000, a["effectiveW"])
+        assert p["deckFraction"] == 1 and p["irradiance"] > 0
     lab = (site / "sail.html").read_text(encoding="utf8")
     payload = json.loads(lab.split('id="data">', 1)[1].split("</script>", 1)[0])
     assert payload["blogHome"] == "index.html"

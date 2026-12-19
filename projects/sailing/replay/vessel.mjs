@@ -162,47 +162,83 @@ export function vessel(c) {
     c.rudderSpan,
     steel,
   );
-  // Hatch, deck tracks, instrument well, bridle, stern rails and lifting eyes.
-  box(body, 0.125, 0, z + 0.017, 0.33, 0.238, 0.035, dark);
-  box(body, 0.125, 0, z + 0.038, 0.301, 0.208, 0.012, steel);
-  for (let i = 0; i < 10; i++)
-    box(body, 0.017 + 0.024 * i, 0, z + 0.045, 0.011, 0.164, 0.003, dark);
-  for (const sign of [-1, 1]) {
-    for (let i = -2; i <= 2; i++)
+  // The PV1 overlay replaces the illustrative hatch and rail furniture.
+  if (c.array) {
+    const a = c.array;
+    for (const side of [-1, 1]) {
+      const y = side * (a.innerM + a.widthM / 2);
+      for (let i = 0; i < a.perSide; i++) {
+        const x = a.aftM + (i + 0.5) * a.sectionM;
+        // Lift the render above the curved review shell. CAD uses the flat datum.
+        const top = z + 0.006 + a.thicknessM;
+        box(
+          body,
+          x,
+          y,
+          top - a.thicknessM / 2,
+          a.sectionM - 0.002,
+          a.widthM,
+          a.thicknessM,
+          dark,
+        );
+        for (let j = 0; j < a.cellsInSeries; j++) {
+          const pitch = a.cut.narrowWidthM + a.cut.gapM;
+          box(
+            body,
+            x,
+            y + (j - (a.cellsInSeries - 1) / 2) * pitch,
+            top,
+            a.cut.lengthM,
+            a.cut.narrowWidthM,
+            0.0006,
+            blue,
+          );
+        }
+      }
+    }
+  } else {
+    // Hatch, deck tracks, instrument well, bridle, stern rails and lifting eyes.
+    box(body, 0.125, 0, z + 0.017, 0.33, 0.238, 0.035, dark);
+    box(body, 0.125, 0, z + 0.038, 0.301, 0.208, 0.012, steel);
+    for (let i = 0; i < 10; i++)
+      box(body, 0.017 + 0.024 * i, 0, z + 0.045, 0.011, 0.164, 0.003, dark);
+    for (const sign of [-1, 1]) {
+      for (let i = -2; i <= 2; i++)
+        post(
+          body,
+          0.12 + 0.068 * i,
+          0.106 * sign,
+          z + 0.032,
+          0.005,
+          0.022,
+          white,
+        );
+      box(body, -0.05, sign * 0.164, z + 0.01, 0.48, 0.012, 0.013, steel);
+      wire(
+        body,
+        [-0.56, sign * 0.105, z],
+        [-0.36, sign * 0.14, z + 0.065],
+        0.005,
+        steel,
+      );
+      post(body, -0.36, sign * 0.14, z, 0.006, 0.064, steel);
       post(
         body,
-        0.12 + 0.068 * i,
-        0.106 * sign,
-        z + 0.032,
-        0.005,
-        0.022,
-        white,
+        0.332,
+        sign * 0.087,
+        z + 0.005,
+        0.017,
+        0.015,
+        sign > 0 ? 0xdc471e : 0x00be8d,
       );
-    box(body, -0.05, sign * 0.164, z + 0.01, 0.48, 0.012, 0.013, steel);
-    wire(
-      body,
-      [-0.56, sign * 0.105, z],
-      [-0.36, sign * 0.14, z + 0.065],
-      0.005,
-      steel,
-    );
-    post(body, -0.36, sign * 0.14, z, 0.006, 0.064, steel);
-    post(
-      body,
-      0.332,
-      sign * 0.087,
-      z + 0.005,
-      0.017,
-      0.015,
-      sign > 0 ? 0xdc471e : 0x00be8d,
-    );
-    wire(
-      body,
-      [0.3, sign * 0.114, z + 0.018],
-      [0.535, 0, z + 0.038],
-      0.003,
-      dark,
-    );
+      wire(
+        body,
+        [0.3, sign * 0.114, z + 0.018],
+        [0.535, 0, z + 0.038],
+        0.003,
+        dark,
+      );
+    }
   }
   // Illustrative antenna posts stay at the end opposite the rotating rig.
   const end = mast > 0 ? -1 : 1;

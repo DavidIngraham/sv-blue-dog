@@ -242,7 +242,7 @@ function terrain(scene, bank, grain) {
   );
 }
 
-export function river(canvas, c) {
+export function river(canvas, c, array) {
   const renderer = new T.WebGLRenderer({
     canvas,
     antialias: true,
@@ -355,7 +355,7 @@ export function river(canvas, c) {
       scene.remove(boat.root);
       release(boat.root);
     }
-    boat = vessel(c);
+    boat = vessel({ ...c, array });
     scene.add(boat.root);
     boat.root.traverse((o) => {
       if (o.isMesh) o.castShadow = o.receiveShadow = true;

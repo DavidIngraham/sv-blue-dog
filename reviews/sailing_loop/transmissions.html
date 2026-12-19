@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>S1 · Wing gearbox trials</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f3f5f3;color:#173448;font:16px/1.5 system-ui,sans-serif}
+main{max-width:1100px;margin:auto;padding:3vw}h1{font-size:clamp(2rem,4vw,3.2rem);letter-spacing:-.05em;margin:0}
+h2{margin:1.6em 0 .5em;font-size:1.3rem}p{max-width:82ch}small,th{color:#476173;font-weight:600}
+a{color:#006763}header{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px}
+select{font:inherit;border:1px solid #9db2b2;border-radius:6px;background:white;color:inherit;padding:.5rem}
+section{overflow:auto;background:white;border:1px solid #d5dfdf;border-radius:8px}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;font-size:.92rem}
+th,td{white-space:nowrap;text-align:right;border-bottom:1px solid #e9eded;padding:.7rem}
+td:first-child,th:first-child{text-align:left;font-weight:600}
+td b{display:inline-block;height:.6rem;background:#18867c;margin-right:8px}
+tr:hover{background:#f3faf7}small{display:block;margin:.7em 0}footer{padding:2em 0}
+</style>
+<main>
+<header><small>BLUE DOG &nbsp; / &nbsp; SC-01 I1 &nbsp; / &nbsp; VIRTUAL TRIALS</small>
+<a href="sail.html">Open simulator ↗</a></header>
+<h1>S1 wing gearbox trials</h1>
+<p>One 2804 motor, 180∶1 reduction and the same pilot in every boat. The 500 ms stall trip stays active. Q34 is the historical reference.</p>
+<header><h2>Matched legs</h2><select id="scenario" aria-label="Scenario">
+<option value="upwind">Upwind · 48 seeds</option><option value="clear">Clear reach</option>
+<option value="crossing">Crossing</option><option value="two">Two contacts</option>
+<option value="fine">Upwind · half step</option><option value="loss">Upwind · higher losses</option></select></header>
+<section id="legs"></section>
+<small>Mean wing and brake energy per attempt. Wing includes the brake. Net Wh per reading charges every attempt against valid readings on completed legs.</small>
+<h2>Out and back · 24 matched missions</h2>
+<section id="home"></section>
+<small>Return energy checked before each leg. Counts include outward readings on returned boats only. Synthetic readings carry no scientific credit.</small>
+<h2>Motor and holding tests</h2>
+<section id="hold"></section>
+<small>Ten seconds at 0.75 N·m with the bridge permitted. The short dissipates heat locally and needs powered electronics. The controller resumes field-oriented control (FOC) on drift or excessive speed.</small>
+<section id="bench"></section>
+<small>Torque at 1.45 rad/s against a 2.25 N·m sizing challenge. Static tests apply 0.75 N·m for ten seconds. Moving tests cut power after 300 ms and apply either load. Angles show absolute displacement after the cut.</small>
+<h2>Identical shaft commands and loads</h2>
+<section id="duty"></section>
+<small>Q16 histories replayed at 16 V. Means use the common untripped subset of the five alternatives. Compare tracking error alongside energy.</small>
+<h2>Room in the S1 housing</h2>
+<section id="fit"></section>
+<small>Negative values exceed the envelope. Positive values are preliminary. The worm diameter check excludes the input and axis transfer, and pitch radii exclude tooth tips. No assembly has verified clearance.</small>
+<footer><a href="comparison.csv">Download native summary</a> · <a href="provenance.json">Configuration</a> · <a href="replay.json">Replay evidence</a></footer>
+</main>
+<script>
+const data=/*DATA*/;
+const names={combined:'Q16 worm',planet:'Planetary',dynamic:'Phase short + FOC',braked:'Planetary + brake',hybrid:'Planetary + worm',legacy:'Q34 reference'};
+const fmt=(v,n=3)=>v==null?'—':v.toFixed(n),rad=x=>fmt(Math.abs(x)*180/Math.PI,2);
+function table(id,columns,rows){
+ document.getElementById(id).innerHTML='<table><thead><tr>'+['Drive',...columns].map(x=>'<th>'+x+'</th>').join('')+'</tr></thead><tbody>'+rows.map(([k,...cells])=>'<tr><td>'+names[k]+'</td>'+cells.map(x=>'<td>'+x+'</td>').join('')+'</tr>').join('')+'</tbody></table>'
+}
+function draw(){
+ const subset=data.summary.filter(x=>x.case===document.getElementById('scenario').value);
+ const max=Math.max(1,...subset.map(x=>x.validOnFinishes));
+ table('legs',['Finished','Stalls','Valid readings','Wing mWh','Release mWh','Short s','Net Wh / reading'],subset.map(x=>[x.arm,x.finishes+'/'+x.n,x.stalls,'<b style="width:'+90*x.validOnFinishes/max+'px"></b>'+x.validOnFinishes,fmt(x.wingWh*1000,2),fmt(x.releaseWh*1000,2),fmt(x.shortS,1),fmt(x.whPerFinishedReading,5)]))
+}
+draw();document.getElementById('scenario').onchange=draw;
+table('home',['Arrived','Returned','Readings','Total Wh','Wh / reading'],Object.entries(data.home).map(([k,v])=>{
+ const done=v.filter(x=>x.home==='finish'),n=done.reduce((s,x)=>s+x.valid,0),e=v.reduce((s,x)=>s+x.netWh,0);
+ return [k,v.filter(x=>x.out==='finish').length,done.length,n,fmt(e),n?fmt(e/n,5):'—']
+}));
+table('hold',['Hold mW','Max error °','Short s','Entries','Short peak A'],Object.entries(data.bench).map(([k,x])=>{
+ const h=x.runs.hold;
+ return [k,fmt(1000*h.meanW,1),rad(h.peakErrorRad),fmt(h.shortS),h.shortEntries,fmt(h.shortPeakA)]
+}));
+table('bench',['Start N·m','At speed N·m','Hold W','Off drift °','Cut 0.75 °','Cut 2.25 °'],Object.entries(data.bench).map(([k,x])=>{
+ const [on,off,high]=data.cut[k].runs;
+ return [k,fmt(x.dyno.governedBreakawayNm),fmt(x.dyno.availableNmAtTarget),fmt(x.runs.hold.meanW,4),rad(x.runs.off.endAngleRad),rad(off.endAngleRad-on.endAngleRad),rad(high.endAngleRad-on.endAngleRad)]
+}));
+table('duty',['Untripped','Common','Wing mWh','Release mWh','RMS error rad'],Object.entries(data.duty).map(([k,x])=>[k,x.completed+'/'+data.n,x.common,...['busWh','releaseWh'].map(f=>x.common?fmt(1000*x.means[f],2):'—'),fmt(x.means.rmsErrorRad,4)]));
+table('fit',['Output margin mm','Axial check','Axial margin mm'],Object.entries(data.fit).map(([k,x])=>[k,fmt(x.outputPitchMarginMm,1),x.depthBasis,fmt(x.axialMarginMm,1)]));
+</script></html>

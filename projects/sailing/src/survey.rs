@@ -7,6 +7,11 @@ use libm::{cosf, hypotf, sinf};
 #[cfg_attr(feature = "host", derive(serde::Deserialize, serde::Serialize))]
 #[cfg_attr(feature = "host", serde(rename_all = "camelCase", deny_unknown_fields))]
 pub struct SurveySettings {
+    #[cfg_attr(
+        feature = "host",
+        serde(default, skip_serializing_if = "Option::is_none")
+    )]
+    pub beat: Option<Beat>,
     pub mission: bool,
     #[cfg_attr(feature = "host", serde(default))]
     pub keep_run_trim: bool,
@@ -33,7 +38,8 @@ pub struct SurveySettings {
 
 impl SurveySettings {
     pub fn valid(&self) -> bool {
-        (!self.home || self.approach)
+        self.beat.is_none_or(|p| p.valid())
+            && (!self.home || self.approach)
             && (!self.approach
                 || (self.beat_ease_rad > 0. && (0.1..=0.35).contains(&self.endpoint_ease_rad)))
             && (0.02..self.tilt_rad).contains(&self.heel_target_rad)
@@ -45,6 +51,147 @@ impl SurveySettings {
             && (1.0..=100.).contains(&self.cell_m)
             && (100..=10000).contains(&self.settle_ms)
             && (100..=60000).contains(&self.period_ms)
+    }
+}
+
+/// Optional upwind trim trial. Angles are shaft radians and times are ms except lead_s.
+#[derive(Clone, Copy, Debug)]
+#[cfg_attr(
+    feature = "host",
+    derive(serde::Deserialize, serde::Serialize),
+    serde(rename_all = "camelCase", deny_unknown_fields)
+)]
+pub struct Beat {
+    #[cfg_attr(feature = "host", serde(default))]
+    pub motion_a: f32,
+    pub relief_rad: f32,
+    pub lead_s: f32,
+    pub stroke_rad: f32,
+    pub hold_ms: u64,
+    pub cycle_ms: u64,
+    pub release_m: f32,
+    pub tack: bool,
+    pub sample: bool,
+}
+impl Beat {
+    fn valid(self) -> bool {
+        (self.motion_a == 0. || (0.1..=0.45).contains(&self.motion_a))
+            && (0.05..=0.4).contains(&self.relief_rad)
+            && (0.0..=0.6).contains(&self.lead_s)
+            && (0.04..=0.2).contains(&self.stroke_rad)
+            && (1000..=20000).contains(&self.hold_ms)
+            && self.cycle_ms > self.hold_ms
+            && self.cycle_ms <= 60000
+            && (10.0..=1000.).contains(&self.release_m)
+    }
+    fn clear(self, s: &crate::Packet, t: u64) -> bool {
+        s.valid == 1
+            && s.count <= 2
+            && crate::timely_scan(s, t)
+            && s.data
+                .chunks_exact(4)
+                .take(s.count as usize)
+                .all(|v| v[0] >= self.release_m && cosf(v[1]) * v[2] + sinf(v[1]) * v[3] > 0.)
+    }
+}
+
+#[derive(Default)]
+pub(crate) struct Maneuver {
+    since: Option<u64>,
+    last: Option<u64>,
+    tack: Option<u64>,
+    entry: f32,
+}
+impl Maneuver {
+    /// Shape the requested position, never the measured position or progress timer.
+    /// Avoidance, boundaries, manual steering and recovery always preempt this state.
+    pub fn apply(
+        &mut self,
+        p: SurveySettings,
+        b: &Belief,
+        o: &mut Output,
+        scan: Option<&crate::Packet>,
+        turn: Option<u64>,
+        goal: &Intent,
+    ) {
+        let Some(q) = p.beat else { return };
+        let t = o.issued;
+        if !b.nav_valid
+            || b.heave_m(t).is_none()
+            || b.wind_from.abs() > 1.15
+            || b.apparent_speed_mps < 0.5
+            || !matches!(o.mode, Mode::Sail | Mode::Tack)
+            || !scan.is_some_and(|s| s.valid == 1 && crate::timely_scan(s, t))
+        {
+            *self = Self::default();
+            return;
+        }
+        if self.last.and_then(|x| x.checked_add(100)) != Some(t) {
+            *self = Self::default();
+        }
+        self.last = Some(t);
+        if o.mode == Mode::Tack {
+            self.since = None;
+            if self.tack != turn {
+                self.entry = b.sail;
+            }
+            self.tack = turn;
+        }
+        if q.tack
+            && self
+                .tack
+                .is_some_and(|start| t >= start && t - start < 8000)
+        {
+            let elapsed = t - self.tack.unwrap();
+            // Lead the reversal through neutral while the bow crosses the wind.
+            // Bound tracking error against the encoder. A jam still sees sustained demand.
+            let target = if elapsed < 500 {
+                self.entry.signum() * (self.entry.abs() - q.relief_rad).max(0.)
+            } else if b.apparent.abs() < 0.50 && b.rate.abs() > 0.15 {
+                0.
+            } else {
+                o.sail
+            };
+            o.sail = b.sail + (target - b.sail).clamp(-q.stroke_rad, q.stroke_rad);
+            o.sail = o.sail.clamp(-1.57, 1.57);
+            return;
+        }
+        if !q.sample
+            || p.home
+            || o.mode != Mode::Sail
+            || !scan.is_some_and(|s| q.clear(s, t))
+            || b.apparent.abs() < 0.45
+            || b.rate.abs() > 0.24
+            || angle(b.yaw - o.heading).abs() > 0.28
+        {
+            self.since = None;
+            return;
+        }
+        let along = b.vx * cosf(b.yaw) + b.vy * sinf(b.yaw);
+        // Reserve the approach to the next tack for rebuilding steerage.
+        let left = goal.end - b.x;
+        let outbound = b.vy * b.y >= 0.;
+        if left < p.cell_m
+            || outbound
+                && b.y.abs() + (q.hold_ms as f32 * 0.001 + 4.) * b.vy.abs() >= goal.corridor - 1.
+        {
+            self.since = None;
+            return;
+        }
+        if self.since.is_some_and(|s| t - s >= q.cycle_ms) {
+            self.since = None
+        }
+        if self.since.is_none()
+            && along >= p.min_progress_mps
+            && t % p.period_ms == 100 % p.period_ms
+        {
+            self.since = Some(t);
+        }
+        if self.since.is_some_and(|s| t - s < q.hold_ms) && along > 0.55 * p.min_progress_mps {
+            let a = angle(b.apparent - q.lead_s * b.rate);
+            o.sail =
+                (a - a.signum() * (core::f32::consts::FRAC_PI_2 - q.relief_rad)).clamp(-1.57, 1.57);
+        }
     }
 }
 
@@ -240,8 +387,42 @@ impl Survey {
 }
 
 #[test]
+fn survey_requires_fresh_opening_tracks() {
+    let q = Beat {
+        motion_a: 0.32,
+        relief_rad: 0.135,
+        lead_s: 0.28,
+        stroke_rad: 0.2,
+        hold_ms: 4000,
+        cycle_ms: 12000,
+        release_m: 25.,
+        tack: true,
+        sample: true,
+    };
+    let mut s = crate::Packet {
+        valid: 1,
+        count: 1,
+        data: [25., 0., 1., 0., 32., 0., -1., 0.],
+        ..Default::default()
+    };
+    assert!(q.valid() && q.clear(&s, 999));
+    assert!(!q.clear(&s, 1000));
+    s.count = 2;
+    assert!(!q.clear(&s, 0));
+    s.count = 0;
+    s.valid = 0;
+    assert!(!q.clear(&s, 0));
+    assert!(!Beat {
+        cycle_ms: 4000,
+        ..q
+    }
+    .valid());
+}
+
+#[test]
 fn settling_and_trim_reset() {
     let p = SurveySettings {
+        beat: None,
         suppress_assist: false,
         approach: false,
         home: false,

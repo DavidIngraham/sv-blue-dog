@@ -1,4 +1,4 @@
-//! Sensored, averaged surface-PMSM and worm gearbox. Electrical and
+//! Sensored, averaged surface-PMSM and reversible or worm reduction. Electrical and
 //! mechanical states are shared by duty replay, dyno, native and WASM.
 //! All angular units are radians. Motor currents are phase peak d/q.
 //! This is a host plant, not an inverter implementation.
@@ -53,7 +53,23 @@ pub struct Profile {
     inner_ms: f64,
     dyno_margin: f64,
     #[serde(default, skip_serializing_if = "Option::is_none")]
+    planetary: Option<Planetary>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
     v2: Option<Assembly>,
+}
+
+/// Whole-train running efficiency is pregear_efficiency in both directions.
+/// A spring-applied output brake consumes bus power only for release.
+#[derive(Clone, Copy, Debug, Deserialize, Serialize)]
+#[serde(rename_all = "camelCase", deny_unknown_fields)]
+struct Planetary {
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    correction_tau_s: Option<f64>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    short_fraction: Option<f64>,
+    start_factor: f64,
+    brake_nm: f64,
+    release_w: f64,
 }
 
 #[derive(Clone, Copy, Debug, Deserialize, Serialize)]
@@ -108,6 +124,12 @@ impl Profile {
     /// Refining the integration step must not retune the controller.
     fn request_speed(&self, error: f64) -> f64 {
         let mut speed = error / self.position_tau_s;
+        // Raise the small-correction gain continuously. The extra speed
+        // tapers to zero by twice the recapture band, leaving tacks alone.
+        if let Some(tau) = self.planetary.and_then(|g| g.correction_tau_s) {
+            let weight = (2. - error.abs() / self.wake_band_rad).clamp(0., 1.);
+            speed += weight * (error / tau - speed);
+        }
         if self.has_health() {
             if error.abs() <= self.hold_band_rad {
                 return 0.;
@@ -120,6 +142,9 @@ impl Profile {
     }
     pub fn has_health(&self) -> bool {
         self.v2.is_some()
+    }
+    pub(super) fn matches(&self, ratio: f64, phase: f64) -> bool {
+        self.ratio == ratio && self.current_limit_a == phase && self.v2.is_some()
     }
     fn resistance(&self) -> f64 {
         self.resistance_ohm + self.v2.map_or(0., |a| a.path())
@@ -184,6 +209,17 @@ impl Profile {
             && (1..=p.dyno_ms).contains(&p.dyno_rise_ms)
             && (0.05..=MAX_INNER_MS).contains(&p.inner_ms)
             && (0.1..1.0).contains(&p.dyno_margin)
+            && p.planetary.is_none_or(|g| {
+                p.has_health()
+                    && g.correction_tau_s.is_none_or(|t| {
+                        g.short_fraction.is_some() && (0.02..=p.position_tau_s).contains(&t)
+                    })
+                    && g.short_fraction
+                        .is_none_or(|f| g.brake_nm == 0. && f > 0. && f < 1.)
+                    && (0.1..=1.).contains(&g.start_factor)
+                    && ((g.brake_nm == 0. && g.release_w == 0.)
+                        || (g.brake_nm > 0. && g.release_w > 0. && p.wake_ms > 0))
+            })
             && p.v2.is_none_or(|a| a.valid(p) && p.allowance() > 0.)
     }
 }
@@ -206,6 +242,8 @@ struct Breakdown {
 #[derive(Default, Clone, Copy, Serialize)]
 #[serde(rename_all = "camelCase")]
 pub struct Summary {
+    #[serde(skip_serializing_if = "Option::is_none")]
+    trip_sample: Option<Sample>,
     pub elapsed_s: f64,
     pub bus_wh: f64,
     mean_w: f64,
@@ -228,6 +266,14 @@ pub struct Summary {
     breakaway_efficiency: f64,
     breakaway_reverse: f64,
     hold_slip_rad: f64,
+    release_wh: f64,
+    short_s: f64,
+    short_entries: u64,
+    short_heat_wh: f64,
+    short_peak_a: f64,
+    in_band_wh: f64,
+    in_band_s: f64,
+    backdrive_rad: f64,
     travel_rad: f64,
     peak_rate_rad_s: f64,
     peak_torque_nm: f64,
@@ -257,6 +303,10 @@ pub struct Summary {
 #[derive(Default, Clone, Copy, Serialize)]
 #[serde(rename_all = "camelCase")]
 pub struct Sample {
+    // Diagnostic only. Positive load opposes the requested direction.
+    opposing_nm: f64,
+    breakaway_nm: f64,
+    no_progress_ms: f64,
     requested_rad: f64,
     angle_rad: f64,
     speed_rad_s: f64,
@@ -272,8 +322,9 @@ pub struct Sample {
     bus_w: f64,
     temp_c: f64,
     sleeping: bool,
+    shorted: bool,
     waking: bool,
-    enabled: bool,
+    pub(super) enabled: bool,
     tripped: bool,
     current_limited: bool,
     voltage_limited: bool,
@@ -299,6 +350,10 @@ pub struct Interval {
 
 #[derive(Clone, Copy)]
 pub struct Drive {
+    #[cfg(not(target_arch = "wasm32"))]
+    coast: Option<super::feather::Mode>,
+    #[cfg(not(target_arch = "wasm32"))]
+    pub(super) impact_rad_s: f64,
     travel_limit: f64,
     p: Profile,
     summary: Summary,
@@ -332,6 +387,36 @@ fn drag(v: f64, dv: f64) -> f64 {
 }
 
 impl Drive {
+    #[cfg(not(target_arch = "wasm32"))]
+    pub(super) fn coast_fixture(&mut self, mode: super::feather::Mode) {
+        self.coast = Some(mode);
+        self.impact_rad_s = 0.;
+    }
+    /// Reduce running q current only while moving. Retain the full static
+    /// breakaway allowance and the independent encoder progress monitor.
+    pub(super) fn moving_limit(&mut self, amps: f64) {
+        if amps > 0. && self.motor.abs() > 0.35 && self.wing.abs() > 0.35 {
+            self.p.current_limit_a = self.p.current_limit_a.min(amps + 0.5 * self.p.ripple());
+        }
+    }
+    /// Average command and instantaneous phase limits are separate constraints.
+    pub(super) fn supply(
+        &mut self,
+        volts: f64,
+        command: f64,
+        phase: f64,
+        derate: f64,
+        stop: f64,
+        previous: f64,
+    ) -> f64 {
+        if self.quiet == 0. && self.temp == self.p.ambient_c && previous > self.temp {
+            self.temp = previous;
+        }
+        self.p.rail_v = volts;
+        let factor = ((stop - self.temp) / (stop - derate)).clamp(0., 1.);
+        self.p.current_limit_a = phase.min(command * factor + 0.5 * self.p.ripple());
+        self.temp
+    }
     pub fn rudder(p: &Profile, angle: f64) -> Self {
         Self {
             travel_limit: 0.52,
@@ -345,7 +430,7 @@ impl Drive {
         let forward = p.pregear_efficiency * lead.tan() / (lead + phi).tan();
         let reverse = (p.pregear_efficiency * (lead - phi).tan() / lead.tan()).max(0.);
         let static_phi = p.static_friction_coefficient.atan();
-        let summary = Summary {
+        let mut summary = Summary {
             standby_w: p.standby_w
                 + p.v2
                     .map_or(0., |a| 1000. * a.monitor_j / a.monitor_ms as f64),
@@ -362,8 +447,19 @@ impl Drive {
             reverse_efficiency: reverse,
             ..Summary::default()
         };
+        if let Some(g) = p.planetary {
+            summary.locked = false;
+            summary.efficiency = p.pregear_efficiency;
+            summary.reverse_efficiency = p.pregear_efficiency;
+            summary.breakaway_efficiency = p.pregear_efficiency * g.start_factor;
+            summary.breakaway_reverse = summary.breakaway_efficiency;
+        }
         Self {
             p: *p,
+            #[cfg(not(target_arch = "wasm32"))]
+            coast: None,
+            #[cfg(not(target_arch = "wasm32"))]
+            impact_rad_s: 0.,
             summary,
             angle,
             motor: 0.,
@@ -452,7 +548,9 @@ impl Drive {
             let limit = torque_bound.min(p.allowance());
             let mut raw = prop + self.integral;
             if let Some(a) = p.v2 {
-                if ref_v == 0. || (ref_v * self.integral < 0. && self.motor.abs() < 0.005) {
+                if (ref_v == 0. && p.planetary.is_none())
+                    || (ref_v * self.integral < 0. && self.motor.abs() < 0.005)
+                {
                     self.integral = 0.;
                     raw = prop;
                 }
@@ -533,6 +631,45 @@ impl Drive {
         (x, demand)
     }
 
+    /// All three low sides on. Solve the zero-voltage dq step without a
+    /// current clamp. The skew cross term cannot increase current magnitude,
+    /// so bound both entering current and |EMF|/R before selecting this mode.
+    fn short_step(&mut self, request: f64, error: f64, dt: f64) -> Option<Sample> {
+        let p = self.p;
+        let fraction = p.planetary?.short_fraction?;
+        if error >= p.wake_band_rad || (!self.sample.shorted && error > p.hold_band_rad) {
+            return None;
+        }
+        let omega = self.motor * p.ratio;
+        let emf = omega * p.torque_nm_per_a / 1.5;
+        let gain = p.torque_nm_per_a * p.ratio * self.summary.efficiency;
+        let bound = fraction * p.allowance().min(p.rating_nm / gain);
+        if bound <= 0.
+            || emf.abs() > bound * p.resistance()
+            || self.id * self.id + self.iq * self.iq > bound * bound
+        {
+            return None;
+        }
+        let l = p.inductance() / dt;
+        let z = l + p.resistance();
+        let cross = omega * p.pole_pairs as f64 * p.inductance();
+        let den = z * z + cross * cross;
+        let vd = l * self.id;
+        let vq = l * self.iq - emf;
+        self.id = (vd * z + vq * cross) / den;
+        self.iq = (vq * z - vd * cross) / den;
+        self.integral = 0.;
+        self.static_time = 0.;
+        Some(Sample {
+            requested_rad: request,
+            shorted: true,
+            id_a: self.id,
+            iq_a: self.iq,
+            achieved_nm: gain * self.iq,
+            ..Sample::default()
+        })
+    }
+
     /// Integrate free inertias until contact. At a flank enforce equal
     /// velocity by dissipative impact with the appropriate power direction.
     /// A motor driving the wheel sees 1/eta times the wheel's reaction.
@@ -540,6 +677,8 @@ impl Drive {
     /// can balance any torque between the sliding solutions at zero speed.
     fn mechanical(&mut self, load: f64, jam: bool, bench: Option<bool>, dt: f64) -> f64 {
         let p = self.p;
+        #[cfg(not(target_arch = "wasm32"))]
+        let jam = jam || matches!(self.coast, Some(super::feather::Mode::Held));
         if jam {
             self.motor = 0.;
             self.wing = 0.;
@@ -551,7 +690,14 @@ impl Drive {
             self.motor + dt * torque / self.jm,
             dt * p.motor_drag_nm * p.ratio / self.jm,
         ) / (1. + dt * p.motor_viscous_nm_per_rad_s / p.motor_inertia_kg_m2);
-        let uw = drag(self.wing + dt * load / jw, dt * p.friction_nm / jw);
+        let brake = p.planetary.map_or(0., |g| g.brake_nm);
+        let friction = p.friction_nm
+            + if self.awake && self.waking <= 1e-12 {
+                0.
+            } else {
+                brake
+            };
+        let uw = drag(self.wing + dt * load / jw, dt * friction / jw);
         let half = p.backlash_rad * 0.5;
         let delta = (um - uw) * dt;
         let gap = self.gap + delta;
@@ -559,7 +705,13 @@ impl Drive {
         let mut motor = um;
         let mut wheel = uw;
         let mut free = 1.;
-        if gap.abs() > half {
+        // An ideal clutch leaves the output inertia, shaft friction and
+        // stops intact but removes contact with the motor and gear teeth.
+        #[cfg(not(target_arch = "wasm32"))]
+        let disconnected = matches!(self.coast, Some(super::feather::Mode::Free));
+        #[cfg(target_arch = "wasm32")]
+        let disconnected = false;
+        if !disconnected && gap.abs() > half {
             let side = gap.signum();
             let pickup = (side * half - self.gap).abs() > 1e-10 && self.wing * side <= 1e-7;
             let start = pickup || (self.motor.abs() < 1e-7 && self.wing.abs() < 1e-7);
@@ -615,6 +767,10 @@ impl Drive {
         self.wing = wheel;
         self.angle += dt * (free * uw + (1. - free) * wheel);
         if bench.is_none() && self.angle.abs() > self.travel_limit {
+            #[cfg(not(target_arch = "wasm32"))]
+            {
+                self.impact_rad_s = self.impact_rad_s.max(self.wing.abs());
+            }
             self.angle = self.angle.clamp(-self.travel_limit, self.travel_limit);
             self.wing = 0.;
             self.motor = 0.;
@@ -683,16 +839,17 @@ impl Drive {
         }
         let error = (request - self.observed).abs();
         let mut wake = 0.;
+        let powered_hold = p.planetary.is_some_and(|g| g.brake_nm == 0.);
         if !enabled {
             self.awake = false;
             self.quiet = 0.;
             self.waking = 0.;
-        } else if !self.awake && (error >= p.wake_band_rad || bench.is_some()) {
+        } else if !self.awake && (powered_hold || error >= p.wake_band_rad || bench.is_some()) {
             self.awake = true;
             self.waking = p.wake_ms as f64 * 0.001;
             self.summary.wakes += 1;
             wake = p.wake_j / dt;
-        } else if self.awake && self.waking <= 0. && bench.is_none() {
+        } else if self.awake && self.waking <= 0. && bench.is_none() && !powered_hold {
             let settled = if p.has_health() {
                 self.observed == before
             } else {
@@ -709,20 +866,29 @@ impl Drive {
             }
         }
         let waking = self.waking > 1e-12;
-        if waking {
-            self.waking = (self.waking - dt).max(0.);
-        }
         let active = self.awake && !waking;
         let old_mag = self.id * self.id + self.iq * self.iq;
-        let (mut x, demand) = self.regulate(active, request, bench == Some(true), dt);
+        let short = if active && bench.is_none() {
+            self.short_step(request, error, dt)
+        } else {
+            None
+        };
+        let (mut x, demand) = match short {
+            Some(s) => (s, 0.),
+            None => self.regulate(active, request, bench == Some(true), dt),
+        };
         let angle = self.angle;
         let omega = self.motor * p.ratio;
         let gear = self.mechanical(load, jam == 1., bench, dt);
+        if waking {
+            self.waking = (self.waking - dt).max(0.);
+        }
         let travel = (angle - self.angle).abs();
         let shaft_v = (self.angle - angle) / dt;
         // Wake and hold are intentionally different. Once awake, even a
         // small unfinished adjustment must spend the same stall budget.
         let demand_motion = active
+            && !x.shorted
             && (bench.is_some()
                 || error
                     > if p.has_health() {
@@ -748,7 +914,8 @@ impl Drive {
         let no_progress = self.check_progress(demand_motion, request - self.observed, stalled, dt);
         let mag = self.id * self.id + self.iq * self.iq;
         let dmag = 0.75 * p.inductance() * (mag - old_mag) / dt;
-        let ripple = if active { p.ripple() } else { 0. };
+        let pwm = active && !x.shorted;
+        let ripple = if pwm { p.ripple() } else { 0. };
         let ripple_square = 0.25 * ripple * ripple;
         let copper = 1.5 * p.resistance_ohm * mag + p.resistance_ohm * ripple_square;
         let speed = (omega + self.motor * p.ratio) * 0.5;
@@ -757,13 +924,34 @@ impl Drive {
             (p.motor_drag_nm + p.motor_viscous_nm_per_rad_s * speed.abs()) * speed.abs();
         // No regenerative credit. Charge positive magnetic storage changes
         // explicitly and dump braking work and field collapse locally.
-        let shaft = rotor.max(0.);
+        // While shorted the rotor and field supply winding and path losses.
+        // Keep them out of the pack ledger and count local heat only once.
+        let short_heat = if x.shorted {
+            1.5 * p.resistance() * mag
+        } else {
+            0.
+        };
+        let winding_heat = copper;
+        let (shaft, copper, dmag) = if x.shorted {
+            (0., 0., 0.)
+        } else {
+            (rotor.max(0.), copper, dmag)
+        };
         let gear = gear.min(shaft);
-        let driver = (if self.awake { p.active_w } else { p.standby_w }) + monitor;
+        let release = if self.awake {
+            p.planetary.map_or(0., |g| g.release_w)
+        } else {
+            0.
+        };
+        let driver = (if self.awake { p.active_w } else { p.standby_w }) + monitor + release;
         let electrical = shaft + copper + dmag.max(0.);
         let inverter = if let (Some(a), Some(b)) = (p.v2, self.summary.breakdown.as_mut()) {
-            let f = if active { a.switch_hz } else { 0. };
-            let conduction = (1.5 * mag + ripple_square) * a.path();
+            let f = if pwm { a.switch_hz } else { 0. };
+            let conduction = if x.shorted {
+                0.
+            } else {
+                (1.5 * mag + ripple_square) * a.path()
+            };
             let switching = 3.
                 * std::f64::consts::FRAC_2_PI
                 * mag.sqrt()
@@ -783,8 +971,13 @@ impl Drive {
             electrical * (1. / p.inverter_efficiency - 1.)
         };
         let bus = electrical + inverter + driver + wake;
-        let dumped = (-rotor).max(0.) + (-dmag).max(0.);
-        self.temp += dt * (copper + drag_loss + dumped - (self.temp - p.ambient_c) / p.thermal_k_w)
+        let dumped = if x.shorted {
+            0.
+        } else {
+            (-rotor).max(0.) + (-dmag).max(0.)
+        };
+        self.temp += dt
+            * (winding_heat + drag_loss + dumped - (self.temp - p.ambient_c) / p.thermal_k_w)
             / p.heat_capacity_j_k;
         let m = &mut self.summary;
         m.tripped |= self.temp >= p.max_c || no_progress;
@@ -831,6 +1024,20 @@ impl Drive {
         m.peak_error_rad = m.peak_error_rad.max(tracking_error);
         let dh = dt / 3600.;
         m.bus_wh += bus * dh;
+        m.release_wh += release * dh;
+        if x.shorted {
+            m.short_entries += u64::from(!self.sample.shorted);
+            m.short_s += dt;
+            m.short_heat_wh += short_heat * dh;
+            m.short_peak_a = m.short_peak_a.max(mag.sqrt());
+        }
+        if enabled && error <= p.hold_band_rad {
+            m.in_band_wh += bus * dh;
+            m.in_band_s += dt;
+        }
+        if load * shaft_v > 0. && omega * self.iq <= 0. {
+            m.backdrive_rad += travel;
+        }
         m.copper_wh += copper * dh;
         m.mechanical_wh += (shaft - gear) * dh;
         m.gear_loss_wh += gear * dh;
@@ -852,6 +1059,19 @@ impl Drive {
         x.angle_rad = self.angle;
         x.speed_rad_s = shaft_v;
         x.motor_rad_s = self.motor * p.ratio;
+        x.opposing_nm = -load * (request - self.observed).signum();
+        let static_amps = p
+            .allowance()
+            .min(p.rail_v * 0.5773502691896258 / p.resistance());
+        x.breakaway_nm = ((p.torque_nm_per_a * static_amps - p.motor_drag_nm)
+            * p.ratio
+            * m.breakaway_efficiency
+            - p.friction_nm)
+            .min(p.rating_nm - p.motor_drag_nm * p.ratio * m.breakaway_efficiency - p.friction_nm);
+        x.no_progress_ms = 1000. * self.jam;
+        if m.tripped && m.trip_sample.is_none() {
+            m.trip_sample = Some(x);
+        }
         self.sample = x;
         Interval {
             bus,
@@ -1139,6 +1359,7 @@ mod tests {
             inner_ms: 1.,
             dyno_margin: 0.9,
             v2: None,
+            planetary: None,
         }
     }
 
@@ -1167,6 +1388,77 @@ mod tests {
             }),
             ..trial()
         }
+    }
+
+    #[test]
+    fn intermittent_hold_recaptures_and_opens_on_trip_or_permission_loss() {
+        let mut p = v2();
+        p.planetary = Some(Planetary {
+            short_fraction: Some(0.8),
+            correction_tau_s: None,
+            start_factor: 0.94,
+            brake_nm: 0.,
+            release_w: 0.,
+        });
+        assert!(p.valid());
+        let mut d = Drive::new(&p, 0.);
+        d.advance([0., 0., 1., 0.], 0.1);
+        assert!(d.sample.shorted);
+        for sign in [-1., 1.] {
+            d.motor = sign * 0.01;
+            let x = d.short_step(0., 0., 0.001).unwrap();
+            assert!(sign * x.iq_a < 0.);
+            assert!(d.short_step(0., p.wake_band_rad, 0.001).is_none());
+            d.motor = sign * 100.;
+            assert!(d.short_step(0., 0., 0.001).is_none());
+        }
+        let mut d = Drive::new(&p, 0.);
+        d.advance([0., 0., 1., 0.], 0.1);
+        d.advance([0., 0.75, 1., 0.], 1.);
+        assert!(d.summary.short_heat_wh > 0. && d.summary.short_peak_a <= p.allowance() * 0.8);
+        assert!(d.summary.short_s < 1.);
+        d.advance([0., 0., 0., 0.], 0.01);
+        assert!(!d.sample.shorted && d.iq == 0.);
+        d.advance([1., 0., 1., 1.], 0.7);
+        assert!(d.summary.tripped && !d.sample.shorted);
+        assert!((d.summary.trip_sample.unwrap().no_progress_ms - 500.).abs() < 1e-6);
+        d.advance([d.angle, 0., 1., 0.], 0.01);
+        assert!(!d.sample.enabled && !d.sample.shorted);
+        p.planetary.as_mut().unwrap().short_fraction = Some(1.);
+        assert!(!p.valid());
+    }
+
+    #[test]
+    fn spring_brake_has_finite_capacity_and_costs_power_on_release() {
+        let mut p = v2();
+        p.planetary = Some(Planetary {
+            short_fraction: None,
+            correction_tau_s: None,
+            start_factor: 0.94,
+            brake_nm: 2.5,
+            release_w: 1.5,
+        });
+        assert!(p.valid());
+        let mut d = Drive::new(&p, 0.);
+        d.advance([0., -1., 0., 0.], 1.);
+        assert_eq!(d.angle, 0.);
+        assert_eq!(d.summary.release_wh, 0.);
+        d.advance([0.5, 0., 1., 1.], 0.7);
+        assert!(d.summary.tripped && d.summary.release_wh > 0.);
+        let cost = d.summary.release_wh;
+        d.advance([0.5, 1., 1., 0.], 1.);
+        assert_eq!(cost, d.summary.release_wh);
+        assert_eq!(d.angle, 0.);
+        d.advance([0., 5., 0., 0.], 1.);
+        assert!(d.angle > 0.1);
+        p.planetary.as_mut().unwrap().release_w = 0.;
+        assert!(!p.valid());
+        p.planetary.as_mut().unwrap().brake_nm = 0.;
+        let mut free = Drive::new(&p, 0.);
+        free.advance([0., 0., 1., 0.], 1.);
+        assert!(free.awake && free.summary.in_band_wh > 0.);
+        free.advance([0., 1., 0., 0.], 1.);
+        assert!(free.angle > 0.1);
     }
 
     #[test]

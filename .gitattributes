@@ -5,6 +5,8 @@
 *.3mf binary
 *.pdf binary
 *.STEP -text
+/projects/hull/cad/PV1/*.step -text
+/projects/hull/cad/PV1/*.sc -text
 *.igs -text
 
 *.sysml text eol=lf

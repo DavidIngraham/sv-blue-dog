@@ -114,7 +114,7 @@ export function Helm({ r, sim, publish, close }) {
 }
 
 // The worker is embedded in the offline HTML. It owns a separate WASM instance.
-async function work(engine, { data: { batch, wasm, count } }) {
+async function work(engine, { data: { batch, wasm, count, arms } }) {
   try {
     const sim = await engine(
       Uint8Array.from(atob(wasm), (s) => s.charCodeAt(0)),
@@ -122,17 +122,33 @@ async function work(engine, { data: { batch, wasm, count } }) {
     const base = batch.jobs[0];
     for (let i = 0; i < count; i++) {
       const seed = base.seed + i;
-      const metrics = sim.score({ ...batch, jobs: [{ ...base, seed }] });
-      postMessage({ seed, metrics });
+      for (const [pilot, job] of Object.entries(arms)) {
+        const metrics = sim.score({
+          ...batch,
+          jobs: [{ ...job, seed, trace: false }],
+        });
+        postMessage({ seed, pilot, metrics });
+      }
     }
   } catch (e) {
     postMessage({ error: e.message });
   }
 }
 
-export function Ensemble({ r, batch, wasm, start, close, save, provenance }) {
+export function Ensemble({
+  r,
+  batch,
+  wasm,
+  start,
+  close,
+  save,
+  provenance,
+  experiments,
+}) {
   const worker = useRef(null);
   const [count, number] = useState(10),
+    [paired, compare] = useState(!!r.job.integrated),
+    [drives, setDrives] = useState(!!r.job.survey?.beat),
     [error, warn] = useState(""),
     [busy, set] = useState(false),
     [, refresh] = useState(0);
@@ -158,7 +174,21 @@ export function Ensemble({ r, batch, wasm, start, close, save, provenance }) {
     const w = (worker.current = new Worker(url));
     URL.revokeObjectURL(url);
     const rows = [];
-    r.ensemble = { base, rows, count };
+    const arms = {};
+    if (paired && drives) Object.assign(arms, experiments);
+    else if (paired) {
+      for (const key of ["economy", "damped", "adaptive", "selective"]) {
+        const arm = { ...job };
+        delete arm.survey;
+        delete arm.low_power_control;
+        if (key !== "economy")
+          arm.low_power_control = key === "selective" ? "adaptive" : key;
+        if (key === "selective") arm.survey = batch.jobs[0].survey;
+        arms[key] = arm;
+      }
+    } else arms.current = job;
+    const total = count * Object.keys(arms).length;
+    r.ensemble = { base, rows, count: total, arms, paired };
     warn("");
     set(true);
     w.onerror = (e) => {
@@ -174,15 +204,15 @@ export function Ensemble({ r, batch, wasm, start, close, save, provenance }) {
       }
       rows.push(data);
       refresh(rows.length);
-      if (rows.length === count) stop();
+      if (rows.length === total) stop();
     };
-    w.postMessage({ batch: base, wasm, count });
+    w.postMessage({ batch: base, wasm, count, arms });
   }
   const rows = result?.rows || [],
     n = rows.length,
     job = result?.base.jobs[0];
   const mean = (k) => rows.reduce((a, x) => a + x.metrics[k], 0) / n;
-  const replay = (seed) => ({ ...job, seed });
+  const replay = (seed, pilot) => ({ ...result.arms[pilot], seed });
   return (
     <aside className="panel sheet ensemble">
       <header>
@@ -207,13 +237,40 @@ export function Ensemble({ r, batch, wasm, start, close, save, provenance }) {
               aria-label="Runs"
               type="number"
               min="1"
-              max={Math.min(1000, Number.MAX_SAFE_INTEGER - r.job.seed + 1)}
+              max={Math.min(1000, 2 ** 32 - r.job.seed)}
               required
               disabled={busy}
               value={count}
               onChange={(e) => number(+e.target.value)}
             />
           </label>
+          {r.job.integrated && (
+            <label>
+              <input
+                type="checkbox"
+                checked={paired}
+                disabled={busy}
+                onChange={(e) => compare(e.target.checked)}
+              />{" "}
+              Match {drives ? "wing experiments" : "four pilots"} on every seed
+            </label>
+          )}
+          {experiments && paired && (
+            <label>
+              Compare
+              <select
+                aria-label="Compare"
+                disabled={busy}
+                value={drives ? "drives" : "pilots"}
+                onChange={(e) => setDrives(e.target.value === "drives")}
+              >
+                <option value="pilots">Four pilots · same gear</option>
+                <option value="drives">
+                  Wing experiments · {Object.keys(experiments).length} per seed
+                </option>
+              </select>
+            </label>
+          )}
           {busy ? (
             <button type="button" key="cancel" onClick={stop}>
               Stop
@@ -235,11 +292,15 @@ export function Ensemble({ r, batch, wasm, start, close, save, provenance }) {
         )}
         {n > 0 && (
           <>
-            <p>
-              {rows.filter((x) => x.metrics.terminal === "finish").length}{" "}
-              finishes · {mean("used_wh").toFixed(4)} Wh mean per attempt ·{" "}
-              {mean("eligible").toFixed(1)} eligible
-            </p>
+            {result.paired ? (
+              <PilotResults rows={rows} arms={result.arms} />
+            ) : (
+              <p>
+                {rows.filter((x) => x.metrics.terminal === "finish").length}{" "}
+                finishes · {mean("used_wh").toFixed(4)} Wh mean per attempt ·{" "}
+                {mean("eligible").toFixed(1)} eligible
+              </p>
+            )}
             <button
               onClick={() => save("ensemble.json", { provenance, ...result })}
             >
@@ -249,7 +310,10 @@ export function Ensemble({ r, batch, wasm, start, close, save, provenance }) {
               onClick={() =>
                 save("jobs.json", {
                   ...result.base,
-                  jobs: rows.map((x) => ({ ...replay(x.seed), trace: false })),
+                  jobs: rows.map((x) => ({
+                    ...replay(x.seed, x.pilot),
+                    trace: false,
+                  })),
                 })
               }
             >
@@ -266,17 +330,21 @@ export function Ensemble({ r, batch, wasm, start, close, save, provenance }) {
                 </tr>
               </thead>
               <tbody>
-                {rows.map(({ seed, metrics: m }) => (
-                  <tr key={seed}>
+                {rows.map(({ seed, pilot, metrics: m }) => (
+                  <tr key={pilot + seed}>
                     <td>
                       <button
                         disabled={busy}
-                        onClick={() => start(replay(seed))}
+                        onClick={() => start(replay(seed, pilot))}
                       >
+                        {result.paired ? pilot + " " : ""}
                         {seed}
                       </button>
                     </td>
-                    <td>{m.terminal}</td>
+                    <td>
+                      {m.terminal}
+                      {m.fault !== "None" ? " · " + m.fault : ""}
+                    </td>
                     <td>{m.used_wh.toFixed(4)}</td>
                     <td>
                       {m.cells}/{m.total_cells}
@@ -290,5 +358,72 @@ export function Ensemble({ r, batch, wasm, start, close, save, provenance }) {
         )}
       </div>
     </aside>
+  );
+}
+
+function PilotResults({ rows, arms }) {
+  const keys = Object.keys(arms),
+    n = Math.floor(rows.length / keys.length);
+  if (!n) return <p>Waiting for the first complete set.</p>;
+  return (
+    <>
+      <p>
+        {n} complete matched {n === 1 ? "seed" : "seeds"} · single legs · mean
+        net Wh and valid readings per attempt. Interrupted runs can consume
+        less. Wing and brake figures are mean mWh per attempt. Release power is
+        included in the wing total. Slip is total travel while asleep or disabled.
+      </p>
+      <table>
+        <thead>
+          <tr>
+            {["Trial", "Finish", "Stalls", "Wh", "Valid", "Wh / useful", "Wing", "Release", "Slip rad", "Short s"].map(
+              (x) => (
+                <th key={x}>{x}</th>
+              ),
+            )}
+          </tr>
+        </thead>
+        <tbody>
+          {keys.map((k) => {
+            const a = rows
+              .filter((x) => x.pilot === k)
+              .slice(0, n)
+              .map((x) => x.metrics);
+            const usable = a.reduce(
+              (s, x) => s + (x.terminal === "finish" ? x.integrated.valid : 0),
+              0,
+            );
+            return (
+              <tr key={k}>
+                <td>{k}</td>
+                <td>{a.filter((x) => x.terminal === "finish").length}</td>
+                <td>
+                  {a.filter((x) => x.worm_health.reason === "stall").length}
+                </td>
+                <td>{(a.reduce((s, x) => s + x.used_wh, 0) / n).toFixed(4)}</td>
+                <td>
+                  {(a.reduce((s, x) => s + x.integrated.valid, 0) / n).toFixed(
+                    1,
+                  )}
+                </td>
+                <td>
+                  {usable
+                    ? (a.reduce((s, x) => s + x.used_wh, 0) / usable).toFixed(4)
+                    : "—"}
+                </td>
+                {["busWh", "releaseWh", "holdSlipRad", "shortS"].map((field) => (
+                  <td key={field}>
+                    {(
+                      (a.reduce((s, x) => s + x.worm[field], 0) / n) *
+                      (field.endsWith("Wh") ? 1000 : 1)
+                    ).toFixed(3)}
+                  </td>
+                ))}
+              </tr>
+            );
+          })}
+        </tbody>
+      </table>
+    </>
   );
 }

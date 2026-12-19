@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Blue Dog · Matched encounters</title>
+<style>
+body{background:#f3f6f5;color:#123143;margin:0 auto;max-width:1020px;padding:4vw;font:16px/1.5 system-ui}
+h1,h2{letter-spacing:-.04em;margin:6px 0}h1{font-size:clamp(30px,5vw,52px)}h2{font-size:25px}
+small{font-weight:700;letter-spacing:.14em;color:#157266}
+section{padding:22px;margin:20px 0;background:white;border:1px solid #d7e4e3;border-radius:14px;overflow:auto}
+table{width:100%;font-size:14px;border-collapse:collapse;font-variant-numeric:tabular-nums}
+td,th{padding:7px;text-align:right;white-space:nowrap;border-bottom:1px solid #e1ebea}td:first-child,th:first-child{text-align:left}
+select{font:inherit;padding:5px 10px;background:white;color:inherit;border:1px solid #9ec5c3;border-radius:6px}
+button{padding:7px 12px;font:inherit;border:0;border-radius:7px;background:#eaf1f1;color:inherit;margin:3px;cursor:pointer}
+button[aria-pressed=true]{background:#125c5b;color:white}
+svg{display:block;max-width:100%;margin:auto;min-width:550px}
+p{max-width:80ch}strong{color:#a54522}b{color:#007275}
+</style>
+<small>BLUE DOG　/　SC-01-I1　/　VIRTUAL TRIALS</small>
+<h1>Why the wing stops upwind</h1>
+<p id="lead"></p>
+<section><h2>What happened at the shaft?</h2>
+<label>Selective pilot · seed <select id="seed"></select></label>
+<p id="instant"></p><div id="plot"></div>
+<p><strong>Opposing load</strong> changes sign when the request reverses. A positive value above the <b>static capacity</b> prevents a stationary drive from starting. The dots show 100 ms frames. The last point uses the exact trip sample.</p>
+</section>
+<section><h2>Compare matched legs</h2>
+<div id="tabs"></div><table><thead><tr><th>Pilot or test</th><th>Finish</th><th>Stall</th><th>Net Wh</th><th>Seconds</th><th>Eligible</th><th>Valid</th></tr></thead><tbody id="table"></tbody></table>
+<p>Means include interruptions. H1 has a different energy account and no installed lab validity check. All sensitivity cases use the selective pilot. The 65% case also changes backdriving.</p>
+<p id="lab"></p></section>
+<p>Single legs without mission release. Gear losses and sensor performance await bench data. No science credit or hardware acceptance.</p>
+<script>
+const {summary,gates,windows,trips}=/*DATA*/;
+const get=id=>document.getElementById(id), f=(x,n=3)=>Number(x).toFixed(n);
+const a=summary["upwind-selective"];
+get("lead").textContent="The selective pilot stalled on "+a.stalls+" of "+a.n+" upwind draws. Compare the load at reversal with the torque left after the modeled worm losses. The physical gear train is still open.";
+get("lab").textContent="At 65% combined forward efficiency, "+gates.eligible+" of "+gates.attempts+" upwind attempts passed instantaneous sampling checks, "+gates.settled+" met the continuous dwell and "+gates.valid+" produced valid readings.";
+for (const seed of new Set(windows.map(x=>x.seed)))get("seed").add(new Option(seed,seed));
+function draw(){
+ const key=get("seed").value,t=trips[key]; if(!t)return;
+ const r=windows.filter(x=>x.seed===key&&+x.ms<+x.trip_ms);
+ const end=+r[0].trip_ms;
+ get("instant").textContent="Trip at "+f(end/1000)+" s · "+f(t.opposingNm)+" N·m load · "+f(t.breakawayNm)+" N·m capacity · "+f(t.iqA)+" A q-axis current";
+ r.push({ms:end,opposing_nm:t.opposingNm,breakaway_nm:t.breakawayNm,angle_rad:t.angleRad,request_rad:t.requestedRad});
+ let html='<svg viewBox="0 0 840 380" role="img" aria-label="Opposing torque and output angle before the trip">';
+ for (const [top,u,v,label] of [[40,"opposing_nm","breakaway_nm","Load / static capacity  ·  N·m"],[225,"request_rad","angle_rad","Requested / measured angle  ·  rad"]]){
+  const vals=r.flatMap(x=>[+x[u],+x[v]]),lo=Math.min(...vals)-.03,hi=Math.max(...vals)+.03;
+  const X=x=>90+710*(1+(x.ms-end)/700),Y=y=>top+110*(hi-y)/(hi-lo);
+  html+='<text x="90" y="'+(top-15)+'" fill="#123143">'+label+'</text>';
+  for(let i=0;i<4;i++){const val=lo+(hi-lo)*i/3,y=Y(val);html+='<path stroke="#dae4e5" d="M90 '+y+'H800"/><text x="80" y="'+(y+4)+'" text-anchor="end" fill="#516b77">'+f(val,2)+'</text>'}
+  for(const [k,c] of [[u,"#b34f25"],[v,"#007275"]]){
+   html+='<polyline fill="none" stroke-width="3" stroke="'+c+'" points="'+r.map(x=>X(x)+","+Y(x[k])).join(" ")+'"/>';
+   for(const x of r)html+='<circle r="4" fill="'+c+'" cx="'+X(x)+'" cy="'+Y(x[k])+'"><title>'+f(x.ms/1000)+' s · '+f(x[k])+'</title></circle>'
+  }
+ }
+ for(let i=0;i<=7;i++)html+='<text text-anchor="middle" fill="#516b77" x="'+(90+i*710/7)+'" y="362">'+(i===7?"Trip":(i-7)*100+" ms")+'</text>';
+ get("plot").innerHTML=html+"</svg>"
+}
+get("seed").onchange=draw;draw();
+const names={"budget-low":"65% efficiency","equal-friction":"Equal friction","slow":"Gentler response","fine":"5 ms hull step","no-traffic":"No vessel","H1":"H1 reference"};
+for(const [key,label] of [["upwind","Upwind"],["clear","Clear"],["crossing","Crossing"],["two","Two vessels"]]){
+ const b=document.createElement("button");b.textContent=label;get("tabs").append(b);
+ b.onclick=()=>{for(const t of get("tabs").children)t.setAttribute("aria-pressed",t===b);
+ get("table").replaceChildren();
+ for(const k of ["economy","damped","adaptive","selective",...Object.keys(names)]){
+ const row=summary[key+"-"+k];if(!row)continue;
+ const tr=get("table").insertRow();
+ for(const x of [names[k]||k,(row.outcomes.finish||0)+"/"+row.n,row.stalls,f(row.wh,4),f(row.seconds,1),f(row.eligible,2),row.valid==null?"—":f(row.valid,2)])tr.insertCell().textContent=x;
+ }};
+}
+get("tabs").firstChild.click();
+</script></html>
