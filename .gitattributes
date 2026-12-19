@@ -24,6 +24,13 @@ evidence/vsp-geometry/*.vsp3 -text
 # These two released layouts have JLC-layout.json hashes over CRLF bytes.
 /projects/ais/cad/node/Node_AIS.kicad_pcb text eol=crlf
 /projects/wind/cad/W1F/W1F_Wind.kicad_pcb text eol=crlf
+# W1F Fabrication.json also authenticates these exact checkout bytes.
+/projects/wind/cad/W1F/W1F_Wind.kicad_sch text eol=crlf
+/projects/wind/cad/W1F/Checks.json text eol=crlf
+/projects/wind/cad/W1F/JLC-BOM.csv text eol=crlf
+/projects/wind/cad/W1F/JLC-CPL.csv text eol=crlf
+/projects/wind/cad/W1F/Pin-one.csv text eol=crlf
+/projects/wind/cad/W1F/Assembly-options.csv text eol=crlf
 
 # Run the firmware cross-builds under Linux from this checkout.
 /libraries/boot/*.sh text eol=lf
