@@ -22,7 +22,40 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
+  nightly:
+    if: github.event_name == 'schedule'
+    runs-on: ubuntu-24.04
+    permissions:
+      actions: read
+    outputs:
+      run: ${{ steps.history.outputs.run }}
+    steps:
+      - name: Check whether this revision still needs full testing
+        id: history
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          # Push and PR checks only cover the release subset. A failed lookup
+          # must never mark an untested revision as covered.
+          for event in schedule workflow_dispatch; do
+            url="repos/$GITHUB_REPOSITORY/actions/workflows/model-pages.yml/runs?branch=$GITHUB_REF_NAME&event=$event&head_sha=$GITHUB_SHA&status=success&per_page=1"
+            if ! tested=$(gh api "$url" --jq '.workflow_runs[0].head_sha // empty'); then
+              echo "::warning::Could not read $event history. Running full checks."
+              break
+            fi
+            if [[ "$tested" == "$GITHUB_SHA" ]]; then
+              echo "run=false" >> "$GITHUB_OUTPUT"
+              echo "Skipping unchanged $GITHUB_SHA. Already covered by $event." >> "$GITHUB_STEP_SUMMARY"
+              exit 0
+            fi
+          done
+          echo "run=true" >> "$GITHUB_OUTPUT"
+
   build:
+    needs: nightly
+    # The history job is intentionally skipped on pushes, PRs and manual runs.
+    if: ${{ !cancelled() && (github.event_name != 'schedule' || (needs.nightly.result == 'success' && needs.nightly.outputs.run == 'true')) }}
     runs-on: ubuntu-24.04
     outputs:
       site: ${{ steps.plan.outputs.site }}
@@ -212,7 +245,7 @@ jobs:
           path: build/site
 
   deploy:
-    if: github.event_name == 'push' && github.ref == 'refs/heads/main' && needs.build.outputs.site == 'true'
+    if: ${{ !cancelled() && needs.build.result == 'success' && github.event_name == 'push' && github.ref == 'refs/heads/main' && needs.build.outputs.site == 'true' }}
     needs: build
     runs-on: ubuntu-24.04
     permissions:

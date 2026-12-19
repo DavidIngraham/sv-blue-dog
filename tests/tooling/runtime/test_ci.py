@@ -1,7 +1,9 @@
 """Check path selection and that scheduled benchmarks complete the inventory."""
 
 import json
+import os
 import re
+import subprocess
 
 import pytest
 import yaml
@@ -112,12 +114,69 @@ def test_mixed_release_does_not_trigger_overnight_work():
     assert ci.plan(paths) == ci.plan(reversed(paths)) == ci.plan([])
 
 
-def test_pages_workflow_keeps_full_checks_off_pushes():
-    """Protect the event boundary independently of the path planner."""
-    workflow = yaml.load(
+@pytest.fixture(scope="module")
+def workflow():
+    """Read the shipped Actions job definitions without coercing the on key."""
+    return yaml.load(
         (ci.ROOT / ".github/workflows/model-pages.yml").read_text(encoding="utf8"),
         Loader=yaml.BaseLoader,
     )
+
+
+@pytest.mark.parametrize(
+    "history,expected",
+    [
+        ("schedule", "false"),
+        ("workflow_dispatch", "false"),
+        ("push", "true"),
+        ("other_sha", "true"),
+        ("empty", "true"),
+        ("error", "true"),
+    ],
+)
+def test_nightly_history(workflow, tmp_path, history, expected):
+    """Execute the real preflight with a stub for GitHub's filtered history."""
+    shell = "bash" if os.name != "nt" else "C:/Program Files/Git/bin/bash.exe"
+    if os.name == "nt" and not (ci.ROOT / shell).is_file():
+        pytest.skip("Git Bash unavailable")
+    script = workflow["jobs"]["nightly"]["steps"][0]["run"]
+    stub = """
+gh() {
+    echo "$2" >> requests
+    if [[ "$HISTORY" == error ]]; then return 1; fi
+    if [[ "$HISTORY" == other_sha ]]; then echo old; fi
+    if [[ "$2" == *"&event=$HISTORY&"* ]]; then echo "$GITHUB_SHA"; fi
+}
+"""
+    subprocess.run(
+        [shell, "-eo", "pipefail", "-c", stub + script],
+        check=True,
+        cwd=tmp_path,
+        env=dict(
+            os.environ,
+            HISTORY=history,
+            GITHUB_SHA="current",
+            GITHUB_REPOSITORY="owner/repo",
+            GITHUB_REF_NAME="main",
+            GITHUB_OUTPUT="result",
+            GITHUB_STEP_SUMMARY="summary",
+        ),
+    )
+    assert (tmp_path / "result").read_text().strip() == f"run={expected}"
+    for url in (tmp_path / "requests").read_text().splitlines():
+        assert "model-pages.yml/runs?branch=main&" in url
+        assert "&head_sha=current&status=success&" in url
+
+
+def test_pages_workflow_keeps_full_checks_off_pushes(workflow):
+    """Protect the event boundary independently of the path planner."""
+    jobs = workflow["jobs"]
+    assert jobs["nightly"]["if"] == "github.event_name == 'schedule'"
+    assert jobs["build"]["needs"] == "nightly"
+    assert "github.event_name != 'schedule'" in jobs["build"]["if"]
+    assert "needs.nightly.outputs.run == 'true'" in jobs["build"]["if"]
+    assert "needs.build.result == 'success'" in jobs["deploy"]["if"]
+    assert all("!cancelled()" in jobs[name]["if"] for name in ("build", "deploy"))
     assert workflow["on"]["schedule"] == [{"cron": "23 7 * * *"}]
     steps = workflow["jobs"]["build"]["steps"]
     plan = next(step["run"] for step in steps if step.get("id") == "plan")
