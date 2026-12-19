@@ -59,13 +59,11 @@ def test_unknown_and_shared_changes_run_all_release_checks(paths):
     assert set(release["focused"].split()) == {ci.WIND, ci.SOLAR, ci.TWIN, ci.SCIENCE}
 
 
-@pytest.mark.parametrize(
-    "mode,suite", [("nightly", "regression"), ("complete", "acceptance")]
-)
-def test_scheduled_runs_cover_all_domains(mode, suite):
+@pytest.mark.parametrize("mode", ["nightly", "complete"])
+def test_scheduled_runs_cover_all_domains(mode):
     """Run the whole inventory even if the last push only touched a guide."""
     assert ci.plan(["README.md"], **{mode: True}) == dict(
-        suite=suite, site=True, native=True, hardware=True, focused=""
+        suite="acceptance", site=True, native=True, hardware=True, focused=""
     )
 
 
@@ -180,7 +178,7 @@ def test_pages_workflow_keeps_full_checks_off_pushes(workflow):
     assert workflow["on"]["schedule"] == [{"cron": "23 7 * * *"}]
     steps = workflow["jobs"]["build"]["steps"]
     plan = next(step["run"] for step in steps if step.get("id") == "plan")
-    assert "--nightly" in plan and "--complete" in plan
+    assert "schedule|workflow_dispatch) python3 -m tools.ci --complete ;;" in plan
     for command in (
         "prepare --scope combined",
         "cli evidence-check",
@@ -199,8 +197,32 @@ def test_pages_workflow_keeps_full_checks_off_pushes(workflow):
     assert "github.event_name == 'push'" in workflow["jobs"]["deploy"]["if"]
 
 
+def test_portability_shares_the_nightly_decision(workflow):
+    """Run the matrix once per eligible night and include its result in acceptance."""
+    job = workflow["jobs"]["portability"]
+    assert job["needs"] == "nightly"
+    assert job["uses"] == "./.github/workflows/runtime-portability.yml"
+    assert "continue-on-error" not in job
+    assert "github.event_name == 'schedule'" in job["if"]
+    assert "needs.nightly.outputs.run == 'true'" in job["if"]
+    assert (
+        "!cancelled()" in job["if"]
+        and "github.event_name == 'workflow_dispatch'" in job["if"]
+    )
+    assert "push" not in job["if"] and "pull_request" not in job["if"]
+    runtime = yaml.load(
+        (ci.ROOT / job["uses"]).read_text(encoding="utf8"), Loader=yaml.BaseLoader
+    )
+    assert set(runtime["on"]) == {
+        "workflow_call",
+        "push",
+        "pull_request",
+        "workflow_dispatch",
+    }
+
+
 def test_no_module_dropped():
-    """Require every project test and exact coverage by the two scheduled groups."""
+    """Require every project test and exact coverage by regression plus benchmarks."""
     inventory = testing.inventory()
     benchmarks = json.loads((testing.ROOT / "tools/test-suites.json").read_text())[
         "benchmarks"

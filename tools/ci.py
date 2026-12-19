@@ -91,7 +91,7 @@ def plan(paths, *, complete=False, nightly=False):
     if broad:
         focused.update((SCIENCE, TWIN, WIND, SOLAR))
     return {
-        "suite": "acceptance" if complete else "regression" if nightly else "fast",
+        "suite": "acceptance" if full else "fast",
         "site": broad or public,
         "hardware": broad or hardware,
         "native": broad or native,

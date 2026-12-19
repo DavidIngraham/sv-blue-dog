@@ -52,6 +52,11 @@ jobs:
           done
           echo "run=true" >> "$GITHUB_OUTPUT"
 
+  portability:
+    needs: nightly
+    if: ${{ !cancelled() && (github.event_name == 'workflow_dispatch' || (github.event_name == 'schedule' && needs.nightly.result == 'success' && needs.nightly.outputs.run == 'true')) }}
+    uses: ./.github/workflows/runtime-portability.yml
+
   build:
     needs: nightly
     # The history job is intentionally skipped on pushes, PRs and manual runs.
@@ -77,14 +82,7 @@ jobs:
           PR_BASE: ${{ github.event.pull_request.base.sha }}
         run: |
           case "$GITHUB_EVENT_NAME" in
-            schedule)
-              # Monday acceptance includes all regression modules plus benchmarks.
-              if [[ $(date -u +%u) == 1 ]]; then
-                python3 -m tools.ci --complete
-              else
-                python3 -m tools.ci --nightly
-              fi ;;
-            workflow_dispatch) python3 -m tools.ci --complete ;;
+            schedule|workflow_dispatch) python3 -m tools.ci --complete ;;
             pull_request) python3 -m tools.ci --base "$PR_BASE" ;;
             push)
               # Cover changes from failed and superseded runs too.
@@ -210,7 +208,7 @@ jobs:
           uv pip install --python "$template_dir/.venv/bin/python" .tools/runtime-dist/*.whl .tools/stock-v0.13.0-df402e904/source/client/python 'pytest>=9,<10'
           cd "$template_dir"
           .venv/bin/python -m pytest -q
-      - name: Run regression modules with isolated native services
+      - name: Run full acceptance including native benchmarks
         if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
         run: uv run python -m tools.testing --suite ${{ steps.plan.outputs.suite }} --keep-going
       - name: Upload test timings

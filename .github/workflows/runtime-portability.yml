@@ -22,8 +22,7 @@ on:
       - 'tools/failure_analysis/opensysml.json'
       - 'pyproject.toml'
       - 'uv.lock'
-  schedule:
-    - cron: '47 8 * * 1'
+  workflow_call:
   workflow_dispatch:
 
 permissions:

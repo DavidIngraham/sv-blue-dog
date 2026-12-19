@@ -25,7 +25,7 @@ selection without executing fixtures. Fast-suite membership is explicit in
 | `--suite model` | `tests/model`: native consistency, identified configurations and model-defined objectives |
 | `--suite tooling` | `tests/tooling`, project tests and reusable Python library tests |
 | `--suite publication` | All `tests/tooling/publishing` checks; full-site consumers share one build |
-| `--suite regression` | All application modules except the separately scheduled native benchmark module |
+| `--suite regression` | All application modules except the native benchmark module |
 | `--suite benchmarks` | Only the native implementation benchmarks |
 | `--suite acceptance` | All application modules including native benchmarks, with isolated native services |
 
@@ -44,8 +44,7 @@ additional assertion failures.
 | Repository guides | Fast suite and SC-01 preparation | No |
 | Models, native simulator and H1 | Fast suite, selected SC-01 and simulator checks, public site and Rust tests for native changes | Yes |
 | Unknown paths, shared dependencies or unavailable base | All bounded release checks, including hardware and Rust | Yes |
-| Untested revision at 07:23 UTC | Combined exports, evidence, runtime packaging, regression, hardware and public site | No |
-| Untested revision on Monday UTC or any manual dispatch | Full acceptance including regression and benchmarks, hardware and public site | No |
+| Untested revision at 07:23 UTC or manual Model and documentation dispatch | Full acceptance including regression, benchmarks, combined exports, evidence, packaging, hardware, public site and runtime portability | No |
 
 Every route checks repository links and prepares SC-01. The hardware route
 also checks both SWD adapters against their released board layouts with
@@ -58,12 +57,13 @@ Preview the committed diff with `python -m tools.ci --base <full-sha>`.
 The `focused` output lists fixed test modules selected for that change.
 The 600-second focused budget includes collection. An error or timeout blocks
 deployment. Each night a small job checks GitHub Actions history before checkout.
-It skips the build, including Monday's benchmarks, when the same default-branch
-commit already passed a scheduled or manually dispatched run. Push and PR checks
+It skips both acceptance and portability when the same default-branch commit
+already passed a scheduled or manually dispatched full run. Both jobs must
+succeed for the revision to count as covered. Push and PR checks
 do not count. Failed or cancelled runs leave an untested revision eligible for
 retry. Missing history or a lookup error runs the checks. Manual dispatch always
 forces acceptance, even on an unchanged revision.
-Use `--nightly` or `--complete` to preview the two scheduled plans.
+Use `--nightly` or `--complete` to preview the same acceptance plan.
 
 The workflow checks the actual Pages directory before upload. The browser follows
 the homepage link, compares the native and WebAssembly probes, exercises a leak
@@ -71,8 +71,8 @@ and checks mobile coverage. Browser screenshots stay in `build/analysis/browser`
 Run locally after building the site with
 `node projects/sailing/replay/twin-check.mjs build/site chrome build/analysis/browser`.
 Use `msedge` for Edge. The optional manual Gorge replay also regenerates the
-expensive historical plots. The portability matrix runs on runtime and dependency
-changes, weekly and on demand.
+expensive historical plots. The portability matrix runs alongside acceptance
+and can also run independently on runtime and dependency changes or on demand.
 
 Each run retains its own collection, logs, JUnit files and `summary.json` under
 `build/test-results/`; `latest.json` identifies the newest run. The summary records
