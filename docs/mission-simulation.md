@@ -22,6 +22,8 @@ Try a launch 5 km from the survey line with a full day on site and no charging. 
 
 ## What can the simulator exercise?
 
+Choose **W1F** or press **5** for a close view of the ultrasonic head rotating with the wing. The boat has no assumed deck antenna or GPS mast. Navigation and vessel reception still run in the simulation. In the installed lab, **Twin → Wind → wing** compares free, local and reported apparent wind. **Wing tip → acoustic paths** plots height and individual distortion factors. The [wind study](simulation-studies.md#what-wind-does-the-wing-tip-see) explains how to interpret them.
+
 In the [solar I1 simulator](https://davidingraham.github.io/sv-blue-dog/solar.html), **Twin** overlays last received positions on actual traffic and shows the power account, wing load, observations and floodwater at the selected time. Choose a flow to plot it. The equipment list opens individual signals and the requirement list launches fault scenarios. **Monte Carlo** can run four pilots against each seed and replay a particular result. The matched summary counts only complete sets.
 
 In **Trial setup**, select **Upwind** and leave the wing experiment on PV1. Run a seed in daylight and again at zero irradiance. **Twin → Pack → branches** plots deck generation and battery draw together. Both runs carry the same panels. The browser runs single legs. The [native comparison](simulation-studies.md#how-does-pv1-change-the-survey) checks the return decision too.

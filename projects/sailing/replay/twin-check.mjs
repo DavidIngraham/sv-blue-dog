@@ -47,6 +47,27 @@ try {
     await page.waitForFunction(
       () => +document.querySelector("canvas").dataset.ns >= 1000000000,
     );
+    await page.getByRole("button", { name: "W1F", exact: true }).click();
+    await page.getByText("APPARENT", { exact: true }).waitFor();
+    await page
+      .locator('button[aria-pressed="true"]')
+      .filter({ hasText: "W1F" })
+      .waitFor();
+    await page.screenshot({ path: file("wind-tip.png") });
+    await page.getByRole("button", { name: "Twin", exact: true }).click();
+    await page
+      .getByRole("button", { name: "Wing tip → acoustic paths" })
+      .click();
+    await page.locator(".signals").waitFor();
+    assert.ok(
+      (await page.locator(".signals").innerText()).includes(
+        "integrated.wind_tip_loss",
+      ),
+    );
+    await page
+      .getByRole("button", { name: "Close", exact: true })
+      .first()
+      .click();
     await page.getByRole("button", { name: "Twin", exact: true }).click();
     await page.getByRole("button", { name: "Pack → branches" }).click();
     await page.locator(".signals").waitFor();

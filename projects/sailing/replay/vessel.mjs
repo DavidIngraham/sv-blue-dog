@@ -132,6 +132,61 @@ function livery(side) {
   map.anisotropy = 4;
   return map;
 }
+// Reuse the SolidCraft loft sections in the rotating wing frame.
+function masthead(rig, h, { stations, dimensions: d }) {
+  const head = new T.Group();
+  head.name = "W1F fixed ultrasonic head";
+  head.scale.setScalar(0.001);
+  head.position.z = h - stations[0].z / 1000;
+  rig.add(head);
+  const vertices = [],
+    indices = [];
+  const n = (stations[0].points.length - 1) * 2;
+  // Sample the same smoothstep blend as the CAD generator between stations.
+  const base = stations[0],
+    top = stations.at(-1);
+  for (let i = 0; i <= 24; i++) {
+    const t = i / 24,
+      w = t * t * (3 - 2 * t);
+    const row = {
+      z: base.z + (top.z - base.z) * t,
+      points: base.points.map((p, k) =>
+        p.map((v, j) => v + w * (top.points[k][j] - v)),
+      ),
+    };
+    const ring = outline(row.points).slice(0, -1);
+    ring.splice(row.points.length, 1);
+    for (const [j, [x, y]] of ring.entries()) {
+      vertices.push(x, y, row.z);
+      if (i) {
+        const a = i * n + j,
+          b = i * n + ((j + 1) % n);
+        indices.push(a - n, a, b, b, b - n, a - n);
+      }
+    }
+  }
+  const skin = new T.BufferGeometry();
+  skin.setAttribute("position", new T.Float32BufferAttribute(vertices, 3));
+  skin.setIndex(indices);
+  skin.computeVertexNormals();
+  add(head, skin, white);
+  const gap = d.acousticPathM,
+    lid = d.windLidM;
+  post(head, 0, 0, -gap - d.windPlateM, d.windMirrorM / 2, d.windPlateM, steel);
+  post(head, 0, 0, -gap, d.windPostM / 2, gap, dark);
+  post(head, 0, 0, 0, d.windHeadM / 2, lid - 1.5, white);
+  post(head, 0, 0, lid - 1.5, d.windHeadM / 2, 1.5, dark);
+  const r = d.windCircleM / 2;
+  for (const [x, y] of [
+    [0, r],
+    [r, 0],
+    [0, -r],
+    [-r, 0],
+  ])
+    post(head, x, y, -0.04, d.windCanM / 2, 0.04, steel);
+  return head;
+}
+
 export function vessel(c) {
   const root = new T.Group(),
     body = new T.Group();
@@ -240,20 +295,14 @@ export function vessel(c) {
       );
     }
   }
-  // Illustrative antenna posts stay at the end opposite the rotating rig.
-  const end = mast > 0 ? -1 : 1;
-  post(body, end * 0.365, 0, z, 0.012, 0.131, steel);
-  post(body, end * 0.365, 0, z + 0.117, 0.037, 0.022, white);
-  post(body, end * 0.413, 0, z, 0.004, 0.247, dark);
-  post(body, end * 0.413, 0, z + 0.244, 0.006, 0.023, gold);
   post(body, mast, 0, z, 0.054, 0.035, dark);
   post(body, mast, 0, z + 0.035, 0.04, 0.016, gold);
   const rig = new T.Group();
-  rig.position.set(mast, 0, z + 0.057);
+  rig.position.set(mast, 0, c.windHead ? z : z + 0.057);
   body.add(rig);
   const h = Math.sqrt(c.sail * c.aspect),
     chord = c.sail / h;
-  post(rig, 0, 0, -0.05, 0.011, h + 0.095, dark);
+  post(rig, 0, 0, -0.05, 0.011, h + 0.05, dark);
   const section = mounted(c.section),
     stride = section.length;
   for (const side of [-1, 1]) {
@@ -289,7 +338,7 @@ export function vessel(c) {
     ),
   );
   const [, port, starboard] = section[Math.round(c.pivot * (stride - 1))];
-  for (const z of [0, h]) {
+  for (const z of c.windHead ? [0] : [0, h]) {
     add(
       rig,
       new T.ExtrudeGeometry(cap, { depth: 0.004, bevelEnabled: false }),
@@ -308,9 +357,10 @@ export function vessel(c) {
         gold,
       );
   }
-  post(rig, 0, 0, h + 0.02, 0.012, 0.033, 0xf85527);
+  const head = c.windHead && masthead(rig, h, c.windHead);
   return {
     root,
+    head,
     pose(f) {
       root.position.fromArray(f.p);
       const [x, y, z] = f.frd.map((v) => new T.Vector3(...v));

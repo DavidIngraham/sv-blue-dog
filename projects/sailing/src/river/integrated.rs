@@ -25,6 +25,18 @@ pub(super) struct Installation {
     fix_error_m: f64,
     drift_mps: f64,
     wind_arm_m: f64,
+    wind_circle_m: f64,
+    wind_head_m: f64,
+    wind_mirror_m: f64,
+    wind_post_m: f64,
+    wind_can_m: f64,
+    wind_lid_m: f64,
+    wind_plate_m: f64,
+    wind_blend_m: f64,
+    wind_shear: f64,
+    wind_layer_m: f64,
+    wind_tip_gain: f64,
+    wind_wake_gain: f64,
     acoustic_path_m: f64,
     clock_hz: f64,
     sound_mps: f64,
@@ -214,6 +226,20 @@ impl Installation {
             && p.conversion > 0.
             && p.clock_hz > 0.
             && p.acoustic_path_m > 0.
+            && p.wind_blend_m > 0.
+            && p.wind_plate_m > 0.
+            && p.wind_lid_m > 0.
+            && (p.wind_arm_m - p.wind_blend_m - p.wind_plate_m - p.acoustic_path_m / 2.).abs()
+                < 1e-9
+            && p.wind_circle_m > p.wind_post_m * 2.
+            && p.wind_post_m > 0.
+            && p.wind_circle_m + p.wind_can_m <= p.wind_head_m
+            && p.wind_can_m > 0.
+            && p.wind_mirror_m > p.wind_circle_m
+            && (0. ..=p.acoustic_path_m / 2.).contains(&p.wind_layer_m)
+            && [p.wind_tip_gain, p.wind_wake_gain, p.wind_shear]
+                .iter()
+                .all(|v| (0. ..=1.).contains(v))
             && p.sound_mps > 100.
             && p.response_s > 0.
             && p.prime_m > p.pickup_m
@@ -362,6 +388,14 @@ pub(super) struct Equipment {
     proof_since: Option<u64>,
     pub healthy: bool,
     pub wind_mps: [f64; 2],
+    pub wind_free_mps: [f64; 2],
+    pub wind_local_mps: [f64; 2],
+    pub wind_height_m: f64,
+    pub wind_shear_ratio: f64,
+    pub wind_layer_loss: f64,
+    pub wind_tip_loss: f64,
+    pub wind_wake_loss: f64,
+    pub wind_valid: bool,
     pub rejected_wind: u64,
     pub mast: bool,
     pub nav: bool,
@@ -394,6 +428,64 @@ pub(super) struct Equipment {
     pub avoided_s: f64,
     pub avoidance_wh: f64,
     pub enabled: bool,
+}
+
+// Opposite paths sample both sides of the post. Average the projected
+// wake along the ray, using the post radius as a trial wake half-width.
+fn post_shadow(dir: V, axis: V, chord: f64, post: f64) -> f64 {
+    let across = V::Z.cross(axis);
+    let mut sum = 0.;
+    for side in [-0.5, 0.5] {
+        for i in 0..16 {
+            let r = chord * (across * side + axis * ((i as f64 + 0.5) / 16. - 0.5));
+            if r.dot(dir) > 0. {
+                let offset = r.cross(dir).z / (post / 2.);
+                sum += (-0.5 * offset * offset).exp();
+            }
+        }
+    }
+    sum / 32.
+}
+
+// Image path across a flat reflector. Doppler sensitivity uses horizontal
+// separation, not the longer reflected path. Invert the same uniform-flow
+// travel time used by the W1F waveform fixture before applying ADC residuals.
+fn reciprocal(flow: V, axis: V, span: f64, gap: f64, sound: f64, hz: f64, echo: f64) -> f64 {
+    let along = flow.dot(axis) * span;
+    let q = sound * sound - flow.length_squared();
+    let path2 = span * span + 4. * gap * gap;
+    let root = (along * along + q * path2).sqrt();
+    let flight = |d: f64| (((root - d) / q + echo) * hz).round() / hz;
+    let (a, b) = (flight(along), flight(-along));
+    if q <= 0. || a <= 0. || b <= 0. {
+        return f64::NAN;
+    }
+    path2 / (2. * span) * (1. / a - 1. / b)
+}
+
+#[cfg(test)]
+mod wind_tests {
+    use super::*;
+    #[test]
+    fn reciprocal_gap_and_reversal() {
+        let span = 0.03 * std::f64::consts::FRAC_1_SQRT_2;
+        for gap in [0.024, 0.029] {
+            for x in [-10., 0., 5.] {
+                let w = V::new(x, 4., 0.);
+                let measure = |hz| reciprocal(w, V::X, span, gap, 343., hz, 0.);
+                assert!((measure(1e13) - x).abs() < 1e-6);
+                assert!((measure(16e6) - x).abs() < 0.18);
+            }
+        }
+        assert!(reciprocal(350. * V::X, V::X, span, 0.029, 343., 16e6, 0.).is_nan());
+    }
+    #[test]
+    fn post_shades_downstream_path() {
+        let f = |w| post_shadow(w, V::X, 0.02121, 0.003);
+        assert!(f(V::Y) > f(V::X));
+        assert!((f(V::Y) - f(-V::Y)).abs() < 1e-12);
+        assert_eq!(f(V::ZERO), 0.);
+    }
 }
 
 impl Equipment {
@@ -632,29 +724,73 @@ impl Equipment {
     // then undo mount orientation before delivering the body-frame wind.
     pub fn wind(&mut self, b: &plant::State, plant: &Plant, t: u64, n: f64) -> Option<V> {
         let p = self.p.as_ref().unwrap();
+        self.wind_valid = false;
         if !self.mast || p.active(Failure::Wind, t) {
             self.rejected_wind += 1;
             return None;
         }
-        let w = b.apparent(
-            V::new(plant.c.mast, 0., p.wind_arm_m) - plant.c.cg,
-            plant.world,
-            t as f64 / 1000.,
-        );
+        let span = (plant.c.sail * plant.c.aspect).sqrt();
+        let r = V::new(plant.c.mast, 0., plant.c.deck + span + p.wind_arm_m) - plant.c.cg;
+        let point = b.point(r);
+        let time = t as f64 / 1000.;
+        self.wind_height_m = point.z;
+        let reference = b.point(plant.c.rig()).z;
+        if reference <= 0. || point.z <= plant.world.elevation(point, time) {
+            self.rejected_wind += 1;
+            return None;
+        }
+        // Apply atmospheric shear only to true wind. Rigid-body rotational
+        // velocity and translation at the acoustic midpoint are left intact.
+        self.wind_shear_ratio = (point.z / reference).powf(p.wind_shear);
+        let w = b.apparent(r, plant.world, time)
+            + b.q.conjugate() * plant.world.wind(point, time) * (self.wind_shear_ratio - 1.);
+        self.wind_free_mps = [w.x, w.y];
         let (s, c) = b.chord_angle(plant.c).sin_cos();
-        let speed = p.sound_mps * ((273.15 + p.air_c) / 293.15).sqrt();
-        let sample = |u: f64| {
-            let flight = |x: f64| {
-                ((p.acoustic_path_m / (speed + x) + p.echo_s * n)
-                    * p.clock_hz
-                    * p.wind_clock_divisions)
-                    .round()
-                    / (p.clock_hz * p.wind_clock_divisions)
-            };
-            p.acoustic_path_m * 0.5 * (1. / flight(u) - 1. / flight(-u))
+        // Analytical path averages of exponential wall deficits at the two
+        // ends of the gap and of the trial tip crossflow attenuation.
+        let gap = p.acoustic_path_m;
+        let layer = p.wind_layer_m;
+        self.wind_layer_loss = if layer == 0. {
+            0.
+        } else {
+            2. * layer / gap * (1. - (-0.5 * gap / layer).exp())
         };
-        let mut x = sample(c * w.x + s * w.y);
-        let mut y = sample(-s * w.x + c * w.y);
+        let scale = span / plant.c.aspect / std::f64::consts::TAU;
+        self.wind_tip_loss = p.wind_tip_gain * (-(p.wind_arm_m - gap / 2.) / scale).exp() * scale
+            / gap
+            * (1. - (-gap / scale).exp());
+        let flow = V::new(
+            c * w.x + s * w.y,
+            (-s * w.x + c * w.y) * (1. - self.wind_tip_loss),
+            0.,
+        ) * (1. - self.wind_layer_loss);
+        let speed = p.sound_mps * ((273.15 + p.air_c) / 293.15).sqrt();
+        let k = std::f64::consts::FRAC_1_SQRT_2;
+        let path = p.wind_circle_m * k;
+        let sample = |axis: V| {
+            let loss =
+                p.wind_wake_gain * post_shadow(flow.normalize_or_zero(), axis, path, p.wind_post_m);
+            let local = flow * (1. - loss);
+            (
+                reciprocal(
+                    local,
+                    axis,
+                    path,
+                    gap,
+                    speed,
+                    p.clock_hz * p.wind_clock_divisions,
+                    p.echo_s * n,
+                ),
+                axis * local.dot(axis),
+                loss,
+            )
+        };
+        let (a, u, i) = sample(V::new(k, -k, 0.));
+        let (d, v, j) = sample(V::new(k, k, 0.));
+        self.wind_wake_loss = (i + j) / 2.;
+        let local = u + v;
+        self.wind_local_mps = [c * local.x - s * local.y, s * local.x + c * local.y];
+        let (mut x, mut y) = (k * (a + d), k * (d - a));
         if let Some(r) = &p.replay {
             let residual = r.residual[(t / 200) as usize % r.residual.len()];
             x += residual[0];
@@ -664,6 +800,7 @@ impl Equipment {
             self.rejected_wind += 1;
             return None;
         }
+        self.wind_valid = true;
         self.wind_mps = [c * x - s * y, s * x + c * y];
         Some(V::new(self.wind_mps[0], self.wind_mps[1], 0.))
     }

@@ -42,12 +42,17 @@ def test_wing_options():
             sim.scene(inputs, case, 6521), p, "margin", pilot="limited"
         )
 
-    jobs = [trials["combined"], fault("jam"), fault("lost-watch"), trials["combined"]]
+    # The elevated W1F measurement changes tack timing. Keep the naturally
+    # stalled seed alongside the injected jam and a productive crossing.
+    crossing = trials["combined"] | dict(seed=6523)
+    jobs = [crossing, fault("jam"), fault("lost-watch"), trials["combined"], crossing]
     rows = [
         beat.score(x)
         for x in sim.loop.execute(exe, inputs[1] | dict(jobs=jobs, workers=3))
     ]
-    good, jam, watch, again = rows
+    good, jam, watch, interrupted, again = rows
+    assert interrupted["terminal"] == "await_team"
+    assert interrupted["fault"] == "Servo" and interrupted["wing"]["reason"] == "stall"
     assert good == again and good["terminal"] == "finish"
     assert good["valid"] >= good["validCells"] > 0
     assert jam["fault"] == "Servo" and jam["wing"]["reason"] == "stall"

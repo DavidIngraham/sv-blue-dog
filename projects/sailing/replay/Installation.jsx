@@ -8,7 +8,11 @@ const flows = [
   ],
   [
     "Wind → wing",
-    "integrated.wind_mps.0 integrated.wind_mps.1 command.sail worm.requestedRad worm.angleRad",
+    "integrated.wind_free_mps.0 integrated.wind_free_mps.1 integrated.wind_local_mps.0 integrated.wind_local_mps.1 integrated.wind_mps.0 integrated.wind_mps.1 integrated.wind_valid",
+  ],
+  [
+    "Wing tip → acoustic paths",
+    "integrated.wind_height_m integrated.wind_shear_ratio integrated.wind_layer_loss integrated.wind_tip_loss integrated.wind_wake_loss integrated.rejected_wind",
   ],
   [
     "Wing → stall monitor",

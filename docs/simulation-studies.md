@@ -165,6 +165,8 @@ The [deck cell study](../projects/power_distribution/cad/README.md) replaces the
 
 ## How does PV1 change the survey?
 
+The solar comparison uses the one-metre wind sensor assumption. The [fixed wing-tip experiment](#what-wind-does-the-wing-tip-see) evaluates the installed sensor separately on the same outbound seeds.
+
 I selected eight independent strings and one tracker for the [solar simulator](https://davidingraham.github.io/sv-blue-dog/solar.html). Each string uses twelve narrow cells in series. With voltage reduced by 15% and output cut by another quarter, this layout cleared 216 of 276 summer starts. Pairing catalogue sections cleared 211 and wiring each entire side in series cleared 120. A second tracker on the custom layout reduced the count to 214 after controller demand. The custom cells are an unquoted area estimate. I prefer their hot voltage margin even though the paired cells cleared two more starts across the full nominal record.
 
 The [installed simulation](../projects/hull/analysis/integrated.md#solar-candidate) uses the resulting 18.17 W bare-cell estimate. Blocking, derating and conversion leave 13.81 W at normal incidence and 1,000 W/m² before shade. The short trials use 600 W/m² with changing attitude and a simplified wing shadow. The weather replay above resolves individual cell shadows. Neither captures the charger's startup dynamics.
@@ -622,6 +624,16 @@ I [simulated passing traffic](../projects/ais/firmware/README.md#how-often-does-
 In 10,000 simulated river days, 14,012 position reports fell in a ten-second interval with another transmission at least 60 dB stronger. Only 15 shared the same radio time slot on opposite channels. Across all power differences, the single radio lost 57 extra reports without delaying first detection in 149,747 passages. Adding one anchored transmitter 50 m away raised the severe overlap count to 246 in just 1,000 days.
 
 The larger uncertainty is how faint a signal each receiver can hear. If the single radio needed 3 dB more signal, the fraction of passages taking over a minute to detect rose from 3.3% to 8.8%. I would measure that difference and record traffic at the proposed line before choosing between receivers. These synthetic arrivals and radio conditions cannot establish local encounter rates or cover boats without AIS.
+
+## What wind does the wing tip see?
+
+The [fixed head](../projects/wind/cad/W1F/README.md#fixed-wing-tip-assembly) measures along a reflected path. The reflector is 62 mm above the 1.20 m wing. The path midpoint sits **1.2765 m above the deck**. Roll and pitch move it faster than points near the hull. In the installed simulator I calculate apparent wind at that moving point and turn it into wing coordinates. Adjacent transducers are 21.21 mm apart horizontally. The flight distance via the mirror is 61.76 mm. They play different roles in the reciprocal timing calculation.
+
+I used four adjustable [trial inputs](../models/science/hull.sysml) to test sensitivity. A height exponent of 0.10 changes true wind relative to midspan. Exponential velocity deficits near the reflector and housing use a 2 mm length scale, reducing path-averaged speed by 13.8%. A crossflow deficit that decays with distance above the tip removes 2.9% of the component across the chord. A directional wake behind the centre post affects the four paths differently. These are assumed flow profiles. They omit resolved vortices, separation, spray and changes in wing loading from the fairing.
+
+On [12 matched upwind legs](../reviews/sailing_loop/wind_tip.py) with PV1 and the long sampling hold, all 12 finished without stalls both with the four effects enabled and with them disabled at the same mounting height. The pilot collected 108 valid simulated readings with the trial profiles and 68 in uniform flow. Net draw averaged 0.529 and 0.502 Wh per leg respectively. The changed readings show how sensitive the pilot is to measurement bias. They cannot establish which flow model is more accurate. The Q16 worm comparison stalled on three of six seeds with the effects enabled and all six with them disabled.
+
+These are outbound legs only. I would compare an independent reference at head height against the installed instrument through both tacks before tuning a correction. The [electrical replay](#can-the-wind-head-distinguish-an-echo-during-transmission) tests a different uncertainty.
 
 ## Can the wind head distinguish an echo during transmission?
 

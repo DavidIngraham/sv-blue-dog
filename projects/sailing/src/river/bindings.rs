@@ -15,7 +15,7 @@ pub fn installed() -> Value {
     json!([
         link!("rotatingMast.ais",scan,{"integrated.reports":"count","integrated.healthy":"bool"},["silent","restart","two","near-far","unreported"]),
         link!("rotatingMast.gateway",interlock,{"integrated.link":"bool","integrated.uploaded":"count"},["mast","link","compound"]),
-        link!("rotatingMast.wind",wind,{"integrated.wind_mps.0":"m/s","integrated.rejected_wind":"count"},["wind"]),
+        link!("rotatingMast.wind",wind,{"integrated.wind_mps.0":"m/s","integrated.wind_mps.1":"m/s","integrated.wind_free_mps.0":"m/s","integrated.wind_free_mps.1":"m/s","integrated.wind_local_mps.0":"m/s","integrated.wind_local_mps.1":"m/s","integrated.wind_height_m":"m","integrated.wind_shear_ratio":"1","integrated.wind_layer_loss":"1","integrated.wind_tip_loss":"1","integrated.wind_wake_loss":"1","integrated.wind_valid":"bool","integrated.rejected_wind":"count"},["wind"]),
         link!("navigation",antenna,{"integrated.nav":"bool"},["compass","navigation"]),
         link!("deckSolar",step,{"integrated.solar_w":"W"},["shade"]),
         link!("core.pd1",step,{"integrated.bus_a":"A","integrated.pack_v":"V"},["short"]),

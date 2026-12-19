@@ -2,6 +2,16 @@
 
 43 mm masthead • 40 mm PCB • 16 December 2026 • first-article candidate
 
+## Fixed wing-tip assembly
+
+Use [W1F-Tip.sc](W1F-Tip.sc) or [W1F-Tip.step](W1F-Tip.step) for the production candidate. The [fit record](W1F-Tip.json) includes the five transition profiles in mm. The fixed 29 mm assembly has a captured spacer and a bonded socket. There is no telescoping adjustment or gap selector. Keep the [adjustable Rev E fixture](../W1E/Mechanical.md) for echo calibration before final assembly.
+
+The origin is on the shaft at the transducer faces. Align X with the wing chord, Y toward A and Z up. The H1 crescent lands at −91 mm, the mirror underside at −31 mm and the reflecting face at −29 mm. The cap blends over 60 mm into the 42 mm mirror. The 14 mm foot seats in a 14.3 mm bore with a shoulder and 10.6 mm tail passage. Bond the 18 mm insert into its 18.2 mm pocket using an alignment jig. The round socket relies on the bond for angular retention.
+
+The transition body reserves about 398 cm³ for a shaped lightweight core. Do not infer printed mass from the default CAD material. Skin, bond strength, cable extension into the spar, strain relief, sealing, rotational slip and finished balance need physical checks. The existing rig mass and aerodynamic polar remain provisional.
+
+Run `uv run python -m projects.wind.analysis.rev_f.masthead` from the prepared root with SolidCraft installed. The generator uses the [fixed 29 mm interface](../W1E/Masthead.md), checks all twelve J1–J5 pad coordinates, retains the common board outline and holes and replaces Rev E component placements with the [Rev F populated envelope](Envelope.json). The 43 closed bodies survive native and STEP reload with matching volumes. The interference check covers the new parts against retained hardware. Verify actual component and wire clearances before fabrication.
+
 Use the [KiCad project](W1F_Wind.kicad_pro), [schematic](W1-Schematic.pdf) and [board view](W1-Front.png). The [physical pad map](Pads.csv) has coordinates in mm from the upper left of the board bounding square. Use the Rev F positions for probing. J1 through J5 retain their Rev E positions and assignments. The [frame](W1-Frame.csv) still describes four bursts and two simultaneous receive channels.
 
 ## Layout and bench identification

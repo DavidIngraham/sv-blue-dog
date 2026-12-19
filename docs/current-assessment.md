@@ -4,6 +4,8 @@
 
 **19 December 2026 · SC-01 · engineering proposal**
 
+The [fixed W1F head](../projects/wind/cad/W1F/README.md#fixed-wing-tip-assembly) now shares its wing-tip location with the [installed wind simulation](simulation-studies.md#what-wind-does-the-wing-tip-see). I still need the finished mass and a comparison against a reference instrument at the same height. Sweep both tacks, heel, wind speed and wetting with the complete wing attached. Separate timing errors from local flow distortion before using the sensor to tune the pilot.
+
 I am designing for repeated, reference-supported observations of Columbia River ecology. Harmful algal blooms are the first priority. Methane concentration and flux remain distinct research options. The [science mission](../models/science/mission.sysml) is the current design authority.
 
 | Engineering question | Evidence today | What would change the decision? |

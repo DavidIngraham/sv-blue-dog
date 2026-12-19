@@ -242,7 +242,7 @@ function terrain(scene, bank, grain) {
   );
 }
 
-export function river(canvas, c, array) {
+export function river(canvas, c, array, windHead) {
   const renderer = new T.WebGLRenderer({
     canvas,
     antialias: true,
@@ -355,7 +355,7 @@ export function river(canvas, c, array) {
       scene.remove(boat.root);
       release(boat.root);
     }
-    boat = vessel({ ...c, array });
+    boat = vessel({ ...c, array, windHead });
     scene.add(boat.root);
     boat.root.traverse((o) => {
       if (o.isMesh) o.castShadow = o.receiveShadow = true;
@@ -443,6 +443,7 @@ export function river(canvas, c, array) {
     camera.aspect = width / height;
     camera.updateProjectionMatrix();
     const [x, y, z] = f.p;
+    boat.pose(f);
     const angle =
       f.yaw +
       turn +
@@ -453,14 +454,22 @@ export function river(canvas, c, array) {
     );
     const d =
       distance *
-      (view === "Aerial" ? 15 : view === "Bow" ? 0.41 : 3.13) *
+      (view === "Aerial"
+        ? 15
+        : view === "Bow"
+          ? 0.41
+          : view === "W1F"
+            ? 0.32
+            : 3.13) *
       Math.max(1, 0.67 / camera.aspect);
     const aim = new T.Vector3(
       x,
       y,
       z + (view === "Aerial" ? 0.02 : view === "Bow" ? 0.35 : 0.501),
     );
-    if (view === "Bow") {
+    if (view === "W1F") {
+      boat.head.localToWorld(aim.set(0, 0, -windHead.dimensions.acousticPathM));
+    } else if (view === "Bow") {
       aim.x += 0.64 * Math.cos(f.yaw);
       aim.y += 0.64 * Math.sin(f.yaw);
     }
@@ -489,7 +498,6 @@ export function river(canvas, c, array) {
     u.heading.value.set(Math.cos(f.yaw), Math.sin(f.yaw));
     u.wind.value.fromArray(f.wind);
     u.speed.value = Math.hypot(...f.water_relative_flu.slice(0, 2));
-    boat.pose(f);
     light.position.copy(sun).multiplyScalar(3).add(boat.root.position);
     light.target.position.copy(boat.root.position);
     if (actor) {

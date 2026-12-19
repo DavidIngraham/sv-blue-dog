@@ -15,7 +15,7 @@ from sysml_python import execution_session
 from tools.boat_analysis import science, hull_study, sailing_loop as loop
 from tools.boat_analysis.geometry import keel as joints, fairing, chassis
 from tools.boat_analysis.model.runtime import ROOT, scalar_calculation
-from tools.boat_analysis.evidence.records import validate
+from tools.boat_analysis.evidence.records import digest, validate
 from . import keel, solar, survey, passage, twin, immersion, headway, righting
 
 CAD = ROOT / "projects/hull/cad"
@@ -85,6 +85,28 @@ def cad_check(name, dims, field, hashes, files):
         if hull_study.digest(folder / path) != record[hashes][path]:
             raise ValueError("Changed STEP " + path)
     return record
+
+
+TIP = ROOT / "projects/wind/cad/W1F/W1F-Tip.json"
+
+
+def wind_head(model):
+    """Check the fixed mechanical fit before exporting its mm rings to either browser lab."""
+    from projects.wind.analysis.rev_f import masthead
+
+    fit = json.loads(TIP.read_text())
+    if fit["dimensions"] != masthead.dimensions(model):
+        raise ValueError("Rebuild W1F-Tip for this installation")
+    for path in (
+        TIP.with_suffix(".sc"),
+        TIP.with_suffix(".step"),
+        TIP.parent / "Envelope.json",
+        survey.POLAR,
+    ):
+        checksum = digest(path) if path.suffix == ".json" else hull_study.digest(path)
+        if checksum != fit["sha256"][path.name]:
+            raise ValueError("Stale W1F geometry " + path.name)
+    return fit
 
 
 def install(model, pump=False, *, array=None):
@@ -230,6 +252,7 @@ def install(model, pump=False, *, array=None):
             for x in [
                 CAD / "K1/comparison.json",
                 CAD / "F1/comparison.json",
+                TIP,
                 *([CAD / "PV1/comparison.json"] if array else []),
                 *(ROOT / s for s in SOURCES.values()),
             ]
@@ -277,6 +300,7 @@ def candidate(pump=False, *, array=None):
     m = science.science_model()
     data = install(m, pump, array=array)
     batch, blocks = survey.jobs(data, False)
+    head = wind_head(m)
     cases, _, _ = twin.scenarios(m, data, batch["config"])
     bases = {}
     for block in ["swell-pass", "swell-fault"]:
@@ -293,6 +317,23 @@ def candidate(pump=False, *, array=None):
             base.update(integrated=profile, ingress=cases["Dry"])
             drives(m, base, profile)
             bases[name] = base
+    section = bases["beat"]["section"]
+    mount = section["installation"]
+    chord = 1000 * (batch["config"]["sail"] / batch["config"]["aspect"]) ** 0.5
+    profile = [
+        [
+            chord * (x - mount["pivot"]),
+            chord * (a - mount["shaftY"]),
+            chord * (b - mount["shaftY"]),
+        ]
+        for x, a, b in section["shape"]
+    ]
+    if any(
+        not isclose(x, y, abs_tol=1e-6)
+        for row, saved in zip(profile, head["stations"][0]["points"], strict=True)
+        for x, y in zip(row, saved, strict=True)
+    ):
+        raise ValueError("W1F transition does not fit this wing")
     return data, batch | dict(jobs=[]), bases, cases
 
 
@@ -591,6 +632,7 @@ def studio(out, inputs, seed, provenance, pump, wiring, *, blog_home=None):
             batch=batch | dict(workers=1, jobs=[start]),
             installedScenes=scenes,
             installedWiring=wiring,
+            windHead=wind_head(science.science_model()),
             presets={k: j["scenario"] for k, j in scenes.items()},
             blogHome=blog_home,
             coverage=None,
@@ -701,6 +743,8 @@ def run(
 def fingerprints(*extra):
     """Hash candidate source inputs plus the drivers specific to this run."""
     return survey.fingerprints(
+        TIP,
+        ROOT / "projects/wind/analysis/rev_f/masthead.py",
         *extra,
         *[
             Path(x.__file__)

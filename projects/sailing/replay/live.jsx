@@ -17,6 +17,7 @@ const {
   presets,
   installedScenes,
   installedWiring,
+  windHead,
   wasm,
   provenance,
   swell,
@@ -28,6 +29,7 @@ const {
 } = JSON.parse(document.getElementById("data").textContent);
 const c = { ...batch.config, pivot };
 const driveTrials = installedWiring?.driveTrials;
+const views = ["Chase", "Beam", "Aerial", "Bow", ...(windHead ? ["W1F"] : [])];
 function trialName(job) {
   return Object.keys(driveTrials ?? {}).find((k) => {
     const v = driveTrials[k];
@@ -884,6 +886,45 @@ function Setup({ job, close, start }) {
             {num("Boundary margin", s, "margin", 0.01, 998, 0.1, "m")}
             {d.integrated ? (
               <>
+                <h3>W1F · fixed wing tip</h3>
+                <p>
+                  29 mm gap · trial airflow effects. Set all four to zero for
+                  uniform flow at the same height.
+                </p>
+                {num(
+                  "Wind shear exponent",
+                  d.integrated,
+                  "windShear",
+                  0,
+                  1,
+                  0.01,
+                )}
+                {num(
+                  "Wall layer",
+                  d.integrated,
+                  "windLayerM",
+                  0,
+                  14,
+                  0.1,
+                  "mm",
+                  1000,
+                )}
+                {num(
+                  "Wing tip loss factor",
+                  d.integrated,
+                  "windTipGain",
+                  0,
+                  1,
+                  0.01,
+                )}
+                {num(
+                  "Post wake factor",
+                  d.integrated,
+                  "windWakeGain",
+                  0,
+                  1,
+                  0.01,
+                )}
                 <h3>N1 reports and deck solar</h3>
                 {num("Report loss", d.integrated, "loss", 0, 1, 0.01)}
                 {num(
@@ -1758,7 +1799,7 @@ function App({ sim }) {
       }
     }
     try {
-      r.scene = river(canvas.current, c, installedWiring?.array);
+      r.scene = river(canvas.current, c, installedWiring?.array, windHead);
       start(batch.jobs[0]);
       id = requestAnimationFrame(tick);
     } catch (e) {
@@ -1781,8 +1822,7 @@ function App({ sim }) {
         toggle();
       }
       if (e.key === "r") start(r.job);
-      if (["1", "2", "3", "4"].includes(e.key))
-        setView(["Chase", "Beam", "Aerial", "Bow"][+e.key - 1]);
+      if (views[+e.key - 1]) setView(views[+e.key - 1]);
     }
     window.addEventListener("keydown", keys);
     return () => window.removeEventListener("keydown", keys);
@@ -1891,7 +1931,7 @@ function App({ sim }) {
               <span>{f.command.mode}</span>
             </div>
             <div className="panel camera">
-              {["Chase", "Beam", "Aerial", "Bow"].map((n) => (
+              {views.map((n) => (
                 <button
                   key={n}
                   aria-pressed={r.view === n}
@@ -1918,8 +1958,13 @@ function App({ sim }) {
                   {angle(f.roll)}
                 </div>
                 <div>
-                  <small>WIND</small>
-                  {speed(f.wind).toFixed(1)} <span>m/s</span>
+                  <small>{f.integrated ? "APPARENT" : "TRUE WIND"}</small>
+                  {f.integrated
+                    ? f.integrated.wind_valid
+                      ? speed(f.integrated.wind_mps).toFixed(1)
+                      : "—"
+                    : speed(f.wind).toFixed(1)}{" "}
+                  <span>m/s</span>
                 </div>
               </div>
             </div>

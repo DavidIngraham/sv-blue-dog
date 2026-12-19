@@ -25,6 +25,10 @@ One sealed enclosure holds the control and power boards. The battery stays remov
 
 A leak monitor watches the central sump. The powered response to confirmed ingress is to suspend sampling, record the gap and request recovery. The design reserves space for a future pump. It has no discharge fitting, active pump branch or pumping credit. The current energy allowance includes the leak watch in the control load pending measurement.
 
+## What turns with the wing?
+
+The [fixed W1F head](../projects/wind/cad/W1F/README.md#fixed-wing-tip-assembly) sits on the wing axis. A shaped transition carries the crescent section up to the reflector. Four downward-facing transducers measure wind along paths that turn with the wing. The controller needs the wing angle to recover wind in boat coordinates. The [installed simulation](simulation-studies.md#what-wind-does-the-wing-tip-see) includes motion at the sensor and a trial model of the airflow there. I have left GPS and radio antenna locations open.
+
 ## Where would solar charging go?
 
 I chose **deck-only solar** for H1. The [PD1 bench layout](../projects/power_distribution/cad/README.md) combines the PS1 supervisor, one maximum power point tracker, battery charging and switched supplies on one board. That keeps solar current out of the rotating mast joint. The [eight deck sections](energy.md#how-many-panels-need-separate-tracking) have separate leads. The same board supports both cell cuts. I fit four blocking channels for paired sections or eight for independent sections, with different links and fuses.

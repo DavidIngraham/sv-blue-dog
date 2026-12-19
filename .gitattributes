@@ -7,6 +7,8 @@
 *.STEP -text
 /projects/hull/cad/PV1/*.step -text
 /projects/hull/cad/PV1/*.sc -text
+/projects/wind/cad/W1F/W1F-Tip.sc -text
+/projects/wind/cad/W1F/W1F-Tip.step -text
 *.igs -text
 
 *.sysml text eol=lf

@@ -171,7 +171,7 @@ package BlueDogScienceHull {
         attribute nearFarDb : Real = 18;
         attribute fixErrorM : Real = 1.2;
         attribute driftMps : Real = 0.25;
-        attribute windArmM : Real = 1;
+        attribute windArmM : Real = windBlendM + windPlateM + acousticPathM / 2;
         attribute acousticPathM : Real = 0.029;
         attribute clockHz : Real = 1000000;
         attribute soundMps : Real = 343;
@@ -209,6 +209,30 @@ package BlueDogScienceHull {
         attribute fixHeightM : Real = 0.12;
         attribute windClockDivisions : Real = 16;
         attribute simulatedLoadProof : Boolean = true;
+        attribute windCircleM : Real = 0.030 {
+            doc /* Fixed W1F head on the rotating shaft. Can centres on chord and normal axes, adjacent paths at 45 degrees. acousticPathM is the vertical face gap. Dimensions in metres.*/
+        }
+        attribute windHeadM : Real = 0.043;
+        attribute windMirrorM : Real = 0.042;
+        attribute windPostM : Real = 0.003;
+        attribute windCanM : Real = 0.010;
+        attribute windLidM : Real = 0.0211;
+        attribute windPlateM : Real = 0.002;
+        attribute windBlendM : Real = 0.060 {
+            doc /* Permanent tip transition from H1 crescent to underside of reflector. windArmM measures the acoustic midpoint above the wing tip.*/
+        }
+        attribute windShear : Real = 0.10 {
+            doc /* Uncalibrated height exponent above the rig reference. Distortion inputs are sensitivity assumptions only. Zero disables each effect independently.*/
+        }
+        attribute windLayerM : Real = 0.002 {
+            doc /* Trial exponential deficit length at both reflecting path boundaries.*/
+        }
+        attribute windTipGain : Real = 0.12 {
+            doc /* Fractional attenuation of cross-chord flow at tip, decaying over one chord divided by two pi.*/
+        }
+        attribute windWakeGain : Real = 0.04 {
+            doc /* Trial peak path deficit downstream of the central spacer.*/
+        }
     }
     part beatTrade {
         doc /* SC-006 virtual transmission comparison only. FIT1034 stays installed. Compare one-start worms by diameter quotient, same overall ratio, retention and loss sensitivity. Maxon terminal data are surrogate electrical alternatives on the same limited bus and mass allowance, no installation or rating credit. See projects/hull/analysis/integrated.md for sources and limits.*/

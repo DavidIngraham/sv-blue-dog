@@ -2,6 +2,12 @@
 
 Can this installation reach a sampling line, collect usable observations and return when traffic or a fault interrupts the run? I keep the [H1 reference](../cad/H1/README.md) and use a separate [SysML trial configuration](../../../models/science/hull.sysml) to ask that question. See the [study results](../../../docs/simulation-studies.md#what-happens-when-the-equipment-sails-together) and [current assessment](../../../docs/current-assessment.md).
 
+## Fixed wing-tip wind
+
+The [W1F assembly](../../wind/cad/W1F/README.md#fixed-wing-tip-assembly) is common to the I1 presets. The browser can inspect the same cap on H1, whose reference controller retains its simpler midspan sensor. The I1 sensor rotates with the measured shaft in the simulation. Local, undisturbed and reported velocities use forward and port body components in m/s. Check `wind_valid` before interpreting held samples. The optional firmware replay adds calibrated residuals after the timing calculation. It does not reproduce the current flow as ADC waveforms.
+
+Run `uv run python -m reviews.sailing_loop.wind_tip` from the prepared root. It writes per-seed outcomes and input fingerprints in `build/analysis/SC-01/wind-upwind`. Compare the same installation with shear, surface layers, tip attenuation and post wake active or disabled. The PV1 seeds are 4201–4212 and the worm seeds are 6521–6526. Earlier I1 drive and return tables used the one-metre sensor assumption. Keep those results separate from the [installed wind comparison](../../../docs/simulation-studies.md#what-wind-does-the-wing-tip-see).
+
 ## Solar candidate
 
 The [PV1 web lab](https://davidingraham.github.io/sv-blue-dog/solar.html) and native comparison load the [deck overlay](../cad/PV1/README.md). For the original I1 experiments below, keep the gross-area panel assumption. Run from the root after preparation, choosing fresh output directories for both mission commands.
