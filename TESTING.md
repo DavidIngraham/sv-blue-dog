@@ -39,18 +39,26 @@ additional assertion failures.
 | Change | Checks | Publish on main |
 | --- | --- | --- |
 | Public articles or browser UI | Fast suite, SC-01 preparation and a real site build with link and browser checks | Yes |
-| Electronics, firmware, test equipment and shared footprints | Fast suite, prototype host tests and hardware contracts | No |
+| Standalone electronics, firmware, test equipment and shared footprints | Fast suite, prototype host tests and hardware contracts | No |
+| Hardware files consumed by the installed simulator | Prototype checks, affected simulator checks and public site | Yes |
 | Repository guides | Fast suite and SC-01 preparation | No |
-| Models, native simulator, H1, archive, tooling, dependencies or unknown paths | Regression, prototype tests, native Rust, wheels, combined exports and public site checks | Yes |
-| Monday schedule or manual dispatch | Full acceptance including benchmarks, plus public site and prototype checks | No |
+| Models, native simulator and H1 | Fast suite, selected SC-01 and simulator checks, public site and Rust tests for native changes | Yes |
+| Unknown paths, shared dependencies or unavailable base | All bounded release checks, including hardware and Rust | Yes |
+| Nightly at 07:23 UTC | Combined exports, evidence, runtime packaging, regression, hardware and public site | No |
+| Monday night slot (UTC Monday) or manual dispatch | Full acceptance including regression and benchmarks, hardware and public site | No |
 
 Every route checks repository links and prepares SC-01. The hardware route
 also checks both SWD adapters against their released board layouts with
 `uv run python projects/swd/analysis/check.py --check`, leaving the kit intact.
 [Routing](tools/ci.py) combines all changed paths. Pushes compare with the last
 successful push so a failed or superseded change remains in scope. Pull requests
-use the base commit. Both sides of renames count. A missing comparison runs
-regression. Preview the committed diff with `python -m tools.ci --base <full-sha>`.
+use the base commit. Both sides of renames count. No push or pull request
+selects the combined historical exports or the full regression suite.
+Preview the committed diff with `python -m tools.ci --base <full-sha>`.
+The `focused` output lists fixed test modules selected for that change.
+The 600-second focused budget includes collection. An error or timeout blocks
+deployment. Scheduled checks run on the default branch independently of pushes.
+Use `--nightly` or `--complete` to preview the two scheduled plans.
 
 The workflow checks the actual Pages directory before upload. The browser follows
 the homepage link, compares the native and WebAssembly probes, exercises a leak

@@ -5,7 +5,7 @@ on:
     branches: [main]
   pull_request:
   schedule:
-    - cron: '23 7 * * 1'
+    - cron: '23 7 * * *'
   workflow_dispatch:
     inputs:
       replay_gorge:
@@ -44,7 +44,14 @@ jobs:
           PR_BASE: ${{ github.event.pull_request.base.sha }}
         run: |
           case "$GITHUB_EVENT_NAME" in
-            schedule|workflow_dispatch) python3 -m tools.ci --complete ;;
+            schedule)
+              # Monday acceptance includes all regression modules plus benchmarks.
+              if [[ $(date -u +%u) == 1 ]]; then
+                python3 -m tools.ci --complete
+              else
+                python3 -m tools.ci --nightly
+              fi ;;
+            workflow_dispatch) python3 -m tools.ci --complete ;;
             pull_request) python3 -m tools.ci --base "$PR_BASE" ;;
             push)
               # Cover changes from failed and superseded runs too.
@@ -100,15 +107,22 @@ jobs:
           mkdir -p build/analysis/s1
           gcc -std=c11 -O2 -Wall -Wextra -Werror projects/servo/firmware/{s1,test_s1}.c -lm -o build/analysis/s1/test
           build/analysis/s1/test
-      - name: Check prototype model contracts on hardware-only changes
+      - name: Check affected prototype model contracts
         if: steps.plan.outputs.hardware == 'true' && steps.plan.outputs.suite == 'fast'
         run: uv run python -m pytest -q projects/servo/tests projects/power_supervisor/tests
       - name: Check native sailing core
-        if: steps.plan.outputs.suite != 'fast'
+        if: steps.plan.outputs.native == 'true'
         working-directory: projects/sailing
         run: cargo test --locked
       - name: Validate SC-01, deployment and observation budgets
         run: uv run python -m tools.boat_analysis.cli prepare
+      - name: Check affected SC-01 and simulator interfaces
+        if: steps.plan.outputs.focused != ''
+        env:
+          FOCUSED: ${{ steps.plan.outputs.focused }}
+        run: |
+          read -ra tests <<< "$FOCUSED"
+          uv run python -m tools.testing "${tests[@]}" --budget-seconds 600
       - name: Keep the campaign report with the test artifacts
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:
@@ -144,15 +158,15 @@ jobs:
         name: Check current SRR candidate matches replay evidence
         run: git diff --exit-code -- models/evidence/srrcurrent.sysml
       - name: Prepare combined numerical exports for full regression
-        if: steps.plan.outputs.suite != 'fast'
+        if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
         run: uv run python -m tools.boat_analysis.cli prepare --scope combined
-      - if: steps.plan.outputs.suite != 'fast'
+      - if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
         run: uv run python -m tools.boat_analysis.cli evidence-check
       - name: Check reusable SysML Python interface
-        if: steps.plan.outputs.suite != 'fast'
+        if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
         run: uv run pytest libraries/sysml-python/tests libraries/opensysml-python-extensions/tests -q
       - name: Verify installed runtime with an independent project
-        if: steps.plan.outputs.suite != 'fast'
+        if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
         run: |
           uv build libraries/sysml-python --wheel --out-dir .tools/runtime-dist
           uv build libraries/opensysml-python-extensions --wheel --out-dir .tools/runtime-dist
@@ -164,7 +178,7 @@ jobs:
           cd "$template_dir"
           .venv/bin/python -m pytest -q
       - name: Run regression modules with isolated native services
-        if: steps.plan.outputs.suite != 'fast'
+        if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
         run: uv run python -m tools.testing --suite ${{ steps.plan.outputs.suite }} --keep-going
       - name: Upload test timings
         if: always()

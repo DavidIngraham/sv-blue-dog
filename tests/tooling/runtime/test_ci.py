@@ -4,6 +4,7 @@ import json
 import re
 
 import pytest
+import yaml
 from tools import ci, testing
 
 
@@ -12,7 +13,13 @@ from tools import ci, testing
 )
 def test_public_changes_build_the_site(path):
     """Require a tested site artifact for article or browser edits."""
-    assert ci.plan([path]) == {"suite": "fast", "site": True, "hardware": False}
+    assert ci.plan([path]) == {
+        "suite": "fast",
+        "site": True,
+        "hardware": False,
+        "native": False,
+        "focused": "",
+    }
 
 
 def test_hardware_checks_do_not_publish():
@@ -21,11 +28,15 @@ def test_hardware_checks_do_not_publish():
         "suite": "fast",
         "site": False,
         "hardware": True,
+        "native": False,
+        "focused": "",
     }
     assert ci.plan(["projects/servo/cad/S1/foo", "docs/energy.md"]) == {
         "suite": "fast",
         "site": True,
         "hardware": True,
+        "native": False,
+        "focused": "",
     }
 
 
@@ -33,18 +44,100 @@ def test_hardware_checks_do_not_publish():
     "paths",
     [
         [],
-        ["docs/archive/article.md"],
-        ["models/science/solar.sysml"],
         ["libraries/sysml-python/src.py"],
         ["deleted", "docs/page.md"],
-        ["projects/sailing/src/lib.rs", "projects/wind/firmware/wind.c"],
         ["tools/testing.py"],
     ],
 )
-def test_unknown_and_shared_changes_require_regression(paths):
-    """Fail closed for deletions, invalid comparisons and shared dependencies."""
-    assert ci.plan(paths) == {"suite": "regression", "site": True, "hardware": True}
-    assert ci.plan(paths, complete=True)["suite"] == "acceptance"
+def test_unknown_and_shared_changes_run_all_release_checks(paths):
+    """Keep missing history and unknown files bounded without skipping release checks."""
+    release = ci.plan(paths)
+    assert release["suite"] == "fast"
+    assert release["site"] and release["hardware"] and release["native"]
+    assert set(release["focused"].split()) == {ci.WIND, ci.SOLAR, ci.TWIN, ci.SCIENCE}
+
+
+@pytest.mark.parametrize(
+    "mode,suite", [("nightly", "regression"), ("complete", "acceptance")]
+)
+def test_scheduled_runs_cover_all_domains(mode, suite):
+    """Run the whole inventory even if the last push only touched a guide."""
+    assert ci.plan(["README.md"], **{mode: True}) == dict(
+        suite=suite, site=True, native=True, hardware=True, focused=""
+    )
+
+
+@pytest.mark.parametrize(
+    "path,hardware,native,focused",
+    [
+        ("projects/wind/cad/W1F/W1F-Tip.step", True, False, {ci.WIND, ci.TWIN}),
+        (
+            "projects/hull/analysis/pv1.py",
+            False,
+            False,
+            {ci.SCIENCE, ci.TWIN, ci.SOLAR},
+        ),
+        ("projects/sailing/src/lib.rs", False, True, {ci.TWIN}),
+        (
+            "projects/sailing/src/river/integrated.rs",
+            False,
+            True,
+            {ci.TWIN, ci.WIND, ci.SOLAR},
+        ),
+        (
+            "models/science/hull.sysml",
+            False,
+            False,
+            {ci.SCIENCE, ci.TWIN, ci.WIND, ci.SOLAR},
+        ),
+    ],
+)
+def test_affected_release_checks(path, hardware, native, focused):
+    """A single installed input must refresh Pages even without a documentation edit."""
+    selected = ci.plan([path])
+    assert selected["suite"] == "fast" and selected["site"]
+    assert selected["hardware"] == hardware and selected["native"] == native
+    assert selected["focused"].split() == sorted(focused)
+    assert focused <= set(testing.inventory())
+
+
+def test_mixed_release_does_not_trigger_overnight_work():
+    """Combine model, Rust, wind hardware and UI edits once, independent of order."""
+    paths = [
+        "models/science/hull.sysml",
+        "projects/sailing/src/river/integrated.rs",
+        "projects/wind/cad/W1F/W1F-Tip.sc",
+        "projects/sailing/replay/live.jsx",
+    ]
+    assert ci.plan(paths) == ci.plan(reversed(paths)) == ci.plan([])
+
+
+def test_pages_workflow_keeps_full_checks_off_pushes():
+    """Protect the event boundary independently of the path planner."""
+    workflow = yaml.load(
+        (ci.ROOT / ".github/workflows/model-pages.yml").read_text(encoding="utf8"),
+        Loader=yaml.BaseLoader,
+    )
+    assert workflow["on"]["schedule"] == [{"cron": "23 7 * * *"}]
+    steps = workflow["jobs"]["build"]["steps"]
+    plan = next(step["run"] for step in steps if step.get("id") == "plan")
+    assert "--nightly" in plan and "--complete" in plan
+    for command in (
+        "prepare --scope combined",
+        "cli evidence-check",
+        "uv build ",
+        "uv run pytest libraries/",
+        "--keep-going",
+    ):
+        step = next(s for s in steps if command in s.get("run", ""))
+        assert (
+            step["if"]
+            == "github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'"
+        )
+    public = next(s for s in steps if "twin-check.mjs" in s.get("run", ""))
+    assert public["if"] == "steps.plan.outputs.site == 'true'"
+    assert "check_public_site" in public["run"]
+    assert "github.event_name == 'push'" in workflow["jobs"]["deploy"]["if"]
 
 
 def test_no_module_dropped():
