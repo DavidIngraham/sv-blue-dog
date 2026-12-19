@@ -21,7 +21,7 @@ Even perfect scheduling would require at least three full pack allocations under
 
 I chose **two deck strips feeding one charger on PD1**. A full pack leaves a gap of 39.66 Wh per day under sail or 59.66 Wh with daily assistance. Those are average contributions needed over 14 days after losses. Repeating indefinitely would take the full daily load. Surplus energy spills when the battery fills, so the order of sunny and overcast days matters.
 
-I tried a midnight departure every day with enough weather left for a fortnight in a [three-year river proxy](simulation-studies.md#how-often-would-solar-keep-the-pack-above-reserve). Each count records starts that stayed strictly above reserve.
+In the initial gross-area comparison I tried a midnight departure every day with enough weather left for a fortnight in a [three-year river proxy](simulation-studies.md#how-often-would-solar-keep-the-pack-above-reserve). Each count records starts that stayed strictly above reserve.
 
 | H1 sizing comparison | Assumed peak at 1,000 W/m² | Added mass | June–August, 276 starts | December–February, 258 starts | All 1,083 starts |
 | --- | ---: | ---: | ---: | ---: | ---: |
@@ -36,11 +36,29 @@ The wing catches low sun but puts mass high above the water. Its opposite faces 
 
 ### How many panels need separate tracking?
 
-Cells connected in series carry the same current, so one shaded cell can limit its neighbours. Each 600 × 90 mm strip has **four 150 × 90 mm electrical sections**. A maximum power point tracker (MPPT) adjusts operating voltage to extract power. One tracker on [PD1](architecture.md#where-would-solar-charging-go) can serve several matched strings in parallel.
+Cells connected in series carry the same current, so one shaded cell can limit its neighbours. In the PV1 benchmark each 600 × 90 mm strip had **four 150 × 90 mm electrical sections**. A maximum power point tracker (MPPT) adjusts operating voltage to extract power. One tracker on [PD1](architecture.md#where-would-solar-charging-go) can serve several matched strings in parallel.
 
 Four [catalogue strips](https://linksolar.net/products/sunpower-solar-cells-125mm-cut) fit each section as bare silicon. They supply only 2.5 V at peak power, below the [candidate charger's](https://www.ti.com/product/BQ25756E) 4.2 V input floor. Pairing adjacent sections gives four strings at 5 V. A 15% voltage drop and 0.05 V of blocking loss use up the entire margin. I selected twelve narrower cells in series per section for the [PV1 simulation](simulation-studies.md#how-does-pv1-change-the-survey). This leaves 6.325 V at the same hot operating point. The paired catalogue cells remain the bench comparison.
 
 The [cell comparison](../projects/power_distribution/cad/README.md) gives about 72 Wh per summer day for the catalogue layout and 73 Wh for the proposed custom cut before curtailment. Both fall below the idealized deck estimate of 86 Wh on the finer grid. A second tracker did not improve summer coverage. I still need measured hot-cell voltage, seal clearances and actual charging losses before choosing the laminate.
+
+### How much extra power can the lab use?
+
+I chose [PV2](../projects/hull/cad/PV2/README.md) for the [prototype](../projects/hull/cad/SC01/README.md). Its two 780 × 86 mm lanes leave 6 mm between the inner edge and mast sleeve and 6.2 mm at the tightest hull station. The twelve strings give an estimated **27.26 W** at standard illumination. After blocking and conversion the model gives 20.71 W before a 20 W limit. The array adds 52 g relative to PV1. The selection requires twelve protected inputs, four more than the PD1 bench layout provides. I need a combiner revision, a laminate quote and hot-cell measurements.
+
+The [layout search](../projects/hull/analysis/coverage_trade.py) screened 225 combinations that fit the hull, using every 37th hour of the 2022–2024 weather series and equal time on each tack. It varied lane position, section count, cell count and mast station. I replayed the best layout for each cell count and mast station for all 26,304 hours, with four-cell bypass groups, the charger voltage range, spill at full charge and the protected return reserve. The search uses the present sail and a simplified wing shadow. A solar gain alone cannot establish helm balance or structural fit.
+
+| Layout | Mast forward of origin | Summer Wh/day available | Summer starts above reserve at 75% production | Annual starts above reserve at nominal production |
+| --- | ---: | ---: | ---: | ---: |
+| PV1, eight 12-cell strings | 105 mm | 72.9 | 265/276 | 578/1,083 |
+| Eight 16-cell strings | 105 mm | 98.8 | 276/276 | 669/1,083 |
+| Twelve 12-cell strings | 45 mm | 107.1 | 276/276 | 698/1,083 |
+| **PV2** | **105 mm** | **108.4** | **276/276** | **704/1,083** |
+| Twelve 12-cell strings | 165 mm | 112.6 | 276/276 | 719/1,083 |
+
+I retained the chassis mount. Moving it 60 mm forward buys 4.2 Wh per summer day and would require a new support and a sailing balance check. The bigger energy gain comes from filling more of the existing deck. Winter still averages only 25.6 Wh/day with PV2 and just 31 of 258 starts clear reserve.
+
+With a full pack, the maximum extra constant load that clears every summer start is about 29.9 Wh/day at nominal production, 12.9 Wh/day at 75% production and **5.1 Wh/day** with the 15% hot voltage reduction and 75% production together. Adding 0.45 W continuously to the scheduled lab raises daily demand to 70.51 Wh. At nominal production all summer starts clear. Under the combined losses 264 of 276 clear, with a worst shortfall of 71.2 Wh. That leaves a reason to duty-cycle the lab even in summer. I retain the existing lab allocation and give no forecast solar credit for release.
 
 ## How much of the load comes from steering?
 

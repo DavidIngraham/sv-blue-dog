@@ -1,0 +1,416 @@
+{
+  "configuration": "W1G candidate on SC-01 H1",
+  "sourceRuntime": "df402e904b2d227aef4718b908adcf3630241706",
+  "support": {
+    "loadHeightMm": 29.0,
+    "insertTopMm": -20.5,
+    "sectionInertiaMm4": 12.566370614359172,
+    "unbracedRelativeDeflection": 1.5734996718231067,
+    "guidedRelativeDeflection": 0.4841561153017242,
+    "guideReactionPerUnitForce": 3.121951219512195,
+    "nominalPcbRadialClearanceMm": 0.6000000000000001
+  },
+  "diameterMm": 56,
+  "taperSweep": [
+    {
+      "exponent": 3.0,
+      "peakRate": 1.7777777777777781,
+      "meanWidthMm": 92.12356604585062
+    },
+    {
+      "exponent": 3.25,
+      "peakRate": 1.8580698384466334,
+      "meanWidthMm": 89.858055559231
+    },
+    {
+      "exponent": 3.5,
+      "peakRate": 1.9404051766726147,
+      "meanWidthMm": 87.80505998019261
+    },
+    {
+      "exponent": 3.75,
+      "peakRate": 2.0242890757439125,
+      "meanWidthMm": 85.93602758290157
+    },
+    {
+      "exponent": 4.0,
+      "peakRate": 2.109375,
+      "meanWidthMm": 84.22721538561213
+    }
+  ],
+  "trialIncidenceDeg": 15,
+  "comparison": [
+    {
+      "diameter": 42,
+      "coverageDeg": 1.9749340108819766,
+      "horizontalProjectedMm2": 134.62,
+      "heel15ProjectedMm2": 415.56696835235124
+    },
+    {
+      "diameter": 44,
+      "coverageDeg": 3.945186229037563,
+      "horizontalProjectedMm2": 139.92000000000002,
+      "heel15ProjectedMm2": 450.32701518174395
+    },
+    {
+      "diameter": 46,
+      "coverageDeg": 5.9061411137705,
+      "horizontalProjectedMm2": 145.42,
+      "heel15ProjectedMm2": 486.7860716547964
+    },
+    {
+      "diameter": 48,
+      "coverageDeg": 7.853313301978219,
+      "horizontalProjectedMm2": 151.12,
+      "heel15ProjectedMm2": 524.9538985769497
+    },
+    {
+      "diameter": 50,
+      "coverageDeg": 9.782407031807287,
+      "horizontalProjectedMm2": 157.01999999999998,
+      "heel15ProjectedMm2": 564.7523535156288
+    },
+    {
+      "diameter": 52,
+      "coverageDeg": 11.689369175439193,
+      "horizontalProjectedMm2": 163.12,
+      "heel15ProjectedMm2": 606.1776161955084
+    },
+    {
+      "diameter": 54,
+      "coverageDeg": 13.570434385161485,
+      "horizontalProjectedMm2": 169.42000000000002,
+      "heel15ProjectedMm2": 649.2348002292578
+    },
+    {
+      "diameter": 56,
+      "coverageDeg": 15.42216131873867,
+      "horizontalProjectedMm2": 175.92000000000002,
+      "heel15ProjectedMm2": 694.0117402296286
+    },
+    {
+      "diameter": 58,
+      "coverageDeg": 17.241459398939977,
+      "horizontalProjectedMm2": 182.62,
+      "heel15ProjectedMm2": 740.698934010535
+    },
+    {
+      "diameter": 60,
+      "coverageDeg": 19.025606037568686,
+      "horizontalProjectedMm2": 189.52,
+      "heel15ProjectedMm2": 789.7398710338795
+    },
+    {
+      "diameter": 62,
+      "coverageDeg": 20.77225468204583,
+      "horizontalProjectedMm2": 196.62,
+      "heel15ProjectedMm2": 841.270437807401
+    },
+    {
+      "diameter": 64,
+      "coverageDeg": 22.479434397103113,
+      "horizontalProjectedMm2": 203.91999999999996,
+      "heel15ProjectedMm2": 894.427191961935
+    },
+    {
+      "diameter": 66,
+      "coverageDeg": 24.145541960421653,
+      "horizontalProjectedMm2": 211.42,
+      "heel15ProjectedMm2": 949.2101334974851
+    },
+    {
+      "diameter": 68,
+      "coverageDeg": 25.769327624338718,
+      "horizontalProjectedMm2": 219.12,
+      "heel15ProjectedMm2": 1005.6192624140516
+    },
+    {
+      "diameter": 70,
+      "coverageDeg": 27.34987578006988,
+      "horizontalProjectedMm2": 227.02,
+      "heel15ProjectedMm2": 1063.6545787116295
+    },
+    {
+      "diameter": 72,
+      "coverageDeg": 28.88658176691071,
+      "horizontalProjectedMm2": 235.12,
+      "heel15ProjectedMm2": 1123.3160823902253
+    }
+  ],
+  "interference": {
+    "count": 0,
+    "pairs_candidate": 32,
+    "pairs_not_checked": 0,
+    "unchecked": []
+  },
+  "solids": {
+    "H1 transition": {
+      "volumeMm3": 254895.7990924441,
+      "boundsMm": {
+        "max": [
+          166.66666687873428,
+          52.980212490583725,
+          -6.6999999999999975
+        ],
+        "min": [
+          -166.66666687873422,
+          -24.901820000000004,
+          -62.000000000000014
+        ]
+      }
+    },
+    "Wing spar end": {
+      "volumeMm3": 5357.642659000903,
+      "boundsMm": {
+        "max": [
+          11.0,
+          11.0,
+          -20.249999999999996
+        ],
+        "min": [
+          -11.0,
+          -11.000000000000002,
+          -86.00000000000001
+        ]
+      }
+    },
+    "Spar insert": {
+      "volumeMm3": 9411.88957690803,
+      "boundsMm": {
+        "max": [
+          9.600000000000001,
+          9.6,
+          -20.499999999999996
+        ],
+        "min": [
+          -9.600000000000001,
+          -9.6,
+          -56.50000000000001
+        ]
+      }
+    },
+    "Insulating seat": {
+      "volumeMm3": 734.614318152168,
+      "boundsMm": {
+        "max": [
+          20.499999999999996,
+          20.499999999999996,
+          -16.499999999999996
+        ],
+        "min": [
+          -20.499999999999996,
+          -20.499999999999996,
+          -20.0
+        ]
+      }
+    },
+    "W1G PCB": {
+      "volumeMm3": 1966.988859524411,
+      "boundsMm": {
+        "max": [
+          19.999999999999996,
+          20.0,
+          -14.899999999999995
+        ],
+        "min": [
+          -19.999999999999996,
+          -19.999999999999996,
+          -16.500000000000004
+        ]
+      }
+    },
+    "Parts envelope": {
+      "volumeMm3": 1946.3848026456594,
+      "boundsMm": {
+        "max": [
+          19.07157570836768,
+          19.07157570836768,
+          -13.155
+        ],
+        "min": [
+          -19.071575708367682,
+          -19.071575708367682,
+          -14.900000000000002
+        ]
+      }
+    },
+    "Drain deck": {
+      "volumeMm3": 6057.5874878032655,
+      "boundsMm": {
+        "max": [
+          24.0,
+          24.0,
+          0.20000000000000062
+        ],
+        "min": [
+          -24.0,
+          -24.0,
+          -6.500000000000001
+        ]
+      }
+    },
+    "Headed reflector post": {
+      "volumeMm3": 1176.6144133636776,
+      "boundsMm": {
+        "max": [
+          3.8,
+          3.7999999999999994,
+          37.0
+        ],
+        "min": [
+          -3.7999999999999994,
+          -3.8,
+          -53.5
+        ]
+      }
+    },
+    "A flexible seal": {
+      "volumeMm3": 95.28840737565646,
+      "boundsMm": {
+        "max": [
+          5.6000000000000005,
+          20.599999999999998,
+          -0.8269767445620237
+        ],
+        "min": [
+          -5.6,
+          9.4,
+          -6.500000000000001
+        ]
+      }
+    },
+    "A Manorshi": {
+      "volumeMm3": 549.7787143782141,
+      "boundsMm": {
+        "max": [
+          5.000000000000002,
+          20.000000000000004,
+          0.0
+        ],
+        "min": [
+          -5.000000000000001,
+          9.999999999999998,
+          -7.000000000000001
+        ]
+      }
+    },
+    "C flexible seal": {
+      "volumeMm3": 95.28840737565947,
+      "boundsMm": {
+        "max": [
+          20.600000000000005,
+          5.599999999999999,
+          -0.8269767441860454
+        ],
+        "min": [
+          9.399999999999997,
+          -5.6,
+          -6.500000000000001
+        ]
+      }
+    },
+    "C Manorshi": {
+      "volumeMm3": 549.7787143782141,
+      "boundsMm": {
+        "max": [
+          20.000000000000004,
+          5.000000000000001,
+          0.0
+        ],
+        "min": [
+          9.999999999999998,
+          -5.000000000000002,
+          -7.000000000000001
+        ]
+      }
+    },
+    "B flexible seal": {
+      "volumeMm3": 95.28840737565734,
+      "boundsMm": {
+        "max": [
+          5.599999999999998,
+          -9.4,
+          -0.8269767445687468
+        ],
+        "min": [
+          -5.599999999999999,
+          -20.599999999999998,
+          -6.500000000000001
+        ]
+      }
+    },
+    "B Manorshi": {
+      "volumeMm3": 549.7787143782139,
+      "boundsMm": {
+        "max": [
+          5.000000000000001,
+          -9.999999999999996,
+          0.0
+        ],
+        "min": [
+          -5.000000000000001,
+          -20.000000000000004,
+          -7.000000000000001
+        ]
+      }
+    },
+    "D flexible seal": {
+      "volumeMm3": 95.28840737565918,
+      "boundsMm": {
+        "max": [
+          -9.399999999999997,
+          5.600000000000001,
+          -0.8269767442418008
+        ],
+        "min": [
+          -20.6,
+          -5.6000000000000005,
+          -6.500000000000001
+        ]
+      }
+    },
+    "D Manorshi": {
+      "volumeMm3": 549.7787143782139,
+      "boundsMm": {
+        "max": [
+          -9.999999999999998,
+          5.000000000000001,
+          0.0
+        ],
+        "min": [
+          -20.0,
+          -5.000000000000002,
+          -7.000000000000001
+        ]
+      }
+    },
+    "Rain reflector": {
+      "volumeMm3": 4931.500407206864,
+      "boundsMm": {
+        "max": [
+          27.999999999999996,
+          28.0,
+          35.8
+        ],
+        "min": [
+          -28.0,
+          -28.0,
+          28.999999999999996
+        ]
+      }
+    }
+  },
+  "sha256": {
+    "W1F-Tip.json": "bff2a83f7716ca2ac038d694c530cfded04b5553987e232cbdf9b5635aa33c7d",
+    "Envelope.json": "88b18760cf4b433a639b9790c3fecddf10fff6aad9044099c7bf404239700da6",
+    "W1G_Wind.kicad_pcb": "6c5c4997a75e5de9bed6d2fc0f3d82f3d7f48cde5cd4c651c41aea34d0146aaa",
+    "Pads.csv": "4f1ec1d4b38f279aaff0f8b6449ccfcea085e1dc1ca7536c302602812a9ea6c2",
+    "geometry.json": "17469d118774d751c1a66779883e5ef5a1b94a2a9f20ad5d10a94e9a663d7564",
+    "masthead.py": "58e75fed0d891aa70ea6ae9635393dbf79000f8470d9186d9cd97993ba468264",
+    "W1G-Tip.sc": "796555fdc860858b6b16daffe9fed46a52e25686d7082b3404fb9fcfd7f9c796",
+    "W1G-Tip.step": "2e6d5c077b462fb318bb8783719367671975240e138773d0f2e0d9be795243f2",
+    "W1G-Reflector.step": "3db518c6cf473eb7a2f60a573c9c82a8592bf00e907f483a7fabbadc26b8cfb0",
+    "W1G-Insert.step": "eee7805f312d01dd7802e10a282a60602658e16b94eb24f3dd43a49cfc3ad40c",
+    "W1G-Post.step": "8619bebc5a7871affa3aa60ca8a5fe87b72bdbcca07da5e21115b97ebdef5b40"
+  }
+}

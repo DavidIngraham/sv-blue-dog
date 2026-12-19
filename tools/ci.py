@@ -24,6 +24,8 @@ HARDWARE_PATHS = tuple(f"projects/{name}/" for name in HARDWARE) + (
 
 # These prototype files also feed the installed simulator or its provenance.
 INSTALLED = (
+    "projects/wind/cad/W1G/",
+    "projects/wind/analysis/rev_g/",
     "projects/wind/cad/W1F/W1F-Tip.",
     "projects/wind/cad/W1F/Envelope.json",
     "projects/wind/analysis/rev_f/",

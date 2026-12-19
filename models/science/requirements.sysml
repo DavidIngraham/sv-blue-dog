@@ -252,6 +252,90 @@ package BlueDogScienceRequirements {
         objective acceptance { verify BlueDogScienceRequirements::ingressResponse; }
     }
 
+    requirement def <'SC-021'> ReachPackage {
+        doc /* Shore review shall issue a versioned offline reach with survey provenance, frame, datum and validity. VC1 shall reject corrupt or incompatible packages. */
+    }
+    requirement reachPackage : ReachPackage;
+    dependency reachPackageNeed from reachPackage to reachAdmission;
+    satisfy reachPackage by operations.shoreReview;
+    verification def <'V-SC-021'> VerifyReachPackage {
+        metadata plannedTest : VerificationCases::VerificationMethod { kind = VerificationCases::VerificationMethodKind::test; }
+        doc /* Alter bytes, exchange reaches, remove coverage and disconnect the network. */
+        objective acceptance { verify BlueDogScienceRequirements::reachPackage; }
+    }
+
+    requirement def <'SC-022'> LevelService {
+        doc /* The backend shall relay qualified USGS or USACE level observations with station, time, reference conversion and uncertainty. VC1 shall revert to a reviewed lower bound on expiry or inhibit if none remains. */
+    }
+    requirement levelService : LevelService;
+    dependency levelServiceNeed from levelService to reachAdmission;
+    satisfy levelService by operations.shoreReview;
+    verification def <'V-SC-022'> VerifyLevelService {
+        metadata plannedTest : VerificationCases::VerificationMethod { kind = VerificationCases::VerificationMethodKind::test; }
+        doc /* Inject mismatched datum, stale, future, missing and reordered updates during falling stage and restart. */
+        objective acceptance { verify BlueDogScienceRequirements::levelService; }
+    }
+
+    requirement def <'SC-023'> GeographicContainment {
+        doc /* VC1 shall constrain manual, autonomous and avoidance maneuvers to reviewed water excluding land, structures, unknown coverage and prohibited vegetation over the swept footprint. */
+    }
+    requirement geographicContainment : GeographicContainment;
+    dependency geographicContainmentNeed from geographicContainment to reachAdmission;
+    satisfy geographicContainment by vessel.core.vc1;
+    verification def <'V-SC-023'> VerifyGeographicContainment {
+        metadata plannedTest : VerificationCases::VerificationMethod { kind = VerificationCases::VerificationMethodKind::test; }
+        doc /* Challenge irregular banks, islands, vegetation, position error and conflicting traffic against independent truth. */
+        objective acceptance { verify BlueDogScienceRequirements::geographicContainment; }
+    }
+
+    requirement def <'SC-024'> BottomClearance {
+        doc /* VC1 shall preserve bottom clearance accounting for loading, motion, stage and survey uncertainty without requiring a sounder. */
+    }
+    requirement bottomClearance : BottomClearance;
+    dependency bottomClearanceNeed from bottomClearance to reachAdmission;
+    satisfy bottomClearance by vessel.core.vc1;
+    verification def <'V-SC-024'> VerifyBottomClearance {
+        metadata plannedTest : VerificationCases::VerificationMethod { kind = VerificationCases::VerificationMethodKind::test; }
+        doc /* Sweep stage, load and swell through the clearance boundary and inject unseen chart errors. */
+        objective acceptance { verify BlueDogScienceRequirements::bottomClearance; }
+    }
+
+    requirement def <'SC-025'> NavigableReturn {
+        doc /* VC1 shall verify geographic feasibility and protected energy for outward and recovery routes before each optional leg and reassess during passage. */
+    }
+    requirement navigableReturn : NavigableReturn;
+    dependency navigableReturnNeed from navigableReturn to protectedReturn;
+    satisfy navigableReturn by vessel.core.vc1;
+    verification def <'V-SC-025'> VerifyNavigableReturn {
+        metadata plannedTest : VerificationCases::VerificationMethod { kind = VerificationCases::VerificationMethodKind::test; }
+        doc /* Block the return corridor, increase adverse current and bracket reserve equality. */
+        objective acceptance { verify BlueDogScienceRequirements::navigableReturn; }
+    }
+
+    requirement def <'SC-026'> GeographicRecovery {
+        doc /* When no reviewed maneuver remains VC1 shall suspend sampling and request retrieval. Retain package, level basis, clearance and decision. */
+    }
+    requirement geographicRecovery : GeographicRecovery;
+    dependency geographicRecoveryNeed from geographicRecovery to reachAdmission;
+    satisfy geographicRecovery by vessel.core.vc1;
+    verification def <'V-SC-026'> VerifyGeographicRecovery {
+        metadata plannedTest : VerificationCases::VerificationMethod { kind = VerificationCases::VerificationMethodKind::test; }
+        doc /* Replay GNSS outages and missing tiles. Check retained decisions and retrieval after restart. */
+        objective acceptance { verify BlueDogScienceRequirements::geographicRecovery; }
+    }
+
+    requirement def <'SC-027'> NavigationResources {
+        doc /* Geographic planning shall fit the allocated VC1 storage, RAM, control deadline and energy limits. */
+    }
+    requirement navigationResources : NavigationResources;
+    dependency navigationResourcesNeed from navigationResources to reachAdmission;
+    satisfy navigationResources by vessel.core.vc1;
+    verification def <'V-SC-027'> VerifyNavigationResources {
+        metadata plannedTest : VerificationCases::VerificationMethod { kind = VerificationCases::VerificationMethodKind::test; }
+        doc /* Measure cold cache, replanning time and incremental energy on target hardware. */
+        objective acceptance { verify BlueDogScienceRequirements::navigationResources; }
+    }
+
     calc def Requirements :> Query {
         WhereType(source = OwnedElements(source = Named(qualifiedName = "BlueDogScienceRequirements")), type = "RequirementUsage", exact = true)
     }

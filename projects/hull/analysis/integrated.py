@@ -24,7 +24,7 @@ BUDGET = "BlueDogScienceBudget::"
 SERVO = BUDGET + "servoHardware."
 SOURCES = {
     "N1": "projects/ais/firmware/receiver.c",
-    "W1F": "projects/wind/firmware/wind.c",
+    "W1G": "projects/wind/firmware/wind.c",
     "S1": "projects/servo/firmware/profile.h",
     "PD1": "projects/power_distribution/cad/README.md",
 }
@@ -87,26 +87,40 @@ def cad_check(name, dims, field, hashes, files):
     return record
 
 
-TIP = ROOT / "projects/wind/cad/W1F/W1F-Tip.json"
+TIP = ROOT / "projects/wind/cad/W1G/W1G-Tip.json"
 
 
 def wind_head(model):
-    """Check the fixed mechanical fit before exporting its mm rings to either browser lab."""
-    from projects.wind.analysis.rev_f import masthead
+    """Bind W1G to the shared crescent root and verify upward head dimensions."""
+    from projects.wind.analysis.rev_g import masthead
 
-    fit = json.loads(TIP.read_text())
-    if fit["dimensions"] != masthead.dimensions(model):
-        raise ValueError("Rebuild W1F-Tip for this installation")
+    fit = json.loads(masthead.FIT.read_text())
+    g = json.loads(TIP.read_text())
     for path in (
         TIP.with_suffix(".sc"),
         TIP.with_suffix(".step"),
-        TIP.parent / "Envelope.json",
-        survey.POLAR,
+        masthead.FIT,
+        masthead.ENV,
     ):
-        checksum = digest(path) if path.suffix == ".json" else hull_study.digest(path)
-        if checksum != fit["sha256"][path.name]:
-            raise ValueError("Stale W1F geometry " + path.name)
-    return fit
+        if masthead.digest(path) != g["sha256"][path.name]:
+            raise ValueError("Stale W1G geometry " + path.name)
+    dims = fit["dimensions"] | dict(
+        windPostM=masthead.POST, windMirrorM=g["diameterMm"], windHeadM=48, windLidM=8
+    )
+    for key, value in dims.items():
+        if not isclose(model.eval(TRIAL + "." + key) * 1000, value):
+            raise ValueError("W1G size mismatch " + key)
+    return dict(
+        dimensions=dims, stations=fit["stations"][:1], configuration=g["configuration"]
+    )
+
+
+def web_head(model):
+    """Use STEP surfaces for both labs, omitting array geometry on bare H1."""
+    from . import prototype, pv2
+
+    prototype.check(solar.inputs()[0], pv2.design(model))
+    return wind_head(model) | dict(cad=json.loads(prototype.MESH.read_text()))
 
 
 def install(model, pump=False, *, array=None):
@@ -176,7 +190,7 @@ def install(model, pump=False, *, array=None):
     }.items():
         if profile[key] != model.eval(path):
             raise ValueError("Review selection " + key)
-    if (profile["keelVariant"], profile["windVariant"]) != ("K1", "W1F"):
+    if (profile["keelVariant"], profile["windVariant"]) != ("K1", "W1G"):
         raise ValueError("Unsupported assembly")
     additions = []
     ledger = keel.load_case(p, c, r, d, "K1", k["cad"], installation=additions)
@@ -187,9 +201,18 @@ def install(model, pump=False, *, array=None):
     efficiency = pv.efficiency * pv.derating * pv.conversion
     height = p["deck"]
     if array is not None:
-        cad_check("PV1", array, "design", "sha256", ["PV1.sc", "PV1.step"])
+        cad_check("PV2", array, "design", "sha256", ["PV2.sc", "PV2.step"])
         if profile["deckFraction"] != 1 or not isclose(area, array["deckM2"]):
-            raise ValueError("PV1 requires two complete deck lanes")
+            raise ValueError("PV2 requires two complete deck lanes")
+        from . import prototype
+
+        assembly = prototype.check(p, array)
+        profile["panels"] = assembly["sections"]
+        profile["wingBox"] = [
+            v / 1000 - (p["mast"] if i in (0, 3) else p["deck"] if i in (2, 5) else 0)
+            for i, v in enumerate(assembly["boundsMm"]["Wing"])
+        ]
+        profile["mastX"] = p["mast"]
         data["solar"] = array
         height += array["thicknessM"] / 2
         efficiency = array["effectiveW"] / (1000 * area)
@@ -253,7 +276,16 @@ def install(model, pump=False, *, array=None):
                 CAD / "K1/comparison.json",
                 CAD / "F1/comparison.json",
                 TIP,
-                *([CAD / "PV1/comparison.json"] if array else []),
+                *(
+                    [
+                        CAD / "PV2/comparison.json",
+                        prototype.INDEX,
+                        prototype.STEP,
+                        prototype.MESH,
+                    ]
+                    if array
+                    else []
+                ),
                 *(ROOT / s for s in SOURCES.values()),
             ]
         },
@@ -333,7 +365,7 @@ def candidate(pump=False, *, array=None):
         for row, saved in zip(profile, head["stations"][0]["points"], strict=True)
         for x, y in zip(row, saved, strict=True)
     ):
-        raise ValueError("W1F transition does not fit this wing")
+        raise ValueError("W1G transition does not fit this wing")
     return data, batch | dict(jobs=[]), bases, cases
 
 
@@ -436,6 +468,10 @@ def return_job(job, result, settings):
     if m["terminal"] != "finish" or m["entered_exclusion"] or e["inhibit"]:
         return None
     rev = deepcopy(job)
+    if "reach" in job:
+        rev["reach"] = headway.reciprocal(
+            job["reach"], job["scenario"]["end"], m["time_ms"]
+        )
     start = m["time_ms"]
     rev["ingress"].update(
         initial_m3=m["ingress"]["main_m3"],
@@ -578,6 +614,11 @@ def coverage(model, binary, batch, base, pump):
         candidate=base["integrated"]["fingerprint"],
         bindings=bindings,
         requirements=requirements,
+        geographic=[
+            r
+            for r in inventory["requirements"]
+            if r["code"] in {f"SC-{i:03d}" for i in range(21, 28)}
+        ],
     )
 
 
@@ -585,9 +626,31 @@ def run_legs(binary, batch, index, settings, out, name, home=False):
     """Forecast without incident truth. Write rejected decisions even if no jobs run."""
     if not index:
         return [], []
-    forecasts = headway.predict(binary, batch, index, settings, out, name, home)
+    geographic = {}
+    charted = [j for _, j in index if "reach" in j]
+    if charted:
+        jobs = [{k: v for k, v in j.items() if k != "arrival"} for j in charted]
+        decisions = json.loads(
+            loop.invoke(
+                binary,
+                "reach-release",
+                data=json.dumps(batch | dict(jobs=jobs), allow_nan=False).encode(),
+            )
+        )
+        for j, d in zip(charted, decisions, strict=True):
+            geographic[id(j)] = d
+        loop.write(out / (name + "-geography.json"), decisions)
+    candidates = [
+        (k, j) for k, j in index if "reach" not in j or geographic[id(j)]["permitted"]
+    ]
+    forecasts = headway.predict(binary, batch, candidates, settings, out, name, home)
     released, log = passage.release(
-        index, batch["config"], settings, returning=home, forecasts=forecasts
+        index,
+        batch["config"],
+        settings,
+        returning=home,
+        forecasts=forecasts,
+        geographic=geographic,
     )
     loop.write(out / (name + "-decisions.json"), log)
     if not released:
@@ -611,13 +674,30 @@ def firmware(index, out):
 
 def studio(out, inputs, seed, provenance, pump, wiring, *, blog_home=None):
     """Build local, unreleased single-leg experiments with the shared WASM solver."""
+    from .geographic import scenes as reach_scenes
+
     _, batch, _, _ = inputs
     scenes = {
         k: scene(inputs, k, seed, True)
         for k in CASES
         if pump == (k in ("pump", "blocked", "dry-run"))
     }
+    from . import gorge
+
+    maps = reach_scenes(batch["config"])
     start = scenes["pump" if pump else "crossing"]
+    if not pump and wiring.get("array"):
+        for name in (*gorge.DATES, *gorge.STRESS):
+            job = deepcopy(scenes["clear"])
+            if name in gorge.STRESS:
+                job["bins"] = 16
+            job["scenario"].update(gorge.weather(name), name=name, end=50)
+            job["reach"] = deepcopy(
+                maps["Hatchery ENC" if name.startswith("Hatchery") else "Gorge ENC"]
+            )
+            job["reach"]["policy"]["flow"] = job["scenario"]["current"][:2]
+            scenes[name] = job
+        start = scenes["Gorge breeze"]
     binary = loop.wasm()
     identity = provenance | dict(
         configuration="SC-01-I1",
@@ -631,8 +711,10 @@ def studio(out, inputs, seed, provenance, pump, wiring, *, blog_home=None):
         dict(
             batch=batch | dict(workers=1, jobs=[start]),
             installedScenes=scenes,
+            reaches=maps,
+            gorge=gorge.forcing(),
             installedWiring=wiring,
-            windHead=wind_head(science.science_model()),
+            windHead=web_head(science.science_model()),
             presets={k: j["scenario"] for k, j in scenes.items()},
             blogHome=blog_home,
             coverage=None,
@@ -744,7 +826,11 @@ def fingerprints(*extra):
     """Hash candidate source inputs plus the drivers specific to this run."""
     return survey.fingerprints(
         TIP,
-        ROOT / "projects/wind/analysis/rev_f/masthead.py",
+        ROOT / "projects/wind/analysis/rev_g/masthead.py",
+        TIP.with_suffix(".step"),
+        CAD / "SC01/assembly.json",
+        CAD / "SC01/SC01.step",
+        CAD / "SC01/surface.json",
         *extra,
         *[
             Path(x.__file__)

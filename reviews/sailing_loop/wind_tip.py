@@ -2,7 +2,7 @@
 
 from pathlib import Path
 from sysml_python import execution_session
-from projects.hull.analysis import integrated as sim, beat, pv1, solar_mission
+from projects.hull.analysis import integrated as sim, beat, pv2, solar_mission
 
 
 @execution_session()
@@ -16,7 +16,7 @@ def run(out):
         [Path(__file__).resolve()]
     )
     for solar in [False, True]:
-        q = sim.candidate(array=pv1.design(m) if solar else None)
+        q = sim.candidate(array=pv2.design(m) if solar else None)
         seeds = list(range(4201, 4213)) if solar else list(range(6521, 6527))
         base = sim.scene(q, "upwind", seeds[0])
         if solar:
@@ -25,7 +25,7 @@ def run(out):
         else:
             job = dict(beat.cases(base, p, "upwind", False))["combined"]
         for effects in (True, False):
-            name = ("pv1" if solar else "worm") + ("-tip" if effects else "-uniform")
+            name = ("pv2" if solar else "worm") + ("-tip" if effects else "-uniform")
             profile = job["integrated"].copy()
             if not effects:
                 profile.update(windShear=0, windLayerM=0, windTipGain=0, windWakeGain=0)

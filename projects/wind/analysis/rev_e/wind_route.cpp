@@ -6,6 +6,7 @@
 #include <algorithm>
 #include <cmath>
 #include <iostream>
+#include <fstream>
 #include <queue>
 #include <tuple>
 #include <vector>
@@ -61,14 +62,21 @@ void route(int net, Job &j){
         visited[n]=iteration;cost[n]=g;parent[n]=prev;
         q.emplace(g+(plane?0:max(dx,dy)*14+min(dx,dy)*5+(n/N!=finish/N?620:0)),g,n);
     };
-    if(!plane && plated[start]==net)start+=N;
-    if(!plane && plated[finish]==net)finish+=N;
+#ifdef WIND_G
+    static int settled[2*N];
+#endif
+    if(!plane && start<N && plated[start]==net)start+=N;
+    if(!plane && finish<N && plated[finish]==net)finish+=N;
     push(start,0,-1);
     int end=-1;
     while(!q.empty()){
         auto [f,g,n]=q.top();q.pop();
         if(n>=2*N){end=n-2*N;break;}
         if(g!=cost[n])continue;
+#ifdef WIND_G
+        if(settled[n]==iteration)continue;
+        settled[n]=iteration;
+#endif
         int v=2*N+n%N;
         bool via=clear_of(drill[n%N],net) && (!local[v]||plated[n%N]==net);
         if(plane?via:n==finish){
@@ -135,10 +143,20 @@ int main(){
         if(l<3)obstacle(id,l,a,b,c,d,true);
         else{
             if(jobs[id].empty())order.push_back(id);
-            jobs[id].push_back({grid(a)+W*grid(b),grid(c)+W*grid(d),l==4,s,{}});
+            // Rear fixture pads use bit 3 at the start and bit 4 at the finish.
+            jobs[id].push_back({grid(a)+W*grid(b)+((l&8)?N:0),
+                                grid(c)+W*grid(d)+((l&16)?N:0),(l&7)==4,s,{}});
         }
     }
-    for(int pass=0;pass<600;pass++){
+#ifdef WIND_G
+    // The central header constricts the fanout. Keep the search history
+    // across more passes so adjacent trees can negotiate their escapes.
+    constexpr int passes=3200;
+    int best=1000000;
+#else
+    constexpr int passes=600;
+#endif
+    for(int pass=0;pass<passes;pass++){
         round_no=pass;
         penalty=min(1100,42+pass*8);
         if(pass>45&&pass%30==0)reverse(order.begin(),order.end());
@@ -167,6 +185,16 @@ int main(){
             for(auto &j:group)for(int n:j.path)occupy(n,1,occ);
         }
         cerr<<pass<<" overlaps "<<conflicts<<endl;
+#ifdef WIND_G
+        if(pass && conflicts && conflicts<best && conflicts<100){
+            // A partial route is diagnostic only and never goes to stdout.
+            best=conflicts;
+            ofstream trial("candidate.out");
+            auto saved=cout.rdbuf(trial.rdbuf());
+            for(int k:order)for(auto &j:jobs[k])output(j,k);
+            cout.rdbuf(saved);
+        }
+#endif
         if(pass&&!conflicts){
             for(int id:order)for(auto &j:jobs[id])output(j,id);
             return 0;

@@ -27,13 +27,13 @@ A leak monitor watches the central sump. The powered response to confirmed ingre
 
 ## What turns with the wing?
 
-The [fixed W1F head](../projects/wind/cad/W1F/README.md#fixed-wing-tip-assembly) sits on the wing axis. A shaped transition carries the crescent section up to the reflector. Four downward-facing transducers measure wind along paths that turn with the wing. The controller needs the wing angle to recover wind in boat coordinates. The [installed simulation](simulation-studies.md#what-wind-does-the-wing-tip-see) includes motion at the sensor and a trial model of the airflow there. I have left GPS and radio antenna locations open.
+The [W1G head](../projects/wind/cad/W1G/README.md) sits on the wing axis. Four upward-facing transducers use an overhead reflector. The controller needs the wing angle to recover wind in boat coordinates. The [installed simulation](simulation-studies.md#what-wind-does-the-wing-tip-see) includes motion at the acoustic midpoint and estimated airflow effects. GPS and radio antenna locations remain open.
 
 ## Where would solar charging go?
 
-I chose **deck-only solar** for H1. The [PD1 bench layout](../projects/power_distribution/cad/README.md) combines the PS1 supervisor, one maximum power point tracker, battery charging and switched supplies on one board. That keeps solar current out of the rotating mast joint. The [eight deck sections](energy.md#how-many-panels-need-separate-tracking) have separate leads. The same board supports both cell cuts. I fit four blocking channels for paired sections or eight for independent sections, with different links and fuses.
+I chose **deck-only solar** for H1. The [PD1 bench layout](../projects/power_distribution/cad/README.md) combines the PS1 supervisor, one maximum power point tracker, battery charging and switched supplies. That keeps solar current out of the rotating mast joint. The board can protect eight independent inputs. The [larger array](energy.md#how-many-panels-need-separate-tracking) needs a revised twelve-channel combiner and tests of input current, fault isolation and thermal limits.
 
-The [PV1 deck overlay](../projects/hull/cad/PV1/README.md) uses the eight independent inputs. Each section places twelve narrow cells in series. The port lane overlaps the reserved pump access, so I would isolate and remove it for service. The simulated installation includes 216 g for both laminates and 200 g for support equipment. The full battery stays aboard.
+The [PV2 deck overlay](../projects/hull/cad/PV2/README.md) uses twelve narrow cells in series per section. The port lane overlaps the reserved pump access, so I would isolate and remove it for service. The [assembled prototype](../projects/hull/cad/SC01/README.md) carries the full battery. The model allows 268 g for both laminates and 200 g for support equipment.
 
 The [charging interface](../models/science/solar.sysml) keeps PS1 responsible for load protection and the pack responsible for cell protection. VC1 receives charge status and decides whether a leg leaves enough energy to return. Removing the battery in daylight leaves a live source on deck. I need to prove local isolation of both sources and check that a charger fault cannot restart the drives.
 
@@ -67,6 +67,14 @@ I selected the [DFRobot FIT1034](https://www.dfrobot.com/product-3005.html) with
 
 ```sysml-view BlueDogScience::ServoPower direction=LR
 ```
+
+## How does the boat know where it can sail?
+
+I want the boat to carry a reviewed chart of its operating reach. The shore team selects the survey, marks exclusions and checks the relationship between the local river gauge and the elevation used for the chart. VC1, the onboard controller, reads a compact copy without needing a network connection. The [geographic requirements](../models/science/requirements.sysml) cover the chart, the river level service, the clearance calculation and the decision to request retrieval.
+
+A [USGS gauge](https://api.waterdata.usgs.gov/docs/ogcapi/migration/) reports height relative to its own zero. A [USACE station](https://cwms-data.usace.army.mil/cwms-data/data-query) can report a different elevation reference. The shore service needs a reviewed conversion for the selected reach. It sends an observation time, uncertainty and expiry with each update. The boat allows for further water loss before it gets home. If reports expire, it can use a previously approved low-water bound while the chart remains valid. Without either basis, it requests retrieval.
+
+There is no depth sounder in this configuration. A wrong survey can put the boat aground even with a perfect gauge reading. I would limit the first operation to surveyed water with a checked recovery route. Known and suspected weed beds can be marked as exclusions. The [weed-shedding checks](validation-plan.md#will-weed-slide-clear) still matter when vegetation moves.
 
 ## What stays ashore?
 

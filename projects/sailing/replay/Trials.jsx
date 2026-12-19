@@ -296,8 +296,8 @@ export function Ensemble({
               <PilotResults rows={rows} arms={result.arms} />
             ) : (
               <p>
-                {rows.filter((x) => x.metrics.terminal === "finish").length}{" "}
-                finishes · {mean("used_wh").toFixed(4)} Wh mean per attempt ·{" "}
+                {rows.filter((x) => safeFinish(x.metrics)).length} finishes ·{" "}
+                {mean("used_wh").toFixed(4)} Wh mean per attempt ·{" "}
                 {mean("eligible").toFixed(1)} eligible
               </p>
             )}
@@ -361,6 +361,18 @@ export function Ensemble({
   );
 }
 
+function safeFinish(m) {
+  const truth = m.geography?.truth;
+  return (
+    m.terminal === "finish" &&
+    (!truth ||
+      (!m.entered_exclusion &&
+        !m.collision &&
+        !truth.ground &&
+        !truth.restricted &&
+        !truth.vegetation))
+  );
+}
 function PilotResults({ rows, arms }) {
   const keys = Object.keys(arms),
     n = Math.floor(rows.length / keys.length);
@@ -371,16 +383,27 @@ function PilotResults({ rows, arms }) {
         {n} complete matched {n === 1 ? "seed" : "seeds"} · single legs · mean
         net Wh and valid readings per attempt. Interrupted runs can consume
         less. Wing and brake figures are mean mWh per attempt. Release power is
-        included in the wing total. Slip is total travel while asleep or disabled.
+        included in the wing total. Chart finishes exclude groundings,
+        vegetation and prohibited entries. Slip is total travel while asleep or
+        disabled.
       </p>
       <table>
         <thead>
           <tr>
-            {["Trial", "Finish", "Stalls", "Wh", "Valid", "Wh / useful", "Wing", "Release", "Slip rad", "Short s"].map(
-              (x) => (
-                <th key={x}>{x}</th>
-              ),
-            )}
+            {[
+              "Trial",
+              "Finish",
+              "Stalls",
+              "Wh",
+              "Valid",
+              "Wh / useful",
+              "Wing",
+              "Release",
+              "Slip rad",
+              "Short s",
+            ].map((x) => (
+              <th key={x}>{x}</th>
+            ))}
           </tr>
         </thead>
         <tbody>
@@ -390,13 +413,13 @@ function PilotResults({ rows, arms }) {
               .slice(0, n)
               .map((x) => x.metrics);
             const usable = a.reduce(
-              (s, x) => s + (x.terminal === "finish" ? x.integrated.valid : 0),
+              (s, x) => s + (safeFinish(x) ? x.integrated.valid : 0),
               0,
             );
             return (
               <tr key={k}>
                 <td>{k}</td>
-                <td>{a.filter((x) => x.terminal === "finish").length}</td>
+                <td>{a.filter(safeFinish).length}</td>
                 <td>
                   {a.filter((x) => x.worm_health.reason === "stall").length}
                 </td>
@@ -411,14 +434,16 @@ function PilotResults({ rows, arms }) {
                     ? (a.reduce((s, x) => s + x.used_wh, 0) / usable).toFixed(4)
                     : "—"}
                 </td>
-                {["busWh", "releaseWh", "holdSlipRad", "shortS"].map((field) => (
-                  <td key={field}>
-                    {(
-                      (a.reduce((s, x) => s + x.worm[field], 0) / n) *
-                      (field.endsWith("Wh") ? 1000 : 1)
-                    ).toFixed(3)}
-                  </td>
-                ))}
+                {["busWh", "releaseWh", "holdSlipRad", "shortS"].map(
+                  (field) => (
+                    <td key={field}>
+                      {(
+                        (a.reduce((s, x) => s + x.worm[field], 0) / n) *
+                        (field.endsWith("Wh") ? 1000 : 1)
+                      ).toFixed(3)}
+                    </td>
+                  ),
+                )}
               </tr>
             );
           })}

@@ -1,0 +1,35 @@
+{
+  "tooling": {
+    "count": 0,
+    "pairs_candidate": 10,
+    "pairs_not_checked": 0
+  },
+  "stock": {
+    "count": 0,
+    "pairs_candidate": 31,
+    "pairs_not_checked": 0
+  },
+  "Tip": {
+    "count": 0,
+    "pairs_candidate": 0,
+    "pairs_not_checked": 0
+  },
+  "Core": {
+    "count": 0,
+    "pairs_candidate": 0,
+    "pairs_not_checked": 0
+  },
+  "sha256": {
+    "W1F-Tip.json": "bff2a83f7716ca2ac038d694c530cfded04b5553987e232cbdf9b5635aa33c7d",
+    "Envelope.json": "88b18760cf4b433a639b9790c3fecddf10fff6aad9044099c7bf404239700da6",
+    "W1G_Wind.kicad_pcb": "6c5c4997a75e5de9bed6d2fc0f3d82f3d7f48cde5cd4c651c41aea34d0146aaa",
+    "Core.sc": "ce3ad0d90b0750d9148d1fb7028e302729cfa7c6eb8b5c882f7b84b2daa7b50c",
+    "Stock.sc": "ea5bb5f347317ed53f84f0975e13af37fdd2dfd70527dbd571aebbf8e22e7094",
+    "Tip.sc": "7a80e3c75d61ad8472ab18ee125672e4d7b4942e51a2682c8b6cf2f3fbc30d93",
+    "Tooling.sc": "22e97dbb8edb7bf9cc84fceb533ac7757e017f76baea6bf8abbb3f8f0e5b3a52",
+    "Core.step": "e62a3c33a05b06da6593cf2c706ec6a66126f9a7fbf9e48f92059ff31a7692db",
+    "Stock.step": "51145b3e992a2d8bbfd54cdfd95db14f5195e38ec7f526667e6a67e9ed6761f9",
+    "Tip.step": "daef62aabfefd64f0a7cb98fc72228d1cbf205e25de7c4551f295023774ef44e",
+    "Tooling.step": "fde42ca71bf19db8e0384fc2353f802609350444e98455d85813aaa5375d09a1"
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "pins": {
+    "count": 0,
+    "pairs_candidate": 17,
+    "pairs_not_checked": 0
+  },
+  "shoes": {
+    "count": 0,
+    "pairs_candidate": 39,
+    "pairs_not_checked": 0
+  },
+  "sha256": {
+    "Fit.json": "f6e1c65e83de59dace2d56f14a6e7543f7cc4391853541b5fef81b65650f34e0",
+    "Slices.json": "4493544e918763a817c485187b19d385dd8565b78236caf2fce99af66dccb0ff",
+    "Pads.csv": "4f1ec1d4b38f279aaff0f8b6449ccfcea085e1dc1ca7536c302602812a9ea6c2",
+    "check_dfm.py": "a544b06e0870626921f1ebedcb1246cae2f45d9aa0780700ef711cde18f3f59d",
+    "dfm.py": "4210e8551ce4c48cf2dc5a0e627bff7f7444f1cfb3799653f207fc438ec56615",
+    "masthead.py": "58e75fed0d891aa70ea6ae9635393dbf79000f8470d9186d9cd97993ba468264",
+    "p1s.py": "53a2dd74a18f3eeadf5dea3a0e709c0cef5e16febd523783cdb5c5c0b1116229",
+    "template.py": "09f537b16e7f19b3e03c5211d6dee491d842a3b76d9b71514523a5c369a0d323"
+  },
+  "runtime": "df402e904b2d227aef4718b908adcf3630241706"
+}

@@ -11,14 +11,14 @@ package BlueDogScienceSolar {
         attribute minimumDailyWh : Real = -budget.marginWh / duty.days;
         attribute assistMinimumDailyWh : Real = -BlueDogScienceBudget::hybrid.marginWh / duty.days;
         doc /* Two equal horizontal lanes in m. Split each length into
-         * one, two or four equal modules with independent parallel leads.
+         * six equal modules with independent parallel leads.
          * One centered spanwise laminate per wing face clear of the pivot.
          * Blank intervals for seams and inactive cells enter via efficiency.
          * Tube envelope as conservative circular above-deck obstruction. */
-        attribute deckLength : Real = 0.60;
-        attribute deckWidth : Real = 0.09;
-        attribute deckCenterX : Real = -0.10;
-        attribute innerY : Real = 0.055;
+        attribute deckLength : Real = 0.78;
+        attribute deckWidth : Real = 0.086;
+        attribute deckCenterX : Real = -0.12;
+        attribute innerY : Real = 0.037;
         attribute shaftRadius : Real = vessel.chassis.tubeRadius;
         attribute thicknessRatio : Real = vessel.chassis.wingThicknessRatio;
         attribute faceSpan : Real = 1.0;
@@ -53,20 +53,20 @@ package BlueDogScienceSolar {
     dependency scope from trial to vessel::deckSolar;
     dependency reserve from trial to BlueDogScienceRequirements::protectedReturn;
     port def Lane {
-        doc /* Four individually terminated sections per side. Keep the
+        doc /* Six individually terminated sections per side. Keep the
          * two poles of each accessible for configuration and fault tests.
          * Isolate illuminated leads before pack service. */
     }
     part def DeckArray {
         port portLane : Lane;
         port starboardLane : Lane;
-        attribute perSide : Integer = 4;
+        attribute perSide : Integer = 6;
         attribute sectionLengthM : Real = trial.deckLength / perSide;
         attribute sectionWidthM : Real = trial.deckWidth;
         doc /* Two passive laminates. Section leads allow series links
          * on PD1 or independent parallel strings with a higher voltage cut.
          * No wing generation or rotary charging interface. */
-        attribute arrayId : String = "PV1" {
+        attribute arrayId : String = "PV2" {
             doc /* Primary SC-01 deck candidate. Removable port lane for service. Unquoted narrow cut, one PD1 tracker. No forward energy credit.*/
         }
         attribute cellsInSeries : Integer = cutStudy.narrowCount;
@@ -86,7 +86,7 @@ package BlueDogScienceSolar {
             port leftLane : ~Lane;
             port rightLane : ~Lane;
             port combined;
-            doc /* Four paired 8S paths or eight independent 12S paths.
+            doc /* Twelve independent 12S paths. Require one branch fuse and reverse block per string. PD1 bench copper only supports eight paths. A revised combiner and current qualification are required.
              * Fused and reverse blocked before the J12 interruption. */
         }
         part tracker { port pvSum; port regulation; }

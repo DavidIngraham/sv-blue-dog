@@ -103,7 +103,7 @@ def test_science_is_the_published_design(rendered_site):
         archived = (pages / "archive" / f"{page}.md").read_text(encoding="utf-8")
         assert "sysml-report" not in source
         assert "Gorge baseline" in archived
-        for number in range(1, 21):
+        for number in range(1, 28):
             assert f"{prefix}{number:03d}" in source
     architecture = (pages / "architecture.md").read_text(encoding="utf-8")
     assert "rotatingMast" in architecture and "labCarrier" in architecture
@@ -135,7 +135,7 @@ def check_public_site(site):
     deck = json.loads(solar.split('id="data">', 1)[1].split("</script>", 1)[0])
     assert deck["blogHome"] == "index.html" and deck["wasm"]
     a = deck["installedWiring"]["array"]
-    assert a["arrayId"] == "PV1"
+    assert a["arrayId"] == "PV2"
     for j in deck["installedScenes"].values():
         p = j["integrated"]
         assert isclose(p["deckArea"] * p["efficiency"] * 1000, a["effectiveW"])

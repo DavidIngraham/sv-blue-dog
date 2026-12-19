@@ -155,7 +155,7 @@ package BlueDogScienceHull {
         doc /* SC-01-I1 virtual equipment and environment probes for SC-002, SC-004, SC-006, SC-009 and SC-020. Use K1 joint increments and the F1 face in the H1 frame. Mechanical compatibility unverified. Timing, propagation, battery sag, solar shading, acoustic error, drag and normalized lab response are synthetic sensitivity inputs. Pump off unless explicitly fitted for comparison. No launch, charging forecast or product credit.*/
         attribute version : String = "SC-01-I1";
         attribute keelVariant : String = "K1";
-        attribute windVariant : String = "W1F";
+        attribute windVariant : String = "W1G";
         attribute lab : String = "HAB-01A";
         attribute ais : String = "STM32WL33CCV6A";
         attribute motor : String = "DFRobot FIT1034";
@@ -210,16 +210,16 @@ package BlueDogScienceHull {
         attribute windClockDivisions : Real = 16;
         attribute simulatedLoadProof : Boolean = true;
         attribute windCircleM : Real = 0.030 {
-            doc /* Fixed W1F head on the rotating shaft. Can centres on chord and normal axes, adjacent paths at 45 degrees. acousticPathM is the vertical face gap. Dimensions in metres.*/
+            doc /* Upward W1G head on the rotating shaft. Can centres on chord and normal axes, adjacent paths at 45 degrees. acousticPathM is the vertical face gap. Dimensions in metres.*/
         }
-        attribute windHeadM : Real = 0.043;
-        attribute windMirrorM : Real = 0.042;
-        attribute windPostM : Real = 0.003;
+        attribute windHeadM : Real = 0.048;
+        attribute windMirrorM : Real = 0.056;
+        attribute windPostM : Real = 0.004;
         attribute windCanM : Real = 0.010;
-        attribute windLidM : Real = 0.0211;
+        attribute windLidM : Real = 0.008;
         attribute windPlateM : Real = 0.002;
         attribute windBlendM : Real = 0.060 {
-            doc /* Permanent tip transition from H1 crescent to underside of reflector. windArmM measures the acoustic midpoint above the wing tip.*/
+            doc /* Permanent tip transition from H1 crescent to upward can faces. windArmM measures the acoustic midpoint above the wing tip.*/
         }
         attribute windShear : Real = 0.10 {
             doc /* Uncalibrated height exponent above the rig reference. Distortion inputs are sensitivity assumptions only. Zero disables each effect independently.*/

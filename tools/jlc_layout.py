@@ -33,8 +33,9 @@ def extract(filename):
     holes = []
     pitches = []
     swd = board.FindFootprintByReference("SWD1")
-    if swd or Path(filename).stem in ("W1F_Wind", "Node_AIS"):
-        wind = Path(filename).stem == "W1F_Wind"
+    fixture_centres = {"W1F_Wind": (131.1, 81.9), "W1G_Wind": (130.0, 85.0)}
+    wind = Path(filename).stem in fixture_centres
+    if swd or wind or Path(filename).stem == "Node_AIS":
         assert (
             swd
             and swd.IsFlipped()
@@ -54,7 +55,8 @@ def extract(filename):
             a = swd.FindPadByNumber(str(i + 1))
             assert a and a.GetNetname() == name and p.ToMM(a.GetSize()) == (1.0, 1.0)
             assert set(a.GetLayerSet().Seq()) == {p.B_Cu, p.B_Mask}
-            x, y, k = (131.1, 81.9, -1) if wind else (112.0, 112.3, -1)
+            x, y = fixture_centres.get(Path(filename).stem, (112.0, 112.3))
+            k = -1
             assert p.ToMM(a.GetPosition()) == (
                 round(x + k * 1.27 * (1 - i % 3), 3),
                 round(y + k * 0.635 * (2 * (i // 3) - 1), 3),

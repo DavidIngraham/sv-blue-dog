@@ -18,6 +18,7 @@ const colors = {
 };
 const stamp = (t) => (t == null ? "—" : (t / 1000).toFixed(1) + " s");
 export function Coverage({
+  chart,
   coverage: c,
   initial,
   subject = "",
@@ -112,6 +113,9 @@ export function Coverage({
         </summary>
         <p>{r.text}</p>
         <code>{r.id}</code>
+        {chart && /^SC-02[1-7]$/.test(r.code) && (
+          <button onClick={chart}>Explore geographic trials</button>
+        )}
         <p>Allocated to {r.owners.join(", ")}</p>
         {r.checks.map((o) => (
           <p key={o.id}>

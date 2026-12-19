@@ -187,7 +187,91 @@ function masthead(rig, h, { stations, dimensions: d }) {
   return head;
 }
 
+// Quantized STEP coordinates are hundredths of a millimetre. Meshes stay
+// in one datum until translated to their CAD joint origins.
+function assembly(c, cad) {
+  const root = new T.Group(),
+    body = new T.Group(),
+    rig = new T.Group(),
+    rudder = new T.Group(),
+    head = new T.Group();
+  body.position.fromArray(c.cg).negate();
+  body.position.z += c.deck - cad.mast[2] / 1000;
+  root.add(body);
+  body.add(rig, rudder);
+  rig.position.fromArray(cad.mast).multiplyScalar(0.001);
+  rudder.position.fromArray(cad.helm).multiplyScalar(0.001);
+  rig.add(head);
+  head.position.z = (cad.face - cad.mast[2]) / 1000;
+  const colors = {
+    K1: 0xdedcd2,
+    Chassis: steel,
+    Wing: gold,
+    PV2: 0x153765,
+    Spar: dark,
+    W1G: white,
+    Rudder: blue,
+    Stock: steel,
+  };
+  for (const [name, [xyz, ix]] of Object.entries(cad.roots)) {
+    if (name === "PV2" && !c.array) continue;
+    const parent = ["Wing", "Spar", "W1G"].includes(name)
+      ? rig
+      : ["Stock", "Rudder"].includes(name)
+        ? rudder
+        : body;
+    const g = new T.BufferGeometry();
+    g.setAttribute("position", new T.Float32BufferAttribute(xyz, 3));
+    g.setIndex(ix);
+    g.scale(0.00001, 0.00001, 0.00001);
+    g.computeVertexNormals();
+    const offset =
+      parent === body ? new T.Vector3() : parent.position.clone().negate();
+    const mesh = add(parent, g, colors[name], ...offset.toArray());
+    mesh.name = name;
+    if (name === "W1G") {
+      const pos = g.getAttribute("position");
+      const rgb = [];
+      for (let i = 0; i < pos.count; i++) {
+        const z = pos.getZ(i) * 1000 - cad.face;
+        const r = Math.hypot(
+          pos.getX(i) * 1000 - cad.mast[0],
+          pos.getY(i) * 1000,
+        );
+        const color =
+          z >= 29
+            ? white
+            : r < 3
+              ? steel
+              : z >= -7 && z <= 0.01 && r < 20.1
+                ? dark
+                : z >= -8
+                  ? 0xc88936
+                  : white;
+        rgb.push(...new T.Color(color).toArray());
+      }
+      g.setAttribute("color", new T.Float32BufferAttribute(rgb, 3));
+      mesh.material.vertexColors = true;
+    }
+  }
+  return {
+    root,
+    head,
+    pose(f) {
+      root.position.fromArray(f.p);
+      const [x, y, z] = f.frd.map((v) => new T.Vector3(...v));
+      root.quaternion.setFromRotationMatrix(
+        new T.Matrix4().makeBasis(x, y.negate(), z.negate()),
+      );
+      rig.rotation.z = f.sail;
+      rudder.rotation.z = -f.rudder;
+    },
+  };
+}
+
 export function vessel(c) {
+  if (c.windHead?.cad) return assembly(c, c.windHead.cad);
+  // Historical portable rigs predate the SC-01 assembly.
   const root = new T.Group(),
     body = new T.Group();
   body.position.fromArray(c.cg).negate();

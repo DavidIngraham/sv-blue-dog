@@ -42,16 +42,16 @@ try {
     assert.equal(night.integrated.solar_wh, 0);
     await page.getByRole("button", { name: "Trial setup" }).click();
     await page.getByLabel("Scenario", { exact: true }).selectOption("upwind");
-    assert.equal(await page.getByLabel("Wing experiment").inputValue(), "pv1");
+    assert.equal(await page.getByLabel("Wing experiment").inputValue(), "pv2");
     await page.getByRole("button", { name: "Launch trial" }).click();
     await page.waitForFunction(
       () => +document.querySelector("canvas").dataset.ns >= 1000000000,
     );
-    await page.getByRole("button", { name: "W1F", exact: true }).click();
+    await page.getByRole("button", { name: "W1G", exact: true }).click();
     await page.getByText("APPARENT", { exact: true }).waitFor();
     await page
       .locator('button[aria-pressed="true"]')
-      .filter({ hasText: "W1F" })
+      .filter({ hasText: "W1G" })
       .waitFor();
     await page.screenshot({ path: file("wind-tip.png") });
     await page.getByRole("button", { name: "Twin", exact: true }).click();
@@ -129,7 +129,7 @@ try {
       ],
     }),
   );
-  assert.equal(c.requirements.length, 20);
+  assert.equal(c.requirements.length, 27);
   assert(c.parts.every((p) => !Object.values(p.dimensions).includes("?")));
   assert(c.results.Leak.observations["Gap retained"]);
   assert.equal(c.results.StuckDry.ingress.requested_ms, null);

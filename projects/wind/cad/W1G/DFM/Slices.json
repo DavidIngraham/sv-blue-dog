@@ -1,0 +1,162 @@
+{
+  "Coupon": {
+    "qty": 1,
+    "mm": [
+      39.998,
+      39.998,
+      6.0
+    ],
+    "source": "22e97dbb8edb7bf9cc84fceb533ac7757e017f76baea6bf8abbb3f8f0e5b3a52",
+    "mesh": "77069bc5c302e17d4aeaea91c670a32849e1383d4b52dbfabb55b0b999fae33d",
+    "project": "47742899abe5d99d891541c9120be7b72e5f06863a7e32cc8500e9a5514f8985",
+    "studio": "8c50e0341d1524dfe893efac48ca1f3e0ec0b7e959cce7b19b87794f117b6689",
+    "stats": [
+      "; model printing time: 35m 54s; total estimated time: 36m 14s",
+      "; total filament weight [g] : 6.08"
+    ]
+  },
+  "Nest": {
+    "qty": 1,
+    "mm": [
+      64.0,
+      63.999,
+      11.4
+    ],
+    "source": "22e97dbb8edb7bf9cc84fceb533ac7757e017f76baea6bf8abbb3f8f0e5b3a52",
+    "mesh": "5655486c3fdfa199f316a5292b9b6b8be6855de99b57b4fc67b3257226fe4596",
+    "project": "d48b050746e61ccda1db4885117bc235c065b1e4d34340693709ca8ddde751c3",
+    "studio": "8c50e0341d1524dfe893efac48ca1f3e0ec0b7e959cce7b19b87794f117b6689",
+    "stats": [
+      "; model printing time: 1h 51m 31s; total estimated time: 1h 51m 51s",
+      "; total filament weight [g] : 20.61"
+    ]
+  },
+  "Comb": {
+    "qty": 1,
+    "mm": [
+      63.99,
+      63.994,
+      2.4
+    ],
+    "source": "22e97dbb8edb7bf9cc84fceb533ac7757e017f76baea6bf8abbb3f8f0e5b3a52",
+    "mesh": "5824b2111caf8079cc8cc7fc5d8e2bf25d777c4b582989ba1dc2343dc75775e4",
+    "project": "8cf44045e3d711cba7ea2a44f026e9d281aa82f797d3bb632ddbb1c82daf36a1",
+    "studio": "8c50e0341d1524dfe893efac48ca1f3e0ec0b7e959cce7b19b87794f117b6689",
+    "stats": [
+      "; model printing time: 32m 40s; total estimated time: 33m 0s",
+      "; total filament weight [g] : 7.90"
+    ]
+  },
+  "Gauge": {
+    "qty": 4,
+    "mm": [
+      10.0,
+      10.0,
+      31.702
+    ],
+    "source": "22e97dbb8edb7bf9cc84fceb533ac7757e017f76baea6bf8abbb3f8f0e5b3a52",
+    "mesh": "b3140da8026e35a7daa4fe0c1d01fa8fa5615629bf9250a038cfce0d6cf6df6d",
+    "project": "d262aeecec2e5c133792aae9a5dcfdff16f0a1c395fb8b091d43f406bf327777",
+    "studio": "8c50e0341d1524dfe893efac48ca1f3e0ec0b7e959cce7b19b87794f117b6689",
+    "stats": [
+      "; model printing time: 47m 18s; total estimated time: 47m 37s",
+      "; total filament weight [g] : 2.35"
+    ]
+  },
+  "Seat": {
+    "qty": 1,
+    "mm": [
+      40.999,
+      40.999,
+      3.1
+    ],
+    "source": "ea5bb5f347317ed53f84f0975e13af37fdd2dfd70527dbd571aebbf8e22e7094",
+    "mesh": "6ffded39457263298db9d1e066000209370614ef44ef7d94b86d1ee917b2497d",
+    "project": "001b9f27d9884395111759107117c6b33a4c49f54a229942aa430ed2a619e0dd",
+    "studio": "8c50e0341d1524dfe893efac48ca1f3e0ec0b7e959cce7b19b87794f117b6689",
+    "stats": [
+      "; model printing time: 6m 56s; total estimated time: 7m 16s",
+      "; total filament weight [g] : 0.81"
+    ]
+  },
+  "Deck": {
+    "qty": 1,
+    "mm": [
+      48.0,
+      48.0,
+      6.7
+    ],
+    "source": "ea5bb5f347317ed53f84f0975e13af37fdd2dfd70527dbd571aebbf8e22e7094",
+    "mesh": "865b9ed4164181fe11fa321a9ec7a59eb070c297c9e321c718aa75a5d710868d",
+    "project": "6fa927c24801074ec392c37933894e5bf76905adf53788acc0462a8f96ff799a",
+    "studio": "8c50e0341d1524dfe893efac48ca1f3e0ec0b7e959cce7b19b87794f117b6689",
+    "stats": [
+      "; model printing time: 33m 45s; total estimated time: 34m 5s",
+      "; total filament weight [g] : 5.78"
+    ]
+  },
+  "Plug": {
+    "qty": 1,
+    "mm": [
+      16.3,
+      16.299,
+      36.0
+    ],
+    "source": "ea5bb5f347317ed53f84f0975e13af37fdd2dfd70527dbd571aebbf8e22e7094",
+    "mesh": "c1662d72c4bc160d1c1fa890bee6bcd4d31416f317d1582c01c49c66ec8bc047",
+    "project": "397f84b41023eac384affab91895199870eced2e409fe374421dab715d9b0215",
+    "studio": "8c50e0341d1524dfe893efac48ca1f3e0ec0b7e959cce7b19b87794f117b6689",
+    "stats": [
+      "; model printing time: 1h 25m 36s; total estimated time: 1h 25m 56s",
+      "; total filament weight [g] : 6.57"
+    ]
+  },
+  "Reflector": {
+    "qty": 1,
+    "mm": [
+      56.0,
+      55.992,
+      6.8
+    ],
+    "source": "ea5bb5f347317ed53f84f0975e13af37fdd2dfd70527dbd571aebbf8e22e7094",
+    "mesh": "fd545c3a6bda141df9537ea52098da44f954bc018fc2d1076ee153121b09b79e",
+    "project": "72f4aec6a4f49946e34ff978c54373bddd7ea9cf1009e877fc140507728a8017",
+    "studio": "8c50e0341d1524dfe893efac48ca1f3e0ec0b7e959cce7b19b87794f117b6689",
+    "stats": [
+      "; model printing time: 22m 28s; total estimated time: 22m 48s",
+      "; total filament weight [g] : 4.98"
+    ]
+  },
+  "Tip": {
+    "qty": 1,
+    "mm": [
+      121.567,
+      73.168,
+      29.224
+    ],
+    "source": "7a80e3c75d61ad8472ab18ee125672e4d7b4942e51a2682c8b6cf2f3fbc30d93",
+    "mesh": "bd80b5257862ab5a04e24a7976ce9a45edcb7f51ed68300bcbd98d15ae441e0d",
+    "project": "04d28e528e328e3f2bc04ffd406fbde7fdde932c970f87e214c1389f4d4f05d1",
+    "studio": "8c50e0341d1524dfe893efac48ca1f3e0ec0b7e959cce7b19b87794f117b6689",
+    "stats": [
+      "; model printing time: 47m 11s; total estimated time: 47m 31s",
+      "; total filament weight [g] : 23.29"
+    ]
+  },
+  "Core": {
+    "qty": 1,
+    "mm": [
+      211.567,
+      77.882,
+      55.3
+    ],
+    "source": "ce3ad0d90b0750d9148d1fb7028e302729cfa7c6eb8b5c882f7b84b2daa7b50c",
+    "mesh": "4fb5eec944f425f4b60ef248537223b6648b186d0cfa9d0605b908937b6eb31e",
+    "project": "432db94d066a2eed8da7219232f1f40894a3f0dbbe0eb4526cb4d24378fd0456",
+    "studio": "8c50e0341d1524dfe893efac48ca1f3e0ec0b7e959cce7b19b87794f117b6689",
+    "stats": [
+      "; model printing time: 2h 6m 24s; total estimated time: 2h 6m 44s",
+      "; total filament weight [g] : 69.68"
+    ]
+  }
+}

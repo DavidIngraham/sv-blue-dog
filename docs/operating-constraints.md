@@ -6,7 +6,7 @@
 
 I would start with a short, accessible reach and an independent reference. A good wind forecast at launch tells me little about the return current or who might be on the water when the next sample is due.
 
-For each visit I need to know what would make me call it off.
+For each visit I need to know what would make me call it off. I would check the survey footprint against the whole planned turn and the route back. A recent gauge reading only helps if I know how it relates to the local depth chart and how far the level could fall before recovery. When the link fails, I need a reviewed low-water allowance or a recovery plan that can be carried out without another reading.
 
 | Decision | Evidence I need | What would stop the visit |
 | --- | --- | --- |

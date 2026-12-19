@@ -5,6 +5,7 @@ mod current;
 mod drive_health;
 mod energy;
 mod estimators;
+pub mod geography;
 pub mod guidance;
 mod navigation;
 mod observation;
@@ -283,7 +284,7 @@ impl Controller {
         self.activity
     }
 
-    fn route(&mut self, b: &Belief, scan: &Packet, now: u64) -> bool {
+    fn route(&mut self, b: &Belief, scan: &Packet, now: u64, goal: &Intent) -> bool {
         let may_reuse = self.low_power == Some(LowPowerControl::Adaptive)
             && self.economy.is_some()
             && self.previous.mode == Mode::Sail
@@ -292,7 +293,7 @@ impl Controller {
             && timely_scan(scan, now)
             && b.nav_valid
             && b.heave_m(now).is_some();
-        if may_reuse && self.plan.reusable(b, &self.goal, self.tactics.target, now) {
+        if may_reuse && self.plan.reusable(b, goal, self.tactics.target, now) {
             return true;
         }
         let planning = self.tactics.started.is_none();
@@ -305,7 +306,7 @@ impl Controller {
         } else {
             self.planner
         };
-        let ok = self.tactics.guide(b, &self.goal, planner, now);
+        let ok = self.tactics.guide(b, goal, planner, now);
         if self.low_power == Some(LowPowerControl::Adaptive) {
             self.plan
                 .record(b, now, ok && planning && self.tactics.started.is_none());
@@ -324,6 +325,13 @@ impl Controller {
         }
     }
     pub fn step(&mut self, now: u64) -> Output {
+        self.step_chart(now, None)
+    }
+    fn step_chart(
+        &mut self,
+        now: u64,
+        geo: Option<(&mut geography::Navigator, &geography::Chart)>,
+    ) -> Output {
         #[cfg(feature = "host")]
         if let Some(watch) = self.inputs.water_watch {
             if watch.confirmed {
@@ -501,6 +509,11 @@ impl Controller {
                         }
                     }
                 }
+                let mut local_goal = self.goal;
+                if let Some((nav, map)) = geo.as_ref() {
+                    local_goal.corridor =
+                        map.tack_corridor(&b, self.goal.corridor, nav.log.stage_m);
+                }
                 let projected = b.y + 60. * b.vy;
                 let emergency = self.avoiding.filter(|(until, _)| now <= *until);
                 if b.y.abs() >= self.goal.limit
@@ -528,7 +541,7 @@ impl Controller {
                     self.tactics.target = target;
                     out.mode = Mode::Sail;
                     out.heading = target;
-                } else if !self.route(&b, &scan, now) {
+                } else if !self.route(&b, &scan, now, &local_goal) {
                     self.inhibit(Fault::Turn);
                 } else {
                     out.heading = self.tactics.target;
@@ -552,11 +565,24 @@ impl Controller {
                         state.guide(
                             *p,
                             &b,
-                            &self.goal,
+                            &local_goal,
                             &mut out,
                             scan.count == 0 && timely_scan(&scan, now),
                         );
                         unload = out.sail;
+                    }
+                }
+                if let Some((navigator, map)) = geo {
+                    if let Err(fault) = navigator.guard(
+                        map,
+                        &b,
+                        now,
+                        self.goal.end,
+                        self.goal.reserve,
+                        steering,
+                        &mut out,
+                    ) {
+                        self.inhibit(fault);
                     }
                 }
                 let proposal = (self.feedback)(
@@ -742,6 +768,14 @@ fn is_zero_health(n: &u8) -> bool {
     *n == 0
 }
 pub fn execute(c: &mut Controller, p: &mut impl Platform) -> Output {
+    execute_chart(c, p, None)
+}
+/// Run the same guarded control cycle on a board, native host or WASM.
+pub fn execute_chart(
+    c: &mut Controller,
+    p: &mut impl Platform,
+    geo: Option<(&mut geography::Navigator, &geography::Chart)>,
+) -> Output {
     let now = p.now_ms();
     #[cfg(feature = "host")]
     let previous = c.previous;
@@ -766,7 +800,7 @@ pub fn execute(c: &mut Controller, p: &mut impl Platform) -> Output {
         }
         c.inputs.receive(packet, now, c.epoch);
     }
-    let mut out = c.step(now);
+    let mut out = c.step_chart(now, geo);
     if p.now_ms().saturating_sub(now) >= 100 {
         c.inhibit(Fault::Deadline);
         out = Output {

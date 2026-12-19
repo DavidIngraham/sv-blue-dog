@@ -18,7 +18,7 @@ def test_science_stands_alone(science):
     data = report()
     assert data["configuration"] == "SC-01"
     assert not any("/archive/" in k or "gorge-challenge" in k for k in data["sources"])
-    assert len(data["verification_plan"]) == 20
+    assert len(data["verification_plan"]) == 27
     assert set(data["candidate_labs"]) == {
         "HAB-01A",
         "HAB-01B",
@@ -39,6 +39,7 @@ def test_science_stands_alone(science):
             and "SC-016" in text
             and "SC-017" in text
             and "SC-020" in text
+            and "SC-027" in text
         )
     sail, hybrid = data["cases"]["sail"], data["cases"]["hybrid"]
     for case in (sail, hybrid):

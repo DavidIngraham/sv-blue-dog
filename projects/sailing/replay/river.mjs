@@ -75,6 +75,12 @@ void main(){
  wake+=.38*(1.-smoothstep(.03,.3+.14*trail,side))*smoothstep(.26,.61,aft);
  float foam=noise2(r*43.+2.*detail)+noise2(r*133.);
  float white=wake*smoothstep(.28,1.45,foam)*exp(-trail*.56)*min(1.65,speed*1.52);
+ // Broken white streaks on high, steep fronts of the resolved wave field.
+ // Visual cue only. No artificial heave or force is added.
+ float front=max(0.,-dot(tilt,wind/max(length(wind),.01)));
+ float tips=smoothstep(.065,.23,wp.z)*smoothstep(.075,.20,front);
+ float fleck=fbm(p*vec2(4.,2.)+3.*tilt+detail);
+ white+=tips*smoothstep(.26,.68,fleck+.20*foam-.16)*smoothstep(4.,10.,length(wind));
  col=mix(col,vec3(.88,.97,.975),clamp(white,.0,.97));
  col=mix(col,vec3(.72,.825,.86),smoothstep(48.,380.,dist)*.78);
  gl_FragColor=vec4(col,1.);
@@ -350,7 +356,7 @@ export function river(canvas, c, array, windHead) {
       o.material?.dispose();
     });
   }
-  function setup(w, other) {
+  function setup(w, other, reach) {
     if (boat) {
       scene.remove(boat.root);
       release(boat.root);
@@ -360,10 +366,23 @@ export function river(canvas, c, array, windHead) {
     boat.root.traverse((o) => {
       if (o.isMesh) o.castShadow = o.receiveShadow = true;
     });
-    if (!world || w.scenario.bank !== world.scenario.bank) {
+    {
       release(land);
       land.clear();
-      terrain(land, w.scenario.bank, grain);
+      if (reach) {
+        // Only the physical scene sees the shifted shoreline. Chart controls
+        // and vessel planning continue to read the packaged survey.
+        for (const [x, y, u, v, , kind] of reach.truth) {
+          if (kind !== 2 && kind !== 3) continue;
+          const bank = kind === 2;
+          const patch = new T.Mesh(
+            new T.BoxGeometry(u - x, v - y, bank ? 1.6 : 0.09),
+            new T.MeshStandardMaterial({ color: bank ? 0x907c52 : 0x679b40 }),
+          );
+          patch.position.set((x + u) / 2, (y + v) / 2, bank ? 0 : 0.015);
+          land.add(patch);
+        }
+      } else terrain(land, w.scenario.bank, grain);
     }
     world = w;
     last = null;
@@ -458,7 +477,7 @@ export function river(canvas, c, array, windHead) {
         ? 15
         : view === "Bow"
           ? 0.41
-          : view === "W1F"
+          : view === "W1G"
             ? 0.32
             : 3.13) *
       Math.max(1, 0.67 / camera.aspect);
@@ -467,8 +486,10 @@ export function river(canvas, c, array, windHead) {
       y,
       z + (view === "Aerial" ? 0.02 : view === "Bow" ? 0.35 : 0.501),
     );
-    if (view === "W1F") {
-      boat.head.localToWorld(aim.set(0, 0, -windHead.dimensions.acousticPathM));
+    if (view === "W1G") {
+      boat.head.localToWorld(
+        aim.set(0, 0, windHead.dimensions.acousticPathM / 2000),
+      );
     } else if (view === "Bow") {
       aim.x += 0.64 * Math.cos(f.yaw);
       aim.y += 0.64 * Math.sin(f.yaw);

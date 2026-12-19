@@ -4,6 +4,30 @@ from tools.boat_analysis import sailing_loop as loop
 from . import passage
 
 
+def reciprocal(reach, end, elapsed_ms, forecast=False):
+    """Rotate geographic queries into the original package, preserving UTC and expiry."""
+    dt = elapsed_ms / 1000
+    p = reach["policy"]
+    return reach | dict(
+        policy=p
+        | dict(
+            home_from=end,
+            flow=[-x for x in p["flow"]],
+            start=p["start"] + elapsed_ms // 1000,
+            duration=p["duration"] - dt,
+        ),
+        truth=[]
+        if forecast
+        else [[end - u, -v, end - x, -y, z, k] for x, y, u, v, z, k in reach["truth"]],
+        actual_stage=reach["actual_stage"] - dt * reach["actual_fall"] / 3600,
+        levels=[
+            [max(0, t - elapsed_ms), l]
+            for t, l in reach["levels"]
+            if not forecast or t <= elapsed_ms
+        ],
+    )
+
+
 def predict(binary, batch, index, t, out, name, returning):
     """Run one ensemble per distinct reciprocal course at the block's resolution.
 
@@ -21,6 +45,16 @@ def predict(binary, batch, index, t, out, name, returning):
         key = (
             f"{s['name']}/{j['seed']}" if returning and "integrated" in j else s["name"]
         )
+        if "reach" in j:
+            key += f"/chart/{j['seed']}/{j['reach']['checksum']}"
+            r = j["reach"]
+            # No future messages or truth in the headway forecast.
+            chart = r | dict(
+                truth=[], levels=[pair for pair in r["levels"] if pair[0] == 0]
+            )
+            j = j | dict(
+                reach=chart if returning else reciprocal(chart, s["end"], 0, True)
+            )
         cases.setdefault(key, (course, j))
         targets.append(
             (

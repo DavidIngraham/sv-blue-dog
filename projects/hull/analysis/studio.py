@@ -8,7 +8,7 @@ from pathlib import Path
 from sysml_python import execution_session
 from tools.boat_analysis import hull_study, sailing_loop as loop
 from tools.boat_analysis.evidence.records import validate
-from . import survey, twin, righting, integrated
+from . import survey, twin, righting, integrated, geographic
 
 
 @execution_session()
@@ -19,8 +19,11 @@ def build(out, *, blog_home=None):
     sources = survey.fingerprints(
         Path(__file__).resolve(),
         Path(twin.__file__),
+        Path(geographic.__file__),
+        Path(geographic.reach.__file__),
         Path(righting.__file__),
         integrated.TIP,
+        *geographic.gorge.sources(),
         *twin.science.science_files(),
         *(p for p in replay.iterdir() if p.suffix in {".css", ".mjs", ".jsx", ".json"}),
     )
@@ -56,7 +59,9 @@ def build(out, *, blog_home=None):
         dict(
             batch=batch,
             coverage=coverage,
-            windHead=integrated.wind_head(twin.science.science_model()),
+            gorge=geographic.gorge.forcing(),
+            reaches=geographic.scenes(batch["config"]),
+            windHead=integrated.web_head(twin.science.science_model()),
             blogHome=blog_home,
             baselineRig=None,
             stations={},

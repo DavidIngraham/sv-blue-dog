@@ -17,8 +17,10 @@ const nodes = [
   ["Leak monitor", 326, 388],
   ["Local journal", 560, 388],
   ["Recovery", 794, 388],
+  ["Chart + level", 794, 281],
 ];
 const links = [
+  ["Clearance", "geography", "M718 281H638", 676, 268],
   ["Forcing", "wind current eta weather water_cg", "M169 33H247", 209, 21],
   [
     "Inflow",
@@ -54,8 +56,8 @@ const links = [
   [
     "Audit",
     "navigation_match current_match forecast_matches guidance_comparison contact_audit heave_truth_m",
-    "M637 281H794V56",
-    794,
+    "M610 260L745 195V56",
+    745,
     174,
   ],
   ["Tactics", "tactics", "M306 302V327H346V304", 401, 328],
@@ -148,6 +150,7 @@ function series(data, key) {
   return { min, max, states, values, packet };
 }
 function flowOf(k) {
+  if (k.startsWith("geography.truth.")) return "Audit";
   if (k.startsWith("integrated.")) {
     const field = k.split(".")[1];
     if (
@@ -258,6 +261,7 @@ const subjects = {
   Drives: "Drive",
   Sensors: "navigation",
   Controller: "core.vc1",
+  "Chart + level": "core.vc1",
   Navigation: "navigation",
   "Main bay": "compartments",
   "Leak monitor": "leakMonitor",

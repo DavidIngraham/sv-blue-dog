@@ -59,6 +59,12 @@ pub(super) struct Installation {
     sun_elevation_rad: f64,
     sun_bearing_rad: f64,
     shadow: f64,
+    #[serde(default)]
+    panels: Vec<[f64; 4]>,
+    #[serde(default)]
+    wing_box: [f64; 6],
+    #[serde(default)]
+    mast_x: f64,
     sea_drag: f64,
     deck_fraction: f64,
     receiver_recovery_ms: u64,
@@ -166,7 +172,7 @@ impl Installation {
         let p = self;
         p.version == "SC-01-I1"
             && p.keel_variant == "K1"
-            && p.wind_variant == "W1F"
+            && p.wind_variant == "W1G"
             && p.lab == "HAB-01A"
             && !p.motor.is_empty()
             && !p.ais.is_empty()
@@ -233,6 +239,18 @@ impl Installation {
                 < 1e-9
             && p.wind_circle_m > p.wind_post_m * 2.
             && p.wind_post_m > 0.
+            && (p.panels.is_empty()
+                || (p.panels.len() <= 32
+                    && p.panels.iter().all(|r| r[2] > r[0] && r[3] > r[1])
+                    && (p
+                        .panels
+                        .iter()
+                        .map(|r| (r[2] - r[0]) * (r[3] - r[1]))
+                        .sum::<f64>()
+                        - p.deck_area)
+                        .abs()
+                        < 1e-6
+                    && (0..3).all(|i| p.wing_box[i] < p.wing_box[i + 3])))
             && p.wind_circle_m + p.wind_can_m <= p.wind_head_m
             && p.wind_can_m > 0.
             && p.wind_mirror_m > p.wind_circle_m
@@ -881,6 +899,40 @@ impl Equipment {
         let local = b.q.conjugate() * sun;
         let shade = if p.active(Shadow, t) {
             0.
+        } else if !p.panels.is_empty() && local.z > 0. {
+            // Trace four rays per STEP section against the rotating wing envelope.
+            let (s, c) = b.sail.sin_cos();
+            let [x, y, z, u, v, h] = p.wing_box;
+            let dx = c * local.x + s * local.y;
+            let dy = c * local.y - s * local.x;
+            let clip = |a: f64, b: f64, d: f64| {
+                if d.abs() < 1e-10 {
+                    if a <= 0. && b >= 0. {
+                        (-f64::INFINITY, f64::INFINITY)
+                    } else {
+                        (1., -1.)
+                    }
+                } else {
+                    ((a / d).min(b / d), (a / d).max(b / d))
+                }
+            };
+            let mut blocked = 0;
+            for &[l, r, m, n] in &p.panels {
+                for i in [0.25, 0.75] {
+                    for j in [0.25, 0.75] {
+                        let a = l + (m - l) * i - p.mast_x;
+                        let b = r + (n - r) * j;
+                        let f = c * a + s * b;
+                        let g = c * b - s * a;
+                        let (lo, hi) = clip(x - f, u - f, dx);
+                        let (left, right) = clip(y - g, v - g, dy);
+                        if lo.max(left).max(z / local.z) <= hi.min(right).min(h / local.z) {
+                            blocked += 1;
+                        }
+                    }
+                }
+            }
+            1. - p.shadow * blocked as f64 / (4 * p.panels.len()) as f64
         } else {
             1. - p.shadow
                 * ((b.sail + std::f64::consts::FRAC_PI_2).sin() * local.x

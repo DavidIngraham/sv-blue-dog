@@ -129,13 +129,14 @@ def bound(model, course, forecast, t):
     return 0 < hours * 3600 <= t["homeLimitS"]
 
 
-def release(index, c, t, *, returning=False, forecasts=None):
+def release(index, c, t, *, returning=False, forecasts=None, geographic=None):
     """Bind fresh per-job authority before dispatch. Store rejected inputs too."""
     model = science_model()
     accepted = []
     log = []
     for label, j in index:
         s = j["scenario"]
+        chart = (geographic or {}).get(id(j))
         duration = 1000 * s["seconds"]
         watts = t["planningPackW"]
         start = c["initial"]
@@ -189,6 +190,14 @@ def release(index, c, t, *, returning=False, forecasts=None):
                 and forecast.get("expires", 0) >= now + duration
                 and bound(model, course, forecast, t)
             )
+        if "reach" in j:
+            if not chart or not chart["permitted"]:
+                inputs["ready"][0] = False
+            else:
+                inputs["home"] = max(inputs["home"], chart["decision"]["return_wh"])
+                inputs["segment"] = max(
+                    inputs["segment"], chart["decision"]["outward_wh"]
+                )
         ok = authorize(model, **inputs)
         log.append(
             dict(

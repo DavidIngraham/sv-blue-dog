@@ -1,0 +1,4 @@
+(sym_lib_table
+ (version 7)
+ (lib (name "Wind") (type "KiCad") (uri "${KIPRJMOD}/Wind.kicad_sym") (options "") (descr "W1 Wind G"))
+)

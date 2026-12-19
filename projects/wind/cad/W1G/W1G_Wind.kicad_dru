@@ -1,0 +1,15 @@
+(version 1)
+# JLCPCB 4-layer FR4, 1 oz outer copper, routed profile. See https://jlcpcb.com/capabilities/pcb-capabilities
+(rule "JLC different-net SMD pads"
+  (condition "A.Type == 'Pad' && B.Type == 'Pad' && A.Pad_Type == 'SMD' && B.Pad_Type == 'SMD'")
+  (constraint clearance (min 0.15mm)))
+# KiCad evaluates hole pairs symmetrically. Check via against PTH separately in tools/jlc_layout.py.
+(rule "JLC plated component holes"
+  (condition "A.Type == 'Pad' && A.Pad_Type == 'Through-hole' && B.Type != 'Via'")
+  (constraint hole_clearance (min 0.30mm)))
+(rule "JLC component annulus"
+  (condition "A.Type == 'Pad' && A.Pad_Type == 'Through-hole'")
+  (constraint annular_width (min 0.15mm)))
+(rule "JLC component hole pair"
+  (condition "A.Type == 'Pad' && B.Type == 'Pad'")
+  (constraint hole_to_hole (min 0.45mm)))

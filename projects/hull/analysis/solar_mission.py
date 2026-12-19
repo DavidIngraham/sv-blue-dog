@@ -1,9 +1,9 @@
-"""Couple PV1 with propulsion, sensor duty, sampling and the protected return."""
+"""Couple PV2 with propulsion, sensor duty, sampling and the protected return."""
 
 from pathlib import Path
 import argparse
 from sysml_python import execution_session
-from . import beat, beat_mission, integrated as sim, pv1, matched
+from . import beat, beat_mission, integrated as sim, pv2, matched
 
 FAST = "hold-wide-fast"
 OPTIONS = {
@@ -28,12 +28,12 @@ def sources():
     return sim.fingerprints(
         *[
             Path(m.__file__).resolve()
-            for m in (pv1, pv1.deck_cells, beat, beat_mission, matched)
+            for m in (pv2, pv2.deck_cells, beat, beat_mission, matched)
         ],
         Path(__file__).resolve(),
         sim.solar.WEATHER,
-        pv1.CAD / "PV1.step",
-        pv1.CAD / "PV1.sc",
+        pv2.CAD / "PV2.step",
+        pv2.CAD / "PV2.sc",
     )
 
 
@@ -43,7 +43,7 @@ def run(out, winner=None):
     out.mkdir(exist_ok=False, parents=True)
     m = sim.science.science_model()
     p = beat.settings(m)
-    q = sim.candidate(array=pv1.design(m))
+    q = sim.candidate(array=pv2.design(m))
     binary = sim.loop.build()
     seeds = list(range(4101, 4113) if not winner else range(4201, 4213))
     info = dict(

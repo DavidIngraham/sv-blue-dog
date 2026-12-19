@@ -142,7 +142,7 @@ function Traffic({ f, limit }) {
   );
 }
 
-export function Installation({ r, wiring, scenes, plot, start, close }) {
+export function Installation({ chart, r, wiring, scenes, plot, start, close }) {
   const f = r.f,
     e = f.integrated,
     p = r.job.integrated,
@@ -258,6 +258,35 @@ export function Installation({ r, wiring, scenes, plot, start, close }) {
             ))}
           </details>
         ))}
+        {wiring.geographic && (
+          <section>
+            <h3>Geographic navigation</h3>
+            <p>
+              VC1 · geography.rs · offline chart and gauge relay. The checks
+              below are planned. The trial is a virtual approximation.
+            </p>
+            <button onClick={chart}>Open reach planner</button>
+            {f.geography && (
+              <button
+                onClick={() =>
+                  plot([
+                    "geography.stage_m",
+                    "geography.ukc_m",
+                    "geography.return_wh",
+                    "geography.reason",
+                  ])
+                }
+              >
+                Chart → guidance
+              </button>
+            )}
+            {wiring.geographic.map((q) => (
+              <p key={q.code}>
+                <b>{q.code}</b> {q.text} {q.checks[0].code} · {q.checks[0].text}
+              </p>
+            ))}
+          </section>
+        )}
         {wiring.requirements.map((q) => (
           <details key={q.code}>
             <summary>

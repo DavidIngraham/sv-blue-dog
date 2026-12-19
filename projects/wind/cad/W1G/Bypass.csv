@@ -1,0 +1,7 @@
+Supply pin,Capacitor,Net,Pad centers mm,Top path mm
+U6.14,C30,VM,1.681,1.848
+U2.14,C14,V5,2.638,3.524
+U7.14,C32,V5,2.109,2.46
+U8.14,C74,V5,4.665,8.261
+U3.8,C16,AV33,1.918,2.217
+U1.21,C10,VDDA,2.572,3.017

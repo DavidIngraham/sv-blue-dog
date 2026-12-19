@@ -1,0 +1,19 @@
+{
+  "yawDeg": [
+    -45,
+    -20,
+    0,
+    20,
+    45
+  ],
+  "projectedMm2": [
+    6006.86,
+    4157.31,
+    2959.81,
+    4157.32,
+    6006.84
+  ],
+  "meanWidthMm": 84.225,
+  "minSampledRadialWallMm": 2.184,
+  "sourceSha256": "796555fdc860858b6b16daffe9fed46a52e25686d7082b3404fb9fcfd7f9c796"
+}

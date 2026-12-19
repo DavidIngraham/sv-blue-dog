@@ -226,6 +226,10 @@ def inventory(model, registry):
     def connection(e):
         ends = endpoints(e)
         status = {
+            "chartInput": "Approximate",
+            "stageInput": "Approximate",
+            "routeCheck": "Approximate",
+            "traverseGuard": "Approximate",
             "waterAlarm": "Approximate",
             "monitoredSpace": "Approximate",
             "observation": "Missing",

@@ -7,10 +7,9 @@ import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 from matplotlib.patches import Circle, FancyBboxPatch
-from wind_circuit import DEST, WORK, DNP
 
 
-def draw():
+def draw(dest, work, dnp, revision="F"):
     """Show the front in local mm, probe numbers, IC pin one and link assignments."""
     plt.rcParams["pdf.fonttype"] = 42
     ink = "#132f42"
@@ -27,14 +26,18 @@ def draw():
     def legend(x, y, t, size=10, color=ink, weight="normal"):
         fig.text(x, y, t, fontsize=size, color=color, weight=weight, va="center")
 
-    legend(0.045, 0.953, "BLUE DOG    /    W1    +    REV F", 13, blue, "bold")
+    legend(
+        0.045, 0.953, f"BLUE DOG    /    W1    +    REV {revision}", 13, blue, "bold"
+    )
     legend(0.377, 0.953, "COMPONENT SIDE     /     A AT TOP", 10, muted, "bold")
-    parts = json.loads((WORK / "initial.json").read_text())["parts"]
-    centers = json.loads((WORK / "centers.json").read_text())
-    with (DEST / "Pads.csv").open() as stream:
+    parts = json.loads((work / "initial.json").read_text())["parts"]
+    centers = json.loads((work / "centers.json").read_text())
+    with (dest / "Pads.csv").open() as stream:
         nets = {r["Contact"]: r["Net"] for r in csv.DictReader(stream)}
-    with (DEST / "Placement.csv").open() as stream:
+    with (dest / "Placement.csv").open() as stream:
         for r, value, x, y, angle, fp in list(csv.reader(stream))[1:]:
+            if r == "SWD1":
+                continue
             x, y = float(x), float(y)
             w, h = parts[r][2:]
             if r.startswith("TP"):
@@ -52,6 +55,10 @@ def draw():
                 )
                 continue
             if r.startswith("J"):
+                if revision == "G" and r == "J1":
+                    ax.add_patch(Circle((20, 20), 2.6, fc="white", ec=teal, lw=1))
+                    ax.add_patch(Circle((20, 20), 2, fc=gold, ec=ink, lw=0.7))
+                    ax.text(20, 20, "POST", size=8, ha="center", va="center", color=ink)
                 for i, s in enumerate(
                     ["5", "G", "T", "R"] if r == "J1" else ["P", "M"], 1
                 ):
@@ -70,14 +77,14 @@ def draw():
                 continue
             fill = (
                 "white"
-                if r in DNP
+                if r in dnp
                 else ink
                 if r.startswith("U")
                 else teal
                 if r in ["R1", "R2", "R3"]
                 else "#cfdfe6"
             )
-            c = blue if r in DNP else "white" if fill in (ink, teal) else ink
+            c = blue if r in dnp else "white" if fill in (ink, teal) else ink
             ax.add_patch(
                 FancyBboxPatch(
                     (x - w / 2 + 0.09, y - h / 2 + 0.09),
@@ -85,9 +92,9 @@ def draw():
                     h - 0.18,
                     boxstyle="round,pad=0,rounding_size=.12",
                     fc=fill,
-                    ec=blue if r in DNP else muted,
+                    ec=blue if r in dnp else muted,
                     lw=0.55,
-                    ls="--" if r in DNP else "-",
+                    ls="--" if r in dnp else "-",
                 )
             )
             ax.text(
@@ -150,7 +157,12 @@ def draw():
             0.224,
             "WIRING",
             [
-                ("J1", "5 V, ground, TX, RX from left"),
+                (
+                    "J1",
+                    "Top 5 V, GND   /   Below TX, RX"
+                    if revision == "G"
+                    else "5 V, ground, TX, RX from left",
+                ),
                 ("J2–5", "A, C, B, D clockwise"),
                 ("P   M", "Keep both terminals floating"),
             ],
@@ -162,10 +174,12 @@ def draw():
             legend(0.694, yy, key, 9, blue, "bold")
             legend(0.771, yy, t, 9)
     legend(0.694, 0.053, "40 mm PCB    /    Enlarged for reference", 8, muted)
-    fig.savefig(DEST / "W1-Locator.pdf")
-    fig.savefig(WORK / "locator.png", dpi=96)
+    fig.savefig(dest / "W1-Locator.pdf")
+    fig.savefig(work / "locator.png", dpi=96)
     plt.close(fig)
 
 
 if __name__ == "__main__":
-    draw()
+    from wind_circuit import DEST, WORK, DNP
+
+    draw(DEST, WORK, DNP)

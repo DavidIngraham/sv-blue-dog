@@ -45,6 +45,12 @@ pub struct Swell {
 #[derive(Clone, Copy, Serialize, Deserialize)]
 #[serde(deny_unknown_fields)]
 pub struct Jonswap {
+    /// Explicit, unreleased Hatchery stress mode, Gaussian sigma at the peak.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub stress_spread_deg: Option<f64>,
+    /// Uniform trial depth in metres. Absent preserves deep-water experiments.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub depth: Option<f64>,
     pub gamma: f64,
     pub exponent: f64,
     pub lower: f64,
@@ -84,6 +90,9 @@ pub struct Scenario {
     pub noise: f64,
 }
 impl Scenario {
+    pub fn stress(&self) -> bool {
+        self.jonswap.is_some_and(|j| j.stress_spread_deg.is_some())
+    }
     pub fn combined_hs(&self) -> f64 {
         self.jonswap
             .and_then(|j| j.swell)
@@ -99,12 +108,12 @@ impl Scenario {
             && self.heading.abs() <= PI
             && (0.0..=2.).contains(&self.launch_speed)
             && self.launch_trim.abs() <= 1.57
-            && self.wind.length() <= 16.
+            && self.wind.length() <= if self.stress() { 17. } else { 16. }
             && self.current.length() <= 2.
             && self.current.z == 0.
             && self.wind.z == 0.
             && (0.0..=1.).contains(&self.gust)
-            && (0.0..=0.6).contains(&self.hs)
+            && (0.0..=if self.stress() { 1.65 } else { 0.6 }).contains(&self.hs)
             && (1.0..=15.).contains(&self.period)
             && self.direction.abs() <= TAU
             && self.onset >= 0.
@@ -136,6 +145,8 @@ pub fn uniform(seed: u64, stream: u64, i: u64) -> f64 {
 }
 #[derive(Serialize, Clone, Debug)]
 pub struct Wave {
+    #[serde(skip)]
+    bed: f64, // exp(-2 k h), zero in deep water
     pub a: f64,
     pub k: V,
     pub sigma: f64,
@@ -177,6 +188,16 @@ fn density(r: f64, gamma: f64) -> f64 {
     r.powi(-5) * (-1.25 * r.powi(-4)).exp() * gamma.powf(peak)
 }
 
+fn dispersion(deep: f64, depth: Option<f64>) -> f64 {
+    let Some(h) = depth else { return deep };
+    let mut k = deep.max((deep / h).sqrt());
+    for _ in 0..8 {
+        let t = (k * h).tanh();
+        k -= (k * t - deep) / (t + k * h * (1. - t * t));
+    }
+    k
+}
+
 impl Swell {
     fn append(
         self,
@@ -188,7 +209,12 @@ impl Swell {
         stream: u64,
         waves: &mut Vec<Wave>,
     ) -> Result<System, &'static str> {
-        if !(0.0..=0.6).contains(&self.hs)
+        if !(0.0..=if spec.stress_spread_deg.is_some() {
+            1.65
+        } else {
+            0.6
+        })
+            .contains(&self.hs)
             || !(1.0..=15.).contains(&self.period)
             || self.direction.abs() > TAU
             || !(1.0..=7.).contains(&self.gamma)
@@ -200,6 +226,15 @@ impl Swell {
         let lo = spec.lower / self.period;
         let hi = spec.upper / self.period;
         let n = spec.directions;
+        let spread = spec.stress_spread_deg;
+        if spread.is_some_and(|v| {
+            !(1.0..=40.).contains(&v)
+                || n != 1
+                || spec.swell.is_some()
+                || self.hs > 0.16 * self.period.powi(2)
+        }) {
+            return Err("Stress trials require one train, one ray per bin and limited steepness");
+        }
         let step = (hi / lo).ln() / bins as f64;
         let mut sum = 0.;
         if self.hs > 0. {
@@ -208,19 +243,41 @@ impl Swell {
                 // frequency per row would make the rays phase-lock at a buoy.
                 for j in 0..n {
                     let u = ((i + j) % n) as f64 + 0.5;
-                    let r = spec.lower * (step * (i as f64 + u / n as f64)).exp();
+                    let (r, width, offset) = if let Some(sd) = spread {
+                        // One seeded direction per frequency. Use independent
+                        // stratified frequencies and exact bin widths in f/fp.
+                        let edge = |q: f64| {
+                            spec.lower + (spec.upper - spec.lower) * (q / bins as f64).powf(1.35)
+                        };
+                        let a = edge(i as f64);
+                        let width = edge((i + 1) as f64) - a;
+                        let draw = |stream| uniform(seed, stream, i as u64);
+                        let r = a + width * (0.15 + 0.7 * draw(41));
+                        let normal = (-2. * (1. - draw(42)).ln()).sqrt() * (TAU * draw(43)).sin();
+                        (r, width, normal * sd.to_radians() * r.sqrt())
+                    } else {
+                        let r = spec.lower * (step * (i as f64 + u / n as f64)).exp();
+                        let angle = ((j as f64 + 0.5) / n as f64 - 0.5) * PI;
+                        (r, r, angle)
+                    };
                     let sigma = TAU * r / self.period;
-                    let offset = ((j as f64 + 0.5) / n as f64 - 0.5) * PI;
+
                     let d = self.direction + offset;
-                    let k = V::new(d.cos(), d.sin(), 0.) * sigma.powi(2) / gravity;
+                    let magnitude = dispersion(sigma.powi(2) / gravity, spec.depth);
+                    let k = V::new(d.cos(), d.sin(), 0.) * magnitude;
                     let omega = sigma + k.dot(current);
                     if omega <= 0.5 * sigma {
                         return Err("Opposing current blocks this spectrum. Reduce current or increase peak period.");
                     }
                     // d(f/fp) = r d(log f). Constant factors cancel in normalization.
-                    let weight = r * density(r, self.gamma) * offset.cos().powf(self.exponent);
+                    let weight = if spread.is_some() {
+                        width * density(r, self.gamma)
+                    } else {
+                        r * density(r, self.gamma) * offset.cos().powf(self.exponent)
+                    };
                     sum += weight;
                     waves.push(Wave {
+                        bed: spec.depth.map_or(0., |h| (-2. * magnitude * h).exp()),
                         a: weight.sqrt(),
                         k,
                         sigma,
@@ -254,13 +311,16 @@ impl World {
         let mut systems = vec![];
         let mut sum = 0.;
         if let Some(spec) = s.jonswap {
-            if !(0.3..=0.9).contains(&spec.lower)
+            if spec
+                .depth
+                .is_some_and(|h| !(0.5..=1000.).contains(&h) || s.combined_hs() > 0.5 * h)
+                || !(0.3..=0.9).contains(&spec.lower)
                 || !(1.2..=4.).contains(&spec.upper)
                 || !(1..=16).contains(&spec.directions)
                 || bins < 8
-                || s.combined_hs() > 0.6
+                || s.combined_hs() > if s.stress() { 1.65 } else { 0.6 }
             {
-                return Err("Invalid JONSWAP band, grid, or combined height above 0.6 m");
+                return Err("Invalid JONSWAP band, grid, or combined height for this trial");
             }
             let sea = Swell {
                 hs: s.hs,
@@ -288,6 +348,7 @@ impl World {
                         f.powi(-5) * (-1.25 * f.powi(-4)).exp() * if j == 0 { 2. } else { 1. };
                     sum += weight;
                     waves.push(Wave {
+                        bed: 0.,
                         a: weight.sqrt(),
                         k,
                         sigma,
@@ -330,13 +391,79 @@ fn sample_waves(waves: &[Wave], p: V, t: f64) -> Sample {
         let (s, c) = (w.k.dot(p) - w.omega * t + w.phase).sin_cos();
         let k = w.k.length();
         let d = w.k / k;
-        let u = w.a * w.sigma * (k * p.z.min(0.)).exp();
+        let e = (k * p.z.min(0.)).exp().max(w.bed.sqrt());
+        let image = if w.bed == 0. { 0. } else { w.bed / e };
+        let u = w.a * w.sigma / (1. - w.bed);
+        let horizontal = d * (e + image);
+        let vertical = V::Z * (e - image);
         r.height += w.a * c;
         r.slope -= w.k * (w.a * s);
-        r.orbital += u * (d * c + V::Z * s);
-        r.accel += u * w.sigma * (d * s - V::Z * c);
+        r.orbital += u * (horizontal * c + vertical * s);
+        r.accel += u * w.sigma * (horizontal * s - vertical * c);
     }
     r
+}
+
+#[test]
+fn stress_spectrum_preserves_height_and_band() {
+    let mut waves = Vec::new();
+    let spec = Jonswap {
+        stress_spread_deg: Some(17.),
+        gamma: 3.,
+        lower: 0.78,
+        upper: 1.45,
+        depth: None,
+        swell: None,
+        directions: 1,
+        exponent: 0.,
+    };
+    let sea = Swell {
+        hs: 1.3,
+        period: 3.2,
+        gamma: 3.,
+        exponent: 0.,
+        direction: 0.,
+    };
+    sea.append(spec, 16, 9.81, -V::X * 0.85, 7, 1, &mut waves)
+        .unwrap();
+    assert_eq!(waves.len(), 16);
+    let m0 = waves.iter().map(|w| w.a * w.a / 2.).sum::<f64>();
+    assert!((4. * m0.sqrt() - sea.hs).abs() < 1e-12);
+    assert!(waves
+        .iter()
+        .all(|w| (spec.lower..spec.upper).contains(&(w.sigma * sea.period / TAU))));
+    assert!(sea
+        .append(
+            Jonswap {
+                stress_spread_deg: None,
+                ..spec
+            },
+            16,
+            9.81,
+            V::ZERO,
+            7,
+            1,
+            &mut waves
+        )
+        .is_err());
+}
+
+#[test]
+fn finite_depth_and_impermeable_bed() {
+    for h in [0.5, 3.6, 100.] {
+        let k = dispersion(0.2, Some(h));
+        assert!((k * (k * h).tanh() - 0.2).abs() < 1e-10);
+        let w = Wave {
+            a: 0.1,
+            k: V::X * k,
+            bed: (-2. * k * h).exp(),
+            sigma: 1.,
+            omega: 1.,
+            phase: PI / 2.,
+        };
+        let sample = sample_waves(&[w], -V::Z * h, 0.);
+        assert!(sample.orbital.z.abs() < 1e-12);
+    }
 }
 
 #[test]
@@ -352,6 +479,7 @@ fn jonswap_peak_and_tails() {
 #[test]
 fn crest_quadrature_and_velocity() {
     let w = Wave {
+        bed: 0.,
         a: 0.2,
         k: V::X,
         sigma: 3.,
@@ -365,6 +493,7 @@ fn crest_quadrature_and_velocity() {
     assert!((a.orbital.x - 0.6 / 1f64.exp()).abs() < 1e-12);
     assert!((a.accel.z + 1.8 / 1f64.exp()).abs() < 1e-12);
     let w = Wave {
+        bed: 0.,
         a: 0.2,
         k: V::X,
         sigma: 3.,

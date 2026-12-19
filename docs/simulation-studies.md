@@ -6,6 +6,53 @@ Will the lab fit? Can the boat get to a scheduled visit and back? Can it steer e
 
 The [HAB and methane research study](ecological-sampling.md) uses literature and a bounded HAB dataset snapshot to identify sampling needs. Its methane extension compares mobile dissolved-gas maps, floating chambers and fixed stations, with no methane dataset reanalysis or numerical ranking. It is a qualitative scientific-system analysis, not an ecological simulation or evidence of a vessel payload's performance.
 
+## How much does the chart change a sampling leg?
+
+The [installed simulator](https://davidingraham.github.io/sv-blue-dog/solar.html) uses [NOAA chart features](../evidence/course/2026-10-11/sources.json) near 45.694785° N, 121.682784° W. In 3,072 two-metre cells the chart gives 1,076 land cells and 1,996 wet cells with lower depth bounds of 1.8 or 3.6 m. Chart depth is a conservative proxy for scoring. I test a shoreline shifted 3 m west and 2 m north, a 25 cm depth reduction, a 15 cm stage overestimate and an unreported vegetation patch. These are sensitivity cases. The true errors and local gauge transfer remain unknown.
+
+### How large are the waves in the chart trial?
+
+I used two pairs of [NOAA hourly winds](https://www.ncei.noaa.gov/pub/data/noaa/isd-lite/) from The Dalles. The hour ending at 23 UTC on 16 June 2024 gives 6.7 m/s, following 6.7 m/s. At 02 UTC on 12 August 2023 the wind was 10.8 m/s, following 11.3 m/s. All four winds came from the west. At the chart origin, open water extends 8.66 km west but only 2.73 and 1.81 km ten degrees either side. The station is a regional proxy.
+
+The [wave calculation](../projects/hull/analysis/gorge.py) uses [fetch-limited wave growth](https://personalpages.manchester.ac.uk/staff/david.d.apsley/lectures/hydraulics3/WavesStatistics.pdf#page=15). I give half the variance weight to the prior wind over the long corridor and half to the current wind over the mean side distance. The two directional spectra have independent phases. Combined significant heights are 0.25 and 0.42 m, with longer peak periods of 2.42 and 2.88 seconds. Both use a uniform 3.6 m depth for dispersion and orbital motion and a trial opposing current of 0.18 m/s. No wave gauge validates these estimates. Breaking, refraction over banks, vessel wakes and local wind acceleration remain open.
+
+I also put a second chart 115 m south of the [Spring Creek Hatchery park marker](https://wa.gov/parks/spring-creek-hatchery-state-park). The longest of three tested fetches spans 7.40 km toward 250°. The 04 UTC wind on 20 July 2021 was 12.9 m/s after 13.4 m/s. **Hatchery sets** combines 2.09 and 2.89 second peaks at a 10° crossing angle, 0.49 m combined significant height, a 5.4 m depth and 0.40 m/s of assumed opposing flow.
+
+I used the [Hood River foil simulator](https://usedwatersports.com/downwind-sim/hood-river/) as a separate high-wave benchmark. Its [published JavaScript](https://usedwatersports.com/downwind-sim/hood-river/assets/index-CFMXxsyn.js) uses a JONSWAP wind-wave spectrum. Significant height here means four times the standard deviation of the linear surface. The peak factor γ controls how tightly energy concentrates near the peak period. Frequency limits are multiples of the peak frequency.
+
+| Reference case | Wind / opposing current (m/s) | Significant height | Peak period | γ | Angular spread at peak | Frequency band |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Marginal | 9.3 / 0.60 | 0.95 m | 2.9 s | 2.5 | 20° | 0.80–1.50 |
+| Classic | 12.9 / 0.85 | 1.30 m | 3.2 s | 3.0 | 17° | 0.78–1.45 |
+| Extreme | 17.0 / 1.30 | 1.65 m | 3.6 s | 3.3 | 15° | 0.80–1.35 |
+
+Each benchmark uses 16 components. The reference places one frequency in each uneven bin, weights energy by bin width, and draws a Gaussian heading whose spread increases with the square root of relative frequency. The spectral peak widths are 0.07 below and 0.09 above the peak. Blue Dog matches those linear targets with its own seeded draws. Classic gives about 16 m between deep-water peak crests. The reference also sharpens and skews crests and varies amplitude by position. Blue Dog keeps linear forces and uses broken foam as a visual cue. These are unvalidated stress inputs, excluded from mission release. The ordinary 0.60 m height limit remains in force.
+
+I compared PV2 on four pilots and four matched seeds per mode over a 50 m eastbound leg. In the breeze, ordinary guidance finished clear in 16 of 16 cases and chart guidance in 12 of 16, with four maneuver vetoes. The shifted chart gave the same counts. Both modes encountered the hidden vegetation on all 16 attempts. On both Hatchery maps all attempts with the wind-based forcing left the boat model's validity range. In another 96 runs using the reference spectra the release check refused all three configurations. The marginal case ended with 24 waits for assistance and eight model-limit stops. All 64 classic and extreme attempts left the model range. These stops cannot predict capsizing or survival.
+
+I compared the [PV1 installation with and without geographic guidance](../projects/hull/analysis/geographic.md) on 13 synthetic reaches. Each pair used the same pilot, weather, hazards and seed. Eight seeds and four pilots gave 416 pairs. These are deliberately difficult short legs. The proportions describe this experiment and cannot predict the probability of a river accident. I ran the challenge even when the geographic screen would have withheld release.
+
+| PV1 challenge | Original finishes clear of hazards | With geographic guidance |
+| --- | ---: | ---: |
+| Open water | 32/32 | 32/32 |
+| Mapped sandbar, island and vegetation | 0/96 | 96/96 |
+| Falling level | 0/32 | 30/32 |
+| Expired report with a low-water fallback | 0/32 | 32/32 |
+| Traffic crossing beside vegetation | 0/32 | 32/32 |
+| Chart gap | 0/32 | 32/32 |
+| Shoal missing from otherwise clear chart | 0/32 | 0/32 |
+| Prohibited crossing and lost navigation | 0/64 | 0/64 |
+| Current preventing the return | 32/32 | 0/32 |
+| Upwind beside a bank | 31/32 | 32/32 |
+
+A finish requires reaching the station without grounding, crossing an exclusion, encountering vegetation or hitting traffic. The current case illustrates why this score alone can mislead. All 32 original runs arrived at the station. The geographic planner rejected the route because it could not establish a way home. In the prohibited crossing it also withheld permission. When a chart incorrectly reported deep water over a shoal, both arms grounded on every attempt.
+
+Across that matrix, recorded groundings fell from 192 to 32 and vegetation contacts from 64 to zero. Mean net battery use rose from 0.101 to 0.129 Wh per attempt. The successful detours cost energy and the original boat often stopped early on contact. Counting energy from every attempt against valid simulated readings on clear finishes gave 74.6 and 17.1 mWh per reading respectively. Many scenarios share the same geometry and seeds. These readings have no matched reference or recovery credit.
+
+In a separate release check on seed 1, the open-water boat completed both legs. The planner withheld the prohibited and adverse-current routes. The sandbar looked passable on the chart, but one of four independent return forecasts needed retrieval. SC-006 withheld that departure too. This is why a successful outward simulation cannot establish that a sampling mission is feasible.
+
+Upwind, the controller starts a tack earlier when the bank leaves too little room to turn. Only the selective sampling policy obtained valid readings in these eight seeds per pilot. It collected 78 readings on eight clear finishes, compared with 59 on seven for the same policy without geographic guidance. Including the interrupted attempt, net battery energy per such reading fell from 68.3 to 55.9 mWh. I would repeat this comparison on independent reaches and winds before changing the sampling policy. The same seeds informed the tack adjustment.
+
 ## What happens when the equipment sails together?
 
 I tried the [SC-01-I1 installation](../projects/hull/analysis/integrated.md) in a synthetic reach with swell. Its 20.99 kg loading includes the K1 joint changes and deck solar. The hull, instrument mounting and paired drives share a clock and battery. One matched weather draw (seed 6521) tests the logic. It gives no estimate of reliability.
@@ -167,9 +214,9 @@ The [deck cell study](../projects/power_distribution/cad/README.md) replaces the
 
 The solar comparison uses the one-metre wind sensor assumption. The [fixed wing-tip experiment](#what-wind-does-the-wing-tip-see) evaluates the installed sensor separately on the same outbound seeds.
 
-I selected eight independent strings and one tracker for the [solar simulator](https://davidingraham.github.io/sv-blue-dog/solar.html). Each string uses twelve narrow cells in series. With voltage reduced by 15% and output cut by another quarter, this layout cleared 216 of 276 summer starts. Pairing catalogue sections cleared 211 and wiring each entire side in series cleared 120. A second tracker on the custom layout reduced the count to 214 after controller demand. The custom cells are an unquoted area estimate. I prefer their hot voltage margin even though the paired cells cleared two more starts across the full nominal record.
+The archived PV1 comparison used eight independent strings and one tracker. The current [PV2 installation](energy.md#how-many-panels-need-separate-tracking) carries twelve strings and W1G. Keep the comparison below tied to PV1.
 
-The [installed simulation](../projects/hull/analysis/integrated.md#solar-candidate) uses the resulting 18.17 W bare-cell estimate. Blocking, derating and conversion leave 13.81 W at normal incidence and 1,000 W/m² before shade. The short trials use 600 W/m² with changing attitude and a simplified wing shadow. The weather replay above resolves individual cell shadows. Neither captures the charger's startup dynamics.
+The [PV1 experiment](../projects/hull/analysis/integrated.md#solar-candidate) used the resulting 18.17 W bare-cell estimate. Blocking, derating and conversion leave 13.81 W at normal incidence and 1,000 W/m² before shade. The short trials use 600 W/m² with changing attitude and a simplified wing shadow. The weather replay above resolves individual cell shadows. Neither captures the charger's startup dynamics.
 
 I compared five drive and sampling settings on twelve upwind seeds. Three finished every leg without a stall. Holding the sampling trim for six seconds and rebuilding speed for eight used the least pack energy per valid reading among those three. I then ran twelve fresh seeds through both departure and return decisions. Both boats carried PV1 and the same S1 planetary drive with phase shorting, intermittent powered holding and stall protection.
 
@@ -627,7 +674,7 @@ The larger uncertainty is how faint a signal each receiver can hear. If the sing
 
 ## What wind does the wing tip see?
 
-The [fixed head](../projects/wind/cad/W1F/README.md#fixed-wing-tip-assembly) measures along a reflected path. The reflector is 62 mm above the 1.20 m wing. The path midpoint sits **1.2765 m above the deck**. Roll and pitch move it faster than points near the hull. In the installed simulator I calculate apparent wind at that moving point and turn it into wing coordinates. Adjacent transducers are 21.21 mm apart horizontally. The flight distance via the mirror is 61.76 mm. They play different roles in the reciprocal timing calculation.
+The [W1G reference head](../projects/wind/cad/W1G/README.md) places the upward faces 62 mm above the wing and the reflector 29 mm higher. The acoustic midpoint remains 76.5 mm above the wing. The shaft turns with the crescent. The installed trial uses the 4 mm central post and retains uncalibrated boundary-layer and tip-flow assumptions. The matched PV1 results below used the downward W1F control.
 
 I used four adjustable [trial inputs](../models/science/hull.sysml) to test sensitivity. A height exponent of 0.10 changes true wind relative to midspan. Exponential velocity deficits near the reflector and housing use a 2 mm length scale, reducing path-averaged speed by 13.8%. A crossflow deficit that decays with distance above the tip removes 2.9% of the component across the chord. A directional wake behind the centre post affects the four paths differently. These are assumed flow profiles. They omit resolved vortices, separation, spray and changes in wing loading from the fairing.
 

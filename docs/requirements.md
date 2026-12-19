@@ -18,6 +18,8 @@ The [science register](../models/science/requirements.sysml) defines the active 
 | At the sample | Was the right instrument in the right place with a current calibration? | [Installed laboratory](architecture.md#how-do-i-change-laboratories) |
 | After recovery | Can I match the record to its reference exactly once, even after a reset? | [Observation gaps](reliability.md) |
 
+A station may lie inside the approved reach and still be inaccessible. I need to know the chart covers the outward passage, the turn and the return, with enough depth at the lowest expected water level. If a weed bed closes the route, the operator needs a record of the missed visit. The [geographic navigation design](architecture.md#how-does-the-boat-know-where-it-can-sail) assigns these checks to the shore service and the onboard controller.
+
 ## The SC-01 requirements
 
 ```sysml-report BlueDogScienceRequirements::Obligations

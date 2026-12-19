@@ -28,6 +28,32 @@ package BlueDogScience {
     }
     action pilot : Survey;
     dependency campaignScenario from Survey to mission;
+    action compileReach;
+    action relayLevel;
+    action planRoute;
+    action guardManeuver;
+    allocate compileReach to operations.shoreReview;
+    allocate relayLevel to operations.shoreReview;
+    allocate planRoute to vessel.core.vc1;
+    allocate guardManeuver to vessel.core.vc1;
+    dependency chartInput from planRoute to compileReach;
+    dependency stageInput from planRoute to relayLevel;
+    dependency routeCheck from guardManeuver to planRoute;
+    dependency traverseGuard from Survey::traverseOrHold to guardManeuver;
+    part geographicTrial {
+        doc /* Synthetic ENU sensitivity only. Fall bounds stage loss through return.
+         * Motion includes swell and loading. No sounder or live gauge assumed. */
+        attribute motionM : Real = 0.18;
+        attribute clearanceM : Real = 0.2;
+        attribute horizontalM : Real = 2;
+        attribute surveyErrorM : Real = 0.1;
+        attribute offlineStageM : Real = -0.35;
+        attribute fallMPerHour : Real = 0.3;
+        attribute durationS : Real = 900;
+        attribute progressMps : Real = 0.55;
+        attribute sailingW : Real = 6;
+        attribute maneuverWh : Real = 0.01;
+    }
     part operations {
         part investigator;
         part dutyOperator;

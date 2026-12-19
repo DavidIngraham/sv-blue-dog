@@ -14,6 +14,7 @@ mod mems;
 mod navigation;
 mod plant;
 mod power;
+mod reach;
 mod section;
 mod sensors;
 mod session;
@@ -44,6 +45,8 @@ struct Leg {
 #[derive(Deserialize, Serialize, Clone)]
 #[serde(deny_unknown_fields)]
 struct Job {
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    reach: Option<Box<reach::Trial>>,
     #[serde(default, skip_serializing_if = "Option::is_none")]
     integrated: Option<Box<integrated::Installation>>,
     #[serde(default, skip_serializing_if = "Option::is_none")]
@@ -268,6 +271,8 @@ fn make_plant<'a>(c: &'a Config, world: &'a World, j: &Job) -> Plant<'a> {
     }
 }
 struct Simulation {
+    navigator: geography::Navigator,
+    actual: reach::Actual,
     damage: Option<Box<ingress::StateLog>>,
     next_change: usize,
     meter: power::Meter,
@@ -299,7 +304,8 @@ impl Simulation {
         // released budget to the actual pack and lifetime of this leg.
         let mut protected = c.reserve;
         if let Some(plan) = &j.leg {
-            if !plan.permitted
+            if j.scenario.stress()
+                || !plan.permitted
                 || j.h1_steering.is_none()
                 || plan.start_wh > c.initial
                 || plan.return_wh < 0.
@@ -491,7 +497,17 @@ impl Simulation {
             min_dist: s.end,
             ..Stats::default()
         };
+        if let Some(r) = &j.reach {
+            if j.leg.is_some()
+                && (!r.enabled || r.policy.home_from.is_some() != j.survey.is_some_and(|p| p.home))
+            {
+                return Err("incompatible mission map");
+            }
+            r.validate(&c)?;
+        }
         let mut sim = Self {
+            navigator: geography::Navigator::default(),
+            actual: reach::Actual::default(),
             damage,
             next_change: 0,
             meter: power::Meter::default(),
@@ -663,6 +679,9 @@ impl Simulation {
             &self.ctrl,
             &self.io,
         );
+        if let Some(r) = &self.job.reach {
+            f["geography"] = r.report(&self.navigator, &self.actual)
+        }
         f["operator"] = json!(self.ctrl.helm);
         if let Some(x) = &self.io.equipment {
             f["integrated"] = json!(x);
@@ -781,6 +800,7 @@ impl Simulation {
                     self.io.record,
                 )
                 .expect("validated trial");
+                self.navigator = geography::Navigator::default();
                 x.restarted = true;
             }
             x.powered = powered;
@@ -841,7 +861,17 @@ impl Simulation {
                     self.ctrl.inhibit(Fault::Reserve);
                 }
             }
-            let out = execute(&mut self.ctrl, &mut self.io);
+            let chart = j.reach.as_ref().filter(|r| r.enabled).map(|r| {
+                if self.io.equipment.as_ref().is_none_or(|e| e.link) {
+                    r.receive(&mut self.navigator, self.elapsed);
+                }
+                r.chart().expect("validated reach")
+            });
+            let out = execute_chart(
+                &mut self.ctrl,
+                &mut self.io,
+                chart.as_ref().map(|map| (&mut self.navigator, map)),
+            );
             if let (Some(p), Some(x)) = (&j.ingress, &mut self.damage) {
                 let mut contact = **p;
                 contact.link_lost |= self.io.equipment.as_ref().is_some_and(|e| !e.link);
@@ -1194,7 +1224,10 @@ impl Simulation {
             .stats
             .shore
             .min(s.bank - self.b.p.y.abs().max(next.p.y.abs()) - c.length * 0.5);
-        self.stats.grounded = self.stats.shore <= 0.;
+        if let Some(r) = &j.reach {
+            self.actual.score(r, &self.b, &next, c, t);
+        }
+        self.stats.grounded = self.stats.shore <= 0. || self.actual.ground;
         if self.elapsed % 50 == 0 {
             let wave = world.elevation(self.b.p, t);
             let wet = wave > self.b.p.z - c.cg.z + c.deck || plant.loads(&self.b, t).immersed_deck;
@@ -1241,6 +1274,9 @@ impl Simulation {
                 metrics["integrated"]["valid_cells"] = json!(self.stats.valid_cells);
                 metrics["integrated"]["carry"]["steering_m3"] = json!(x.steering_m3);
             }
+        }
+        if let Some(r) = &j.reach {
+            metrics["geography"] = r.report(&self.navigator, &self.actual)
         }
         if j.bench_trace {
             metrics["bench"] = json!(&self.stats.bench);
@@ -1376,6 +1412,17 @@ fn main() {
     let batch: Batch =
         serde_json::from_reader(io::stdin().lock()).expect("invalid v1 sailing batch");
     assert_eq!(batch.schema, 1);
+    if std::env::args().nth(1).as_deref() == Some("reach-release") {
+        println!(
+            "{}",
+            json!(batch
+                .jobs
+                .iter()
+                .map(|j| reach::release(j, &batch.config))
+                .collect::<Vec<_>>())
+        );
+        return;
+    }
     assert!(
         batch.config.valid(),
         "unsupported geometry or resource allocation"

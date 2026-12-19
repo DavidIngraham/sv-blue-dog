@@ -4,7 +4,6 @@ import json
 import math
 from collections import defaultdict
 from shapely import Point, LineString, box, STRtree
-from wind_circuit import WORK
 
 TX = set("PWMA PWMB DRIVE_A DRIVE_B OUTP OUTM TXP TXM".split())
 RX = set(
@@ -61,10 +60,12 @@ def simplify(data, layer):
     tracks = [(n, tuple(a), tuple(b)) for n, l, a, b in data["tracks"] if layer == l]
     obs = [(n, LineString([a, b]), 0.2) for n, a, b in tracks]
     obs.extend((n, Point(pt), 0.375) for n, pt in data["vias"])
+    for center, radius in data.get("cutouts", []):
+        obs.append((None, Point(center).buffer(radius, quad_segs=128), 0.551))
     obs.extend(
         (n, rect(*dims), 0.15)
         for key, n, *dims in data["pads"]
-        if layer == "F.Cu" or key.startswith("J")
+        if layer == "F.Cu" or key.startswith(("J", "SWD"))
     )
     index = STRtree([g for _, g, _ in obs])
     neighbors = defaultdict(list)
@@ -212,6 +213,8 @@ def align(data, tracks):
 
 
 if __name__ == "__main__":
+    from wind_circuit import WORK
+
     data = json.loads((WORK / "initial.json").read_text())
     tracks = simplify(data, "F.Cu") + simplify(data, "B.Cu")
     moves = align(data, tracks)

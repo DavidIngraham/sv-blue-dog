@@ -1,0 +1,424 @@
+Contact,Net,X mm,Y mm,Purpose
+C1.1,V5,37.95,20.125,
+C1.2,GND,37.95,21.675,
+C10.1,VDDA,27.28,16.7,
+C10.2,GND,26.32,16.7,
+C11.1,VDDA,26.8,17.72,
+C11.2,GND,26.8,18.68,
+C14.1,V5,11.9,24.33,
+C14.2,GND,11.9,23.37,
+C15.1,VB,28.35,23.23,
+C15.2,GND,28.35,22.27,
+C16.1,AV33,21.63,24.8,
+C16.2,GND,20.67,24.8,
+C17.1,MUX_A,19.125,6.85,
+C17.2,CA,17.575,6.85,
+C18.1,MUX_B,18.575,25.05,
+C18.2,CB,17.025,25.05,
+C19.1,MINUS,31.775,29.85,
+C19.2,G1,30.225,29.85,
+C2.1,V33,30.875,34.95,
+C2.2,GND,29.325,34.95,
+C20.1,PLUS,1.55,18.275,
+C20.2,REF,1.55,19.825,
+C3.1,VM,6.875,16.8,
+C3.2,GND,5.325,16.8,
+C30.1,VM,7.2,10.13,
+C30.2,GND,7.2,9.17,
+C32.1,V5,16.15,11.28,
+C32.2,GND,16.15,10.32,
+C4.1,AIN,13.05,23.37,
+C4.2,GND,13.05,24.33,
+C5.1,AV33,26.93,37.15,
+C5.2,GND,25.97,37.15,
+C6.1,V33,33.37,22.9,
+C6.2,GND,34.33,22.9,
+C7.1,V33,21.65,13.68,
+C7.2,GND,21.65,12.72,
+C74.1,V5,33.4,21.48,
+C74.2,GND,33.4,20.52,
+C77.1,MUX_A2,8.075,21.75,
+C77.2,CA2,9.625,21.75,
+C78.1,MUX_B2,23.5,36.025,
+C78.2,CB2,23.5,34.475,
+C79.1,MINUS2,21.325,14.95,
+C79.2,G12,19.775,14.95,
+C8.1,V33,15.25,2.675,
+C8.2,GND,15.25,4.225,
+C80.1,PLUS2,38.0,15.275,
+C80.2,REF,38.0,16.825,
+C9.1,NRST,19.55,12.63,
+C9.2,GND,19.55,11.67,
+C90.1,V33,20.6,11.67,
+C90.2,GND,20.6,12.63,
+C91.1,VDDA,23.92,24.8,
+C91.2,GND,24.88,24.8,
+C92.1,VDDA,5.58,12.5,
+C92.2,GND,4.62,12.5,
+C93.1,V33,35.73,16.2,
+C93.2,GND,34.77,16.2,
+C94.1,MAG_CAP,33.15,16.925,
+C94.2,GND,33.15,18.475,
+D1.1,GND,25.1,22.0875,
+D1.2,V5,27.0,22.0875,
+D1.3,A_A,26.05,20.2125,
+D10.1,GND,15.8,35.0125,
+D10.2,AV33,13.9,35.0125,
+D10.3,PLUS,14.85,36.8875,
+D11.1,GND,18.5125,8.45,
+D11.2,AV33,18.5125,10.35,
+D11.3,MINUS2,20.3875,9.4,
+D12.1,GND,32.387499,33.35,
+D12.2,AV33,32.387499,31.45,
+D12.3,PLUS2,30.512499,32.4,
+D2.1,GND,25.3625,33.9,
+D2.2,V5,25.3625,35.8,
+D2.3,A_B,27.2375,34.85,
+D3.1,GND,29.9625,20.5,
+D3.2,V5,29.9625,22.4,
+D3.3,C_A,31.8375,21.45,
+D4.1,GND,29.65,18.6375,
+D4.2,V5,31.55,18.6375,
+D4.3,C_B,30.6,16.7625,
+D5.1,GND,13.2375,27.55,
+D5.2,V5,13.2375,25.65,
+D5.3,B_A,11.3625,26.6,
+D6.1,GND,28.2875,27.05,
+D6.2,V5,28.2875,25.15,
+D6.3,B_B,26.4125,26.1,
+D7.1,GND,16.3,14.6875,
+D7.2,V5,18.2,14.6875,
+D7.3,D_A,17.25,12.8125,
+D8.1,GND,7.05,31.1375,
+D8.2,V5,8.95,31.1375,
+D8.3,D_B,8.0,29.2625,
+D9.1,GND,10.6,32.8875,
+D9.2,AV33,12.5,32.8875,
+D9.3,MINUS,11.55,31.0125,
+J1.1,VIN,16.8,16.8,"To dry harness, logic at 3.3 V"
+J1.2,GND,23.199999,16.8,"To dry harness, logic at 3.3 V"
+J1.3,UART_TX,16.8,23.2,"To dry harness, logic at 3.3 V"
+J1.4,UART_RX,23.199999,23.2,"To dry harness, logic at 3.3 V"
+J2.1,A_P,21.3,5.0,"Isolated flying leads, P is square"
+J2.2,A_M,18.7,5.0,"Isolated flying leads, P is square"
+J3.1,C_P,35.0,21.3,"Isolated flying leads, P is square"
+J3.2,C_M,35.0,18.7,"Isolated flying leads, P is square"
+J4.1,B_P,18.7,35.0,"Isolated flying leads, P is square"
+J4.2,B_M,21.3,35.0,"Isolated flying leads, P is square"
+J5.1,D_P,5.0,18.7,"Isolated flying leads, P is square"
+J5.2,D_M,5.0,21.3,"Isolated flying leads, P is square"
+R1.1,VIN,36.975,18.5,Whole head
+R1.2,V5,38.625,18.5,Whole head
+R10.1,V5,6.85,13.975,
+R10.2,VB,6.85,12.325,
+R11.1,VB,5.9,9.875,
+R11.2,GND,5.9,8.225,
+R12.1,MUX_A,10.44,34.5,Selector bias
+R12.2,VB,11.46,34.5,Selector bias
+R13.1,MUX_B,33.09,29.6,Selector bias
+R13.2,VB,34.11,29.6,Selector bias
+R14.1,CA,17.025,33.15,0.1% matched ratios
+R14.2,MINUS,18.675,33.15,0.1% matched ratios
+R15.1,CB,23.125,37.85,0.1% matched ratios
+R15.2,PLUS,21.475,37.85,0.1% matched ratios
+R16.1,MINUS,8.9,16.975,0.1% matched ratios
+R16.2,G1,8.9,18.625,0.1% matched ratios
+R17.1,PLUS,19.95,36.775,0.1% matched ratios
+R17.2,REF,19.95,38.425,0.1% matched ratios
+R2.1,V5,8.425,20.15,Buffer VM
+R2.2,VM,10.075,20.15,Buffer VM
+R24.1,PWMA,21.05,3.125,
+R24.2,DRIVE_A,21.05,1.475,
+R25.1,PWMB,12.475,29.15,
+R25.2,DRIVE_B,10.825,29.15,
+R26.1,OUTP,11.71,4.05,Bus series damping
+R26.2,TXP,10.69,4.05,Bus series damping
+R27.1,OUTM,17.89,3.4,Bus series damping
+R27.2,TXM,18.91,3.4,Bus series damping
+R3.1,V33,3.15,20.775,AFE incl. switch
+R3.2,AIN,3.15,19.125,AFE incl. switch
+R30.1,A_1,23.35,1.54,Individual port resistor
+R30.2,A_P,23.35,2.56,Individual port resistor
+R31.1,A_2,13.79,33.15,Individual port resistor
+R31.2,A_M,14.81,33.15,Individual port resistor
+R32.1,C_1,34.69,15.15,Individual port resistor
+R32.2,C_P,35.71,15.15,Individual port resistor
+R33.1,C_2,10.64,17.85,Individual port resistor
+R33.2,C_M,11.66,17.85,Individual port resistor
+R34.1,B_1,11.51,35.85,Individual port resistor
+R34.2,B_P,10.49,35.85,Individual port resistor
+R35.1,B_2,15.15,25.74,Individual port resistor
+R35.2,B_M,15.15,26.76,Individual port resistor
+R36.1,D_1,22.9,3.79,Individual port resistor
+R36.2,D_P,22.9,4.81,Individual port resistor
+R37.1,D_2,7.25,8.21,Individual port resistor
+R37.2,D_M,7.25,7.19,Individual port resistor
+R4.1,TXD,17.49,2.35,
+R4.2,UART_TX,18.51,2.35,
+R40.1,A_P,26.99,4.6,Individual port resistor
+R40.2,A_A,28.01,4.6,Individual port resistor
+R41.1,A_M,15.2,20.06,Individual port resistor
+R41.2,A_B,15.2,19.04,Individual port resistor
+R42.1,C_P,28.35,20.24,Individual port resistor
+R42.2,C_A,28.35,21.26,Individual port resistor
+R43.1,C_M,14.1,29.99,Individual port resistor
+R43.2,C_B,14.1,31.01,Individual port resistor
+R44.1,B_P,10.85,23.09,Individual port resistor
+R44.2,B_A,10.85,24.11,Individual port resistor
+R45.1,B_M,15.15,30.04,Individual port resistor
+R45.2,B_B,15.15,31.06,Individual port resistor
+R46.1,D_P,12.55,35.14,Individual port resistor
+R46.2,D_A,12.55,36.16,Individual port resistor
+R47.1,D_M,14.01,19.6,Individual port resistor
+R47.2,D_B,12.99,19.6,Individual port resistor
+R5.1,UART_RX,8.25,32.94,
+R5.2,RXD,8.25,33.96,
+R50.1,A_A,34.54,30.65,Individual port resistor
+R50.2,VB,35.56,30.65,Individual port resistor
+R51.1,A_B,12.29,20.65,Individual port resistor
+R51.2,VB,13.31,20.65,Individual port resistor
+R52.1,C_A,14.79,32.1,Individual port resistor
+R52.2,VB,15.81,32.1,Individual port resistor
+R53.1,C_B,14.16,18.55,Individual port resistor
+R53.2,VB,13.14,18.55,Individual port resistor
+R54.1,B_A,24.8,18.66,Individual port resistor
+R54.2,VB,24.8,17.64,Individual port resistor
+R55.1,B_B,5.65,30.96,Individual port resistor
+R55.2,VB,5.65,29.94,Individual port resistor
+R56.1,D_A,12.69,17.5,Individual port resistor
+R56.2,VB,13.71,17.5,Individual port resistor
+R57.1,D_B,3.8,29.66,Individual port resistor
+R57.2,VB,3.8,28.64,Individual port resistor
+R6.1,BOOT,25.95,2.79,
+R6.2,GND,25.95,3.81,
+R60.1,RUN,28.3,18.06,
+R60.2,GND,28.3,17.04,
+R61.1,TEN,15.2,22.51,
+R61.2,GND,15.2,21.49,
+R62.1,SEL2,29.199999,3.79,
+R62.2,GND,29.199999,4.81,
+R63.1,DRIVE_A,5.35,13.49,
+R63.2,GND,5.35,14.51,
+R64.1,DRIVE_B,16.2,7.26,
+R64.2,GND,16.2,6.24,
+R7.1,V33,25.76,28.4,
+R7.2,VDDA,24.74,28.4,
+R72.1,MUX_A2,26.31,23.7,Selector bias
+R72.2,VB,25.29,23.7,Selector bias
+R73.1,MUX_B2,36.6,22.11,Selector bias
+R73.2,VB,36.6,21.09,Selector bias
+R74.1,CA2,18.15,36.775,0.1% matched ratios
+R74.2,MINUS2,18.15,38.425,0.1% matched ratios
+R75.1,CB2,26.975,28.65,0.1% matched ratios
+R75.2,PLUS2,28.625,28.65,0.1% matched ratios
+R76.1,MINUS2,3.825,16.45,0.1% matched ratios
+R76.2,G12,2.175,16.45,0.1% matched ratios
+R77.1,PLUS2,33.6,8.525,0.1% matched ratios
+R77.2,REF,33.6,10.175,0.1% matched ratios
+R8.1,SEL,6.75,22.01,
+R8.2,GND,6.75,20.99,
+R9.1,AFE_EN,24.7,29.64,
+R9.2,GND,24.7,30.66,
+R90.1,V33,15.21,28.9,DNP compass
+R90.2,MAG_SCL,14.19,28.9,DNP compass
+R91.1,V33,26.99,3.5,DNP compass
+R91.2,MAG_SDA,28.01,3.5,DNP compass
+SWD1.1,V33,28.73,10.635,Rear SWD fixture
+SWD1.2,SWDIO,30.0,10.635,Rear SWD fixture
+SWD1.3,GND,31.27,10.635,Rear SWD fixture
+SWD1.4,NRST,28.73,9.365,Rear SWD fixture
+SWD1.5,SWCLK,30.0,9.365,Rear SWD fixture
+SWD1.6,BOOT,31.27,9.365,Rear SWD fixture
+TP1.1,VIN,4.5,9.55,R1 source
+TP10.1,MUX_B,15.25,18.05,Selected M
+TP11.1,GND,6.45,11.1,Mux return
+TP12.1,G1,14.8,27.75,Difference output
+TP13.1,G1,36.7,16.9,PGA input
+TP14.1,REF,19.9,32.8,DAC reference
+TP15.1,PGA1_TEST,16.8,4.15,External mode only
+TP16.1,GND,34.9,9.55,ADC return
+TP17.1,MARK,25.25,4.8,PA0 shot marker
+TP18.1,DRIVE_A,21.55,36.55,PWM bus A
+TP19.1,DRIVE_B,25.8,18.65,PWM bus B
+TP2.1,V5,11.25,21.7,R1 load / R2 source
+TP20.1,VB,16.85,31.85,Floating piezo bias
+TP21.1,A_A,3.2,13.95,A protected A
+TP22.1,A_B,24.45,31.65,A protected B
+TP23.1,C_A,13.95,4.5,C protected A
+TP24.1,C_B,7.6,18.4,C protected B
+TP25.1,B_A,24.4,37.8,B protected A
+TP26.1,B_B,23.7,27.5,B protected B
+TP27.1,D_A,28.3,19.25,D protected A
+TP28.1,D_B,12.7,4.45,D protected B
+TP3.1,VM,5.0,28.95,"R2 load, buffer supply"
+TP30.1,GND,19.2,31.85,A return
+TP31.1,GND,4.55,10.5,C return
+TP32.1,GND,11.55,19.4,B return
+TP33.1,GND,23.7,29.8,D return
+TP34.1,GND,17.15,34.5,SWD GND
+TP35.1,SWCLK,7.15,15.5,SWD SWCLK
+TP36.1,SWDIO,28.8,36.25,SWD SWDIO
+TP37.1,NRST,35.2,29.6,SWD NRST
+TP38.1,V33,15.8,33.25,SWD V33
+TP39.1,MUX_A2,9.3,32.9,Selected P
+TP4.1,V33,7.15,19.35,R3 source / SWD VTref
+TP40.1,MUX_B2,2.1,22.0,Selected M
+TP41.1,GND,3.3,17.8,Mux return
+TP42.1,G12,24.3,32.6,Difference output
+TP43.1,G12,1.95,25.65,PGA input
+TP44.1,REF,27.3,23.75,DAC reference
+TP45.1,PGA2_TEST,22.6,25.35,External mode only
+TP46.1,GND,3.05,21.85,ADC return
+TP47.1,TXP,4.35,14.5,Shared differential drive
+TP48.1,TXM,5.6,15.5,Shared differential drive
+TP49.1,MAG_INT,33.65,15.65,Reserved interrupt
+TP5.1,AIN,12.75,3.5,R3 load
+TP6.1,AV33,36.6,20.0,Gated analog
+TP7.1,GND,5.7,32.2,Power return
+TP8.1,GND,22.35,2.05,Analog return
+TP9.1,MUX_A,24.85,25.8,Selected P
+U1.1,V33,23.4375,7.75,
+U1.10,PGA1_TEST,23.4375,12.25,
+U1.11,REF,23.4375,12.75,
+U1.12,REF,23.4375,13.25,
+U1.13,REF,24.85,14.6625,
+U1.14,PGA2_TEST,25.35,14.6625,
+U1.15,PWMB,25.85,14.6625,
+U1.16,unconnected-(U1A-PB0-Pad16),26.35,14.6625,
+U1.17,unconnected-(U1A-PB1-Pad17),26.85,14.6625,
+U1.18,unconnected-(U1A-PB2-Pad18),27.35,14.6625,
+U1.19,GND,27.85,14.6625,
+U1.2,AFE_EN,23.4375,8.25,
+U1.20,VDDA,28.35,14.6625,
+U1.21,VDDA,28.85,14.6625,
+U1.22,MAG_SCL,29.35,14.6625,
+U1.23,GND,29.85,14.6625,
+U1.24,V33,30.35,14.6625,
+U1.25,MAG_SDA,31.7625,13.25,
+U1.26,MAG_INT,31.7625,12.75,
+U1.27,unconnected-(U1A-PB13-Pad27),31.7625,12.25,
+U1.28,G12,31.7625,11.75,
+U1.29,unconnected-(U1A-PB15-Pad29),31.7625,11.25,
+U1.3,unconnected-(U1A-PC14-Pad3),23.4375,8.75,
+U1.30,PWMA,31.7625,10.75,
+U1.31,TXD,31.7625,10.25,
+U1.32,RXD,31.7625,9.75,
+U1.33,TEN,31.7625,9.25,
+U1.34,RUN,31.7625,8.75,
+U1.35,GND,31.7625,8.25,
+U1.36,V33,31.7625,7.75,
+U1.37,SWDIO,30.35,6.3375,
+U1.38,SWCLK,29.85,6.3375,
+U1.39,unconnected-(U1A-PA15-Pad39),29.35,6.3375,
+U1.4,unconnected-(U1A-PC15-Pad4),23.4375,9.25,
+U1.40,A0,28.85,6.3375,
+U1.41,A1,28.35,6.3375,
+U1.42,SEL,27.85,6.3375,
+U1.43,B0,27.35,6.3375,
+U1.44,B1,26.85,6.3375,
+U1.45,BOOT,26.35,6.3375,
+U1.46,SEL2,25.85,6.3375,
+U1.47,GND,25.35,6.3375,
+U1.48,V33,24.85,6.3375,
+U1.5,T0,23.4375,9.75,
+U1.6,T1,23.4375,10.25,
+U1.7,NRST,23.4375,10.75,
+U1.8,MARK,23.4375,11.25,
+U1.9,G1,23.4375,11.75,
+U2.1,A0,3.5375,23.075,
+U2.10,D_B,9.2625,26.975,
+U2.11,B_B,9.2625,26.325,
+U2.12,C_B,9.2625,25.675,
+U2.13,A_B,9.2625,25.025,
+U2.14,V5,9.2625,24.375,
+U2.15,GND,9.2625,23.725,
+U2.16,A1,9.2625,23.075,
+U2.2,SEL,3.5375,23.725,
+U2.3,unconnected-(U2-NC-Pad3),3.5375,24.375,
+U2.4,A_A,3.5375,25.025,
+U2.5,C_A,3.5375,25.675,
+U2.6,B_A,3.5375,26.325,
+U2.7,D_A,3.5375,26.975,
+U2.8,MUX_A,3.5375,27.625,
+U2.9,MUX_B,9.2625,27.625,
+U3.1,G1,16.975,26.695,
+U3.2,MINUS,16.975,27.965,
+U3.3,PLUS,16.975,29.235,
+U3.4,GND,16.975,30.505,
+U3.5,PLUS2,21.925,30.505,
+U3.6,MINUS2,21.925,29.235,
+U3.7,G12,21.925,27.965,
+U3.8,AV33,21.925,26.695,
+U4.1,V5,26.2125,30.25,
+U4.2,GND,26.2125,31.2,
+U4.3,V5,26.2125,32.15,
+U4.4,unconnected-(U4-NC-Pad4),28.4875,32.15,
+U4.5,V33,28.4875,30.25,
+U5.1,AIN,21.0625,31.9,
+U5.2,GND,21.0625,32.55,
+U5.3,AFE_EN,21.0625,33.2,
+U5.4,unconnected-(U5-NC-Pad4),22.7375,33.2,
+U5.5,AV33,22.7375,32.55,
+U5.6,AV33,22.7375,31.9,
+U6.1,RUN,14.5625,9.75,
+U6.10,GND,8.8375,7.15,
+U6.11,unconnected-(U6B-4Y-Pad11),8.8375,7.8,
+U6.12,GND,8.8375,8.45,
+U6.13,GND,8.8375,9.1,
+U6.14,VM,8.8375,9.75,
+U6.2,DRIVE_A,14.5625,9.1,
+U6.3,OUTP,14.5625,8.45,
+U6.4,RUN,14.5625,7.8,
+U6.5,DRIVE_B,14.5625,7.15,
+U6.6,OUTM,14.5625,6.5,
+U6.7,GND,14.5625,5.85,
+U6.8,unconnected-(U6B-3Y-Pad8),8.8375,5.85,
+U6.9,GND,8.8375,6.5,
+U7.1,T0,8.6875,11.175,
+U7.10,D_2,14.4125,15.075,
+U7.11,B_2,14.4125,14.425,
+U7.12,C_2,14.4125,13.775,
+U7.13,A_2,14.4125,13.125,
+U7.14,V5,14.4125,12.475,
+U7.15,GND,14.4125,11.825,
+U7.16,T1,14.4125,11.175,
+U7.2,TEN,8.6875,11.825,
+U7.3,unconnected-(U7-NC-Pad3),8.6875,12.475,
+U7.4,A_1,8.6875,13.125,
+U7.5,C_1,8.6875,13.775,
+U7.6,B_1,8.6875,14.425,
+U7.7,D_1,8.6875,15.075,
+U7.8,TXP,8.6875,15.725,
+U7.9,TXM,14.4125,15.725,
+U8.1,B0,30.3875,23.975,
+U8.10,D_B,36.1125,27.875,
+U8.11,B_B,36.1125,27.225,
+U8.12,C_B,36.1125,26.575,
+U8.13,A_B,36.1125,25.925,
+U8.14,V5,36.1125,25.275,
+U8.15,GND,36.1125,24.625,
+U8.16,B1,36.1125,23.975,
+U8.2,SEL2,30.3875,24.625,
+U8.3,unconnected-(U8-NC-Pad3),30.3875,25.275,
+U8.4,A_A,30.3875,25.925,
+U8.5,C_A,30.3875,26.575,
+U8.6,B_A,30.3875,27.225,
+U8.7,D_A,30.3875,27.875,
+U8.8,MUX_A2,30.3875,28.525,
+U8.9,MUX_B2,36.1125,28.525,
+U9.1,MAG_SCL,33.4,12.0,
+U9.10,MAG_CAP,36.0,13.0,
+U9.11,GND,36.0,12.5,
+U9.12,unconnected-(U9-NC-Pad12),36.0,12.0,
+U9.13,unconnected-(U9-NC-Pad13),35.45,11.45,
+U9.14,unconnected-(U9-NC-Pad14),34.95,11.45,
+U9.15,unconnected-(U9-NC-Pad15),34.45,11.45,
+U9.16,MAG_SDA,33.95,11.45,
+U9.2,V33,33.4,12.5,
+U9.3,unconnected-(U9-NC-Pad3),33.4,13.0,
+U9.4,unconnected-(U9-NC-Pad4),33.4,13.5,
+U9.5,unconnected-(U9-NC-Pad5),33.95,14.05,
+U9.6,unconnected-(U9-NC-Pad6),34.45,14.05,
+U9.7,unconnected-(U9-NC-Pad7),34.95,14.05,
+U9.8,unconnected-(U9-NC-Pad8),35.45,14.05,
+U9.9,GND,36.0,13.5,

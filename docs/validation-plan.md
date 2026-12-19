@@ -55,6 +55,12 @@ On a supported fixture I would move the **same serialised shoe** between the [K1
 
 Try a wrong shoe, one partially inserted pin, an unsecured lock and a power interruption partway through service. Require independent support and a fresh inspection before releasing the fixture. Recover the original laboratory records, repeat commissioning and verify that a blank inhibits acquisition. Then repeat the supported flood and inversion checks with the sockets wet. Simulate blade and shoe leakage separately with the main bay flooded. Test the restored profile across both seams and the lab tail.
 
+## How much water is under the keel?
+
+For SC-021 through SC-027 I would check the shoreline and depth grid against independent survey points, particularly across the intended tack and return corridors. Repeat at the lowest approved level. Check the gauge zero, spatial transfer, clock, survey age, vessel loading and wave motion. A chart cell can be two metres wide even when the underlying survey is much coarser.
+
+In simulation I can hide a shoal from the controller, delay an update or block the return. I need to follow the boat after a steering veto because momentum and current can carry it into danger while it waits for help. Before a field trial I still need measurements of drift, stopping and turning, recovery response time, and the controller's storage, latency and power costs.
+
 ## Will weed slide clear?
 
 For SC-017 I would start by dragging a soft line along the finished bow, keel root, sampling faces and toe. Repeat across the stern at full steering travel. Check the powered variant separately. A smooth hull can still collect strands in a rudder gap. Then tow the loaded hull through representative vegetation, with a blank and with each fitted lab. Record what stays attached, steering effort and any interruption to flow or optical measurements. Set acceptable limits before the trial.

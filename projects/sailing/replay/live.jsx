@@ -3,6 +3,7 @@ import { createRoot } from "react-dom/client";
 import { river } from "./river.mjs";
 import { engine } from "./engine.mjs";
 import { Helm, Ensemble } from "./Trials.jsx";
+import { Reach } from "./Reach.jsx";
 import { Signals } from "./Signals.jsx";
 import { Installation } from "./Installation.jsx";
 import { Coverage } from "./Coverage.jsx";
@@ -16,6 +17,8 @@ const {
   coverage,
   presets,
   installedScenes,
+  reaches,
+  gorge,
   installedWiring,
   windHead,
   wasm,
@@ -29,7 +32,7 @@ const {
 } = JSON.parse(document.getElementById("data").textContent);
 const c = { ...batch.config, pivot };
 const driveTrials = installedWiring?.driveTrials;
-const views = ["Chase", "Beam", "Aerial", "Bow", ...(windHead ? ["W1F"] : [])];
+const views = ["Chase", "Beam", "Aerial", "Bow", ...(windHead ? ["W1G"] : [])];
 function trialName(job) {
   return Object.keys(driveTrials ?? {}).find((k) => {
     const v = driveTrials[k];
@@ -114,7 +117,7 @@ function save(name, data) {
   a.click();
   setTimeout(() => URL.revokeObjectURL(a.href), 10000);
 }
-function Plot({ f, history, s }) {
+function Plot({ f, history, s, reach }) {
   const sc = Math.min(
     150 / (s.end + 8),
     48 / Math.max(18, Math.abs(f.p[1]) + 4),
@@ -150,14 +153,27 @@ function Plot({ f, history, s }) {
         </pattern>
       </defs>
       <rect width="178" height="106" fill="url(#grid)" />
-      {[-1, 1].map((k) => (
-        <path
-          key={k}
-          d={"M0 " + pt([0, k * s.bank])[1] + "h178"}
-          stroke="#cbb887"
-          strokeWidth="5"
-        />
-      ))}
+      {reach
+        ? reach.truth.map(([x, y, u, v, , k], i) =>
+            k === 2 || k === 3 ? (
+              <rect
+                key={i}
+                x={pt([x, y])[0]}
+                y={pt([x, v])[1]}
+                width={(u - x) * sc}
+                height={(v - y) * sc}
+                fill={k === 2 ? "#b9a780" : "#94c963"}
+              />
+            ) : null,
+          )
+        : [-1, 1].map((k) => (
+            <path
+              key={k}
+              d={"M0 " + pt([0, k * s.bank])[1] + "h178"}
+              stroke="#cbb887"
+              strokeWidth="5"
+            />
+          ))}
       <path
         d={"M" + ax + " 54H" + bx}
         stroke="#def4fb"
@@ -269,6 +285,7 @@ function Setup({ job, close, start }) {
           e.preventDefault();
           try {
             const { changes, ...next } = d;
+            if (next.reach) next.reach.policy.flow = s.current.slice(0, 2);
             start(next);
           } catch (e) {
             warn(e.message);
@@ -782,48 +799,124 @@ function Setup({ job, close, start }) {
             />
           </label>
           <h3>Weather presets</h3>
-          <div className="tabs">
-            {["Calm", "Chop", "Swell", "Cross sea"].map((name, i) => (
-              <button
-                key={name}
-                type="button"
-                onClick={() => {
-                  const { period, direction, wind, current, gust } =
-                    presets[s.name];
-                  set({
-                    ...d,
-                    scenario: {
-                      ...s,
-                      period,
-                      direction,
-                      wind: [...wind],
-                      current: [...current],
-                      gust,
-                      hs: [0, 0.16, 0, 0.14][i],
-                      jonswap: {
-                        ...j,
-                        swell:
-                          i >= 2
-                            ? {
-                                ...swell,
-                                direction:
-                                  i === 3
-                                    ? direction - Math.PI / 2
-                                    : swell.direction,
-                              }
-                            : null,
+          {gorge && (
+            <>
+              <div className="tabs">
+                {Object.entries(gorge.weather).map(
+                  ([name, { utc, previous, ...fields }]) => (
+                    <button
+                      type="button"
+                      key={name}
+                      title={utc + " UTC · KDLS"}
+                      onClick={() =>
+                        set({
+                          ...d,
+                          scenario: {
+                            ...s,
+                            ...structuredClone(fields),
+                            end: 50,
+                          },
+                          reach: structuredClone(
+                            reaches[
+                              name.startsWith("Hatchery")
+                                ? "Hatchery ENC"
+                                : "Gorge ENC"
+                            ],
+                          ),
+                        })
+                      }
+                    >
+                      {name}
+                    </button>
+                  ),
+                )}
+              </div>
+              <p>
+                Loads the 50 m chart trial. KDLS hourly winds drive estimated
+                chop and longer waves over {(gorge.fetch[1] / 1000).toFixed(2)}{" "}
+                km of open water. Hatchery sets uses{" "}
+                {(gorge.hatcheryFetch[1] / 1000).toFixed(2)} km and opposing
+                flow. Uniform depth {j.depth ?? "∞"} m. No local wave
+                measurements.
+              </p>
+              <h3>Hatchery · stress tests only</h3>
+              <div className="tabs">
+                {Object.entries(gorge.stress).map(([name, fields]) => (
+                  <button
+                    type="button"
+                    key={name}
+                    onClick={() =>
+                      set({
+                        ...d,
+                        bins: 16,
+                        scenario: { ...s, ...structuredClone(fields), end: 50 },
+                        reach: structuredClone(reaches["Hatchery ENC"]),
+                      })
+                    }
+                  >
+                    {name}
+                  </button>
+                ))}
+              </div>
+              <p>
+                Foil simulator reference · 16 components · 0.95 to 1.65 m.
+                Outside the normal trial range. No mission release. The boat
+                model may stop early.
+              </p>
+            </>
+          )}
+          {!j.stress_spread_deg && (
+            <div className="tabs">
+              {["Calm", "Chop", "Swell", "Cross sea"].map((name, i) => (
+                <button
+                  key={name}
+                  type="button"
+                  onClick={() => {
+                    const { period, direction, wind, current, gust } =
+                      presets[s.name];
+                    set({
+                      ...d,
+                      scenario: {
+                        ...s,
+                        period,
+                        direction,
+                        wind: [...wind],
+                        current: [...current],
+                        gust,
+                        hs: [0, 0.16, 0, 0.14][i],
+                        jonswap: {
+                          ...j,
+                          swell:
+                            i >= 2
+                              ? {
+                                  ...swell,
+                                  direction:
+                                    i === 3
+                                      ? direction - Math.PI / 2
+                                      : swell.direction,
+                                }
+                              : null,
+                        },
                       },
-                    },
-                  });
-                }}
-              >
-                {name}
-              </button>
-            ))}
-          </div>
+                    });
+                  }}
+                >
+                  {name}
+                </button>
+              ))}
+            </div>
+          )}
           <p>Presets restore scenario wind and current. Calm removes waves.</p>
           <h3>JONSWAP · wind sea</h3>
-          {num("Significant height", s, "hs", 0, 0.6, 0.01, "m")}
+          {num(
+            "Significant height",
+            s,
+            "hs",
+            0,
+            j.stress_spread_deg ? 1.65 : 0.6,
+            0.01,
+            "m",
+          )}
           {num("Peak period", s, "period", 1, 15, 0.1, "s")}
           {num("Peak factor γ", j, "gamma", 1, 7, 0.1)}
           {num(
@@ -836,21 +929,34 @@ function Setup({ job, close, start }) {
             "°",
             180 / Math.PI,
           )}
-          {num("Spreading exponent", j, "exponent", 0, 32, 1)}
+          {j.depth && num("Water depth", j, "depth", 0.5, 1000, 0.1, "m")}
+          {j.stress_spread_deg
+            ? num(
+                "Peak directional spread",
+                j,
+                "stress_spread_deg",
+                1,
+                40,
+                1,
+                "°",
+              )
+            : num("Spreading exponent", j, "exponent", 0, 32, 1)}
           {num("Frequency bins", d, "bins", 8, 128, 1)}
-          {num("Directions", j, "directions", 1, 16, 1)}
+          {!j.stress_spread_deg && num("Directions", j, "directions", 1, 16, 1)}
           {num("Low frequency ratio", j, "lower", 0.3, 0.9, 0.01)}
           {num("High frequency ratio", j, "upper", 1.2, 4, 0.01)}
-          <label className="check">
-            Independent swell
-            <input
-              type="checkbox"
-              checked={!!j.swell}
-              onChange={(e) =>
-                update(j, "swell", e.target.checked ? { ...swell } : null)
-              }
-            />
-          </label>
+          {!j.stress_spread_deg && (
+            <label>
+              Independent swell
+              <input
+                type="checkbox"
+                checked={!!j.swell}
+                onChange={(e) =>
+                  update(j, "swell", e.target.checked ? { ...swell } : null)
+                }
+              />
+            </label>
+          )}
           {j.swell && (
             <>
               {num("Swell height", j.swell, "hs", 0, 0.6, 0.01, "m")}
@@ -870,12 +976,23 @@ function Setup({ job, close, start }) {
             </>
           )}
           <h3>Flow · east / north</h3>
-          {num("Wind east", s.wind, 0, -16, 16, 0.1, "m/s")}
+          {num(
+            "Wind east",
+            s.wind,
+            0,
+            j.stress_spread_deg ? -17 : -16,
+            j.stress_spread_deg ? 17 : 16,
+            0.1,
+            "m/s",
+          )}
           {num("Wind north", s.wind, 1, -16, 16, 0.1, "m/s")}
           {num("Gust fraction", s, "gust", 0, 1, 0.01)}
           {num("Current east", s.current, 0, -2, 2, 0.01, "m/s")}
           {num("Current north", s.current, 1, -2, 2, 0.01, "m/s")}
-          <p>Vector limits · wind 16 m/s · current 2 m/s</p>
+          <p>
+            Vector limits · wind {j.stress_spread_deg ? 17 : 16} m/s · current 2
+            m/s
+          </p>
           <details>
             <summary>Launch, banks and sensing</summary>
             {num("Launch yaw", s, "heading", -180, 180, 1, "°", 180 / Math.PI)}
@@ -886,7 +1003,7 @@ function Setup({ job, close, start }) {
             {num("Boundary margin", s, "margin", 0.01, 998, 0.1, "m")}
             {d.integrated ? (
               <>
-                <h3>W1F · fixed wing tip</h3>
+                <h3>W1G · fixed wing tip</h3>
                 <p>
                   29 mm gap · trial airflow effects. Set all four to zero for
                   uniform flow at the same height.
@@ -976,7 +1093,7 @@ function Setup({ job, close, start }) {
                 )}
                 {installedWiring?.array && (
                   <p>
-                    PV1 · {installedWiring.array.cellsInSeries}S
+                    PV2 · {installedWiring.array.cellsInSeries}S
                     {installedWiring.array.parallelStrings}P ·{" "}
                     {installedWiring.array.peakW.toFixed(1)} W peak · one
                     tracker. Set irradiance to zero for the same loaded boat in
@@ -1099,8 +1216,9 @@ function Setup({ job, close, start }) {
             )}
           </details>
           <p>
-            Directions run from east toward north. Deep water, uniform current
-            and synthetic banks. Changing the scenario restores its weather.
+            Directions run from east toward north. Uniform depth or deep water,
+            uniform current and trial chart or synthetic banks. Changing the
+            scenario restores its weather.
           </p>
         </div>
         {error && <p role="alert">{error}</p>}
@@ -1684,7 +1802,7 @@ function App({ sim }) {
         mass: job.section?.installation?.mass ?? batch.config.mass,
       });
     }
-    r.scene.setup(world, job.traffic?.second);
+    r.scene.setup(world, job.traffic?.second, job.reach);
     r.probe = probe;
     if (job.integrated)
       r.plots = [
@@ -1860,7 +1978,7 @@ function App({ sim }) {
                 <small>
                   {r.job.integrated
                     ? installedWiring?.array
-                      ? "I1 / PV1"
+                      ? "I1 / PV2"
                       : "I1 / SINGLE LEG"
                     : r.job.h1_steering
                       ? "H1 / SIMULATION"
@@ -1895,6 +2013,9 @@ function App({ sim }) {
               >
                 Helm
               </button>
+              {reaches && (
+                <button onClick={() => handlePanel("reach")}>Chart</button>
+              )}
               <button onClick={() => handlePanel("signals")}>Signals</button>
               {installedWiring && (
                 <button onClick={() => handlePanel("installation")}>
@@ -1969,14 +2090,14 @@ function App({ sim }) {
               </div>
             </div>
             <div className="map panel">
-              <Plot f={f} history={r.history} s={s} />
+              <Plot f={f} history={r.history} s={s} reach={r.job.reach} />
               <footer>
                 <b>{Math.hypot(s.end - f.p[0], f.p[1]).toFixed(1)} m</b> to goal
               </footer>
             </div>
           </section>
           <div className="sea">
-            <b>JONSWAP</b>　Hs{" "}
+            <b>JONSWAP</b>　Hs {s.jonswap.stress_spread_deg && "STRESS ONLY · "}
             {Math.hypot(s.hs, s.jonswap.swell?.hs || 0).toFixed(2)} m　·　
             {r.world.waves.length} modes　·　{f.eligible} eligible
             {f.integrated && (
@@ -2066,6 +2187,7 @@ function App({ sim }) {
           {panel === "installation" && (
             <Installation
               r={r}
+              chart={() => open("reach")}
               wiring={installedWiring}
               scenes={installedScenes}
               start={start}
@@ -2078,6 +2200,7 @@ function App({ sim }) {
           )}
           {panel === "coverage" && (
             <Coverage
+              chart={() => open("reach")}
               {...{ coverage, save, provenance, batch, start }}
               initial={r.probe}
               subject={r.subject}
@@ -2114,6 +2237,23 @@ function App({ sim }) {
                 )
               }
               close={() => open(null)}
+            />
+          )}
+          {panel === "reach" && (
+            <Reach
+              {...{ r, reaches, start }}
+              close={() => open(null)}
+              plot={() => {
+                r.plots = [
+                  "geography.stage_m",
+                  "geography.ukc_m",
+                  "geography.return_wh",
+                  "geography.vetoes",
+                  "geography.truth.min_ukc_m",
+                  "geography.reason",
+                ];
+                open("signals");
+              }}
             />
           )}
           {panel === "setup" && (

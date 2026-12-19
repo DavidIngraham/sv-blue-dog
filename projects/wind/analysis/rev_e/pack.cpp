@@ -25,6 +25,10 @@ int main(){
     while(cin>>p.r>>p.x>>p.y>>p.w>>p.h>>p.k){
         p.a=p.x;p.b=p.y;p.x=round(p.x*20)/20;p.y=round(p.y*20)/20;
         p.k=p.r[0]=='U'?8:p.r[0]=='T'?.06:p.r[0]=='C'?1:.3;
+#ifdef WIND_G
+        static const set<string> local={"U1","U2","U3","U6","U7","U8","C10","C14","C16","C30","C32","C74"};
+        if(local.count(p.r))p.k=90;
+#endif
         boxes.push_back(p);
     }
     for(int step=0;step<6000000;step++){
@@ -33,7 +37,7 @@ int main(){
         if(q.r[0]=='J')continue;
         p=q;
         double f=step/6000000.,scale=1+pow(10.,3.2-4*f);
-        if(rnd()<.12&&p.r[0]!='U'&&p.r[0]!='T'){swap(p.w,p.h);p.rot=!p.rot;}
+        if(rnd()<.12&&p.r[0]!='U'&&p.r[0]!='T'&&p.k<90){swap(p.w,p.h);p.rot=!p.rot;}
         else{
             int lim=1+int(50*pow(1-f,3));
             p.x+=.05*(int(rng()%(2*lim+1))-lim);

@@ -1,0 +1,239 @@
+{
+  "cad": {
+    "pairs": 33,
+    "interferences": 0,
+    "capVolumeMm3": 195.2279922720308
+  },
+  "stock": {
+    "Core": {
+      "totalG": 69.68,
+      "modelG": 68.84
+    },
+    "Tip": {
+      "totalG": 23.29,
+      "modelG": 22.717
+    },
+    "Plug": {
+      "totalG": 6.57,
+      "modelG": 6.445
+    },
+    "Reflector": {
+      "totalG": 4.98,
+      "modelG": 4.767
+    },
+    "Deck": {
+      "totalG": 5.78,
+      "modelG": 5.593
+    },
+    "Seat": {
+      "totalG": 0.81,
+      "modelG": 0.633
+    }
+  },
+  "trial": {
+    "Cap": {
+      "totalG": 0.29,
+      "settings": {
+        "wall_loops": "4",
+        "top_shell_layers": "6",
+        "bottom_shell_layers": "6",
+        "sparse_infill_density": "85%",
+        "layer_height": "0.1"
+      },
+      "project": "d95a998b5a53a9bd0508ac8d48d612f8ad33961ad5830b28638d01ef94be92ed",
+      "modelG": 0.191
+    },
+    "Core": {
+      "totalG": 46.97,
+      "settings": {
+        "wall_loops": "3",
+        "top_shell_layers": "4",
+        "bottom_shell_layers": "4",
+        "sparse_infill_density": "7%",
+        "layer_height": "0.2"
+      },
+      "project": "0a6bd978508371394e95a086c194d05e867794ea359e9cc397f0562c451e6183",
+      "modelG": 46.132
+    },
+    "Tip": {
+      "totalG": 15.72,
+      "settings": {
+        "wall_loops": "3",
+        "top_shell_layers": "4",
+        "bottom_shell_layers": "4",
+        "sparse_infill_density": "7%",
+        "layer_height": "0.2"
+      },
+      "project": "5fce2559058ec3dcbb60879d106340845a9d43a8e6d915922cf89de4b26c767b",
+      "modelG": 15.148
+    }
+  },
+  "thin": {
+    "Core": {
+      "totalG": 34.12,
+      "settings": {
+        "wall_loops": "2",
+        "top_shell_layers": "3",
+        "bottom_shell_layers": "3",
+        "sparse_infill_density": "5%",
+        "layer_height": "0.2"
+      },
+      "project": "e2c03a04c865056102c0c86a1bb126b21b6d51a5bb2ee76577caf3de11070aa7",
+      "modelG": 33.28
+    },
+    "Tip": {
+      "totalG": 11.42,
+      "settings": {
+        "wall_loops": "2",
+        "top_shell_layers": "3",
+        "bottom_shell_layers": "3",
+        "sparse_infill_density": "5%",
+        "layer_height": "0.2"
+      },
+      "project": "246560a79f25388362f97d7a366f46434e21333f3981c2536e02f6720b2292ad",
+      "modelG": 10.843
+    }
+  },
+  "screen": {
+    "Plug": {
+      "totalG": 6.57,
+      "settings": {
+        "wall_loops": "4",
+        "top_shell_layers": "6",
+        "bottom_shell_layers": "6",
+        "sparse_infill_density": "35%",
+        "layer_height": "0.1"
+      },
+      "project": "2ba7d38537aaffae87c8f41799cb1e81e8472f0d01fa0a69be83b7537b6196c9",
+      "modelG": 6.445
+    },
+    "Deck": {
+      "totalG": 4.81,
+      "settings": {
+        "wall_loops": "4",
+        "top_shell_layers": "6",
+        "bottom_shell_layers": "6",
+        "sparse_infill_density": "35%",
+        "layer_height": "0.1"
+      },
+      "project": "e89e995573fbee6f466f9d69d244c6c60427d65c84749689c0e6b399561f8884",
+      "modelG": 4.622
+    },
+    "Reflector": {
+      "totalG": 4.63,
+      "settings": {
+        "wall_loops": "4",
+        "top_shell_layers": "6",
+        "bottom_shell_layers": "6",
+        "sparse_infill_density": "35%",
+        "layer_height": "0.1"
+      },
+      "project": "18a0a2ee1169825527321f4efed1c9d1af8bf4b278f8d127466aabb00b4e38b2",
+      "modelG": 4.421
+    }
+  },
+  "perNewton": [
+    {
+      "modulusMPa": 193000,
+      "guideNperMm": null,
+      "reactionN": 3.1219512195121952,
+      "shaftMm": 0.005129156307728931,
+      "rotationRad": 0.00023466076939682626,
+      "rimMm": 0.006570501543111135,
+      "pcbMm": -6.813641743137403e-05
+    },
+    {
+      "modulusMPa": 193000,
+      "guideNperMm": 100,
+      "reactionN": 0.3305215941559128,
+      "shaftMm": 0.015447879247230598,
+      "rotationRad": 0.0004765058382913966,
+      "rimMm": 0.013342163472159104,
+      "pcbMm": 0.0002681397753537422
+    },
+    {
+      "modulusMPa": 193000,
+      "guideNperMm": 0,
+      "reactionN": 0,
+      "shaftMm": 0.016669676395414827,
+      "rotationRad": 0.0005051417089519645,
+      "rimMm": 0.014143967850655005,
+      "pcbMm": 0.00030795684339171266
+    },
+    {
+      "modulusMPa": 30000,
+      "guideNperMm": null,
+      "reactionN": 3.1219512195121952,
+      "shaftMm": 0.03299757224638945,
+      "rotationRad": 0.001509650949786249,
+      "rimMm": 0.04227022659401497,
+      "pcbMm": -0.0004383442854751728
+    },
+    {
+      "modulusMPa": 30000,
+      "guideNperMm": 100,
+      "reactionN": 1.3498715651386133,
+      "shaftMm": 0.07513990403608274,
+      "rotationRad": 0.0024973618511071856,
+      "rimMm": 0.0699261318310012,
+      "pcbMm": 0.0009350294326110722
+    },
+    {
+      "modulusMPa": 30000,
+      "guideNperMm": 0,
+      "reactionN": 0,
+      "shaftMm": 0.10724158481050206,
+      "rotationRad": 0.0032497449942576377,
+      "rimMm": 0.09099285983921386,
+      "pcbMm": 0.001981189025820018
+    },
+    {
+      "modulusMPa": 20000,
+      "guideNperMm": null,
+      "reactionN": 3.121951219512195,
+      "shaftMm": 0.0494963583695842,
+      "rotationRad": 0.0022644764246793738,
+      "rimMm": 0.06340533989102247,
+      "pcbMm": -0.0006575164282127587
+    },
+    {
+      "modulusMPa": 20000,
+      "guideNperMm": 100,
+      "reactionN": 1.664876980797308,
+      "shaftMm": 0.10147300557496358,
+      "rotationRad": 0.0034826790935554527,
+      "rimMm": 0.09751501461955267,
+      "pcbMm": 0.0010363471572751013
+    },
+    {
+      "modulusMPa": 20000,
+      "guideNperMm": 0,
+      "reactionN": 0,
+      "shaftMm": 0.16086237721575308,
+      "rotationRad": 0.004874617491386457,
+      "rimMm": 0.1364892897588208,
+      "pcbMm": 0.002971783538730027
+    }
+  ],
+  "massG": {
+    "steel": 9.412915306909422,
+    "glass": 2.2560000000000002,
+    "stockPlastic": 108.995,
+    "subtotals": {
+      "stock": 118.40791530690943,
+      "thin": 64.00800000000001,
+      "trial": 81.165
+    }
+  },
+  "runtime": "df402e904b2d227aef4718b908adcf3630241706",
+  "sha256": {
+    "W1F-Tip.json": "bff2a83f7716ca2ac038d694c530cfded04b5553987e232cbdf9b5635aa33c7d",
+    "W1G_Wind.kicad_pcb": "6c5c4997a75e5de9bed6d2fc0f3d82f3d7f48cde5cd4c651c41aea34d0146aaa",
+    "Slices.json": "4493544e918763a817c485187b19d385dd8565b78236caf2fce99af66dccb0ff",
+    "bambu-studio.exe": "8c50e0341d1524dfe893efac48ca1f3e0ec0b7e959cce7b19b87794f117b6689",
+    "light.py": "15a8e4c3156a978ab820bd370807d478ee1229f9fb1dd9c890cbfe337191a8bd",
+    "Cap.step": "1d5705ba7015c53154ddbb3ee04a6eee4de79ad94b7550f532cea8785af31d02",
+    "Glass.step": "e18aa623ecfb52ac23c5c0c19997ac3144867edad58580f08b903fd7cb29bf4a",
+    "Glass.sc": "9dae85b1a2328770cd1d4240265cd6e59ad16985a7ed90eac9c124922063519b"
+  }
+}

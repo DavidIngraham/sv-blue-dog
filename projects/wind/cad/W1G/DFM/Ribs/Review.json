@@ -1,0 +1,148 @@
+{
+  "runtime": "df402e904b2d227aef4718b908adcf3630241706",
+  "parts": {
+    "AirLeft": {
+      "totalG": 5.99,
+      "modelG": 5.579,
+      "settings": {
+        "wall_loops": "2",
+        "layer_height": "0.16",
+        "sparse_infill_density": "10%",
+        "top_shell_layers": "3",
+        "bottom_shell_layers": "3"
+      },
+      "bridgeFeatures": 0,
+      "steepAreaMm2": 5.741,
+      "sizeMm": [
+        40.251,
+        76.307,
+        140.567
+      ],
+      "mesh": "3e3cd8124a0340b9167e86dbdf6cc57d0d6e2e620591d0176f8031e67ae9e0e1",
+      "job": "977ab781dbed733d718a6669ba8cc806c21606d246c53cada391aa35c8a92059",
+      "studio": "8c50e0341d1524dfe893efac48ca1f3e0ec0b7e959cce7b19b87794f117b6689",
+      "time": "; model printing time: 1h 17m 23s; total estimated time: 1h 17m 43s",
+      "webCheck": {
+        "tests": 1448,
+        "misses": 0,
+        "longestBridgeMoveMm": 0,
+        "bridgeGapEstimatesMm": {}
+      }
+    },
+    "AirRight": {
+      "totalG": 5.99,
+      "modelG": 5.58,
+      "settings": {
+        "wall_loops": "2",
+        "layer_height": "0.16",
+        "sparse_infill_density": "10%",
+        "top_shell_layers": "3",
+        "bottom_shell_layers": "3"
+      },
+      "bridgeFeatures": 0,
+      "steepAreaMm2": 5.741,
+      "sizeMm": [
+        40.251,
+        76.307,
+        140.567
+      ],
+      "mesh": "cf30eab0aaf38e8f458aa54479f87e98938cb8b0d1987ebf1b85837ab14c06b5",
+      "job": "8d8abe1365dbc2e89db4cf08464fa1d7a62fe94891205728b6b4aaf3fb28b59d",
+      "studio": "8c50e0341d1524dfe893efac48ca1f3e0ec0b7e959cce7b19b87794f117b6689",
+      "time": "; model printing time: 1h 17m 30s; total estimated time: 1h 17m 50s",
+      "webCheck": {
+        "tests": 1448,
+        "misses": 0,
+        "longestBridgeMoveMm": 0,
+        "bridgeGapEstimatesMm": {}
+      }
+    },
+    "Web": {
+      "totalG": 15.81,
+      "modelG": 15.535,
+      "settings": {
+        "wall_loops": "2",
+        "layer_height": "0.16",
+        "sparse_infill_density": "10%",
+        "top_shell_layers": "3",
+        "bottom_shell_layers": "3"
+      },
+      "bridgeFeatures": 4,
+      "steepAreaMm2": 0.0,
+      "sizeMm": [
+        51.8,
+        50.535,
+        55.3
+      ],
+      "mesh": "7923c7b251dd2f50117f1b984775c69a7f3bd0593cde821764b951273f05786a",
+      "job": "52063e1deacefd88a56bb7140bfb0528112d0866e33e8e61d7cf618baca5bd83",
+      "studio": "8c50e0341d1524dfe893efac48ca1f3e0ec0b7e959cce7b19b87794f117b6689",
+      "time": "; model printing time: 1h 22m 26s; total estimated time: 1h 22m 46s",
+      "webCheck": {
+        "tests": 736,
+        "misses": 0,
+        "longestBridgeMoveMm": 39.44,
+        "bridgeGapEstimatesMm": {
+          "40.68": 10.443,
+          "41.64": 12.121
+        }
+      }
+    },
+    "Mirror": {
+      "totalG": 5.14,
+      "modelG": 4.889,
+      "settings": {
+        "wall_loops": "4",
+        "layer_height": "0.1",
+        "sparse_infill_density": "85%",
+        "top_shell_layers": "6",
+        "bottom_shell_layers": "6"
+      },
+      "bridgeFeatures": 0,
+      "steepAreaMm2": 0.017,
+      "sizeMm": [
+        56.0,
+        55.992,
+        11.2
+      ],
+      "mesh": "62667d0a2376ea57089a39d9414890bd50840a2ac35ce24fa8fc3ca4501cd2dd",
+      "job": "e41e8e4c58d2c9d56ad413091bf5851cedd5c19b90979ee6e414403cbf4a2ea1",
+      "studio": "8c50e0341d1524dfe893efac48ca1f3e0ec0b7e959cce7b19b87794f117b6689",
+      "time": "; model printing time: 31m 8s; total estimated time: 31m 28s",
+      "webCheck": {
+        "tests": 0,
+        "misses": 0,
+        "longestBridgeMoveMm": 0,
+        "bridgeGapEstimatesMm": {}
+      }
+    }
+  },
+  "bondFacesMm2": [
+    1617.1607090192265,
+    1616.984810875852
+  ],
+  "shellG": 26.694,
+  "socketCheck": {
+    "count": 0,
+    "pairs_candidate": 31,
+    "pairs_not_checked": 0
+  },
+  "sha256": {
+    "W1F-Tip.json": "bff2a83f7716ca2ac038d694c530cfded04b5553987e232cbdf9b5635aa33c7d",
+    "W1G_Wind.kicad_pcb": "6c5c4997a75e5de9bed6d2fc0f3d82f3d7f48cde5cd4c651c41aea34d0146aaa",
+    "AirLeft.step": "097c0c1078f40481da2343c50be65efb1ed827571549a0901919362422f771be",
+    "AirRight.step": "7f06a5f529146f35bbb0b0d9d5c8b3d5b1b61447424d4fdac4b1fb0e19a29bb8",
+    "Mirror.step": "94a7683b0ce19a3f91f01a181b2ecfe906615c855201429811a9ba6776ed1642",
+    "Upper.step": "78f01fc745bc034476cc6a9d352e9d2b9a496ab19c822078340655f2bafb202e",
+    "W1G-Ribbed.step": "01d65c52dd25eff18c4e6d06a35a4d2652d5433d06d53412948c7c166a431f0b",
+    "Web.step": "aeeec9893e9d7276ee51e45f1397601ca224e040ef059ea91cb20a17892386c8",
+    "Mirror.sc": "f0c76abef8103a7dae73a00d42b0f9cb55388aa914cb923c36df80152ef7be8e",
+    "Upper.sc": "f4f0ad47cb9ccaade47d61ba8d346d7fb702a66dd332d036be4b0d0aed287c4c",
+    "ribaudit.py": "b0dde338d97d9f5327278c11171237c38570633cd736f1b547c3cba4aa15f22b",
+    "ribcad.py": "0d66194dce1c6afc669d9a207a8c4ff81fa638c6ab7ecd9555a12128c7968b97",
+    "ribpack.py": "70728b4d75301686adbe30b1b0d9ab60e614728e8d1f9d7c55c7e2de4b79cef5",
+    "ribprint.py": "b3b85c02926446274603c404216bb5a53dd3e2ad6e8687b7cfc5ca8a5fe5de51",
+    "socket.py": "f8e6306fa80ac771d432953f3a6fc6a52e006e3aef995a47d5344884814d3af2",
+    "template.py": "a1610d972befc40ccc1519037af871c5c1b284868d4bccf214331538c79f76db"
+  }
+}

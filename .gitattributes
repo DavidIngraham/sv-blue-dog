@@ -5,6 +5,13 @@
 *.3mf binary
 *.pdf binary
 *.STEP -text
+/projects/hull/cad/PV2/*.step -text
+/projects/hull/cad/PV2/*.sc -text
+/projects/hull/cad/SC01/*.step -text
+/projects/wind/cad/W1G/*.step -text
+/projects/wind/cad/W1G/*.sc -text
+/projects/wind/cad/W1G/*.csv -text
+/projects/wind/cad/W1G/*.kicad_pcb -text
 /projects/hull/cad/PV1/*.step -text
 /projects/hull/cad/PV1/*.sc -text
 /projects/wind/cad/W1F/W1F-Tip.sc -text

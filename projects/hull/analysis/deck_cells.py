@@ -133,7 +133,7 @@ def main():
             outputs = {}
             for tack in (-1, 1):
                 light = irradiance(p, c, d, w, fit, tack, resolution)
-                for links in (1,) if narrow else (1, 2, 4):
+                for links in (1,) if narrow else (1, 2, d.perSide):
                     for split in (False, True):
                         for label, voltage in [("rated", 1), ("hot", d.hotFraction)]:
                             key = f"{links * fit['cells']}S{2 * d.perSide // links}P/{1 + int(split)}/{label}"

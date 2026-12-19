@@ -1,16 +1,23 @@
-"""Build the SC-01 primary installed PV1 simulator for the shared blog."""
+"""Build the SC-01 primary installed PV2 simulator for the shared blog."""
 
 from pathlib import Path
 
 from sysml_python import execution_session
-from . import solar_mission as study, integrated as sim, beat, beat_mission, pv1
+from . import (
+    geographic,
+    solar_mission as study,
+    integrated as sim,
+    beat,
+    beat_mission,
+    pv2,
+)
 
 
 @execution_session()
 def build(out):
     """Keep the original H1 experiment and export the solar configuration separately."""
     model = sim.science.science_model()
-    array = pv1.design(model)
+    array = pv2.design(model)
     q = sim.candidate(array=array)
     seed = 4201
     p = beat.settings(model)
@@ -19,11 +26,11 @@ def build(out):
     for course, base in q[2].items():
         q[2][course] = dict(beat.corrections(base, settings))[variant]
     j = q[2]["beat"]
-    trials["pv1"] = dict(
+    trials["pv2"] = dict(
         worm=j["worm"],
         motor=j["integrated"]["motor"],
         beat=j["survey"]["beat"],
-        label="PV1 · planetary · fast recapture + longer sampling",
+        label="PV2 · planetary · fast recapture + longer sampling",
     )
     binary = sim.loop.build()
     wire = sim.coverage(model, binary, q[1], q[2]["straight"], False)
@@ -44,7 +51,13 @@ def build(out):
     )
     info = dict(
         runtime=sim.science.REVISION,
-        sources=study.sources() | browser,
+        sources=study.sources()
+        | browser
+        | sim.fingerprints(
+            Path(geographic.__file__),
+            Path(geographic.reach.__file__),
+            *geographic.gorge.sources(),
+        ),
         hardwareAccepted=False,
         array=array,
         variant=variant,
