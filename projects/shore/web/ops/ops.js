@@ -58,6 +58,7 @@ const events = (kind) =>
 const tasks = () => collect("/tasks", "tasks", filter());
 
 async function init() {
+  if (!document.querySelector('meta[name="blue-station"]')) switchTools(true);
   const opened =
     location.pathname.endsWith("/sim/") ||
     location.pathname.endsWith("/sim/index.html");

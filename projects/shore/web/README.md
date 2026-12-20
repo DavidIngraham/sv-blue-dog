@@ -1,10 +1,20 @@
 # Fleet station
 
-[Public River Watch](http://127.0.0.1:8170/) offers anonymous track replay and science downloads. Eligible positions and credited science automatically enter the public projection. Public viewers receive the approved fields only. An administrator can withdraw a record.
+[Open Fleet](https://davidingraham.github.io/sv-blue-dog/fleet/) to start in **River Watch**. The fleet rail, chart, inspector and timeline are shared with Operations and Simulation. No account is needed for a public session.
 
-[Operations](http://127.0.0.1:8170/ops/) requires a station account. On an isolated [demo station](../README.md), [Simulation](http://127.0.0.1:8170/sim/?boats=6) opens the same desk with the sailing models and scenario controls docked beside it. A normal station has no simulator route. The [browser-only fleet](http://127.0.0.1:8173/fleet/?boats=3) opens Simulation with no sign-in. It uses the same operational desk and the Rust station in a dedicated worker. It is isolated from other visitors, has no hosted account and cannot address physical devices.
+## Watch a recording or published observations
 
-The public [recording](https://davidingraham.github.io/sv-blue-dog/watch/) replays a fixed two-minute simulation. The [interactive lab-equipped fleet](https://davidingraham.github.io/sv-blue-dog/fleet/?boats=3) runs in the browser. Its [sealed-blank alternative](https://davidingraham.github.io/sv-blue-dog/fleet/?boats=3&profile=platform) has a distinct local journal, hull fit and power budget. The choice is fixed at startup. A blank vessel cannot acquire lab samples.
+The public recording shows two minutes of simulated sailing in Dry calm conditions. Use **Play**, drag the timeline or move the focused playhead with the arrow keys. **End** shows all recorded samples. Select **SC-02** in the fleet rail and choose **Follow** to center each reported fix. **Terrain** loads local elevation and aerial imagery. **Tilt** switches to a top-down view. Pan or zoom to leave follow mode.
+
+Select the measurement and UTC dates in the inspector. CSV and JSON contain the selected boat’s matching records up to the playhead. CSV flattens the selected measurement, and JSON retains the published sample including its other measured quantities. The W1G wind estimates are test data without science credit.
+
+On a [hosted station](http://127.0.0.1:8170/), Watch opens at the latest published report. Only public positions and approved observations are requested. An administrator can withdraw a record. An empty or interrupted feed has no substitute data. [Operations](http://127.0.0.1:8170/ops/) requires station credentials. On an [isolated demo station](../README.md), [Simulation](http://127.0.0.1:8170/sim/?boats=6) opens the same desk with a simulated fleet. Normal stations have no simulation route.
+
+## Open a browser exercise
+
+Choose **Simulator** in the public recording or open the [three-boat fleet](https://davidingraham.github.io/sv-blue-dog/fleet/?boats=3). A private-to-the-tab Rust station runs simulated boats with no route to physical devices. The [sealed blank](https://davidingraham.github.io/sv-blue-dog/fleet/?boats=3&profile=platform) has a separate journal, hull fit and power budget. A blank vessel cannot acquire lab samples. The choice is fixed at startup.
+
+Choose **Watch** to close the exercise and reopen the public recording. Returning discards unconfirmed intents. Saved exercise records remain in the browser journal for the session. The public recording never reads that journal. The lab-equipped Pages exercise also offers **Experiments** in the Simulation dock. Its studies run independently and cannot command the selected boat.
 
 ## First run
 
@@ -12,7 +22,7 @@ The public [recording](https://davidingraham.github.io/sv-blue-dog/watch/) repla
 2. Select **SC-01**, turn on **Bench grant** under **Communications**, and select **Loiter** in the vessel panel. Place the center near the reported position in clear water. Try a 45 m radius and 5 s dwell. Review the exact member and location, then confirm. For a group, grant each participating simulator separately and position its own disk. A confirmed goal can still be refused by a boat or end with a recovery request.
 3. Read the receipt, then the reported phase and remaining time. A nearby target may already contain the boat. For an approach, place the center beyond the selected radius within the useful trial time. The **Return** phase indicates an attempt to come home. Only a fresh arrival report establishes completion. A preview can be refused if coverage, sensor quality, protected return or remaining time is insufficient.
 
-The browser package keeps a local station journal. A reload starts fresh simulator boots and revokes earlier motion. The packaged clock is a scenario clock. The public River Watch on the hosted station and the browser-only River Watch are independent.
+The browser package keeps a local station journal. A reload starts fresh simulator boots and revokes earlier motion. The packaged clock is a scenario clock. The hosted feed, fixed recording and local exercise records are independent.
 
 On a phone, tap the panels icon at the upper right, choose **Fleet** and scroll to any vessel. Selecting it opens its received instruments under the chart. Tap **Simulation** to return to that vessel's trial controls. The [twelve-boat example](https://davidingraham.github.io/sv-blue-dog/fleet/?boats=12) starts six pairs of trials at nearby positions, so a numbered chart marker can represent two vessels.
 
@@ -49,7 +59,7 @@ Choose three to twelve boats with `?boats=3` through `?boats=12`. Keep the windo
 
 ## Inspect science and packages
 
-The account menu opens **Science**, **Fleet science** and **Transfer preflight**. Fleet science separates report totals, per-record credit, distinct products and sites. A record needs an explicit accepted task and a single pinned site revision for attribution. Unassigned reports cannot establish coverage at a site. In a browser-only session use **Grant credit** to make a valid simulation sample visible in the local **River Watch** projection. On a hosted station credit requires administrator review.
+The account menu opens **Science**, **Fleet science** and **Transfer preflight**. Fleet science separates report totals, per-record credit, distinct products and sites. A record needs an explicit accepted task and a single pinned site revision for attribution. Unassigned reports cannot establish coverage at a site. In a browser-only session use **Grant credit** to make a valid simulation sample visible in the **Exercise projection** for the current session. On a hosted station credit requires administrator review.
 
 Preflight evaluates a proposed link, size and required chart or level metadata. It stages nothing and cannot approve an update. The active chart and active level reported by guidance can differ from newly installed journal entries. A missing digest or observation time stays blank. Hosted **Transfers** retains separate approvals, package verification and activation with device feedback. The demo's **Update trials** menu prepares isolated drafts only.
 
@@ -57,12 +67,12 @@ Preflight evaluates a proposed link, size and required chart or level metadata. 
 
 The [operations console](ops/simulator.js) starts the [fleet simulator](sim/host.js) for both hosted and browser-only demonstrations. The original [single-boat script](sim/sim.js) remains in the source tree for historical research. Neither release package includes it.
 
-After preparing the model, installing the pinned simulator dependencies and building the solar page, run from the repository root.
+After preparing the model, installing the pinned simulator dependencies and building the private solar research fixture, run from the repository root.
 
 ```sh
 npm ci --prefix projects/shore/web
 uv run --locked python projects/shore/web/geography.py build/analysis/shore/geography
-uv run --locked python projects/shore/web/cartridge.py build/analysis/gorge-site/solar.html build/analysis/shore/browser/cartridge.json --overlay build/analysis/shore/maps/<digest>.json
+uv run --locked python projects/shore/web/cartridge.py build/analysis/shore/research/solar.html build/analysis/shore/browser/cartridge.json --overlay build/analysis/shore/maps/<digest>.json
 ```
 
 Public River Watch uses same-origin CesiumJS, local 3DEP elevations, NAIP imagery and the [approved artwork](../../../README.md#web-artwork). The Cesium build includes a legacy global-object probe. The packer replaces just that single pinned probe with `globalThis` and preserves upstream notices, avoiding dynamic evaluation. Keep the `river.js` renderer next to the cartridge. These assets contain no administrator password or device credential. A normal station excludes the entire simulator route.
@@ -70,7 +80,7 @@ Public River Watch uses same-origin CesiumJS, local 3DEP elevations, NAIP imager
 Run the disposable service checks with an absolute Linux path to the built station binary. On Windows the helper uses Ubuntu 24.04 under WSL and accepts `BLUE_BROWSER=msedge`. The [map preparation instructions](../edge/README.md) supply the digest of the independently pinned synthetic revision.
 
 ```sh
-BLUE_BROWSER=chrome node projects/shore/web/tests/station.mjs build/analysis/gorge-site/solar.html build/analysis/shore/check /absolute/path/to/blue-shore build/analysis/shore/maps/<digest>.json
+BLUE_BROWSER=chrome node projects/shore/web/tests/station.mjs build/analysis/shore/research/solar.html build/analysis/shore/check /absolute/path/to/blue-shore build/analysis/shore/maps/<digest>.json
 ```
 
 The browser script provisions separate temporary stations and verifies map controls, fallback, rejection and recovery, synthetic mission changes, unfamiliar science units, moderation, task permissions and exclusion of demo routes on a normal station. It waits out the real 120-second stale interval. The optional final argument `--link-only` performs a short automatic handoff check. Use `--pose-only` for handoff, lighting and a check of the displayed heading against the matching private report. The standalone solver tests compare outgoing fields to the exact captured estimator frame. Use `--helm-only` for the integrated helm and real-time stale checks. Use `--radio-only` for LoRa queue recovery alongside science and command delivery. Use `--archive-only` to isolate data collection, access, transfers and rollback.

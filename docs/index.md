@@ -6,11 +6,11 @@ I started Blue Dog because I wanted to know if I could build a little boat that 
 
 My plan is to sail a short survey line several times a day and compare those readings with measurements at a fixed station. Can I afford to do that for weeks? What would I miss when the boat comes ashore to charge? The [working design, SC-01](results.md), is my first attempt to answer those questions.
 
-**[Watch a fleet](https://davidingraham.github.io/sv-blue-dog/watch/)** to replay three simulated boats moving through the Columbia River Gorge. Compare their reported tracks and wind estimates.
+**[Watch a fleet](https://davidingraham.github.io/sv-blue-dog/fleet/?view=watch)** to replay three simulated boats moving through the Columbia River Gorge. Compare their reported tracks and wind estimates.
 
 **[Sail a fleet](https://davidingraham.github.io/sv-blue-dog/fleet/?boats=3)** to run those models yourself. Pick a boat, give it a destination, then interrupt the radio link. Watch what happens to the boat and what the operator can still see. To practice a first outing without the sampling equipment, [sail without the lab](https://davidingraham.github.io/sv-blue-dog/fleet/?boats=3&profile=platform).
 
-[Simulation guide](mission-simulation.md#what-can-the-simulator-exercise) · [Solar and swell lab](https://davidingraham.github.io/sv-blue-dog/solar.html) · [H1 reference](https://davidingraham.github.io/sv-blue-dog/sail.html)
+[Simulation guide](mission-simulation.md#what-can-the-simulator-exercise) · [Solar and swell experiment](https://davidingraham.github.io/sv-blue-dog/fleet/?experiment=solar) · [H1 reference](https://davidingraham.github.io/sv-blue-dog/fleet/?experiment=h1)
 
 ## Follow the engineering decisions
 

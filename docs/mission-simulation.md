@@ -26,7 +26,7 @@ Choose **W1G** or press **5** for a close view of the ultrasonic head rotating w
 
 In **Trial setup → Simulation model**, choose **Reference · 1.20 m wing** or **CAD · 0.96 m wing** to try the [Gorge comparison](simulation-studies.md#which-rig-would-i-test-in-the-gorge). For the upwind experiment, **Sampling window** switches between the two hold times independently of the rig. Start the trial and open **Twin → Air → four paths**. Compare individual path speeds with rejected bursts, wetting and the last estimate. Each new browser trial starts clean. In the native round trip, the boat carries water, contamination and weed through the turnaround. The experimental 0.72 m fit adds removable shoulders for the [stress comparison](simulation-studies.md#what-happens-after-the-pilot-stops). A tilt trip disables control. Any motion shown after the trip is diagnostic only.
 
-In the [solar I1 simulator](https://davidingraham.github.io/sv-blue-dog/solar.html), **Twin** overlays last received positions on actual traffic and shows the power account, wing load, observations and floodwater at the selected time. Choose a flow to plot it. The equipment list opens individual signals and the requirement list launches fault scenarios. **Monte Carlo** can run four pilots against each seed and replay a particular result. The matched summary counts only complete sets.
+In Fleet → Simulation → **Experiments**, select the [solar I1 trial](https://davidingraham.github.io/sv-blue-dog/fleet/?experiment=solar). **Twin** overlays last received positions on actual traffic and shows the power account, wing load, observations and floodwater at the selected time. Choose a flow to plot it. The equipment list opens individual signals and the requirement list launches fault scenarios. **Monte Carlo** can run four pilots against each seed and replay a particular result. The matched summary counts only complete sets.
 
 In **Trial setup**, select **Upwind** and leave the wing experiment on PV2. Run a seed in daylight and again at zero irradiance. **Twin → Pack → branches** plots deck generation and battery draw together. Both runs carry the same panels. The browser runs single legs. The [native comparison](simulation-studies.md#how-does-pv1-change-the-survey) checks the return decision too.
 
@@ -36,7 +36,7 @@ In the [wing study](simulation-studies.md#can-the-boat-collect-useful-readings-b
 
 In the [power-loss report and tuning simulator](../projects/hull/analysis/integrated.md#power-loss-and-recapture), compare the 12 mrad / 240 ms reference with 18 mrad / 90 ms. The first number controls how far the shaft may drift before the servo corrects it. The second controls how quickly it responds near the target. The report overlays three possible mechanical responses to the same loss of power.
 
-[Open the H1 sailing simulator](https://davidingraham.github.io/sv-blue-dog/sail.html). Try **Coverage → Probes → Run Leak**, then open **Signals** to compare the actual water level with the detector report.
+[Open the H1 reference in Fleet](https://davidingraham.github.io/sv-blue-dog/fleet/?experiment=h1). Try **Coverage → Probes → Run Leak**, then open **Signals** to compare the actual water level with the detector report.
 
 I start with the parts of the [SC-01 vessel](../models/science/mission.sysml), including the members inherited from reusable designs. A sealed case on each of four assemblies appears four times. Each occurrence can fail independently. The count includes references and reserved spaces, so it is unsuitable as a count of installed devices.
 
@@ -52,7 +52,7 @@ I can follow a part to its implementation, select a signal and inspect its histo
 
 ## What does the operator actually see?
 
-[Watch a fleet](https://davidingraham.github.io/sv-blue-dog/watch/) replays a recording from three simulated boats. Select **Follow vessel** to see the individual fixes. The points below the chart show simulated W1G wind estimates. They exercise the public data path without claiming an accepted algal sample.
+[Watch a fleet](https://davidingraham.github.io/sv-blue-dog/fleet/?view=watch) replays a recording from three simulated boats. Select **Follow vessel** to see the individual fixes. The points below the chart show simulated W1G wind estimates. They exercise the public data path without claiming an accepted algal sample.
 
 The [ground control station](../projects/shore/README.md) has two views of a trial. The simulation panel can follow each boat continuously, including while it is out of contact. The operator’s chart advances only when a report arrives. I can select one boat, inspect estimated motion and steering feedback, then move the focus to another without losing the fleet display.
 
@@ -66,7 +66,7 @@ After reconnecting, compare the first new fix with the older reports arriving fr
 
 ## Can the boat get around a shallow patch?
 
-The [solar simulator](https://davidingraham.github.io/sv-blue-dog/solar.html) opens on **Hood River Bridge**. The [reach data](../evidence/course/hood-lyle/sources.json) covers the river upstream to the **Lyle Sandbar** at the Klickitat mouth. Choose **Hatchery sets** in Trial setup for the chart off Spring Creek, then use **Chart** to compare the ENC with a displaced shore. The [three stronger Hatchery cases](simulation-studies.md#how-large-are-the-waves-in-the-chart-trial) are simulator benchmarks. A stop outside the model ends the usable trajectory. Inspect the spectrum and the motion trace up to that point.
+The [solar experiment](https://davidingraham.github.io/sv-blue-dog/fleet/?experiment=solar) starts from a copy of the selected boat’s departure, initially **Hood River Bridge**. Its elapsed clock, controls and exports belong to that trial. Switching boats starts a fresh experiment and leaves the fleet’s commands alone. The [reach data](../evidence/course/hood-lyle/sources.json) covers the river upstream to the **Lyle Sandbar** at the Klickitat mouth. Choose **Hatchery sets** in Trial setup for the chart off Spring Creek, then use **Chart** to compare the ENC with a displaced shore. The [three stronger Hatchery cases](simulation-studies.md#how-large-are-the-waves-in-the-chart-trial) are simulator benchmarks. A stop outside the model ends the usable trajectory. Inspect the spectrum and the motion trace up to that point.
 
 The regional view places the vessel, banks and islands in the same geographic frame. The [complete regional chart](../evidence/course/hood-lyle/columbia.json) stays onboard in external storage. A bounded planner reads tiles as needed, including across a starting area's boundary. Selecting another origin changes the local coordinate frame for a new trial. The 2 m depth grid uses lower depth bounds from the electronic navigational charts. The terrain model and aerial photographs show the surrounding land and may depict another river level. A gap in the chart remains unknown.
 
@@ -80,7 +80,7 @@ Use one execution platform for both arms of a numerical comparison. In the selec
 
 ## How can I trace a missed reading?
 
-In the [H1 sailing lab](https://davidingraham.github.io/sv-blue-dog/sail.html) I can hold the seed fixed and change the pilot, compass heading or individual shaft commands. I start with the sampling counters. If the tilt check fails, I line up the wave motion and heel with the requested and measured wing angles. The power traces show what the correction cost. The diagram separates simulated motion from delayed sensor packets and the controller's estimate.
+In the [H1 experiment](https://davidingraham.github.io/sv-blue-dog/fleet/?experiment=h1) I can hold the seed fixed and change the pilot, compass heading or individual shaft commands. I start with the sampling counters. If the tilt check fails, I line up the wave motion and heel with the requested and measured wing angles. The power traces show what the correction cost. The diagram separates simulated motion from delayed sensor packets and the controller's estimate.
 
 Repeating the same setup over consecutive seeds varies wave phases, gusts and observations. Replaying one seed helps explain an unusual result. The experiment covers one eastbound line. I still need the separate return check before admitting a sortie. A simulated opportunity alone cannot establish that a reading meets the scientific acceptance criteria.
 

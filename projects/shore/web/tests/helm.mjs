@@ -168,7 +168,8 @@ export async function helm({
     );
     if (!poseOnly) {
       const watch = await open(anonymous, host + "/");
-      await watch.locator("#traffic[data-cesium]").waitFor();
+      await watch.locator("#terrain").click();
+      await watch.locator("#terrain-layer[data-ready=true]").waitFor();
       assert.equal(
         await watch.locator("input[type=password],form,#command").count(),
         0,

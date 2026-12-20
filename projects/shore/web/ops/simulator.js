@@ -95,21 +95,27 @@ export function clockPanel({
       ]
         .filter(Boolean)
         .join(" · ");
-    const display=$("#shared-radio");
+    const display = $("#shared-radio");
     if (display) {
-      const { report: g, local, fleetLoad }=s.gateway;
-      display.hidden=!local;
+      const { report: g, local, fleetLoad } = s.gateway;
+      display.hidden = !local;
       // This is an evidence warning for a tested traffic mix, never an
       // admission limit. Do not copy simulation queue depth to Operations.
-      const pressure=local>=12 ? " · Overload in 12-boat test" :
-        fleetLoad>0 && g?.remaining_bytes===0 ? " · Window full" : "";
-      display.classList.toggle("amber",!!pressure);
-      display.textContent=local?`LoRa · ${local} hulls · Q ${fleetLoad} · ${g?`${g.used_bytes}/${g.budget_bytes} B in ${g.window_s}s`:"Awaiting"}${pressure}`:"";
-      display.dataset.used=g?.used_bytes??"";
-      display.dataset.total=g?.total_bytes??"";
-      display.dataset.count=local;
-      display.dataset.queued=fleetLoad;
-      display.dataset.retry=g?.retry_utc??"";
+      const pressure =
+        local >= 12
+          ? " · Overload in 12-boat test"
+          : fleetLoad > 0 && g?.remaining_bytes === 0
+            ? " · Window full"
+            : "";
+      display.classList.toggle("amber", !!pressure);
+      display.textContent = local
+        ? `LoRa · ${local} hulls · Q ${fleetLoad} · ${g ? `${g.used_bytes}/${g.budget_bytes} B in ${g.window_s}s` : "Awaiting"}${pressure}`
+        : "";
+      display.dataset.used = g?.used_bytes ?? "";
+      display.dataset.total = g?.total_bytes ?? "";
+      display.dataset.count = local;
+      display.dataset.queued = fleetLoad;
+      display.dataset.retry = g?.retry_utc ?? "";
     }
     if ($("#run-trial")) $("#run-trial").textContent = s.run ? "Pause" : "Run";
     if ($("#advance")) $("#advance").disabled = !!s.run || !!s.terminal;
@@ -141,7 +147,7 @@ export function clockPanel({
     ${menu("link", "Path", ["Auto", "LTE", "LoRa", "Dock", "Offline"], s.link)}
     ${s.link === "Auto" ? `<div class="twocol">${toggle("catm", "Cat-M", s.catm)}${toggle("lora", "LoRa", s.lora)}</div>` : ""}
     <div id="sim-link" class="reason"></div>
-    <button class="wide outline" data-run="challenge" data-tip="Simulation only. Force every boat onto one LoRa gateway with a shared 1,536-byte window every 5 seconds. Restore prior link selections with a second click." aria-pressed="${!!s.gateway.challenge}">${s.gateway.challenge?"Restore fleet links":"Fleet on LoRa"}</button>
+    <button class="wide outline" data-run="challenge" data-tip="Simulation only. Force every boat onto one LoRa gateway with a shared 1,536-byte window every 5 seconds. Restore prior link selections with a second click." aria-pressed="${!!s.gateway.challenge}">${s.gateway.challenge ? "Restore fleet links" : "Fleet on LoRa"}</button>
     <div class="reason" id="shared-radio" tabindex="0" data-tip="Simulation. Q counts queued reports. Twelve hulls recording every 7.5 s needed ≥125,200 B in five minutes against 92,160 B available. Four simultaneous holds and 10% lost acknowledgments gave a 32.3 s update gap. Six passed that software test. No field limit established."></div>
     ${limit("delay", "Latency", 0, 3000, 20, "ms", s.delay)}
     ${limit("loss", "Loss", 0, 100, 1, "%", s.loss)}
@@ -152,7 +158,7 @@ export function clockPanel({
     <div class="twocol">${Object.keys(presets(s))
       .map(
         (k) =>
-          `<button class="outline ${preset === k ? "on" : ""}" data-weather="${k}" data-tip="${k==="Dry calm" ? "Dry calm · no imposed rain, 0.03 m waves and 0.02 m swell. Spray remains active." : k==="Light dry" ? "Same as Light, with only the imposed rain removed." : "Preview "+k+" settings. Restart to apply."}" aria-pressed="${preset === k}">${k}</button>`,
+          `<button class="outline ${preset === k ? "on" : ""}" data-weather="${k}" data-tip="${k === "Dry calm" ? "Dry calm · no imposed rain, 0.03 m waves and 0.02 m swell. Spray remains active." : k === "Light dry" ? "Same as Light, with only the imposed rain removed." : "Preview " + k + " settings. Restart to apply."}" aria-pressed="${preset === k}">${k}</button>`,
       )
       .join("")}</div>
     ${[
@@ -170,11 +176,15 @@ export function clockPanel({
       .map((row) => limit(...row, s[row[0]], true))
       .join("")}
     <button class="outline wide" data-run="conditions">Restart with conditions</button></details>
-    ${user.platform ? "" : `<details class="section" id="lab"><summary>Science</summary><label class="label">Product<input name="quantity" value="wind_speed" maxlength="60"></label>
+    ${
+      user.platform
+        ? ""
+        : `<details class="section" id="lab"><summary>Science</summary><label class="label">Product<input name="quantity" value="wind_speed" maxlength="60"></label>
     <label class="label">Units<input name="unit" value="m/s" maxlength="24"></label>
     <label class="label">Value<input name="value" type="number" step="any"></label>
     <label class="label">Uncertainty<input name="uncertainty" type="number" min="0" value="0.1" step="any"></label>
-    <button class="outline wide" data-run="sample">Record sample</button></details>`}
+    <button class="outline wide" data-run="sample">Record sample</button></details>`
+    }
     ${
       user.static || user.role !== "admin"
         ? ""
@@ -251,8 +261,8 @@ export function clockPanel({
     const b = e.target.closest("button");
     if (!b || !active()) return;
     const d = b.dataset;
-    if (d.run==="challenge") {
-      if(state.back||!state.demo)return;
+    if (d.run === "challenge") {
+      if (state.back || !state.demo) return;
       clearDraft();
       host.challenge();
       controls();
@@ -327,6 +337,11 @@ export function clockPanel({
     focused = id;
     if (host) {
       host.focus(id);
+      if (loading) {
+        if (experiments) experiments.focus(id);
+        else closeExperiments();
+        studyLabel();
+      }
       controls();
     }
   }
@@ -349,6 +364,7 @@ export function clockPanel({
         });
         host.focus(focused);
         controls();
+        experimentTabs();
         setInterval(read, 300);
         addEventListener("pagehide", () => host?.dispose(), { once: true });
         new ResizeObserver(() => {
@@ -368,5 +384,95 @@ export function clockPanel({
       read();
     }
   }
-  return { open, focus };
+  let experiments, loading;
+  function studyLabel() {
+    $("#simulation .sim-label").textContent = loading
+      ? "STUDY · " + (current()?.name || focused)
+      : "TRUTH";
+  }
+  function closeExperiments() {
+    if (!loading) return;
+    loading.abort();
+    loading = null;
+    experiments?.dispose();
+    experiments = null;
+    const panel = $("#experiment-dock");
+    panel.replaceChildren();
+    panel.hidden = true;
+    panel.dataset.ready = "false";
+    $("#close-experiments").hidden = true;
+    $("#open-experiments").hidden = false;
+    $("#simulation").classList.remove("research");
+    studyLabel();
+    status.hidden = false;
+    root.hidden = body.hidden = false;
+    host?.resize();
+  }
+  function experimentTabs() {
+    if (
+      !user.static ||
+      user.platform ||
+      !document.querySelector('meta[name="blue-experiments"]')
+    )
+      return;
+    const tab = document.createElement("div");
+    tab.className = "sim-research";
+    tab.innerHTML =
+      '<button id="open-experiments" data-tip="Isolated numerical experiments using a copy of the selected trial">Experiments</button><button id="close-experiments" hidden data-tip="Discard this study and return to the running fleet exercise. Studies have their own clock and cannot issue fleet commands.">← Return to fleet simulator</button>';
+    // Keep the weather and W1G model in view on a phone. Only a running
+    // study needs a separate row for returning to the fleet.
+    $("#simulation [data-hide=sim]").before(tab.firstElementChild);
+    status.after(tab);
+    const panel = document.createElement("div");
+    panel.id = "experiment-dock";
+    panel.hidden = true;
+    body.after(panel);
+    const requested = new URLSearchParams(location.search).get("experiment");
+    async function start() {
+      if (loading) return;
+      const token = (loading = new AbortController());
+      const tool = requested === "h1" ? "h1" : "solar";
+      const mount = document.createElement("div");
+      mount.className = "blue-experiment";
+      panel.replaceChildren(mount);
+      panel.dataset.experiment = tool;
+      $("#open-experiments").hidden = true;
+      $("#simulation").classList.add("research");
+      studyLabel();
+      status.hidden = true;
+      panel.hidden = $("#close-experiments").hidden = false;
+      root.hidden = body.hidden = true;
+      mount.textContent = "Loading experiment…";
+      try {
+        const { mountExperiments } = await import("../sim/experiments.js");
+        if (token.signal.aborted) return;
+        mount.replaceChildren();
+        const api = await mountExperiments(mount, {
+          focus: focused,
+          signal: token.signal,
+          tool,
+          snapshot: (id) => host.snapshot(id),
+          job: (id) => host.experimentJob(id),
+          close: () => {
+            if (loading === token) closeExperiments();
+          },
+        });
+        if (token.signal.aborted) {
+          api?.dispose();
+          return;
+        }
+        experiments = api;
+        panel.dataset.ready = "true";
+      } catch (e) {
+        if (token.signal.aborted) return;
+        closeExperiments();
+        notify(e.message);
+      }
+    }
+    $("#open-experiments").onclick = start;
+    $("#close-experiments").onclick = closeExperiments;
+    addEventListener("pagehide", closeExperiments, { once: true });
+    if (["h1", "solar"].includes(requested)) start();
+  }
+  return { open, focus, closeExperiments };
 }

@@ -1,7 +1,7 @@
 // Identical chart workspace for hosted stations and the isolated browser.
-export const workspace = `
+export const workspace = (readOnly) => `
     <header id="top">
-      <div class="brand"><img alt="" src="../brand/ink/blue-dog-small-white.svg" /><b>SV Blue Dog</b></div>
+      <div class="brand"><img alt="" src="${new URL("../brand/ink/blue-dog-small-white.svg", import.meta.url).href}" /><b>SV Blue Dog</b></div>
       <span
         class="badge" id="environment"
         tabindex="0"
@@ -9,7 +9,10 @@ export const workspace = `
         ><i data-i="cube"></i><span></span></span
       >
       <nav id="views" aria-label="Workspaces">
-        <button data-view="ops" data-tip="Fleet, chart and vessel instruments">
+        ${
+          readOnly
+            ? `<span id="watch-name">River Watch</span>`
+            : `<button data-view="ops" data-tip="Fleet, chart and vessel instruments">
           <i data-i="fleet"></i>Operations
         </button>
         <button
@@ -23,17 +26,18 @@ export const workspace = `
           data-tip="Dock simulated truth and scenario controls beside operations"
         >
           <i data-i="cube"></i>Simulation
-        </button>
+        </button>`
+        }
       </nav>
       <div class="flex"></div>
-      <button id="access" data-tip="Vessel records, station tools and account"><i data-i="dial"></i><span></span></button><button id="mode" data-tip="Jump to the latest reports">
+      ${readOnly ? `` : `<button id="access" data-tip="Vessel records, station tools and account"><i data-i="dial"></i><span></span></button>`}<button id="mode" data-tip="Jump to the latest reports">
         <b></b><span>NOW</span>
       </button>
       <div class="clock"><time id="now"></time> <small>UTC</small></div>
       <button id="layout" data-tip="Configure docked panels">
         <i data-i="layout"></i>
       </button>
-      <div id="account" class="menu" hidden></div><div id="panels" class="menu" hidden></div>
+      ${readOnly ? `` : `<div id="account" class="menu" hidden></div>`}<div id="panels" class="menu" hidden></div>
     </header>
     <main id="workspace">
       <aside id="fleet" class="panel">
@@ -46,7 +50,10 @@ export const workspace = `
           </button>
         </div>
         <div id="manifest"></div>
-        <div class="shelf">
+        ${
+          readOnly
+            ? `<div class="shelf" id="observations"></div>`
+            : `<div class="shelf">
           <div class="bar">
             <i data-i="layers"></i>Objects <em id="objects-count"></em>
             <div class="flex"></div>
@@ -55,7 +62,8 @@ export const workspace = `
             </button>
           </div>
           <div id="objects"></div>
-        </div>
+        </div>`
+        }
         <div
           id="fleet-grip"
           class="grip"
@@ -87,13 +95,17 @@ export const workspace = `
         <div id="wind-points"></div>
         <div id="legend" aria-label="Displayed vectors"></div>
         <div id="sources" aria-label="Wind sources"></div>
-        <input
+        ${
+          readOnly
+            ? ``
+            : `<input
           type="file"
           id="measurements"
           aria-label="Choose local wind JSON"
           accept=".json,application/json"
           hidden
-        />
+        />`
+        }
         <div class="tools" id="drawbar" aria-label="Chart tools"></div>
         <div id="map-actions"></div>
         <div class="north" data-tip="True north · WGS84" tabindex="0">
@@ -136,7 +148,10 @@ export const workspace = `
           data-tip="Drag to resize. Arrow keys adjust panel width."
         ></div>
       </aside>
-      <aside id="simulation" class="panel" hidden>
+      ${
+        readOnly
+          ? ``
+          : `<aside id="simulation" class="panel" hidden>
         <div class="bar">
           <i data-i="cube"></i>Simulation <span class="sim-label">TRUTH</span>
           <div class="flex"></div>
@@ -148,7 +163,8 @@ export const workspace = `
           data-tip="Solver elapsed time starts with seven seconds of sensor warm-up. Station UTC keeps running through setup, delayed reports and a paused boat."></div>
         <div id="preview" aria-label="Vessel truth scene"></div>
         <div id="sim-body"></div>
-      </aside>
+      </aside>`
+      }
     </main>
     <footer id="bottom">
       <div class="time-controls">

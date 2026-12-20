@@ -1,0 +1,295 @@
+/* Mode-specific instruments inside the shared GCS deck. */
+#watch-name {
+  display: flex;
+  align-items: center;
+  white-space: nowrap;
+  font-weight: 600;
+  padding: 0 14px;
+  border-bottom: 2px solid var(--sea);
+  color: var(--sea);
+  background: linear-gradient(transparent, #10303d);
+}
+#views #open-simulator {
+  color: var(--violet);
+}
+#views #open-watch {
+  color: var(--sea);
+}
+#station[data-view="public"] #mode {
+  color: var(--quiet);
+}
+#station[data-view="public"] #mode b {
+  display: none;
+}
+#station[data-view="public"] #ticker {
+  gap: 14px;
+  color: var(--quiet);
+  white-space: nowrap;
+}
+#station[data-view="public"] #ticker b {
+  color: var(--sea);
+}
+#station[data-view="public"] #map-actions {
+  padding-inline: 10px;
+  color: var(--amber);
+}
+#station[data-view="public"] .member .name,
+#watch-id {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+#station[data-view="public"] .member .link {
+  font-size: 10px;
+}
+#station[data-view="public"] .member {
+  grid-template-columns: 18px minmax(0, 1fr) 40px 42px;
+}
+#station[data-view="public"] #layer-menu {
+  width: 212px;
+}
+#station[data-view="public"] .scale:has(:focus-visible) {
+  outline: 2px solid var(--sea);
+  outline-offset: -3px;
+}
+#observations {
+  overflow: auto;
+}
+#watch-fix time {
+  display: block;
+  color: #d8e8f2;
+  margin-top: 4px;
+}
+.watch-pair {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  margin: 14px 0;
+  gap: 8px;
+}
+.watch-pair b {
+  display: block;
+  color: var(--sea);
+  font: 23px var(--mono);
+  margin-top: 3px;
+}
+#watch-total {
+  font-family: var(--mono);
+}
+#watch-series {
+  width: 100%;
+  font: inherit;
+  font-size: 12px;
+  background: var(--bg);
+  color: var(--ink);
+  border: 1px solid #355266;
+  padding: 6px;
+  margin: 10px 0 4px;
+}
+#watch-plot svg {
+  width: 100%;
+  height: auto;
+}
+#watch-plot em,
+.watch-point {
+  font: 11px var(--mono);
+}
+#watch-filter {
+  padding-top: 10px;
+}
+#watch-filter summary {
+  cursor: pointer;
+  color: var(--quiet);
+  font-size: 11px;
+}
+#watch-filter label {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 6px;
+  margin-top: 6px;
+}
+#watch-filter input {
+  width: 140px;
+  font: 11px var(--mono);
+}
+#watch-download {
+  padding: 12px 0;
+  border-bottom: 1px solid var(--line);
+}
+#watch-download button {
+  padding: 4px 9px;
+  font-size: 11px;
+}
+#watch-values .muted {
+  padding-top: 14px;
+}
+.watch-point {
+  display: grid;
+  width: 100%;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  border-radius: 0;
+  text-align: right;
+  color: var(--quiet);
+  padding: 8px 0;
+  border-bottom: 1px solid var(--line);
+}
+.watch-point b {
+  color: var(--ink);
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+#terrain-layer {
+  position: absolute;
+  inset: 0;
+  touch-action: none;
+}
+#terrain-layer .cesium-widget {
+  width: 100%;
+  height: 100%;
+}
+#terrain-layer .cesium-widget-credits {
+  bottom: 22px;
+}
+#terrain-layer .cesium-widget-credits a {
+  color: white;
+}
+#chart.perspective :is(#map, #clusters, #pick-boat, .north) {
+  visibility: hidden;
+}
+#terrain[aria-busy="true"] {
+  color: var(--amber);
+}
+/* Only the paired browser exercise has four workspace tabs. Keep every
+   destination and the layout switch visible before dropping to two rows. */
+@media (max-width: 1240px) {
+  #station:has(#open-watch) #views :is(i, svg) {
+    display: none;
+  }
+  #station:has(#open-watch) #views button {
+    padding-inline: 7px;
+  }
+}
+@media (max-width: 1000px) {
+  #station:has(#open-watch) .brand b {
+    display: none;
+  }
+}
+@media (min-width: 651px) and (max-width: 885px) {
+  #station:has(#open-watch) #top {
+    gap: 4px;
+    padding-inline: 6px;
+  }
+  #station:has(#open-watch) #views button {
+    padding-inline: 4px;
+    font-size: 12px;
+  }
+  #station:has(#open-watch) #environment svg {
+    display: none;
+  }
+}
+@media (min-width: 651px) and (max-width: 760px) {
+  body:has(#open-watch) {
+    grid-template-rows: 82px minmax(0, 1fr) var(--timeline);
+  }
+  #station:has(#open-watch) #top {
+    display: grid;
+    grid-template-columns: auto auto 1fr repeat(4, auto);
+    grid-template-rows: 42px 36px;
+  }
+  #station:has(#open-watch) #views {
+    grid-row: 2;
+    grid-column: 1 / -1;
+    justify-content: space-evenly;
+  }
+}
+@media (max-width: 389px) {
+  #station:has(#open-watch) #top {
+    gap: 2px;
+    padding-inline: 4px;
+    grid-template-columns: 26px auto 1fr auto auto auto;
+  }
+  #station:has(#open-watch) .brand img {
+    width: 26px;
+  }
+  #station:has(#open-watch) #mode b {
+    display: none;
+  }
+  #station:has(#open-watch) :is(#mode, #environment) {
+    font-size: 9px;
+    letter-spacing: normal;
+    padding: 4px 2px;
+  }
+  #station:has(#open-watch) .clock {
+    font-size: 11px;
+  }
+  #station:has(#open-watch) #views {
+    gap: 3px;
+  }
+}
+@media (max-width: 1100px) {
+  #station[data-view="public"] .member {
+    padding-inline: 7px;
+    gap: 5px;
+  }
+  #station[data-view="public"] #ticker {
+    gap: 8px;
+  }
+}
+@media (max-width: 850px) {
+  #station[data-view="public"] #watch-name {
+    padding-inline: 6px;
+  }
+}
+@media (max-width: 650px) {
+  #station[data-view="public"] #top {
+    grid-template-columns: 31px auto 1fr auto auto;
+  }
+  #station[data-view="public"] #top #layout {
+    grid-column: 5;
+  }
+  #station[data-view="public"] #ticker {
+    gap: 6px;
+    font-size: 10px;
+    overflow-x: auto;
+  }
+  #station[data-view="public"] #ticker button {
+    font-size: 11px;
+  }
+  #station[data-view="public"] #ticker button time {
+    display: none;
+  }
+  #station[data-view="public"] #views button {
+    padding: 5px 10px;
+  }
+  #station[data-view="public"] #mode {
+    padding: 3px;
+    font-size: 9px;
+  }
+  #station:has(#open-watch) #views button {
+    padding: 4px min(2vw, 10px);
+  }
+  body.mobile-info #station[data-view="public"] #chart {
+    height: 55%;
+  }
+  #station[data-view="public"] #drawbar {
+    gap: 0;
+  }
+  #station[data-view="public"] #drawbar button {
+    padding: 5px;
+  }
+}
+@media (max-width: 370px) {
+  #station:has(#open-watch) #views button {
+    font-size: 11px;
+    padding-inline: 4px;
+  }
+  #station[data-view="public"] #top {
+    gap: 4px;
+  }
+  #station[data-view="public"] .clock {
+    font-size: 11px;
+  }
+  #station[data-view="public"] #ticker span:last-child {
+    display: none;
+  }
+}

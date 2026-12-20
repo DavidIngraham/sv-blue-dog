@@ -9,7 +9,7 @@ export async function gateway(page, dest, n, seconds=34) {
   const actor=(selector)=>page.locator(selector).first();
   const press=async s=>actor(s).click({timeout:15000});
   const info=async()=>page.evaluate(async()=>{
-    const {fleet}=await import("../station.js");
+    const {fleet}=await import(new URL("../station.js",document.querySelector('script[src$="ops/entry.js"]').src).href);
     const report=await fleet({op:"snapshot",limit:3});
     const radio=document.querySelector("#shared-radio").dataset;
     return {
@@ -76,7 +76,7 @@ export async function gateway(page, dest, n, seconds=34) {
   await press('[data-run="challenge"]');
   await actor('#preview[data-path="LTE"]').waitFor();
   await page.waitForFunction(async()=>{
-    const {fleet}=await import("../station.js");
+    const {fleet}=await import(new URL("../station.js",document.querySelector('script[src$="ops/entry.js"]').src).href);
     const {vessels}=await fleet({op:"snapshot",limit:1});
     return vessels.every(v=>v.status?.payload.path==="LTE");
   },undefined,{timeout:20000});

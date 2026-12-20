@@ -52,11 +52,11 @@ Run `bash tools/peripherals/check.sh` from the root for the [peripheral workspac
 
 The [shore service](projects/shore/API.md#fleet-operations) uses separate locked workspaces for `edge`, `station` and `server`. The station builds natively and for `wasm32-unknown-unknown`. The [paired trace](projects/shore/server/tests/fleet.py) drives a disposable loopback service and the worker binary with the same fleet records, reviews and retries. Point it at the debug server and release WebAssembly binary. The [existing HTTP tests](projects/shore/server/tests/smoke.py) also cover device scopes, transfers, revocation and rollback. CI sets `BLUE_EDGE_PIN` to the [synthetic map package](projects/shore/edge/prepare.py). Clock and edge tests run on affected changes. No test credentials or software results confer field authority.
 
-A change to the station alone does not publish the site. If a change also affects the public simulator, run a short [hosted exercise](projects/shore/web/tests/fleet.mjs) against the generated cartridge. Full acceptance runs the longer station tests, builds the isolated [static fleet](tools/shore/fleet.sh), checks [mixed radio delivery](projects/shore/web/tests/gateway.mjs) and exercises the app using an ordinary loopback file server. The Pages upload excludes the station and its data.
+A change to the station alone does not publish the site. If a change also affects the public simulator, run a short [hosted exercise](projects/shore/web/tests/fleet.mjs) against the generated cartridge. Full acceptance runs the longer station tests, builds the isolated [static fleet](tools/shore/fleet.sh), checks [mixed radio delivery](projects/shore/web/tests/gateway.mjs) and exercises the app using an ordinary loopback file server. The Pages upload includes the browser station. It excludes the hosted executable, accounts and journals.
 
 The [R1 geometry and steering study](projects/hull/cad/SC01/Rudder/README.md) has a bounded regression in `projects/hull/tests/test_rudder.py`. Rebuilding the native CAD and running the two-grid section study require local SolidCraft and a C++17 compiler. The [shaft calculations](projects/servo/cad/README.md#reproduction) check the gearbox, voltage, shaft inertia and seal assumptions. Run `uv run python -m tools.testing projects/servo/tests/test_cartridges.py` for bounded checks of the drawings and numerical limits. The longer `projects.servo.analysis.installed` and `projects.servo.analysis.steering` comparisons use the same native binary, loading ledger and weather seeds. Regenerate those jobs in order when the physical configuration changes.
 
-The public build checks the embedded Columbia reach with `BLUE_BROWSER=chrome node projects/sailing/replay/hood-lyle-check.mjs build/site/solar.html build/analysis/browser`. Use `msedge` for a local Edge installation. The independent geography tests run with `uv run python -m tools.testing projects/hull/tests/test_hood_lyle.py`.
+The site build also writes private regression fixtures. Check the Columbia reach with `BLUE_BROWSER=chrome node projects/sailing/replay/hood-lyle-check.mjs build/analysis/shore/research/solar.html build/analysis/browser`. Use `msedge` for a local Edge installation. The independent geography tests run with `uv run python -m tools.testing projects/hull/tests/test_hood_lyle.py`.
 
 Every route checks repository links and prepares SC-01. The hardware route
 also checks both SWD adapters against their released board layouts with
@@ -77,11 +77,13 @@ retry. Missing history or a lookup error runs the checks. Manual dispatch always
 forces acceptance, even on an unchanged revision.
 Use `--nightly` or `--complete` to preview the same acceptance plan.
 
-The workflow checks the actual Pages directory before upload. The browser follows
-the homepage link, compares the native and WebAssembly probes, exercises a leak
-and checks mobile coverage. Browser screenshots stay in `build/analysis/browser`.
-Run locally after building the site with
-`node projects/sailing/replay/twin-check.mjs build/site chrome build/analysis/browser`.
+Check the generated Fleet application at its Pages subpath before upload.
+Run `node projects/shore/web/tests/pages.mjs build/site build/analysis/browser/pages quick`
+for Watch, the simulation and link routing. Run
+`node projects/shore/web/tests/experiments.mjs build/site build/analysis/browser/pages`
+for the Simulation dock, paired seeds, leak probes, exports and mobile coverage.
+Compare the native and WebAssembly probe results directly with
+`node projects/sailing/replay/twin-check.mjs build/analysis/shore/research chrome build/analysis/browser`.
 Use `msedge` for Edge. The optional manual Gorge replay also regenerates the
 expensive historical plots. The portability matrix runs alongside acceptance
 and can also run independently on runtime and dependency changes or on demand.

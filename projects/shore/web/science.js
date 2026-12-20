@@ -11,7 +11,7 @@ import {
   download,
 } from "./display.js";
 
-function measurements(event) {
+export function measurements(event) {
   const p = event.payload;
   const rows = Array.isArray(p.measurements)
     ? p.measurements.filter(
@@ -55,7 +55,7 @@ function plot(points, series) {
   });
   return `<figure class="plot"><svg viewBox="0 0 515 194" role="img" aria-label="${esc(series)}, ${points.length} observations"><g class="axis">${[0, 1, 2].map((i) => `<path d="M77 ${21 + i * 63.5}h424" stroke="#d6e1e6"/><text x="68" y="${26 + i * 63.5}" text-anchor="end">${fmt(ymax - ((ymax - ymin) * i) / 2, 4)}</text>`).join("")}<text x="77" y="180">${utc(first).slice(5)}</text>${first === last ? "" : `<text x="501" text-anchor="end" y="180">${utc(last).slice(5)}</text>`}</g>${dots.join("")}</svg><figcaption>Sample time in UTC · Each point is one recorded value.</figcaption></figure>`;
 }
-function csv(data) {
+export function csv(data) {
   const fields = [
     "utc_s",
     "vessel_id",

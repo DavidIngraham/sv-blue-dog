@@ -13,6 +13,7 @@ export function mountChart({
   placeMark,
   focusBoat,
   openObject,
+  pan,
 }) {
   const map = document.querySelector("#map"),
     c = map.getContext("2d");
@@ -778,7 +779,9 @@ export function mountChart({
   }
   function navigate(action, p) {
     fitted = action === "reset";
-    if (action === "weather" && w < 650) pose = [470, -700, 20200];
+    if (action === "follow" && p) {
+      pose = [p[0], p[1], state.span <= 300 ? 320 : 950];
+    } else if (action === "weather" && w < 650) pose = [470, -700, 20200];
     else if (action === "all" || action === "weather")
       pose = [450, -680, 20200];
     else if (action === "in") zoom(0.64);
@@ -812,12 +815,14 @@ export function mountChart({
     paint();
   }
   map.onwheel = (e) => {
+    pan?.();
     e.preventDefault();
     zoom(Math.exp(Math.sign(e.deltaY) * 0.16), eventPoint(e));
   };
   map.oncontextmenu = (e) => {
     e.preventDefault();
     if (
+      !draft ||
       state.back ||
       state.review ||
       !document.querySelector("#layer-menu").hidden
@@ -834,6 +839,7 @@ export function mountChart({
       ArrowRight: [1, 0],
     }[e.key];
     if (d) {
+      pan?.();
       fitted = false;
       pose[0] += d[0] * 60 * mp;
       pose[1] += d[1] * 60 * mp;
@@ -869,7 +875,10 @@ export function mountChart({
     hover = en(p);
     document.querySelector("#pos").textContent = geo(hover);
     if (!panning) return;
-    if (!hit(p, panning.at, 5)) panning.moved = true;
+    if (!hit(p, panning.at, 5)) {
+      if (!panning.moved) pan?.();
+      panning.moved = true;
+    }
     if (panning.moved) {
       if (panning.marker) return paint();
       if (panning.node >= 0 && state.draft && !state.review)
@@ -935,7 +944,7 @@ export function mountChart({
       );
     });
     if (obj) return openObject(obj.id);
-    if (!state.back && !state.review) {
+    if (draft && !state.back && !state.review) {
       draft("Loiter");
       putPoint(en(at));
     }

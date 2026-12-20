@@ -1,12 +1,92 @@
 //! Narrow static mounts. Never expose the station home, npm source tree or fixture exports.
 use super::*;
 
+// One inventory for live source mounts and the installed bundle. Public Watch,
+// the sign-in screen and the authenticated GCS boot from the same document.
+// The operator modules are client code. All data access stays behind the API.
+const GCS: &[&str] = &[
+    "base.css",
+    "common.js",
+    "display.js",
+    "pose-geometry.js",
+    "pose.js",
+    "river.svg",
+    "science.js",
+    "station.js",
+    "ops/index.html",
+    "ops/entry.js",
+    "ops/chart.js",
+    "ops/deck.css",
+    "ops/deck.js",
+    "ops/fleet.js",
+    "ops/ops.js",
+    "ops/plotter.css",
+    "ops/plotter.js",
+    "ops/reach.js",
+    "ops/sailing.js",
+    "ops/service.js",
+    "ops/simulator.js",
+    "ops/tasks.js",
+    "ops/telemetry-panel.css",
+    "ops/telemetry-panel.js",
+    "ops/terrain.js",
+    "ops/watch.css",
+    "ops/watch.js",
+    "ops/weather-archive.js",
+    "ops/weather.js",
+    "ops/workspace.js",
+];
+const DEMO: &[&str] = &[
+    "sim/index.html",
+    "sim/clock.js",
+    "sim/draft.js",
+    "sim/host.js",
+    "sim/link.js",
+    "sim/solver.js",
+    "sim/vessel.js",
+];
+
+/// Enumerate only the reviewed browser files, excluding the static sandbox
+/// worker and its local station, journal, fixtures and research tools.
+pub fn web_files(demo: bool) -> impl Iterator<Item = &'static str> {
+    GCS.iter().chain(if demo { DEMO } else { &[] }).copied()
+}
+
+pub async fn web(app: &App, path: &str) -> Result<(&'static str, Vec<u8>)> {
+    if !web_files(app.demo).any(|file| path == file) {
+        return Err(missing());
+    }
+    let mime = match path.rsplit('.').next() {
+        Some("html") => "text/html; charset=utf-8",
+        Some("js") => "application/javascript",
+        Some("css") => "text/css",
+        Some("svg") => "image/svg+xml",
+        _ => return Err(missing()),
+    };
+    let root = tokio::fs::canonicalize(&app.web)
+        .await
+        .map_err(|_| missing())?;
+    let file = root.join(path);
+    if tokio::fs::canonicalize(&file)
+        .await
+        .map_err(|_| missing())?
+        != file
+    {
+        return Err(missing());
+    }
+    Ok((mime, tokio::fs::read(file).await.map_err(|_| missing())?))
+}
+
 pub struct Roots {
     pub cesium: Option<PathBuf>,
     geography: Option<PathBuf>,
     brand: Option<PathBuf>,
 }
 impl Roots {
+    pub fn terrain(&self) -> bool {
+        self.cesium.is_some() && self.geography.is_some()
+    }
+
     pub fn new(
         cesium: Option<&str>,
         geography: Option<&str>,

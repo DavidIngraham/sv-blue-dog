@@ -8,7 +8,7 @@ The [HAB and methane research study](ecological-sampling.md) uses literature and
 
 ## How much does the chart change a sampling leg?
 
-The [installed simulator](https://davidingraham.github.io/sv-blue-dog/solar.html) opens on the Columbia near the Hood River bridge. The [regional dataset](../evidence/course/hood-lyle/sources.json) combines NOAA electronic chart features, a US Geological Survey elevation model and aerial imagery from the National Agriculture Imagery Program. The six 50 m trial lines sample different parts of the reach toward Lyle. Each line starts in local charted water near its namesake. The bridge spans come from chart footprints. Their steelwork is illustrative. The charted drying areas near the Klickitat mouth give a reference outline for Lyle Sandbar. Today's exposed sand can differ with pool level and sediment.
+The [installed experiment in Fleet](https://davidingraham.github.io/sv-blue-dog/fleet/?experiment=solar) opens on the selected simulated boat’s starting site, initially near the Hood River bridge. The [regional dataset](../evidence/course/hood-lyle/sources.json) combines NOAA electronic chart features, a US Geological Survey elevation model and aerial imagery from the National Agriculture Imagery Program. The six 50 m trial lines sample different parts of the reach toward Lyle. Each line starts in local charted water near its namesake. The bridge spans come from chart footprints. Their steelwork is illustrative. The charted drying areas near the Klickitat mouth give a reference outline for Lyle Sandbar. Today's exposed sand can differ with pool level and sediment.
 
 The [offline package](../evidence/course/hood-lyle/columbia.json) spans seven NOAA cells. A directory of 120,558 tile addresses points to 60,505 stored tiles in a 2,254,064-byte file. Each available tile covers 64 by 64 metres at 2 m spacing. The full package belongs on external storage. The [target reader](../projects/sailing/src/region.rs) checks the approved identity and digest before loading a bounded set of tiles. The controller bench image uses 181,256 bytes of program text and 113,288 bytes of static memory against a 192 KiB working budget. I still need measured stack use, storage timing and energy on the actual board.
 
@@ -596,7 +596,7 @@ The [calculation](../projects/hull/cad/F1/immersion.json) holds hull shape and l
 
 ## Can the controller recognize a leak?
 
-[Run these experiments in the H1 reference simulator](https://davidingraham.github.io/sv-blue-dog/sail.html). Under **Coverage → Probes**, compare **Leak** with **StuckDry** to see how a silent detector changes the outcome.
+[Run these experiments in Fleet’s H1 reference](https://davidingraham.github.io/sv-blue-dog/fleet/?experiment=h1). Under **Coverage → Probes**, compare **Leak** with **StuckDry** to see how a silent detector changes the outcome.
 
 I ran [nine matched H1 probes](../projects/hull/analysis/twin.py) lasting 24 seconds in still fresh water. The powered boat started at 0.30 m/s. The [trial settings](../models/science/mission.sysml) assume a 350 mm² opening at four seconds, a 2 mm wet threshold and 300 ms confirmation. The detector receives the local level at the sump. The controller receives a contact signal or observes a missing report.
 

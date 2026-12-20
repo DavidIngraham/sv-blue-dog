@@ -14,12 +14,12 @@ const browser = await chromium.launch({
 });
 const snap = (page) =>
   page.evaluate(async () => {
-    const { fleet } = await import("../station.js");
+    const { fleet } = await import(new URL("../station.js",document.querySelector('script[src$="ops/entry.js"]').src).href);
     const r = await fleet({ op: "snapshot", limit: 4 });
     return r.vessels.map((v) => ({ id: v.id, e: v.status }));
   });
 const send = (page, q) =>
-  page.evaluate(async (q) => (await import("../station.js")).fleet(q), q);
+  page.evaluate(async (q) => (await import(new URL("../station.js",document.querySelector('script[src$="ops/entry.js"]').src).href)).fleet(q), q);
 const lives = (page) =>
   page.waitForFunction(
     () => Number(document.querySelector("#preview")?.dataset.clock) > 7,
@@ -40,7 +40,7 @@ async function isolation(page) {
         worker.postMessage({ id: 1, request });
       });
     const load = () => {
-      worker = new Worker("../station-worker.js", { type: "module" });
+      worker = new Worker(new URL("../station-worker.js",document.querySelector('script[src$="ops/entry.js"]').src), { type: "module" });
       return ask({
         op: "init",
         session,
@@ -165,7 +165,7 @@ async function check(n) {
   });
   try {
     const start = Date.now();
-    await page.goto(n === 6 ? base : base + "?boats=" + n);
+    await page.goto(base + "?boats=" + n);
     await lives(page);
     const one = await snap(page);
     const timings = () =>

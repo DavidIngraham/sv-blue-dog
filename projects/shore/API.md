@@ -153,6 +153,8 @@ The device must observe `issued_utc <= now < expires_utc` for a manual grant to 
 
 ### Location and replay
 
+The hosted GCS at `/` and `/index.html` reads only the anonymous public projections. It does not send session credentials. Public responses carry `Cache-Control: no-store`. The optional `X-Blue-Terrain: 1` header indicates that the service has mounted both local imagery and Cesium. A missing header or `0` leaves the planar chart available. This display setting grants no vessel access, chart approval or route authority. An empty or interrupted hosted feed never substitutes the static demonstration.
+
 GET `/public/tracks` accepts `vessel_id,after,limit` and returns `{tracks,next,demo,station_utc}`. Each item includes only `id,vessel_id,utc_s,lat_deg,lon_deg,heading_deg,speed_mps`. Heading is clockwise from true north. Missing heading and speed remain null. Each new `blue.status.v1` position with explicit `position_valid:true` and valid WGS84 coordinates automatically publishes these fields. A contact heartbeat attached to a held fix cannot create a new track point. Equipment state, private pose, diagnostics and commands remain private. A late observation belongs at acquisition UTC. Ingestion cursors order the receiving journal. Existing private records stay private on migration.
 
 Admin PUT `/events/{id}/track` with `{published:true}` or `{published:false}` publishes or withdraws a valid status position independently from science credit. Internal event views include `track_published`. Reviewers can explicitly release historical records. Repeated delivery leaves the last disposition intact.

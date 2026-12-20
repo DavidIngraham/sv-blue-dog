@@ -1,3 +1,4 @@
+import { StudyTip } from "./StudyTip.jsx";
 import React, { useState } from "react";
 import { Atlas } from "./Atlas.jsx";
 
@@ -209,19 +210,19 @@ export function Reach({
       <div className="scroll">
         <p>Simulation only · 2 m cells · north up · local ENU</p>
         {p.reach === 3 && (
-          <p>
+          <StudyTip label="Hatchery">
             Spring Creek Hatchery · 45.722717° N, 121.558083° W · NOAA ENC
             minima. Offset applies the same 3 m west, 2 m north shift, 25 cm
             depth loss and 15 cm stage bias as the Gorge case.
-          </p>
+          </StudyTip>
         )}
         {p.reach === 2 && (
-          <p>
+          <StudyTip label="Columbia">
             Columbia River · 45.694785° N, 121.682784° W · NOAA ENC lower depth
             bounds. Offset shifts the scoring shore 3 m west and 2 m north,
             reduces depths 25 cm and lowers stage 15 cm. Weeds adds an
             unreported patch. Errors are trial assumptions.
-          </p>
+          </StudyTip>
         )}
         <label>
           Chart fixture
@@ -243,11 +244,11 @@ export function Reach({
         </label>
         <details>
           <summary>Import a local simulation reach</summary>
-          <p>
+          <StudyTip label="Import">
             Load one reach JSON from the installation helper. Preserve its ENU
             origin and datum. Loading a fixture makes no changes to field
             assets.
-          </p>
+          </StudyTip>
           <input
             aria-label="Reach JSON"
             type="file"
@@ -342,11 +343,11 @@ export function Reach({
             </>
           )}
         </svg>
-        <p>
+        <StudyTip label="Legend">
           Deep blue 4 m · cyan shelf · tan land · green weeds · red exclusion ·
           gray unknown · orange below clearance. White track · mint plan · gold
           return · pink rejected path · violet maneuver projection.
-        </p>
+        </StudyTip>
         <label>
           Map tool
           <select value={edit} onChange={(e) => tool(e.target.value)}>
@@ -369,11 +370,11 @@ export function Reach({
           Shade insufficient clearance
           <input type="checkbox" checked={risk} onChange={() => shade(!risk)} />
         </label>
-        <p>
+        <StudyTip label="Bounds">
           Trial map · reach {p.reach} · reference {p.reference} ·{" "}
           {p.uncertainty.toFixed(2)} m survey allowance · {p.radius} m footprint
           radius. Preview uses the offline bound.
-        </p>
+        </StudyTip>
         <label>
           Show truth outlines
           <input
@@ -450,11 +451,11 @@ export function Reach({
             }
           />
         </label>
-        <p>
+        <StudyTip label="Trial limits">
           Fixture changes geography only. Keep the current trial’s weather,
           traffic, crew commands and objective. Chart edits change the
           controller’s knowledge only.
-        </p>
+        </StudyTip>
         <button className="primary" onClick={() => launch(true)}>
           Run guarded
         </button>{" "}

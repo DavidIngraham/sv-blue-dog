@@ -2046,3 +2046,38 @@ dialog:not(.projected) button[value="yes"] {
 #service-report { padding:5px 12px 10px; }
 #service-report .row { margin-top:5px; flex-wrap:wrap; }
 #service-report .num { text-align:right; font-size:11px; font-weight:500; }
+
+/* Optional analysis shares the Simulation dock and its vessel focus. */
+.sim-research { display:none; padding:3px 10px; border-bottom:1px solid #403354; }
+.sim-research button, #open-experiments { color:var(--violet); font-size:12px; min-height:36px; }
+#simulation:not(.research) .bar:has(#open-experiments) { gap:5px; padding-inline:9px; }
+#simulation:has(#open-experiments) { container: sim-dock / inline-size; }
+@container sim-dock (max-width: 313px) {
+  #simulation:not(.research) .bar:has(#open-experiments) {
+    height: auto;
+    min-height: 70px;
+    flex-wrap: wrap;
+    row-gap: 0;
+  }
+  #open-experiments { order: 1; flex-basis: 100%; }
+}
+#simulation.research .sim-research {display:flex; position:sticky; top:0; z-index:3; background:#151728}
+#close-experiments {font-weight:650}
+#simulation.research .sim-label {overflow:hidden; text-overflow:ellipsis}
+#experiment-dock { min-width:0; max-width:100%; overflow:auto; }
+#simulation.research #sim-grip { display:none; }
+@media(min-width:1101px) {
+  body.sim #workspace:has(#simulation.research) { --sw:min(42vw,584px); }
+}
+@media(min-width:1101px) and (max-width:1460px) {
+  body.sim #workspace:has(#simulation.research) { --iw:0px; }
+  body.sim #workspace:has(#simulation.research) #inspect {visibility:hidden}
+}
+@media(min-width:651px) and (max-width:1100px) {
+  body.sim:has(#simulation.research) { --sim:min(52vw,528px); --right:0px; }
+  body.sim #workspace:has(#simulation.research) #inspect {visibility:hidden}
+}
+@media(max-width:650px){
+  body.sim #workspace #simulation.research {height:65%}
+  body.sim #workspace:has(#simulation.research) #chart {height:35%}
+}

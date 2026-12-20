@@ -73,7 +73,7 @@ export async function pace(page, count, shot) {
     }, hidden);
     await page.waitForTimeout(1700);
     const result = await page.evaluate(async (length) => {
-      const {fleet} = await import("../station.js");
+      const {fleet} = await import(new URL("../station.js",document.querySelector('script[src$="ops/entry.js"]').src).href);
       const root = document.querySelector("#preview");
       const canvas = root.querySelector("canvas");
       const count = (el, key) => {

@@ -8,15 +8,17 @@ The [fleet desk](web/README.md) uses the same [Rust application](station/src/app
 | Local demonstration | [Simulation](http://127.0.0.1:8170/sim/?boats=6), [Operations](http://127.0.0.1:8170/ops/), [River Watch](http://127.0.0.1:8170/) | Authenticated native service with persistent SQLite, the [edge journal](edge/README.md) and isolated test credentials. The browser drives simulated boats. Only this profile can exercise signed demonstration chart and firmware transfers. |
 | Local field computer or cloud VM | Public `/`, authenticated `/ops/` and [v1 data API](API.md) | One native service with persistent SQLite, user roles, per-device authorization and privately held signing keys. No simulation route or test credentials. |
 
-Eligible track fixes and credited science enter River Watch automatically. Public access excludes device credentials, commands, unreleased samples, raw payloads, fault details and simulator truth. In a static exercise this is a view of one private test station. No data from the exercise is uploaded. None of these deployments demonstrates a commissioned physical modem, gateway or helm.
+River Watch is the read-only view of the fleet application. On a hosted station, `/` and `/index.html` use the same GCS document as `/ops/`. The public view requests only the station’s published observations, even in a browser with an operator session. Use `/ops/` directly to sign in. Changing the query or fragment at the public root never grants access. The server checks each protected operation independently.
+
+New valid track fixes and newly credited science enter River Watch automatically. A withdrawal removes the record from the next refreshed view and its downloads. Existing offline copies cannot be retracted. The public feed excludes device credentials, commands, unreleased samples, raw payloads, fault details and simulator truth. A hosted station with no records shows an empty chart. A feed failure cannot switch it to a demonstration. None of these deployments demonstrates a commissioned physical modem, gateway or helm.
 
 ## Public examples
 
-[Watch](https://davidingraham.github.io/sv-blue-dog/watch/) replays only synthetic public fields recorded from three freshly initialized solvers. [Fleet](https://davidingraham.github.io/sv-blue-dog/fleet/?boats=3) starts an isolated journal with three simulations. The [platform trial](https://davidingraham.github.io/sv-blue-dog/fleet/?boats=3&profile=platform) replaces the probe with a solid blank at startup. Both interactive profiles use a local Rust station. None of these examples contacts a hosted station. The standalone deployment below retains its own operator accounts, hardware permissions and source of public records.
+[Watch](https://davidingraham.github.io/sv-blue-dog/fleet/?view=watch) opens the same application with only the synthetic public fields recorded from three freshly initialized solvers. This is also the default on the public static site. [Simulation](https://davidingraham.github.io/sv-blue-dog/fleet/?boats=3) starts an isolated journal with three simulations. The [platform trial](https://davidingraham.github.io/sv-blue-dog/fleet/?boats=3&profile=platform) replaces the probe with a solid blank at startup. Both interactive profiles use a local Rust station. No data from the exercise is uploaded. None of these examples contacts a hosted station. The standalone deployment below retains its own operator accounts, hardware permissions and source of public records.
 
 ## Run a fleet exercise
 
-1. Use a current desktop browser with WebGL and WebAssembly. The static package opens directly in the simulator. On the local demonstration, sign into `/sim/` and keep one driving tab visible. Use `?boats=3` through `?boats=12` to choose the simulated roster. Six is the default. Native enrollment persists after a smaller run.
+1. Use a current desktop browser with WebGL and WebAssembly. Choose Simulation on the public site or open the exercise link directly. On the local demonstration, sign into `/sim/` and keep one driving tab visible. Use `?boats=3` through `?boats=12` to choose the simulated roster. Six is the default for a standalone exercise. Native enrollment persists after a smaller run.
 2. Select a vessel, enable its **Bench grant** in Simulation and set a nearby, chart-clear objective. Review, then confirm. The vessel can decline a stale or infeasible instruction. Follow the receipt and the next delivered guidance state. For **Loiter**, set a radius and continuous dwell, then assign distinct positions to any other participating vessels. See [chart controls](web/README.md#use-the-chart).
 3. Switch Cat-M off while the automatic selector is active. Compare the last delivered position with the simulation dock. Switch the LoRa gateway off too, record a sample, then restore a link. A new connection cannot make an old measurement fresh. The display warns about age independently of the link choice.
 4. Use the timeline for received history. Replay invalidates pending reviews and prevents dispatch. Return to **Now** and review again. **Preflight** checks transfer eligibility without sending a package. Firmware, chart and level approval retain separate authorization. Even after an installation receipt the simulated planner uses the pinned BD02 chart and level in its cartridge. Check the in-use digest separately.
@@ -65,14 +67,14 @@ Install requires a fresh station directory. It initializes a separate demonstrat
 
 ## Build a portable static site
 
-From the checkout root, install the repository's pinned tools as described in the [project README](../../README.md). The Rust toolchains and replay bundler below run on Linux. On Windows, run the first two commands in WSL where the replay builder runs. Run the Python steps in the configured project environment. The latest published `solar.html` supplies the six real starts, model, bathymetry, loads and display geometry.
+From the checkout root, install the repository's pinned tools as described in the [project README](../../README.md). The Rust toolchains and replay bundler below run on Linux. On Windows, run the first two commands in WSL where the replay builder runs. Run the Python steps in the configured project environment. The generated research input supplies the six real starts, model, bathymetry, loads and display geometry.
 
 ```sh
 rustup target add wasm32-unknown-unknown
 npm ci --prefix projects/sailing/replay
 uv run --locked python -m tools.boat_analysis.cli prepare
 uv run --locked python -m tools.publishing.build
-uv run --locked python -m projects.shore.web.cartridge build/site/solar.html build/analysis/shore/browser/cartridge.json
+uv run --locked python -m projects.shore.web.cartridge build/analysis/shore/research/solar.html build/analysis/shore/browser/cartridge.json
 ```
 
 Keep the adjacent `river.js` viewer with its cartridge. Run the [static builder](../../tools/shore/fleet.sh) from Linux. It compiles the station and vessel WebAssembly targets from locked sources, checks CAD and chart fingerprints and writes an explicit list of client assets. No native database, map release pin, administrative identity or server secret is part of this package.
@@ -110,11 +112,14 @@ uv run --locked python -m projects.shore.web.geography build/analysis/shore/geog
 bash tools/shore/release.sh
 mkdir build/analysis/shore/field-package
 tar -xzf "build/analysis/shore/blue-shore-linux-$(uname -m).tar.gz" -C build/analysis/shore/field-package
+node projects/shore/server/tests/hosted.mjs build/analysis/shore/field-package/blue-shore/blue-shore
 cd build/analysis/shore/field-package/blue-shore
 sha256sum --check SHA256SUMS
 ```
 
-The [release rehearsal](../../tools/shore/rehearse.py) starts the packaged executable with a new disposable volume, tests guest and administrator access, restarts it with a proxy origin, and checks that the simulator is absent. The verified archive contains a native release binary with bundled SQLite, selected static files, third-party notices, instructions, checksums and a service example. Transfer it by a trusted channel. A checksum detects accidental damage. Authenticate the release through the deployment system separately. Keep signing keys and the database outside the web directory, repository, image and release bundle.
+The [release rehearsal](../../tools/shore/rehearse.py) starts the packaged executable with a new disposable volume, tests guest and administrator access, restarts it with a proxy origin, and checks that the simulator is absent. The [browser check](server/tests/hosted.mjs) uses Chrome and the replay package's Playwright installation. It provisions another disposable local station and checks empty and published views, user isolation, pagination, export and withdrawal.
+
+The archive contains a native release binary with bundled SQLite, selected static files, third-party notices, instructions, checksums and a service example. The service's `web-files` command prints the exact application file list used for both packaging and serving. Transfer the archive by a trusted channel. A checksum detects accidental damage. Authenticate the release through the deployment system separately. Keep signing keys and the database outside the web directory, repository, image and release bundle.
 
 For a local computer without a cloud link, choose the account that will run the station. Supply a new directory on its private Linux volume. Enter a unique password of 15 to 256 characters at the hidden prompt. Run `init` only once. This creates an empty store with no vessels, published rows, test accounts or device credentials. No demo routes or alternate login are available. Stop the demonstration first or use another loopback port.
 

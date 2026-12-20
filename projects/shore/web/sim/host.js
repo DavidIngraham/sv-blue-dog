@@ -536,6 +536,9 @@ export async function mountSimulator(root, user, { focus, vessels }) {
     clock = setTimeout(tick, 0);
     return {
       snapshot,
+      // Static research receives a value copy, never a solver or control bus.
+      experimentJob: (id) => user.static && !user.platform
+        ? structuredClone(group.get(id)?.local?.job) : undefined,
       configure,
       challenge,
       dispose,

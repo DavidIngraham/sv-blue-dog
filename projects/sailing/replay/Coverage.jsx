@@ -1,3 +1,4 @@
+import { StudyTip } from "./StudyTip.jsx";
 import React, { useState } from "react";
 
 const labels = {
@@ -111,7 +112,7 @@ export function Coverage({
             ? r.probes.length + " virtual probes"
             : "Plan only in this report"}
         </summary>
-        <p>{r.text}</p>
+        <StudyTip label="Requirement">{r.text}</StudyTip>
         <code>{r.id}</code>
         {chart && /^SC-02[1-7]$/.test(r.code) && (
           <button onClick={chart}>Explore geographic trials</button>
@@ -184,10 +185,10 @@ export function Coverage({
             </div>
           ))}
         </div>
-        <p>
+        <StudyTip label="Virtual only">
           SC-01 · C1 · H1 · Virtual screening only. No accepted physical
           evidence. The pump space is reserved with no pump fitted.
-        </p>
+        </StudyTip>
         {tab !== "Probes" && (
           <input
             aria-label="Search coverage"
@@ -199,10 +200,10 @@ export function Coverage({
         )}
         {tab === "Architecture" && (
           <>
-            <p>
+            <StudyTip label="Coverage">
               Expand a part for its SysML identity and linked plots. Parent
               coverage does not transfer to children.
-            </p>
+            </StudyTip>
             <div className="legend">
               {Object.entries(labels).map(([k, v]) => (
                 <span key={k} style={{ color: colors[k] }}>
@@ -233,7 +234,7 @@ export function Coverage({
                       ))}
                     </summary>
                     <code>{p.id}</code>
-                    <p>{p.note}</p>
+                    {p.note && <StudyTip label="Scope">{p.note}</StudyTip>}
                     {binding(p.key)}
                     {requirements
                       .filter((r) => r.owners.includes(p.id))
@@ -253,10 +254,10 @@ export function Coverage({
                 </summary>
                 <code>{f.id}</code>
                 {binding(f.key) ?? (
-                  <p>
+                  <StudyTip label="Allocation">
                     No direct function binding. Recovery team actions remain
                     external.
-                  </p>
+                  </StudyTip>
                 )}
               </details>
             ))}
@@ -300,7 +301,7 @@ export function Coverage({
                 <h3>
                   {req.code} · {selected}
                 </h3>
-                <p>{req.text}</p>
+                <StudyTip label="Requirement">{req.text}</StudyTip>
                 <p>
                   End water {x.water_kg.toFixed(2)} kg · steering bay{" "}
                   {(x.steering_m3 * 1000).toFixed(2)} L · centre freeboard{" "}
@@ -341,11 +342,11 @@ export function Coverage({
                 ))}
               </div>
             </div>
-            <p>
+            <StudyTip label="Probe basis">
               Each button runs the original probe with its own seed and
               conditions. Open Signals for the new trajectory. The observations
               above stay tied to the packaged native run.
-            </p>
+            </StudyTip>
             <p>
               Independent fully flooded displacement margin · main{" "}
               {c.margins.main.toFixed(2)} kg · main and steering{" "}

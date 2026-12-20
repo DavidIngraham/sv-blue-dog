@@ -146,7 +146,7 @@ async function run({ host }) {
     viewport: { width: 390, height: 844 },
   });
   const anonymous = await open(guestContext, host + "/");
-  await anonymous.getByText("No published observations yet").waitFor();
+  await anonymous.getByText("No public reports").waitFor();
   assert.equal(
     await anonymous
       .locator("input[type=password],form,a[href*='ops'],button[data-approve]")
@@ -158,7 +158,9 @@ async function run({ host }) {
       (await guestContext.request.get(host + "/api/v1/tasks")).status(),
     ),
   );
-  await anonymous.locator("#traffic[data-cesium]").waitFor();
+  await anonymous.locator("#terrain").click();
+  await anonymous.locator("#terrain-layer[data-ready=true]").waitFor();
+  await anonymous.locator("#terrain").click();
   await shot(anonymous, "empty");
   const ctx = await browser.newContext({
     viewport: { width: 1400, height: 920 },
@@ -324,9 +326,9 @@ async function run({ host }) {
       await ops.locator("#view details:not([open])").first().waitFor();
     }
     await anonymous.reload();
-    await anonymous
-      .locator("#quantity")
-      .selectOption({ label: quantity + " · " + unit });
+    await anonymous.locator('#drawbar [data-hide="inspect"]').click();
+    await anonymous.locator("#watch-series")
+      .selectOption({ label: quantity.replaceAll("_"," ") + " · " + unit });
     const approved = (await records("/public/science")).events;
     assert.equal(approved.length, 1);
     for (const field of [
@@ -348,7 +350,7 @@ async function run({ host }) {
       0,
     );
     const file = anonymous.waitForEvent("download");
-    await click(anonymous, "Download CSV");
+    await anonymous.locator("#watch-csv").click();
     const stream = await (await file).createReadStream();
     let download = "";
     for await (const chunk of stream) download += chunk.toString("utf8");
@@ -586,7 +588,7 @@ try {
           404,
         );
       }
-      await p.getByText("No published observations yet").waitFor();
+      await p.getByText("No public reports").waitFor();
       assert.equal(
         await p
           .locator("form,button[data-approve],input[type=password]")

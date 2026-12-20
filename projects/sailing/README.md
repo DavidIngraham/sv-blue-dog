@@ -10,7 +10,7 @@ For each kit the [installed load](../hull/cad/SC01/Checks.json) includes provisi
 
 The [local station](../shore/web/README.md) can run this same engine with its chart and production mesh. The station's operator view receives messages through the simulated link. The split-screen vessel uses simulator truth, so a link outage need not freeze the boat.
 
-Run `uv run python -m projects.hull.analysis.rig_view` after changing the source assemblies. Regeneration needs the measured SolidCraft CLI version, with `fast-simplification==0.1.13` installed in `.tools/mesh-export` or the active Python environment. Normal publishing needs neither. A stale retained display fails the binding. Verify a published local build with `BLUE_BROWSER=chrome node projects/sailing/replay/hood-lyle-check.mjs build/site/solar.html build/analysis/browser`.
+Run `uv run python -m projects.hull.analysis.rig_view` after changing the source assemblies. Regeneration needs the measured SolidCraft CLI version, with `fast-simplification==0.1.13` installed in `.tools/mesh-export` or the active Python environment. Normal publishing needs neither. A stale retained display fails the binding. Check the private regression fixture produced during a site build with `BLUE_BROWSER=chrome node projects/sailing/replay/hood-lyle-check.mjs build/analysis/shore/research/solar.html build/analysis/browser`.
 
 From this package, run `cargo test --locked`, `cargo check --locked --no-default-features --lib`, then `cargo build --locked --release --no-default-features --features region-bench --bin u575 --target thumbv8m.main-none-eabihf`. The U575 bench linked 181,256 bytes of text and 113,288 bytes of static RAM. Static allocations include 76,288 bytes of search scratch and 18,592 bytes for the passage and cache storage. The external image is excluded. Earlier disassembly suggested about 26 kB of boot and 7 kB of loop stack frames. These are estimates from individual prologues. Actual watermark, nested calls, interrupts, timing, fragmentation and media faults still require target testing.
 
@@ -173,7 +173,7 @@ Inspect `trace.frames[].forces_flu.section` and `metrics.section`. The table has
 
 ### Running a complete wing installation
 
-The [reversible crescent study](analysis/crescent.md) constrains the shaft to midchord on the mean line. The two halves match fore and aft. Each physical edge can lead. The archived [pivot study](analysis/wing.md) and NR-01 reference remain separate.
+The [reversible crescent study](analysis/crescent.md) constrains the shaft to midchord on the mean line. The two halves match fore and aft. Each physical edge can lead. The archived [pivot study](analysis/wing.md) and NR-01 reference use the Simulation dock’s own isolated solver instance. Switching focus resets the experiment. A trial has no access to command dispatch.
 
 ```sh
 uv run python -m tools.boat_analysis.cli sail rough --wing projects/sailing/analysis/predictive-selection.json --step-ms 10 --swell --browser

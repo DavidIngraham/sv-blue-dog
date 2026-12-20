@@ -2,6 +2,7 @@
 
 import re
 from math import isclose
+from pathlib import Path
 from urllib.parse import unquote, urlsplit
 
 from tools.boat_analysis.model.runtime import ROOT
@@ -140,14 +141,33 @@ def check_public_site(site):
     assert info["modelScope"] == "SC-01"
     for name in ("index.html", "mission-simulation.html"):
         text = (site / name).read_text(encoding="utf-8")
-        assert 'href="watch/"' in text and 'href="fleet/?boats=3"' in text
-    from tools.shore.pages import verify
+        assert 'href="fleet/?view=watch"' in text and 'href="fleet/?boats=3"' in text
+    from tools.shore.pages import ALIASES, PRIVATE, verify
 
     verify(site, info["demonstrations"])
+    # Articles and their embedded explanatory illustrations stay available.
+    # No launcher or alternate product page may sit beside the one GCS.
+    redirects = json.loads((ROOT / "tools/publishing/redirects.json").read_bytes())
+    articles = {
+        Path(name).with_suffix(".html").as_posix()
+        for name in [*info["pages"], *redirects]
+    }
+    documents = {
+        path.relative_to(site).as_posix()
+        for path in site.rglob("*.html")
+        if not path.is_relative_to(site / "fleet/cesium")
+    }
+    assert documents == articles | {"fleet/index.html", *ALIASES}
     for page in ("index", "mission-simulation", "simulation-studies"):
-        assert 'href="sail.html"' in (site / f"{page}.html").read_text(encoding="utf8")
-        assert 'href="solar.html"' in (site / f"{page}.html").read_text(encoding="utf8")
-    solar = (site / "solar.html").read_text(encoding="utf8")
+        article = (site / f"{page}.html").read_text(encoding="utf8")
+        for name in ("solar", "h1"):
+            assert f'href="fleet/?experiment={name}"' in article
+        assert all(
+            f'href="{old}"' not in article
+            for old in ("watch/", "solar.html", "sail.html")
+        )
+    research = PRIVATE / "research"
+    solar = (research / "solar.html").read_text(encoding="utf8")
     deck = json.loads(solar.split('id="data">', 1)[1].split("</script>", 1)[0])
     assert deck["blogHome"] == "index.html" and deck["wasm"]
     a = deck["installedWiring"]["array"]
@@ -156,10 +176,20 @@ def check_public_site(site):
         p = j["integrated"]
         assert isclose(p["deckArea"] * p["efficiency"] * 1000, a["effectiveW"])
         assert p["deckFraction"] == 1 and p["irradiance"] > 0
-    lab = (site / "sail.html").read_text(encoding="utf8")
+    lab = (research / "sail.html").read_text(encoding="utf8")
     payload = json.loads(lab.split('id="data">', 1)[1].split("</script>", 1)[0])
     assert payload["blogHome"] == "index.html"
     assert payload["wasm"] and payload["coverage"]["results"]["Leak"]
+    # Compare the production dock payload to independently exercised offline
+    # fixtures without shipping another HTML document or a duplicate solver.
+    from tools.shore.experiments import shared
+
+    fleet = json.loads((site / "fleet/sim/cartridge.json").read_bytes())
+    for tool, reference in (("h1", payload), ("solar", deck)):
+        assert (
+            shared(reference, fleet, tool)
+            == (site / f"fleet/sim/{tool}.json").read_bytes()
+        )
     assert not (site / "ingress-jobs.json").exists()
     assert "archive.md" in info["pages"]
     assert not any(p.startswith("archive/") for p in info["pages"])

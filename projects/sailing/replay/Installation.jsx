@@ -1,3 +1,4 @@
+import { StudyTip } from "./StudyTip.jsx";
 import React from "react";
 
 const fmt = (v, n = 2) => (Number.isFinite(v) ? v.toFixed(n) : "—");
@@ -297,10 +298,10 @@ export function Installation({ chart, r, wiring, scenes, plot, start, close }) {
         {wiring.geographic && (
           <section>
             <h3>Geographic navigation</h3>
-            <p>
+            <StudyTip label="Planned checks">
               VC1 · geography.rs · offline chart and gauge relay. The checks
               below are planned. The trial is a virtual approximation.
-            </p>
+            </StudyTip>
             <button onClick={chart}>Open reach planner</button>
             {f.geography && (
               <button
@@ -317,9 +318,9 @@ export function Installation({ chart, r, wiring, scenes, plot, start, close }) {
               </button>
             )}
             {wiring.geographic.map((q) => (
-              <p key={q.code}>
-                <b>{q.code}</b> {q.text} {q.checks[0].code} · {q.checks[0].text}
-              </p>
+              <StudyTip key={q.code} label={q.code}>
+                {q.text} {q.checks[0].code} · {q.checks[0].text}
+              </StudyTip>
             ))}
           </section>
         )}
@@ -328,7 +329,7 @@ export function Installation({ chart, r, wiring, scenes, plot, start, close }) {
             <summary>
               {q.code} · {q.challenges.length} challenges
             </summary>
-            <p>{q.text}</p>
+            <StudyTip label="Requirement">{q.text}</StudyTip>
             {q.challenges
               .filter((n) => scenes[n])
               .map((n) => (

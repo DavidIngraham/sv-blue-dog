@@ -10,7 +10,7 @@ Run `uv run python -m reviews.sailing_loop.wind_tip` from the prepared root. It 
 
 ## Solar candidate
 
-The [PV2 web lab](https://davidingraham.github.io/sv-blue-dog/solar.html) and native comparison load the [deck overlay](../cad/PV2/README.md). For the original I1 experiments below, keep the gross-area panel assumption. Run from the root after preparation, choosing fresh output directories for both mission commands.
+The [PV2 experiment in Fleet](https://davidingraham.github.io/sv-blue-dog/fleet/?experiment=solar) and native comparison load the [deck overlay](../cad/PV2/README.md). For the original I1 experiments below, keep the gross-area panel assumption. Run from the root after preparation, choosing fresh output directories for both mission commands.
 
 ```sh
 uv run python -m projects.hull.analysis.deck_cells

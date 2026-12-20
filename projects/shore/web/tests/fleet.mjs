@@ -530,7 +530,8 @@ async function run(page, staticHost = false) {
     await press("#access");
     await press("[data-manage=samples]");
     await press("[data-op=credit]");
-    await loc("dialog").filter({ hasText: "In River Watch" }).waitFor();
+    await loc("dialog").filter({ hasText: "Visible in this simulation" }).waitFor();
+    assert.equal(await loc("dialog").getByText("In River Watch").count(), 0);
     await loc("dialog #quantity").selectOption({
       label: "optical_before_dark · ppm",
     });

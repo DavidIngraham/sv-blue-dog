@@ -20,6 +20,7 @@ REPLAY = ROOT / "projects/sailing/replay"
 OUT = ROOT / "build/analysis/shore"
 FILES = (
     "base.css common.js display.js science.js station.js station-worker.js pose.js pose-geometry.js "
+    "ops/entry.js ops/deck.js ops/watch.css "
     "ops/ops.js ops/telemetry-panel.js ops/telemetry-panel.css ops/fleet.js ops/service.js "
     "ops/deck.css ops/tasks.js ops/sailing.js ops/weather-archive.js ops/weather.js "
     "ops/plotter.js ops/plotter.css ops/chart.js ops/reach.js ops/simulator.js ops/workspace.js "
@@ -81,7 +82,10 @@ def package(output, station, solver, cartridge, archive, *, public=False):
         data, allow_nan=False, separators=(",", ":")
     ).encode()
     files["three-license.txt"] = (REPLAY / "node_modules/three/LICENSE").read_bytes()
-    policy = f'<meta http-equiv="Content-Security-Policy" content="{CSP}">'
+    # The offline terrain worker uses a local Blob for Cesium. No scripts,
+    # connections, fonts or imagery may be loaded from an external origin.
+    csp = CSP.replace("worker-src 'self'", "worker-src 'self' blob:") if public else CSP
+    policy = f'<meta http-equiv="Content-Security-Policy" content="{csp}">'
     if public:
         edition = digest(
             backend + files["sim/cartridge.json"] + files["station-worker.js"]
@@ -120,13 +124,19 @@ def package(output, station, solver, cartridge, archive, *, public=False):
     page = template.replace("<head>", "<head>" + MARKER + policy, 1).replace(
         'href="/"', 'href="../"'
     )
-    files["ops/index.html"] = files["sim/index.html"] = page.encode()
-    files["index.html"] = (
-        f'<!doctype html><html lang="en"><head><meta charset="utf-8">{policy}'
-        '<title>Blue Dog fleet simulator</title><link rel="icon" href="./brand/blue-dog.svg"></head>'
-        '<body><a href="./ops/">Open fleet simulator</a><script src="./open.js"></script></body></html>'
-    ).encode()
-    files["open.js"] = b'location.replace("./ops/"+location.search+location.hash);\n'
+    if public:
+        # Only one shipped shell. Pages adds the recording after exercising
+        # the same compiled station and solver in an isolated process.
+        files["index.html"] = page.replace("../", "./").encode()
+    else:
+        files["ops/index.html"] = files["sim/index.html"] = page.encode()
+        files["index.html"] = (
+            f'<!doctype html><html lang="en"><head><meta charset="utf-8">{policy}'
+            '<title>Blue Dog</title><script src="./open.js"></script></head></html>'
+        ).encode()
+        files["open.js"] = (
+            b'location.replace("./ops/"+location.search+location.hash);\n'
+        )
     files["SHA256SUMS"] = "".join(
         f"{digest(v)}  {k}\n" for k, v in sorted(files.items())
     ).encode()

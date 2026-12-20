@@ -1,3 +1,4 @@
+import { StudyTip } from "./StudyTip.jsx";
 import React, { useMemo, useState } from "react";
 
 // Each edge selects recorded data at its source boundary. Truth and audit
@@ -423,10 +424,10 @@ export function Signals({ r, seek, close, inspect }) {
             </small>
             <div className="catalog">
               {!visible.length && (
-                <p>
+                <StudyTip label="No signal">
                   No recorded signal. Try Coverage → Probes → Run Leak for
                   ingress telemetry.
-                </p>
+                </StudyTip>
               )}
               {visible.map((k) => (
                 <label key={k}>
@@ -497,12 +498,12 @@ export function Signals({ r, seek, close, inspect }) {
                 color={["#70ecd3", "#ffc36d", "#8bcaff", "#e1adff"][i % 4]}
               />
             ))}
-            <p>
+            <StudyTip label="Timing">
               Click a plot to seek. Frames every 100 ms plus the latest state.
               Packet dots use receipt time. Blank spans indicate unavailable
               frame data. SI units, angles in radians unless labeled. World axes
               east, north, up. Body axes forward, left, up.
-            </p>
+            </StudyTip>
           </div>
         </div>
       </div>

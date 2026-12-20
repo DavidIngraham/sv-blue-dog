@@ -7,6 +7,7 @@ import { join, extname, resolve, sep } from "node:path";
 import { chromium } from "../../../sailing/replay/node_modules/playwright-core/index.mjs";
 import { createHash } from "node:crypto";
 import { strict as assert } from "node:assert";
+import { publicFile, readOnly, showPanel, download, terrainVisible } from "./watch-public.mjs";
 
 const source = process.argv[2] || "build/site";
 const dest = process.argv[3] || "build/analysis/sea-trials/pages";
@@ -61,7 +62,7 @@ async function privateDelivery(page) {
       worker.postMessage({id:1,request:q});
     });
     const init=()=>{
-      worker=new Worker("../station-worker.js",{type:"module"});
+      worker=new Worker("./station-worker.js",{type:"module"});
       return ask({op:"init",session,vessels:[{id:vessel_id,label:"SC-01"}]});
     };
     const check=(ok,msg)=>{if(!ok)throw Error(msg);};
@@ -104,7 +105,7 @@ async function privateDelivery(page) {
     } finally { worker?.terminate(); }
   });
 }
-const browser=await chromium.launch({channel:process.env.BLUE_BROWSER || "chrome",args:["--enable-unsafe-swiftshader"]});
+const browser=await chromium.launch({channel:process.env.BLUE_BROWSER || "chrome",executablePath:process.env.BLUE_CHROMIUM,args:["--enable-unsafe-swiftshader"]});
 try {
   const site=await serve();
   let check;
@@ -121,17 +122,45 @@ try {
     }
     if (process.env.BLUE_REVISION) assert.equal(revision, process.env.BLUE_REVISION);
     results.revision=revision;
-    for (const key of ["watch","fleet"]) {
-      const manifest = await context.request.get(new URL(key+"/SHA256SUMS",site).href);
+    for (const [key, path] of [["watch","fleet/recording.json"],["fleet","fleet/SHA256SUMS"]]) {
+      const manifest = await context.request.get(new URL(path,site).href);
       assert(manifest.ok());
       assert.equal(hash(await manifest.body()),check[key]);
     }
     const home=await context.newPage();
     await home.goto(site.href);
-    for (const url of ["watch/","fleet/?boats=3","fleet/?boats=3&profile=platform","sail.html","solar.html"]) {
+    for (const url of ["fleet/?view=watch","fleet/?boats=3","fleet/?boats=3&profile=platform","fleet/?experiment=h1","fleet/?experiment=solar"]) {
       const link=home.locator('a[href="'+url+'"]').first();
       assert(await link.isVisible(), url);
       assert.equal(await link.evaluate(a=>a.href), new URL(url,site).href);
+    }
+    assert.equal(await home.locator('a[href="watch/"],a[href="sail.html"],a[href="solar.html"]').count(),0);
+    for (const [alias, query] of [["watch/","view=watch"],["sail.html","experiment=h1"],["solar.html","experiment=solar"]]) {
+      const old = await context.request.get(new URL(alias,site).href);
+      assert(old.ok(), alias);
+      const html = await old.text();
+      const target = html.match(/url=([^"']+)/i)?.[1].replaceAll("&amp;","&");
+      assert(target && new URL(target,old.url()).href === new URL("fleet/?"+query,site).href, alias);
+      assert(!/<(?:script|canvas|form|iframe)\b/i.test(html), "Legacy page still serves a separate application at "+alias);
+    }
+    // The two simulator bookmarks may carry a bounded profile selection.
+    // Stop before booting a solver and inspect the browser's actual navigation.
+    for (const [alias, query] of [["ops/?view=watch&boats=10&discard=1#Commands", "view=watch"],
+        ["sim/?boats=12&fresh=1&profile=platform&discard=1#Mode","boats=12&fresh=1&profile=platform"],
+        ["ops/?boats=13&experiment=solar","boats=3&experiment=solar"]]) {
+      const address = new URL("fleet/"+alias,site), compat = await context.newPage();
+      const expected = new URL("fleet/?"+query,site);
+      const old = await context.request.get(address.href);
+      const html = await old.text();
+      assert(old.ok() && html.includes('<script src="../compat.js"></script>'));
+      assert.equal((html.match(/<script\b/g)||[]).length,1);
+      assert(!/<(?:body|canvas|form|iframe)\b/i.test(html));
+      const inspected = compat.waitForRequest(req=>req.isNavigationRequest() &&
+        new URL(req.url()).pathname===expected.pathname);
+      await compat.route(expected.href, r=>r.fulfill({status:204}));
+      await compat.goto(address.href, {waitUntil:"commit"});
+      assert.equal((await inspected).url(), expected.href);
+      await compat.close();
     }
     if (mode === "full") {
       const mobile = await browser.newContext({
@@ -167,14 +196,14 @@ try {
       isMobile:phone,hasTouch:phone,serviceWorkers:"block",acceptDownloads:true});
     const bad=[],seen=[];
     const platform=trial.startsWith("3-platform");
-    const prefix=watch?(watchOnly?"":"watch/"):"fleet/";
+    const prefix="fleet/";
     const path=new URL(prefix,site).pathname;
     await context.route("**/*",async route=>{
       const req=route.request(), address=new URL(req.url());
       if(!["http:","https:"].includes(address.protocol))return route.continue();
       if(address.origin!==site.origin||!address.pathname.startsWith(path)||req.method()!=="GET"||
          /\/(api|session|events|commands|private)\//.test(address.pathname) ||
-          (watch&&/\/(ops|sim|station|fleet|blue_station|pose)([\/.\-]|$)/.test(address.pathname))) {
+          (watch&&!publicFile(address.pathname.slice(path.length),false))) {
         bad.push("Unexpected request "+address.href);
         return route.abort();
       }
@@ -191,7 +220,8 @@ try {
     });
     const started=performance.now();
     const url=new URL(prefix,site);
-    if (!watch && (count !== 3 || phone)) url.searchParams.set("boats",count);
+    if (!watch) url.searchParams.set("boats",count);
+    else if (!trial.endsWith("-narrow")) url.searchParams.set("view","watch");
     if (platform) url.searchParams.set("profile","platform");
     await p.goto(url.href, {waitUntil:"domcontentloaded"});
     async function shot(name) {
@@ -199,49 +229,59 @@ try {
     }
     try{
       if(watch){
-        await p.locator("#traffic[data-cesium][data-points]").waitFor({timeout:40000});
+        await readOnly(p,"recording");
+        const station=p.locator("#station");
+        assert(Number(await station.getAttribute("data-points"))>24);
+        assert(seen.some(s=>s.endsWith("/ops/entry.js")));
+        assert(seen.some(s=>s.endsWith("/recording.json")));
+        await showPanel(p,"time","#cursor");
+        await p.locator("#latest").click();
+        assert.equal(await p.locator("#manifest .member").count(),3);
+        assert(await p.locator("#open-simulator").isVisible());
         const ready=performance.now()-started;
-        assert.equal(await p.locator('form, input[type=password], a[href*="ops/"]').count(),0);
-        assert.equal(await p.locator(".choose option").count(),3);
-        assert((await p.locator(".plot circle").count())>=3);
-        assert(await p.locator(".lead .badge").isVisible());
-        assert((await p.locator("#data + p").innerText()).includes("Dry calm"));
-        assert(!await p.locator(".map-error").isVisible());
-        await p.locator(".choose").selectOption("sc02");
-        await p.locator(".play").focus();
-        await p.keyboard.press("Space");
-        await p.waitForFunction(()=>document.querySelector(".play").textContent==="Pause");
-        await p.waitForTimeout(650);
         await shot(trial);
-        await p.locator(".follow").click();
-        await p.locator(".tilt").click();
-        await p.waitForTimeout(600);
-        await p.locator(".play").click();
-        assert.match(await p.locator(".traffic-status").innerText(),/sc-?02/i);
+        await showPanel(p,"fleet","#manifest .member[data-vessel=sc02]");
+        await p.locator("#manifest .member[data-vessel=sc02]").click();
+        await p.locator("#manifest .selected[data-vessel=sc02]").waitFor({state:"attached"});
+        await showPanel(p,"time","#cursor");
+        await p.locator("#cursor").focus();
+        await p.keyboard.press("Home");
+        await p.waitForFunction(()=>Number(document.querySelector("#station").dataset.visible)<Number(document.querySelector("#station").dataset.points));
+        const start=await p.locator("#time").innerText();
+        await p.locator("#play").focus();
+        await p.keyboard.press("Space");
+        await p.waitForFunction(t=>document.querySelector("#time").innerText!==t,start);
+        await p.locator("#play").click();
+        await p.locator("#latest").click();
+        await p.waitForFunction(()=>document.querySelector("#station").dataset.visible===document.querySelector("#station").dataset.points);
+        if (!await p.locator("#manifest .selected[data-vessel=sc02]").count()) {
+          await showPanel(p,"fleet","#manifest .member[data-vessel=sc02]");
+          await p.locator("#manifest .member[data-vessel=sc02]").click();
+        }
+        await showPanel(p,"inspect","#watch-follow");
+        await p.locator("#watch-follow").click();
+        if (!phone) {
+          await p.locator("#terrain").click();
+          await terrainVisible(p);
+        }
         await shot(trial+"-follow");
-        await p.locator(".return").click();
-        const label=await p.locator(".instant .state").innerText();
-        assert.equal(label,"Recorded");
-        await p.locator("#science-boat").selectOption("sc02");
-        const file=p.waitForEvent("download");
-        await p.getByRole("button",{name:"Download CSV"}).click();
-        let csv="";
-        for await(const block of await (await file).createReadStream())csv+=block.toString("utf8");
+        await showPanel(p,"inspect","#watch-csv");
+        const csv=await download(p,"#watch-csv");
         assert(csv.includes("wind_speed")&&csv.includes("sc02")&&!csv.includes("sc03"));
-        assert(!/pose|service|config_id|epoch|virtual-bench|auth|command|device/.test(csv));
-        const states = await p.evaluate(()=>({ls:localStorage.length,ss:sessionStorage.length}));
-        assert.deepEqual(states,{ls:0,ss:0});
+        const json=await download(p,"#watch-json");
+        assert(JSON.parse(json)&&json.includes("sc02")&&!json.includes("sc03"));
+        await readOnly(p,"recording");
         results[trial]={ready_ms:Math.round(ready),requests:seen.length,rows:csv.trim().split("\n").length-1};
       } else {
         await p.waitForFunction(()=>Number(document.querySelector("#preview")?.dataset.clock)>7,undefined,{timeout:60000});
         const ready=performance.now()-started;
         const read=()=>p.evaluate(async()=>{
-          const {fleet}=await import("../station.js");
+          const {fleet}=await import("./station.js");
           const state=await fleet({op:"snapshot",limit:2});
           return state.vessels.map(v=>({id:v.id,ms:v.status?.payload.pose?.ms,trial:v.status?.payload.trial_s,config:v.status?.config_id,profile:v.status?.payload?.service?.profile}));
         });
         await p.waitForFunction(async n=>{
-          const station = await import("../station.js");
+          const station = await import("./station.js");
           const {vessels}=await station.fleet({op:"snapshot",limit:2});
           return vessels.length===n && vessels.every(v=>v.status?.payload?.pose?.ms>0);
         },count,{timeout:45000});
@@ -259,7 +299,7 @@ try {
         if(platform) {
           assert(seen.some(u=>u.endsWith("/sim/platform.json")));
           assert(seen.some(u=>u.endsWith("/pose-platform.js")));
-          const summary=await p.evaluate(async()=>(await import("../station.js")).fleet({op:"summary"}));
+          const summary=await p.evaluate(async()=>(await import("./station.js")).fleet({op:"summary"}));
           assert.equal(summary.total,0);
           await p.locator("#service-toggle").filter({hasText:"No lab"}).waitFor({state:"attached"});
         } else {
@@ -367,6 +407,21 @@ try {
         }
         const rate=(t1-t0)/seconds;
         assert(rate>0.1 && rate<1.5, "Solver clock did not advance as expected");
+        if (trial==="3" && !isolatedFleet) {
+          // Leave an actual running session. A subsequent anonymous read must
+          // use the public recording, never this browser's local journal.
+          await context.setOffline(false);
+          const marker=seen.length;
+          await p.locator("#open-watch").click();
+          await p.waitForURL(new URL("fleet/?view=watch",site).href);
+          await p.locator('#station[data-view="public"][data-source="recording"][data-points]').waitFor({state:"attached"});
+          await p.locator("#latest").click();
+          assert(seen.slice(marker).every(s=>publicFile(s.slice(path.length),false)), seen.slice(marker));
+          assert.equal(await p.locator("#manifest .member").count(),3);
+          await p.locator("#open-simulator").click();
+          await p.waitForURL(new URL("fleet/?boats=3",site).href);
+          await p.locator("#preview[data-clock]").waitFor();
+        }
         results[trial]={ready_ms:Math.round(ready),requests:seen.length,seconds,rate,ratios,shown,profile:first[0].profile,configuration:expected};
       }
       const width=await p.evaluate(()=>document.documentElement.scrollWidth-window.innerWidth);

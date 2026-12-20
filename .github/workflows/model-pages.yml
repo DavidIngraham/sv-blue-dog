@@ -209,7 +209,7 @@ jobs:
           name: SC-01
           path: build/analysis/SC-01/mission.json
           if-no-files-found: error
-      - name: Build and exercise the public labs, watch and fleet
+      - name: Exercise the integrated GCS and private numerical regressions
         if: steps.plan.outputs.site == 'true'
         run: |
           # Reuse the compiled station without changing the model's cached solver path.
@@ -217,8 +217,9 @@ jobs:
           uv run python -m tools.publishing.build
           uv run python -c 'from pathlib import Path; from tests.tooling.publishing.test_documentation import check_public_site; check_public_site(Path("build/site").resolve())'
           BLUE_BROWSER=chrome BLUE_REVISION="$GITHUB_SHA" node projects/shore/web/tests/pages.mjs build/site build/analysis/browser/pages quick
-          node projects/sailing/replay/twin-check.mjs build/site chrome build/analysis/browser
-          BLUE_BROWSER=chrome node projects/sailing/replay/hood-lyle-check.mjs build/site/solar.html build/analysis/browser
+          BLUE_BROWSER=chrome node projects/shore/web/tests/experiments.mjs build/site build/analysis/browser/pages
+          node projects/sailing/replay/twin-check.mjs build/analysis/shore/research chrome build/analysis/browser
+          BLUE_BROWSER=chrome node projects/sailing/replay/hood-lyle-check.mjs build/analysis/shore/research/solar.html build/analysis/browser
       - name: Keep the tested disconnected demonstrations
         if: steps.plan.outputs.site == 'true'
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
@@ -236,7 +237,7 @@ jobs:
           base=build/analysis/shore
           mkdir -p "$base/browser"
           digest=$(python3 -c "import json; print(json.load(open('build/analysis/shore/trial.json'))['sha256'])")
-          uv run --locked python projects/shore/web/cartridge.py build/site/solar.html "$base/browser/cartridge.json" --overlay "$base/maps/$digest.json"
+          uv run --locked python projects/shore/web/cartridge.py build/analysis/shore/research/solar.html "$base/browser/cartridge.json" --overlay "$base/maps/$digest.json"
           uv run --locked python projects/shore/web/geography.py "$base/browser/geography"
           BLUE_BROWSER=chrome node projects/shore/web/tests/fleet.mjs "$base/browser/cartridge.json" \
             "$base/fleet/qa" build/analysis/shore-target/debug/blue-shore "$base/maps/$digest.json" quick "$base/browser/geography"
@@ -248,9 +249,10 @@ jobs:
           cargo build --locked --release -p blue-vc1-bench --features host --bin vc1-station
           python3 -m reviews.sea_trials.rehearsal "$CARGO_TARGET_DIR/debug/blue-shore" "$CARGO_TARGET_DIR/release/vc1-station"
           digest=$(python3 -c "import json; print(json.load(open('build/analysis/shore/trial.json'))['sha256'])")
-          BLUE_BROWSER=chrome node projects/shore/web/tests/station.mjs build/site/solar.html \
+          BLUE_BROWSER=chrome node projects/shore/web/tests/station.mjs build/analysis/shore/research/solar.html \
             build/analysis/shore/browser build/analysis/shore-target/debug/blue-shore \
             "build/analysis/shore/maps/$digest.json"
+          BLUE_BROWSER=chrome node projects/shore/server/tests/hosted.mjs build/analysis/shore-target/debug/blue-shore build/analysis/shore/hosted-ci
           bash tools/shore/fleet.sh build/analysis/shore/browser/cartridge.json
           node projects/shore/web/tests/solvers.mjs
           node projects/shore/web/tests/gateway.mjs

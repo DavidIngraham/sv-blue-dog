@@ -1,0 +1,392 @@
+/* All instruments stay inside the live workstation's Simulation panel. */
+#experiment-dock .blue-experiment {
+  --cyan: var(--sea);
+  --light: var(--quiet);
+  color: var(--ink);
+  min-width: 0;
+  font:
+    12px/1.35 "Segoe UI",
+    system-ui,
+    sans-serif;
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+  padding: 0 7px 14px;
+  & .trial-modes,
+  & .trial-transport,
+  & .trial-strip,
+  & .trial-tools,
+  & .tabs,
+  & .fitLinks,
+  & .chartButtons,
+  & .chartKey,
+  & .geoStatus,
+  & .totals {
+    display: flex;
+    gap: 4px;
+    align-items: center;
+    flex-wrap: wrap;
+    margin: 5px 0;
+  }
+  & .trial-modes strong {
+    margin-right: auto;
+    color: var(--violet);
+    font: 600 11px var(--mono);
+  }
+  & .trial-view {
+    position: relative;
+    overflow: hidden;
+    background: #102736;
+    border-radius: 5px;
+    height: clamp(175px, 30vh, 376px);
+  }
+  & .trial-view[data-compact="true"] {
+    height: clamp(120px, 17vh, 185px);
+  }
+  & canvas {
+    display: block;
+    touch-action: none;
+    cursor: grab;
+    width: 100%;
+    height: 100%;
+  }
+  & .trial-overlay {
+    position: absolute;
+    top: 6px;
+    left: 6px;
+    background: #08141edd;
+    padding: 3px 6px;
+    font: 11px var(--mono);
+    border-radius: 3px;
+    pointer-events: none;
+  }
+  & .trial-route {
+    position: absolute;
+    width: 27%;
+    max-width: 162px;
+    right: 6px;
+    bottom: 6px;
+    background: #0b1b28dd;
+    border: 1px solid #ffffff44;
+    border-radius: 4px;
+    pointer-events: none;
+  }
+  & svg {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    height: auto;
+  }
+  & .trial-transport time {
+    color: var(--violet);
+    font: 600 12px var(--mono);
+  }
+  & .trial-transport {
+    position: sticky;
+    top: 0;
+    padding: 4px 0;
+    background: #121b2d;
+    z-index: 3;
+  }
+  & .trial-transport input {
+    min-width: 44px;
+    width: 22%;
+    accent-color: var(--violet);
+    flex: 1 0 44px;
+  }
+  & .trial-strip {
+    gap: 4px 10px;
+    font: 11px var(--mono);
+    color: var(--quiet);
+  }
+  & .trial-strip b {
+    color: var(--ink);
+    font-weight: 500;
+  }
+  & .trial-end {
+    display: block;
+    color: var(--amber);
+    padding: 5px 0;
+  }
+  & .trial-tools {
+    border-top: 1px solid var(--line);
+    padding-top: 6px;
+    display: grid;
+  }
+  & .trial-tools [role="group"] {
+    display: grid;
+    gap: 5px;
+    grid-template-columns: 76px repeat(4, minmax(0, 1fr));
+    align-items: center;
+  }
+  & .trial-tools small {
+    color: var(--quiet);
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    font: 10px var(--mono);
+  }
+  & .trial-tools [role="group"]:last-child small {
+    color: var(--violet);
+  }
+  & .trial-tools button {
+    min-height: 36px;
+    padding: 5px;
+  }
+  & .trial-tip {
+    font-size: 11px;
+    color: var(--sea);
+    border-color: transparent;
+    background: transparent;
+    margin: 2px 0;
+  }
+  & .ensemble .scroll {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 4px;
+  }
+  & .ensemble table {
+    display: block;
+    overflow-x: auto;
+    max-width: 100%;
+    scrollbar-width: thin;
+  }
+  & .ensemble tr > :first-child {
+    position: sticky;
+    left: 0;
+    background: #0a1722;
+  }
+  @media (max-width: 1040px), (pointer: coarse) {
+    & .trial-tools [role="group"] {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+    & .trial-tools small {
+      display: none;
+    }
+    & .trial input,
+    & .trial button,
+    & .trial select {
+      min-height: 40px;
+    }
+    & .trial-tools button {
+      font-size: 11px;
+      padding: 2px;
+    }
+    & .trial-transport {
+      position: static;
+    }
+  }
+  & button,
+  & select,
+  & input:not([type="range"], [type="checkbox"]) {
+    color: var(--ink);
+    background: #142938;
+    border: 1px solid #315063;
+    border-radius: 4px;
+    padding: 4px 6px;
+    min-height: 31px;
+    font: inherit;
+    min-width: 0;
+    max-width: 100%;
+    width: auto;
+  }
+  & button {
+    cursor: pointer;
+  }
+  & button[aria-pressed="true"],
+  & button.primary {
+    background: #2d2945;
+    color: #e9e3ff;
+    border-color: #907ccc;
+  }
+  & button:hover,
+  & button:focus-visible,
+  & input:focus-visible,
+  & select:focus-visible {
+    border-color: var(--sea);
+    outline: 1px solid var(--sea);
+  }
+  & button:disabled {
+    opacity: 0.48;
+    cursor: default;
+  }
+  & .sheet {
+    position: static;
+    display: block;
+    width: 100%;
+    height: auto;
+    max-width: 100%;
+    min-width: 0;
+    overflow: auto;
+    margin-top: 7px;
+    border: 1px solid var(--line);
+    padding: 7px;
+    background: #0a1722;
+    border-radius: 5px;
+  }
+  & .sheet header {
+    display: flex;
+    gap: 6px;
+    align-items: center;
+    flex-wrap: wrap;
+    background: transparent;
+    padding: 0 0 4px;
+    border-bottom: 1px solid var(--line);
+  }
+  & .sheet header strong {
+    color: var(--violet);
+    margin-right: auto;
+  }
+  & .sheet form {
+    display: grid;
+    gap: 6px;
+    min-width: 0;
+  }
+  & .scroll {
+    min-width: 0;
+    max-width: 100%;
+    overflow: auto;
+  }
+  & label {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 4px;
+    margin: 5px 0;
+    color: var(--ink);
+    min-width: 0;
+  }
+  & label span {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    min-width: 0;
+  }
+  & label input[type="number"] {
+    width: 82px;
+  }
+  & input[type="range"],
+  & input[type="checkbox"] {
+    accent-color: var(--violet);
+  }
+  & .sheet input[type="range"],
+  & progress {
+    width: 100%;
+    margin: 1px 0;
+  }
+  & .sheet label select {
+    max-width: 68%;
+  }
+  & p {
+    font:
+      12px/1.42 "Segoe UI",
+      system-ui,
+      sans-serif;
+    color: var(--quiet);
+    margin: 6px 0;
+  }
+  & h3 {
+    font:
+      600 12px/1.3 "Segoe UI",
+      sans-serif;
+    color: var(--sea);
+    margin: 10px 0 4px;
+  }
+  & summary {
+    cursor: pointer;
+    color: var(--sea);
+    padding: 4px 0;
+  }
+  & table {
+    width: 100%;
+    border-collapse: collapse;
+    font: 11px/1.3 var(--mono);
+    white-space: nowrap;
+  }
+  & th,
+  & td {
+    border-bottom: 1px solid var(--line);
+    padding: 4px;
+    text-align: right;
+  }
+  & th:first-child,
+  & td:first-child {
+    text-align: left;
+  }
+  & .matrixScroll,
+  & .diagramWrap,
+  & .audit .columns,
+  & .plots {
+    overflow: auto;
+  }
+  & .diagram {
+    width: 100%;
+    min-width: 570px;
+    max-height: 330px;
+  }
+  & .diagram rect {
+    fill: #17394b;
+    stroke: #46697e;
+  }
+  & .diagram .subject:hover rect,
+  & .diagram .subject:focus rect {
+    stroke: var(--sea);
+    stroke-width: 2;
+  }
+  & .diagram text {
+    text-anchor: middle;
+    dominant-baseline: central;
+    fill: var(--ink);
+    font-size: 16px;
+    font-weight: 600;
+  }
+  & .diagram .link text {
+    pointer-events: bounding-box;
+    fill: var(--sea);
+    font-size: 14px;
+    paint-order: stroke;
+    stroke: #051a28;
+    stroke-width: 7px;
+  }
+  & .diagram g[aria-disabled="true"] {
+    opacity: 0.4;
+  }
+  & .diagram .link:hover text,
+  & .diagram g[aria-pressed="true"] text {
+    fill: var(--amber);
+  }
+  & svg [role="button"],
+  & .diagram .link,
+  & .diagram .subject {
+    cursor: pointer;
+  }
+  & .fitBar {
+    display: grid;
+    align-items: center;
+    grid-template-columns: 82px 1fr 60px;
+    gap: 6px;
+    margin: 4px 0;
+  }
+  & .fitBar i {
+    height: 7px;
+    border-radius: 2px;
+  }
+  & .chartKey i {
+    display: inline-block;
+    height: 7px;
+    width: 12px;
+    margin-right: 3px;
+  }
+  & .geoMap .label text {
+    paint-order: stroke;
+    stroke: #051a28;
+    stroke-width: 3px;
+    fill: white;
+  }
+  & .withheld,
+  & [role="alert"] {
+    color: var(--amber);
+  }
+  & .admitted {
+    color: var(--ok);
+  }
+}

@@ -254,8 +254,7 @@ async fn asset(State(app): State<Arc<App>>, uri: Uri, method: Method) -> Result<
     }
     let path = uri.path();
     let path = match path {
-        "/" => "index.html",
-        "/ops/" => "ops/index.html",
+        "/" | "/index.html" | "/ops/" => "ops/index.html",
         "/sim/" if app.demo => "sim/index.html",
         _ => path.strip_prefix('/').ok_or_else(missing)?,
     };
@@ -287,32 +286,7 @@ async fn asset(State(app): State<Arc<App>>, uri: Uri, method: Method) -> Result<
                 .await
                 .map_err(|_| missing())?,
         ),
-        _ => {
-            let name = path
-                .strip_prefix("ops/")
-                .or_else(|| path.strip_prefix("sim/"))
-                .unwrap_or(path);
-            if name.starts_with('.')
-                || !name
-                    .bytes()
-                    .all(|b| b.is_ascii_alphanumeric() || b"._-".contains(&b))
-            {
-                return Err(missing());
-            }
-            let mime = match name.rsplit('.').next() {
-                Some("html") => "text/html; charset=utf-8",
-                Some("js") => "application/javascript",
-                Some("css") => "text/css",
-                Some("svg") => "image/svg+xml",
-                _ => return Err(missing()),
-            };
-            (
-                mime,
-                tokio::fs::read(app.web.join(path))
-                    .await
-                    .map_err(|_| missing())?,
-            )
-        }
+        _ => assets::web(&app, path).await?,
     };
     Ok(([(header::CONTENT_TYPE, mime)], data).into_response())
 }
@@ -345,8 +319,15 @@ async fn guard(
         "'none'"
     };
     let ancestors = if embedded { "'self'" } else { "'none'" };
+    let published = req.uri().path().starts_with("/api/v1/public/");
     let mut response = next.run(req).await;
     let h = response.headers_mut();
+    if published {
+        h.insert(
+            "x-blue-terrain",
+            HeaderValue::from_static(if app.assets.terrain() { "1" } else { "0" }),
+        );
+    }
     h.insert(header::CACHE_CONTROL, HeaderValue::from_static("no-store"));
     h.insert(
         "x-content-type-options",
@@ -369,8 +350,16 @@ async fn main() -> std::result::Result<(), Box<dyn std::error::Error>> {
         args.windows(2)
             .find_map(|p| (p[0] == k).then_some(p[1].as_str()))
     };
-    let home = PathBuf::from(val("--data").ok_or("provide --data DIR")?);
     let demo = flag("--demo");
+    // Offline packaging asks the exact target binary for its file list.
+    // No station volume or credentials are needed to produce it.
+    if args.first().is_some_and(|arg| arg == "web-files") {
+        for file in assets::web_files(demo) {
+            println!("{file}");
+        }
+        return Ok(());
+    }
+    let home = PathBuf::from(val("--data").ok_or("provide --data DIR")?);
     match args.first().map(|v| v.as_str()) {
         Some("init") => {
             return storage::init(

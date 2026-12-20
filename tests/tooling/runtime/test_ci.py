@@ -302,6 +302,9 @@ def test_pages_workflow_keeps_full_checks_off_pushes(workflow):
     assert public["if"] == "steps.plan.outputs.site == 'true'"
     assert "check_public_site" in public["run"]
     assert "projects/shore/web/tests/pages.mjs" in public["run"]
+    assert "projects/shore/web/tests/experiments.mjs" in public["run"]
+    assert "twin-check.mjs build/analysis/shore/research" in public["run"]
+    assert "build/site/solar.html" not in public["run"]
     assert any(
         "npm ci" in s.get("run", "")
         and "projects/shore/web" in s["run"]
@@ -327,6 +330,7 @@ def test_pages_workflow_keeps_full_checks_off_pushes(workflow):
     assert "steps.plan.outputs.shore == 'true'" in quick["if"]
     nightly = next(s for s in steps if "tools/shore/fleet.sh" in s.get("run", ""))
     assert "projects/shore/web/tests/static.mjs" in nightly["run"]
+    assert "projects/shore/server/tests/hosted.mjs" in nightly["run"]
     assert "projects/shore/web/tests/gateway.mjs" in nightly["run"]
     assert nightly["if"] == (
         "github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'"

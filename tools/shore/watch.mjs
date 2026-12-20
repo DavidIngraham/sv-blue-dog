@@ -114,6 +114,8 @@ for (const vessel_id of vesselIDs) {
   }
 }
 const recording = call({op:"public"});
+for (const group of [recording.tracks, recording.science])
+  group.sort((a,b)=>a.utc_s-b.utc_s || a.id-b.id);
 function fields(value, names) {
   assert.deepEqual(Object.keys(value).sort(), names.split(" ").sort());
 }

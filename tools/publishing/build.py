@@ -12,6 +12,7 @@ import shutil
 import stat
 import subprocess
 import tempfile
+import time
 from urllib.parse import urlsplit, unquote
 
 from markdown_it import MarkdownIt
@@ -21,10 +22,10 @@ from .views import QUALIFIED, ViewBlock, render_blocks
 PARSER = MarkdownIt("commonmark", {"html": True}).enable("table")
 KINDS = {"sysml-view", "sysml-report"}
 REPOSITORY = "https://github.com/DavidIngraham/sv-blue-dog"
-SAILING_LAB = "https://davidingraham.github.io/sv-blue-dog/sail.html"
-SOLAR_LAB = "https://davidingraham.github.io/sv-blue-dog/solar.html"
 DEMONSTRATIONS = {
-    "https://davidingraham.github.io/sv-blue-dog/watch/": "watch/",
+    "https://davidingraham.github.io/sv-blue-dog/fleet/?view=watch": "fleet/?view=watch",
+    "https://davidingraham.github.io/sv-blue-dog/fleet/?experiment=h1": "fleet/?experiment=h1",
+    "https://davidingraham.github.io/sv-blue-dog/fleet/?experiment=solar": "fleet/?experiment=solar",
     "https://davidingraham.github.io/sv-blue-dog/fleet/?boats=3": "fleet/?boats=3",
     "https://davidingraham.github.io/sv-blue-dog/fleet/?boats=3&profile=platform": "fleet/?boats=3&profile=platform",
 }
@@ -182,8 +183,6 @@ def page_link(page, target, image, redirects, rev, *, include_archive=True):
         route = urlsplit(DEMONSTRATIONS[target])
         path = posixpath.relpath(route.path, page.parent.as_posix()) + "/"
         return path + ("?" + route.query if route.query else "")
-    if target in (SAILING_LAB, SOLAR_LAB):
-        return posixpath.relpath(target.rsplit("/", 1)[1], page.parent.as_posix())
     url = urlsplit(target)
     if url.scheme or url.netloc or not url.path:
         return target
@@ -322,21 +321,6 @@ def _build(source_dir, output_dir, *, include_archive=False):
         from .science_explorer import render as render_science
 
         render_science(assets / "science.json")
-    if any(SAILING_LAB in s for s in sources):
-        from projects.hull.analysis import studio
-
-        # Keep native job files and verification intermediates out of Pages.
-        with tempfile.TemporaryDirectory(prefix="lab-", dir=ROOT / ".tools") as scratch:
-            lab = Path(scratch)
-            studio.build(lab, blog_home="index.html")
-            shutil.copyfile(lab / "sail.html", output_dir / "sail.html")
-    if any(SOLAR_LAB in s for s in sources):
-        from projects.hull.analysis import solar_studio
-
-        with tempfile.TemporaryDirectory(prefix="pv1-", dir=ROOT / ".tools") as scratch:
-            lab = Path(scratch)
-            solar_studio.build(lab)
-            shutil.copyfile(lab / "sail.html", output_dir / "solar.html")
     redirects = (
         json.loads(
             (ROOT / "tools/publishing/redirects.json").read_text(encoding="utf-8")
@@ -482,7 +466,17 @@ def build(source_dir, output_dir, *, include_archive=False):
                 function(path)
 
             shutil.rmtree(output_dir, onexc=writable_retry)
-        staged.rename(output_dir)
+        # Windows can briefly lock a freshly synced directory after the
+        # last generated file closes. Retry only that rename and only if
+        # nothing has appeared at the destination.
+        for attempt in range(6):
+            try:
+                staged.rename(output_dir)
+                break
+            except PermissionError:
+                if os.name != "nt" or attempt == 5 or output_dir.exists():
+                    raise
+                time.sleep(0.2 * 2**attempt)
     return pages
 
 

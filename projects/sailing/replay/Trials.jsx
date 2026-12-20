@@ -1,3 +1,4 @@
+import { StudyTip } from "./StudyTip.jsx";
 import React, { useState, useEffect, useRef } from "react";
 import { engine } from "./engine.mjs";
 
@@ -90,13 +91,13 @@ export function Helm({ r, sim, publish, close }) {
             </label>
           );
         })}
-        <p>
+        <StudyTip label="Mode">
           {draft.mode === "Route"
             ? "Follow the survey line to " +
               r.job.scenario.end +
               " m east. Set distance and time in Trial setup."
             : "Moving a slider takes control on the next tick. Avoidance and safety commands take priority."}
-        </p>
+        </StudyTip>
         <button className="primary" onClick={() => apply(draft)}>
           Apply & sail
         </button>
@@ -222,11 +223,11 @@ export function Ensemble({
         <button onClick={close}>Close</button>
       </header>
       <div className="scroll">
-        <p>
+        <StudyTip label="Pairing">
           Vary wave phases, gusts and sensor draws with consecutive seeds. Keep
           the current scenario and helm schedule fixed. Closing stops
           computation and keeps completed rows.
-        </p>
+        </StudyTip>
         <form
           onSubmit={(e) => {
             e.preventDefault();
@@ -416,17 +417,19 @@ function safeFinish(m) {
 function PilotResults({ rows, arms }) {
   const keys = Object.keys(arms),
     n = Math.floor(rows.length / keys.length);
-  if (!n) return <p>Waiting for the first complete set.</p>;
+  if (!n) return <output>0 complete matched seeds</output>;
   return (
     <>
-      <p>
-        {n} complete matched {n === 1 ? "seed" : "seeds"} · single legs · mean
-        net Wh and valid readings per attempt. Interrupted runs can consume
-        less. Wing and brake figures are mean mWh per attempt. Release power is
-        included in the wing total. Chart finishes exclude groundings,
-        vegetation and prohibited entries. Slip is total travel while asleep or
-        disabled.
-      </p>
+      <output>
+        {n} complete matched {n === 1 ? "seed" : "seeds"}
+      </output>{" "}
+      <StudyTip label="Scoring">
+        Single legs · mean net Wh and valid readings per attempt. Interrupted
+        runs can consume less. Wing and brake figures are mean mWh per attempt.
+        Release power is included in the wing total. Chart finishes exclude
+        groundings, vegetation and prohibited entries. Slip is total travel
+        while asleep or disabled.
+      </StudyTip>
       <table>
         <thead>
           <tr>

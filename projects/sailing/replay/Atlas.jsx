@@ -1,3 +1,4 @@
+import { StudyTip } from "./StudyTip.jsx";
 import React, { useMemo, useRef, useState } from "react";
 import { at, coords, decode } from "./landscape.mjs";
 
@@ -477,11 +478,11 @@ export function Atlas({
               boat,
             }}
           />
-          <p>
+          <StudyTip label="Plan">
             Drag to pan. Pick a point for the destination. The dashed line
             follows the checked outward and reciprocal path. The solid track
             shows the current run.
-          </p>
+          </StudyTip>
           <div className="geoStatus">
             <span>
               {same ? "Boat" : "Start"} · {coords(atlas, boat)}
@@ -494,12 +495,12 @@ export function Atlas({
             )}
           </div>
           <small>{atlas.credit}</small>
-          <p>
+          <StudyTip label="Chart limits">
             Simulation only. Depth bands use chart minima. The guard checks the
             2 m grid and excludes unknown water. The marked fairway is advisory.
             Traffic and operator watch require separate SC-002 review. Imagery,
             relief and bridge heights give no stage or clearance information.
-          </p>
+          </StudyTip>
         </div>
         <div className="planning">
           <h3>Geographic preview</h3>
@@ -597,10 +598,10 @@ export function Atlas({
           >
             Run guarded
           </button>
-          <p>
+          <StudyTip label="Preview">
             Preview leaves the paused boat in place. A new trial starts at the
             selected site. No mission clearance.
-          </p>
+          </StudyTip>
           {error && <p role="alert">{error}</p>}
           {g && (
             <>

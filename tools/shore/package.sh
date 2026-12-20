@@ -24,12 +24,14 @@ cargo build --locked --release --manifest-path projects/shore/server/Cargo.toml
 mkdir -p "$out/web/ops"
 if [ "${2:-}" = --demo ]; then mkdir "$out/web/sim"; fi
 install -m755 "$CARGO_TARGET_DIR/release/blue-shore" "$out/blue-shore"
-shopt -s nullglob
-for path in "$web"/{,ops/,sim/}*.{html,js,svg,css}; do
-  # The static worker is never installed in either native profile.
-  if [ "$path" = "$web/station-worker.js" ] || [ "$path" = "$web/sim/sim.js" ]; then continue; fi
-  if [[ "$path" = "$web/sim/"* ]] && [ "${2:-}" != --demo ]; then continue; fi
-  install -m644 "$path" "$out/web/${path#"$web"/}"
+# Use the same explicit inventory as the live source mount. Unexpected
+# scripts or archived documents in the checkout cannot become public files.
+"$out/blue-shore" web-files "${@:2}" | while IFS= read -r path; do
+  if [[ -L "$web/$path" || ! -s "$web/$path" ]]; then
+    echo "Invalid GCS asset: $path" >&2
+    exit 2
+  fi
+  install -m644 "$web/$path" "$out/web/$path"
 done
 mkdir "$out/cesium" "$out/geography" "$out/brand" "$out/brand/ink"
 install -m644 "$cesium"/Build/Cesium/{index.js,Cesium.js} "$out/cesium/"

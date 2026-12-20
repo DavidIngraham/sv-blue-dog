@@ -1,4 +1,4 @@
-// Run offline against the packaged artifact. Compare every probe to the
+// Run offline against private research fixtures. Compare every probe to the
 // native evidence and verify access from component, case and plot views.
 import { chromium } from "playwright-core";
 import { resolve } from "node:path";
@@ -23,9 +23,7 @@ try {
   page.setDefaultTimeout(15000);
   const site = process.argv[2];
   if (process.argv[4]) {
-    await page.goto(pathToFileURL(resolve(site, "index.html")).href);
-    await page.locator('a[href="solar.html"]').first().click();
-    await page.waitForURL(pathToFileURL(resolve(site, "solar.html")).href);
+    await page.goto(pathToFileURL(resolve(site, "solar.html")).href);
     const pv = await page
       .locator("#data")
       .evaluate((e) => JSON.parse(e.textContent));
@@ -172,12 +170,8 @@ try {
       await page.getByRole("button", { name: "Launch trial" }).click();
       await confirmFit(key);
     }
-    await page.goto(pathToFileURL(resolve(site, "index.html")).href);
-    await page.locator('a[href="sail.html"]').first().click();
-    await page.waitForURL(pathToFileURL(resolve(site, "sail.html")).href);
-  } else {
-    await page.goto(pathToFileURL(resolve(site, "sail.html")).href);
   }
+  await page.goto(pathToFileURL(resolve(site, "sail.html")).href);
   const click = (name) =>
     page.getByRole("button", { name, exact: true }).first().click();
   const {

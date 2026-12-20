@@ -13,7 +13,7 @@ The [running OOSEM maturity assessment](docs/current-assessment.md) connects eac
 
 ## Run the science mission
 
-[Watch a fleet](https://davidingraham.github.io/sv-blue-dog/watch/) to replay a synthetic River Watch record or [sail a fleet](https://davidingraham.github.io/sv-blue-dog/fleet/?boats=3) with the sailing models and station running in your browser. Both are isolated demonstrations. [Solar and swell lab](https://davidingraham.github.io/sv-blue-dog/solar.html) · [H1 reference](https://davidingraham.github.io/sv-blue-dog/sail.html) · [Simulation guide](docs/mission-simulation.md).
+[Watch a fleet](https://davidingraham.github.io/sv-blue-dog/fleet/?view=watch) to replay a synthetic River Watch record or [sail a fleet](https://davidingraham.github.io/sv-blue-dog/fleet/?boats=3) with the sailing models and station running in your browser. Watch and Simulation use the same Fleet application. The **Experiments** dock runs separate trials from a focus boat’s initial conditions or a reference case. [Solar and swell experiment](https://davidingraham.github.io/sv-blue-dog/fleet/?experiment=solar) · [H1 reference](https://davidingraham.github.io/sv-blue-dog/fleet/?experiment=h1) · [Simulation guide](docs/mission-simulation.md).
 
 The Pages build requires Node 22 or later, Rust with `rustup target add wasm32-unknown-unknown`, and the pinned dependencies from `npm ci --prefix projects/sailing/replay --no-audit --no-fund` and `npm ci --prefix projects/shore/web --ignore-scripts --no-audit --no-fund`. Run these commands in Ubuntu WSL for Windows builds. The site build also writes `build/analysis/shore/river-demos.zip`. Extract it and follow its local HTTP instructions for disconnected use.
 
