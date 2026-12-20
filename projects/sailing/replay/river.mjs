@@ -3,6 +3,7 @@
 import * as T from "three";
 import { meshField, elevation } from "./surface.mjs";
 import { vessel, contact } from "./vessel.mjs";
+import { landscape, at } from "./landscape.mjs";
 
 const sun = new T.Vector3(0.83, -0.55, 0.23).normalize();
 const common = `
@@ -248,7 +249,14 @@ function terrain(scene, bank, grain) {
   );
 }
 
-export function river(canvas, c, array, windHead) {
+// Both the stand-alone simulator and the station use the same CAD selection.
+export function installedKit(production,storm=false){
+  const {K1,Spar,Rudder,W1G,Radio,Rig960,Rig720,Shoulders}=production.roots;
+  const kit=storm?production.storm:production.normal;
+  return {...kit, headDeltaMm:kit.face-production.normal.face, feedDeltaMm:kit.feed-production.normal.feed,
+    roots: {K1,Spar,Rudder,W1G,Radio,Wing:storm?Rig720:Rig960,...(storm?{Saddles:Shoulders}:{})}};
+}
+export function river(canvas, c, array, windHead, atlas, { docked = false } = {}) {
   const renderer = new T.WebGLRenderer({
     canvas,
     antialias: true,
@@ -256,9 +264,11 @@ export function river(canvas, c, array, windHead) {
     powerPreference: "high-performance",
   });
   const scene = new T.Scene(),
-    camera = new T.PerspectiveCamera(39, 1, 0.025, 2800),
+    camera = new T.PerspectiveCamera(39, 1, 0.025, atlas ? 34000 : 2800),
     reflected = camera.clone();
   const target = new T.WebGLRenderTarget(576, 320);
+  const gl = renderer.getContext();
+  let pending = null;
   camera.up.set(0, 0, 1);
   reflected.up.set(0, 0, -1);
   scene.fog = new T.FogExp2(0xc4d9e4, 0.00214);
@@ -272,7 +282,11 @@ export function river(canvas, c, array, windHead) {
   renderer.shadowMap.enabled = true;
   renderer.shadowMap.type = T.PCFSoftShadowMap;
   light.castShadow = true;
-  light.shadow.mapSize.set(1024, 1024);
+  const shadowSize = docked ? 512 : 1024;
+  light.shadow.mapSize.set(shadowSize, shadowSize);
+  // The mirror and main camera share a single scene and directional light.
+  // Draw the one shadow map once per display frame, including after a reset.
+  if (docked) renderer.shadowMap.autoUpdate = false;
   Object.assign(light.shadow.camera, {
     left: -1,
     right: 1,
@@ -297,7 +311,7 @@ export function river(canvas, c, array, windHead) {
   grain.needsUpdate = true;
   const atmosphere = { sun: { value: sun }, grain: { value: grain } };
   const sky = new T.Mesh(
-    new T.SphereGeometry(2200, 36, 20),
+    new T.SphereGeometry(atlas ? 27000 : 2200, 36, 20),
     new T.ShaderMaterial({
       side: T.BackSide,
       depthWrite: false,
@@ -340,6 +354,7 @@ export function river(canvas, c, array, windHead) {
   let actor,
     second,
     world,
+    site,
     land = new T.Group(),
     last,
     view = "Chase",
@@ -356,12 +371,25 @@ export function river(canvas, c, array, windHead) {
       o.material?.dispose();
     });
   }
-  function setup(w, other, reach) {
+  function setup(w, other, reach, alternate) {
     if (boat) {
       scene.remove(boat.root);
       release(boat.root);
     }
-    boat = vessel({ ...c, array, windHead });
+    const head = alternate
+      ? {
+          ...windHead,
+          cad: {
+            ...windHead.cad,
+            face: alternate.face,
+            headDeltaMm: alternate.headDeltaMm,
+            feedDeltaMm: alternate.feedDeltaMm,
+            roots: alternate.bodies ? alternate.roots : { ...windHead.cad.roots, ...alternate.roots },
+          },
+        }
+      : windHead;
+    boat = vessel({ ...c, array, windHead: head, exterior: docked });
+    canvas.dataset.cadBodies=alternate?.bodies??"";
     scene.add(boat.root);
     boat.root.traverse((o) => {
       if (o.isMesh) o.castShadow = o.receiveShadow = true;
@@ -369,7 +397,15 @@ export function river(canvas, c, array, windHead) {
     {
       release(land);
       land.clear();
-      if (reach) {
+      site = at(atlas, reach);
+      scene.fog.density = site ? 0.000235 : 0.00214;
+      if (site) {
+        land.add(
+          landscape(atlas, site, () => {
+            dirty = true;
+          }),
+        );
+      } else if (reach) {
         // Only the physical scene sees the shifted shoreline. Chart controls
         // and vessel planning continue to read the packaged survey.
         for (const [x, y, u, v, , kind] of reach.truth) {
@@ -404,7 +440,7 @@ export function river(canvas, c, array, windHead) {
       second = contact(other);
       scene.add(second);
     }
-    u.bank.value = w.scenario.bank;
+    u.bank.value = site ? 1e6 : w.scenario.bank;
     dirty = true;
   }
   function reset(name) {
@@ -448,6 +484,14 @@ export function river(canvas, c, array, windHead) {
     const width = canvas.clientWidth,
       height = canvas.clientHeight;
     if (!width || !height) return;
+    // A busy GPU must not serialise the simulation workers behind a queue
+    // of obsolete pictures. Always draw the next available current frame.
+    // Camera inputs and vessel changes redraw even if a frame is pending.
+    if (pending) {
+      if (!dirty && gl.clientWaitSync(pending, 0, 0) === gl.TIMEOUT_EXPIRED) return;
+      gl.deleteSync(pending);
+      pending = null;
+    }
     const ratio = Math.min(
       1.7,
       devicePixelRatio,
@@ -460,13 +504,26 @@ export function river(canvas, c, array, windHead) {
     )
       renderer.setSize(width, height, false);
     camera.aspect = width / height;
-    camera.updateProjectionMatrix();
+    if (docked) {
+      // A rippled reflection cannot resolve more detail than the viewport.
+      // Round to tiles to limit reallocation while dragging the divider.
+      target.setSize(
+        Math.min(576, 32 * Math.ceil(canvas.width / 48)),
+        Math.min(320, 32 * Math.ceil(canvas.height / 48)),
+      );
+    }
     const [x, y, z] = f.p;
     boat.pose(f);
     const angle =
-      f.yaw +
       turn +
-      (view === "Beam" ? -1.57 : view === "Chase" ? 2.34 : -Math.PI);
+      (view === "Reach" && site
+        ? site.id === 10
+          ? -0.92
+          : site.id === 15
+            ? -1.3
+            : Math.PI * 0.52
+        : f.yaw +
+          (view === "Beam" ? -1.57 : view === "Chase" ? 2.34 : -Math.PI));
     const a = Math.min(
       1.54,
       (view === "Aerial" ? 1.31 : view === "Bow" ? 0.02 : 0.107) + pitch,
@@ -479,8 +536,14 @@ export function river(canvas, c, array, windHead) {
           ? 0.41
           : view === "W1G"
             ? 0.32
-            : 3.13) *
+            : view === "Reach"
+              ? 4.7
+              : 3.13) *
       Math.max(1, 0.67 / camera.aspect);
+    // Keep close views at their original clearance, and recover depth
+    // precision for the thin CAD skin at chase and overview distances.
+    if (docked) camera.near = Math.max(0.025, Math.min(0.32, d * 0.075));
+    camera.updateProjectionMatrix();
     const aim = new T.Vector3(
       x,
       y,
@@ -509,7 +572,7 @@ export function river(canvas, c, array, windHead) {
       0.18 + elevation(world.waves, camera.position.x, camera.position.y, f.ns),
     );
     camera.lookAt(aim);
-    const err = field.update(world.waves, f, Math.max(1, d / 8));
+    const err = field.update(world.waves, f, Math.max(1, d / 8), !!site);
     if (!(err <= c.parity)) throw Error("Hull / surface time mismatch");
     grid.attributes.position.needsUpdate =
       grid.attributes.slope.needsUpdate = true;
@@ -547,10 +610,13 @@ export function river(canvas, c, array, windHead) {
     );
     water.visible = sky.visible = false;
     renderer.setRenderTarget(target);
+    if (docked) renderer.shadowMap.needsUpdate = true;
     renderer.render(scene, reflected);
     water.visible = sky.visible = true;
     renderer.setRenderTarget(null);
     renderer.render(scene, camera);
+    if (docked && gl.fenceSync)
+      pending = gl.fenceSync(gl.SYNC_GPU_COMMANDS_COMPLETE, 0);
     canvas.dataset.ns = f.ns;
     canvas.dataset.error = err;
     last = f;
@@ -562,6 +628,7 @@ export function river(canvas, c, array, windHead) {
     reset,
     dispose() {
       size.disconnect();
+      if (pending) gl.deleteSync(pending);
       release(scene);
       target.dispose();
       grain.dispose();

@@ -2,6 +2,22 @@
 
 The [outer hull](../cad/H1/README.md) is an editable SolidCraft parent. These checks compare the selected load, the independent CAD loft and the simulator's reduced geometry. All outputs are local studies. They are unsuitable for authorizing manufacture or deployment.
 
+## Repeat the Gorge comparison
+
+Use the prepared model, the [sailing toolchain](../../sailing/README.md) and the [SC-01 CAD exchange environment](../cad/SC01/README.md). Put the isolated CAD directory on PYTHONPATH, supply a C compiler via CC and use a fresh output directory. The checked-in head and hull tables are inputs. With the same checkout and native binary throughout, run the following commands in order.
+
+```sh
+uv run python -m projects.hull.analysis.sea_trial --out build/analysis/gorge-run --workers 12 --seeds 8
+uv run python -m projects.hull.analysis.gorge_checks build/analysis/gorge-run
+uv run python -m reviews.sailing_loop.gorge build/analysis/gorge-run --cross
+```
+
+The first command ranks twelve combinations on four seeds and runs eight independent seeds per comparison. The second checks the exported geometry, independent righting moments, resolution and stock firmware response. The last command adds the two crossed passage configurations, checks matched seeds, leg permissions, carried state and battery accounting, then replaces the [review summary](../../../reviews/sailing_loop/gorge.json) and [single-leg rows](../../../reviews/sailing_loop/gorge.csv). Omit `--cross` to package an already completed directory again. Use [the study](../../../docs/simulation-studies.md#which-rig-would-i-test-in-the-gorge) to interpret these virtual results.
+
+For a cross-platform check, build the site and run `node reviews/sailing_loop/gorge_web.mjs <site>/solar.html build/analysis/gorge-run` from the repository root. The [web replay](../../../reviews/sailing_loop/gorge-web.json) records both executable hashes, single-leg results and the first observed differences in one same-input trace. The comparison expects the retained native runs, the eight confirmation seeds and the selected rig. Wind rejection, tacking and sampling decisions can diverge as rounding differences accumulate.
+
+After a geometry change, export the full-height reference first. To export the alternate assembly call `prototype.build(output=prototype.OUT / "Span960", span_m=span)` with `span` from `BlueDogScienceHull::gorgeCandidate.spanM`. Rebuild the displacement cells with `uv run python -m projects.hull.analysis.sea_geometry`. Rebuild the local velocity table with `uv run python -m projects.hull.analysis.head_flow` and g++ on PATH. Review the free-flow, mesh and gap sensitivity checks before rerunning the study.
+
 ## Compare H1 steering
 
 Use the prepared checkout and the [sailing toolchain](../../sailing/README.md). Choose a fresh directory. Run the audit on the same checkout and model.

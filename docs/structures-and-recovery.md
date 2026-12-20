@@ -10,15 +10,45 @@ I want weed to slide down the forebody and off the bottom without catching on a 
 
 The 1,320 × 380 mm envelope describes the finished surface after glassing. Thirteen horizontal sections define the [SolidCraft parent](../projects/hull/cad/H1/README.md). For a printed shell I would offset the substrate inward by the measured cured glass thickness, then add internal structure, split joints and service openings. I would keep joint steps, exposed fasteners and projecting sample fittings out of the weed path.
 
+## How much margin does the assembly have?
+
+I would build from the [960 mm drawing configuration](../projects/hull/cad/SC01/README.md). Its 1,033 modeled solids weigh an estimated 23.984 kg. After allowing for missing services and hardware the estimate is 25.592 kg. The 720 mm kit with shoulders has 1,043 solids, weighs 24.003 kg as drawn and reaches 25.618 kg with provisions. The [bill of materials](../projects/hull/cad/SC01/BOM.csv) and [drive list](../projects/servo/cad/BOM.csv) identify purchased parts and the fits still to prove. In particular, the mast feedthrough must carry the sensor and radio signals through every rotation. I need an assembled weight, a harness and fastener count and a wet leak test before a release.
+
+With the 960 mm wing the estimated longitudinal centre moves from 49.8 to 80.4 mm aft of mid-length. The hull goes from 0.78° bow-down to 1.40° bow-up. The simulator's hull and reference appendages put the stern about 117 mm above the water, down from 157 mm. The [sealed K1 body by itself](../projects/hull/cad/SC01/Service-checks.json) gives 108 mm. I would use the lower estimate to plan a dry fit and verify draft on a test stand. At 30° heel the low aft panel edge has about 55 mm of clearance in still water. Level trim would require about 521 kg·mm of forward moment. I would weigh the aft frame and lab before changing pack location.
+
+[SC-028](../models/science/requirements.sysml) is a provisional check against the weakest conditioned material and joint properties. It calls for resistance divided by demand of at least 1.5 for first yield, 2 for ductile rupture or buckling and 3 for brittle damage such as bond failure or bearing crush. I also need the assembly to work and stay sealed at service load. The initial fatigue screen limits cumulative damage to 0.25. These are design assumptions pending measurements.
+
+The [finite element beam screen](../projects/hull/cad/SC01/rig.md) combines a broadside 12 m/s wind with one gravity of transverse acceleration. With the X frame and a range of stiffness assumptions, the 960 mm wing moves 42–74 mm at the tip, straddling the 48 mm service limit. The 720 mm wing moves 16–27 mm against 36 mm. At 20 m/s and three gravities the 960 mm upper bearing reaction reaches 1,506 N including the pinion load. The large calculated motion makes a small-deflection model unreliable there. Neither kit has a demonstrated structural margin.
+
+## Can the rudder shed a strand?
+
+The [R1 steering study](../projects/hull/cad/SC01/Rudder/README.md) compares a square blade, a swept blade and the swept blade with a fixed guide and overlapping discs around the stock. I chose the covered version for a tow fixture. Sweep alone leaves 64 mm of shaft exposed. Covering a vertical blade alone leaves no downward slope to guide a sliding stem. Fine line can still enter either 1.5 mm gap. A steep upward flow can hold debris against the upper edge even with sweep.
+
+At 1.5 m/s and 12° helm, the assumed quarter-chord pressure point moves across the pivot. The estimated hinge moment reverses sense and its magnitude drops from 0.554 to 0.414 Nm. At 35% chord it changes from 0.333 to 0.636 Nm instead. Adding a 0.05 Nm seal allowance exceeds the reduced drive estimate. The [two-grid section comparison](../projects/hull/cad/SC01/Rudder/README.md#drag-and-steering-sensitivity) also suggests less steering lift and greater drag around the shaft. I would remove any compensation based on the old load direction, preserve measured position feedback and the independent trip, and test smaller helm demands only where the boat can still turn safely. A jam requires recovery. The geometry earns no weed-release credit.
+
+## How stiff must the supports be?
+
+The geared mast sends an estimated 532 N into the upper support at service load. Two box sections of glass laminate carry that load into fitted rings. At the larger 1,506 N exposure, the calculated resistance to shear is just 2.12 times demand. Four continuous glass-epoxy facings raise it to 3.54. Their joints need particular care. The [wet bond estimate](../projects/hull/cad/SC01/Service-checks.json) gives a ratio of 3.43 with full contact, 3.09 after losing 10% of the bond area and 2.74 after losing 20%. I would check the bond line with coupons and inspect the loaded joint for separation.
+
+With the stiffer glass estimate the 960 mm beam can tolerate just 0.249 mm of support movement. With opposing shims the calculated travel is 0.146 mm, leaving 0.103 mm for seat and shell deformation. Even a rigid support cannot rescue the less stiff 960 mm beam in this screen. The shimmed 720 mm kit needs 0.119 mm against 0.439 mm available at the lower stiffness estimate.
+
+I would test joint movement and seal runout with the same fixture. A strength calculation cannot tell me whether the lip seals will stay dry as the bearing center moves, or whether a deflected pinion will still share load across its tooth width.
+
+## What happens if the equipment space floods?
+
+The current estimate includes 3.247 L of sealed inserts beside the lab and pump space. In a [static main-bay flood](../projects/hull/cad/SC01/Service-checks.json), the 960 mm vessel has about 3.60 L of surplus displacement and 28 mm of stern clearance. Without the inserts the surplus falls to 0.35 L and the stern sits 137 mm underwater. Keeping only the starboard inserts still leaves a positive volume balance, but the boat lists nearly 12° and submerges the low aft panel edge by 16 mm.
+
+With both inserts, allowing 5% water uptake and a further kilogram of water retained in the wing leaves 24 mm of stern clearance. Flooding the steering space as well as the main bay exhausts the available volume by 4.46 L. The 720 mm case has 26 mm of stern clearance with internal inserts and about 49 mm when the outside shoulders also provide lift. None of these calculations credits a pump, dynamic recovery or leak detection.
+
 ## What stays bonded?
 
-I chose a glassed outer shell and a bonded PET-G chassis. The [C1 assembly](../projects/hull/cad/C1/README.md) uses three solid transverse partitions split on the centreline. A pair of longitudinal rails meets three transverse floor frames. Each rail breaks into four pieces at the frame stations. The printed parts fit the 250 mm build envelope individually. The native model includes the printed joints. The cured bonds and the wall thickness of the outer shell still need to be measured.
+The original [C1 assembly](../projects/hull/cad/C1/README.md) uses three solid transverse partitions split on the centreline. A pair of longitudinal rails meets three transverse floor frames. Each rail breaks into four pieces at the frame stations. The printed parts fit the 250 mm build envelope individually. The native model includes the printed joints. The cured bonds and the wall thickness of the outer shell still need to be measured.
 
 ![C1 chassis showing bulkheads, transverse floors, rails, tube supports and reserved equipment volumes.](figures/c1-chassis.png)
 
 Serviceable modules bolt to blind insert pads. A locating shoulder will take alignment loads. The mast, stock and ballast joints need internal metal sleeves and captive backing plates so tightening does not compress the plastic indefinitely. The first design places the bridges and pilot holes. The metal load paths and joints still need detailing.
 
-I chose the **+275 mm forward bulkhead**, measured from mid-length towards the bow. Giving up 60 mm of equipment length gains 2.59 L of protected volume. The two ends and steering compartment together still displace only 17.74 L at full immersion. The loaded hull needs 19.99 L in fresh water.
+In the C1 volume study I chose the **+275 mm forward bulkhead**, measured from mid-length towards the bow. Giving up 60 mm of equipment length gains 2.59 L of protected volume. The two ends and steering compartment together still displace only 17.74 L at full immersion. That study used a loaded displacement of 19.99 L. The current 960 mm design needs about 25.6 L in fresh water before taking on water. I cannot transfer the older flood margin to that loading.
 
 ![H1 flooded spaces, cap plan and cross section through a backed panel joint.](figures/c1-closure.png)
 

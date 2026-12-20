@@ -1,0 +1,439 @@
+{
+  "hardwareAccepted": false,
+  "runtime": "df402e904b2d227aef4718b908adcf3630241706",
+  "native": "dcf06bc5272c4d882e3e98f099a6ef95c47c0ee019930f7b063272fee8fbe952",
+  "wasm": "2661bdb55af1ee4000cb92498fbbe8c263c591184da25007ca2e738fadd8412f",
+  "nativeResults": "9bfef512ff58fcb9e0f4e61bcc73a949c0626629efd5dfa7f4e7b66643bf8bfd",
+  "groups": {
+    "selective-full": [
+      {
+        "seed": 4201,
+        "native": {
+          "terminal": "finish",
+          "seconds": 212.3,
+          "valid": 0,
+          "wh": 0.3212423362131176
+        },
+        "web": {
+          "terminal": "finish",
+          "seconds": 215,
+          "valid": 0,
+          "wh": 0.32544452246935407,
+          "knockdown": null,
+          "stall": false,
+          "fault": "None",
+          "collision": false,
+          "exclusion": false,
+          "reserve": 280.3017554775306
+        }
+      },
+      {
+        "seed": 4202,
+        "native": {
+          "terminal": "finish",
+          "seconds": 212.3,
+          "valid": 1,
+          "wh": 0.322673180336551
+        },
+        "web": {
+          "terminal": "finish",
+          "seconds": 214.9,
+          "valid": 1,
+          "wh": 0.3256597264768857,
+          "knockdown": null,
+          "stall": false,
+          "fault": "None",
+          "collision": false,
+          "exclusion": false,
+          "reserve": 280.3015402735231
+        }
+      },
+      {
+        "seed": 4203,
+        "native": {
+          "terminal": "finish",
+          "seconds": 216.1,
+          "valid": 0,
+          "wh": 0.3253320604570149
+        },
+        "web": {
+          "terminal": "finish",
+          "seconds": 216.9,
+          "valid": 0,
+          "wh": 0.32577565665229713,
+          "knockdown": null,
+          "stall": false,
+          "fault": "None",
+          "collision": false,
+          "exclusion": false,
+          "reserve": 280.30142434334766
+        }
+      },
+      {
+        "seed": 4204,
+        "native": {
+          "terminal": "finish",
+          "seconds": 219.3,
+          "valid": 0,
+          "wh": 0.32938928695551795
+        },
+        "web": {
+          "terminal": "finish",
+          "seconds": 228.8,
+          "valid": 0,
+          "wh": 0.33639421762450183,
+          "knockdown": null,
+          "stall": false,
+          "fault": "None",
+          "collision": false,
+          "exclusion": false,
+          "reserve": 280.29080578237546
+        }
+      },
+      {
+        "seed": 4205,
+        "native": {
+          "terminal": "finish",
+          "seconds": 219.1,
+          "valid": 1,
+          "wh": 0.32489503679721565
+        },
+        "web": {
+          "terminal": "finish",
+          "seconds": 216,
+          "valid": 0,
+          "wh": 0.32083317526178234,
+          "knockdown": null,
+          "stall": false,
+          "fault": "None",
+          "collision": false,
+          "exclusion": false,
+          "reserve": 280.3063668247382
+        }
+      },
+      {
+        "seed": 4206,
+        "native": {
+          "terminal": "finish",
+          "seconds": 234.2,
+          "valid": 0,
+          "wh": 0.34902840810252656
+        },
+        "web": {
+          "terminal": "finish",
+          "seconds": 232.4,
+          "valid": 0,
+          "wh": 0.3464574099537572,
+          "knockdown": null,
+          "stall": false,
+          "fault": "None",
+          "collision": false,
+          "exclusion": false,
+          "reserve": 280.2807425900462
+        }
+      },
+      {
+        "seed": 4207,
+        "native": {
+          "terminal": "finish",
+          "seconds": 224.5,
+          "valid": 1,
+          "wh": 0.3377627196732078
+        },
+        "web": {
+          "terminal": "finish",
+          "seconds": 209.4,
+          "valid": 0,
+          "wh": 0.31545179840838955,
+          "knockdown": null,
+          "stall": false,
+          "fault": "None",
+          "collision": false,
+          "exclusion": false,
+          "reserve": 280.31174820159157
+        }
+      },
+      {
+        "seed": 4208,
+        "native": {
+          "terminal": "finish",
+          "seconds": 216.8,
+          "valid": 2,
+          "wh": 0.32492975485826037
+        },
+        "web": {
+          "terminal": "finish",
+          "seconds": 219.9,
+          "valid": 1,
+          "wh": 0.3295081668796911,
+          "knockdown": null,
+          "stall": false,
+          "fault": "None",
+          "collision": false,
+          "exclusion": false,
+          "reserve": 280.29769183312027
+        }
+      }
+    ],
+    "optimized": [
+      {
+        "seed": 4201,
+        "native": {
+          "terminal": "finish",
+          "seconds": 242.7,
+          "valid": 12,
+          "wh": 0.3217651010696727
+        },
+        "web": {
+          "terminal": "finish",
+          "seconds": 236.4,
+          "valid": 15,
+          "wh": 0.31243575403419754,
+          "knockdown": null,
+          "stall": false,
+          "fault": "None",
+          "collision": false,
+          "exclusion": false,
+          "reserve": 280.31476424596576
+        }
+      },
+      {
+        "seed": 4202,
+        "native": {
+          "terminal": "finish",
+          "seconds": 235.7,
+          "valid": 15,
+          "wh": 0.30996722645431873
+        },
+        "web": {
+          "terminal": "finish",
+          "seconds": 235.7,
+          "valid": 12,
+          "wh": 0.30981528094156374,
+          "knockdown": null,
+          "stall": false,
+          "fault": "None",
+          "collision": false,
+          "exclusion": false,
+          "reserve": 280.3173847190584
+        }
+      },
+      {
+        "seed": 4203,
+        "native": {
+          "terminal": "finish",
+          "seconds": 300.2,
+          "valid": 20,
+          "wh": 0.3850031271099965
+        },
+        "web": {
+          "terminal": "finish",
+          "seconds": 245.8,
+          "valid": 14,
+          "wh": 0.32138741581871955,
+          "knockdown": null,
+          "stall": false,
+          "fault": "None",
+          "collision": false,
+          "exclusion": false,
+          "reserve": 280.30581258418124
+        }
+      },
+      {
+        "seed": 4204,
+        "native": {
+          "terminal": "finish",
+          "seconds": 250.6,
+          "valid": 10,
+          "wh": 0.32890750997057694
+        },
+        "web": {
+          "terminal": "finish",
+          "seconds": 234.2,
+          "valid": 11,
+          "wh": 0.3091998768024382,
+          "knockdown": null,
+          "stall": false,
+          "fault": "None",
+          "collision": false,
+          "exclusion": false,
+          "reserve": 280.3180001231975
+        }
+      },
+      {
+        "seed": 4205,
+        "native": {
+          "terminal": "finish",
+          "seconds": 249.5,
+          "valid": 14,
+          "wh": 0.3290619459208983
+        },
+        "web": {
+          "terminal": "finish",
+          "seconds": 241.9,
+          "valid": 14,
+          "wh": 0.32128815137423317,
+          "knockdown": null,
+          "stall": false,
+          "fault": "None",
+          "collision": false,
+          "exclusion": false,
+          "reserve": 280.3059118486257
+        }
+      },
+      {
+        "seed": 4206,
+        "native": {
+          "terminal": "finish",
+          "seconds": 261.9,
+          "valid": 16,
+          "wh": 0.3434495566442024
+        },
+        "web": {
+          "terminal": "finish",
+          "seconds": 241.1,
+          "valid": 11,
+          "wh": 0.31818404837486014,
+          "knockdown": null,
+          "stall": false,
+          "fault": "None",
+          "collision": false,
+          "exclusion": false,
+          "reserve": 280.3090159516251
+        }
+      },
+      {
+        "seed": 4207,
+        "native": {
+          "terminal": "finish",
+          "seconds": 247,
+          "valid": 8,
+          "wh": 0.3264924670097571
+        },
+        "web": {
+          "terminal": "finish",
+          "seconds": 255.8,
+          "valid": 15,
+          "wh": 0.3364952908462442,
+          "knockdown": null,
+          "stall": false,
+          "fault": "None",
+          "collision": false,
+          "exclusion": false,
+          "reserve": 280.2907047091537
+        }
+      },
+      {
+        "seed": 4208,
+        "native": {
+          "terminal": "finish",
+          "seconds": 242.7,
+          "valid": 13,
+          "wh": 0.3189775507620993
+        },
+        "web": {
+          "terminal": "finish",
+          "seconds": 228.2,
+          "valid": 12,
+          "wh": 0.30164457469078343,
+          "knockdown": null,
+          "stall": false,
+          "fault": "None",
+          "collision": false,
+          "exclusion": false,
+          "reserve": 280.3255554253092
+        }
+      }
+    ]
+  },
+  "firstDivergence": {
+    "seed": 4203,
+    "batch": "e40f2dcb2a3ec09a4054ffd916545e774c796e6e8c0840e5a53c8f68912becc4",
+    "order": [
+      "native",
+      "web"
+    ],
+    "events": {
+      "positionErrorM>0": {
+        "ms": 0,
+        "values": 2.7755575615628914e-17
+      },
+      "surfaceM": {
+        "ms": 0,
+        "values": [
+          -0.06795974252581352,
+          -0.06795974252581354
+        ]
+      },
+      "positionErrorM>1e-10": {
+        "ms": 64300,
+        "values": 1.0181737139894854e-10
+      },
+      "wind.speed": {
+        "ms": 79300,
+        "values": [
+          5.2890520095825195,
+          5.289052963256836
+        ]
+      },
+      "rudder": {
+        "ms": 80600,
+        "values": [
+          0.24099932610988617,
+          0.24099934101104736
+        ]
+      },
+      "sail": {
+        "ms": 80700,
+        "values": [
+          1.212304711341858,
+          1.2123048305511475
+        ]
+      },
+      "heading": {
+        "ms": 80900,
+        "values": [
+          0.8836356997489929,
+          0.8836356401443481
+        ]
+      },
+      "positionErrorM>1e-7": {
+        "ms": 82000,
+        "values": 1.108494767275991e-7
+      },
+      "positionErrorM>0.0001": {
+        "ms": 89100,
+        "values": 0.00014962884551642777
+      },
+      "positionErrorM>0.01": {
+        "ms": 90500,
+        "values": 0.010416124665362002
+      },
+      "wind.ms": {
+        "ms": 92300,
+        "values": [
+          92000,
+          92200
+        ]
+      },
+      "positionErrorM>1": {
+        "ms": 122100,
+        "values": 1.0073314217235987
+      },
+      "mode": {
+        "ms": 125100,
+        "values": [
+          "Tack",
+          "Sail"
+        ]
+      },
+      "reading": {
+        "ms": 168000,
+        "values": [
+          12,
+          11
+        ]
+      }
+    }
+  }
+}

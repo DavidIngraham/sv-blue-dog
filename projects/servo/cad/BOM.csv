@@ -1,0 +1,31 @@
+id,group,disposition,item,maker,part,quantity,unit,source,cad,open
+SD-01,common,buy,2804 with AS5600,DFRobot,FIT1034,2,kit,https://wiki.dfrobot.com/fit1034,S1-27 + S1-31..33,Verify actual mass pinout face datum winding drag phase convention and thermal limits
+SD-02,wing,buy,84/29 stage,REV Robotics,REV-41-1601,1,each,https://www.revrobotics.com/rev-41-1601/,S1-22,Three stage stack only
+SD-03,common,buy,76/21 stage,REV Robotics,REV-41-1602,2,each,https://www.revrobotics.com/rev-41-1602/,S1-22,Verify efficiency and backlash
+SD-04,common,buy,68/13 stage,REV Robotics,REV-41-1603,3,each,https://www.revrobotics.com/rev-41-1603/,S1-22,One wing and two helm
+SD-05,common,buy,Female output V2,REV Robotics,REV-41-1615,2,each,https://www.revrobotics.com/rev-41-1615/,S1-20,Five flange holes only. Verify axial runout and thread depth
+SD-06,common,buy,Motor plate,REV Robotics,REV-41-1607,2,each,https://www.revrobotics.com/content/docs/REV-41-1607-DR.pdf,S1-23,Check pilot fit
+SD-07,common,buy,Three stage assembly hardware,REV Robotics,REV-41-1609,2,set,https://www.revrobotics.com/rev-41-1609/,S1-24,Confirm six M3x40 screws each and engagement
+SD-08,common,buy,550 13T press-on input,REV Robotics,REV-41-1608-PK2,1,pair,https://www.revrobotics.com/550-motor-pinions/,S1-25,Measure bore before finish grinding both custom arbors
+SD-09,wing,buy,40x62x12 upper bearing,SKF,61908-2RS1,1,each,https://www.skf.com/uk/products/rolling-bearings/ball-bearings/deep-groove-ball-bearings/productid-61908-2RS1,SW-07 upper,Measure clearance and thrust capacity
+SD-10,wing,buy,40x52x7 lower bearing,SKF,61808-2RS1,1,each,https://www.skf.com/dk/products/rolling-bearings/ball-bearings/deep-groove-ball-bearings/productid-61808-2RS1?failover=true,SW-07 lower,Slip fit on unloaded floating outer race
+SD-11,wing,buy,10x26x8 pinion support,SKF,6000-2RSH,1,each,https://www.skf.com/dk/products/rolling-bearings/ball-bearings/deep-groove-ball-bearings/productid-6000-2RSH?failover=true,SW-13,Line bore to installed cartridge
+SD-12,wing,buy,40x55x7 shaft lip,SKF,40X55X7 HMSA10 V,2,each,https://www.applied.com/c-brands/c-skf-corp/c-skf/40x55x7-hmsa10-v/Metric-Radial-Shaft-Seal/p/101013627,SW-10,Submerged reversal and track wear trial. Obtain compound and grease confirmation
+SD-13,rudder,buy,Upper sleeve bearing,igus,H370SM-1012-10,1,each,https://www.igus.com/contentData/Product_Files/Download/pdf/2016%20iglide%20section.pdf#page=351,SR-03,Only upper here. Separate lower and wet gland under R1
+SD-14,wing,buy,12 circuit slip ring,ATO,ATO-H2042-12S,1,each,https://www.ato.com/small-through-hole-slip-ring,SW-14,Prove orientation actual wire exits drag waterproofing and bus signal quality
+SD-15,common,buy,Diametric output target,Bomatec,AS5000-MD6H-2,2,each,https://look.ams-osram.com/m/bca5b25eaf9b6da4/original/AS5200L_UG000367_1-00.pdf#page=4,S1-03,Check field at independent sensor and magnetic influence from motor
+SD-16,common,buy,M2.5 rotor screw,Accu,SSB-M2.5-4-A4,8,each,https://www.accu.co.uk/socket-button-screws/8266-SSB-M2-5-4-A4,S1-29,Verify head recess and thread depth
+SD-17,common,finish,M2.5 stator screw,Accu,SSB-M2.5-8-A4,8,each,https://www.accu.co.uk/socket-button-screws/8269-SSB-M2-5-8-A4,S1-29,Face to 7 mm and deburr
+SD-18,rudder,buy,Output screw,Accu,SSB-M3-6-A4,5,each,https://www.accu.co.uk/socket-button-screws/8277-SSB-M3-6-A4,S1-21,Check thread depth
+SD-19,wing,buy,Output screw,Accu,SSB-M3-12-A2,5,each,https://www.accu.co.uk/socket-button-screws/8104-SSB-M3-12-A2,S1-21,Check engagement and thread locking
+SD-20,rudder,buy,Split clamp screw,Accu,SSC-M4-20-A2,2,each,https://www.accu.co.uk/metric-cap-head-screws/2828-SSC-M4-20-A2,SR-05,Wet grip pull test before motion
+SD-21,common,make,Service cases instrument rails and saddles,Blue Dog,S1-PA12,2,set,https://formlabs.com/products/nylon-12-powder-10/,S1-04 + S1-10 + S1-12 + S1-34 + SW-16,Formlabs PD-FS-P12G-10-01. Machine seal faces and qualify pore sealing and creep
+SD-22,common,make,Reaction ribs spindle bridges gland and stops,Blue Dog,S1-G10,2,set,https://www.digikey.com/en/products/detail/fix-supply/BULK-CS-GFR4-179/17748751,S1-30 + SW-06 + SW-09 + SW-11 + SW-12 + SR-06 + SR-08,USA Industrials BULK-CS-GFR4-179. Check panel nesting and bond line
+SD-23,rudder,make,Thrust pad and shim,Blue Dog,SR-07,1,set,https://www.digikey.com/en/products/detail/fix-supply/BULK-PS-PTFE-10/18753659,SR-07,USA Industrials BULK-PS-PTFE-10. Skive to final end play
+SD-24,wing,make,7075 T7351 hollow spindle and rings,Blue Dog,SW-ROT,1,set,https://www.onlinemetals.com/en/buy/aluminum/2-aluminum-round-bar-7075-t7351-cold-finish/pid/25358,SW-03 + SW-08 + SW-15,OnlineMetals 25358. Hard coat and grind seal track. Proof drilled section
+SD-25,common,make,7075 T73511 wheel clamps plates and journal support,Blue Dog,S1-PLATE,1,set,https://www.onlinemetals.com/en/buy/aluminum/2-x-4-aluminum-rectangle-bar-7075-t73511-extruded/pid/27775,SW-02 + SR-01 + SR-02 + SR-04 + S1-28,OnlineMetals 27775. Verify cut orientation coating clutch proof and mesh
+SD-26,common,make,4140 rotor arbors and integral outboard pinion,Blue Dog,S1-4140,1,set,https://www.onlinemetals.com/en/buy/alloy-steel/1-125-alloy-steel-round-bar-4140-cold-finished-heat-treated/pid/mp-00002439,S1-26 + SW-01,OnlineMetals MP-00002439. Verify hardness corrosion finish and precision teeth
+SD-27,wing,process,Retaining compound,Henkel,LOCTITE 648 IDH 1835920,1,allowance,https://next.henkel-adhesives.com/us/en/products/industrial-adhesives/central-pdp.html/loctite-648/BP000000450730.html,SW-05 + SW-08,Verify anodized surface activation clearance and full immersion cure
+SD-28,common,shared,Seam and tails,Dow,3145 90ML GRY MIL-A-46146,1,allowance,https://www.digikey.com/en/products/detail/dow/3145-90ML-GRY-MIL-A-46146/11494973,S1-11 + S1-13,Shared consumable. Verify PA12 adhesion and cure
+SD-29,common,shared,Structural bedding,WEST SYSTEM,G/flex 650-8,1,allowance,https://www.westsystem.com/us/products/g-flex-650-toughened-epoxy/,SW-04 + SR-08 + S1-30,Shared consumable. Wet peel creep and case adhesion trials
+SD-30,common,make,Two fitted control boards,Blue Dog,S1,2,each,S1/Placement.csv,S1-01 + S1-02,See board procurement list for parts. Assembly height and thermal validation remain

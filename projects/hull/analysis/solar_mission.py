@@ -23,6 +23,46 @@ def tune(p, key):
     )
 
 
+def fit_cartridges(job, model, settings):
+    """Fit physical reductions *after* making the matched I1 controller trial.
+
+    Job is an isolated deep copy. Replace both ratios atomically in the
+    integrated binding and plants. Keep power, protection and angular limits.
+    Backlash and drag are provisional. Both planetary drives lose retention
+    on disable. The helm has no brake and no shorting hold experiment.
+    """
+
+    def h(key):
+        return model.eval(sim.SERVO + key)
+
+    control = job["integrated"]
+    if (
+        control["motor"] != h("motorSku")
+        or "planetary" not in job["worm"]
+        or any(
+            control[axis + "Ratio"] != h("control" + axis.title() + "Ratio")
+            for axis in ("wing", "helm")
+        )
+    ):
+        raise ValueError("Require calibrated FIT1034 comparison profiles")
+    for axis, key in (("wing", "worm"), ("helm", "helm_drive")):
+        d = job[key]
+        ratio = h(axis + "Ratio")
+        control[axis + "Ratio"] = d["ratio"] = ratio
+        d["sealNm"] = h(axis + "SealTrialNm")
+        d["pregearEfficiency"] = settings["stageEta"] ** 3
+        if axis == "wing":
+            d["pregearEfficiency"] *= settings["transferEta"]
+        else:
+            d["backlashRad"] = settings["planetLashRad"]
+            d["planetary"] = dict(
+                startFactor=settings["planetStartFactor"], brakeNm=0, releaseW=0
+            )
+        if d["loadedRateRadS"] * ratio > h("speedRPM") * 3.141592653589793 / 30:
+            raise ValueError("Drive command exceeds FIT1034 speed")
+    return job
+
+
 def sources():
     """Include CAD exchange, weather and controller drivers in provenance."""
     return sim.fingerprints(
@@ -62,7 +102,7 @@ def run(out, winner=None):
     for key in ["reference", winner, "dark"] if winner else OPTIONS:
         variant, t = tune(p, winner if key == "dark" else key)
         base = sim.scene(q, "upwind", seeds[0])
-        job = dict(beat.corrections(base, t))[variant]
+        job = fit_cartridges(dict(beat.corrections(base, t))[variant], m, t)
         if key == "dark":
             job["integrated"]["irradiance"] = 0
         write(out / (key + "-template.json"), job)
@@ -92,7 +132,7 @@ def run(out, winner=None):
         )
         if winner and key != "dark":
             legs = beat_mission.mission(
-                binary, q, t, sim.passage.settings(), out / key, seeds, variant
+                binary, q, t, sim.passage.settings(), out / key, seeds, variant, physical=True
             )
             write(out / (key + "-mission.json"), legs)
             print(key, "home", sum(l["home"] == "finish" for l in legs), flush=True)

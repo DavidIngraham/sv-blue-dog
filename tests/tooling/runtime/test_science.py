@@ -1,8 +1,10 @@
 """Native SC-01 integration, failure boundaries and separation from passage scoring."""
 
+import tomllib
+
 import pytest
 
-from tools.boat_analysis.model.runtime import scalar_calculation
+from tools.boat_analysis.model.runtime import ROOT, scalar_calculation
 from tools.boat_analysis.science import missed_windows, report, science_model
 
 
@@ -18,7 +20,7 @@ def test_science_stands_alone(science):
     data = report()
     assert data["configuration"] == "SC-01"
     assert not any("/archive/" in k or "gorge-challenge" in k for k in data["sources"])
-    assert len(data["verification_plan"]) == 27
+    assert len(data["verification_plan"]) == 37
     assert set(data["candidate_labs"]) == {
         "HAB-01A",
         "HAB-01B",
@@ -40,6 +42,7 @@ def test_science_stands_alone(science):
             and "SC-017" in text
             and "SC-020" in text
             and "SC-027" in text
+            and all(f"SC-{n:03d}" in text for n in range(28, 38))
         )
     sail, hybrid = data["cases"]["sail"], data["cases"]["hybrid"]
     for case in (sail, hybrid):
@@ -55,6 +58,57 @@ def test_science_stands_alone(science):
     assert hybrid["marginWh"] < sail["marginWh"] < 0
     assert 0 < hybrid["daysToReserve"] < sail["daysToReserve"] < 14
     assert not sail["sustainable"] and not hybrid["sustainable"]
+
+
+def test_structural_mode_boundaries(science):
+    """A calculated resistance alone cannot qualify a structural load path."""
+    ref = "BlueDogScienceHull::"
+    get = lambda key: science.eval(ref + "structuralScreen." + key)
+    assert get("bearingPitchM") == pytest.approx(0.086)
+    assert get("damageLimit") == pytest.approx(0.25)
+    for mode, expected in dict(
+        service=1, yield_=1.5, ultimate=2, instability=2, brittle=3
+    ).items():
+        ratio = get(mode.rstrip("_") + "Ratio")
+        assert ratio == pytest.approx(expected)
+
+        def check(capacity, qualified=True):
+            return scalar_calculation(
+                science,
+                ref + "StructuralMode",
+                arguments=[10.0, capacity, ratio, qualified],
+            )
+
+        assert check(10 * ratio)
+        assert not check(10 * ratio - 0.01)
+        assert not check(10 * ratio, False)
+
+
+def test_peripheral_allocations_match_build(science):
+    """Resolve candidate targets and common recovery through the science model."""
+    workspace = tomllib.loads((ROOT / "Cargo.toml").read_text(encoding="utf8"))[
+        "workspace"
+    ]
+    ref = "BlueDogScienceUpdates::peripheralTrial."
+    for role, package in (
+        ("receiver", "blue-n1"),
+        ("anemometer", "blue-wind"),
+        ("actuator", "blue-s1"),
+        ("supervisor", "blue-boot"),
+    ):
+        folder = science.eval(ref + role + ".sources")
+        assert folder in workspace["members"]
+        manifest = ROOT / folder / "Cargo.toml"
+        assert (
+            tomllib.loads(manifest.read_text(encoding="utf8"))["package"]["name"]
+            == package
+        )
+        assert (manifest.parent / "src/lib.rs").is_file()
+    assert (ROOT / science.eval(ref + "checks")).is_file()
+    for axis in ("wingDrive", "rudderDrive"):
+        assert science.eval(ref + "actuator.motor") == science.eval(
+            "BlueDogScience::vessel." + axis + ".s1.motor"
+        )
 
 
 @pytest.mark.parametrize(
@@ -167,3 +221,84 @@ def test_lab_trial_screen_includes_accessories_and_retained_water(science):
     assert not fits(hours=0)
     assert not fits(watts=0)
     assert not fits(other=-1)
+
+
+def test_station_publication_scope(science):
+    """Require a valid first fix or new credit, with separate demonstration data."""
+    name = "BlueDogScienceUpdates::stationTrial.applicationPath"
+    assert (ROOT / science.eval(name) / "Cargo.toml").is_file()
+
+    def allowed(
+        *,
+        accepted=True,
+        fields=True,
+        position=True,
+        valid=True,
+        credit=False,
+        withdrawn=False,
+        synthetic=False,
+        demo=False,
+    ):
+        return scalar_calculation(
+            science,
+            "BlueDogScienceUpdates::PermitAutomaticPublication",
+            arguments=[
+                accepted,
+                fields,
+                position,
+                valid,
+                credit,
+                withdrawn,
+                synthetic,
+                demo,
+            ],
+        )
+
+    assert allowed()
+    assert allowed(position=False, valid=False, credit=True)
+    assert allowed(synthetic=True, demo=True)
+    assert not allowed(accepted=False)
+    assert not allowed(fields=False)
+    assert not allowed(position=False)
+    assert not allowed(valid=False)
+    assert not allowed(withdrawn=True)
+    assert not allowed(position=False, credit=True, withdrawn=True)
+    assert not allowed(synthetic=True)
+    assert not allowed(demo=True)
+
+
+def test_shore_transfer_scope(science):
+    """Exercise whole-package, path and approval checks on the native model."""
+    prefix = "BlueDogScienceUpdates::stationTrial."
+    for field in ("edgePath", "servicePath"):
+        assert (ROOT / science.eval(prefix + field) / "Cargo.toml").is_file()
+    whole = int(science.eval(prefix + "artifactBytes"))
+    small = int(science.eval(prefix + "smallBytes"))
+    assert 0 < small < science.eval(prefix + "rangeBytes") < whole
+
+    def allowed(
+        size,
+        *,
+        dock=False,
+        cellular=False,
+        local=False,
+        complete=False,
+        approved=True,
+        context=True,
+    ):
+        return scalar_calculation(
+            science,
+            "BlueDogScienceUpdates::AllowTransfer",
+            arguments=[dock, cellular, local, complete, approved, context, size],
+        )
+
+    assert allowed(small, local=True)
+    assert not allowed(small + 1, local=True)
+    assert not allowed(1, local=True, complete=True)
+    assert not allowed(1)
+    assert not allowed(0, dock=True)
+    assert allowed(whole, dock=True, complete=True)
+    assert allowed(whole, cellular=True, complete=True)
+    assert not allowed(whole + 1, cellular=True)
+    assert not allowed(small, dock=True, context=False)
+    assert not allowed(small, cellular=True, approved=False)

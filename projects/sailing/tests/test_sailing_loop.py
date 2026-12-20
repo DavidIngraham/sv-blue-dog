@@ -691,3 +691,18 @@ def test_section_rendering_uses_physics_coordinates(runner):
     loop.invoke(
         "node", "--input-type=module", "-e", script, data=json.dumps(profiles).encode()
     )
+
+
+def test_replays_embed_offline_owner_marks(tmp_path, monkeypatch):
+    """The browser icon and white ink version survive copying a single page."""
+    import base64
+
+    from tools.boat_analysis import sailing_loop
+
+    monkeypatch.setattr(sailing_loop, "invoke", lambda *_: b"")
+    for entry in ("view", "live"):
+        out = tmp_path / f"{entry}.html"
+        sailing_loop.bundle_html(out, entry, {}, "Reach")
+        page = out.read_bytes()
+        for path in ("ink/blue-dog-small-white.svg", "blue-dog-small-on-blue.svg"):
+            assert base64.b64encode((sailing_loop.ROOT / "brand" / path).read_bytes()) in page

@@ -1,17 +1,21 @@
-"""Build the SC-01 fit assembly and tessellate reopened STEP roots in hull millimetres.
+"""Manage comparison inputs for the SC-01 immersion, air-flow and storm analyses.
 
 Requires cadquery-ocp-novtk 7.9.3.1.1 at export time only. The K1 closed
 displacement body encloses the chassis fit study. Do not sum solid volumes.
 """
 
 import json
+from hashlib import sha256
+from pathlib import Path
 from sysml_python import execution_session
 from . import integrated as sim, pv2
 
-OUT = sim.CAD / "SC01"
+OUT = sim.ROOT / "build/analysis/comparison-geometry"
 STEP = OUT / "SC01.step"
-MESH = OUT / "surface.json"
-INDEX = OUT / "assembly.json"
+CONTROL = Path(__file__).resolve().parent / "fixtures/sea"
+MESH = CONTROL / "surface.json"
+INDEX = CONTROL / "assembly.json"
+RIGS = CONTROL / "load-cases.json"
 SOURCES = [
     sim.CAD / "K1/K1.step",
     sim.CAD / "K1/K1-C1.step",
@@ -21,18 +25,71 @@ SOURCES = [
 
 
 def check(p, array):
-    """Fail on stale STEP, surface, dimensions or component revisions before use."""
+    """Check the fixed-loading control used by the two numerical quadratures.
+
+    Preserve its original source digests. The independently versioned native
+    assembly has its own mass and external surfaces. Never substitute it into
+    this experiment without deriving new hydro and airflow tables.
+    """
     index = json.loads(INDEX.read_text())
-    for file in [*SOURCES, STEP, MESH]:
-        if sim.hull_study.digest(file) != index["sha256"][file.name]:
-            raise ValueError(f"Re-export SC01 for {file.name}")
+    if sim.hull_study.digest(MESH) != index["sha256"][MESH.name]:
+        raise ValueError("SC-01 analysis mesh differs from its control")
+    if index["runtime"] != sim.science.REVISION:
+        raise ValueError("Review numerical control against the active runtime")
     if index["pv"] != array or any(p[k] != x for k, x in index["geometry"].items()):
         raise ValueError("SC01 assembly inconsistent with SysML")
     return index
 
 
+def load_case(name):
+    """Reconstruct an exact numerical test mesh using only changed motion groups."""
+    case = json.loads(RIGS.read_bytes())[name]
+    mesh = json.loads(MESH.read_bytes())
+    mesh["face"] = case["face"]
+    mesh["roots"].update(case["roots"])
+    encoded = json.dumps(mesh, separators=(",", ":")).encode()
+    if sha256(encoded).hexdigest() != case["index"]["sha256"]["surface.json"]:
+        raise ValueError(f"Changed comparison geometry for {name}")
+    return case["index"], mesh
+
+
+def pack_controls(reference, short, storm):
+    """Keep one set of triangles for shared surfaces across immersion cases.
+
+    Inputs are the three reopened, separately weighed historical study outputs
+    in millimetres. Used only when intentionally rebaselining all quadratures.
+    """
+    CONTROL.mkdir(parents=True, exist_ok=True)
+    for dest in (INDEX, MESH):
+        dest.write_bytes((reference / dest.name).read_bytes())
+    original = json.loads(MESH.read_bytes())
+    cases = {}
+    for name, src in (("upwind", short), ("storm", storm)):
+        mesh = json.loads((src / MESH.name).read_bytes())
+        delta = {
+            k: v for k, v in mesh["roots"].items() if v != original["roots"].get(k)
+        }
+        if not set(delta) <= {
+            "Wing",
+            "Spar",
+            "W1G",
+            "PortFloat",
+            "StarboardFloat",
+            "Saddles",
+        }:
+            raise ValueError("A fixed body changed between matched cases")
+        cases[name] = dict(
+            index=json.loads((src / INDEX.name).read_bytes()),
+            face=mesh["face"],
+            roots=delta,
+        )
+    RIGS.write_text(json.dumps(cases, separators=(",", ":")), encoding="utf8")
+    for key in cases:
+        load_case(key)
+
+
 @execution_session()
-def build():
+def build(*, output=None, span_m=None, shoulders=None):
     """Author neutral-position moving bodies and preserve each root as one motion group."""
     from OCP.STEPControl import STEPControl_Reader, STEPControl_Writer, STEPControl_AsIs
     from OCP.IFSelect import IFSelect_RetDone
@@ -68,13 +125,27 @@ def build():
         BRepBndLib.AddOptimal_s(obj, b)
         return [round(v, 4) for v in b.Get()]
 
-    OUT.mkdir(exist_ok=True)
+    folder = OUT if output is None else output
+    if folder.resolve().is_relative_to(sim.CAD.resolve()):
+        raise ValueError("Comparison outputs must stay outside the native CAD assembly")
+    if (
+        span_m is not None or shoulders is not None
+    ) and folder.resolve() == OUT.resolve():
+        raise ValueError("A trade must not replace the installed assembly")
+    folder.mkdir(parents=True, exist_ok=True)
+    step, mesh, index_path = [folder / f.name for f in (STEP, MESH, INDEX)]
     p = sim.solar.inputs()[0]
     model = sim.science.science_model()
     array = pv2.design(model)
     head = sim.wind_head(model)
     m, z = 1000 * p["mast"], 1000 * p["deck"]
     span = 1000 * (p["sail"] * p["aspect"]) ** 0.5
+    if span_m is not None:
+        chord = span / p["aspect"] / 1000
+        if not 0.6 <= span_m <= span / 1000:
+            raise ValueError("Unsupported spar length")
+        span = 1000 * span_m
+        p = p | dict(sail=chord * span_m, aspect=span_m / chord)
     top = z + span
     axis = -1000 * p["arm"]
     depth = -1000 * p["depth"]
@@ -120,13 +191,17 @@ def build():
         Rudder=blade,
         Stock=tube(axis, depth, 5, -depth),
     )
+    if shoulders is not None:
+        from .storm_cad import shoulder_roots
+
+        groups.update(shoulder_roots(hull, p["beam"], shoulders))
     writer = STEPControl_Writer()
     for obj in groups.values():
         if writer.Transfer(obj, STEPControl_AsIs) != IFSelect_RetDone:
             raise ValueError("STEP transfer")
-    if writer.Write(str(STEP)) != IFSelect_RetDone:
-        raise ValueError(STEP)
-    reader = read(STEP)
+    if writer.Write(str(step)) != IFSelect_RetDone:
+        raise ValueError(step)
+    reader = read(step)
     if reader.NbShapes() != len(groups):
         raise ValueError("Assembly roots")
     meshes = {}
@@ -144,7 +219,15 @@ def build():
             solids = TopExp_Explorer(shape, TopAbs_SOLID)
             while solids.More():
                 x, y, _, u, v, _ = bounds(solids.Current())
-                sections.append([x / 1000, y / 1000, u / 1000, v / 1000])
+                # Project each laminate stack once. Only full carrier extents
+                # participate in the comparison's shadow and clearance tests.
+                if (
+                    abs(u - x - array["sectionM"] * 1000) < 0.01
+                    and abs(v - y - array["widthM"] * 1000) < 0.01
+                ):
+                    section = [x / 1000, y / 1000, u / 1000, v / 1000]
+                    if section not in sections:
+                        sections.append(section)
                 solids.Next()
             if len(sections) != array["parallelStrings"]:
                 raise ValueError("PV roots")
@@ -169,7 +252,7 @@ def build():
         if not indices:
             raise ValueError(name)
         meshes[name] = [vertices, indices]
-    MESH.write_text(
+    mesh.write_text(
         json.dumps(
             dict(roots=meshes, mast=[m, 0, z], helm=[axis, 0, depth], face=faces),
             separators=(",", ":"),
@@ -184,9 +267,13 @@ def build():
         pv=array,
         sections=sections,
         boundsMm=limits,
-        sha256={f.name: sim.hull_study.digest(f) for f in [*SOURCES, STEP, MESH]},
+        sha256={f.name: sim.hull_study.digest(f) for f in [*SOURCES, step, mesh]},
     )
-    sim.loop.write(INDEX, index)
+    if shoulders is not None:
+        from .storm_cad import measure
+
+        index["shoulders"] = measure(reader, list(groups), shoulders)
+    sim.loop.write(index_path, index)
     print(limits)
 
 

@@ -1,0 +1,279 @@
+{
+  "runtime": "df402e904b2d227aef4718b908adcf3630241706",
+  "hardware": false,
+  "binary": "0c20c931a4a378a8837db52965f67bec652fc5101949aa7f2f9c48faa95276b0",
+  "sources": {
+    "envelope.py": "0dedebafa444803e82194a4ffc45a6a0f5edaf5d21fd3e59c86a7d12503f563a",
+    "first-freeze.json": "e9d7e30bd24125a51885e39c368b976b39685e026ce2a4d59083198d88d390b2",
+    "pickup.json": "e45004fded285243cd245300827ddb91ee071592f68e33dafb5f008ffc9aba68",
+    "screen.csv.gz": "42e5ccdf5e58cb42e28bc5176de6d773afd792c06a7a86fd892d40167467909d"
+  },
+  "controls": {
+    "sensors": "0e722d03c6a667c444ff7cbcc37139369f50c5a2d5623ec553a574d3b60548fd",
+    "directions": "d1d52229ebbfa1834d8d5234b8060a850a672b49b346cfc921303a9c452f1a46",
+    "replay": "b64378640033beca940c1cdd1644c5e35c5db9acef82f83d6147049e7a60a5de",
+    "challenges": "652f19cb7f9fc3619cbac535cf80c54d177c457ff81b5bd61955ba3ad73cbc18",
+    "validation": "a094bdf2b04bb815b11018e892a2d96bd877c6b0c10304117efc0ba5ea2f23f2",
+    "paired/nominal": "2216d022a69a05a25c961085ba16f567128f4f17cf0dce35edfdf08cd8bac2e3",
+    "paired/calm": "68476250433947c2a3463574f35532dceb9678216dfbcc720b78a42a1c5e26fe",
+    "nominal": "fa8f60a80aa50c854b46e628615bab87d8e2f828411e4da94d1b3f7958678586"
+  },
+  "leverM": {
+    "science": [
+      0.185440371161087,
+      -0.0005573176550452689,
+      0.177377494981864
+    ],
+    "platform": [
+      0.1789999278847283,
+      -0.0005749553145136707,
+      0.17355067306709981
+    ]
+  },
+  "sensitivity": {
+    "sensors": {
+      "afterReturn": 63,
+      "uncorrected": {
+        "eligible": 52,
+        "falseDeclarations": 12,
+        "peakTrueM": 3.2213888774083794,
+        "medianLeadMs": 400.0,
+        "peakLeadMs": 1000
+      },
+      "projected": {
+        "eligible": 52,
+        "falseDeclarations": 4,
+        "peakTrueM": 3.0520290105879067,
+        "medianLeadMs": 200.0,
+        "peakLeadMs": 900
+      },
+      "conservative": {
+        "eligible": 52,
+        "falseDeclarations": 1,
+        "peakTrueM": 3.031551700906277,
+        "medianLeadMs": 0.0,
+        "peakLeadMs": 0
+      }
+    },
+    "validation": {
+      "afterReturn": 36,
+      "uncorrected": {
+        "eligible": 33,
+        "falseDeclarations": 5,
+        "peakTrueM": 3.2156067568843105,
+        "medianLeadMs": 500.0,
+        "peakLeadMs": 800
+      },
+      "projected": {
+        "eligible": 33,
+        "falseDeclarations": 2,
+        "peakTrueM": 3.0877949363064143,
+        "medianLeadMs": 200.0,
+        "peakLeadMs": 400
+      },
+      "conservative": {
+        "eligible": 33,
+        "falseDeclarations": 1,
+        "peakTrueM": 3.022664298954274,
+        "medianLeadMs": 0.0,
+        "peakLeadMs": 0
+      }
+    },
+    "paired/nominal": {
+      "afterReturn": 16,
+      "uncorrected": {
+        "eligible": 10,
+        "falseDeclarations": 4,
+        "peakTrueM": 3.0611039237573916,
+        "medianLeadMs": 350.0,
+        "peakLeadMs": 800
+      },
+      "projected": {
+        "eligible": 10,
+        "falseDeclarations": 0,
+        "peakTrueM": 2.8836358915218896,
+        "medianLeadMs": 100.0,
+        "peakLeadMs": 200
+      },
+      "conservative": {
+        "eligible": 10,
+        "falseDeclarations": 0,
+        "peakTrueM": 2.764900624209484,
+        "medianLeadMs": 0.0,
+        "peakLeadMs": 0
+      }
+    },
+    "paired/calm": {
+      "afterReturn": 113,
+      "uncorrected": {
+        "eligible": 111,
+        "falseDeclarations": 11,
+        "peakTrueM": 3.1258478930162146,
+        "medianLeadMs": 600.0,
+        "peakLeadMs": 900
+      },
+      "projected": {
+        "eligible": 111,
+        "falseDeclarations": 0,
+        "peakTrueM": 2.8748525672422054,
+        "medianLeadMs": 200.0,
+        "peakLeadMs": 400
+      },
+      "conservative": {
+        "eligible": 111,
+        "falseDeclarations": 0,
+        "peakTrueM": 2.8458668601270776,
+        "medianLeadMs": 0.0,
+        "peakLeadMs": 0
+      }
+    },
+    "nominal": {
+      "afterReturn": 14,
+      "uncorrected": {
+        "eligible": 5,
+        "falseDeclarations": 1,
+        "peakTrueM": 3.0018550785938416,
+        "medianLeadMs": 400.0,
+        "peakLeadMs": 600
+      },
+      "projected": {
+        "eligible": 5,
+        "falseDeclarations": 0,
+        "peakTrueM": 2.8120507388475247,
+        "medianLeadMs": 100.0,
+        "peakLeadMs": 200
+      },
+      "conservative": {
+        "eligible": 5,
+        "falseDeclarations": 0,
+        "peakTrueM": 2.7484985129403645,
+        "medianLeadMs": 0.0,
+        "peakLeadMs": 0
+      }
+    }
+  },
+  "outcomes": {
+    "sensors": {
+      "total": 130,
+      "byProfile": {
+        "science": {
+          "retrieval": 34,
+          "preview": 6,
+          "terminal": 1,
+          "returned": 24
+        },
+        "platform": {
+          "retrieval": 28,
+          "preview": 10,
+          "returned": 26,
+          "stall-trip": 1
+        }
+      },
+      "maximumLedgerError": 1.7172374590379766e-10
+    },
+    "directions": {
+      "total": 96,
+      "byProfile": {
+        "science": {
+          "retrieval": 40,
+          "preview": 8
+        },
+        "platform": {
+          "retrieval": 40,
+          "preview": 8
+        }
+      },
+      "maximumLedgerError": 1.858689311674975e-10
+    },
+    "replay": {
+      "total": 6,
+      "byProfile": {
+        "science": {
+          "retrieval": 2,
+          "returned": 1
+        },
+        "platform": {
+          "retrieval": 2,
+          "returned": 1
+        }
+      },
+      "maximumLedgerError": 6.784597847244595e-11
+    },
+    "challenges": {
+      "total": 20,
+      "byProfile": {
+        "science": {
+          "returned": 2,
+          "retrieval": 7,
+          "censored": 1
+        },
+        "platform": {
+          "returned": 2,
+          "retrieval": 7,
+          "censored": 1
+        }
+      },
+      "maximumLedgerError": 1.977137228049011e-10
+    },
+    "validation": {
+      "total": 64,
+      "byProfile": {
+        "science": {
+          "retrieval": 12,
+          "preview": 3,
+          "returned": 16,
+          "terminal": 1
+        },
+        "platform": {
+          "retrieval": 12,
+          "preview": 4,
+          "returned": 16
+        }
+      },
+      "maximumLedgerError": 1.021079223887491e-10
+    },
+    "paired/nominal": {
+      "total": 120,
+      "byProfile": {
+        "science": {
+          "retrieval": 39,
+          "preview": 14,
+          "returned": 7
+        },
+        "platform": {
+          "retrieval": 43,
+          "preview": 14,
+          "returned": 3
+        }
+      },
+      "maximumLedgerError": 2.6958996892713927e-10
+    },
+    "paired/calm": {
+      "total": 120,
+      "byProfile": {
+        "science": {
+          "returned": 58,
+          "retrieval": 1,
+          "preview": 1
+        },
+        "platform": {
+          "returned": 53,
+          "retrieval": 7
+        }
+      },
+      "maximumLedgerError": 1.4552843897514397e-10
+    },
+    "nominal": {
+      "total": 60,
+      "byProfile": {
+        "science": {},
+        "platform": {
+          "retrieval": 41,
+          "preview": 14,
+          "returned": 5
+        }
+      },
+      "maximumLedgerError": 3.5148573438308805e-10
+    }
+  }
+}

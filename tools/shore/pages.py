@@ -1,0 +1,259 @@
+"""Stage two isolated visitor applications beside a freshly built solar lab.
+
+Run through tools.publishing.build, including on documentation-only builds.
+Every input is an explicit package source or a freshly computed simulator
+output. There is deliberately no service, journal, token or database argument.
+An offline ZIP is written outside the publishing root for the CI artifact.
+"""
+
+import hashlib
+import html
+import json
+import os
+import shutil
+import subprocess
+import tempfile
+import zipfile
+from pathlib import Path
+
+from projects.shore.web import cartridge, geography
+
+ROOT = Path(__file__).resolve().parents[2]
+WEB = ROOT / "projects/shore/web"
+TOOLS = ROOT / "tools/shore"
+WATCH = TOOLS / "watch"
+PRIVATE = ROOT / "build/analysis/shore"
+CESIUM = WEB / "node_modules/cesium"
+CSP = (
+    "default-src 'self'; object-src 'none'; connect-src 'self'; script-src 'self' 'wasm-unsafe-eval'; "
+    "style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; worker-src 'self' blob:; "
+    "base-uri 'none'; form-action 'none'; frame-src 'none'"
+)
+GUIDE = """Blue Dog · Columbia River demonstrations
+
+Start a local HTTP server from this extracted folder. With Python 3 run
+python -m http.server 8100 --bind 127.0.0.1
+
+http://127.0.0.1:8100/watch/           Recorded simulation, public fields only.
+http://127.0.0.1:8100/fleet/?boats=3  Independent models and Rust station.
+http://127.0.0.1:8100/fleet/?boats=3&profile=platform  Sealed blank, no lab.
+Use a modern WebGL 2 browser. The station stores a per-tab local journal.
+Both examples are synthetic. No field equipment or credentials are involved.
+"""
+
+
+def digest(path):
+    """Hash exact served bytes including line endings."""
+    return hashlib.sha256(path.read_bytes()).hexdigest()
+
+
+def inventory(folder):
+    """Return lexically ordered, relative paths without following symlinks."""
+    for path in sorted(
+        folder.rglob("*"), key=lambda p: p.relative_to(folder).as_posix()
+    ):
+        if path.is_symlink():
+            raise ValueError(f"Refusing linked browser asset {path}")
+        if path.is_file():
+            yield path, path.relative_to(folder).as_posix()
+
+
+def _copy(source, output, name):
+    src = source / name
+    if src.is_symlink() or not src.resolve().is_relative_to(source.resolve()):
+        raise ValueError(f"Unexpected browser source: {src}")
+    dest = output / name
+    dest.parent.mkdir(parents=True, exist_ok=True)
+    shutil.copyfile(src, dest)
+
+
+def watch(output, fleet):
+    """Produce public records from three isolated solver instances and the Rust projection."""
+    output.mkdir()
+    sample = output / "recording.json"
+    subprocess.run(
+        ["node", TOOLS / "watch.mjs", fleet, sample, PRIVATE / "watch-trial.json"],
+        cwd=ROOT,
+        check=True,
+    )
+    for name in ("base.css", "display.js", "science.js", "map.js", "river.svg"):
+        _copy(WEB, output, name)
+    for name in ("recording.js", "recording.css"):
+        _copy(WATCH, output, name)
+    for name in (
+        "brand/ink/blue-dog-wide-white.svg",
+        "brand/ink/blue-dog-small-white.svg",
+        "brand/blue-dog-small-on-blue.svg",
+    ):
+        _copy(ROOT, output, name)
+    for name in ("LICENSE.md", "ThirdParty.json", "ThirdParty.extra.json"):
+        _copy(CESIUM, output / "cesium", name)
+    for category in ("Assets", "Workers", "Widgets", "ThirdParty"):
+        base = CESIUM / "Build/Cesium" / category
+        if base.is_symlink() or not base.is_dir():
+            raise ValueError(f"Install the locked Cesium asset set, missing {category}")
+        for _, name in inventory(base):
+            _copy(base, output / "cesium" / category, name)
+    geography.build(output / "geography")
+    audit = json.loads((PRIVATE / "watch-trial.json").read_bytes())
+    weather = html.escape(audit["profile"], quote=True)
+    source = (WEB / "index.html").read_text(encoding="utf-8")
+    edition = (
+        source.replace(
+            "<head>",
+            f'<head><meta http-equiv="Content-Security-Policy" content="{CSP}">'
+            f'<meta name="weather" content="{weather}"><meta name="recording" content="{digest(sample)}">',
+        )
+        .replace('href="/', 'href="./')
+        .replace('srcset="/', 'srcset="./')
+        .replace('src="/', 'src="./')
+    )
+    edition = (
+        edition.replace(
+            '<script type="module" src="./public.js">',
+            '<link rel="stylesheet" href="./recording.css"><script type="module" src="./recording.js">',
+        )
+        .replace("Field observations", "Columbia River Gorge")
+        .replace("Columbia River observations", "River Watch simulation")
+        .replace("Loading approved observations", "Loading simulation recording")
+    )
+    if "./recording.js" not in edition or "./public.js" in edition:
+        raise ValueError("Public shell no longer matches the recording adapter")
+    (output / "index.html").write_text(edition, encoding="utf-8", newline="\n")
+    (output / "SHA256SUMS").write_text(
+        "".join(f"{digest(p)}  {name}\n" for p, name in inventory(output)),
+        encoding="utf-8",
+        newline="\n",
+    )
+
+
+def archive(site, destination):
+    """Write a reproducible pair of relocatable apps, with no other checkout content."""
+    with zipfile.ZipFile(destination, "w", compression=zipfile.ZIP_DEFLATED) as z:
+
+        def add(path, data):
+            z.writestr(
+                zipfile.ZipInfo(path, (1980, 1, 1, 0, 0, 0)),
+                data,
+                compress_type=zipfile.ZIP_DEFLATED,
+            )
+
+        add("README.txt", GUIDE)
+        for app in ("fleet", "watch"):
+            for path, name in inventory(site / app):
+                add(f"{app}/{name}", path.read_bytes())
+
+
+def verify(site, expected):
+    """Verify every file, solver fingerprint and public-data boundary after staging."""
+    for app in ("watch", "fleet"):
+        directory = site / app
+        manifest = directory / "SHA256SUMS"
+        actual = "".join(
+            f"{digest(path)}  {name}\n"
+            for path, name in inventory(directory)
+            if name != "SHA256SUMS"
+        )
+        if (
+            digest(manifest) != expected[app]
+            or actual.encode() != manifest.read_bytes()
+        ):
+            raise ValueError(f"Changed {app} bundle")
+    # Keep the original single-boat proof available only as research source.
+    current = site / "fleet/sim/host.js"
+    if not current.is_file() or (current.parent / "sim.js").exists():
+        raise ValueError("The browser simulation must use only the fleet host")
+    launcher = (site / "fleet/ops/simulator.js").read_text(encoding="utf-8")
+    if "../sim/host.js" not in launcher or "../sim/sim.js" in launcher:
+        raise ValueError("Unexpected simulator entry point")
+    if digest(site / "watch/recording.json") != expected["recording"]:
+        raise ValueError("Changed simulation recording")
+    if digest(site / "fleet/blue_station.wasm") != expected["station"]:
+        raise ValueError("Changed browser station executable")
+    for file in ("display.js", "map.js", "science.js", "recording.js", "index.html"):
+        content = (site / "watch" / file).read_text(encoding="utf-8")
+        if any(
+            token in content
+            for token in (
+                "/api/",
+                "X-CSRF",
+                "station-worker",
+                "localStorage",
+                "/ops/",
+                'type="password"',
+                "credentials:",
+            )
+        ):
+            raise ValueError(f"Unexpected station dependency in {file}")
+    for path, name in inventory(site):
+        if path.suffix.lower() in {
+            ".pem",
+            ".key",
+            ".db",
+            ".sqlite",
+            ".sqlite3",
+            ".p12",
+            ".env",
+        }:
+            raise ValueError(f"Private infrastructure file under website: {name}")
+
+
+def stage(site):
+    """Compile the locked browser targets and publish a manifest for both profiles.
+
+    The site is the publisher's empty staging directory plus the completed
+    research labs. Derive both examples from its own solar.html. Temporary
+    transfer files sit in a private directory accessible to WSL on Windows.
+    A missing dependency, unsigned path change or failed projection aborts the
+    enclosing build before it replaces the prior site.
+    """
+    if site.resolve() == PRIVATE.resolve() or PRIVATE.resolve().is_relative_to(
+        site.resolve()
+    ):
+        raise ValueError("Keep publication output distinct from temporary inputs")
+    PRIVATE.mkdir(parents=True, exist_ok=True)
+    with tempfile.TemporaryDirectory(prefix="pages-", dir=PRIVATE) as folder:
+        scratch = Path(folder)
+        cart = scratch / "cartridge.json"
+        cartridge.cartridge(site / "solar.html", cart, include_platform=True)
+        root = scratch.relative_to(ROOT).as_posix()
+        # Keep caches, extracted service binaries and scientific inputs out
+        # of the downloadable tree. Pass only relative paths across shells.
+        prefix = ["wsl.exe", "-d", "Ubuntu-24.04", "--"] if os.name == "nt" else []
+        subprocess.run(
+            [
+                *prefix,
+                "env",
+                f"BLUE_FLEET_INTERMEDIATES={root}/objects",
+                "bash",
+                "tools/shore/fleet.sh",
+                f"{root}/cartridge.json",
+                f"{root}/fleet",
+                f"{root}/fleet.zip",
+                "--public",
+            ],
+            cwd=ROOT,
+            check=True,
+        )
+        public = scratch / "fleet"
+        manifest = json.loads((public / "sim/cartridge.json").read_bytes())
+        if manifest["wasm_sha256"] != json.loads(cart.read_bytes())["wasm_sha256"]:
+            raise ValueError("Solar lab and public fleet use different solver binaries")
+        watch(scratch / "watch", public)
+        for app in ("watch", "fleet"):
+            shutil.copytree(scratch / app, site / app)
+        out = scratch / "river-demos.zip"
+        archive(site, out)
+        result = {
+            "fleet": digest(site / "fleet/SHA256SUMS"),
+            "watch": digest(site / "watch/SHA256SUMS"),
+            "station": digest(public / "blue_station.wasm"),
+            "solver": manifest["wasm_sha256"],
+            "recording": digest(site / "watch/recording.json"),
+            "chart": manifest["meta"]["sha256"],
+            "assembly": manifest["index"],
+            "archive": digest(out),
+        }
+        verify(site, result)
+        out.replace(PRIVATE / out.name)
+        return result

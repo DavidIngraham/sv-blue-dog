@@ -261,10 +261,16 @@ def install(model, pump=False, *, array=None):
         ),
         (
             SERVO,
-            "voltageLimitV uvV derateC stopC commandA phaseLimitA wingRatio helmRatio",
+            "voltageLimitV uvV derateC stopC commandA phaseLimitA",
         ),
     ]:
         profile.update({n: model.eval(prefix + n) for n in names.split()})
+    # I1 is the frozen 180/60 control arm. Fit the sourced drives explicitly
+    # after selecting PV2's planetary correction, before outbound and return.
+    profile.update(
+        wingRatio=model.eval(SERVO + "controlWingRatio"),
+        helmRatio=model.eval(SERVO + "controlHelmRatio"),
+    )
     data.update(
         geometry=loaded,
         configuration=profile["version"],
@@ -280,7 +286,7 @@ def install(model, pump=False, *, array=None):
                     [
                         CAD / "PV2/comparison.json",
                         prototype.INDEX,
-                        prototype.STEP,
+                        prototype.RIGS,
                         prototype.MESH,
                     ]
                     if array
@@ -468,6 +474,8 @@ def return_job(job, result, settings):
     if m["terminal"] != "finish" or m["entered_exclusion"] or e["inhibit"]:
         return None
     rev = deepcopy(job)
+    if "sea" in rev:
+        rev["sea"]["carry"] = deepcopy(m["sea"]["carry"])
     if "reach" in job:
         rev["reach"] = headway.reciprocal(
             job["reach"], job["scenario"]["end"], m["time_ms"]
@@ -672,7 +680,7 @@ def firmware(index, out):
         prepare(index, out)
 
 
-def studio(out, inputs, seed, provenance, pump, wiring, *, blog_home=None):
+def studio(out, inputs, seed, provenance, pump, wiring, *, blog_home=None, region=None):
     """Build local, unreleased single-leg experiments with the shared WASM solver."""
     from .geographic import scenes as reach_scenes
 
@@ -698,6 +706,14 @@ def studio(out, inputs, seed, provenance, pump, wiring, *, blog_home=None):
             job["reach"]["policy"]["flow"] = job["scenario"]["current"][:2]
             scenes[name] = job
         start = scenes["Gorge breeze"]
+        if region is not None:
+            from . import hood_lyle
+
+            spec, initial, package = region
+            atlas = hood_lyle.compile_atlas(spec, package)
+            batch = batch | dict(regional=base64.b64encode(package[0]).decode("ascii"))
+            start = hood_lyle.install(scenes, maps, atlas, initial)
+            wiring = wiring | dict(atlas=atlas)
     binary = loop.wasm()
     identity = provenance | dict(
         configuration="SC-01-I1",
@@ -824,13 +840,15 @@ def run(
 
 def fingerprints(*extra):
     """Hash candidate source inputs plus the drivers specific to this run."""
+    from . import prototype
+
     return survey.fingerprints(
         TIP,
         ROOT / "projects/wind/analysis/rev_g/masthead.py",
         TIP.with_suffix(".step"),
-        CAD / "SC01/assembly.json",
-        CAD / "SC01/SC01.step",
-        CAD / "SC01/surface.json",
+        prototype.INDEX,
+        prototype.RIGS,
+        prototype.MESH,
         *extra,
         *[
             Path(x.__file__)

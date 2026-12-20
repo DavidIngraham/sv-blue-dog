@@ -115,7 +115,7 @@ def run(out, n, workers, solar=False, cases=None):
         q = sim.candidate(array=pv2.design(model))
         variant, settings = solar_mission.tune(beat.settings(model), "long")
         for key, template in q[2].items():
-            q[2][key] = dict(beat.corrections(template, settings))[variant]
+            q[2][key] = solar_mission.fit_cartridges(dict(beat.corrections(template, settings))[variant], model, settings)
         extra = solar_mission.sources()
     else:
         q = sim.candidate()

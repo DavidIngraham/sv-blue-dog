@@ -22,14 +22,15 @@ SINK = ROM + 0xF000
 STOP = SINK + 4
 
 
-def measure(mode, label, *, cut=2, unaligned=False, directory=WORK):
+def measure(mode, label, *, cut=2, unaligned=False, directory=WORK, kernel=None):
     """Count instructions in successive full buffers, including frame closure."""
+    binary = ARM / mode if kernel is None else Path(kernel)
     symbols = {
         r[2]: int(r[0], 16)
-        for line in (ARM / (mode + ".sym")).read_text().splitlines()
+        for line in binary.with_suffix(".sym").read_text().splitlines()
         if len(r := line.split()) == 3
     }
-    code = (ARM / (mode + ".bin")).read_bytes()
+    code = binary.with_suffix(".bin").read_bytes()
     raw = (directory / (label + ".iq")).read_bytes()
     assert len(raw) == (13 if label == "long" else 9) * 2048 and len(code) < SINK - ROM
     address = DATA + int(unaligned)

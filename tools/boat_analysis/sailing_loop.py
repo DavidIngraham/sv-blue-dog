@@ -469,10 +469,18 @@ def bundle_html(out, entry, payload, title):
     css = (
         CRATE / ("replay/style.css" if entry == "view" else "replay/live.css")
     ).read_text(encoding="utf-8")
+
+    def logo(path):
+        # Embed owner artwork so saved local replays work offline and by subpath.
+        svg = (ROOT / "brand" / path).read_bytes()
+        return "data:image/svg+xml;base64," + base64.b64encode(svg).decode("ascii")
+
     data = json.dumps(payload, allow_nan=False).replace("<", "\\u003c")
     out.write_text(
         '<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">'
-        f'<title>Blue Dog · {title}</title><style>{css}</style><main id="app"></main>'
+        f'<link rel="icon" type="image/svg+xml" href="{logo("blue-dog-small-on-blue.svg")}">'
+        f'<meta name="blue-dog-mark" content="{logo("ink/blue-dog-small-white.svg")}">'
+        f'<title>SV Blue Dog · {title}</title><style>{css}</style><main id="app"></main>'
         f'<script type="application/json" id="data">{data}</script><script>{bundle}</script>',
         encoding="utf-8",
     )

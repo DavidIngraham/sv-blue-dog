@@ -6,7 +6,7 @@ publish = false
 
 [features]
 default = ["host"]
-host = ["dep:serde", "dep:serde_json", "dep:glam"]
+host = ["dep:serde", "dep:serde_json", "dep:glam", "dep:base64"]
 crescent = []
 upwind = ["crescent"]
 predictive = ["upwind"]
@@ -14,7 +14,9 @@ economy = ["predictive"]
 drive-health = ["economy"]
 damped = ["economy"]
 adaptive = ["economy"]
+w1g-bench = ["board", "adaptive", "drive-health"]
 bench-timing = ["board"]
+region-bench = ["w1g-bench", "bench-timing"]
 encounter-trial = []
 estimation-view = []
 estimation-trial = ["estimation-view"]
@@ -26,6 +28,9 @@ trial-current = ["estimation-view"]
 board = ["dep:cortex-m-rt", "dep:cortex-m"]
 
 [dependencies]
+sha2 = { version = "0.10.9", default-features = false }
+crc32fast = { version = "1.5", default-features = false }
+base64 = { version = "0.22.1", optional = true }
 libm = "0.2"
 serde = { version = "1", optional = true, features = ["derive"] }
 serde_json = { version = "1", optional = true, features = ["float_roundtrip"] }

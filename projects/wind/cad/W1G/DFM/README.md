@@ -1,5 +1,7 @@
 # W1G • stock tube and first build
 
+The [ribbed shell trial](Ribs/README.md) replaces both blend pieces with three open-root parts and bonds a one-piece vented reflector directly to a 91.5 mm glass rod. Use its own two-seam pattern.
+
 For the [lighter trial](Light/README.md), replace the machined post with 4 mm glass rod and a bonded printed cap. Use the lighter core and tip projects there. The stainless version below provides the reference assembly.
 
 [Full-scale bench sheets](Bench.pdf) · [Installed pin and shoe checks](Checks.json). Print both pages at 100% on US Letter. Verify each scale. Cut out the lower alignment cards first. Trim one upper sheet through the two crosses and match to the other under glass.

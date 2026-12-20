@@ -1,0 +1,226 @@
+{
+  "runtime": "v24.24.0",
+  "solver": "41c2a1bd6efc844d8f69ea1a165920dee5e261f399ea9d7bccae05a2f2e522da",
+  "runs": [
+    {
+      "case": {
+        "site": "Hood River Bridge",
+        "seed": 4201,
+        "profile": "science",
+        "weather": "installed",
+        "east_m": 40,
+        "north_m": 0,
+        "trim": 0
+      },
+      "input": "71fa7ef5a3bc58fe9fcb1d9089ae313321350b26f32a654defc2c73ef20b9b5b",
+      "frames": 425,
+      "mismatches": 0,
+      "firstMismatch": null,
+      "maxAbs": {
+        "positionM": 1.8469670237664104e-12,
+        "estimateM": 0,
+        "energyWh": 5.684341886080802e-14,
+        "angleRad": 0
+      },
+      "end": {
+        "ms": 42500,
+        "terminal": "await_team",
+        "fault": "Stale",
+        "requestMs": 27500
+      },
+      "expected": {
+        "ms": 42500,
+        "terminal": "await_team",
+        "fault": "Stale",
+        "requestMs": 27500
+      },
+      "pass": true
+    },
+    {
+      "case": {
+        "site": "Hood River Bridge",
+        "seed": 4201,
+        "profile": "platform",
+        "weather": "installed",
+        "east_m": 40,
+        "north_m": 0,
+        "trim": 0
+      },
+      "input": "854da7bf17d89f4bd2127d6bdbd93ae1c27d9893ffbf1bf0626510c6d38d2693",
+      "frames": 261,
+      "mismatches": 0,
+      "firstMismatch": null,
+      "maxAbs": {
+        "positionM": 5.380940137911239e-11,
+        "estimateM": 0,
+        "energyWh": 0,
+        "angleRad": 0
+      },
+      "end": {
+        "ms": 26100,
+        "terminal": "await_team",
+        "fault": "Stale",
+        "requestMs": 11100
+      },
+      "expected": {
+        "ms": 26100,
+        "terminal": "await_team",
+        "fault": "Stale",
+        "requestMs": 11100
+      },
+      "pass": true
+    },
+    {
+      "case": {
+        "site": "Hood River Bridge",
+        "seed": 4201,
+        "profile": "science",
+        "weather": "nominal",
+        "east_m": 40,
+        "north_m": 0,
+        "trim": 0
+      },
+      "input": "a0ec818a46b5916e7301c6a1900e2b059ca09d8492c7b84b4baf16a92fecd021",
+      "frames": 235,
+      "mismatches": 0,
+      "firstMismatch": null,
+      "maxAbs": {
+        "positionM": 5.329070518200751e-15,
+        "estimateM": 0,
+        "energyWh": 5.684341886080802e-14,
+        "angleRad": 0
+      },
+      "end": {
+        "ms": 23500,
+        "terminal": "await_team",
+        "fault": "Stale",
+        "requestMs": 8500
+      },
+      "expected": {
+        "ms": 23500,
+        "terminal": "await_team",
+        "fault": "Stale",
+        "requestMs": 8500
+      },
+      "pass": true
+    },
+    {
+      "case": {
+        "site": "Hood River Bridge",
+        "seed": 4201,
+        "profile": "platform",
+        "weather": "nominal",
+        "east_m": 40,
+        "north_m": 0,
+        "trim": 0
+      },
+      "input": "a2d358492ebe90cbe4a3c2e2b56e02b1ee7f0dff945211b501613399b99a5bca",
+      "frames": 235,
+      "mismatches": 0,
+      "firstMismatch": null,
+      "maxAbs": {
+        "positionM": 1.2612133559741778e-13,
+        "estimateM": 0,
+        "energyWh": 0,
+        "angleRad": 0
+      },
+      "end": {
+        "ms": 23500,
+        "terminal": "await_team",
+        "fault": "Stale",
+        "requestMs": 8500
+      },
+      "expected": {
+        "ms": 23500,
+        "terminal": "await_team",
+        "fault": "Stale",
+        "requestMs": 8500
+      },
+      "pass": true
+    },
+    {
+      "case": {
+        "site": "Hood River Bridge",
+        "seed": 4201,
+        "profile": "science",
+        "weather": "calm",
+        "east_m": 40,
+        "north_m": 0,
+        "trim": 0
+      },
+      "input": "78ed92c298d2a63bf3a73e240491877046aa9972ea45460b4a6f80807d998f79",
+      "frames": 1013,
+      "mismatches": 0,
+      "firstMismatch": null,
+      "maxAbs": {
+        "positionM": 2.3227353374011273e-10,
+        "estimateM": 0,
+        "energyWh": 2.2737367544323206e-13,
+        "angleRad": 0
+      },
+      "end": {
+        "ms": 101300,
+        "terminal": "finish",
+        "fault": "None",
+        "requestMs": null
+      },
+      "expected": {
+        "ms": 101300,
+        "terminal": "finish",
+        "fault": "None",
+        "requestMs": null
+      },
+      "pass": true
+    },
+    {
+      "case": {
+        "site": "Hood River Bridge",
+        "seed": 4201,
+        "profile": "platform",
+        "weather": "calm",
+        "east_m": 40,
+        "north_m": 0,
+        "trim": 0
+      },
+      "input": "d5887bf1ec5e5467d629900413e05429fa6ba47aed2eb6d13e8594f537a70769",
+      "frames": 975,
+      "mismatches": 0,
+      "firstMismatch": null,
+      "maxAbs": {
+        "positionM": 5.8402171987381735e-12,
+        "estimateM": 0,
+        "energyWh": 0,
+        "angleRad": 0
+      },
+      "end": {
+        "ms": 97500,
+        "terminal": "finish",
+        "fault": "None",
+        "requestMs": null
+      },
+      "expected": {
+        "ms": 97500,
+        "terminal": "finish",
+        "fault": "None",
+        "requestMs": null
+      },
+      "pass": true
+    }
+  ],
+  "native": "0c20c931a4a378a8837db52965f67bec652fc5101949aa7f2f9c48faa95276b0",
+  "registeredModel": "ae2214bc4cc84be42670884c408608940c22a9be0b94f9db8482c01926e1eac8",
+  "releasedModel": "8a2794d879b63623704c621bd8a15ca29dc968553a34e331c58ddc316f95ebc8",
+  "identicalReferenceFrames": true,
+  "budget": {
+    "positionM": 0.001,
+    "estimateM": 0.001,
+    "energyWh": 1e-05,
+    "angleRad": 0.0001
+  },
+  "artifacts": {
+    "cartridge.json": "d37d78f0248b3b246d12ad955ec26e088fa4a84bf17fd64c3bdba95ceb40ced0",
+    "platform.json": "7deec48007694647be42800a687133e0b9c44fe8af1478cc0eefa2120e884e7f",
+    "parity.py": "76e2f869ce2d124c2c25b068a81b9dda4f1819489be7ebdaefcc48c5ac8fb68c",
+    "parity.mjs": "0382b3aaa158fa5d17216f07a654d6e3dc7ef5221c0edd6356fdd6ec7801c6d4"
+  }
+}

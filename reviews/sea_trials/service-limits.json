@@ -1,0 +1,1035 @@
+{
+  "runtime": "df402e904b2d227aef4718b908adcf3630241706",
+  "energy": "7be81be426fb6727b4d2828359cc55f1b56585a74ed09802db1377176f511c56",
+  "driver": "85c93fa8934f3aa106343d1972a8de1c93bbbd58ff301a592ec0833374cd5dc5",
+  "ledger": "08c632244028f5b416989c8465cfaba6c070cf35b1316971c52501d649d34cc6",
+  "qualification": false,
+  "actualAccepted": 0,
+  "actualCostPerAccepted": null,
+  "actualInterventionRate": null,
+  "actualLabor": null,
+  "synthetic": {
+    "3": {
+      "ideal": {
+        "elapsed_s": 259200,
+        "censored": true,
+        "causes": [],
+        "first_s": {
+          "required": null,
+          "science": null,
+          "recovery": null
+        },
+        "interval_pass": true,
+        "scheduled": 12,
+        "accepted": 12,
+        "unobserved": 0,
+        "longest_miss": 0,
+        "longest_spacing_s": 21600,
+        "unscheduled": 0,
+        "onsite_s": 0,
+        "remote_s": 0,
+        "downtime_s": 0,
+        "exposure_s": 259200
+      },
+      "fouling": {
+        "elapsed_s": 259200,
+        "censored": true,
+        "causes": [],
+        "first_s": {
+          "required": null,
+          "science": null,
+          "recovery": null
+        },
+        "interval_pass": true,
+        "scheduled": 12,
+        "accepted": 12,
+        "unobserved": 0,
+        "longest_miss": 0,
+        "longest_spacing_s": 21600,
+        "unscheduled": 0,
+        "onsite_s": 0,
+        "remote_s": 0,
+        "downtime_s": 0,
+        "exposure_s": 259200
+      },
+      "calibration": {
+        "elapsed_s": 259200,
+        "censored": true,
+        "causes": [],
+        "first_s": {
+          "required": null,
+          "science": null,
+          "recovery": null
+        },
+        "interval_pass": true,
+        "scheduled": 12,
+        "accepted": 12,
+        "unobserved": 0,
+        "longest_miss": 0,
+        "longest_spacing_s": 21600,
+        "unscheduled": 0,
+        "onsite_s": 0,
+        "remote_s": 0,
+        "downtime_s": 0,
+        "exposure_s": 259200
+      },
+      "consumables": {
+        "elapsed_s": 259200,
+        "censored": true,
+        "causes": [],
+        "first_s": {
+          "required": null,
+          "science": null,
+          "recovery": null
+        },
+        "interval_pass": true,
+        "scheduled": 12,
+        "accepted": 12,
+        "unobserved": 0,
+        "longest_miss": 0,
+        "longest_spacing_s": 21600,
+        "unscheduled": 0,
+        "onsite_s": 0,
+        "remote_s": 0,
+        "downtime_s": 0,
+        "exposure_s": 259200
+      },
+      "dayUnserved": {
+        "elapsed_s": 86700,
+        "censored": false,
+        "causes": [
+          "coverage"
+        ],
+        "first_s": {
+          "required": null,
+          "science": 86700,
+          "recovery": null
+        },
+        "interval_pass": false,
+        "scheduled": 12,
+        "accepted": 8,
+        "unobserved": 0,
+        "longest_miss": 4,
+        "longest_spacing_s": 108000,
+        "unscheduled": 0,
+        "onsite_s": 300,
+        "remote_s": 120,
+        "downtime_s": 86400,
+        "exposure_s": 259200
+      },
+      "laterReconciled": {
+        "elapsed_s": 259200,
+        "censored": true,
+        "causes": [],
+        "first_s": {
+          "required": null,
+          "science": null,
+          "recovery": null
+        },
+        "interval_pass": true,
+        "scheduled": 12,
+        "accepted": 12,
+        "unobserved": 0,
+        "longest_miss": 0,
+        "longest_spacing_s": 21600,
+        "unscheduled": 0,
+        "onsite_s": 0,
+        "remote_s": 120,
+        "downtime_s": 0,
+        "exposure_s": 259200
+      },
+      "shortFollowup": {
+        "elapsed_s": 86400,
+        "censored": true,
+        "causes": [],
+        "first_s": {
+          "required": null,
+          "science": null,
+          "recovery": null
+        },
+        "interval_pass": false,
+        "scheduled": 12,
+        "accepted": 4,
+        "unobserved": 8,
+        "longest_miss": 0,
+        "longest_spacing_s": 21600,
+        "unscheduled": 0,
+        "onsite_s": 0,
+        "remote_s": 0,
+        "downtime_s": 0,
+        "exposure_s": 86400
+      },
+      "recovery": {
+        "elapsed_s": 86400,
+        "censored": false,
+        "causes": [
+          "equipment",
+          "recovery"
+        ],
+        "first_s": {
+          "required": 86400,
+          "science": 86700,
+          "recovery": 86400
+        },
+        "interval_pass": false,
+        "scheduled": 12,
+        "accepted": 8,
+        "unobserved": 0,
+        "longest_miss": 4,
+        "longest_spacing_s": 108000,
+        "unscheduled": 1,
+        "onsite_s": 4500,
+        "remote_s": 900,
+        "downtime_s": 86400,
+        "exposure_s": 180000
+      }
+    },
+    "7": {
+      "ideal": {
+        "elapsed_s": 604800,
+        "censored": true,
+        "causes": [],
+        "first_s": {
+          "required": null,
+          "science": null,
+          "recovery": null
+        },
+        "interval_pass": true,
+        "scheduled": 28,
+        "accepted": 28,
+        "unobserved": 0,
+        "longest_miss": 0,
+        "longest_spacing_s": 21600,
+        "unscheduled": 0,
+        "onsite_s": 0,
+        "remote_s": 0,
+        "downtime_s": 0,
+        "exposure_s": 604800
+      },
+      "fouling": {
+        "elapsed_s": 604800,
+        "censored": true,
+        "causes": [],
+        "first_s": {
+          "required": null,
+          "science": null,
+          "recovery": null
+        },
+        "interval_pass": true,
+        "scheduled": 28,
+        "accepted": 28,
+        "unobserved": 0,
+        "longest_miss": 0,
+        "longest_spacing_s": 21600,
+        "unscheduled": 0,
+        "onsite_s": 0,
+        "remote_s": 0,
+        "downtime_s": 0,
+        "exposure_s": 604800
+      },
+      "calibration": {
+        "elapsed_s": 604800,
+        "censored": true,
+        "causes": [],
+        "first_s": {
+          "required": null,
+          "science": null,
+          "recovery": null
+        },
+        "interval_pass": true,
+        "scheduled": 28,
+        "accepted": 28,
+        "unobserved": 0,
+        "longest_miss": 0,
+        "longest_spacing_s": 21600,
+        "unscheduled": 0,
+        "onsite_s": 0,
+        "remote_s": 0,
+        "downtime_s": 0,
+        "exposure_s": 604800
+      },
+      "consumables": {
+        "elapsed_s": 604800,
+        "censored": true,
+        "causes": [],
+        "first_s": {
+          "required": null,
+          "science": null,
+          "recovery": null
+        },
+        "interval_pass": true,
+        "scheduled": 28,
+        "accepted": 28,
+        "unobserved": 0,
+        "longest_miss": 0,
+        "longest_spacing_s": 21600,
+        "unscheduled": 0,
+        "onsite_s": 0,
+        "remote_s": 0,
+        "downtime_s": 0,
+        "exposure_s": 604800
+      },
+      "dayUnserved": {
+        "elapsed_s": 237900,
+        "censored": false,
+        "causes": [
+          "coverage"
+        ],
+        "first_s": {
+          "required": null,
+          "science": 237900,
+          "recovery": null
+        },
+        "interval_pass": false,
+        "scheduled": 28,
+        "accepted": 24,
+        "unobserved": 0,
+        "longest_miss": 4,
+        "longest_spacing_s": 108000,
+        "unscheduled": 0,
+        "onsite_s": 300,
+        "remote_s": 120,
+        "downtime_s": 86400,
+        "exposure_s": 604800
+      },
+      "laterReconciled": {
+        "elapsed_s": 604800,
+        "censored": true,
+        "causes": [],
+        "first_s": {
+          "required": null,
+          "science": null,
+          "recovery": null
+        },
+        "interval_pass": true,
+        "scheduled": 28,
+        "accepted": 28,
+        "unobserved": 0,
+        "longest_miss": 0,
+        "longest_spacing_s": 21600,
+        "unscheduled": 0,
+        "onsite_s": 0,
+        "remote_s": 120,
+        "downtime_s": 0,
+        "exposure_s": 604800
+      },
+      "shortFollowup": {
+        "elapsed_s": 201600,
+        "censored": true,
+        "causes": [],
+        "first_s": {
+          "required": null,
+          "science": null,
+          "recovery": null
+        },
+        "interval_pass": false,
+        "scheduled": 28,
+        "accepted": 10,
+        "unobserved": 18,
+        "longest_miss": 0,
+        "longest_spacing_s": 21600,
+        "unscheduled": 0,
+        "onsite_s": 0,
+        "remote_s": 0,
+        "downtime_s": 0,
+        "exposure_s": 201600
+      },
+      "recovery": {
+        "elapsed_s": 201600,
+        "censored": false,
+        "causes": [
+          "equipment",
+          "recovery"
+        ],
+        "first_s": {
+          "required": 201600,
+          "science": 237900,
+          "recovery": 201600
+        },
+        "interval_pass": false,
+        "scheduled": 28,
+        "accepted": 24,
+        "unobserved": 0,
+        "longest_miss": 4,
+        "longest_spacing_s": 108000,
+        "unscheduled": 1,
+        "onsite_s": 4500,
+        "remote_s": 900,
+        "downtime_s": 86400,
+        "exposure_s": 525600
+      }
+    },
+    "14": {
+      "ideal": {
+        "elapsed_s": 1209600,
+        "censored": true,
+        "causes": [],
+        "first_s": {
+          "required": null,
+          "science": null,
+          "recovery": null
+        },
+        "interval_pass": true,
+        "scheduled": 56,
+        "accepted": 56,
+        "unobserved": 0,
+        "longest_miss": 0,
+        "longest_spacing_s": 21600,
+        "unscheduled": 0,
+        "onsite_s": 0,
+        "remote_s": 0,
+        "downtime_s": 0,
+        "exposure_s": 1209600
+      },
+      "fouling": {
+        "elapsed_s": 604800,
+        "censored": false,
+        "causes": [
+          "fouling"
+        ],
+        "first_s": {
+          "required": 604800,
+          "science": 604800,
+          "recovery": null
+        },
+        "interval_pass": false,
+        "scheduled": 56,
+        "accepted": 28,
+        "unobserved": 0,
+        "longest_miss": 28,
+        "longest_spacing_s": 626100,
+        "unscheduled": 0,
+        "onsite_s": 0,
+        "remote_s": 0,
+        "downtime_s": 0,
+        "exposure_s": 1209600
+      },
+      "calibration": {
+        "elapsed_s": 864000,
+        "censored": false,
+        "causes": [
+          "calibration"
+        ],
+        "first_s": {
+          "required": 864000,
+          "science": 864000,
+          "recovery": null
+        },
+        "interval_pass": false,
+        "scheduled": 56,
+        "accepted": 40,
+        "unobserved": 0,
+        "longest_miss": 16,
+        "longest_spacing_s": 366900,
+        "unscheduled": 0,
+        "onsite_s": 0,
+        "remote_s": 0,
+        "downtime_s": 0,
+        "exposure_s": 1209600
+      },
+      "consumables": {
+        "elapsed_s": 864000,
+        "censored": false,
+        "causes": [
+          "consumables"
+        ],
+        "first_s": {
+          "required": 864000,
+          "science": 864000,
+          "recovery": null
+        },
+        "interval_pass": false,
+        "scheduled": 56,
+        "accepted": 40,
+        "unobserved": 0,
+        "longest_miss": 16,
+        "longest_spacing_s": 366900,
+        "unscheduled": 0,
+        "onsite_s": 0,
+        "remote_s": 0,
+        "downtime_s": 0,
+        "exposure_s": 1209600
+      },
+      "dayUnserved": {
+        "elapsed_s": 432300,
+        "censored": false,
+        "causes": [
+          "coverage"
+        ],
+        "first_s": {
+          "required": null,
+          "science": 432300,
+          "recovery": null
+        },
+        "interval_pass": false,
+        "scheduled": 56,
+        "accepted": 52,
+        "unobserved": 0,
+        "longest_miss": 4,
+        "longest_spacing_s": 108000,
+        "unscheduled": 0,
+        "onsite_s": 300,
+        "remote_s": 120,
+        "downtime_s": 86400,
+        "exposure_s": 1209600
+      },
+      "laterReconciled": {
+        "elapsed_s": 1209600,
+        "censored": true,
+        "causes": [],
+        "first_s": {
+          "required": null,
+          "science": null,
+          "recovery": null
+        },
+        "interval_pass": true,
+        "scheduled": 56,
+        "accepted": 56,
+        "unobserved": 0,
+        "longest_miss": 0,
+        "longest_spacing_s": 21600,
+        "unscheduled": 0,
+        "onsite_s": 0,
+        "remote_s": 120,
+        "downtime_s": 0,
+        "exposure_s": 1209600
+      },
+      "shortFollowup": {
+        "elapsed_s": 403200,
+        "censored": true,
+        "causes": [],
+        "first_s": {
+          "required": null,
+          "science": null,
+          "recovery": null
+        },
+        "interval_pass": false,
+        "scheduled": 56,
+        "accepted": 19,
+        "unobserved": 37,
+        "longest_miss": 0,
+        "longest_spacing_s": 21600,
+        "unscheduled": 0,
+        "onsite_s": 0,
+        "remote_s": 0,
+        "downtime_s": 0,
+        "exposure_s": 403200
+      },
+      "recovery": {
+        "elapsed_s": 403200,
+        "censored": false,
+        "causes": [
+          "equipment",
+          "recovery"
+        ],
+        "first_s": {
+          "required": 403200,
+          "science": 432300,
+          "recovery": 403200
+        },
+        "interval_pass": false,
+        "scheduled": 56,
+        "accepted": 52,
+        "unobserved": 0,
+        "longest_miss": 4,
+        "longest_spacing_s": 108000,
+        "unscheduled": 1,
+        "onsite_s": 4500,
+        "remote_s": 900,
+        "downtime_s": 86400,
+        "exposure_s": 1130400
+      }
+    },
+    "30": {
+      "ideal": {
+        "elapsed_s": 2592000,
+        "censored": true,
+        "causes": [],
+        "first_s": {
+          "required": null,
+          "science": null,
+          "recovery": null
+        },
+        "interval_pass": true,
+        "scheduled": 120,
+        "accepted": 120,
+        "unobserved": 0,
+        "longest_miss": 0,
+        "longest_spacing_s": 21600,
+        "unscheduled": 0,
+        "onsite_s": 0,
+        "remote_s": 0,
+        "downtime_s": 0,
+        "exposure_s": 2592000
+      },
+      "fouling": {
+        "elapsed_s": 604800,
+        "censored": false,
+        "causes": [
+          "fouling"
+        ],
+        "first_s": {
+          "required": 604800,
+          "science": 604800,
+          "recovery": null
+        },
+        "interval_pass": false,
+        "scheduled": 120,
+        "accepted": 28,
+        "unobserved": 0,
+        "longest_miss": 92,
+        "longest_spacing_s": 2008500,
+        "unscheduled": 0,
+        "onsite_s": 0,
+        "remote_s": 0,
+        "downtime_s": 0,
+        "exposure_s": 2592000
+      },
+      "calibration": {
+        "elapsed_s": 864000,
+        "censored": false,
+        "causes": [
+          "calibration"
+        ],
+        "first_s": {
+          "required": 864000,
+          "science": 864000,
+          "recovery": null
+        },
+        "interval_pass": false,
+        "scheduled": 120,
+        "accepted": 40,
+        "unobserved": 0,
+        "longest_miss": 80,
+        "longest_spacing_s": 1749300,
+        "unscheduled": 0,
+        "onsite_s": 0,
+        "remote_s": 0,
+        "downtime_s": 0,
+        "exposure_s": 2592000
+      },
+      "consumables": {
+        "elapsed_s": 864000,
+        "censored": false,
+        "causes": [
+          "consumables"
+        ],
+        "first_s": {
+          "required": 864000,
+          "science": 864000,
+          "recovery": null
+        },
+        "interval_pass": false,
+        "scheduled": 120,
+        "accepted": 40,
+        "unobserved": 0,
+        "longest_miss": 80,
+        "longest_spacing_s": 1749300,
+        "unscheduled": 0,
+        "onsite_s": 0,
+        "remote_s": 0,
+        "downtime_s": 0,
+        "exposure_s": 2592000
+      },
+      "dayUnserved": {
+        "elapsed_s": 885900,
+        "censored": false,
+        "causes": [
+          "coverage"
+        ],
+        "first_s": {
+          "required": null,
+          "science": 885900,
+          "recovery": null
+        },
+        "interval_pass": false,
+        "scheduled": 120,
+        "accepted": 116,
+        "unobserved": 0,
+        "longest_miss": 4,
+        "longest_spacing_s": 108000,
+        "unscheduled": 0,
+        "onsite_s": 300,
+        "remote_s": 120,
+        "downtime_s": 86400,
+        "exposure_s": 2592000
+      },
+      "laterReconciled": {
+        "elapsed_s": 2592000,
+        "censored": true,
+        "causes": [],
+        "first_s": {
+          "required": null,
+          "science": null,
+          "recovery": null
+        },
+        "interval_pass": true,
+        "scheduled": 120,
+        "accepted": 120,
+        "unobserved": 0,
+        "longest_miss": 0,
+        "longest_spacing_s": 21600,
+        "unscheduled": 0,
+        "onsite_s": 0,
+        "remote_s": 120,
+        "downtime_s": 0,
+        "exposure_s": 2592000
+      },
+      "shortFollowup": {
+        "elapsed_s": 864000,
+        "censored": true,
+        "causes": [],
+        "first_s": {
+          "required": null,
+          "science": null,
+          "recovery": null
+        },
+        "interval_pass": false,
+        "scheduled": 120,
+        "accepted": 40,
+        "unobserved": 80,
+        "longest_miss": 0,
+        "longest_spacing_s": 21600,
+        "unscheduled": 0,
+        "onsite_s": 0,
+        "remote_s": 0,
+        "downtime_s": 0,
+        "exposure_s": 864000
+      },
+      "recovery": {
+        "elapsed_s": 864000,
+        "censored": false,
+        "causes": [
+          "equipment",
+          "recovery"
+        ],
+        "first_s": {
+          "required": 864000,
+          "science": 885900,
+          "recovery": 864000
+        },
+        "interval_pass": false,
+        "scheduled": 120,
+        "accepted": 116,
+        "unobserved": 0,
+        "longest_miss": 4,
+        "longest_spacing_s": 108000,
+        "unscheduled": 1,
+        "onsite_s": 4500,
+        "remote_s": 900,
+        "downtime_s": 86400,
+        "exposure_s": 2512800
+      }
+    },
+    "90": {
+      "ideal": {
+        "elapsed_s": 7776000,
+        "censored": true,
+        "causes": [],
+        "first_s": {
+          "required": null,
+          "science": null,
+          "recovery": null
+        },
+        "interval_pass": true,
+        "scheduled": 360,
+        "accepted": 360,
+        "unobserved": 0,
+        "longest_miss": 0,
+        "longest_spacing_s": 21600,
+        "unscheduled": 0,
+        "onsite_s": 0,
+        "remote_s": 0,
+        "downtime_s": 0,
+        "exposure_s": 7776000
+      },
+      "fouling": {
+        "elapsed_s": 604800,
+        "censored": false,
+        "causes": [
+          "fouling"
+        ],
+        "first_s": {
+          "required": 604800,
+          "science": 604800,
+          "recovery": null
+        },
+        "interval_pass": false,
+        "scheduled": 360,
+        "accepted": 28,
+        "unobserved": 0,
+        "longest_miss": 332,
+        "longest_spacing_s": 7192500,
+        "unscheduled": 0,
+        "onsite_s": 0,
+        "remote_s": 0,
+        "downtime_s": 0,
+        "exposure_s": 7776000
+      },
+      "calibration": {
+        "elapsed_s": 864000,
+        "censored": false,
+        "causes": [
+          "calibration"
+        ],
+        "first_s": {
+          "required": 864000,
+          "science": 864000,
+          "recovery": null
+        },
+        "interval_pass": false,
+        "scheduled": 360,
+        "accepted": 40,
+        "unobserved": 0,
+        "longest_miss": 320,
+        "longest_spacing_s": 6933300,
+        "unscheduled": 0,
+        "onsite_s": 0,
+        "remote_s": 0,
+        "downtime_s": 0,
+        "exposure_s": 7776000
+      },
+      "consumables": {
+        "elapsed_s": 864000,
+        "censored": false,
+        "causes": [
+          "consumables"
+        ],
+        "first_s": {
+          "required": 864000,
+          "science": 864000,
+          "recovery": null
+        },
+        "interval_pass": false,
+        "scheduled": 360,
+        "accepted": 40,
+        "unobserved": 0,
+        "longest_miss": 320,
+        "longest_spacing_s": 6933300,
+        "unscheduled": 0,
+        "onsite_s": 0,
+        "remote_s": 0,
+        "downtime_s": 0,
+        "exposure_s": 7776000
+      },
+      "dayUnserved": {
+        "elapsed_s": 2613900,
+        "censored": false,
+        "causes": [
+          "coverage"
+        ],
+        "first_s": {
+          "required": null,
+          "science": 2613900,
+          "recovery": null
+        },
+        "interval_pass": false,
+        "scheduled": 360,
+        "accepted": 356,
+        "unobserved": 0,
+        "longest_miss": 4,
+        "longest_spacing_s": 108000,
+        "unscheduled": 0,
+        "onsite_s": 300,
+        "remote_s": 120,
+        "downtime_s": 86400,
+        "exposure_s": 7776000
+      },
+      "laterReconciled": {
+        "elapsed_s": 7776000,
+        "censored": true,
+        "causes": [],
+        "first_s": {
+          "required": null,
+          "science": null,
+          "recovery": null
+        },
+        "interval_pass": true,
+        "scheduled": 360,
+        "accepted": 360,
+        "unobserved": 0,
+        "longest_miss": 0,
+        "longest_spacing_s": 21600,
+        "unscheduled": 0,
+        "onsite_s": 0,
+        "remote_s": 120,
+        "downtime_s": 0,
+        "exposure_s": 7776000
+      },
+      "shortFollowup": {
+        "elapsed_s": 2592000,
+        "censored": true,
+        "causes": [],
+        "first_s": {
+          "required": null,
+          "science": null,
+          "recovery": null
+        },
+        "interval_pass": false,
+        "scheduled": 360,
+        "accepted": 120,
+        "unobserved": 240,
+        "longest_miss": 0,
+        "longest_spacing_s": 21600,
+        "unscheduled": 0,
+        "onsite_s": 0,
+        "remote_s": 0,
+        "downtime_s": 0,
+        "exposure_s": 2592000
+      },
+      "recovery": {
+        "elapsed_s": 2592000,
+        "censored": false,
+        "causes": [
+          "equipment",
+          "recovery"
+        ],
+        "first_s": {
+          "required": 2592000,
+          "science": 2613900,
+          "recovery": 2592000
+        },
+        "interval_pass": false,
+        "scheduled": 360,
+        "accepted": 356,
+        "unobserved": 0,
+        "longest_miss": 4,
+        "longest_spacing_s": 108000,
+        "unscheduled": 1,
+        "onsite_s": 4500,
+        "remote_s": 900,
+        "downtime_s": 86400,
+        "exposure_s": 7696800
+      }
+    }
+  },
+  "simultaneous": {
+    "rated-3": {
+      "earliestH": 72,
+      "n": 1094,
+      "causes": {
+        "censored": 1094
+      }
+    },
+    "rated-7": {
+      "earliestH": 110,
+      "n": 1090,
+      "causes": {
+        "energy": 227,
+        "censored": 863
+      }
+    },
+    "rated-14": {
+      "earliestH": 110,
+      "n": 1083,
+      "causes": {
+        "energy": 220,
+        "energy+fouling": 10,
+        "fouling": 853
+      }
+    },
+    "rated-30": {
+      "earliestH": 110,
+      "n": 1067,
+      "causes": {
+        "energy": 204,
+        "energy+fouling": 10,
+        "fouling": 853
+      }
+    },
+    "rated-90": {
+      "earliestH": 110,
+      "n": 1007,
+      "causes": {
+        "energy": 175,
+        "energy+fouling": 7,
+        "fouling": 825
+      }
+    },
+    "fixed-3": {
+      "earliestH": 72,
+      "n": 1094,
+      "causes": {
+        "censored": 1094
+      }
+    },
+    "fixed-7": {
+      "earliestH": 113,
+      "n": 1090,
+      "causes": {
+        "energy": 213,
+        "censored": 877
+      }
+    },
+    "fixed-14": {
+      "earliestH": 113,
+      "n": 1083,
+      "causes": {
+        "energy": 206,
+        "fouling": 867,
+        "energy+fouling": 10
+      }
+    },
+    "fixed-30": {
+      "earliestH": 113,
+      "n": 1067,
+      "causes": {
+        "energy": 190,
+        "fouling": 867,
+        "energy+fouling": 10
+      }
+    },
+    "fixed-90": {
+      "earliestH": 113,
+      "n": 1007,
+      "causes": {
+        "energy": 164,
+        "fouling": 835,
+        "energy+fouling": 8
+      }
+    },
+    "stacked-3": {
+      "earliestH": 66,
+      "n": 1094,
+      "causes": {
+        "censored": 1026,
+        "energy": 68
+      }
+    },
+    "stacked-7": {
+      "earliestH": 66,
+      "n": 1090,
+      "causes": {
+        "energy": 644,
+        "censored": 446
+      }
+    },
+    "stacked-14": {
+      "earliestH": 66,
+      "n": 1083,
+      "causes": {
+        "energy": 637,
+        "fouling": 444,
+        "energy+fouling": 2
+      }
+    },
+    "stacked-30": {
+      "earliestH": 66,
+      "n": 1067,
+      "causes": {
+        "energy": 621,
+        "fouling": 444,
+        "energy+fouling": 2
+      }
+    },
+    "stacked-90": {
+      "earliestH": 66,
+      "n": 1007,
+      "causes": {
+        "energy": 561,
+        "fouling": 444,
+        "energy+fouling": 2
+      }
+    }
+  }
+}

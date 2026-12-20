@@ -171,9 +171,9 @@ def weather(name):
 
 
 @lru_cache
-def chart(expiry, site=2):
+def chart(expiry, site=2, frame=None):
     """Compile retained ENC depth minima. Zero lower bounds remain unknown."""
-    frame = HATCH if site == 3 else FRAME
+    frame = frame or (HATCH if site == 3 else FRAME)
     return reach.compile_chart(
         ENC,
         dict(
@@ -191,9 +191,9 @@ def chart(expiry, site=2):
     )[0]
 
 
-def maps(base, site=2):
-    """Independent scoring perturbations in metres. Never expose truth to navigation."""
-    package = chart(base["policy"]["valid_to"], site)
+def local_map(base, site, frame=None):
+    """Build an independent scoring raster and the original BD01 controller package."""
+    package = chart(base["policy"]["valid_to"], site, frame)
     cells = struct.unpack_from("<3072H", package, 20)
     objects = []
     for j in range(48):
@@ -219,6 +219,13 @@ def maps(base, site=2):
         policy=base["policy"] | dict(reach=site, reference=site),
         levels=[[0, base["levels"][0][1] | dict(reach=site, reference=site)]],
     )
+    return trial | dict(truth=objects)
+
+
+def maps(base, site=2):
+    """Independent scoring perturbations in metres. Never expose truth to navigation."""
+    trial = local_map(base, site)
+    objects = trial["truth"]
     shifted = [
         [x - 3, y + 2, u - 3, v + 2, max(0, z - 0.25), k]
         for x, y, u, v, z, k in objects

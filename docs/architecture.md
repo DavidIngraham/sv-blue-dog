@@ -19,7 +19,7 @@ The [SC-01 architecture](../models/science/mission.sysml) separates a **visit** 
 | Sail or assist | Wing and rudder drives with an optional electronic speed controller (ESC) | Keep motor power inhibited without authority. Retain independent retrieval. |
 | Validate and service | Investigator, reference partner and retrieval team | Record missed visits, failed sorties and actual labour. |
 
-The [C1 bonded frame](structures-and-recovery.md#what-stays-bonded) stays inside the glassed H1 hull. I can remove each sealed equipment assembly on its own external feet. The two actuators and navigation module have independent enclosures. A fixed mast tube and an isolated rudder compartment separate shaft leakage from the main bay. The forward wall sits 275 mm ahead of mid-length. The integral candidate isolates the lower keel with a permanent lid. The [modular candidate](structures-and-recovery.md#would-i-take-the-entire-keel-off) closes the hull, blade and ballast shoe separately. The lab can come off with both joints locked. The wing carries its own protected electronics.
+The [current assembly](../projects/hull/cad/SC01/README.md) combines the [C1 bonded frame](structures-and-recovery.md#what-stays-bonded) with the [modular K1 keel](structures-and-recovery.md#would-i-take-the-entire-keel-off). The hull, blade and ballast shoe close separately. I want to remove the lab with both joints locked. The steering compartment limits the spread of a leak around the rudder stock. The wing turns on a hollow spindle in a separate drive housing. The fitted seals and cable exits still need testing under load.
 
 One sealed enclosure holds the control and power boards. The battery stays removable without opening it. The optional ESC has a separately protected branch. I want to measure the energy cost of a Controller Area Network (CAN) against a simpler serial link under the same actuator workload. The [update procedure](#how-can-the-boat-update-its-own-communications-path) has to work over whichever link I choose. The firmware study assumes one controller with an independent local recovery path.
 
@@ -27,7 +27,9 @@ A leak monitor watches the central sump. The powered response to confirmed ingre
 
 ## What turns with the wing?
 
-The [W1G head](../projects/wind/cad/W1G/README.md) sits on the wing axis. Four upward-facing transducers use an overhead reflector. The controller needs the wing angle to recover wind in boat coordinates. The [installed simulation](simulation-studies.md#what-wind-does-the-wing-tip-see) includes motion at the acoustic midpoint and estimated airflow effects. GPS and radio antenna locations remain open.
+The [W1G head](../projects/wind/cad/W1G/README.md) sits on the wing axis. Four upward-facing transducers use an overhead reflector. In the [experimental installation](simulation-studies.md#what-wind-does-the-wing-tip-see), the head must send four signed path speeds, timing quality and a capture time. VC1 combines them with the shaft encoder, measured attitude, angular rates and satellite navigation velocity. It estimates apparent wind at the wing for trim and earth-relative wind for navigation. A rejected burst cannot refresh the wind estimate. The normal reply carries a combined vector. An opt-in [W1 bench reply](../projects/wind/firmware/README.md) reports the four paths after the same quality and agreement checks. A failed acquisition supplies no usable vector or individual paths. I still need measured clock alignment and a qualified connection to VC1.
+
+The rotating wing carries an [AIS receiver and separate radio antennas](../projects/hull/cad/SC01/rig.md#internal-installation-and-receiver-risk). Satellite navigation and the inertial sensors stay in the hull. There is no dedicated deck mast. I would test both wing sizes with the motor running. Shortening the wing folds the receiver wires back on themselves. The [free-space calculation](../projects/hull/cad/SC01/rig-rf.json) shows that this reverses the sign of their electrical reactance. Each kit needs its own check of tuning and receiver sensitivity in the wet assembly.
 
 ## Where would solar charging go?
 
@@ -53,13 +55,13 @@ J51 feeds the wing and J52 feeds the helm. Both [S1 controllers](../projects/ser
 | Wet laboratory | The laboratory request switches an isolated 12 V converter. Its return stays separate through the data interface. |
 | Optional propeller | The speed controller has its own command and physical interruption loop. |
 
-The [S1 bench profiles](../projects/servo/cad/S1/README.md) use a 2804 motor with 180:1 wing and 60:1 helm reduction. These are sizing candidates. The [coupled H1 study](simulation-studies.md) uses a different motor and transmission. Its 2.90 A phase peak is outside the S1 profile. The [S1 current loop](../projects/servo/firmware/README.md) limits the torque-producing command to 0.45 A. The remaining 0.10 A below the phase ceiling allows for switching ripple and measurement error. The positive shunt trip is a separate backup.
+The [S1 cartridges](../projects/servo/cad/README.md) use a 2804 motor on each axis. The helm gearbox couples directly to the rudder stock at 99.021∶1. The wing drive uses a final spur pair for a total reduction of 182.776∶1. This leaves a hollow spindle for the swiveling sensor cables. The earlier [coupled H1 study](simulation-studies.md) uses a different motor and transmission. Its 2.90 A phase peak is outside the S1 profile. The [S1 current loop](../projects/servo/firmware/README.md) limits the torque-producing command to 0.45 A. The remaining 0.10 A below the phase ceiling allows for switching ripple and measurement error. The positive shunt trip is a separate backup.
 
 Both axes share their supplies. A controller that has permission to move one axis must keep the other locally inhibited. Each S1 needs its own command link and permission line. Before cutting logic power, remove permission, confirm both bridges disabled, open motor power and release the signal lines. A reset requires fresh authorization.
 
 Each S1 has its own brake across the motor bus downstream of the physical stop. A voltage reference turns on a resistor bank even if the logic supply is off. I sized each bank to take the first pulse alone because one may switch before the other. This dissipates electrical energy that reaches the bus. It cannot guarantee deceleration while the motor phases coast.
 
-The spring brake in the [wing gearbox study](simulation-studies.md#which-gearbox-should-drive-the-wing) is a separate mechanical option. It would need a release circuit and space in the housing. A reversible planetary train without that brake can lose wing position when the bridge is disabled. The alternative worm drives rely on friction to hold a stationary wing. I need to measure holding and coast under load before choosing the transmission.
+The spring brake in the [wing gearbox study](simulation-studies.md#which-gearbox-should-drive-the-wing) is a separate mechanical option. It would need a release circuit and space in the housing. A reversible planetary train without that brake can lose wing position when the bridge is disabled. The alternative worm drives rely on friction to hold a stationary wing. The current fixture has no spring brake. I need to measure holding and coast under load before committing to that arrangement at sea.
 
 I also modeled [shorting the three motor phases](simulation-studies.md#can-electrical-braking-replace-the-spring-brake) during small corrections. This uses the existing bridge while it has permission. The motor resists rotation, then field-oriented control corrects drift. A fault that disables the bridge removes both effects. In the [power-loss experiment](simulation-studies.md#does-the-wing-turn-into-the-wind-by-itself) a disconnected wing reached a mechanical stop in every available case. The unpowered position remains a mechanical design question.
 
@@ -108,7 +110,7 @@ The first head has 92 mL of gross instrument space. I need to compare that with 
 
 ## Which equipment moves with the wing?
 
-The [vessel model](../models/science/mission.sysml) assigns the radio gateway and AIS receiver to the rotating assembly. The enclosure, protected bank and propulsion interface stay in the hull. The payload record crosses the enclosure boundary with its identity and quality context.
+The [vessel model](../models/science/mission.sysml) assigns the gateway and Automatic Identification System (AIS) receiver to the rotating assembly. The [removable tray](../projects/hull/cad/SC01/rig.md) carries N1 and the SARA cellular module low in the wing. It slides out through the root without cutting the spar. I need to verify the harness, heat rejection, antenna pattern through wet laminate and power and data transfer across the rotating joint. The enclosure, protected bank and propulsion interface stay in the hull. The payload record crosses the enclosure boundary with its identity and quality context.
 
 ```sysml-view Page_science::vessel direction=LR
 package Page_science {
@@ -119,6 +121,26 @@ package Page_science {
     }
 }
 ```
+
+## Which software can command a peripheral?
+
+The [peripheral candidates](../models/science/updates.sysml) share a Rust build and use Embassy for embedded tasks and communication. Authority remains local to each device. The [N1 receiver](../projects/ais/firmware/README.md) works from captured radio samples. Losing a buffer leaves a gap in coverage. The [wind head](../projects/wind/firmware/README.md) reports observations. The vessel controller still has to decide whether they are fresh enough to steer.
+
+Each [S1 drive](../projects/servo/firmware/README.md) needs its own calibrated sensors, shaft limits and local permission. The selected [DFRobot FIT1034](https://wiki.dfrobot.com/fit1034) is a 2804 motor with an AS5600 encoder. The paired simulations keep 180∶1 wing and 60∶1 rudder drives as controls. The new spur reverses the wing output direction. I need to measure electrical phase order, both encoder directions, stops and zero offsets again before enabling a new cartridge. A generic 2804 label cannot establish the winding, phase order or sensor alignment. An unidentified motor stays inhibited. The [boot service](../libraries/boot/README.md) must preserve the last confirmed image through a failed trial. A successful rollback gives the application no automatic permission to move.
+
+## What if the cellular link disappears?
+
+I can use the [shore service](../projects/shore/API.md) on a field computer without a remote server. The proposed radio paths are cellular LTE-M, also called Cat-M, and a separate local LoRa gateway. The automatic identification receiver only listens for traffic. The optional ExpressLRS receiver has a different job. The wing reserves room for an LTE-M radio and a RAK3172-T LoRa module. The carrier boards, shore gateway, installed link budget and data rate still need verification.
+
+A measurement keeps its vessel, source, restart number and sequence wherever it goes. After an interruption, current status takes priority over the backlog. The station acknowledges a continuous range of stored records. A retry after a lost acknowledgment must leave one observation. A stale status warns me about the age of the evidence, even if the radio is receiving again.
+
+The [transport trial](../models/science/updates.sysml) permits routine traffic and a small signed river-level update on LoRa when it matches the installed map. A complete chart or firmware image waits for the dock or cellular service. Dividing the file into small pieces cannot change this decision. I keep map preparation and independent review separate. The boat checks the release, the bytes, the geographic reference and the period of use. It keeps a chart already in use stable during a passage. A new chart still requires a fresh decision about the route home.
+
+I can draw a hazard, mark a collection site or trace a survey area on a shared chart. Each mission points to a particular saved revision. If I move a site, I have to review the assignment again. A drawing can inform the operator without changing the depth grid that the boat trusts. That distinction matters when a temporary obstruction moves or a new chart arrives during a passage.
+
+The [ground control station](../projects/shore/API.md#fleet-operations) checks the operator’s session and vessel assignments when I review a command and again when I confirm it. Each boat gets its own result and a separate signed instruction. Two boats can accept different assignments, even if a third has lost contact. When two requested loiter areas overlap, the station refuses both. This check covers the destinations. The approach paths may still cross.
+
+River Watch shows valid positions and credited measurements automatically. An administrator can withdraw an observation. Operator controls, equipment faults and detailed motion stay private. A reporting device has no command authority. The hosted station and the isolated [browser exercise](mission-simulation.md#what-does-the-operator-actually-see) use the same decision code. Only the hosted station has the credentials and network path for enrolled devices.
 
 ## How can the boat update its own communications path?
 

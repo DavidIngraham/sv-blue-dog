@@ -1,0 +1,95 @@
+{
+  "region": "Hood River Bridge to Lyle Sandbar",
+  "retrieved": "2026-12-19",
+  "use": "Offline simulation only. This selection omits navigation features and updates. No clearance, route, pool level or access has been approved.",
+  "bounds": [
+    -121.575,
+    45.625,
+    -121.225,
+    45.7875
+  ],
+  "crs": "WGS84 longitude and latitude in degrees. NAD83 terrain sampled as coincident for visualization only.",
+  "sites": [
+    {
+      "name": "Hood River Bridge",
+      "id": 10,
+      "longitude": -121.494,
+      "latitude": 45.715
+    },
+    {
+      "name": "Koberg Beach",
+      "id": 11,
+      "longitude": -121.463,
+      "latitude": 45.701
+    },
+    {
+      "name": "Eighteenmile Island",
+      "id": 12,
+      "longitude": -121.423,
+      "latitude": 45.6929
+    },
+    {
+      "name": "Mosier",
+      "id": 13,
+      "longitude": -121.393,
+      "latitude": 45.69265
+    },
+    {
+      "name": "Memaloose Island",
+      "id": 14,
+      "longitude": -121.342,
+      "latitude": 45.7011
+    },
+    {
+      "name": "Lyle Sandbar",
+      "id": 15,
+      "longitude": -121.2945,
+      "latitude": 45.692
+    }
+  ],
+  "siteSelection": "Virtual 50 m eastbound legs. Hand selected in charted water near the named features, with their centerlines clear of charted fairways. These coordinates are neither measured beach positions nor shore access points.",
+  "chart": {
+    "file": "evidence/course/2026-10-11/chart-features.geojson",
+    "url": "https://www.nauticalcharts.noaa.gov/charts/noaa-enc.html",
+    "source": "NOAA electronic navigational chart extract, 11 October 2026. WGS84. US5WA3DP, US5WA3DQ, US5WA3DR over the six windows. Lower bounds refer to the chart, never to the land DEM.",
+    "bridge": {
+      "cell": "US5WA3DP",
+      "parts": [
+        55,
+        54,
+        53
+      ],
+      "note": "Fixed, lifting and fixed spans ordered from Oregon to Washington. Span footprint comes from BRIDGE polygons. Deck trusses, tower and pier outlines are visual approximations.",
+      "reference": "https://www.portofhoodriver.com/hood-river-bridge"
+    },
+    "sandbar": {
+      "cell": "US5WA3DR",
+      "note": "Klickitat River delta west of Lyle. DEPARE polygons with a zero upper depth bound illustrate charted drying areas. Actual exposure depends on changing sediment and water level.",
+      "reference": "https://highways.dot.gov/sites/fhwa.dot.gov/files/docs/federal-lands/programs-planning/36751/sr14-dm_finalstudy_2022_appendices_print.pdf#page=33"
+    },
+    "sha256": "e1ed337c6adbd79065cd06f8eeaa8707af027bd59330377a4a0ae9206f3c75ae",
+    "normalization": "SHA-256 of the LF-normalized GeoJSON bytes"
+  },
+  "elevation": {
+    "file": "relief.npz",
+    "url": "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1/TIFF/current/n46w122/USGS_1_n46w122.tif",
+    "sourceSha256": "d83075e404640173abe6d2f2227a7abfa3eb7b41e723cc251d7269b6fa8ca7f8",
+    "source": "USGS 3DEP N46W122 one arc-second digital elevation model. EPSG 4269, sample centers derived from the source transform, heights in meters.",
+    "reference": "https://data.usgs.gov/datacatalog/data/USGS%3A35f9c4d4-b113-4c8d-8691-47c428c29a5b",
+    "visualZeroM": 24.05,
+    "alignment": "24.05 m is the median DEM elevation at the trial points rounded to 5 cm. It places the sky and shore relative to the rendered water. It is never used as stage or a vertical datum conversion.",
+    "sha256": "29e0cc4d81fb3d7be5b9b1862e364cbd4bf5a5a6d472880c171bbbe7c2f27924"
+  },
+  "imagery": {
+    "file": "naip.jpg",
+    "url": "https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPImagery/ImageServer/exportImage?bbox=-121.575,45.625,-121.225,45.7875&bboxSR=4326&imageSR=4326&size=2048,1024&format=jpg&compressionQuality=91&adjustAspectRatio=false&f=image",
+    "source": "USGS, USDA, The National Map, USGSNAIPImagery natural color mosaic. Service credit dated 9 January 2025. The response is the unmodified 2048 by 1024 JPEG over the stated bounds. Flight dates and water levels may differ between strips.",
+    "reference": "https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPImagery/ImageServer",
+    "sha256": "d2958103f5bcd1b8e03129307946d215cca15399db30a67ce9cfd694470b5a2a"
+  },
+  "rights": {
+    "credit": "Map services and data available from U.S. Geological Survey, National Geospatial Program.",
+    "terms": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map",
+    "license": "Public domain USGS and USDA geographic data. No endorsement. Chart portrayal is a partial derivative for simulation only."
+  }
+}

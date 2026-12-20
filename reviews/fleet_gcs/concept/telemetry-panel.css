@@ -1,0 +1,369 @@
+/* Operations is one instrument, independent of the simulation truth dock. */
+#telemetry-panel {
+  container-type: inline-size;
+  margin: 8px 0 5px;
+}
+#instrument-switch {
+  color: #cedee6;
+}
+#pose {
+  display: block;
+  width: 100%;
+  height: 100%;
+  cursor: grab;
+  outline-offset: -2px;
+  touch-action: none;
+}
+#pose:active {
+  cursor: grabbing;
+}
+.pose-stage {
+  position: relative;
+  height: clamp(174px, 20vh, 224px);
+  background: radial-gradient(
+    ellipse at 50% 45%,
+    #183448 0%,
+    #102637 45%,
+    #091720 87%
+  );
+  border: 1px solid #27404f;
+  border-radius: 4px;
+  overflow: hidden;
+}
+#pose-status,
+#nav-state,
+#fault-state,
+#missing-pose,
+.pose-actions {
+  position: absolute;
+}
+#pose-status,
+#nav-state,
+#fault-state,
+#missing-pose {
+  font-size: 10px;
+  font-weight: 650;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  text-shadow: 0 1px 5px #071423;
+  background: #0a1a25af;
+  padding: 2px 4px;
+  border-radius: 3px;
+}
+#pose-status {
+  left: 3px;
+  top: 3px;
+}
+#nav-state {
+  right: 3px;
+  top: 3px;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+#nav-state svg {
+  width: 13px;
+  height: 13px;
+}
+#nav-state.lights-on {
+  color: #cff5bb;
+}
+#fault-state {
+  bottom: 5px;
+  left: 4px;
+  max-width: calc(100% - 70px);
+}
+#fault-state.amber {
+  background: #442d1c;
+  color: #ffca72;
+}
+#fault-state.amber:before {
+  content: "!";
+  color: #1e130a;
+  display: inline-flex;
+  background: #ffc15e;
+  width: 12px;
+  height: 12px;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  margin-right: 5px;
+}
+#missing-pose {
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  white-space: nowrap;
+  color: var(--quiet);
+  letter-spacing: 0.17em;
+  font-size: 11px;
+}
+.pose-actions {
+  bottom: 4px;
+  right: 4px;
+  display: flex;
+  gap: 3px;
+}
+.pose-actions button {
+  padding: 4px;
+  background: #0a1824d9;
+  border: 1px solid #3b596b;
+  color: #cfe1ee;
+}
+.pose-actions button:hover,
+.pose-actions button[aria-pressed="true"] {
+  color: var(--sea);
+  border-color: #438890;
+}
+.pose-actions svg {
+  width: 16px;
+  height: 16px;
+}
+#heave-row {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  padding: 5px 0;
+  border-bottom: 1px solid #223942;
+}
+#heave-row small {
+  display: block;
+  white-space: nowrap;
+  line-height: 1.2;
+}
+#heave-value {
+  display: block;
+  font: 600 17px/1.25 var(--mono);
+  white-space: nowrap;
+}
+.history-plot {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+.history-plot em {
+  font: 11px var(--mono);
+  white-space: nowrap;
+}
+#heave-trace {
+  flex: 1;
+  min-width: 0;
+  height: 34px;
+  width: auto;
+  color: var(--sea);
+}
+#heave-trace.muted-trace {
+  color: var(--quiet);
+}
+#pose-data {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 4px;
+  align-items: baseline;
+  padding: 5px 0 2px;
+}
+#pose-data > div:not(:first-child) {
+  border-left: 1px solid #213744;
+  padding-left: 5px;
+}
+#pose-data small {
+  font-size: 9px;
+  display: block;
+  letter-spacing: 0.03em;
+  white-space: nowrap;
+}
+#pose-data b {
+  font: 13px var(--mono);
+  display: block;
+  white-space: nowrap;
+  letter-spacing: -0.025em;
+}
+#pose-times {
+  display: none;
+}
+#inspect-content .bar {
+  gap: 4px;
+  padding-inline: 10px;
+}
+#inspect-content #instrument-switch {
+  padding: 4px;
+}
+#inspect-content .instrument {
+  display: none;
+}
+body.dial-mode #inspect-content .instrument {
+  display: flex;
+}
+body.dial-mode .pose-stage,
+body.dial-mode #pose-data,
+body.dial-mode #pose-times {
+  display: none;
+}
+body.dial-mode #telemetry-panel {
+  margin-top: 0;
+}
+body.large-pose:not(.no-inspect) {
+  --right: clamp(420px, 36vw, 630px) !important;
+}
+body.large-pose .pose-stage {
+  height: clamp(270px, 43vh, 560px);
+}
+body.large-pose #pose-status,
+body.large-pose #fault-state,
+body.large-pose #nav-state {
+  font-size: 11px;
+  padding: 5px 7px;
+}
+body.large-pose .pose-actions button {
+  padding: 7px;
+}
+body.large-pose #pose-times {
+  border-top: 1px solid var(--line);
+  padding-top: 6px;
+  margin-top: 6px;
+  display: flex;
+  justify-content: space-between;
+  color: var(--quiet);
+  font-size: 11px;
+}
+body.large-pose #pose-times time {
+  color: #d5e7f2;
+}
+body.large-pose #pose-data small {
+  font-size: 10px;
+}
+body.large-pose #pose-data b {
+  font-size: 16px;
+}
+body.large-pose #heave-value {
+  font-size: 21px;
+}
+body.large-pose #heave-trace {
+  height: 47px;
+}
+body.large-pose #inspect-grip {
+  display: none;
+}
+#inspect-content:has(.pose-stage) .section {
+  padding: 7px 12px;
+}
+#inspect-content:has(.pose-stage) .sail-row {
+  padding: 3px 0;
+}
+#inspect-content:has(.pose-stage) .sail-num b {
+  font-size: 14px;
+}
+#inspect-content:has(.pose-stage) .receipt {
+  margin-top: 4px;
+}
+#inspect-content:has(.pose-stage) .row + .row {
+  margin-top: 3px;
+}
+#inspect-content:has(.pose-stage) .twocol {
+  margin-top: 6px;
+}
+#inspect-content:has(.pose-stage) .gauge {
+  margin-top: 4px;
+}
+#inspect-content:has(.pose-stage) .focus-title h1 {
+  font-size: 20px;
+}
+@container (max-width:245px) {
+  #pose-data {
+    gap: 2px;
+  }
+  #pose-data > div:not(:first-child) {
+    padding-left: 3px;
+  }
+  #pose-data b {
+    font-size: 12px;
+  }
+  #pose-data small {
+    letter-spacing: 0;
+    font-size: 8.5px;
+  }
+  #pose-status,
+  #nav-state,
+  #fault-state {
+    font-size: 9px;
+  }
+}
+@media (max-width: 1100px) {
+  #inspect-content .bar {
+    gap: 2px;
+    padding-inline: 5px;
+  }
+  body.large-pose:not(.no-inspect) {
+    --right: clamp(355px, 42vw, 470px) !important;
+  }
+  body.large-pose.sim:not(.no-inspect) {
+    --right: 355px !important;
+  }
+}
+@media (max-height: 835px), (max-width: 1100px) {
+  .pose-stage {
+    height: 154px;
+  }
+  #inspect-content:has(.pose-stage) .sail-num b {
+    font-size: 13px;
+  }
+  #inspect-content:has(.pose-stage) .section {
+    padding: 6px 9px;
+  }
+  #heave-row {
+    padding: 3px 0;
+  }
+  #telemetry-panel {
+    margin-top: 5px;
+  }
+}
+@media (max-width: 850px) {
+  body.large-pose:not(.no-inspect):not(.sim) {
+    --right: min(45vw, 355px) !important;
+  }
+  body.large-pose.sim:not(.no-inspect) {
+    --right: 0px !important;
+  }
+}
+@media (max-width: 650px) {
+  body.large-pose:not(.no-inspect):not(.sim) {
+    --right: 0px !important;
+  }
+  body.mobile-info.large-pose #inspect {
+    height: 70%;
+  }
+  body.mobile-info.large-pose #chart {
+    height: 30%;
+  }
+  body.large-pose .pose-stage {
+    height: clamp(186px, 27vh, 248px);
+  }
+  .pose-stage {
+    height: 145px;
+  }
+  #pose-data b {
+    font-size: 14px;
+  }
+  body.large-pose #pose-data b {
+    font-size: 14px;
+  }
+}
+
+.rx-alert {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: var(--amber);
+  color: #261908;
+  font: 700 10px/1 "Segoe UI";
+  width: 12px;
+  height: 12px;
+  margin-right: 5px;
+}
+
+@media(max-width:650px){
+ body.mobile-info.large-pose #legend,body.mobile-info.large-pose #drawbar,body.mobile-info.large-pose #zoom {display:none}
+}

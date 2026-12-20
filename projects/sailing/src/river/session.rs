@@ -44,7 +44,6 @@ impl Simulation {
         }
     }
 
-    #[cfg(target_arch = "wasm32")]
     pub(super) fn schedule(&mut self, helm: Helm) -> Result<Change, &'static str> {
         let period = self.c.control_ms;
         let change = Change {

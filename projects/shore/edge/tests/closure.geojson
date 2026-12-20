@@ -1,0 +1,16 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "closed",
+        "source": "SC-01 synthetic exclusion for local update tests. No survey or field observation."
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [[[-121.4619,45.70085],[-121.4615,45.70085],[-121.4615,45.70115],[-121.4619,45.70115],[-121.4619,45.70085]]]
+      }
+    }
+  ]
+}

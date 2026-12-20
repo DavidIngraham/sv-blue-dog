@@ -273,8 +273,7 @@ label,
   text-decoration: underline;
 }
 .brand b {
-  font: bold 21px Arial;
-  letter-spacing: 0.105em;
+  font: bold 21px Georgia, serif;
 }
 .brand small {
   margin-top: 3px;
@@ -347,6 +346,7 @@ option {
   top: 91px;
   pointer-events: none;
 }
+.location,
 .camera,
 .map {
   pointer-events: auto;
@@ -499,6 +499,184 @@ time {
   display: flex;
   flex-direction: column;
 }
+.skyline .location {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  color: #e9fbff;
+  padding: 10px 14px;
+  border-radius: 10px;
+}
+.location span {
+  color: var(--cyan);
+  font-weight: 650;
+}
+.location small {
+  letter-spacing: 0.03em;
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+}
+.atlas.sheet {
+  width: min(calc(100% - 32px), 1430px);
+  background: #071f2efc;
+  left: 0;
+  right: 0;
+  margin: auto;
+}
+.atlas .atlasBody {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 315px;
+  gap: 22px;
+  padding-top: 16px;
+  overflow: auto;
+  align-items: start;
+}
+.atlas .geoMap svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 9px;
+  touch-action: none;
+  cursor: crosshair;
+  background: #1a2c34;
+}
+.geoMap .label text {
+  font: 600 15px Arial;
+  fill: white;
+  stroke: #102435;
+  stroke-width: 4;
+  paint-order: stroke;
+  pointer-events: none;
+}
+.geoMap .chartKey,
+.geoMap .chartButtons,
+.geoStatus {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  margin: 12px 0;
+}
+.geoMap .chartKey {
+  font-size: 12px;
+  gap: 15px;
+  color: #d1e1eb;
+}
+.chartKey i {
+  display: inline-block;
+  width: 14px;
+  height: 11px;
+  border-radius: 3px;
+  margin-right: 5px;
+  border: 1px solid #ffffff33;
+}
+.geoMap button[aria-pressed="true"] {
+  background: #206459;
+}
+.atlas p,
+.atlas small {
+  line-height: 1.55;
+  letter-spacing: 0;
+  color: #b5cbd7;
+  font-weight: 400;
+}
+.atlas p {
+  font-size: 13px;
+  margin: 10px 0;
+}
+.atlas small {
+  font-size: 12px;
+}
+.geoStatus {
+  font-variant-numeric: tabular-nums;
+  color: var(--cyan);
+  font-size: 13px;
+  gap: 12px;
+}
+.atlas .planning {
+  padding-right: 8px;
+}
+.atlas .planning h3 {
+  margin: 0 0 10px;
+}
+.atlas .planning label {
+  display: flex;
+  flex-direction: column;
+  align-items: start;
+  gap: 6px;
+  margin-bottom: 12px;
+  font-size: 13px;
+}
+.atlas .planning select,
+.atlas .planning input {
+  width: 100%;
+  max-width: none;
+  text-align: left;
+  border: 1px solid #ffffff30;
+  background-color: #143448;
+  color: white;
+  padding: 7px 9px;
+  border-radius: 6px;
+}
+.atlas .planning .geoCourse {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+}
+.atlas .planning .admitted,
+.atlas .planning .withheld {
+  padding: 12px;
+  margin: 14px 0;
+  background: #193c47;
+  color: var(--cyan);
+  border-radius: 7px;
+}
+.atlas .planning .withheld {
+  color: #ffc783;
+  background: #3b3430;
+}
+.atlas .planning .primary {
+  width: 100%;
+}
+.atlas .planning details {
+  margin-top: 16px;
+}
+.atlas .planning summary {
+  margin-bottom: 10px;
+}
+@media (max-width: 970px) {
+  .atlas .atlasBody {
+    grid-template-columns: 1fr;
+  }
+  .location small {
+    display: none;
+  }
+}
+@media (max-width: 740px) {
+  .skyline .location {
+    font-size: 11px;
+    padding: 8px 7px;
+  }
+  .atlas.sheet {
+    inset: 6px;
+    width: calc(100% - 12px);
+    padding: 12px;
+  }
+  .atlas.sheet header {
+    font-size: 15px;
+  }
+  .atlas .geoMap button {
+    font-size: 12px;
+    padding: 7px;
+  }
+  .atlas .geoMap .label text {
+    font-size: 17px;
+  }
+  .atlas .chartKey {
+    gap: 8px;
+    font-size: 11px;
+  }
+}
 .sheet header {
   padding-bottom: 15px;
   border-bottom: 1px solid #ffffff26;
@@ -622,8 +800,9 @@ article small {
   .brand {
     gap: 4px;
   }
-  .brand svg {
-    width: 26px;
+  .brand img {
+    width: 30px;
+    height: auto;
   }
   .mast {
     top: 12px;

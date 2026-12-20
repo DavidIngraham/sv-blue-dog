@@ -23,6 +23,11 @@ KINDS = {"sysml-view", "sysml-report"}
 REPOSITORY = "https://github.com/DavidIngraham/sv-blue-dog"
 SAILING_LAB = "https://davidingraham.github.io/sv-blue-dog/sail.html"
 SOLAR_LAB = "https://davidingraham.github.io/sv-blue-dog/solar.html"
+DEMONSTRATIONS = {
+    "https://davidingraham.github.io/sv-blue-dog/watch/": "watch/",
+    "https://davidingraham.github.io/sv-blue-dog/fleet/?boats=3": "fleet/?boats=3",
+    "https://davidingraham.github.io/sv-blue-dog/fleet/?boats=3&profile=platform": "fleet/?boats=3&profile=platform",
+}
 
 
 def blocks(source):
@@ -173,6 +178,10 @@ def revision():
 
 def page_link(page, target, image, redirects, rev, *, include_archive=True):
     """Resolve authored links against redirects, generated pages, and revision-pinned sources."""
+    if target in DEMONSTRATIONS:
+        route = urlsplit(DEMONSTRATIONS[target])
+        path = posixpath.relpath(route.path, page.parent.as_posix()) + "/"
+        return path + ("?" + route.query if route.query else "")
     if target in (SAILING_LAB, SOLAR_LAB):
         return posixpath.relpath(target.rsplit("/", 1)[1], page.parent.as_posix())
     url = urlsplit(target)
@@ -217,12 +226,13 @@ def document(title, body, home, source, *, story=False):
     """Wrap rendered page content in the site's HTML shell with navigation and source links."""
     base = posixpath.dirname(home)
     logo = escape(posixpath.join(base, "assets/blue-dog.svg"))
+    icon = escape(posixpath.join(base, "assets/blue-dog-small-on-blue.svg"))
     story_url = escape(posixpath.join(base, "restarting-sv-blue-dog.html"))
     story_link = f'<a href="{story_url}">The story</a>' if story else ""
     return f'''<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{escape(title)} · SV Blue Dog</title>
-<link rel="icon" type="image/svg+xml" href="{logo}">
+<link rel="icon" type="image/svg+xml" href="{icon}">
 <link rel="stylesheet" href="{escape(posixpath.join(base, "assets/masthead.css"))}">
 <style>body{{font:17px/1.65 system-ui;max-width:1120px;margin:2rem auto;padding:0 1.2rem;color:#183047}}nav,footer{{font-size:.9rem;padding:1rem 0;border-bottom:1px solid #ccd}}footer{{border-top:1px solid #ccd;border-bottom:0;margin-top:3rem}}main p,main ul,main ol,main dl,main blockquote{{max-width:74ch}}main p:has(>img),main p:has(>a>img){{max-width:none}}main li{{margin-block:.4rem}}h1,h2,h3{{line-height:1.25;max-width:34ch}}pre{{overflow:auto;background:#f4f7fa;padding:1rem}}table{{border-collapse:collapse;display:block;overflow:auto}}td,th{{border:1px solid #bbc;padding:.45rem;text-align:left}}img{{max-width:100%;height:auto}}a{{color:#145b90}}.mermaid{{background:white;text-align:center}}.mermaid svg{{max-width:none;height:auto}}.diagram-viewport{{overflow:auto;border:1px solid #dde;max-height:85vh}}.diagram-controls{{display:flex;gap:.5rem;margin:.4rem 0}}button{{font:inherit;padding:.2rem .7rem}}dt{{font-weight:600}}dd{{margin-bottom:1rem}}.diagram-error{{color:#8b2315}}</style></head>
 <body><nav class="masthead" aria-label="Main">
@@ -306,6 +316,8 @@ def _build(source_dir, output_dir, *, include_archive=False):
         if science_only
         else None,
     )
+    for name in ("blue-dog.svg", "blue-dog-small-on-blue.svg"):
+        shutil.copyfile(ROOT / "brand" / name, assets / name)
     if any("```science-explorer" in s for s in sources):
         from .science_explorer import render as render_science
 
@@ -410,6 +422,11 @@ def _build(source_dir, output_dir, *, include_archive=False):
             encoding="utf-8",
         )
     (output_dir / ".nojekyll").write_text("", encoding="utf-8")
+    demonstrations = None
+    if any(url in source for url in DEMONSTRATIONS for source in sources):
+        from tools.shore.pages import stage
+
+        demonstrations = stage(output_dir)
     (output_dir / "build.json").write_text(
         json.dumps(
             {
@@ -417,6 +434,7 @@ def _build(source_dir, output_dir, *, include_archive=False):
                 "pages": sorted(rendered),
                 "viewCount": len(selected),
                 "modelScope": "SC-01" if science_only else "combined",
+                "demonstrations": demonstrations,
             },
             indent=2,
         )

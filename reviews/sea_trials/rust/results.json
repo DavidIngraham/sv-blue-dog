@@ -1,0 +1,2227 @@
+{
+  "fixture": "SC-01-PV2-960 inhibited host and emulated bench",
+  "runtime": "df402e904b2d227aef4718b908adcf3630241706",
+  "rustc": "rustc 1.99.0 (b940084d7 2026-09-28)",
+  "rehearsal": {
+    "clock": "station UTC; synthetic VC1 scheduling and missing sensors",
+    "grant_to_queue_us": [
+      4622,
+      3916,
+      4609
+    ],
+    "inhibited_sha256": "42b44606fcaa9bd5fd2acc87baea7bbcd4f4f0faf4fd05f944dcfcff1f564c6d",
+    "outputs": false,
+    "private_events": 5,
+    "receipts": [
+      "receipt_applied",
+      "receipt_rejected",
+      "receipt_applied",
+      "receipt_applied"
+    ],
+    "replayed_feedback": 5,
+    "reviewed": 3,
+    "station_sha256": "0ee82c52adae0c78ad6681d3f446e711cce17d9d7ef03bc7605251c6e6390472",
+    "synthetic": {
+      "command_to_queue_us": 2804,
+      "demo": true,
+      "goal": {
+        "lat_deg": 45.715,
+        "lon_deg": -121.4934849
+      },
+      "output": false,
+      "proposed_rad": [
+        0.6386016607284546,
+        -0.060621682554483414
+      ],
+      "reviewed_chart": "165c3c19a68faa4798ecf1bacd16d3544163177d42d02721faeff83378c4c434",
+      "route_m": 40.0,
+      "stop_to_queue_us": 564,
+      "trial": "one inhibited proposal, signed stop, no voyage"
+    },
+    "visible_tracks": 0
+  },
+  "u575zi": {
+    "board": {
+      "target": "thumbv8m.main-none-eabihf",
+      "emulator": "2.1.4",
+      "image_sha256": "3033458776b664eed692303726951f1d26f2dd001370dd7cb7d1b72b072e22e4",
+      "image_bytes": 125728,
+      "static_end_offset": 17188,
+      "stack_budget_bytes": 49152,
+      "observed_stack_bytes": 7648,
+      "observed_stack_gap_bytes": 171772,
+      "system_registers": [
+        "0xe000e010",
+        "0xe000e014",
+        "0xe000e018",
+        "0xe000ed88"
+      ],
+      "across_wrap_issued_low_ms": [
+        4294967280,
+        84,
+        184,
+        284
+      ],
+      "drained_slots": 32,
+      "overrun_slots": 33,
+      "overrun_latched": true,
+      "late_grant_ms": 201,
+      "late_retrieval": true
+    },
+    "region-bench": {
+      "target": "thumbv8m.main-none-eabihf",
+      "emulator": "2.1.4",
+      "image_sha256": "b15ec20aaed229cf18e41ef954effdeef4746c30c09c3350cbd454fb1cfb6d7f",
+      "image_bytes": 179896,
+      "static_end_offset": 113296,
+      "stack_budget_bytes": 49152,
+      "observed_stack_bytes": 33456,
+      "observed_stack_gap_bytes": 49856,
+      "system_registers": [
+        "0xe000e010",
+        "0xe000e014",
+        "0xe000e018",
+        "0xe000ed88"
+      ],
+      "inhibited": [
+        "missing",
+        "revision",
+        "short_read",
+        "timeout"
+      ],
+      "missing_media_timeout_ms": 10
+    },
+    "vc1-dry": {
+      "target": "thumbv8m.main-none-eabihf",
+      "emulator": "2.1.4",
+      "image_sha256": "c04b0625fd69d13855ec2f160314585fa49709dff26cacce86d5d15767d82515",
+      "image_bytes": 208288,
+      "static_end_offset": 15792,
+      "stack_budget_bytes": 49152,
+      "observed_stack_bytes": 26840,
+      "observed_stack_gap_bytes": 153976,
+      "system_registers": [
+        "0xe000ed88"
+      ],
+      "nominal": {
+        "boot": 1,
+        "capture_ms": 5100,
+        "controller": "Sail",
+        "dispatch_ms": 5100,
+        "faults": 0,
+        "fixture": "vc1-dry",
+        "heave_m": null,
+        "loss_ms": 0,
+        "nav_ms": 5050,
+        "outputs": false,
+        "packets": 8,
+        "proposal_rad": [
+          0.6386016607284546,
+          -0.060621682554483414
+        ],
+        "requests": [
+          1,
+          1
+        ],
+        "seq": 1,
+        "status_shaft_rad": [
+          0.0,
+          0.0
+        ],
+        "vessel": 1,
+        "wind_mps": 3.753495693206787,
+        "wind_ms": 5050
+      },
+      "fault": {
+        "boot": 1,
+        "capture_ms": 5200,
+        "controller": "Retrieve",
+        "dispatch_ms": 5200,
+        "faults": 4704,
+        "fixture": "vc1-dry",
+        "heave_m": null,
+        "loss_ms": 5200,
+        "nav_ms": 5150,
+        "outputs": false,
+        "packets": 5,
+        "proposal_rad": null,
+        "requests": null,
+        "seq": 2,
+        "status_shaft_rad": [
+          0.0,
+          null
+        ],
+        "vessel": 1,
+        "wind_mps": null,
+        "wind_ms": null
+      }
+    }
+  },
+  "w1_image": "fe89ce58fa621b7d6cf48f3c859685548f0c45d8a589016134bcf3d716401de0",
+  "wet_diagnostics": {
+    "cases": [
+      {
+        "attempts": 29,
+        "case": {
+          "east_m": 40,
+          "north_m": 0,
+          "profile": "science",
+          "seed": 4201,
+          "site": "Hood River Bridge",
+          "trim": 0,
+          "weather": "nominal"
+        },
+        "charged_j": 0.040259474749999975,
+        "first_available_again_ms": 9500,
+        "first_unavailable_grant_ms": 8500,
+        "first_wire_rejection_ms": 7800,
+        "fixed_schedule_intersection_loss_ms": 8500,
+        "fixed_schedule_intersection_return_ms": 9500,
+        "last_grant_ms": 9500,
+        "max_consecutive_wire_rejections": 5,
+        "next_wire_pass_ms": 9400,
+        "pending_at_cut": 0,
+        "solver_head_pass": 26,
+        "solver_solutions": 23,
+        "solver_solutions_passing_wire": 23,
+        "wire_pass_after_solver_head": 24,
+        "wire_rejected_after_solver_head_pass": [
+          {
+            "capture_ms": 8400,
+            "gap_mps": 1.042061509243676,
+            "solver_solution_at_next_grant": false,
+            "spread_us": 0.25
+          },
+          {
+            "capture_ms": 9200,
+            "gap_mps": 1.214940395351079,
+            "solver_solution_at_next_grant": false,
+            "spread_us": 0.25
+          }
+        ]
+      },
+      {
+        "attempts": 29,
+        "case": {
+          "east_m": 40,
+          "north_m": 0,
+          "profile": "platform",
+          "seed": 4201,
+          "site": "Hood River Bridge",
+          "trim": 0,
+          "weather": "nominal"
+        },
+        "charged_j": 0.040259474749999975,
+        "first_available_again_ms": 9500,
+        "first_unavailable_grant_ms": 8500,
+        "first_wire_rejection_ms": 7800,
+        "fixed_schedule_intersection_loss_ms": 8500,
+        "fixed_schedule_intersection_return_ms": null,
+        "last_grant_ms": 9500,
+        "max_consecutive_wire_rejections": 6,
+        "next_wire_pass_ms": null,
+        "pending_at_cut": 0,
+        "solver_head_pass": 26,
+        "solver_solutions": 23,
+        "solver_solutions_passing_wire": 22,
+        "wire_pass_after_solver_head": 23,
+        "wire_rejected_after_solver_head_pass": [
+          {
+            "capture_ms": 8200,
+            "gap_mps": 0.5203141413502181,
+            "solver_solution_at_next_grant": false,
+            "spread_us": 0.25
+          },
+          {
+            "capture_ms": 8400,
+            "gap_mps": 1.0425488517408295,
+            "solver_solution_at_next_grant": false,
+            "spread_us": 0.25
+          },
+          {
+            "capture_ms": 9400,
+            "gap_mps": 0.5203196343530188,
+            "solver_solution_at_next_grant": true,
+            "spread_us": 0.12500000000005684
+          }
+        ]
+      },
+      {
+        "attempts": 35,
+        "case": {
+          "east_m": 40,
+          "north_m": 0,
+          "profile": "science",
+          "seed": 4203,
+          "site": "Hood River Bridge",
+          "trim": 0,
+          "weather": "nominal"
+        },
+        "charged_j": 0.048589021249999954,
+        "first_available_again_ms": null,
+        "first_unavailable_grant_ms": null,
+        "first_wire_rejection_ms": null,
+        "fixed_schedule_intersection_loss_ms": null,
+        "fixed_schedule_intersection_return_ms": null,
+        "last_grant_ms": 12000,
+        "max_consecutive_wire_rejections": 0,
+        "next_wire_pass_ms": null,
+        "pending_at_cut": 1,
+        "solver_head_pass": 35,
+        "solver_solutions": 33,
+        "solver_solutions_passing_wire": 33,
+        "wire_pass_after_solver_head": 35,
+        "wire_rejected_after_solver_head_pass": []
+      },
+      {
+        "attempts": 35,
+        "case": {
+          "east_m": 40,
+          "north_m": 0,
+          "profile": "platform",
+          "seed": 4203,
+          "site": "Hood River Bridge",
+          "trim": 0,
+          "weather": "nominal"
+        },
+        "charged_j": 0.048589021249999954,
+        "first_available_again_ms": null,
+        "first_unavailable_grant_ms": null,
+        "first_wire_rejection_ms": null,
+        "fixed_schedule_intersection_loss_ms": null,
+        "fixed_schedule_intersection_return_ms": null,
+        "last_grant_ms": 12000,
+        "max_consecutive_wire_rejections": 0,
+        "next_wire_pass_ms": null,
+        "pending_at_cut": 1,
+        "solver_head_pass": 35,
+        "solver_solutions": 33,
+        "solver_solutions_passing_wire": 33,
+        "wire_pass_after_solver_head": 35,
+        "wire_rejected_after_solver_head_pass": []
+      },
+      {
+        "attempts": 37,
+        "case": {
+          "east_m": 40,
+          "north_m": 0,
+          "profile": "science",
+          "seed": 4204,
+          "site": "Hood River Bridge",
+          "trim": 0,
+          "weather": "nominal"
+        },
+        "charged_j": 0.05136553674999995,
+        "first_available_again_ms": null,
+        "first_unavailable_grant_ms": null,
+        "first_wire_rejection_ms": 4200,
+        "fixed_schedule_intersection_loss_ms": 8300,
+        "fixed_schedule_intersection_return_ms": 8700,
+        "last_grant_ms": 12000,
+        "max_consecutive_wire_rejections": 2,
+        "next_wire_pass_ms": 4600,
+        "pending_at_cut": 1,
+        "solver_head_pass": 37,
+        "solver_solutions": 34,
+        "solver_solutions_passing_wire": 30,
+        "wire_pass_after_solver_head": 33,
+        "wire_rejected_after_solver_head_pass": [
+          {
+            "capture_ms": 4200,
+            "gap_mps": 0.5185196497646909,
+            "solver_solution_at_next_grant": true,
+            "spread_us": 0.06249999999994316
+          },
+          {
+            "capture_ms": 7600,
+            "gap_mps": 0.5210328592949041,
+            "solver_solution_at_next_grant": true,
+            "spread_us": 0.06249999999994316
+          },
+          {
+            "capture_ms": 8000,
+            "gap_mps": 0.52103761968102,
+            "solver_solution_at_next_grant": true,
+            "spread_us": 0.0625
+          },
+          {
+            "capture_ms": 9400,
+            "gap_mps": 0.5189855971091832,
+            "solver_solution_at_next_grant": true,
+            "spread_us": 0.06249999999994316
+          }
+        ]
+      },
+      {
+        "attempts": 37,
+        "case": {
+          "east_m": 40,
+          "north_m": 0,
+          "profile": "platform",
+          "seed": 4204,
+          "site": "Hood River Bridge",
+          "trim": 0,
+          "weather": "nominal"
+        },
+        "charged_j": 0.05136553674999995,
+        "first_available_again_ms": null,
+        "first_unavailable_grant_ms": null,
+        "first_wire_rejection_ms": null,
+        "fixed_schedule_intersection_loss_ms": null,
+        "fixed_schedule_intersection_return_ms": null,
+        "last_grant_ms": 12000,
+        "max_consecutive_wire_rejections": 0,
+        "next_wire_pass_ms": null,
+        "pending_at_cut": 1,
+        "solver_head_pass": 37,
+        "solver_solutions": 35,
+        "solver_solutions_passing_wire": 35,
+        "wire_pass_after_solver_head": 37,
+        "wire_rejected_after_solver_head_pass": []
+      },
+      {
+        "attempts": 34,
+        "case": {
+          "east_m": 40,
+          "north_m": 0,
+          "profile": "science",
+          "seed": 4201,
+          "site": "Hood River Bridge",
+          "trim": 0,
+          "weather": "calm"
+        },
+        "charged_j": 0.04720076349999996,
+        "first_available_again_ms": null,
+        "first_unavailable_grant_ms": null,
+        "first_wire_rejection_ms": 11200,
+        "fixed_schedule_intersection_loss_ms": null,
+        "fixed_schedule_intersection_return_ms": null,
+        "last_grant_ms": 12000,
+        "max_consecutive_wire_rejections": 1,
+        "next_wire_pass_ms": 11600,
+        "pending_at_cut": 1,
+        "solver_head_pass": 34,
+        "solver_solutions": 32,
+        "solver_solutions_passing_wire": 31,
+        "wire_pass_after_solver_head": 33,
+        "wire_rejected_after_solver_head_pass": [
+          {
+            "capture_ms": 11200,
+            "gap_mps": 0.5187518750346727,
+            "solver_solution_at_next_grant": true,
+            "spread_us": 0.06249999999994316
+          }
+        ]
+      },
+      {
+        "attempts": 35,
+        "case": {
+          "east_m": 40,
+          "north_m": 0,
+          "profile": "platform",
+          "seed": 4201,
+          "site": "Hood River Bridge",
+          "trim": 0,
+          "weather": "calm"
+        },
+        "charged_j": 0.048589021249999954,
+        "first_available_again_ms": null,
+        "first_unavailable_grant_ms": null,
+        "first_wire_rejection_ms": null,
+        "fixed_schedule_intersection_loss_ms": null,
+        "fixed_schedule_intersection_return_ms": null,
+        "last_grant_ms": 12000,
+        "max_consecutive_wire_rejections": 0,
+        "next_wire_pass_ms": null,
+        "pending_at_cut": 1,
+        "solver_head_pass": 35,
+        "solver_solutions": 33,
+        "solver_solutions_passing_wire": 33,
+        "wire_pass_after_solver_head": 35,
+        "wire_rejected_after_solver_head_pass": []
+      }
+    ],
+    "hardware_measured": false,
+    "inhibited_grants": [
+      {
+        "accepted_ms": 7400,
+        "fault": "Absent",
+        "last_dry_request_ms": 8400,
+        "motion": false,
+        "retrieve_ms": 8500,
+        "sticky_boot": 2
+      },
+      {
+        "accepted_ms": 7400,
+        "fault": "Rejected",
+        "last_dry_request_ms": 7800,
+        "motion": false,
+        "retrieve_ms": 7900,
+        "sticky_boot": 2
+      },
+      {
+        "accepted_ms": 7400,
+        "fault": "Corrupt",
+        "last_dry_request_ms": 7800,
+        "motion": false,
+        "retrieve_ms": 7900,
+        "sticky_boot": 2
+      },
+      {
+        "accepted_ms": 7400,
+        "fault": "Repeated",
+        "last_dry_request_ms": 7800,
+        "motion": false,
+        "retrieve_ms": 7900,
+        "sticky_boot": 2
+      },
+      {
+        "accepted_ms": 7400,
+        "fault": "Power",
+        "last_dry_request_ms": 7800,
+        "motion": false,
+        "retrieve_ms": 7900,
+        "sticky_boot": 2
+      }
+    ],
+    "solver": "0c20c931a4a378a8837db52965f67bec652fc5101949aa7f2f9c48faa95276b0"
+  },
+  "payload_duty": {
+    "blank": {
+      "interrupted_or_missed": 0,
+      "payload_wh": 0.0,
+      "post_warmup_observed_s": 0,
+      "post_warmup_plus_one_response_s": 0,
+      "powered_s": 0,
+      "service": {
+        "accepted": 0,
+        "commissioned_utc": 1800000000,
+        "elapsed_s": 1209600,
+        "longest_miss": 0,
+        "observed_utc": 1801209600,
+        "profile": "platform",
+        "qualified": false,
+        "scheduled": 0,
+        "v": 1
+      },
+      "uninterrupted_slots": 0
+    },
+    "blank_id": "SC-01-PV2-960-BLANK",
+    "continuous": {
+      "interrupted_or_missed": 0,
+      "payload_wh": 3360.0,
+      "post_warmup_observed_s": 16795,
+      "post_warmup_plus_one_response_s": 16792,
+      "powered_s": 1209600,
+      "service": {
+        "accepted": 0,
+        "commissioned_utc": 1800000000,
+        "elapsed_s": 1209600,
+        "longest_miss": 56,
+        "observed_utc": 1801209600,
+        "profile": "science",
+        "qualified": false,
+        "scheduled": 56,
+        "v": 1
+      },
+      "uninterrupted_slots": 56
+    },
+    "hardware_measured": false,
+    "interruptions": {
+      "ready_since_s": [
+        5,
+        14,
+        22,
+        30,
+        33,
+        42,
+        43205
+      ],
+      "totals": {
+        "interrupted_or_missed": 2,
+        "payload_wh": 1.663888888888889,
+        "post_warmup_observed_s": 569,
+        "post_warmup_plus_one_response_s": 557,
+        "powered_s": 599,
+        "service": {
+          "accepted": 0,
+          "commissioned_utc": 1800000000,
+          "elapsed_s": 43500,
+          "longest_miss": 3,
+          "observed_utc": 1800043500,
+          "profile": "science",
+          "qualified": false,
+          "scheduled": 3,
+          "v": 1
+        },
+        "uninterrupted_slots": 1
+      }
+    },
+    "off": {
+      "interrupted_or_missed": 56,
+      "payload_wh": 0.0,
+      "post_warmup_observed_s": 0,
+      "post_warmup_plus_one_response_s": 0,
+      "powered_s": 0,
+      "service": {
+        "accepted": 0,
+        "commissioned_utc": 1800000000,
+        "elapsed_s": 1209600,
+        "longest_miss": 56,
+        "observed_utc": 1801209600,
+        "profile": "science",
+        "qualified": false,
+        "scheduled": 56,
+        "v": 1
+      },
+      "uninterrupted_slots": 0
+    },
+    "output": false,
+    "runtime": "df402e904b2d227aef4718b908adcf3630241706",
+    "scheduled": {
+      "interrupted_or_missed": 0,
+      "payload_wh": 46.666666666666664,
+      "post_warmup_observed_s": 16520,
+      "post_warmup_plus_one_response_s": 16352,
+      "powered_s": 16800,
+      "service": {
+        "accepted": 0,
+        "commissioned_utc": 1800000000,
+        "elapsed_s": 1209600,
+        "longest_miss": 56,
+        "observed_utc": 1801209600,
+        "profile": "science",
+        "qualified": false,
+        "scheduled": 56,
+        "v": 1
+      },
+      "uninterrupted_slots": 56
+    },
+    "science_id": "SC-01-PV2-960",
+    "stationary_witness_trip_ms": 3600,
+    "stops": [
+      {
+        "expired_review": false,
+        "faults": [
+          "Ingress monitor",
+          "Controller"
+        ],
+        "main_bay_water": true,
+        "offline_unique": 12,
+        "preconditioned_s": 5,
+        "retained_loss_boot": 1,
+        "retained_loss_ms": 6100,
+        "retrieve_boot_ms": 6100,
+        "retry_boot": 2,
+        "retry_faults": [
+          "Wing",
+          "Helm",
+          "Wind sensor",
+          "AIS",
+          "Ingress monitor",
+          "Power",
+          "Watch",
+          "Observation",
+          "Authority",
+          "Reset",
+          "Controller"
+        ],
+        "retry_inhibited": true,
+        "start_boot_ms": 5100,
+        "totals": {
+          "interrupted_or_missed": 1,
+          "payload_wh": 0.016666666666666666,
+          "post_warmup_observed_s": 1,
+          "post_warmup_plus_one_response_s": 0,
+          "powered_s": 6,
+          "service": {
+            "accepted": 0,
+            "commissioned_utc": 1800000000,
+            "elapsed_s": 300,
+            "longest_miss": 1,
+            "observed_utc": 1800000300,
+            "profile": "science",
+            "qualified": false,
+            "scheduled": 1,
+            "v": 1
+          },
+          "uninterrupted_slots": 0
+        }
+      },
+      {
+        "expired_review": false,
+        "faults": [
+          "Ingress monitor",
+          "Controller"
+        ],
+        "main_bay_water": null,
+        "offline_unique": 12,
+        "preconditioned_s": 5,
+        "retained_loss_boot": 1,
+        "retained_loss_ms": 6100,
+        "retrieve_boot_ms": 6100,
+        "retry_boot": 2,
+        "retry_faults": [
+          "Wing",
+          "Helm",
+          "Wind sensor",
+          "AIS",
+          "Ingress monitor",
+          "Power",
+          "Watch",
+          "Observation",
+          "Authority",
+          "Reset",
+          "Controller"
+        ],
+        "retry_inhibited": true,
+        "start_boot_ms": 5100,
+        "totals": {
+          "interrupted_or_missed": 1,
+          "payload_wh": 0.016666666666666666,
+          "post_warmup_observed_s": 1,
+          "post_warmup_plus_one_response_s": 0,
+          "powered_s": 6,
+          "service": {
+            "accepted": 0,
+            "commissioned_utc": 1800000000,
+            "elapsed_s": 300,
+            "longest_miss": 1,
+            "observed_utc": 1800000300,
+            "profile": "science",
+            "qualified": false,
+            "scheduled": 1,
+            "v": 1
+          },
+          "uninterrupted_slots": 0
+        }
+      },
+      {
+        "expired_review": true,
+        "faults": [
+          "Wing",
+          "Helm",
+          "Observation",
+          "Authority",
+          "Controller"
+        ],
+        "main_bay_water": false,
+        "offline_unique": 12,
+        "preconditioned_s": 5,
+        "retained_loss_boot": 1,
+        "retained_loss_ms": 6100,
+        "retrieve_boot_ms": 6100,
+        "retry_boot": 2,
+        "retry_faults": [
+          "Wing",
+          "Helm",
+          "Wind sensor",
+          "AIS",
+          "Power",
+          "Watch",
+          "Observation",
+          "Authority",
+          "Reset",
+          "Controller"
+        ],
+        "retry_inhibited": true,
+        "start_boot_ms": 5100,
+        "totals": {
+          "interrupted_or_missed": 1,
+          "payload_wh": 0.016666666666666666,
+          "post_warmup_observed_s": 1,
+          "post_warmup_plus_one_response_s": 0,
+          "powered_s": 6,
+          "service": {
+            "accepted": 0,
+            "commissioned_utc": 1800000000,
+            "elapsed_s": 300,
+            "longest_miss": 1,
+            "observed_utc": 1800000300,
+            "profile": "science",
+            "qualified": false,
+            "scheduled": 1,
+            "v": 1
+          },
+          "uninterrupted_slots": 0
+        }
+      }
+    ]
+  },
+  "n1": {
+    "control-2-0": {
+      "cut": 2,
+      "unaligned": false,
+      "instructions": [
+        123200,
+        126067,
+        129248,
+        130385,
+        131161,
+        130136,
+        126746,
+        125375,
+        123530
+      ],
+      "frames": [
+        "1 3145 0422acf723a747cfe3e118c7a774441509e9c19cf8",
+        "0 3715 042eb82a5a624a7828ff2b90991c9451f8d3843893"
+      ],
+      "states": "4a6575809bc4935c7f3a8b4d229f8492d3c6fe65b949cf4bbecf291427022c07",
+      "code": "eada7c3f3e04598ecfb69fb0fb862c5a98f585da8ca98d1548c97182e2738d99",
+      "iq": "da816ca79677355bd69b4f114f003d6421c0e5fb0b5b3d5bec4adfb435d1444b"
+    },
+    "2000Hz-2-0": {
+      "cut": 2,
+      "unaligned": false,
+      "instructions": [
+        122804,
+        126255,
+        127185,
+        128136,
+        128851,
+        127887,
+        126052,
+        125367,
+        123530
+      ],
+      "frames": [
+        "1 3150 0422acf723a747cfe3e118c7a774441509e9c19cf8",
+        "0 3715 042eb82a5a624a7828ff2b90991c9451f8d3843893"
+      ],
+      "states": "8b29fdb5198ca6f0e0fc7cf53b839de1c2c872cdcaba5ff7e37f64a4800e252f",
+      "code": "eada7c3f3e04598ecfb69fb0fb862c5a98f585da8ca98d1548c97182e2738d99",
+      "iq": "15b3053088ca89958d8661ae795af657ae3f095a98a2b2c01f4928ae60b54e68"
+    },
+    "noise_only-2-0": {
+      "cut": 2,
+      "unaligned": false,
+      "instructions": [
+        123148,
+        123503,
+        124188,
+        122791,
+        124456,
+        123432,
+        123324,
+        124407,
+        123530
+      ],
+      "frames": [],
+      "states": "a769ccd28f4aa6212b2ca0887908d7d9231ece91d1cdd3302eda777ab2020b8d",
+      "code": "eada7c3f3e04598ecfb69fb0fb862c5a98f585da8ca98d1548c97182e2738d99",
+      "iq": "953dffec45b420e167fdc3a176cc09e06c4e3a50b968f2e4ebcaf53d39691a93"
+    },
+    "long-2-0": {
+      "cut": 2,
+      "unaligned": false,
+      "instructions": [
+        121986,
+        130795,
+        135717,
+        134745,
+        135700,
+        134650,
+        134560,
+        135595,
+        134809,
+        135353,
+        122041,
+        122054,
+        122914
+      ],
+      "frames": [
+        "0 5060 4cff000f8903ff000f8903ff000f8903ff000f8903ff000f8903ff000f8903ff000f8903ff000f",
+        "1 5060 4cff000f8903ff000f8903ff000f8903ff000f8903ff000f8903ff000f8903ff000f8903ff000f"
+      ],
+      "states": "126fc73a37617074f935a733abce8f8d63078cc5ef128e0cc7cd18e375be1550",
+      "code": "eada7c3f3e04598ecfb69fb0fb862c5a98f585da8ca98d1548c97182e2738d99",
+      "iq": "825120eff7fc6515f6b69b29d1a5d549f0077cef55448ed957d534cb82a3ebce"
+    },
+    "long-1-0": {
+      "cut": 1,
+      "unaligned": false,
+      "instructions": [
+        125855,
+        134638,
+        139586,
+        138588,
+        139566,
+        138519,
+        138403,
+        139463,
+        138652,
+        139219,
+        125910,
+        125898,
+        126782
+      ],
+      "frames": [
+        "0 5060 4cff000f8903ff000f8903ff000f8903ff000f8903ff000f8903ff000f8903ff000f8903ff000f",
+        "1 5060 4cff000f8903ff000f8903ff000f8903ff000f8903ff000f8903ff000f8903ff000f8903ff000f"
+      ],
+      "states": "126fc73a37617074f935a733abce8f8d63078cc5ef128e0cc7cd18e375be1550",
+      "code": "eada7c3f3e04598ecfb69fb0fb862c5a98f585da8ca98d1548c97182e2738d99",
+      "iq": "4af8e6a02514bba01cdcd944ea10aa56d1a6dc5331088f96f8605a9b493ae4ea"
+    },
+    "long-1-1": {
+      "cut": 1,
+      "unaligned": true,
+      "instructions": [
+        125855,
+        134638,
+        139586,
+        138588,
+        139566,
+        138519,
+        138403,
+        139463,
+        138652,
+        139219,
+        125910,
+        125898,
+        126782
+      ],
+      "frames": [
+        "0 5060 4cff000f8903ff000f8903ff000f8903ff000f8903ff000f8903ff000f8903ff000f8903ff000f",
+        "1 5060 4cff000f8903ff000f8903ff000f8903ff000f8903ff000f8903ff000f8903ff000f8903ff000f"
+      ],
+      "states": "126fc73a37617074f935a733abce8f8d63078cc5ef128e0cc7cd18e375be1550",
+      "code": "eada7c3f3e04598ecfb69fb0fb862c5a98f585da8ca98d1548c97182e2738d99",
+      "iq": "4af8e6a02514bba01cdcd944ea10aa56d1a6dc5331088f96f8605a9b493ae4ea"
+    },
+    "long-2-1": {
+      "cut": 2,
+      "unaligned": true,
+      "instructions": [
+        121986,
+        130795,
+        135717,
+        134745,
+        135700,
+        134650,
+        134560,
+        135595,
+        134809,
+        135353,
+        122041,
+        122054,
+        122914
+      ],
+      "frames": [
+        "0 5060 4cff000f8903ff000f8903ff000f8903ff000f8903ff000f8903ff000f8903ff000f8903ff000f",
+        "1 5060 4cff000f8903ff000f8903ff000f8903ff000f8903ff000f8903ff000f8903ff000f8903ff000f"
+      ],
+      "states": "126fc73a37617074f935a733abce8f8d63078cc5ef128e0cc7cd18e375be1550",
+      "code": "eada7c3f3e04598ecfb69fb0fb862c5a98f585da8ca98d1548c97182e2738d99",
+      "iq": "825120eff7fc6515f6b69b29d1a5d549f0077cef55448ed957d534cb82a3ebce"
+    },
+    "clip-2-0": {
+      "cut": 2,
+      "unaligned": false,
+      "instructions": [
+        124052,
+        125890,
+        129310,
+        130448,
+        131285,
+        130197,
+        126981,
+        125887,
+        124165
+      ],
+      "frames": [
+        "1 3150 0422acf723a747cfe3e118c7a774441509e9c19cf8",
+        "0 3715 042eb82a5a624a7828ff2b90991c9451f8d3843893"
+      ],
+      "states": "9d81177f0eb4ad2269819916ff11299c0e6bbaa6759009971bcc0c2798afc4db",
+      "code": "eada7c3f3e04598ecfb69fb0fb862c5a98f585da8ca98d1548c97182e2738d99",
+      "iq": "311172de6ffeb3fe6a682e9bb5167cf8a4cb2566ac3e687602aff85d6e550770"
+    },
+    "noise16-2-0": {
+      "cut": 2,
+      "unaligned": false,
+      "instructions": [
+        122995,
+        126097,
+        129248,
+        130385,
+        131163,
+        130138,
+        126421,
+        125544,
+        123770
+      ],
+      "frames": [
+        "1 3150 0422acf723a747cfe3e118c7a774441509e9c19cf8",
+        "0 3715 042eb82a5a624a7828ff2b90991c9451f8d3843893"
+      ],
+      "states": "1568d8076a5fa9e4be20157ea9e8a53b0219f260040714887eaf6765573a7b3f",
+      "code": "eada7c3f3e04598ecfb69fb0fb862c5a98f585da8ca98d1548c97182e2738d99",
+      "iq": "5cd964fedbd02ceaae2c829f79b3cece114439f252b68c59248fa74ec23d4014"
+    },
+    "noise24-2-0": {
+      "cut": 2,
+      "unaligned": false,
+      "instructions": [
+        123253,
+        126338,
+        130582,
+        132635,
+        133435,
+        132370,
+        128978,
+        126192,
+        123455
+      ],
+      "frames": [
+        "1 3145 0422acf723a747cfe3e118c7a774441509e9c19cf8",
+        "0 3715 042eb82a5a624a7828ff2b90991c9451f8d3843893"
+      ],
+      "states": "043d3f3d8d789de7f3e0d784249e00c2039b5dcf93e19966142323928bf02d87",
+      "code": "eada7c3f3e04598ecfb69fb0fb862c5a98f585da8ca98d1548c97182e2738d99",
+      "iq": "c7233a802d33e8c844e39c4a98a21cb82fe9cbdc51f2b482c8957e2ef3571621"
+    },
+    "weak0-55-2-0": {
+      "cut": 2,
+      "unaligned": false,
+      "instructions": [
+        121894,
+        126493,
+        131992,
+        134074,
+        134869,
+        133889,
+        127837,
+        124095,
+        121898
+      ],
+      "frames": [
+        "1 3145 0422acf723a747cfe3e118c7a774441509e9c19cf8",
+        "0 3715 042eb82a5a624a7828ff2b90991c9451f8d3843893"
+      ],
+      "states": "9c4586d16a4011dfba605c4065d66524fc03abe62af2323edce7c44dd9d60657",
+      "code": "eada7c3f3e04598ecfb69fb0fb862c5a98f585da8ca98d1548c97182e2738d99",
+      "iq": "d48ad0daa6d7c1884e75cf86ef4ff22ce31f2116389482bd14ed3732e26d0ee5"
+    },
+    "weak1-55-2-0": {
+      "cut": 2,
+      "unaligned": false,
+      "instructions": [
+        121051,
+        125085,
+        131079,
+        134067,
+        134831,
+        133862,
+        130143,
+        125597,
+        121898
+      ],
+      "frames": [
+        "1 3145 0422acf723a747cfe3e118c7a774441509e9c19cf8",
+        "0 3710 042eb82a5a624a7828ff2b90991c9451f8d3843893"
+      ],
+      "states": "3fb408fb4c69ffff78c93232d26a71ac793ac5871ed8faa9b91e43f91568966d",
+      "code": "eada7c3f3e04598ecfb69fb0fb862c5a98f585da8ca98d1548c97182e2738d99",
+      "iq": "a8cac26db3d76ba41f196f2f1d59a0221d3d54011b02e06a50e814aff2a6f2b8"
+    },
+    "weak0-60-2-0": {
+      "cut": 2,
+      "unaligned": false,
+      "instructions": [
+        121913,
+        126510,
+        130655,
+        131823,
+        132645,
+        131579,
+        125584,
+        123482,
+        121909
+      ],
+      "frames": [
+        "1 3145 0422acf723a747cfe3e118c7a774441509e9c19cf8"
+      ],
+      "states": "7fcedef4f3771298daababbc9c077a50c91de28d74d27f7563c9a27035e9a01d",
+      "code": "eada7c3f3e04598ecfb69fb0fb862c5a98f585da8ca98d1548c97182e2738d99",
+      "iq": "5b1f96b453cd4a0f35a127dd33ae912ee8c02bda33401e21f6fc72ba234d86c6"
+    },
+    "weak1-60-2-0": {
+      "cut": 2,
+      "unaligned": false,
+      "instructions": [
+        120796,
+        125075,
+        131094,
+        134068,
+        134831,
+        133864,
+        129908,
+        125648,
+        121945
+      ],
+      "frames": [
+        "0 3710 042eb82a5a624a7828ff2b90991c9451f8d3843893"
+      ],
+      "states": "dd9079b52719827d78ac8ac241d55e42ae7d580b5435317d0df2b42077b8cfcd",
+      "code": "eada7c3f3e04598ecfb69fb0fb862c5a98f585da8ca98d1548c97182e2738d99",
+      "iq": "056c91491eef873d7bdf64f5da109aa0b80b4d47e3448a6d3335006312846196"
+    },
+    "combined0-2-0": {
+      "cut": 2,
+      "unaligned": false,
+      "instructions": [
+        121716,
+        125322,
+        128832,
+        129965,
+        130746,
+        129723,
+        125726,
+        123793,
+        121922
+      ],
+      "frames": [
+        "1 3145 0422acf723a747cfe3e118c7a774441509e9c19cf8",
+        "0 3715 042eb82a5a624a7828ff2b90991c9451f8d3843893"
+      ],
+      "states": "6948ecb45d904404e02e86651d98af34757582e597ae1a9b015d9714eb0f97a5",
+      "code": "eada7c3f3e04598ecfb69fb0fb862c5a98f585da8ca98d1548c97182e2738d99",
+      "iq": "b8f664804c2320ce3928d91f7c29e8c8c0fda95663c08670cfdfd2443928888c"
+    },
+    "combined1-2-0": {
+      "cut": 2,
+      "unaligned": false,
+      "instructions": [
+        121522,
+        125209,
+        131453,
+        134472,
+        135241,
+        134257,
+        130062,
+        125581,
+        121922
+      ],
+      "frames": [
+        "1 3150 0422acf723a747cfe3e118c7a774441509e9c19cf8",
+        "0 3710 042eb82a5a624a7828ff2b90991c9451f8d3843893"
+      ],
+      "states": "bc4533964b5801118d386e84ecb03c54fdbd73758073b4ab26b36b1da92ef996",
+      "code": "eada7c3f3e04598ecfb69fb0fb862c5a98f585da8ca98d1548c97182e2738d99",
+      "iq": "d1977a5f56f4e76ec260dd16c2c7615d0d3f73d6df6ab90084d9ef27b239f07c"
+    },
+    "weak0-60-scale1.5-2-0": {
+      "cut": 2,
+      "unaligned": false,
+      "instructions": [
+        121919,
+        126498,
+        130645,
+        131823,
+        132648,
+        131578,
+        125603,
+        123504,
+        121904
+      ],
+      "frames": [
+        "1 3145 0422acf723a747cfe3e118c7a774441509e9c19cf8",
+        "0 3715 042eb82a5a624a7828ff2b90991c9451f8d3843893"
+      ],
+      "states": "4193dae71233bbc82528d05d3e0fae4a7f889ea7e411fdefd8f2fbdb22be4c12",
+      "code": "eada7c3f3e04598ecfb69fb0fb862c5a98f585da8ca98d1548c97182e2738d99",
+      "iq": "f3c62b8bec7bc149cfa092537a9779b884f2e86521ae0b96da3ff55c7b2c199e"
+    },
+    "weak1-60-scale1.5-2-0": {
+      "cut": 2,
+      "unaligned": false,
+      "instructions": [
+        121059,
+        124870,
+        131042,
+        134070,
+        134833,
+        133861,
+        129966,
+        125610,
+        121043
+      ],
+      "frames": [
+        "1 3145 0422acf723a747cfe3e118c7a774441509e9c19cf8",
+        "0 3710 042eb82a5a624a7828ff2b90991c9451f8d3843893"
+      ],
+      "states": "49fce20998a2b46468857b6e208403e55559aa91a0d2bb441d9facfe1b2dc241",
+      "code": "eada7c3f3e04598ecfb69fb0fb862c5a98f585da8ca98d1548c97182e2738d99",
+      "iq": "6a678a086a5b1720030a7d6caa4dc355ff0a2ca02fca484d4e522cd879cbc22b"
+    }
+  },
+  "n1_queued": {
+    "emulator": "2.1.4",
+    "image": "6afe0913c9cba0e4ec8dd04f82bafa2a407adf6b550c3214606f2b656cbc86e2",
+    "flash": 9464,
+    "control": "d817a9228485b296c5394c8cf07570609902c02071b157cd807684d9902abf0c",
+    "producer_limit_exclusive": 150000,
+    "peak_producer": 142406,
+    "peak_with_serial_drain": 143365,
+    "inputs": {
+      "Cargo.lock": "ae539294794231f665651174ebc76a1b742a58fe69cb46609c7dada163a7ed26",
+      "projects/ais/firmware/Cargo.toml": "618acd57064faf7bb600093eb111b7037e82347a7748f34def4247a087f65d9b",
+      "projects/ais/firmware/src/bin/queued.rs": "e898af45c330b73d4a05753363419d91d5691684c7797b24508c6a3eed484fe7",
+      "projects/ais/firmware/queued.x": "c09208ad90d200cb0901c2749ee5e7076b6fa1c8f03cbb93c93688398b2219fc",
+      "projects/ais/firmware/src/lib.rs": "ffb54448e88b7bfd2be6a40134c74e36fa19ba0e6c008ec66367b250adf06830",
+      "projects/ais/firmware/src/service.rs": "be06a832cf196067102b857d1f6cb3f3abea63e8cea0e405894492cade3aa8da",
+      "projects/ais/firmware/src/link.rs": "6fd9648c89ca450f4457eab3c224a790ac49dcb826d61b37e03f4b4a14cfd604",
+      "projects/ais/firmware/receiver.c": "1acaf9113778265af1fb9f885dae09d93abc3b89699bab411009647ef7098575",
+      "projects/ais/firmware/receiver.h": "a9f07676034b8f651b394a54e3394a8de3babe6d4cdbfc4896d1c01dda3f1eaa",
+      "tools/peripherals/queue.sh": "63d5132432b63ce06dbafc66d0b84069ce50fc4b46ed4158b13314e2b8378b9d",
+      "tools/peripherals/probe.py": "d61f34f602dd8ae6e9077d618306f0bc235b013a05b7cbd744d639343aa3be60",
+      "tools/peripherals/queue_probe.py": "af60626d05991e3b343ddbdbc3ace8497f4e85b79b57ac49f6e60268831e0902",
+      "projects/ais/analysis/arm_probe.py": "6f49fbef8fbe84afb8b3fd49a369b3fd01a1173d2b7f0e629b5f3ec2a7c3a89a"
+    },
+    "rows": {
+      "control-2-0": {
+        "iq": "da816ca79677355bd69b4f114f003d6421c0e5fb0b5b3d5bec4adfb435d1444b",
+        "frames_sha256": "5d08925b5df895994dd91cc46c2324b957024ac6b8537ee4ee358c25e8469c13",
+        "frames": 2,
+        "producer": [
+          122340,
+          125103,
+          128179,
+          129327,
+          130094,
+          129084,
+          127502,
+          126213,
+          122676
+        ],
+        "consumer": [
+          27,
+          27,
+          27,
+          27,
+          27,
+          27,
+          459,
+          459,
+          27
+        ],
+        "wire_bytes": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          40,
+          40,
+          0
+        ],
+        "heartbeat": 1102,
+        "heartbeat_drain": 427,
+        "heartbeat_bytes": 19,
+        "breakdown": {}
+      },
+      "2000Hz-2-0": {
+        "iq": "15b3053088ca89958d8661ae795af657ae3f095a98a2b2c01f4928ae60b54e68",
+        "frames_sha256": "cb11a0b212efa35bf8fc19a76cfd2e2f5f2217ca74ccfb306122462f036620ce",
+        "frames": 2,
+        "producer": [
+          121929,
+          125299,
+          126118,
+          127078,
+          127784,
+          126835,
+          126808,
+          126205,
+          122676
+        ],
+        "consumer": [
+          27,
+          27,
+          27,
+          27,
+          27,
+          27,
+          459,
+          459,
+          27
+        ],
+        "wire_bytes": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          40,
+          40,
+          0
+        ],
+        "heartbeat": 1102,
+        "heartbeat_drain": 427,
+        "heartbeat_bytes": 19,
+        "breakdown": {}
+      },
+      "noise_only-2-0": {
+        "iq": "953dffec45b420e167fdc3a176cc09e06c4e3a50b968f2e4ebcaf53d39691a93",
+        "frames_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "frames": 0,
+        "producer": [
+          122300,
+          122649,
+          123317,
+          121906,
+          123595,
+          122584,
+          122470,
+          123544,
+          122676
+        ],
+        "consumer": [
+          27,
+          27,
+          27,
+          27,
+          27,
+          27,
+          27,
+          27,
+          27
+        ],
+        "wire_bytes": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "heartbeat": 1103,
+        "heartbeat_drain": 428,
+        "heartbeat_bytes": 19,
+        "breakdown": {}
+      },
+      "long-2-0": {
+        "iq": "825120eff7fc6515f6b69b29d1a5d549f0077cef55448ed957d534cb82a3ebce",
+        "frames_sha256": "ec94d172d155d14a1dfc0f7341478b5fd4d42199882cde12a9e4d67997cbb6ae",
+        "frames": 2,
+        "producer": [
+          121078,
+          129737,
+          134648,
+          133687,
+          134633,
+          133598,
+          133502,
+          134526,
+          133751,
+          138742,
+          121193,
+          121200,
+          122051
+        ],
+        "consumer": [
+          27,
+          27,
+          27,
+          27,
+          27,
+          27,
+          27,
+          27,
+          27,
+          959,
+          27,
+          27,
+          27
+        ],
+        "wire_bytes": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          116,
+          0,
+          0,
+          0
+        ],
+        "heartbeat": 1102,
+        "heartbeat_drain": 427,
+        "heartbeat_bytes": 19,
+        "breakdown": {}
+      },
+      "long-1-0": {
+        "iq": "4af8e6a02514bba01cdcd944ea10aa56d1a6dc5331088f96f8605a9b493ae4ea",
+        "frames_sha256": "ec94d172d155d14a1dfc0f7341478b5fd4d42199882cde12a9e4d67997cbb6ae",
+        "frames": 2,
+        "producer": [
+          124739,
+          133376,
+          138312,
+          137328,
+          138297,
+          137259,
+          137141,
+          138189,
+          137392,
+          142406,
+          124854,
+          124840,
+          125714
+        ],
+        "consumer": [
+          27,
+          27,
+          27,
+          27,
+          27,
+          27,
+          27,
+          27,
+          27,
+          959,
+          27,
+          27,
+          27
+        ],
+        "wire_bytes": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          116,
+          0,
+          0,
+          0
+        ],
+        "heartbeat": 1102,
+        "heartbeat_drain": 427,
+        "heartbeat_bytes": 19,
+        "breakdown": {
+          "buffer": 9,
+          "buckets": {
+            "n1_half": 16477,
+            "decimate": 24207,
+            "polyphase": 27192,
+            "demodulate": 47304,
+            "symbol": 21583,
+            "other": 1120,
+            "div_rem": 115,
+            "enqueue": 220,
+            "memclr": 306,
+            "Record5write": 2746,
+            "memcpy": 1136
+          }
+        }
+      },
+      "long-1-1": {
+        "iq": "4af8e6a02514bba01cdcd944ea10aa56d1a6dc5331088f96f8605a9b493ae4ea",
+        "frames_sha256": "ec94d172d155d14a1dfc0f7341478b5fd4d42199882cde12a9e4d67997cbb6ae",
+        "frames": 2,
+        "producer": [
+          124739,
+          133376,
+          138312,
+          137328,
+          138297,
+          137259,
+          137141,
+          138189,
+          137392,
+          142406,
+          124854,
+          124840,
+          125714
+        ],
+        "consumer": [
+          27,
+          27,
+          27,
+          27,
+          27,
+          27,
+          27,
+          27,
+          27,
+          959,
+          27,
+          27,
+          27
+        ],
+        "wire_bytes": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          116,
+          0,
+          0,
+          0
+        ],
+        "heartbeat": 1102,
+        "heartbeat_drain": 427,
+        "heartbeat_bytes": 19,
+        "breakdown": {}
+      },
+      "long-2-1": {
+        "iq": "825120eff7fc6515f6b69b29d1a5d549f0077cef55448ed957d534cb82a3ebce",
+        "frames_sha256": "ec94d172d155d14a1dfc0f7341478b5fd4d42199882cde12a9e4d67997cbb6ae",
+        "frames": 2,
+        "producer": [
+          121078,
+          129737,
+          134648,
+          133687,
+          134633,
+          133598,
+          133502,
+          134526,
+          133751,
+          138742,
+          121193,
+          121200,
+          122051
+        ],
+        "consumer": [
+          27,
+          27,
+          27,
+          27,
+          27,
+          27,
+          27,
+          27,
+          27,
+          959,
+          27,
+          27,
+          27
+        ],
+        "wire_bytes": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          116,
+          0,
+          0,
+          0
+        ],
+        "heartbeat": 1102,
+        "heartbeat_drain": 427,
+        "heartbeat_bytes": 19,
+        "breakdown": {}
+      },
+      "clip-2-0": {
+        "iq": "311172de6ffeb3fe6a682e9bb5167cf8a4cb2566ac3e687602aff85d6e550770",
+        "frames_sha256": "cb11a0b212efa35bf8fc19a76cfd2e2f5f2217ca74ccfb306122462f036620ce",
+        "frames": 2,
+        "producer": [
+          123203,
+          124908,
+          128241,
+          129390,
+          130218,
+          129145,
+          127737,
+          126725,
+          123311
+        ],
+        "consumer": [
+          27,
+          27,
+          27,
+          27,
+          27,
+          27,
+          459,
+          459,
+          27
+        ],
+        "wire_bytes": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          40,
+          40,
+          0
+        ],
+        "heartbeat": 1102,
+        "heartbeat_drain": 427,
+        "heartbeat_bytes": 19,
+        "breakdown": {}
+      },
+      "noise16-2-0": {
+        "iq": "5cd964fedbd02ceaae2c829f79b3cece114439f252b68c59248fa74ec23d4014",
+        "frames_sha256": "cb11a0b212efa35bf8fc19a76cfd2e2f5f2217ca74ccfb306122462f036620ce",
+        "frames": 2,
+        "producer": [
+          122126,
+          125133,
+          128179,
+          129327,
+          130096,
+          129086,
+          127177,
+          126382,
+          122916
+        ],
+        "consumer": [
+          27,
+          27,
+          27,
+          27,
+          27,
+          27,
+          459,
+          459,
+          27
+        ],
+        "wire_bytes": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          40,
+          40,
+          0
+        ],
+        "heartbeat": 1102,
+        "heartbeat_drain": 427,
+        "heartbeat_bytes": 19,
+        "breakdown": {}
+      },
+      "noise24-2-0": {
+        "iq": "c7233a802d33e8c844e39c4a98a21cb82fe9cbdc51f2b482c8957e2ef3571621",
+        "frames_sha256": "5d08925b5df895994dd91cc46c2324b957024ac6b8537ee4ee358c25e8469c13",
+        "frames": 2,
+        "producer": [
+          122393,
+          125382,
+          129515,
+          131577,
+          132368,
+          131318,
+          129734,
+          127030,
+          122601
+        ],
+        "consumer": [
+          27,
+          27,
+          27,
+          27,
+          27,
+          27,
+          459,
+          459,
+          27
+        ],
+        "wire_bytes": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          40,
+          40,
+          0
+        ],
+        "heartbeat": 1102,
+        "heartbeat_drain": 427,
+        "heartbeat_bytes": 19,
+        "breakdown": {}
+      },
+      "weak0-55-2-0": {
+        "iq": "d48ad0daa6d7c1884e75cf86ef4ff22ce31f2116389482bd14ed3732e26d0ee5",
+        "frames_sha256": "5d08925b5df895994dd91cc46c2324b957024ac6b8537ee4ee358c25e8469c13",
+        "frames": 2,
+        "producer": [
+          121023,
+          125521,
+          130923,
+          133016,
+          133802,
+          132837,
+          128509,
+          124830,
+          120942
+        ],
+        "consumer": [
+          27,
+          27,
+          27,
+          27,
+          27,
+          27,
+          459,
+          459,
+          27
+        ],
+        "wire_bytes": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          40,
+          40,
+          0
+        ],
+        "heartbeat": 1102,
+        "heartbeat_drain": 427,
+        "heartbeat_bytes": 19,
+        "breakdown": {}
+      },
+      "weak1-55-2-0": {
+        "iq": "a8cac26db3d76ba41f196f2f1d59a0221d3d54011b02e06a50e814aff2a6f2b8",
+        "frames_sha256": "797a5b2861a7722b19c6a735560198827037db77a261f2a917fd3de02c3f7606",
+        "frames": 2,
+        "producer": [
+          120176,
+          124129,
+          130012,
+          133009,
+          133764,
+          132810,
+          130899,
+          126441,
+          121044
+        ],
+        "consumer": [
+          27,
+          27,
+          27,
+          27,
+          27,
+          27,
+          459,
+          473,
+          27
+        ],
+        "wire_bytes": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          40,
+          41,
+          0
+        ],
+        "heartbeat": 1102,
+        "heartbeat_drain": 427,
+        "heartbeat_bytes": 19,
+        "breakdown": {}
+      },
+      "weak0-60-2-0": {
+        "iq": "5b1f96b453cd4a0f35a127dd33ae912ee8c02bda33401e21f6fc72ba234d86c6",
+        "frames_sha256": "5d7b7376071fd1399c41f29ac5f6fa073a3a6f851d36cb1885900249bb476267",
+        "frames": 1,
+        "producer": [
+          121042,
+          125539,
+          129586,
+          130765,
+          131578,
+          130527,
+          126256,
+          122487,
+          120965
+        ],
+        "consumer": [
+          27,
+          27,
+          27,
+          27,
+          27,
+          27,
+          459,
+          27,
+          27
+        ],
+        "wire_bytes": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          40,
+          0,
+          0
+        ],
+        "heartbeat": 1103,
+        "heartbeat_drain": 428,
+        "heartbeat_bytes": 19,
+        "breakdown": {}
+      },
+      "weak1-60-2-0": {
+        "iq": "056c91491eef873d7bdf64f5da109aa0b80b4d47e3448a6d3335006312846196",
+        "frames_sha256": "76d8a2d7f404366a42ac5997f836a1fea1e3ff5bef195474d064ff2d231273f6",
+        "frames": 1,
+        "producer": [
+          119908,
+          124119,
+          130027,
+          133010,
+          133764,
+          132812,
+          128934,
+          126492,
+          121091
+        ],
+        "consumer": [
+          27,
+          27,
+          27,
+          27,
+          27,
+          27,
+          27,
+          473,
+          27
+        ],
+        "wire_bytes": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          41,
+          0
+        ],
+        "heartbeat": 1103,
+        "heartbeat_drain": 428,
+        "heartbeat_bytes": 19,
+        "breakdown": {}
+      },
+      "combined0-2-0": {
+        "iq": "b8f664804c2320ce3928d91f7c29e8c8c0fda95663c08670cfdfd2443928888c",
+        "frames_sha256": "5d08925b5df895994dd91cc46c2324b957024ac6b8537ee4ee358c25e8469c13",
+        "frames": 2,
+        "producer": [
+          120838,
+          124358,
+          127763,
+          128907,
+          129679,
+          128671,
+          126482,
+          124631,
+          121068
+        ],
+        "consumer": [
+          27,
+          27,
+          27,
+          27,
+          27,
+          27,
+          459,
+          459,
+          27
+        ],
+        "wire_bytes": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          40,
+          40,
+          0
+        ],
+        "heartbeat": 1102,
+        "heartbeat_drain": 427,
+        "heartbeat_bytes": 19,
+        "breakdown": {}
+      },
+      "combined1-2-0": {
+        "iq": "d1977a5f56f4e76ec260dd16c2c7615d0d3f73d6df6ab90084d9ef27b239f07c",
+        "frames_sha256": "c5245d0cb2552714e1ad4fdc9faf7a09fb99aff56b25e4ad4f2a60379e86de31",
+        "frames": 2,
+        "producer": [
+          120653,
+          124242,
+          130384,
+          133414,
+          134174,
+          133205,
+          130818,
+          126425,
+          121068
+        ],
+        "consumer": [
+          27,
+          27,
+          27,
+          27,
+          27,
+          27,
+          459,
+          473,
+          27
+        ],
+        "wire_bytes": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          40,
+          41,
+          0
+        ],
+        "heartbeat": 1102,
+        "heartbeat_drain": 427,
+        "heartbeat_bytes": 19,
+        "breakdown": {}
+      },
+      "weak0-60-scale1.5-2-0": {
+        "iq": "f3c62b8bec7bc149cfa092537a9779b884f2e86521ae0b96da3ff55c7b2c199e",
+        "frames_sha256": "5d08925b5df895994dd91cc46c2324b957024ac6b8537ee4ee358c25e8469c13",
+        "frames": 2,
+        "producer": [
+          121048,
+          125526,
+          129576,
+          130765,
+          131581,
+          130526,
+          126275,
+          124239,
+          120948
+        ],
+        "consumer": [
+          27,
+          27,
+          27,
+          27,
+          27,
+          27,
+          459,
+          459,
+          27
+        ],
+        "wire_bytes": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          40,
+          40,
+          0
+        ],
+        "heartbeat": 1102,
+        "heartbeat_drain": 427,
+        "heartbeat_bytes": 19,
+        "breakdown": {}
+      },
+      "weak1-60-scale1.5-2-0": {
+        "iq": "6a678a086a5b1720030a7d6caa4dc355ff0a2ca02fca484d4e522cd879cbc22b",
+        "frames_sha256": "797a5b2861a7722b19c6a735560198827037db77a261f2a917fd3de02c3f7606",
+        "frames": 2,
+        "producer": [
+          120184,
+          123905,
+          129973,
+          133012,
+          133766,
+          132809,
+          130722,
+          126454,
+          120150
+        ],
+        "consumer": [
+          27,
+          27,
+          27,
+          27,
+          27,
+          27,
+          459,
+          473,
+          27
+        ],
+        "wire_bytes": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          40,
+          41,
+          0
+        ],
+        "heartbeat": 1102,
+        "heartbeat_drain": 427,
+        "heartbeat_bytes": 19,
+        "breakdown": {}
+      }
+    }
+  },
+  "day": {
+    "boot_epochs": 2,
+    "lora_airtime_ms": 55566,
+    "lora_end_ms": 120302,
+    "lora_lost_acks": 12,
+    "lora_max_acquisition_age_ms": 22934,
+    "lora_max_interval_ms": 19610,
+    "lora_wire_bytes": 31395,
+    "lte_application_bytes": 130917951,
+    "lte_bytes_s_per_vessel": 40000,
+    "lte_lost_acks": 185,
+    "lte_recovery_s": 357,
+    "lte_start_s": 121,
+    "max_age_ms": 22934,
+    "max_interval_ms": 19610,
+    "offline_s": 86400,
+    "pending": 0,
+    "queued_after_lora": 141792,
+    "queued_offline": 141696,
+    "retries_received": 7458,
+    "science_every_statuses": 40,
+    "source_sha256": "8e03b974cbe7d9a9a5c1766ac7ed582b6e06d6635166d15fcfe3924cc574fc4f",
+    "status_period_ms": 7500,
+    "unique_received": 142476,
+    "vessels": 12
+  },
+  "sources_lf": {
+    "Cargo.lock": "ae539294794231f665651174ebc76a1b742a58fe69cb46609c7dada163a7ed26",
+    "Cargo.toml": "45c1939b8a3685e19864d89480efb79f1fb813d07561af7c7a03922feb6a3ca0",
+    "libraries/boot/boot.c": "2a16d9f0c33ccfeccb0cf187c99e1e722f0dd8cd34c2db6129193a995d76639d",
+    "libraries/boot/boot.h": "f9a9e38ca7f12422b6b45990e51ab5f3ec484c42d8c5c51fdf1711dcbff8a876",
+    "libraries/boot/Cargo.toml": "4a0b9e510108413f4ddf223e001b4d279d32837c857a9878b8c24fe97709fbd5",
+    "libraries/boot/service.c": "8a3f952300b40a7c34665a3ccc272b0cca447f4ce4fbb5a297e1c4d5460fae0a",
+    "libraries/boot/service.h": "bc3b25a03301bd00973e3a06a9a1451f3f733a3976aa7564d563457d0efc3149",
+    "libraries/boot/sha_config.h": "56de2c92ecbd5f7235311485a89ad87f64331f1516ccb4d076f04b51faed1ac3",
+    "libraries/boot/src/lib.rs": "31cfb768590390b772346763368f7e6b1aab603f49e3f821cd2b301a148e9187",
+    "libraries/boot/src/stm32.rs": "3cf018ccf2d54255c211ba6d4a53b2c57066f7dc18424f6725beb7e67396c971",
+    "libraries/boot/stm32.c": "904f699815c66cc8c5760459309e1767610d1c676db426fa4c1e66905a847ecf",
+    "libraries/boot/tests/reset.rs": "3b696494948a2857a06dc0f8308b9fdcd50a2f321449672177dd9361076bc446",
+    "models/analyses/installed-head-trial.sysml": "785d31c134cae66eedcd06413a166e51b5d178cffce9e72f9c6c1bfb674e354e",
+    "models/analyses/ultrasonic-wind-w1c.sysml": "4ab39549b30d95cb6f4535aa65c702a0c306157b6205f2c56c6a47f80ef7e769",
+    "models/configurations/ultrasonic-wind-w1c.sysml": "2a5228e97c3b470753e02b13477fbd9aab5f632ecced89cea73189318e113450",
+    "models/science/budget.sysml": "b2ebe4247545679f8dd0072be4aab5ccd827c630fbf12562333a9f4534797b62",
+    "models/science/chassis.sysml": "cf3b07cddd4e2de26a646d53815568648ba7d9a6920e6c706df04a554ef50d67",
+    "models/science/endurance.sysml": "176ffdc7a72fa50123f9eb340341cfff78d5549048be984588e333472eb6551e",
+    "models/science/fairing.sysml": "e62b4c0c104c3aa43565abd1bd54f345a475113ff28879c53aaf6fdd1ba481e0",
+    "models/science/hab-documents.sysml": "20f541db2adf523117b8943e41fead3312b118b235fbe151a1ad2a7407d65d87",
+    "models/science/hull.sysml": "d95afa98d90f527c8a9d6a93b49b68c5ffad54625791fe96509ce06909c3ef09",
+    "models/science/keels.sysml": "bc338880a57b55b42bd7de576cf378ff4330e926218fa077a3edf10f7df95c9c",
+    "models/science/mission.sysml": "af24192bd48c4d7e5b9e5783df771d54436ccc6f4a0e90d7b39c780e30067301",
+    "models/science/passage.sysml": "e213d6960c85dc9ccc1d0cb3b3a9f21ef06e894d958dfb407b2703b27be16c8b",
+    "models/science/requirements.sysml": "4baff7f952e14ef41d992cf270599b2f9d70bb053bcf1c0a5e765356c9617495",
+    "models/science/research.sysml": "926e5337ecd9818669a24088b7ef06de5e09f3d6385b81240fe87d0448181a80",
+    "models/science/solar.sysml": "b2701c5f51a7e7a1af12344545b6ddd9ff849be508111a032babe575182ac027",
+    "models/science/updates.sysml": "6e2d1cab8e52d0b94b158e8f6a55d44305670c312c7b02d6b3d61359e4d53078",
+    "models/science/wet-labs.sysml": "72151d0652d7a612bee653a71a02c0bb89b97e33884c6b29d0264de934444a1f",
+    "models/vehicle/architecture/power-supervisor.sysml": "c0b18e895a428cab8f59f90156dfa59b3d3e86e209b79d34fb3b7f2bf166ee2d",
+    "models/vehicle/requirements/wind.sysml": "fe7242cfec4cc2a3730538beae241c871383435bc060c5bb101f425e34d966d6",
+    "projects/ais/analysis/acquisition.py": "6bbb449b63c1845c06eebbb9d04a5820d6292408d13b32ed1ad9c4724ee53f92",
+    "projects/ais/analysis/arm_probe.py": "6f49fbef8fbe84afb8b3fd49a369b3fd01a1173d2b7f0e629b5f3ec2a7c3a89a",
+    "projects/ais/analysis/prepare.py": "1d60474818709637a9a46f92a82ea64735a2dd36b4aa4392621e020b900da02c",
+    "projects/ais/firmware/Cargo.toml": "618acd57064faf7bb600093eb111b7037e82347a7748f34def4247a087f65d9b",
+    "projects/ais/firmware/kernel.x": "2b07f30b9a31ed0ec8574d77c68d891fe74bdbd826107cb78b754cb275dcaf87",
+    "projects/ais/firmware/link.c": "b3733b2779f2371d50d2d4f01b3c8c518fe49686a8d2671e69b4943b7a2aa4e3",
+    "projects/ais/firmware/link.h": "96e62135ba6b9998b6577454d771da9e06cad564c64ea1c1d2dfe85809da63c6",
+    "projects/ais/firmware/queued.x": "c09208ad90d200cb0901c2749ee5e7076b6fa1c8f03cbb93c93688398b2219fc",
+    "projects/ais/firmware/receiver.c": "1acaf9113778265af1fb9f885dae09d93abc3b89699bab411009647ef7098575",
+    "projects/ais/firmware/receiver.h": "a9f07676034b8f651b394a54e3394a8de3babe6d4cdbfc4896d1c01dda3f1eaa",
+    "projects/ais/firmware/replay.c": "e217c5df14f7bd1a8a9e6b61f8bd286f1bf73abbf63f8e0edf88af40aefcc36e",
+    "projects/ais/firmware/src/bin/kernel.rs": "7ace5953e407846d8e9af1d9db5e7ba8c5c109be16dbdb46855e051917600e72",
+    "projects/ais/firmware/src/bin/queued.rs": "e898af45c330b73d4a05753363419d91d5691684c7797b24508c6a3eed484fe7",
+    "projects/ais/firmware/src/bin/replay.rs": "5b393bb5d1483900858b6a4959a74c2efae9f077ec355e6570cf4e30f16e1262",
+    "projects/ais/firmware/src/lib.rs": "ffb54448e88b7bfd2be6a40134c74e36fa19ba0e6c008ec66367b250adf06830",
+    "projects/ais/firmware/src/link.rs": "6fd9648c89ca450f4457eab3c224a790ac49dcb826d61b37e03f4b4a14cfd604",
+    "projects/ais/firmware/src/service.rs": "be06a832cf196067102b857d1f6cb3f3abea63e8cea0e405894492cade3aa8da",
+    "projects/ais/firmware/src/wide.rs": "33a162166d0a3316f5f85972e30966fd583dcfd1d60310b6e42b870a61b36fc9",
+    "projects/ais/firmware/test_link.c": "b59eb8967d6b1f4eec828bfb7743b0ceeeb7cdd070cbb447eb03e4d11dc1ecfc",
+    "projects/ais/firmware/tests/service.rs": "6f0ffc07b070343f40ade34ced254914d7cc4fce119c4f508a21bed2f87685af",
+    "projects/hull/analysis/head_schedule.py": "45afc75941a5689b758ab17810c81cf8f2e5383c5d6e9499f35db938ef5b636a",
+    "projects/hull/analysis/sea_trials.py": "7f1b698605263ab7d7a4762a39c89c266f811a37ac8a561a972906ef0a8f32eb",
+    "projects/hull/firmware/Cargo.toml": "ea640b4fe4b4d1380302cd2dd8d32cc0b25ef172df925f494b9f8f5295f84b31",
+    "projects/hull/firmware/src/bin/dry.rs": "debc11aca645f8bc2b8e0ef772a6b164848f025ddaef113e42eaa1f0d5e9e4f0",
+    "projects/hull/firmware/src/bin/station/objective.rs": "144fde41f6bc9328b885993678367ac4009c05091b0824c44a2001ee2d61e2cc",
+    "projects/hull/firmware/src/bin/station.rs": "c776fcaf3515eb0459f9cb12a153a863751b4c255b6fdb779f17fa624e77e537",
+    "projects/hull/firmware/src/bin/trace.rs": "1379bd89a2a2ddcbc0fc86e0f99ef997587b9a75afc2ea829fb0a2d2b4fc8890",
+    "projects/hull/firmware/src/bridge.rs": "d7862ae3410bab83352fac4c105e9f9d39a0022b71d3a093f8170d09a4cfb848",
+    "projects/hull/firmware/src/bus.rs": "5cecbd3677a093dedd48bdd41aafaf3531c6053baeaf661fcd26dfad433c2ada",
+    "projects/hull/firmware/src/fixture.rs": "cbe600bf9d8086c63bc99abb9a09f663a768315a9b1d0e36e777981016a82817",
+    "projects/hull/firmware/src/integration.rs": "438fd095caf687f8aef1242b8a1825a24f62007b12a07a6089d38169df3476b0",
+    "projects/hull/firmware/src/lib.rs": "c4aea807a3a03de59f85d98d7178416f45da770dbb99e1e35b83eab193c798a2",
+    "projects/hull/firmware/src/power.rs": "7b7e11c904401be472f71c547108bf87b3dea1ce8102903c969081e3275763c1",
+    "projects/hull/firmware/src/ps1.rs": "61b14e76647a470b561807116404417b2ee0c48ecfddd42f27652a54fb82a8aa",
+    "projects/hull/firmware/src/route.rs": "0153ed7ef746bae0ce84d3c81d240d763126801e10d5465c637449fca260ec51",
+    "projects/hull/firmware/src/sensors.rs": "8640f7c6b349ef4e8855d4084ae8aff7af69b08b565f5a20ffcde6029f27b847",
+    "projects/hull/firmware/src/state.rs": "fb4a7716cb26b1e439d692ae0640efc108e7903b71a3859e5bfbb77c46900a19",
+    "projects/hull/firmware/src/trial.rs": "1dfcc19a9ed2d5667958214e9aeaa371eb58f9d993a2e9acf29a48cdf28d1601",
+    "projects/hull/firmware/tests/duty.rs": "27689d9096e8728ec44fe58ff8108f85edfc7c42cfcf3ff6eb0804a090613846",
+    "projects/hull/firmware/tests/endurance.rs": "19c302faf5ad5e214c17465d3a8565d7fc25cb5891a5f4440d4824353c01991d",
+    "projects/hull/firmware/tests/safety.rs": "80216e20db3c4ae1fb24dce84ac60ecfaa482c20249f3ce29f6c5e2ef320f899",
+    "projects/hull/firmware/tests/signed.rs": "40c1455e9c3b6c6922774571bb323b6d5459340769e07b40f71150d82ed3aaba",
+    "projects/hull/firmware/tests/wetting.rs": "93a9a164324357a68dd0a5910c59e508f341e9b7fe65636a3fcf340e8694065b",
+    "projects/sailing/Cargo.lock": "f7596df8edb3ea396f4fef0cb33b13c120384b4909166ccba8437f563de315e3",
+    "projects/sailing/Cargo.toml": "28115f201cf9db3146a4622f6a1e3a6d5b698152062594282ef459165d277451",
+    "projects/sailing/memory.x": "9a58fb6923a7c977db0fc99d9c45a0fcc681645699c8cc7d21733bfd91902682",
+    "projects/sailing/src/board_time.rs": "48f2c72af3862529e6a53d21e065e977b3d867610c42d183ee6fdf252abaff08",
+    "projects/sailing/src/columbia.rs": "65a37e82f566c118c05dbf3f1b0c82724d277089fe5aebe0fc6992d9ba9948b7",
+    "projects/sailing/src/current.rs": "777fbf27311e0956714ff4b1b979121fdf71173ce8b1008d8cd205eb4ddd5779",
+    "projects/sailing/src/drive_health.rs": "e68ca2d9d8bbcbfd53d2fd0b015bebf51ffae597d3bce5b6ad39c0fe40dfc4e4",
+    "projects/sailing/src/energy.rs": "5112f063b8f63c230d80d78553e12232d1e0a20de8f313fef80a4a99d18c7cf3",
+    "projects/sailing/src/estimators.rs": "ab93502b0501c2d39d11be7447a8daccf5e9f1cd60f1057369da29f867cff253",
+    "projects/sailing/src/geography.rs": "ed32276624cadf8c12200bd2118e4c91caa80780bbbd29bf859fff701a049352",
+    "projects/sailing/src/guidance.rs": "fb5667bd62a949073975327deae569989349c5a289f9924750a0bc1f5bbd1b3a",
+    "projects/sailing/src/head_table.rs": "880f5ce911f770aca275fa1eb74cdd7718eeecccccd932cd184c73c4325396e9",
+    "projects/sailing/src/lib.rs": "90f07ac15fcc1a00898b7729b04c82407987cee72e22885d01e37ce9d34252a1",
+    "projects/sailing/src/navigation.rs": "6afc65a37ce69b3924e8edb167c49d4c459bf60bc08799b544e32d7f109ffbf9",
+    "projects/sailing/src/observation.rs": "cd28c6315eb95b1b30d328d90f546dd3ef1fb55b15bd494d8aea93296d325126",
+    "projects/sailing/src/predictive.rs": "6b567acbe54dde728da9b610a7014836d0467f7746cbf47fb1059d545637d6f0",
+    "projects/sailing/src/region.rs": "f309a3af9bcfe51660a6fc061a99511225566b2140738ed961c754d2b90e9d51",
+    "projects/sailing/src/region_bench.rs": "9bcbec5138ff9cf8b3494a22385be5b33044851b9cb5122049f7aad17bc45237",
+    "projects/sailing/src/river/head_schedule.rs": "ff31d5861cd2abe7a210d4e8a0d4661833cc2204976f647fe0cfe68c4db8b21e",
+    "projects/sailing/src/river/integrated.rs": "d0d8514ca1d20c5f175842e3e98a392b6ec59bad31539d4625d50b1de3537958",
+    "projects/sailing/src/river/sensors.rs": "0421c0ce31d646986fb0cf74ffd3e69217e2169b76f76af8b3bce4146b222bb8",
+    "projects/sailing/src/sonic.rs": "efe4aac0a2dd50078a601dc8b1eecc30cb4b7e1b18645f63cdbe1dc2cc5b2e24",
+    "projects/sailing/src/survey.rs": "4a56206b36f39e9458a4010eb0e0aee30eeb7268af1c48c97398eab65238d79d",
+    "projects/sailing/src/tracker.rs": "b48c09b58f150db66bce395c073af9c4a2f9d1de9adf65ebe71fc66086988c64",
+    "projects/sailing/src/u575.rs": "7b64413178d9a36ac20d8ec4888a049644e4e500c08b984680c4ab306152eb72",
+    "projects/sailing/src/wave.rs": "e22ace0c66346a1db4c3c34a7a1982158462e13e77941527dde64d718a2d8d51",
+    "projects/sailing/tests/board_clock.rs": "896708de3cab1548a63c2aa76af6983f3e49a2486b305765b27b18784a6fd74c",
+    "projects/servo/firmware/build.rs": "86d8ba7012a0e34af0be0ccd5f1466d871d546a614872f588db30ec7831e3ac2",
+    "projects/servo/firmware/Cargo.toml": "6a4610175a83bdde54cd1b82fcbe40cfadbb27798a9240abb7d59da983d358c3",
+    "projects/servo/firmware/profile.h": "50fa00cb1d47a3aa50ee98efd2453516e19181081df1756fb311a88b20273417",
+    "projects/servo/firmware/s1.c": "a84a19f2fe2707ec7f8ba7176ee762870b4755ba1b2712ee204e3248c1eb9afe",
+    "projects/servo/firmware/s1.h": "92b254486f8575d76f42110225f3d04ec3d75644e6361d6263825721713e1801",
+    "projects/servo/firmware/src/lib.rs": "6acfd3ded8f0d5c12acc4d279a96641a2a7dfdf618f790da94036c76db9701d9",
+    "projects/servo/firmware/src/tim1.rs": "271f5c508c5ea23a59aae591eff01bd7e1526d785604d1bd62e88699f962e4ac",
+    "projects/servo/firmware/test_s1.c": "2caaa6eaf5e05a2f7e03844524147443117fa1ef836c1496b93e33888778dde5",
+    "projects/servo/firmware/tim1.c": "9e2c1dda3098c3f00ca6c216a7fc50166907ce52f2743aa61dd80d644c758732",
+    "projects/shore/edge/Cargo.lock": "d8820a0f14899b49b484f59eb846c8081477a1aede5816327adb73e9e85e38da",
+    "projects/shore/edge/Cargo.toml": "1879448bbaf2e25bd70fb3b41b755c3c568e5d62d43ad15f5a207189dc305ac9",
+    "projects/shore/edge/src/journal.rs": "99725e2b7c83e8cc565ee91c3e4c97879d20afdfd5b413b48f6cc85abcaf22ec",
+    "projects/shore/edge/src/lib.rs": "f9a8c39aa68f03fe755e156d8b53ba85f1961a41c85c763e45a450b4cc765f05",
+    "projects/shore/edge/src/pose.rs": "b231d123ccccb2af1de3a4d7f2e4decd0189c888b939dcb80d4fb60d19414b52",
+    "projects/shore/edge/src/radio/compact.rs": "3a49fdfd2fc70e50a469a5a98168b5ade2d086bbff0ded66f7c8a0fca1d04142",
+    "projects/shore/edge/src/radio/gateway.rs": "4f16e7d3c632565325c4b77dc1367f429b40f102e516f88ddd537d372e5ac125",
+    "projects/shore/edge/src/radio.rs": "7c11f16636c4ada2a25b495929e16e1eca5a48d5a747f25f6425dcecf72b7ef2",
+    "projects/shore/edge/src/service.rs": "66a829de73ea92fc38b4fad72bf41e2339c0f14f069da0a3bb6deae5ace30354",
+    "projects/shore/edge/tests/capacity/day.rs": "ac5774952aa36df03df9879a42597c828691e042fb83edd2b5b9becbb6410e10",
+    "projects/shore/edge/tests/capacity.rs": "447e85cf279b032779a7120454926adf090387aa47e75fc690ce499b15052b50",
+    "projects/shore/edge/tests/delay.rs": "1c7a5c5b40f71c64aa987d7c0678939a9b2b817d1542ffb4cf57228d386d9c12",
+    "projects/shore/edge/tests/edge.rs": "79fc248067cd4b2800e948ac69096d55a44044406228e6b0f9ee1d5477b92f02",
+    "projects/shore/edge/tests/gateway.rs": "a8949f549c722632198889f2c2a2566a7975569dbba2fe9c9b57da7ee980ae0c",
+    "projects/shore/server/Cargo.lock": "39a9406e67e98276d8b25a2cc436aa9c0d5b5f515e875787d7d356679d6fe3c9",
+    "projects/shore/server/Cargo.toml": "b80c991ad15dcca356af3a3d3ed5a4d5a25bd37e23505a651c600b9d5e96fbb8",
+    "projects/shore/server/src/airtime.rs": "950c7d4f984f28cec9f239ef0ffbaf0193028aaf1c9c41cdaf1fa1d2106012fa",
+    "projects/shore/server/src/assets.rs": "ae23e09640494e5f86bc680686cf96af2ede68bbd66410a0a88617bdb2f3380f",
+    "projects/shore/server/src/auth.rs": "498978d60d333453db3f4da0d3be0926e68a6ee4d8a609067336952aede48f78",
+    "projects/shore/server/src/data.rs": "cc059e642c96f7bd6a5423ee8d9201c8d6efca80e27d8fb05c46ac6177081f6b",
+    "projects/shore/server/src/delivery.rs": "df8e908125010e238fc0b29b00e0328e9548e856a7ef530b94d2efa9a0d6b0b1",
+    "projects/shore/server/src/fleet.rs": "23e8845fd1860ad082caa5a8ee30371aff3e7dbb566c802aef157cbf8bf49746",
+    "projects/shore/server/src/main.rs": "78072013b400897079d15ba1c1760810abaef8fb258f0dae24a85da6299c15f4",
+    "projects/shore/server/src/simulation.rs": "07afd9a31be90e437b5bff7df7fe4350de1ecb04bb248f8b3196f42e990d86a9",
+    "projects/shore/server/src/storage.rs": "7909afcd654a167480f580af565cd9b7999f4d9b0d37974a3016fd086a554868",
+    "projects/shore/server/src/tracks.rs": "cdf977dc1915e4208d143cdc294fcec57762afafa5ea55d224b20dc16ed53b05",
+    "projects/shore/server/tests/smoke.py": "4a2aab67a365439b417e8ebb04f02f3e13f3cd15a6b44a0e1d008d269a32426a",
+    "projects/shore/station/Cargo.lock": "0f67a330b9a3dea21f719e557ba6ea6ab30b174c3b0da0865195dd4c653a2641",
+    "projects/shore/station/Cargo.toml": "df95952aef0738d1a9b7da64b0261ed344349e0ba1be85ed3c44689fd989b0bf",
+    "projects/shore/station/src/application/counts.rs": "3dc7448cc7f795725d81e165ca742eff896a2993f1c5774ec6b5159ec17f8332",
+    "projects/shore/station/src/application.rs": "8ec1b401450d7353ccf5e7d1806e1dba61bbf2e83d183c700fa5feffac0e850f",
+    "projects/shore/station/src/demo.rs": "9cc6965adf1ec4dc6ea3c92c1f3bf085bba60fd68b9258b75fd6941909bc1766",
+    "projects/shore/station/src/lib.rs": "6b164509536ceed437724751945741f23f0d1c22e0c31d126d03fffbda8fa61f",
+    "projects/shore/station/src/library.rs": "0df16b9c48218781f51ce59615ad5ab339aac779406aa50c213be17add01086a",
+    "projects/shore/station/src/preflight.rs": "01496892e898c52135a8fa2e1cfac871a826c91c7ef262f8a0410b1c9ee39750",
+    "projects/shore/station/src/public.rs": "fd04bf525f199f7faa42cc5494172bf35f1e174fc1dcfbe13c89621905a2aed2",
+    "projects/shore/station/src/wasm.rs": "6846115a0368228f6a3cc8cc1f87643e4fb6ad833ba974a0b5f09b07663c806d",
+    "projects/wind/analysis/rev_f/benchmark.py": "d8ed125f66b29d7bc1346644af8f62fc068564a4cbee67c0b555d339968d3296",
+    "projects/wind/firmware/board.c": "951312fcfa2f2890a553077f30c3bf66746a22c61dbf311dd00521c3ce105728",
+    "projects/wind/firmware/build.rs": "ec5b4f4e508e997833b253831afa53c3b71022d6ff1a40c1a33682dc34072000",
+    "projects/wind/firmware/Cargo.toml": "dd85e3fa9ba74dd612e09413b4f0ff650ac95af445e7d28fdab23a9c6b6c0903",
+    "projects/wind/firmware/memory.x": "229f2e0f9a9a7c523fbc9ad6acefda39910d52dffcbc64d20a3b6f20d1f5a744",
+    "projects/wind/firmware/replay.c": "3b91cad162cc538b320f63ac42407056548171de141becd57bcf59dae7700f45",
+    "projects/wind/firmware/src/bin/replay.rs": "1c48fe0d500436485e1982044707bd18b62f3abd5cc735c12a33788a8df206e3",
+    "projects/wind/firmware/src/board.rs": "0d060e12b58ed8709a001ab18440d8f900e659ee2657e3afd13fbb4b440b04b2",
+    "projects/wind/firmware/src/dsp.rs": "cf9c330e082e5afd8d6d85ef8128534f3a2897684f168a10d3c6e40906b5edad",
+    "projects/wind/firmware/src/lib.rs": "509620e924c76a2641ce7c1022eb328e322e9b860a070658a0337994fc534c76",
+    "projects/wind/firmware/src/main.rs": "fdcf7798896ebdf2bb576c89ac930f2b6465a1a6acc0427a30dd8c8d14a7b50d",
+    "projects/wind/firmware/src/wire.rs": "64a5827fc6af54d9d5e02863f7164c7a3ea6b4a0562f5da91c7299ee33317c96",
+    "projects/wind/firmware/test_state.c": "e8624dc84ba31af1e870130df1c3fbc4ddd41b852ab0e0075b57f2b938f662a0",
+    "projects/wind/firmware/wind.c": "398501ef655fa8606ab6cd58ac76a4d7d12f195e19e37147361ec85de1c4824f",
+    "projects/wind/firmware/wind.h": "323c541c258628104a99d7fb6e7336d583c293230240663c2ec805d0fe800e8c",
+    "reviews/sea_trials/duty-inputs.json": "605ef808a3a2909a9069efc5bca2818a62c137da1f54421f58ef78df5f59225e",
+    "reviews/sea_trials/duty.py": "2413e900cad925bdd3cd273e8b64279bbacebbe38c98ffd897bb64dbff8ae654",
+    "reviews/sea_trials/first-freeze.json": "e9d7e30bd24125a51885e39c368b976b39685e026ce2a4d59083198d88d390b2",
+    "reviews/sea_trials/head-fit.json": "8b48c901488b7cc53f3f600216c36c524532747c92508c949488a9713f5b173d",
+    "reviews/sea_trials/rehearsal.py": "a2faaf9cbfca594c52e695719bc0df46c89e3deae555747b5b092dde7cb28500",
+    "reviews/sea_trials/rust/loraburst.jsonl": "8e03b974cbe7d9a9a5c1766ac7ed582b6e06d6635166d15fcfe3924cc574fc4f",
+    "reviews/sea_trials/rust/n1-control.json": "dc731e69d7d3c930445de4bf2f6ee20263bdbed327dd085e7a9b73672608a93f",
+    "reviews/sea_trials/rust/n1-prior-layout.json": "2589657bb06514dd6ac7637f0dec12cceae18f1c3ea77100d251d144b4a93964",
+    "reviews/sea_trials/rust/n1-queued-control.json": "8e37ff53bb7ed504404580e0d32436624e4b1787709996d3424805916abc2f66",
+    "reviews/sea_trials/rust_evidence.py": "ec78ba2f96c96af374f474718c15de4dc4a3b69aaa3409ed6e1edbf1ddf637d7",
+    "reviews/sea_trials/wet-control.json": "76898e8f78bb826a4075edc9f3eedf2a78beb34804fd947b3b22ecc94196c3dd",
+    "reviews/sea_trials/wet_control.py": "0ed582a394f8ae1a15df22d844c7dbb56f894c5a0910f548e29b342beb20e90a",
+    "tools/boat_analysis/model/opensysml.json": "d3c72191262d8e4365a4ae25872b8ff387cbf398088862978e7dc273804d9a69",
+    "tools/peripherals/boot_fixture.py": "df834d2ce9e9c9a80dac52ecfdb12ca86d2df673787f0a63cad333f4a5c6fe3c",
+    "tools/peripherals/build.rs": "eec97bcf2cb8711f85347d936e0a528c6d43f72bcb5ec9b4c18e1d3f71c3d1e2",
+    "tools/peripherals/build.sh": "8676aee55538fa849528e82441733be38c81310d030c670e62d8ff59b92006b7",
+    "tools/peripherals/Cargo.toml": "44940c3d5c26fb66a89802167cb834ccfedc25d9973b7358cf70b26772ea123f",
+    "tools/peripherals/check.sh": "b47b926cb355fddc8c486808a480b415cfb6b204a8b59b2fd84627f6b776248e",
+    "tools/peripherals/mailbox.sh": "f17ddb76bf847b5bb0c8e444314a4ce2be82d18c83ef8fd9b4d3b5cb0361d042",
+    "tools/peripherals/probe.py": "d61f34f602dd8ae6e9077d618306f0bc235b013a05b7cbd744d639343aa3be60",
+    "tools/peripherals/ps1.py": "42cebe14cf4e07d14b6d44b75d5ca1fc371c881e3468cdada879ed2e8a13a64c",
+    "tools/peripherals/queue.sh": "63d5132432b63ce06dbafc66d0b84069ce50fc4b46ed4158b13314e2b8378b9d",
+    "tools/peripherals/queue_probe.py": "af60626d05991e3b343ddbdbc3ace8497f4e85b79b57ac49f6e60268831e0902",
+    "tools/peripherals/route.py": "14961fd4cad4cb43ec3f3a8df51fb7fbfaad13b4342a109cf77f6f4d632830c1",
+    "tools/peripherals/src/ais.rs": "c327ea559f6bf057fc9ad7f06a4655dbc86328263462703604df30471097b5b0",
+    "tools/peripherals/src/lib.rs": "e94c1c207d5d7ee54ab8231de16017c16e25dc99585dd73da81c05b24b57e099",
+    "tools/peripherals/src/servo.rs": "0543dee1472ffe558c6c457d05310a53e8a8abf0bbb4a59ba167cfebde5917ff",
+    "tools/peripherals/src/wind.rs": "76a701d2612799b82f05eea3083e798f1f772ba554095bfd6eaeb1feb9be293a",
+    "tools/peripherals/u575_image.py": "3843c8b73e89dd3970abe2951e5466cbf669035720f68b67ed7f6c95f9d3f049",
+    "tools/peripherals/u575_probe.py": "8cb5242b82dbb89ba74fafaef6f219c294e49e62303b2db9bea4781b13ea9b2c",
+    "tools/peripherals/vc1_probe.py": "14da98f02b8439f9e2162e00dae1ae5c1bf6a0cb74d2367036e2a410c5565907"
+  },
+  "gateway_sha256": "e147539c378c0ff0f612d40720910dfcecee5e36b6431e0a0765febdd0a46c55"
+}

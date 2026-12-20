@@ -1,0 +1,49 @@
+{
+  "runtime": "df402e904b2d227aef4718b908adcf3630241706",
+  "sources_lf": {
+    "reviews/sea_trials/duty.py": "2413e900cad925bdd3cd273e8b64279bbacebbe38c98ffd897bb64dbff8ae654",
+    "projects/hull/firmware/tests/duty.rs": "27689d9096e8728ec44fe58ff8108f85edfc7c42cfcf3ff6eb0804a090613846",
+    "projects/sailing/src/river/integrated.rs": "d0d8514ca1d20c5f175842e3e98a392b6ec59bad31539d4625d50b1de3537958",
+    "models/science/budget.sysml": "b2ebe4247545679f8dd0072be4aab5ccd827c630fbf12562333a9f4534797b62",
+    "models/science/hull.sysml": "d95afa98d90f527c8a9d6a93b49b68c5ffad54625791fe96509ce06909c3ef09",
+    "models/science/endurance.sysml": "176ffdc7a72fa50123f9eb340341cfff78d5549048be984588e333472eb6551e",
+    "models/science/mission.sysml": "af24192bd48c4d7e5b9e5783df771d54436ccc6f4a0e90d7b39c780e30067301",
+    "models/science/requirements.sysml": "4baff7f952e14ef41d992cf270599b2f9d70bb053bcf1c0a5e765356c9617495"
+  },
+  "parts": {
+    "inputs": {
+      "payloadW": 10,
+      "windowsPerDay": 4,
+      "secondsPerWindow": 300,
+      "reserveFractionOfUsable": 0.2
+    },
+    "sail": {
+      "usableWh": 350.78399999999993,
+      "deployableWh": 280.62719999999996,
+      "continuousW": 2.348888888888889,
+      "dailyWh": 59.70666666666667
+    },
+    "integratedTrial": {
+      "sampleDepthM": 0.03,
+      "warmupS": 5,
+      "responseS": 3
+    },
+    "surveyTrial": {
+      "settleS": 1
+    },
+    "sealedTrial": {
+      "identity": "SC-01-PV2-960-BLANK",
+      "payloadW": 0,
+      "probeAreaM2": 0,
+      "scienceEligible": false
+    },
+    "serviceScreen": {
+      "dutyGapHours": 6.0
+    },
+    "serviceTargets": {
+      "targetDays": 14
+    }
+  },
+  "lab_wh_day": 3.3333333333333335,
+  "unmatched_credit": false
+}

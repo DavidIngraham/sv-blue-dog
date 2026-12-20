@@ -1,8 +1,8 @@
 // The WASM adapter owns the virtual clock. Recreate views after possible memory growth.
 export async function engine(binary) {
-  const {
-    instance: { exports: e },
-  } = await WebAssembly.instantiate(binary, {});
+  // Share compiled instructions across a fleet, never a solver or its memory.
+  const instance = await WebAssembly.instantiate(binary, {});
+  const e = (instance.instance || instance).exports;
   const decoder = new TextDecoder();
   function read(p) {
     const v = JSON.parse(
@@ -19,12 +19,18 @@ export async function engine(binary) {
   }
   return {
     start: (batch) => send(e.start, batch),
+    preview: (batch) => send(e.preview, batch),
     score: (batch) => send(e.score, batch),
     steer: (helm) => send(e.steer, helm),
-    advance(ms) {
+    objective: (target, commit = false) => send(e.objective, [target, commit]),
+    loiter: (center, radius, dwell, commit = false) =>
+      send(e.loiter, [center, radius, dwell, commit]),
+    supportsLoiter: typeof e.loiter === "function",
+    memoryBytes: () => e.memory.buffer.byteLength,
+    advance(ms, inhibit = false) {
       if (!Number.isSafeInteger(ms) || ms < 0 || ms > 3600000)
         throw Error("Invalid virtual time");
-      return read(e.advance(ms));
+      return read(e.advance(ms, Number(inhibit)));
     },
   };
 }

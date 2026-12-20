@@ -17,6 +17,26 @@ A removable 4S8P pack is a sizing probe. Its 501.12 Wh nameplate gives 350.78 Wh
 
 Even perfect scheduling would require at least three full pack allocations under sail or four with that assistance, with very little margin. These are lower bounds. No credit is taken for a dock or solar panel. Signaling, payload warmup, bulk transfers, pack overhead, rotary losses and survival demand still need measurements. The screen cannot prove peak capability, a return route or a battery exchange interval.
 
+## How long could the current fit work without a visit?
+
+I used the 960 mm wing and PV2 deck to repeat the [weather calculation](../reviews/sea_trials/service-energy.json). Each run starts at midnight with a full usable pack. The boat has to afford the next hour, the trip home, reserve and a two-hour powered wait for assistance before I credit that hour’s generation. The recovery wait is a planning assumption. I have no measured pickup time.
+
+The scheduled case adds a short conservative sailing allowance at every visit and the incremental cost of the wing-tip wind head. That brings the estimate to **63.76 Wh/day** before charger losses. Replacing the wet lab with a sealed cover saves 3.33 Wh/day under this duty cycle. Leaving the 10 W instrument powered continuously would instead require about **300.42 Wh/day** including the rest of the vessel. That distinction matters because the short integrated sailing trial powers the lab while navigation runs.
+
+| Days from full charge | Complete weather starts | Scheduled science duty above reserve | Platform only above reserve |
+|---:|---:|---:|---:|
+| 3 | 1,094 | 1,094 | 1,094 |
+| 7 | 1,090 | 863 | 903 |
+| 14 | 1,083 | 659 | 680 |
+| 30 | 1,067 | 583 | 607 |
+| 90 | 1,007 | 397 | 425 |
+
+At 14 days the scheduled case clears all 276 June–August starts but only **7 of 258** December–February starts. These overlapping runs share the 2022–2024 weather, so the counts cannot estimate field reliability. The same calculation with eight of twelve strings connected clears 508 starts. Even the twelve-string estimate depends on a power-distribution interface I have yet to resolve.
+
+To clear 90% of those starts I would have to save about 1.12 W continuously, add over 375 usable Wh above the protected allocation or increase the gross solar yield about 2.58 times while retaining the 20 W charger limit. Those are separate sizing tests. None checks the mass, volume, shading or thermal consequences of the change. Cutting actuator demand to its estimated enabled floor between the four daily operating hours lifts the count to 815. I need to measure powered holding and backdrive before I budget that saving.
+
+Energy is only one limit. The [service study](../reviews/sea_trials/physical-baseline.md) keeps the weather in order and tests what happens when a dirty optical window, expired calibration or a failed part forces an earlier visit.
+
 ## Can solar carry a two-week survey?
 
 I chose **two deck strips feeding one charger on PD1**. A full pack leaves a gap of 39.66 Wh per day under sail or 59.66 Wh with daily assistance. Those are average contributions needed over 14 days after losses. Repeating indefinitely would take the full daily load. Surplus energy spills when the battery fills, so the order of sunny and overcast days matters.

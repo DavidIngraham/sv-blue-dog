@@ -1,0 +1,82 @@
+# Fleet station
+
+[Public River Watch](http://127.0.0.1:8170/) offers anonymous track replay and science downloads. Eligible positions and credited science automatically enter the public projection. Public viewers receive the approved fields only. An administrator can withdraw a record.
+
+[Operations](http://127.0.0.1:8170/ops/) requires a station account. On an isolated [demo station](../README.md), [Simulation](http://127.0.0.1:8170/sim/?boats=6) opens the same desk with the sailing models and scenario controls docked beside it. A normal station has no simulator route. The [browser-only fleet](http://127.0.0.1:8173/fleet/?boats=3) opens Simulation with no sign-in. It uses the same operational desk and the Rust station in a dedicated worker. It is isolated from other visitors, has no hosted account and cannot address physical devices.
+
+The public [recording](https://davidingraham.github.io/sv-blue-dog/watch/) replays a fixed two-minute simulation. The [interactive lab-equipped fleet](https://davidingraham.github.io/sv-blue-dog/fleet/?boats=3) runs in the browser. Its [sealed-blank alternative](https://davidingraham.github.io/sv-blue-dog/fleet/?boats=3&profile=platform) has a distinct local journal, hull fit and power budget. The choice is fixed at startup. A blank vessel cannot acquire lab samples.
+
+## First run
+
+1. Open the browser-only fleet or sign in to the isolated demo station and select **Simulation**. Leave **Dry calm** selected and keep that tab visible. Wait for **Awaiting** in the fleet list to change to a recent report. A hosted **Operations** tab can also watch the same reports without running another simulator.
+2. Select **SC-01**, turn on **Bench grant** under **Communications**, and select **Loiter** in the vessel panel. Place the center near the reported position in clear water. Try a 45 m radius and 5 s dwell. Review the exact member and location, then confirm. For a group, grant each participating simulator separately and position its own disk. A confirmed goal can still be refused by a boat or end with a recovery request.
+3. Read the receipt, then the reported phase and remaining time. A nearby target may already contain the boat. For an approach, place the center beyond the selected radius within the useful trial time. The **Return** phase indicates an attempt to come home. Only a fresh arrival report establishes completion. A preview can be refused if coverage, sensor quality, protected return or remaining time is insufficient.
+
+The browser package keeps a local station journal. A reload starts fresh simulator boots and revokes earlier motion. The packaged clock is a scenario clock. The public River Watch on the hosted station and the browser-only River Watch are independent.
+
+On a phone, tap the panels icon at the upper right, choose **Fleet** and scroll to any vessel. Selecting it opens its received instruments under the chart. Tap **Simulation** to return to that vessel's trial controls. The [twelve-boat example](https://davidingraham.github.io/sv-blue-dog/fleet/?boats=12) starts six pairs of trials at nearby positions, so a numbered chart marker can represent two vessels.
+
+## Use the chart
+
+1. In **Fleet**, select a boat to center its latest reported fix. A number beside a symbol groups nearby fixes. Activate the number to zoom and pick a vessel. Select **Fit fleet** to see all positions again. Drag the vertical separators, use **Configure docked panels** or select **Planning** for object editing.
+2. Choose **Site**, **Zone**, **Hazard** or **Transect**. Mark points on the chart and drag vertices to adjust them. Save a named revision and add it to a mission. Saving sends nothing. A mission pins its component revisions. Sites and individual transect points can supply destinations. Zones and hazards are planning annotations and leave the approved onboard chart unchanged.
+3. Select **Loiter** or right-click an empty chart location. Set radius and continuous dwell, then review the focused vessel. **Assign fleet** lets you include other boats. Drop one distinct destination per boat and review each eligible recipient. Overlapping disks and reused destinations can be rejected by the station. The vessel still has to admit its outbound and protected return route. Leaving the disk resets dwell. A successful hold is followed by return.
+4. **Go to** selects an objective. The **···** menu offers true heading, manual helm, return, survey, hold and abort. Review is tied to focus, authority and time. A queued request may expire. A receipt does not establish arrival. Inspect the vessel receipt or activity tooltip for the cause of a rejection.
+5. Drag the bottom playhead to reconstruct only reports delivered by that time. **Now** returns to current data. Switching vessels or entering replay discards unconfirmed actions. Previously issued tasks retain their original destination and recipients. Replay never stops a running simulator.
+6. **Layers** controls course, heading, target, wind, projection and assumed tack cues. **Sailing** toggles the readout. Wind VMG is positive upwind. Closing speed is positive toward the active mark. A missing course, wind observation or valid leg leaves a gap. Forecast and local vectors have independent clocks. Hosted forecast requests require explicit action. The packaged browser demo uses its local archive. The chart uses NOAA ENC and USGS 3DEP derivatives for display only.
+
+## Arrange the workspace
+
+On a desktop wider than 1,100 pixels, open **Configure docked panels** at the top right. **Fleet side** swaps the vessel list and inspector around the chart. **Simulation side** docks simulator truth independently at either outer edge in a demo. Drag any vertical separator or focus it and use the arrow keys to adjust that width. The chart retains an open center. **Inspector first** puts the vessel pose, sailing readings or receipts first. Scroll for the other groups.
+
+The browser remembers side choices, widths, vessel focus and inspector priority for the current station profile and account. Use the same menu to toggle Fleet, Inspector and Timeline. Opening Simulation restores its split view. Compact screens use drawers and stacked panels and preserve desktop choices. **Reset layout** returns to default Operations. Rearranging panels clears pending command reviews. It cannot redirect an accepted task.
+
+## Read the vessel instrument
+
+Drag the model to orbit, scroll to zoom, or inspect the underside. The model and signed 30-second heave trace use [private status reports](../API.md) for the selected vessel and configuration. T+ is elapsed time at capture. Heave is positive up at the center of gravity. Wing and rudder are estimated feedback angles. Unknown light state displays **?**. A stale or unsupported pose is hidden. A fault marker locates the associated assembly and cannot establish the root cause. **Nearest report** compares two fresh, possibly asynchronous position reports. It provides no collision assessment.
+
+## Run the simulator
+
+Choose three to twelve boats with `?boats=3` through `?boats=12`. Keep the window visible while running. The browser protects the simulator against another driver in the same profile. The purple dock displays simulator truth, including achieved time rate, clock lag and separation between simulated positions. Only delivered messages feed Operations. The real system is unbuilt and these results are software evidence.
+
+**W1G compensated** shows the active weather beside the wind model. Selecting a preset previews it until you restart. The sailing model checks agreement between acoustic paths after compensating for motion and local airflow. The firmware checks the raw paths first and can reject readings the simulation accepts. In a separate sensitivity run with that earlier check, none of 120 Light trials across six sites met the 3 m return criterion. The 60 lab-equipped and 60 sealed trials used matched development conditions. Neither the visual track nor a return command confirms recovery. A retrieval alert means the boat needs assistance.
+
+- **Dry calm** starts the simulation at 3 m/s with 0.03 m waves, 0.02 m swell and no imposed rain. Spray and quality checks remain active. Compare **Light** and **Light dry** to isolate the effect of imposed rain. **Installed** restores the selected start's numerical trial conditions. Use **Restart with conditions** to apply edited inputs. **Pause** holds a solver while time and command expiries at the station continue. A motion hold can still allow physical drift.
+- On a demo vessel, choose **Bench grant** when testing motion. **Auto** prefers Cat-M and falls back to LoRa when available. Change link health, force an outage, and watch report ages, queue and acknowledgments. Choose **Sim lights** for a synthetic group indication. **Latch helm fault** inhibits the simulated steering device across restarts.
+- **Fleet on LoRa** puts all boats on a common simulated gateway. **Restore fleet links** returns each boat to its previous link policy. The window and queue in Simulation are diagnostic. In Operations use each report age and the count received within 30 seconds. A long queue or repeated retries can delay an update beyond that interval.
+- Open **Service** in the vessel inspector to see a current private report. A forecast is explicitly estimated and requires a recent complete record. “Through last report” means the endpoint was still unknown then. An uncommissioned simulation has no service forecast.
+- Under **Science**, record a labeled simulation sample with units. Use an outage to observe the queue on that vessel, then watch delivery resume after reconnecting.
+
+## Inspect science and packages
+
+The account menu opens **Science**, **Fleet science** and **Transfer preflight**. Fleet science separates report totals, per-record credit, distinct products and sites. A record needs an explicit accepted task and a single pinned site revision for attribution. Unassigned reports cannot establish coverage at a site. In a browser-only session use **Grant credit** to make a valid simulation sample visible in the local **River Watch** projection. On a hosted station credit requires administrator review.
+
+Preflight evaluates a proposed link, size and required chart or level metadata. It stages nothing and cannot approve an update. The active chart and active level reported by guidance can differ from newly installed journal entries. A missing digest or observation time stays blank. Hosted **Transfers** retains separate approvals, package verification and activation with device feedback. The demo's **Update trials** menu prepares isolated drafts only.
+
+## Reproducible assets and verification
+
+The [operations console](ops/simulator.js) starts the [fleet simulator](sim/host.js) for both hosted and browser-only demonstrations. The original [single-boat script](sim/sim.js) remains in the source tree for historical research. Neither release package includes it.
+
+After preparing the model, installing the pinned simulator dependencies and building the solar page, run from the repository root.
+
+```sh
+npm ci --prefix projects/shore/web
+uv run --locked python projects/shore/web/geography.py build/analysis/shore/geography
+uv run --locked python projects/shore/web/cartridge.py build/analysis/gorge-site/solar.html build/analysis/shore/browser/cartridge.json --overlay build/analysis/shore/maps/<digest>.json
+```
+
+Public River Watch uses same-origin CesiumJS, local 3DEP elevations, NAIP imagery and the [approved artwork](../../../README.md#web-artwork). The Cesium build includes a legacy global-object probe. The packer replaces just that single pinned probe with `globalThis` and preserves upstream notices, avoiding dynamic evaluation. Keep the `river.js` renderer next to the cartridge. These assets contain no administrator password or device credential. A normal station excludes the entire simulator route.
+
+Run the disposable service checks with an absolute Linux path to the built station binary. On Windows the helper uses Ubuntu 24.04 under WSL and accepts `BLUE_BROWSER=msedge`. The [map preparation instructions](../edge/README.md) supply the digest of the independently pinned synthetic revision.
+
+```sh
+BLUE_BROWSER=chrome node projects/shore/web/tests/station.mjs build/analysis/gorge-site/solar.html build/analysis/shore/check /absolute/path/to/blue-shore build/analysis/shore/maps/<digest>.json
+```
+
+The browser script provisions separate temporary stations and verifies map controls, fallback, rejection and recovery, synthetic mission changes, unfamiliar science units, moderation, task permissions and exclusion of demo routes on a normal station. It waits out the real 120-second stale interval. The optional final argument `--link-only` performs a short automatic handoff check. Use `--pose-only` for handoff, lighting and a check of the displayed heading against the matching private report. The standalone solver tests compare outgoing fields to the exact captured estimator frame. Use `--helm-only` for the integrated helm and real-time stale checks. Use `--radio-only` for LoRa queue recovery alongside science and command delivery. Use `--archive-only` to isolate data collection, access, transfers and rollback.
+
+To check a browser-only package under a temporary HTTP origin, supply the packaged application URL. This test disables browser networking after the initial payloads arrive, then exercises real in-session communications, review, a group loiter and return, playback and measurement publication.
+
+```sh
+BLUE_BROWSER=chrome node projects/shore/web/tests/fleet.mjs 'http://127.0.0.1:8173/fleet-qa/?boats=3' build/analysis/shore/fleet/static - - static
+```

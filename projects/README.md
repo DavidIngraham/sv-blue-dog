@@ -6,7 +6,7 @@ A board release, a simulation and a physical test record each answer different q
 
 | Project | Design and fabrication | Analysis and test | Source |
 | --- | --- | --- | --- |
-| H1 survey vessel | [Hull](hull/cad/H1/README.md), [C1 chassis](hull/cad/C1/README.md), [F1 fairing](hull/cad/F1/README.md), [K1 keel](hull/cad/K1/README.md) | [Hydrostatics, solar and mission studies](hull/analysis/README.md), [tests](hull/tests) | [Lab assembly](hull/analysis/studio.py), [twin coverage](hull/analysis/twin.py) |
+| H1 survey vessel | [Current SC-01 assembly, parts and integration](hull/cad/SC01/README.md), [H1 hull](hull/cad/H1/README.md), [C1 chassis](hull/cad/C1/README.md), [F1 fairing](hull/cad/F1/README.md), [K1 keel](hull/cad/K1/README.md) | [Hydrostatics, solar and mission studies](hull/analysis/README.md), [tests](hull/tests) | [Lab assembly](hull/analysis/studio.py), [twin coverage](hull/analysis/twin.py) |
 | Sailing simulator and controls | [Architecture studies](sailing/architecture) | [Experiments](sailing/analysis), [Rust and Python tests](sailing/tests) | [Rust core](sailing/README.md), [browser](sailing/replay) |
 | AIS receiver | [Antennas and receivers](ais/cad/README.md), [N1](ais/cad/node/README.md) | [RF studies](ais/analysis/README.md), [bench](ais/analysis/bench.md) | [N1 firmware and host tests](ais/firmware/README.md) |
 | Ultrasonic wind sensor | [W1 through W1F](wind/cad), [W1F board](wind/cad/W1F/README.md) | [Transducer and electronics studies](wind/analysis/README.md), [Rev F](wind/analysis/rev_f/README.md) | [W1F firmware and tests](wind/firmware/README.md) |

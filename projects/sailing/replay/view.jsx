@@ -125,7 +125,9 @@ function App(){
  timer=requestAnimationFrame(tick);return ()=>cancelAnimationFrame(timer)
  },[playing,rate]);
  return <>
- <header><div><small>SV BLUE DOG &nbsp; / &nbsp; NR-01 &nbsp; / &nbsp; SOFTWARE IN THE LOOP</small>
+ <header><div><div className="brand">
+ <img src={document.querySelector('meta[name="blue-dog-mark"]').content} width="42" height="38" alt=""/>
+ <b>SV Blue Dog</b><small>NR-01 &nbsp; / &nbsp; SOFTWARE IN THE LOOP</small></div>
  <h1>{s.name.replaceAll("_"," ")} <span>· {job.policy} · {job.sensor?"MEMS EKF":"Legacy V1"}</span></h1></div>
  <div className="meta">Seed {job.seed} · {job.step_ms} ms<br/>Synthetic reach · {s.end} m</div></header>
  <section><div className="view"><canvas width="1440" height="830" ref={canvas}/>

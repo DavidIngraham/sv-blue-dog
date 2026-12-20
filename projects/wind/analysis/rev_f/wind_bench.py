@@ -12,7 +12,7 @@ import struct
 from time import monotonic
 import zlib
 
-COMMANDS = ("blank", "still", "wind", "step", "raw", "silent", "stream")
+COMMANDS = ("blank", "still", "wind", "step", "raw", "silent", "stream", "edges")
 
 
 def command(name, swap=False, sound=None):
@@ -42,6 +42,8 @@ def decode(packet, expected, previous=None):
             raise ValueError("missing, stale or late frame")
     op = 1 if cmd >= 128 else cmd & 15
     length = {3: 32, 4: 16384, 5: 16384}.get(op, 0) if status == 128 else 0
+    if op == 7 and status == 0:
+        length = 24
     if len(packet) != 32 + length + 4 * bool(length):
         raise ValueError("unexpected length")
     body = packet[32 : 32 + length]
@@ -50,13 +52,25 @@ def decode(packet, expected, previous=None):
     row = dict(seq=seq, us=time, cmd=cmd, status=status, cycles=cycles)
     if status == 0:
         if (
-            op != 2
+            op not in (2, 7)
             or not math.isfinite(x + y)
             or x * x + y * y > 484
             or cycles > 480000
         ):
             raise ValueError("invalid wind observation")
         row.update(x_mps=x, y_mps=y)
+        if op == 7:
+            a, b, c, d, spread, peak = struct.unpack("<6f", body)
+            if (
+                not all(math.isfinite(v) and abs(v) <= 32 for v in (a, b, c, d))
+                or not 0 <= spread <= 0.28
+                or not 0 <= peak <= 11
+                or max(abs(a - b), abs(c - d)) > 0.4 + 1e-7
+                or not math.isclose(x, (a + b) / 2, rel_tol=1e-7, abs_tol=1e-7)
+                or not math.isclose(y, (c + d) / 2, rel_tol=1e-7, abs_tol=1e-7)
+            ):
+                raise ValueError("inconsistent wind paths")
+            row.update(path_mps=(a, b, c, d), spread_us=spread, peak_us=peak)
     elif op == 3 and status == 128:
         delays = struct.unpack("<8f", body)
         if not all(map(math.isfinite, delays)):
@@ -97,12 +111,14 @@ def main():
                 packet = port.read(32)
                 if len(packet) == 32 and packet[12] == 128:
                     packet += port.read({3: 36, 4: 16388, 5: 16388}.get(op, 0))
+                if len(packet) == 32 and packet[12] == 0 and op == 7:
+                    packet += port.read(28)
                 log.write(packet)
                 row, _ = decode(packet, expected, previous)
                 row["host_monotonic"] = monotonic()
                 print(json.dumps(row), flush=True)
                 previous = row
-                if row["status"] != (0 if op == 2 else 128):
+                if row["status"] != (0 if op in (2, 7) else 128):
                     raise RuntimeError("frame rejected, inspect flags")
         finally:
             if streaming:

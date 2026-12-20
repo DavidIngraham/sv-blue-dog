@@ -1,20 +1,46 @@
-"""Check the selected deck fit and the whole-boat energy path."""
+"""Protect the historical PV1 comparison and installed PV2 energy path."""
 
 from copy import deepcopy
+import json
+from hashlib import sha256
 import pytest
-from projects.hull.analysis import integrated as sim, pv1
+from projects.hull.analysis import integrated as sim, pv1, pv2, deck_cells
+
+
+def test_historical_pv1():
+    """Keep the original eight-section fit available under its recorded dimensions."""
+    record = json.loads((pv1.CAD / "comparison.json").read_bytes())
+    a = record["design"]
+    boxes = [op["params"] for op in pv1.commands(a)]
+    assert len(boxes) == a["parallelStrings"] == 8
+    assert sum(b["width"] * b["length"] for b in boxes) == pytest.approx(
+        a["deckM2"] * 1e6
+    )
+    for name, h in record["sha256"].items():
+        assert sha256((pv1.CAD / name).read_bytes()).hexdigest() == h
 
 
 @pytest.mark.integration
 def test_installed_deck():
     """Retain the load through night and complete shade, and reject mismatched CAD."""
     model = sim.science.science_model()
-    a = pv1.design(model)
-    with pytest.raises(ValueError, match="Regenerate PV1"):
-        sim.cad_check("PV1", a | dict(thicknessM=0), "design", "sha256", [])
-    boxes = [op["params"] for op in pv1.commands(a)]
-    assert len(boxes) == a["parallelStrings"] == 8
-    assert sum(b["width"] * b["length"] for b in boxes) == pytest.approx(
+    a = pv2.design(model)
+    with pytest.raises(ValueError, match="Regenerate PV2"):
+        sim.cad_check("PV2", a | dict(thicknessM=0), "design", "sha256", [])
+    _, _, cut, _ = deck_cells.design()
+    boxes = [
+        op["params"] for op in pv2.commands(a, cut) if op["command"] == "solid.box"
+    ]
+    carriers = [b for b in boxes if b["name"].endswith(" carrier")]
+    strips = [b for b in boxes if " cut " in b["name"]]
+    assert len(carriers) == a["parallelStrings"] == 12
+    assert len(strips) == a["parallelStrings"] * a["cellsInSeries"] == 144
+    assert all(
+        b["width"] == pytest.approx(cut.narrowWidthM * 1000)
+        and b["length"] == pytest.approx(cut.lengthM * 1000)
+        for b in strips
+    )
+    assert sum(b["width"] * b["length"] for b in carriers) == pytest.approx(
         a["deckM2"] * 1e6
     )
     q = sim.candidate(array=a)

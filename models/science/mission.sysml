@@ -40,6 +40,31 @@ package BlueDogScience {
     dependency stageInput from planRoute to relayLevel;
     dependency routeCheck from guardManeuver to planRoute;
     dependency traverseGuard from Survey::traverseOrHold to guardManeuver;
+    part bridgeToLyle {
+        doc /* Offline SC-01 simulation fixture along the Columbia from the
+         * Hood River bridge to the Klickitat mouth at Lyle. Locations are
+         * trial origins on charted water. Resolve their WGS84 longitude and
+         * latitude through the named source manifest. Motion uses metres
+         * east, north and up about the selected origin. The regional terrain
+         * and imagery are for the operator's view. The complete navigation
+         * package stays onboard, with bounded indexing and working tiles.
+         * A chart route alone never releases a leg. Neither
+         * photographic water color nor terrain height establishes clearance.
+         * No campaign admission or continuous transit authority. */
+        attribute sourceManifest : String = "evidence/course/hood-lyle/sources.json";
+        attribute initialScene : String = "Hood River Bridge";
+        attribute reachId : Integer = 20261219;
+        attribute chartReference : Integer = 77;
+        attribute revision : Integer = 1;
+        attribute validFromUtcS : Integer = 1800000000;
+        attribute validToUtcS : Integer = 1800086400;
+        doc /* Reference 77 denotes this trial's lower-bound ENC depths
+         * only. The validity interval exercises a synthetic UTC clock.
+         * It does not certify a survey date or establish a gauge transfer. */
+    }
+    dependency localChart from bridgeToLyle to compileReach;
+    dependency localGuard from bridgeToLyle to guardManeuver;
+    dependency localMargins from bridgeToLyle to geographicTrial;
     part geographicTrial {
         doc /* Synthetic ENU sensitivity only. Fall bounds stage loss through return.
          * Motion includes swell and loading. No sounder or live gauge assumed. */
@@ -59,7 +84,22 @@ package BlueDogScience {
         part dutyOperator;
         part scheduler;
         part acquisition;
-        part shoreReview;
+        part shoreReview {
+            part station {
+                part recordStore;
+                part accessService;
+                part localGateway;
+                part chartPreparation;
+                part approval;
+                part publication;
+                doc /* The same service can operate locally with no remote server.
+                 * The local LoRa gateway and the vessel's independent LoRa
+                 * endpoint are proposed equipment. Hardware, range, timing,
+                 * power and installed coverage remain to be demonstrated. */
+            }
+            part administrator;
+            part publicReader;
+        }
         part retrievalTeam;
         part workshopTechnician;
     }
@@ -360,8 +400,15 @@ package BlueDogScience {
                     units = "m/s m/s";
                 }
             }
-            part gateway;
-            attribute radio : String = "SARA-R510S-01B LTE-M, optional switched ExpressLRS, two-wire rotary link candidate";
+            part gateway {
+                part cellular;
+                part localRadio;
+                doc /* The local LoRa endpoint is separate from AIS and the
+                 * optional ExpressLRS receiver. Neither an outage nor a change
+                 * of transport transfers ownership of the vessel. The LoRa
+                 * radio, antenna, harness and energy have no installation credit. */
+            }
+            attribute radio : String = "SARA-R510S-01B LTE-M, independent local LoRa fallback, optional switched ExpressLRS, two-wire rotary link candidate";
         }
         part labCarrier : BlueDogWetLabs::Carrier;
         part instrument : BlueDogWetLabs::WetLab;

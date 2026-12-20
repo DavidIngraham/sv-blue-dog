@@ -63,9 +63,24 @@ def test_s1_electrical_contract():
         model.eval("BlueDogScienceBudget::servoHardware.motorSku") == "DFRobot FIT1034"
     )
     peak = value("servoHardware.commandA")
+    assert peak == profile["commandA"] == 0.45
+    assert profile["sampleTripA"] == 0.46 and profile["phaseLimitA"] == 0.55
     assert value("referenceWing.requestedA") > peak
     assert value("wingPoint.requestedA") < peak < value("wingPoint.lowerEfficiencyA")
-    assert value("helmPoint.requestedA") < peak < value("helmPoint.lowerEfficiencyA")
+    # The installed direct helm and the earlier control use the same
+    # challenge and efficiency endpoints. Only the ratio changes here.
+    # This is the static ShaftPoint screen. Loaded speed, clipping and
+    # the retained jam trip are checked separately in test_cartridges.
+    ratio = value("helmPoint.ratio")
+    control = value("servoHardware.controlHelmRatio")
+    assert ratio == value("servoHardware.helmRatio")
+    assert ratio == pytest.approx(99.02056917)  # Two 5:1 cartridges and one 4:1.
+    assert control == 60
+    requested = value("helmPoint.requestedA")
+    lower = value("helmPoint.lowerEfficiencyA")
+    assert 0 < requested < lower < peak
+    assert value("helmPoint.challengeNm") < value("helmPoint.reducedNm")
+    assert requested * ratio / control < peak < lower * ratio / control
     assert (
         value("slowWing.neededV2")
         < profile["lowEquivalentV"] ** 2

@@ -1,0 +1,330 @@
+{
+  "solver": "0c20c931a4a378a8837db52965f67bec652fc5101949aa7f2f9c48faa95276b0",
+  "runtime": "df402e904b2d227aef4718b908adcf3630241706",
+  "sources": {
+    "reviews/sea_trials/departure-inputs.json.gz": "076214779f9e85eedc65959bf02e28e70ac34de16ee39b7cd819310e75c1103e",
+    "reviews/sea_trials/holdout.json": "bb37f8e63aca580ef4f255c937cda0bb04418459cf63d5d4f72f98111f7a9581",
+    "reviews/sea_trials/voyages.py": "a23d9edac49ba15799c89d1b646623b0bbfc86a9ab2a5a8321bd5b3efac8e7dc",
+    "projects/hull/analysis/sea_trials.py": "7f1b698605263ab7d7a4762a39c89c266f811a37ac8a561a972906ef0a8f32eb",
+    "reviews/sea_trials/blank-fit.json": "7c0ed9492af8420bea08be032d2c4259e339c66257a72621a5846434cd2481d4",
+    "projects/hull/cad/K1/K1-Blank.sc": "11fc1558b3c5df4f4362c6040eed15211c1ccbd25543c1e31930e779129440e2",
+    "reviews/sea_trials/head-fit.json": "8b48c901488b7cc53f3f600216c36c524532747c92508c949488a9713f5b173d",
+    "projects/hull/analysis/head_schedule.py": "45afc75941a5689b758ab17810c81cf8f2e5383c5d6e9499f35db938ef5b636a",
+    "models/analyses/installed-head-trial.sysml": "785d31c134cae66eedcd06413a166e51b5d178cffce9e72f9c6c1bfb674e354e",
+    "models/configurations/ultrasonic-wind-w1c.sysml": "2a5228e97c3b470753e02b13477fbd9aab5f632ecced89cea73189318e113450",
+    "models/analyses/ultrasonic-wind-w1c.sysml": "4ab39549b30d95cb6f4535aa65c702a0c306157b6205f2c56c6a47f80ef7e769",
+    "models/science/endurance.sysml": "176ffdc7a72fa50123f9eb340341cfff78d5549048be984588e333472eb6551e",
+    "models/science/hull.sysml": "d95afa98d90f527c8a9d6a93b49b68c5ffad54625791fe96509ce06909c3ef09",
+    "models/science/budget.sysml": "b2ebe4247545679f8dd0072be4aab5ccd827c630fbf12562333a9f4534797b62",
+    "models/vehicle/requirements/wind.sysml": "fe7242cfec4cc2a3730538beae241c871383435bc060c5bb101f425e34d966d6",
+    "projects/wind/firmware/src/wire.rs": "64a5827fc6af54d9d5e02863f7164c7a3ea6b4a0562f5da91c7299ee33317c96",
+    "projects/wind/analysis/rev_f/benchmark.py": "d8ed125f66b29d7bc1346644af8f62fc068564a4cbee67c0b555d339968d3296",
+    "projects/sailing/Cargo.toml": "28115f201cf9db3146a4622f6a1e3a6d5b698152062594282ef459165d277451",
+    "projects/sailing/Cargo.lock": "f7596df8edb3ea396f4fef0cb33b13c120384b4909166ccba8437f563de315e3",
+    "projects/sailing/src/board_time.rs": "48f2c72af3862529e6a53d21e065e977b3d867610c42d183ee6fdf252abaff08",
+    "projects/sailing/src/columbia.rs": "65a37e82f566c118c05dbf3f1b0c82724d277089fe5aebe0fc6992d9ba9948b7",
+    "projects/sailing/src/current.rs": "777fbf27311e0956714ff4b1b979121fdf71173ce8b1008d8cd205eb4ddd5779",
+    "projects/sailing/src/drive_health.rs": "e68ca2d9d8bbcbfd53d2fd0b015bebf51ffae597d3bce5b6ad39c0fe40dfc4e4",
+    "projects/sailing/src/energy.rs": "5112f063b8f63c230d80d78553e12232d1e0a20de8f313fef80a4a99d18c7cf3",
+    "projects/sailing/src/estimators.rs": "ab93502b0501c2d39d11be7447a8daccf5e9f1cd60f1057369da29f867cff253",
+    "projects/sailing/src/geography.rs": "ed32276624cadf8c12200bd2118e4c91caa80780bbbd29bf859fff701a049352",
+    "projects/sailing/src/guidance.rs": "fb5667bd62a949073975327deae569989349c5a289f9924750a0bc1f5bbd1b3a",
+    "projects/sailing/src/head_table.rs": "880f5ce911f770aca275fa1eb74cdd7718eeecccccd932cd184c73c4325396e9",
+    "projects/sailing/src/lib.rs": "90f07ac15fcc1a00898b7729b04c82407987cee72e22885d01e37ce9d34252a1",
+    "projects/sailing/src/navigation.rs": "6afc65a37ce69b3924e8edb167c49d4c459bf60bc08799b544e32d7f109ffbf9",
+    "projects/sailing/src/observation.rs": "cd28c6315eb95b1b30d328d90f546dd3ef1fb55b15bd494d8aea93296d325126",
+    "projects/sailing/src/predictive.rs": "6b567acbe54dde728da9b610a7014836d0467f7746cbf47fb1059d545637d6f0",
+    "projects/sailing/src/region.rs": "f309a3af9bcfe51660a6fc061a99511225566b2140738ed961c754d2b90e9d51",
+    "projects/sailing/src/region_bench.rs": "9bcbec5138ff9cf8b3494a22385be5b33044851b9cb5122049f7aad17bc45237",
+    "projects/sailing/src/river/bindings.rs": "fc3deb338c8ce4af0895588450eda009e6499409a1385ae8bd62f18ddc858d1a",
+    "projects/sailing/src/river/browser.rs": "38a7402065c39c056caae86d4eeaac8ceb390033e6aa280734b425d0464a1a8e",
+    "projects/sailing/src/river/contacts.rs": "555a6af3b73d14ac223cae689bf19cd2cafee9d8f030a2fab48ab0db5fa84be0",
+    "projects/sailing/src/river/current.rs": "593782bd0ed7eaf65e5a183962deff60af6e7f35cf285e91aa1234e91f5d59c8",
+    "projects/sailing/src/river/displacement.rs": "9a015efeb45e30bff516e12dc69b19ac178ae4d6a047f320261dc1dc584a4597",
+    "projects/sailing/src/river/dynamic.rs": "3a84b3e1d4c9f09b76478b5d016ad583bf73cfc9308c842a004aecbf8cc3a6f7",
+    "projects/sailing/src/river/feather.rs": "89fe19fdcd841da51ee71c9800e48cd239d727bc41395c35b878f3ffd9aae35c",
+    "projects/sailing/src/river/forecast.rs": "4bd5a3f73176772785ad6ce5cbde80665bbc03ebf5516784a71da8c356fc38d8",
+    "projects/sailing/src/river/head_schedule.rs": "ff31d5861cd2abe7a210d4e8a0d4661833cc2204976f647fe0cfe68c4db8b21e",
+    "projects/sailing/src/river/heave.rs": "e433f9fc786a8665a1346ab944ceb5f81426bb837478d8393d76b6bf2a8a8af3",
+    "projects/sailing/src/river/ingress.rs": "7da8f2d9168d5189f71af369098369ccc7ad7464f2552a5e3d4ed43e1ddfdbaa",
+    "projects/sailing/src/river/integrated.rs": "d0d8514ca1d20c5f175842e3e98a392b6ec59bad31539d4625d50b1de3537958",
+    "projects/sailing/src/river/loiter.rs": "9a1f82a049234e5e40bf4cb828ea3d12ba179dcc0285e761a66cf0f08b1a288a",
+    "projects/sailing/src/river/main.rs": "17db5688ab3bf9f2e7c222ba072a3f76e5497e1af3dc4a6a34fba1772a1f4936",
+    "projects/sailing/src/river/mems.rs": "907cd3078e5b650176d5c6b7240add9da7783e5d92976c301e995a7613245bb3",
+    "projects/sailing/src/river/navigation.rs": "4fe4f8310f7c57ae1526c6fe13ae07897f062a7327eac7e733cf20c40ef4145f",
+    "projects/sailing/src/river/plant.rs": "0e95078bd77f912deb0559f7869546cd7413b8ffcabe05d76ad2793108d1e337",
+    "projects/sailing/src/river/power.rs": "51edf5dd5188a1b278b5153d564872e47db41f966860935fedd7d998819ef26d",
+    "projects/sailing/src/river/reach.rs": "e83cbd5c9ce927d76220031d4a96a719e9d224e981e91775ce3c64ba8337b1dc",
+    "projects/sailing/src/river/sea.rs": "2eb4ff8702f54ed298d670850bd65dd6ad2c91923d84b65dd3d0a78693dfecca",
+    "projects/sailing/src/river/section.rs": "3e3c9499df806d91116989eb8b1db37a56099e039026d87ec3c6ff2fa3bc87f1",
+    "projects/sailing/src/river/sensors.rs": "0421c0ce31d646986fb0cf74ffd3e69217e2169b76f76af8b3bce4146b222bb8",
+    "projects/sailing/src/river/session.rs": "213984290838c5155725dbe7d68430e9c81b236d564e394f91cb1ab441824d55",
+    "projects/sailing/src/river/sortie.rs": "105975efbc857fa160f6dd4e0a414e724c414f444d2e1b59ca7223c87dbadedf",
+    "projects/sailing/src/river/storm.rs": "5ec9354ddc5c98bfb19c709c94ccaa0abc6bb28609ad7be7289544013f42f4ad",
+    "projects/sailing/src/river/underbody.rs": "0eed58c06a7ab8456b4f2561960863256ddd761792a667cd11df8d9dce4174fa",
+    "projects/sailing/src/river/world.rs": "4dd25ea5a52379c50368cc698f37020e3515ac944bb7f85c94227c7463de392c",
+    "projects/sailing/src/river/worm.rs": "4860bd8aa84a6c98827717d21c93442e1398aa82e7de910c2e3a5164a2bd083f",
+    "projects/sailing/src/sonic.rs": "efe4aac0a2dd50078a601dc8b1eecc30cb4b7e1b18645f63cdbe1dc2cc5b2e24",
+    "projects/sailing/src/survey.rs": "4a56206b36f39e9458a4010eb0e0aee30eeb7268af1c48c97398eab65238d79d",
+    "projects/sailing/src/tracker.rs": "b48c09b58f150db66bce395c073af9c4a2f9d1de9adf65ebe71fc66086988c64",
+    "projects/sailing/src/u575.rs": "7b64413178d9a36ac20d8ec4888a049644e4e500c08b984680c4ab306152eb72",
+    "projects/sailing/src/wave.rs": "e22ace0c66346a1db4c3c34a7a1982158462e13e77941527dde64d718a2d8d51",
+    "models/science/chassis.sysml": "cf3b07cddd4e2de26a646d53815568648ba7d9a6920e6c706df04a554ef50d67",
+    "models/science/fairing.sysml": "e62b4c0c104c3aa43565abd1bd54f345a475113ff28879c53aaf6fdd1ba481e0",
+    "models/science/hab-documents.sysml": "20f541db2adf523117b8943e41fead3312b118b235fbe151a1ad2a7407d65d87",
+    "models/science/keels.sysml": "bc338880a57b55b42bd7de576cf378ff4330e926218fa077a3edf10f7df95c9c",
+    "models/science/mission.sysml": "af24192bd48c4d7e5b9e5783df771d54436ccc6f4a0e90d7b39c780e30067301",
+    "models/science/passage.sysml": "e213d6960c85dc9ccc1d0cb3b3a9f21ef06e894d958dfb407b2703b27be16c8b",
+    "models/science/requirements.sysml": "4baff7f952e14ef41d992cf270599b2f9d70bb053bcf1c0a5e765356c9617495",
+    "models/science/research.sysml": "926e5337ecd9818669a24088b7ef06de5e09f3d6385b81240fe87d0448181a80",
+    "models/science/solar.sysml": "b2701c5f51a7e7a1af12344545b6ddd9ff849be508111a032babe575182ac027",
+    "models/science/updates.sysml": "6e2d1cab8e52d0b94b158e8f6a55d44305670c312c7b02d6b3d61359e4d53078",
+    "models/science/wet-labs.sysml": "72151d0652d7a612bee653a71a02c0bb89b97e33884c6b29d0264de934444a1f",
+    "reviews/sea_trials/pickup.py": "0244d83938bc2b0d663e3fe7abbead16092543abe2f3bf74f22210473e2ef3fb"
+  },
+  "level": "Equivalent vented H1 tanks, simulated SC-020 software response. No field pickup time.",
+  "cases": [
+    {
+      "bays": {
+        "main": {
+          "center_x": -0.05249999999999999,
+          "length": 0.655,
+          "width": 0.29266418999363997,
+          "floor": -0.08400492452588987,
+          "roof": 0.14599507547411011
+        },
+        "steering": {
+          "center_x": -0.4775,
+          "length": 0.19499999999999995,
+          "width": 0.17623960074349648,
+          "floor": -0.08400492452588987,
+          "roof": 0.14599507547411011
+        },
+        "opening_mm2": 350,
+        "transfer_mm2": 200,
+        "discharge": 0.62,
+        "opening_m": [
+          -0.05,
+          0,
+          -0.08400492452588987
+        ],
+        "detector_m": [
+          -0.05,
+          0.0,
+          -0.08400492452588987
+        ],
+        "threshold_m": 0.002,
+        "release_m": 0.001,
+        "confirmation_ms": 300,
+        "watch_w": 0.015,
+        "onset_ms": 12000,
+        "detector": "Normal",
+        "link_lost": false,
+        "unpowered": false,
+        "cycle_ms": null,
+        "restart_ms": null,
+        "initial_m3": 0
+      },
+      "profile": "science",
+      "outcome": "censored at first sampled deck immersion",
+      "censorMs": 86200,
+      "samplePeriodMs": 100,
+      "onboardOnly": true,
+      "contactsMs": [
+        {
+          "ms": 13500,
+          "wet": true,
+          "positionM": [
+            6.391527447304405,
+            -0.026901630553712332
+          ],
+          "depthMm": 2.148898025787749
+        },
+        {
+          "ms": 14000,
+          "wet": false,
+          "positionM": [
+            6.632927661119993,
+            -0.016987074176714648
+          ],
+          "depthMm": 0.2518368692293179
+        },
+        {
+          "ms": 15400,
+          "wet": true,
+          "positionM": [
+            7.267173105087825,
+            -0.008130259193058835
+          ],
+          "depthMm": 2.166896181696638
+        },
+        {
+          "ms": 16200,
+          "wet": false,
+          "positionM": [
+            7.618480071207899,
+            0.01063696693136335
+          ],
+          "depthMm": 0.0
+        },
+        {
+          "ms": 16800,
+          "wet": true,
+          "positionM": [
+            7.875529999532366,
+            0.01662746627834322
+          ],
+          "depthMm": 3.626464923543858
+        },
+        {
+          "ms": 17900,
+          "wet": false,
+          "positionM": [
+            8.342407199544928,
+            0.04807982203999942
+          ],
+          "depthMm": 0.0
+        },
+        {
+          "ms": 18200,
+          "wet": true,
+          "positionM": [
+            8.469203781960351,
+            0.054678145758884564
+          ],
+          "depthMm": 2.2719796232071583
+        },
+        {
+          "ms": 19500,
+          "wet": false,
+          "positionM": [
+            9.003821034277285,
+            0.11800464998697979
+          ],
+          "depthMm": 0.0
+        },
+        {
+          "ms": 19800,
+          "wet": true,
+          "positionM": [
+            9.122868597580258,
+            0.13228835008206405
+          ],
+          "depthMm": 5.858832750565388
+        }
+      ],
+      "localAlarm": {
+        "since_ms": 13500,
+        "confirmed_ms": 13800,
+        "gap_ms": 13800,
+        "requested_ms": 13800,
+        "delivered_ms": 13800
+      },
+      "waterAtExitKg": 20.73603920011603,
+      "centerFreeboardAtExitMm": 56.907572247686666,
+      "sinceFirstContactMs": 72700,
+      "sinceRequestMs": 72400,
+      "contactToCutoffM": 19.585666051353716,
+      "requestToCutoffM": 19.50800233173557,
+      "minimumGeographicClearanceM": 8.502990956240112,
+      "operatorTimeMs": null,
+      "recoveryFeasible": null,
+      "physicalTimeToContactMs": null,
+      "firstUnsupportedFoilMs": 0
+    },
+    {
+      "bays": {
+        "main": {
+          "center_x": -0.05249999999999999,
+          "length": 0.655,
+          "width": 0.29266418999363997,
+          "floor": -0.08400492452588987,
+          "roof": 0.14599507547411011
+        },
+        "steering": {
+          "center_x": -0.4775,
+          "length": 0.19499999999999995,
+          "width": 0.17623960074349648,
+          "floor": -0.08400492452588987,
+          "roof": 0.14599507547411011
+        },
+        "opening_mm2": 350,
+        "transfer_mm2": 200,
+        "discharge": 0.62,
+        "opening_m": [
+          -0.05,
+          0,
+          -0.08400492452588987
+        ],
+        "detector_m": [
+          -0.05,
+          0.0,
+          -0.08400492452588987
+        ],
+        "threshold_m": 0.002,
+        "release_m": 0.001,
+        "confirmation_ms": 300,
+        "watch_w": 0.015,
+        "onset_ms": 12000,
+        "detector": "Normal",
+        "link_lost": false,
+        "unpowered": false,
+        "cycle_ms": null,
+        "restart_ms": null,
+        "initial_m3": 0
+      },
+      "profile": "platform",
+      "outcome": "censored at first sampled deck immersion",
+      "censorMs": 77700,
+      "samplePeriodMs": 100,
+      "onboardOnly": true,
+      "contactsMs": [
+        {
+          "ms": 17600,
+          "wet": true,
+          "positionM": [
+            8.304352354757453,
+            -0.14064590758311277
+          ],
+          "depthMm": 2.187475794534389
+        },
+        {
+          "ms": 17900,
+          "wet": false,
+          "positionM": [
+            8.435260186027598,
+            -0.14654569085226576
+          ],
+          "depthMm": 0.0
+        },
+        {
+          "ms": 18800,
+          "wet": true,
+          "positionM": [
+            8.82247574148342,
+            -0.18175180782906528
+          ],
+          "depthMm": 2.1361762410949687
+        }
+      ],
+      "localAlarm": {
+        "since_ms": 18800,
+        "confirmed_ms": 19100,
+        "gap_ms": 19100,
+        "requested_ms": 19100,
+        "delivered_ms": 19100
+      },
+      "waterAtExitKg": 18.262524036361384,
+      "centerFreeboardAtExitMm": 56.91808619912584,
+      "sinceFirstContactMs": 60100,
+      "sinceRequestMs": 58600,
+      "contactToCutoffM": 9.280369595525935,
+      "requestToCutoffM": 9.030702575507371,
+      "minimumGeographicClearanceM": 8.507505264381034,
+      "operatorTimeMs": null,
+      "recoveryFeasible": null,
+      "physicalTimeToContactMs": null,
+      "firstUnsupportedFoilMs": 0
+    }
+  ]
+}

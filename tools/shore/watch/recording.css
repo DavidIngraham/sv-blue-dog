@@ -1,0 +1,30 @@
+.summary {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 5px 16px;
+  margin: 4px 0 16px;
+  color: #435e70;
+  font-size: .89rem;
+  font-variant-numeric: tabular-nums;
+}
+.trial-link {
+  display: inline-block;
+  padding: 9px 15px;
+  background: #006a61;
+  border-radius: 7px;
+  color: white;
+  text-decoration: none;
+  font-weight: 650;
+}
+.trial-link:hover, .trial-link:focus-visible { background: #004d46; }
+.lead h1 { margin: 0; }
+.fleet .instant { font-variant-numeric: tabular-nums; }
+@media (max-width: 650px) {
+  .lead .row { gap: 8px; }
+  .lead .badge { order: 1; }
+  .lead .trial-link { margin-inline-start:auto; padding-inline:12px; }
+  .lead h1 { font-size: 1.65rem; }
+  .summary { font-size: .8rem; }
+  .fleet .stage { height: clamp(285px, 43svh, 420px); }
+}

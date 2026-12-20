@@ -1,0 +1,1433 @@
+{
+  "pathMap": {
+    "archive": "ffc92b2e904ca28b22859835d91ee482fb39882f2f376f363267b1ed38ee0fd4",
+    "constants": "880f5ce911f770aca275fa1eb74cdd7718eeecccccd932cd184c73c4325396e9",
+    "matchedScalars": 288,
+    "original": {
+      "surface.json": "968af4bb744d6db8ccf6a0f59d2a5ec5fc89bd76065f76e0b7677fc02ce25c6f",
+      "head_flow.cpp": "501aca9ba3ad06a6588dfd6f99b7d2f4edfeea6b4c260be8d49f0862d6b16475",
+      "head_flow.py": "0e7938d9e965956a2db7351f9739fe075f44e64d848a4b24e1934c55c73d48f7"
+    },
+    "current": {
+      "head_flow.py": "75e80a8248887d19bd52a45a621b9449263aa0b97373b77dfb3b3b36a77b015c",
+      "head_flow.cpp": "501aca9ba3ad06a6588dfd6f99b7d2f4edfeea6b4c260be8d49f0862d6b16475",
+      "surface.json": "968af4bb744d6db8ccf6a0f59d2a5ec5fc89bd76065f76e0b7677fc02ce25c6f"
+    },
+    "agreement": {
+      "surface.json": true,
+      "head_flow.cpp": true,
+      "head_flow.py": false
+    },
+    "axial": [
+      {
+        "yawDeg": 0,
+        "gapMm": 29,
+        "cellMm": 2.5,
+        "empty": true,
+        "maxDeltaPerMps": 4.1325482003085057e-07,
+        "thresholdMps": 967925.7944774581
+      },
+      {
+        "yawDeg": 0,
+        "gapMm": 29,
+        "cellMm": 2.5,
+        "empty": false,
+        "maxDeltaPerMps": 0.23823117433209573,
+        "thresholdMps": 1.6790413812190572
+      },
+      {
+        "yawDeg": 90,
+        "gapMm": 29,
+        "cellMm": 2.5,
+        "empty": false,
+        "maxDeltaPerMps": 0.06795398967231692,
+        "thresholdMps": 5.8863357681992285
+      },
+      {
+        "yawDeg": 0,
+        "gapMm": 28,
+        "cellMm": 2.5,
+        "empty": false,
+        "maxDeltaPerMps": 0.24282213727413304,
+        "thresholdMps": 1.6472962658607262
+      },
+      {
+        "yawDeg": 90,
+        "gapMm": 28,
+        "cellMm": 2.5,
+        "empty": false,
+        "maxDeltaPerMps": 0.09865675199201673,
+        "thresholdMps": 4.054461472970121
+      },
+      {
+        "yawDeg": 0,
+        "gapMm": 30,
+        "cellMm": 2.5,
+        "empty": false,
+        "maxDeltaPerMps": 0.23380284288968356,
+        "thresholdMps": 1.7108431833257653
+      },
+      {
+        "yawDeg": 90,
+        "gapMm": 30,
+        "cellMm": 2.5,
+        "empty": false,
+        "maxDeltaPerMps": 0.06387778330870764,
+        "thresholdMps": 6.26195805929717
+      },
+      {
+        "yawDeg": 0,
+        "gapMm": 29,
+        "cellMm": 1.875,
+        "empty": false,
+        "maxDeltaPerMps": 0.2723732510864576,
+        "thresholdMps": 1.4685729909396672
+      },
+      {
+        "yawDeg": 90,
+        "gapMm": 29,
+        "cellMm": 1.875,
+        "empty": false,
+        "maxDeltaPerMps": 0.09862402446874152,
+        "thresholdMps": 4.055806910686131
+      }
+    ]
+  },
+  "source": {
+    "observer": "bb5a6871912c5d49967420ef2f16d49648e97f97529d25a8d086e15d5333b933",
+    "origin": "0c20c931a4a378a8837db52965f67bec652fc5101949aa7f2f9c48faa95276b0",
+    "privateSource": "a6273a54089b8c03ce4cdc6916693fdfc7b12a325e9f04c1b704b28a999e1803",
+    "script": "c226d6b698ddafa9fe4d242505f677284158f8746dd7f7b37de797a76dd3145b",
+    "binary": "6cfa075ab55466c4d29b007974767e8078e3bc5dddf9b07d8fae10354a63f419"
+  },
+  "checkedScript": "54ac5d0bbd0b47575f961a51aba8271523e54be04a1cce99e8cd57204d3249b3",
+  "shotsSha256": "4001da444fe301203b2f01687e2787e1ea54a890fc38e3f8cdb0dc2a916709a2",
+  "cutMps": 0.4,
+  "numberOfTrajectories": 104,
+  "calibrated": false,
+  "aggregate": {
+    "raw-wet": {
+      "attempts": 48,
+      "all": {
+        "n": 2874,
+        "over": 282,
+        "otherwiseClearButOver": 233,
+        "underAndClear": 2577,
+        "medianRecordedMps": 0.34659056865948035,
+        "stages": {
+          "meanMap": {
+            "medianMps": 0.2578802429035332,
+            "over": 118
+          },
+          "timedMap": {
+            "medianMps": 0.25813479458747657,
+            "over": 120
+          },
+          "withGain": {
+            "medianMps": 0.2613892355796108,
+            "over": 125
+          },
+          "withPathJitter": {
+            "medianMps": 0.2655125733778776,
+            "over": 138
+          },
+          "withBaseEcho": {
+            "medianMps": 0.27341582225172156,
+            "over": 174
+          },
+          "withFilm": {
+            "medianMps": 0.27951535699295027,
+            "over": 277
+          },
+          "asRecorded": {
+            "medianMps": 0.34659056865948035,
+            "over": 282
+          }
+        },
+        "leaveOneOut": {
+          "pairedMap": {
+            "over": 74,
+            "clearedThreshold": 211,
+            "newlyOver": 2,
+            "medianChangeMps": 0.17444028628392427,
+            "peakChangeMps": 1.0397779695919613
+          },
+          "horizontalMap": {
+            "over": 326,
+            "clearedThreshold": 41,
+            "newlyOver": 85,
+            "medianChangeMps": 0.0,
+            "peakChangeMps": 0.34671187614178844
+          },
+          "noTipRate": {
+            "over": 280,
+            "clearedThreshold": 97,
+            "newlyOver": 91,
+            "medianChangeMps": 0.00012156117505490727,
+            "peakChangeMps": 0.5206734464153184
+          },
+          "noShear": {
+            "over": 254,
+            "clearedThreshold": 100,
+            "newlyOver": 70,
+            "medianChangeMps": 0.00048472413042988105,
+            "peakChangeMps": 0.34671902168404145
+          },
+          "simultaneous": {
+            "over": 286,
+            "clearedThreshold": 3,
+            "newlyOver": 7,
+            "medianChangeMps": 0.0,
+            "peakChangeMps": 0.17468353574592532
+          },
+          "unitGain": {
+            "over": 279,
+            "clearedThreshold": 66,
+            "newlyOver": 62,
+            "medianChangeMps": 4.135375099023619e-06,
+            "peakChangeMps": 0.3467163890965561
+          },
+          "noPathJitter": {
+            "over": 276,
+            "clearedThreshold": 24,
+            "newlyOver": 19,
+            "medianChangeMps": 0.0,
+            "peakChangeMps": 0.34659733339709575
+          },
+          "noBaseEcho": {
+            "over": 254,
+            "clearedThreshold": 83,
+            "newlyOver": 53,
+            "medianChangeMps": 0.0001164267648801065,
+            "peakChangeMps": 0.34671902168404145
+          },
+          "noFilmEcho": {
+            "over": 174,
+            "clearedThreshold": 117,
+            "newlyOver": 57,
+            "medianChangeMps": 0.0,
+            "peakChangeMps": 2.40733989605503
+          },
+          "noQuantization": {
+            "over": 277,
+            "clearedThreshold": 65,
+            "newlyOver": 59,
+            "medianChangeMps": 0.063508452785906,
+            "peakChangeMps": 0.3046101922073716
+          }
+        }
+      },
+      "postSolution": {
+        "n": 141,
+        "over": 120,
+        "otherwiseClearButOver": 89,
+        "underAndClear": 11,
+        "medianRecordedMps": 0.6929596816479031,
+        "stages": {
+          "meanMap": {
+            "medianMps": 0.4161642836187147,
+            "over": 72
+          },
+          "timedMap": {
+            "medianMps": 0.41427253266121333,
+            "over": 72
+          },
+          "withGain": {
+            "medianMps": 0.41517258582891836,
+            "over": 73
+          },
+          "withPathJitter": {
+            "medianMps": 0.4142793588775622,
+            "over": 73
+          },
+          "withBaseEcho": {
+            "medianMps": 0.4088503666987391,
+            "over": 72
+          },
+          "withFilm": {
+            "medianMps": 0.595271131011905,
+            "over": 118
+          },
+          "asRecorded": {
+            "medianMps": 0.6929596816479031,
+            "over": 120
+          }
+        },
+        "leaveOneOut": {
+          "pairedMap": {
+            "over": 42,
+            "clearedThreshold": 80,
+            "newlyOver": 2,
+            "medianChangeMps": 0.34646776036767624,
+            "peakChangeMps": 0.8671346926878798
+          },
+          "horizontalMap": {
+            "over": 121,
+            "clearedThreshold": 3,
+            "newlyOver": 4,
+            "medianChangeMps": 0.0,
+            "peakChangeMps": 0.34647728270047495
+          },
+          "noTipRate": {
+            "over": 119,
+            "clearedThreshold": 8,
+            "newlyOver": 6,
+            "medianChangeMps": 0.0018026426933279716,
+            "peakChangeMps": 0.34658380406846206
+          },
+          "noShear": {
+            "over": 108,
+            "clearedThreshold": 13,
+            "newlyOver": 1,
+            "medianChangeMps": 0.16448825500254305,
+            "peakChangeMps": 0.34659056865948035
+          },
+          "simultaneous": {
+            "over": 119,
+            "clearedThreshold": 1,
+            "newlyOver": 0,
+            "medianChangeMps": 0.0,
+            "peakChangeMps": 0.17431885204358455
+          },
+          "unitGain": {
+            "over": 114,
+            "clearedThreshold": 7,
+            "newlyOver": 2,
+            "medianChangeMps": 0.0009689450996965832,
+            "peakChangeMps": 0.34659056865948035
+          },
+          "noPathJitter": {
+            "over": 118,
+            "clearedThreshold": 1,
+            "newlyOver": 0,
+            "medianChangeMps": 0.0,
+            "peakChangeMps": 0.34335811782288417
+          },
+          "noBaseEcho": {
+            "over": 117,
+            "clearedThreshold": 4,
+            "newlyOver": 1,
+            "medianChangeMps": 0.00024198275988451812,
+            "peakChangeMps": 0.3464652567053712
+          },
+          "noFilmEcho": {
+            "over": 70,
+            "clearedThreshold": 20,
+            "newlyOver": 0,
+            "medianChangeMps": 0.17239302409820345,
+            "peakChangeMps": 2.40733989605503
+          },
+          "noQuantization": {
+            "over": 118,
+            "clearedThreshold": 3,
+            "newlyOver": 1,
+            "medianChangeMps": 0.06983570638206027,
+            "peakChangeMps": 0.2869875690244794
+          }
+        }
+      },
+      "arms": {
+        "platform": {
+          "n": 1448,
+          "over": 131,
+          "otherwiseClearButOver": 114,
+          "underAndClear": 1310,
+          "medianRecordedMps": 0.3465925730109798,
+          "stages": {
+            "meanMap": {
+              "medianMps": 0.2572419614784829,
+              "over": 68
+            },
+            "timedMap": {
+              "medianMps": 0.2579377426547773,
+              "over": 70
+            },
+            "withGain": {
+              "medianMps": 0.26099661548988773,
+              "over": 72
+            },
+            "withPathJitter": {
+              "medianMps": 0.2650258666537384,
+              "over": 79
+            },
+            "withBaseEcho": {
+              "medianMps": 0.2730187970273983,
+              "over": 96
+            },
+            "withFilm": {
+              "medianMps": 0.27872100798214294,
+              "over": 138
+            },
+            "asRecorded": {
+              "medianMps": 0.3465925730109798,
+              "over": 131
+            }
+          },
+          "leaveOneOut": {
+            "pairedMap": {
+              "over": 27,
+              "clearedThreshold": 105,
+              "newlyOver": 1,
+              "medianChangeMps": 0.17444028628392427,
+              "peakChangeMps": 1.0397779695919613
+            },
+            "horizontalMap": {
+              "over": 170,
+              "clearedThreshold": 14,
+              "newlyOver": 52,
+              "medianChangeMps": 0.0,
+              "peakChangeMps": 0.34671187614178844
+            },
+            "noTipRate": {
+              "over": 139,
+              "clearedThreshold": 43,
+              "newlyOver": 50,
+              "medianChangeMps": 0.00012143424033927985,
+              "peakChangeMps": 0.5206734464153184
+            },
+            "noShear": {
+              "over": 133,
+              "clearedThreshold": 43,
+              "newlyOver": 44,
+              "medianChangeMps": 0.00024286856902078213,
+              "peakChangeMps": 0.34671902168404145
+            },
+            "simultaneous": {
+              "over": 133,
+              "clearedThreshold": 1,
+              "newlyOver": 3,
+              "medianChangeMps": 0.0,
+              "peakChangeMps": 0.17468027853742152
+            },
+            "unitGain": {
+              "over": 131,
+              "clearedThreshold": 33,
+              "newlyOver": 32,
+              "medianChangeMps": 4.259262020855914e-06,
+              "peakChangeMps": 0.3467163890965561
+            },
+            "noPathJitter": {
+              "over": 126,
+              "clearedThreshold": 13,
+              "newlyOver": 9,
+              "medianChangeMps": 0.0,
+              "peakChangeMps": 0.34335811782288417
+            },
+            "noBaseEcho": {
+              "over": 117,
+              "clearedThreshold": 38,
+              "newlyOver": 24,
+              "medianChangeMps": 0.00011522907607275368,
+              "peakChangeMps": 0.34671902168404145
+            },
+            "noFilmEcho": {
+              "over": 99,
+              "clearedThreshold": 51,
+              "newlyOver": 36,
+              "medianChangeMps": 0.0,
+              "peakChangeMps": 2.072566159572955
+            },
+            "noQuantization": {
+              "over": 138,
+              "clearedThreshold": 26,
+              "newlyOver": 33,
+              "medianChangeMps": 0.06250656740971827,
+              "peakChangeMps": 0.2899497316657458
+            }
+          }
+        },
+        "science": {
+          "n": 1426,
+          "over": 151,
+          "otherwiseClearButOver": 119,
+          "underAndClear": 1267,
+          "medianRecordedMps": 0.34659056865948035,
+          "stages": {
+            "meanMap": {
+              "medianMps": 0.2584052886513062,
+              "over": 50
+            },
+            "timedMap": {
+              "medianMps": 0.25842425276409275,
+              "over": 50
+            },
+            "withGain": {
+              "medianMps": 0.26186388436449537,
+              "over": 53
+            },
+            "withPathJitter": {
+              "medianMps": 0.26588924961782,
+              "over": 59
+            },
+            "withBaseEcho": {
+              "medianMps": 0.27383090304588675,
+              "over": 78
+            },
+            "withFilm": {
+              "medianMps": 0.2809531142176178,
+              "over": 139
+            },
+            "asRecorded": {
+              "medianMps": 0.34659056865948035,
+              "over": 151
+            }
+          },
+          "leaveOneOut": {
+            "pairedMap": {
+              "over": 47,
+              "clearedThreshold": 106,
+              "newlyOver": 1,
+              "medianChangeMps": 0.1744379695582241,
+              "peakChangeMps": 0.8671346926878798
+            },
+            "horizontalMap": {
+              "over": 156,
+              "clearedThreshold": 27,
+              "newlyOver": 33,
+              "medianChangeMps": 0.0,
+              "peakChangeMps": 0.3467099957631419
+            },
+            "noTipRate": {
+              "over": 141,
+              "clearedThreshold": 54,
+              "newlyOver": 41,
+              "medianChangeMps": 0.0001223119337853129,
+              "peakChangeMps": 0.5201879807370327
+            },
+            "noShear": {
+              "over": 121,
+              "clearedThreshold": 57,
+              "newlyOver": 26,
+              "medianChangeMps": 0.0012030048008142558,
+              "peakChangeMps": 0.34671902168404145
+            },
+            "simultaneous": {
+              "over": 153,
+              "clearedThreshold": 2,
+              "newlyOver": 4,
+              "medianChangeMps": 0.0,
+              "peakChangeMps": 0.17468353574592532
+            },
+            "unitGain": {
+              "over": 148,
+              "clearedThreshold": 33,
+              "newlyOver": 30,
+              "medianChangeMps": 4.008705206226537e-06,
+              "peakChangeMps": 0.34671187614178844
+            },
+            "noPathJitter": {
+              "over": 150,
+              "clearedThreshold": 11,
+              "newlyOver": 10,
+              "medianChangeMps": 0.0,
+              "peakChangeMps": 0.34659733339709575
+            },
+            "noBaseEcho": {
+              "over": 137,
+              "clearedThreshold": 45,
+              "newlyOver": 29,
+              "medianChangeMps": 0.00011667385422331478,
+              "peakChangeMps": 0.3467163890965561
+            },
+            "noFilmEcho": {
+              "over": 75,
+              "clearedThreshold": 66,
+              "newlyOver": 21,
+              "medianChangeMps": 0.0,
+              "peakChangeMps": 2.40733989605503
+            },
+            "noQuantization": {
+              "over": 139,
+              "clearedThreshold": 39,
+              "newlyOver": 26,
+              "medianChangeMps": 0.06620583079759501,
+              "peakChangeMps": 0.3046101922073716
+            }
+          }
+        }
+      }
+    },
+    "raw-calm": {
+      "attempts": 48,
+      "all": {
+        "n": 4236,
+        "over": 254,
+        "otherwiseClearButOver": 254,
+        "underAndClear": 3982,
+        "medianRecordedMps": 0.3465948279215012,
+        "stages": {
+          "meanMap": {
+            "medianMps": 0.26505159086467,
+            "over": 195
+          },
+          "timedMap": {
+            "medianMps": 0.26507657881807156,
+            "over": 195
+          },
+          "withGain": {
+            "medianMps": 0.2673434937587036,
+            "over": 198
+          },
+          "withPathJitter": {
+            "medianMps": 0.2722719919714385,
+            "over": 199
+          },
+          "withBaseEcho": {
+            "medianMps": 0.28115363175797814,
+            "over": 230
+          },
+          "withFilm": {
+            "medianMps": 0.28115363175797814,
+            "over": 230
+          },
+          "asRecorded": {
+            "medianMps": 0.3465948279215012,
+            "over": 254
+          }
+        },
+        "leaveOneOut": {
+          "pairedMap": {
+            "over": 0,
+            "clearedThreshold": 254,
+            "newlyOver": 0,
+            "medianChangeMps": 0.17468353574592488,
+            "peakChangeMps": 1.0397779695919613
+          },
+          "horizontalMap": {
+            "over": 294,
+            "clearedThreshold": 38,
+            "newlyOver": 78,
+            "medianChangeMps": 0.0,
+            "peakChangeMps": 0.34671400725131907
+          },
+          "noTipRate": {
+            "over": 255,
+            "clearedThreshold": 82,
+            "newlyOver": 83,
+            "medianChangeMps": 1.0272184434612086e-05,
+            "peakChangeMps": 0.34672842396253234
+          },
+          "noShear": {
+            "over": 193,
+            "clearedThreshold": 109,
+            "newlyOver": 48,
+            "medianChangeMps": 0.00012143424033927985,
+            "peakChangeMps": 0.34671902168404145
+          },
+          "simultaneous": {
+            "over": 249,
+            "clearedThreshold": 5,
+            "newlyOver": 0,
+            "medianChangeMps": 0.0,
+            "peakChangeMps": 0.174318852043585
+          },
+          "unitGain": {
+            "over": 248,
+            "clearedThreshold": 79,
+            "newlyOver": 73,
+            "medianChangeMps": 2.632587485340565e-06,
+            "peakChangeMps": 0.34671902168404145
+          },
+          "noPathJitter": {
+            "over": 254,
+            "clearedThreshold": 27,
+            "newlyOver": 27,
+            "medianChangeMps": 0.0,
+            "peakChangeMps": 0.34394652371298085
+          },
+          "noBaseEcho": {
+            "over": 175,
+            "clearedThreshold": 98,
+            "newlyOver": 19,
+            "medianChangeMps": 7.140494551638454e-06,
+            "peakChangeMps": 0.34900213374290345
+          },
+          "noFilmEcho": {
+            "over": 254,
+            "clearedThreshold": 0,
+            "newlyOver": 0,
+            "medianChangeMps": 0.0,
+            "peakChangeMps": 0.0
+          },
+          "noQuantization": {
+            "over": 230,
+            "clearedThreshold": 62,
+            "newlyOver": 38,
+            "medianChangeMps": 0.06494274522558885,
+            "peakChangeMps": 0.2949278600958869
+          }
+        }
+      },
+      "postSolution": {
+        "n": 144,
+        "over": 138,
+        "otherwiseClearButOver": 138,
+        "underAndClear": 6,
+        "medianRecordedMps": 0.6929389007071006,
+        "stages": {
+          "meanMap": {
+            "medianMps": 0.5421232090423842,
+            "over": 132
+          },
+          "timedMap": {
+            "medianMps": 0.5458759535829271,
+            "over": 132
+          },
+          "withGain": {
+            "medianMps": 0.5480280024144326,
+            "over": 134
+          },
+          "withPathJitter": {
+            "medianMps": 0.5459537983571638,
+            "over": 135
+          },
+          "withBaseEcho": {
+            "medianMps": 0.5531721494547227,
+            "over": 135
+          },
+          "withFilm": {
+            "medianMps": 0.5531721494547227,
+            "over": 135
+          },
+          "asRecorded": {
+            "medianMps": 0.6929389007071006,
+            "over": 138
+          }
+        },
+        "leaveOneOut": {
+          "pairedMap": {
+            "over": 0,
+            "clearedThreshold": 138,
+            "newlyOver": 0,
+            "medianChangeMps": 0.5205427460550376,
+            "peakChangeMps": 1.0397779695919613
+          },
+          "horizontalMap": {
+            "over": 134,
+            "clearedThreshold": 7,
+            "newlyOver": 3,
+            "medianChangeMps": 6.604046366875949e-05,
+            "peakChangeMps": 0.3465925730109798
+          },
+          "noTipRate": {
+            "over": 125,
+            "clearedThreshold": 14,
+            "newlyOver": 1,
+            "medianChangeMps": 0.0016736985304336427,
+            "peakChangeMps": 0.3467064857320714
+          },
+          "noShear": {
+            "over": 104,
+            "clearedThreshold": 34,
+            "newlyOver": 0,
+            "medianChangeMps": 0.17215980504868333,
+            "peakChangeMps": 0.3467099957631419
+          },
+          "simultaneous": {
+            "over": 133,
+            "clearedThreshold": 5,
+            "newlyOver": 0,
+            "medianChangeMps": 0.0,
+            "peakChangeMps": 0.1740763636607232
+          },
+          "unitGain": {
+            "over": 122,
+            "clearedThreshold": 16,
+            "newlyOver": 0,
+            "medianChangeMps": 0.00024210907767507894,
+            "peakChangeMps": 0.34659733339709575
+          },
+          "noPathJitter": {
+            "over": 136,
+            "clearedThreshold": 2,
+            "newlyOver": 0,
+            "medianChangeMps": 0.0,
+            "peakChangeMps": 0.1740763636607232
+          },
+          "noBaseEcho": {
+            "over": 116,
+            "clearedThreshold": 23,
+            "newlyOver": 1,
+            "medianChangeMps": 0.0008495691977344899,
+            "peakChangeMps": 0.34682954701127167
+          },
+          "noFilmEcho": {
+            "over": 138,
+            "clearedThreshold": 0,
+            "newlyOver": 0,
+            "medianChangeMps": 0.0,
+            "peakChangeMps": 0.0
+          },
+          "noQuantization": {
+            "over": 135,
+            "clearedThreshold": 4,
+            "newlyOver": 1,
+            "medianChangeMps": 0.06689569360069603,
+            "peakChangeMps": 0.2761382422906833
+          }
+        }
+      },
+      "arms": {
+        "platform": {
+          "n": 2096,
+          "over": 115,
+          "otherwiseClearButOver": 115,
+          "underAndClear": 1981,
+          "medianRecordedMps": 0.3465948279215012,
+          "stages": {
+            "meanMap": {
+              "medianMps": 0.26550455293692266,
+              "over": 89
+            },
+            "timedMap": {
+              "medianMps": 0.26550455293692266,
+              "over": 89
+            },
+            "withGain": {
+              "medianMps": 0.26733185920133945,
+              "over": 91
+            },
+            "withPathJitter": {
+              "medianMps": 0.27231317021519263,
+              "over": 91
+            },
+            "withBaseEcho": {
+              "medianMps": 0.279951236857086,
+              "over": 106
+            },
+            "withFilm": {
+              "medianMps": 0.279951236857086,
+              "over": 106
+            },
+            "asRecorded": {
+              "medianMps": 0.3465948279215012,
+              "over": 115
+            }
+          },
+          "leaveOneOut": {
+            "pairedMap": {
+              "over": 0,
+              "clearedThreshold": 115,
+              "newlyOver": 0,
+              "medianChangeMps": 0.17456316375272185,
+              "peakChangeMps": 0.6934183618738599
+            },
+            "horizontalMap": {
+              "over": 135,
+              "clearedThreshold": 16,
+              "newlyOver": 36,
+              "medianChangeMps": 0.0,
+              "peakChangeMps": 0.34660008944356724
+            },
+            "noTipRate": {
+              "over": 116,
+              "clearedThreshold": 39,
+              "newlyOver": 40,
+              "medianChangeMps": 9.7711387896382e-06,
+              "peakChangeMps": 0.3467219050193342
+            },
+            "noShear": {
+              "over": 91,
+              "clearedThreshold": 49,
+              "newlyOver": 25,
+              "medianChangeMps": 0.00012130748230809729,
+              "peakChangeMps": 0.3467163890965561
+            },
+            "simultaneous": {
+              "over": 113,
+              "clearedThreshold": 2,
+              "newlyOver": 0,
+              "medianChangeMps": 0.0,
+              "peakChangeMps": 0.174318852043585
+            },
+            "unitGain": {
+              "over": 109,
+              "clearedThreshold": 37,
+              "newlyOver": 31,
+              "medianChangeMps": 2.632587485340565e-06,
+              "peakChangeMps": 0.3467163890965561
+            },
+            "noPathJitter": {
+              "over": 114,
+              "clearedThreshold": 12,
+              "newlyOver": 11,
+              "medianChangeMps": 0.0,
+              "peakChangeMps": 0.34394652371298085
+            },
+            "noBaseEcho": {
+              "over": 79,
+              "clearedThreshold": 47,
+              "newlyOver": 11,
+              "medianChangeMps": 5.6372849706054495e-06,
+              "peakChangeMps": 0.34900213374290345
+            },
+            "noFilmEcho": {
+              "over": 115,
+              "clearedThreshold": 0,
+              "newlyOver": 0,
+              "medianChangeMps": 0.0,
+              "peakChangeMps": 0.0
+            },
+            "noQuantization": {
+              "over": 106,
+              "clearedThreshold": 27,
+              "newlyOver": 18,
+              "medianChangeMps": 0.06568079573917562,
+              "peakChangeMps": 0.29108549422192
+            }
+          }
+        },
+        "science": {
+          "n": 2140,
+          "over": 139,
+          "otherwiseClearButOver": 139,
+          "underAndClear": 2001,
+          "medianRecordedMps": 0.3465948279215012,
+          "stages": {
+            "meanMap": {
+              "medianMps": 0.26478937398932545,
+              "over": 106
+            },
+            "timedMap": {
+              "medianMps": 0.2648234119867132,
+              "over": 106
+            },
+            "withGain": {
+              "medianMps": 0.26748772305802815,
+              "over": 107
+            },
+            "withPathJitter": {
+              "medianMps": 0.2721180953321327,
+              "over": 108
+            },
+            "withBaseEcho": {
+              "medianMps": 0.2822815773537948,
+              "over": 124
+            },
+            "withFilm": {
+              "medianMps": 0.2822815773537948,
+              "over": 124
+            },
+            "asRecorded": {
+              "medianMps": 0.3465948279215012,
+              "over": 139
+            }
+          },
+          "leaveOneOut": {
+            "pairedMap": {
+              "over": 0,
+              "clearedThreshold": 139,
+              "newlyOver": 0,
+              "medianChangeMps": 0.17468353574592488,
+              "peakChangeMps": 1.0397779695919613
+            },
+            "horizontalMap": {
+              "over": 159,
+              "clearedThreshold": 22,
+              "newlyOver": 42,
+              "medianChangeMps": 0.0,
+              "peakChangeMps": 0.34671400725131907
+            },
+            "noTipRate": {
+              "over": 139,
+              "clearedThreshold": 43,
+              "newlyOver": 43,
+              "medianChangeMps": 1.0522916625954615e-05,
+              "peakChangeMps": 0.34672842396253234
+            },
+            "noShear": {
+              "over": 102,
+              "clearedThreshold": 60,
+              "newlyOver": 23,
+              "medianChangeMps": 0.00012149770769709356,
+              "peakChangeMps": 0.34671902168404145
+            },
+            "simultaneous": {
+              "over": 136,
+              "clearedThreshold": 3,
+              "newlyOver": 0,
+              "medianChangeMps": 0.0,
+              "peakChangeMps": 0.174318852043585
+            },
+            "unitGain": {
+              "over": 139,
+              "clearedThreshold": 42,
+              "newlyOver": 42,
+              "medianChangeMps": 2.632587485340565e-06,
+              "peakChangeMps": 0.34671902168404145
+            },
+            "noPathJitter": {
+              "over": 140,
+              "clearedThreshold": 15,
+              "newlyOver": 16,
+              "medianChangeMps": 0.0,
+              "peakChangeMps": 0.17504936505109026
+            },
+            "noBaseEcho": {
+              "over": 96,
+              "clearedThreshold": 51,
+              "newlyOver": 8,
+              "medianChangeMps": 8.393340027446072e-06,
+              "peakChangeMps": 0.34682954701127167
+            },
+            "noFilmEcho": {
+              "over": 139,
+              "clearedThreshold": 0,
+              "newlyOver": 0,
+              "medianChangeMps": 0.0,
+              "peakChangeMps": 0.0
+            },
+            "noQuantization": {
+              "over": 124,
+              "clearedThreshold": 35,
+              "newlyOver": 20,
+              "medianChangeMps": 0.06378809824453247,
+              "peakChangeMps": 0.2949278600958869
+            }
+          }
+        }
+      }
+    },
+    "wire": {
+      "attempts": 8,
+      "all": {
+        "n": 1231,
+        "over": 329,
+        "otherwiseClearButOver": 319,
+        "underAndClear": 901,
+        "medianRecordedMps": 0.3465948279215012,
+        "stages": {
+          "meanMap": {
+            "medianMps": 0.2827329234773299,
+            "over": 289
+          },
+          "timedMap": {
+            "medianMps": 0.28237536328755786,
+            "over": 289
+          },
+          "withGain": {
+            "medianMps": 0.26932699221296286,
+            "over": 284
+          },
+          "withPathJitter": {
+            "medianMps": 0.2741808574282003,
+            "over": 285
+          },
+          "withBaseEcho": {
+            "medianMps": 0.28249923391618914,
+            "over": 290
+          },
+          "withFilm": {
+            "medianMps": 0.29069167349701974,
+            "over": 319
+          },
+          "asRecorded": {
+            "medianMps": 0.3465948279215012,
+            "over": 329
+          }
+        },
+        "leaveOneOut": {
+          "pairedMap": {
+            "over": 18,
+            "clearedThreshold": 309,
+            "newlyOver": 0,
+            "medianChangeMps": 0.34538618412732647,
+            "peakChangeMps": 1.0397779695919613
+          },
+          "horizontalMap": {
+            "over": 330,
+            "clearedThreshold": 19,
+            "newlyOver": 20,
+            "medianChangeMps": 0.0,
+            "peakChangeMps": 0.34671187614178844
+          },
+          "noTipRate": {
+            "over": 325,
+            "clearedThreshold": 37,
+            "newlyOver": 33,
+            "medianChangeMps": 0.00023823502927822204,
+            "peakChangeMps": 0.6931853965809815
+          },
+          "noShear": {
+            "over": 305,
+            "clearedThreshold": 46,
+            "newlyOver": 23,
+            "medianChangeMps": 0.0016833395625188707,
+            "peakChangeMps": 0.34671400725131907
+          },
+          "simultaneous": {
+            "over": 326,
+            "clearedThreshold": 4,
+            "newlyOver": 1,
+            "medianChangeMps": 0.0,
+            "peakChangeMps": 0.17492729436411025
+          },
+          "unitGain": {
+            "over": 338,
+            "clearedThreshold": 33,
+            "newlyOver": 42,
+            "medianChangeMps": 0.0009689450996970272,
+            "peakChangeMps": 0.34671400725131907
+          },
+          "noPathJitter": {
+            "over": 327,
+            "clearedThreshold": 8,
+            "newlyOver": 6,
+            "medianChangeMps": 0.0,
+            "peakChangeMps": 0.34660008944356724
+          },
+          "noBaseEcho": {
+            "over": 301,
+            "clearedThreshold": 40,
+            "newlyOver": 12,
+            "medianChangeMps": 0.00011905569946035754,
+            "peakChangeMps": 0.34695085449357976
+          },
+          "noFilmEcho": {
+            "over": 294,
+            "clearedThreshold": 37,
+            "newlyOver": 12,
+            "medianChangeMps": 0.0,
+            "peakChangeMps": 1.035453532053979
+          },
+          "noQuantization": {
+            "over": 319,
+            "clearedThreshold": 26,
+            "newlyOver": 16,
+            "medianChangeMps": 0.06678235457527526,
+            "peakChangeMps": 0.3004606179638216
+          }
+        }
+      },
+      "postSolution": {
+        "n": 18,
+        "over": 17,
+        "otherwiseClearButOver": 7,
+        "underAndClear": 0,
+        "medianRecordedMps": 0.8633617566866807,
+        "stages": {
+          "meanMap": {
+            "medianMps": 0.294267980627563,
+            "over": 3
+          },
+          "timedMap": {
+            "medianMps": 0.2925745595549456,
+            "over": 3
+          },
+          "withGain": {
+            "medianMps": 0.28186622214843515,
+            "over": 3
+          },
+          "withPathJitter": {
+            "medianMps": 0.28395802211262966,
+            "over": 3
+          },
+          "withBaseEcho": {
+            "medianMps": 0.2732328270482094,
+            "over": 4
+          },
+          "withFilm": {
+            "medianMps": 0.8543167784227156,
+            "over": 17
+          },
+          "asRecorded": {
+            "medianMps": 0.8633617566866807,
+            "over": 17
+          }
+        },
+        "leaveOneOut": {
+          "pairedMap": {
+            "over": 14,
+            "clearedThreshold": 1,
+            "newlyOver": 0,
+            "medianChangeMps": 0.34569769569308506,
+            "peakChangeMps": 0.863903017325538
+          },
+          "horizontalMap": {
+            "over": 17,
+            "clearedThreshold": 0,
+            "newlyOver": 0,
+            "medianChangeMps": 0.0,
+            "peakChangeMps": 0.17444028628392427
+          },
+          "noTipRate": {
+            "over": 17,
+            "clearedThreshold": 0,
+            "newlyOver": 0,
+            "medianChangeMps": 0.17161977746847557,
+            "peakChangeMps": 0.34598483898758214
+          },
+          "noShear": {
+            "over": 16,
+            "clearedThreshold": 0,
+            "newlyOver": 0,
+            "medianChangeMps": 0.17209602204626567,
+            "peakChangeMps": 0.3459889225384156
+          },
+          "simultaneous": {
+            "over": 17,
+            "clearedThreshold": 0,
+            "newlyOver": 0,
+            "medianChangeMps": 0.0,
+            "peakChangeMps": 0.17323162689504024
+          },
+          "unitGain": {
+            "over": 17,
+            "clearedThreshold": 0,
+            "newlyOver": 0,
+            "medianChangeMps": 0.08601552149490233,
+            "peakChangeMps": 0.17444028628392427
+          },
+          "noPathJitter": {
+            "over": 17,
+            "clearedThreshold": 0,
+            "newlyOver": 0,
+            "medianChangeMps": 0.0,
+            "peakChangeMps": 0.174318852043585
+          },
+          "noBaseEcho": {
+            "over": 17,
+            "clearedThreshold": 0,
+            "newlyOver": 0,
+            "medianChangeMps": 0.08669002717033492,
+            "peakChangeMps": 0.3463568399815662
+          },
+          "noFilmEcho": {
+            "over": 3,
+            "clearedThreshold": 4,
+            "newlyOver": 0,
+            "medianChangeMps": 0.5209570242073385,
+            "peakChangeMps": 1.035453532053979
+          },
+          "noQuantization": {
+            "over": 17,
+            "clearedThreshold": 0,
+            "newlyOver": 0,
+            "medianChangeMps": 0.054300715572012326,
+            "peakChangeMps": 0.1932172418815461
+          }
+        }
+      },
+      "arms": {
+        "platform": {
+          "n": 609,
+          "over": 172,
+          "otherwiseClearButOver": 168,
+          "underAndClear": 437,
+          "medianRecordedMps": 0.3465925730109798,
+          "stages": {
+            "meanMap": {
+              "medianMps": 0.2769581146861042,
+              "over": 153
+            },
+            "timedMap": {
+              "medianMps": 0.2769581146861042,
+              "over": 153
+            },
+            "withGain": {
+              "medianMps": 0.2643680145985825,
+              "over": 151
+            },
+            "withPathJitter": {
+              "medianMps": 0.27302761216598004,
+              "over": 152
+            },
+            "withBaseEcho": {
+              "medianMps": 0.27839305230945843,
+              "over": 152
+            },
+            "withFilm": {
+              "medianMps": 0.28819655379299336,
+              "over": 172
+            },
+            "asRecorded": {
+              "medianMps": 0.3465925730109798,
+              "over": 172
+            }
+          },
+          "leaveOneOut": {
+            "pairedMap": {
+              "over": 11,
+              "clearedThreshold": 160,
+              "newlyOver": 0,
+              "medianChangeMps": 0.34478604819640735,
+              "peakChangeMps": 1.0397779695919613
+            },
+            "horizontalMap": {
+              "over": 173,
+              "clearedThreshold": 8,
+              "newlyOver": 9,
+              "medianChangeMps": 0.0,
+              "peakChangeMps": 0.34659733339709575
+            },
+            "noTipRate": {
+              "over": 180,
+              "clearedThreshold": 17,
+              "newlyOver": 25,
+              "medianChangeMps": 0.0002452398035588388,
+              "peakChangeMps": 0.6931853965809815
+            },
+            "noShear": {
+              "over": 162,
+              "clearedThreshold": 21,
+              "newlyOver": 11,
+              "medianChangeMps": 0.0019258279453810978,
+              "peakChangeMps": 0.34671187614178844
+            },
+            "simultaneous": {
+              "over": 172,
+              "clearedThreshold": 1,
+              "newlyOver": 1,
+              "medianChangeMps": 0.0,
+              "peakChangeMps": 0.17492729436411025
+            },
+            "unitGain": {
+              "over": 177,
+              "clearedThreshold": 12,
+              "newlyOver": 17,
+              "medianChangeMps": 0.001316417798984837,
+              "peakChangeMps": 0.34671400725131907
+            },
+            "noPathJitter": {
+              "over": 171,
+              "clearedThreshold": 3,
+              "newlyOver": 2,
+              "medianChangeMps": 0.0,
+              "peakChangeMps": 0.34660008944356724
+            },
+            "noBaseEcho": {
+              "over": 158,
+              "clearedThreshold": 20,
+              "newlyOver": 6,
+              "medianChangeMps": 0.00011905569946035754,
+              "peakChangeMps": 0.34695085449357976
+            },
+            "noFilmEcho": {
+              "over": 152,
+              "clearedThreshold": 22,
+              "newlyOver": 6,
+              "medianChangeMps": 0.0,
+              "peakChangeMps": 1.035453532053979
+            },
+            "noQuantization": {
+              "over": 172,
+              "clearedThreshold": 11,
+              "newlyOver": 11,
+              "medianChangeMps": 0.06522811919041871,
+              "peakChangeMps": 0.3004606179638216
+            }
+          }
+        },
+        "science": {
+          "n": 622,
+          "over": 157,
+          "otherwiseClearButOver": 151,
+          "underAndClear": 464,
+          "medianRecordedMps": 0.3465948279215012,
+          "stages": {
+            "meanMap": {
+              "medianMps": 0.2843717338295697,
+              "over": 136
+            },
+            "timedMap": {
+              "medianMps": 0.284642854568369,
+              "over": 136
+            },
+            "withGain": {
+              "medianMps": 0.2723381521420132,
+              "over": 133
+            },
+            "withPathJitter": {
+              "medianMps": 0.27498868092628226,
+              "over": 133
+            },
+            "withBaseEcho": {
+              "medianMps": 0.2864819319254117,
+              "over": 138
+            },
+            "withFilm": {
+              "medianMps": 0.29224046264636017,
+              "over": 147
+            },
+            "asRecorded": {
+              "medianMps": 0.3465948279215012,
+              "over": 157
+            }
+          },
+          "leaveOneOut": {
+            "pairedMap": {
+              "over": 7,
+              "clearedThreshold": 149,
+              "newlyOver": 0,
+              "medianChangeMps": 0.3462879290778207,
+              "peakChangeMps": 1.0397779695919613
+            },
+            "horizontalMap": {
+              "over": 157,
+              "clearedThreshold": 11,
+              "newlyOver": 11,
+              "medianChangeMps": 0.0,
+              "peakChangeMps": 0.34671187614178844
+            },
+            "noTipRate": {
+              "over": 145,
+              "clearedThreshold": 20,
+              "newlyOver": 8,
+              "medianChangeMps": 0.00012350049233433857,
+              "peakChangeMps": 0.5192178087302786
+            },
+            "noShear": {
+              "over": 143,
+              "clearedThreshold": 25,
+              "newlyOver": 12,
+              "medianChangeMps": 0.0014451138784893347,
+              "peakChangeMps": 0.34671400725131907
+            },
+            "simultaneous": {
+              "over": 154,
+              "clearedThreshold": 3,
+              "newlyOver": 0,
+              "medianChangeMps": 0.0,
+              "peakChangeMps": 0.1744466796173385
+            },
+            "unitGain": {
+              "over": 161,
+              "clearedThreshold": 21,
+              "newlyOver": 25,
+              "medianChangeMps": 0.0002463705943699379,
+              "peakChangeMps": 0.34671400725131907
+            },
+            "noPathJitter": {
+              "over": 156,
+              "clearedThreshold": 5,
+              "newlyOver": 4,
+              "medianChangeMps": 0.0,
+              "peakChangeMps": 0.17480535132169184
+            },
+            "noBaseEcho": {
+              "over": 143,
+              "clearedThreshold": 20,
+              "newlyOver": 6,
+              "medianChangeMps": 0.00011711177055051536,
+              "peakChangeMps": 0.34694709634518817
+            },
+            "noFilmEcho": {
+              "over": 142,
+              "clearedThreshold": 15,
+              "newlyOver": 6,
+              "medianChangeMps": 0.0,
+              "peakChangeMps": 1.0354515277024796
+            },
+            "noQuantization": {
+              "over": 147,
+              "clearedThreshold": 15,
+              "newlyOver": 5,
+              "medianChangeMps": 0.0674774356472726,
+              "peakChangeMps": 0.28325611383105453
+            }
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,8 +1,16 @@
 # W1F ultrasonic wind bench firmware
 
-Can both receive channels track a moving reflector while the driver is still transmitting? This standalone STM32G431CBT6 image and host replay share [one estimator](wind.c). I would use it for the [Rev F wind-only first article](../cad/W1F/README.md). It has no compass, bootloader integration, persistent calibration or watchdog. It has never run on a board. **The image starts at 0x08000000. Flashing it would replace a resident bootloader.**
+Can both receive channels track a moving reflector while the driver is still transmitting? This standalone STM32G431CBT6 image and host replay share [one Rust estimator](src/lib.rs). I would use it for the [Rev F wind-only first article](../cad/W1F/README.md). It has no compass, bootloader integration, persistent calibration or watchdog. It has never run on a board. **The image starts at 0x08000000. Flashing it would replace a resident bootloader.**
 
-## Reproduce from the repository root
+## Rust bench entry and four-path diagnostics
+
+Build from the repository root with [the peripheral checks](../../../tools/peripherals/README.md). The Embassy [entry](src/main.rs) waits asynchronously for UART input. Hardware timers start the 40 kHz burst and paired 1 MHz ADC sampling. The [board driver](src/board.rs) keeps DMA ownership, timeout and bridge shutdown synchronous. The resulting `w1` image and `w1-replay` use the same DSP. Do not transfer the GCC footprint, ARM instruction counts, power estimates or waveform success rates below to the Rust image.
+
+The opt-in `edges` command uses previously unassigned opcodes 7 and 23 for normal and swapped receivers. The [reader](../analysis/rev_f/wind_bench.py) requires the corresponding command echo. These codes leave existing 0–6 and 16–22 commands and 128–255 sound-speed calibration intact. A status-zero W1F1 header adds six little-endian float32 values followed by CRC32 over those 24 bytes. The values are signed AC, DB, AD, CB in m/s, spread of reciprocal delay sums in µs and largest absolute delay in µs. The four reciprocal paths use eight acquisitions from the four transmitters. Their order is independent of ADC assignment. A rejected measurement returns only the header, zero vector and a nonzero status.
+
+Calibration, capture order, waveform quality, ambiguity, disagreement, range and 480,000-cycle checks all precede publication. A final DISAGREE result never produces a vector. [decode_edges](src/wire.rs) checks framing, both CRCs, bounds and agreement with the reported x and y. A bench command assumes one current acquisition. The head timestamp is the wrapping TIM2 frame start in microseconds. The first launch is nominally 2,100 µs later. VC1 must independently bind the head to an epoch, map launch time to its own clock and reject stale or mismatched observations. This diagnostic has no autonomous control path. W1G mounting effects, wet performance, current, stack and the six-millisecond limit need physical checks.
+
+## Reproduce the historical C reference from the repository root
 
 Use the project's pinned native OpenSysML installation, a host GCC on PATH (or set CC), and Arm GNU GCC with newlib. The header helper verifies downloaded bytes from [Arm CMSIS](https://github.com/ARM-software/CMSIS_5), [ST device definitions](https://github.com/STMicroelectronics/cmsis-device-g4) and [ST pin data](https://github.com/STMicroelectronics/STM32_open_pin_data). The profile checks inherited C timing, E geometry, Rev F fabrication hashes and both selector schedules. Regenerate after changing model inputs.
 

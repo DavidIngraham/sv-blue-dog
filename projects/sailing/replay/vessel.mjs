@@ -107,22 +107,12 @@ function livery(side) {
   stripe(598 + d, 215, "#007db5");
   stripe(814 + d, 36, "#ffb617");
   g.fillStyle = "#102e47";
-  g.font = "bold 55px Arial";
+  g.font = "bold 55px Georgia, serif";
   g.textAlign = "center";
-  g.fillText("BLUE DOG", 256, 260);
+  g.fillText("SV Blue Dog", 256, 260);
   g.font = "bold 180px Arial";
   g.fillText("01", 256, 428);
-  g.fillStyle = "#ffffee";
-  g.beginPath();
-  g.moveTo(265, 587);
-  g.lineTo(265, 761);
-  g.lineTo(146, 761);
-  g.fill();
-  g.beginPath();
-  g.moveTo(283, 623);
-  g.lineTo(283, 761);
-  g.lineTo(359, 761);
-  g.fill();
+
   for (let i = 0; i < 1024; i += 64) {
     g.fillStyle = "#22354a22";
     g.fillRect(0, i, 512, 2);
@@ -130,6 +120,12 @@ function livery(side) {
   const map = new T.CanvasTexture(canvas);
   map.colorSpace = T.SRGBColorSpace;
   map.anisotropy = 4;
+  const mark = new Image();
+  mark.onload = () => {
+    g.drawImage(mark, 171, 675, 170, 153);
+    map.needsUpdate = true;
+  };
+  mark.src = document.querySelector('meta[name="blue-dog-mark"]').content;
   return map;
 }
 // Reuse the SolidCraft loft sections in the rotating wing frame.
@@ -189,6 +185,46 @@ function masthead(rig, h, { stations, dimensions: d }) {
 
 // Quantized STEP coordinates are hundredths of a millimetre. Meshes stay
 // in one datum until translated to their CAD joint origins.
+// A fleet viewport shows the outside of an assembled SC-01. The SolidCraft
+// palette partitions vertices by body. Leave vertex colours, joint origins
+// and dimensions intact and omit only enclosed parts from the draw index.
+// This also keeps submillimetre skins from fighting the underlying lattice
+// for the same depth samples. Unrecognised and research kits retain all faces.
+export function exterior(name, xyz, ix, palette) {
+  const bodyNames = new Set(palette?.map(([id]) => id));
+  const wing = name === "Wing" &&
+    ["Wing wrap", "Root cap", "Crown cap", "Spar"].every(id => bodyNames.has(id));
+  const hull = name === "K1" &&
+    ["Closed hull", "Sealed blade", "Ballast shoe"].every(id => bodyNames.has(id));
+  if (!wing && !hull) return ix;
+  const visible = new Uint8Array(xyz.length / 3);
+  let base = 0;
+  for (const [id, n] of palette) {
+    const end = base + n;
+    let show;
+    if (wing) {
+      show = ["Wing wrap", "Root cap", "Crown cap", "Spar", "RF bus extension"].includes(id);
+    } else {
+      show = ["Closed hull", "Sealed blade", "Ballast shoe",
+        "Optical probe", "Lab cover", "K1 blank"].includes(id) ||
+        id.startsWith("R1-") || id.startsWith("PV2 ");
+      // Same deck and seal cutoff as the SC-01 instrument, in 0.01 mm.
+      for (let i = base; !show && i < end; i++) show = xyz[3 * i + 2] >= 12450;
+    }
+    if (show) visible.fill(1, base, end);
+    base = end;
+  }
+  if (base !== visible.length) throw Error("Invalid SC-01 body partition");
+  const outside = [];
+  for (let i = 0; i < ix.length; i += 3) {
+    const a = ix[i], b = ix[i + 1], c = ix[i + 2];
+    if (visible[a] !== visible[b] || visible[b] !== visible[c])
+      throw Error("SC-01 face crosses a body boundary");
+    if (visible[a]) outside.push(a, b, c);
+  }
+  return outside;
+}
+
 function assembly(c, cad) {
   const root = new T.Group(),
     body = new T.Group(),
@@ -212,24 +248,42 @@ function assembly(c, cad) {
     W1G: white,
     Rudder: blue,
     Stock: steel,
+    PortFloat: white,
+    StarboardFloat: white,
+    Saddles: steel,
   };
-  for (const [name, [xyz, ix]] of Object.entries(cad.roots)) {
+  for (const [name, [xyz, ix, materials]] of Object.entries(cad.roots)) {
     if (name === "PV2" && !c.array) continue;
-    const parent = ["Wing", "Spar", "W1G"].includes(name)
+    const parent = ["Wing", "Spar", "W1G", "Radio"].includes(name)
       ? rig
       : ["Stock", "Rudder"].includes(name)
         ? rudder
         : body;
     const g = new T.BufferGeometry();
     g.setAttribute("position", new T.Float32BufferAttribute(xyz, 3));
-    g.setIndex(ix);
+    g.setIndex(c.exterior ? exterior(name, xyz, ix, materials) : ix);
     g.scale(0.00001, 0.00001, 0.00001);
     g.computeVertexNormals();
     const offset =
       parent === body ? new T.Vector3() : parent.position.clone().negate();
-    const mesh = add(parent, g, colors[name], ...offset.toArray());
+    if (name === "W1G" && cad.headDeltaMm) offset.z += 0.001 * cad.headDeltaMm;
+    if (name === "Radio" && cad.feedDeltaMm) offset.z += 0.001 * cad.feedDeltaMm;
+    const mesh = add(parent, g, materials?0xffffff:colors[name], ...offset.toArray());
     mesh.name = name;
-    if (name === "W1G") {
+    if (materials) {
+      // A compact run palette keeps the native per-body materials without
+      // the draw-call overhead of hundreds of individual meshes.
+      const rgb=new Float32Array(xyz.length);
+      let at=0;
+      for (const [,count,tint] of materials) {
+        const color=new T.Color(tint);
+        for (let i=0;i<count;i++, at+=3) color.toArray(rgb,at);
+      }
+      if(at!==rgb.length) throw Error("Incomplete SC-01 palette");
+      g.setAttribute("color",new T.BufferAttribute(rgb,3));
+      mesh.material.vertexColors=true;
+      mesh.material.flatShading=true;
+    } else if (name === "W1G") {
       const pos = g.getAttribute("position");
       const rgb = [];
       for (let i = 0; i < pos.count; i++) {

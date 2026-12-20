@@ -92,6 +92,14 @@ SPECIAL = {
         "AAMMMMM",
         "Link loss experiment does not execute the gateway.",
     ),
+    "rotatingMast.gateway.cellular": (
+        "MSMSMSS",
+        "Separate shore replay tests service interruptions. No measured LTE-M radio or power.",
+    ),
+    "rotatingMast.gateway.localRadio": (
+        "MSMSMSS",
+        "Separate local LoRa queue and framing trial. No fitted hardware or airtime evidence.",
+    ),
     "instrument.controller": (
         "AMAMMMM",
         "No live payload service or product acceptance model.",

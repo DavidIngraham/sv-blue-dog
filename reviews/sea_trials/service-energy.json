@@ -1,0 +1,6190 @@
+{
+  "runtime": "df402e904b2d227aef4718b908adcf3630241706",
+  "sources": {
+    "models/project.sysml": "4a86796d87b7d8bd4261903f95aaa2979495118f77ca73def536d78f1758f84f",
+    "models/missions/goals.sysml": "9f29e350b05c1ca63fb188215c2b48c715ed4c37fa608c63061c6a61b7cf8d46",
+    "models/missions/hab-science.sysml": "a41a97ff3098f9a84f76005d2661466fa2310ace3c3deb948b34059625e1442e",
+    "models/missions/methane-science.sysml": "077f02f2f6539f784f38eb77fcb124f03061dcc364c76a8a7a701db05a3c0821",
+    "models/missions/persistent-monitoring.sysml": "72cc61ceadffd7d27c298d6fde04fc1cd9a047e7e9a864e20e06fa4cba62faed",
+    "models/missions/dock-monitoring.sysml": "ae921d9852059208ea20aaf463524b0d680599920fc95e9daac01441e05077cb",
+    "models/missions/wave-monitoring.sysml": "7896d05b1363287bd6d96c02a30310cceeecad3cfe3aedfa051724b189ec94a4",
+    "models/configurations/hab-study.sysml": "ecde213bd6f13a3e76dc2020bef3c5226a2c72ecdb0f40cc3e35a4ae6d702b04",
+    "models/configurations/methane-study.sysml": "9b32d2e44e4e992d1906c646b08b8a55da4a0a359393fc2f7d9ccd6f4a96bc94",
+    "models/configurations/ais.sysml": "ba81944eda321c5206d809e26414cb129028b8d6d6e87ff0dfbf77492812ccdd",
+    "models/configurations/installation-storage.sysml": "3a535f4a77e09f2352aa06073a48181ad84444f96912d218fc267a5c212f8a73",
+    "models/vehicle/architecture/power-supervisor.sysml": "c0b18e895a428cab8f59f90156dfa59b3d3e86e209b79d34fb3b7f2bf166ee2d",
+    "models/evidence/hab-literature.sysml": "ac98580652f7fbaa2fca197394d7db854d20edfb1a460549f9aa0e8d5da565ea",
+    "models/evidence/methane-literature.sysml": "b45ecef985ad6a6638e64658c1eb0bf3256579e309c92d562dcd38a852827553",
+    "models/analyses/hab-data-gaps.sysml": "92aeacb06ff92a51e47fd8e64b5c21ecef8fad11f6cd24e2d7d7096f8805210b",
+    "models/analyses/methane-monitoring.sysml": "1a43058f1b945c4a7835f5dfcd841bfcdd9cdc20f65cb94fdf1df119cfd6bdf2",
+    "models/science/mission.sysml": "af24192bd48c4d7e5b9e5783df771d54436ccc6f4a0e90d7b39c780e30067301",
+    "models/science/hull.sysml": "d95afa98d90f527c8a9d6a93b49b68c5ffad54625791fe96509ce06909c3ef09",
+    "models/science/chassis.sysml": "cf3b07cddd4e2de26a646d53815568648ba7d9a6920e6c706df04a554ef50d67",
+    "models/science/wet-labs.sysml": "72151d0652d7a612bee653a71a02c0bb89b97e33884c6b29d0264de934444a1f",
+    "models/science/requirements.sysml": "4baff7f952e14ef41d992cf270599b2f9d70bb053bcf1c0a5e765356c9617495",
+    "models/science/endurance.sysml": "176ffdc7a72fa50123f9eb340341cfff78d5549048be984588e333472eb6551e",
+    "models/science/budget.sysml": "b2ebe4247545679f8dd0072be4aab5ccd827c630fbf12562333a9f4534797b62",
+    "models/science/solar.sysml": "b2701c5f51a7e7a1af12344545b6ddd9ff849be508111a032babe575182ac027",
+    "models/analyses/analysis-credibility.sysml": "4b51d572122e67c153e528817a07e96b10f374ac512f069b917768bf62cee7a5",
+    "models/vehicle/verification/regression/contracts.sysml": "300589b8ed344b04f8052dd6cc98bb5a5b2704cbf5caecf8584975a671e598ca",
+    "models/vehicle/verification/hab-queries.sysml": "f67c249d3726351e745710c5da527ac61028243e9831160841d9baf3d7ceda92",
+    "models/vehicle/verification/methane-queries.sysml": "74288f3ba5e2e82ea0b6993f1d2841c2d43a9c2bc8f9cd0599b45e3e287cc030",
+    "models/vehicle/architecture/interfaces.sysml": "f7d0fbb28e91df461ba39625055f823462808e2f3ef0ca70f2833cb466a31c0e",
+    "models/science/research.sysml": "926e5337ecd9818669a24088b7ef06de5e09f3d6385b81240fe87d0448181a80",
+    "models/science/hab-documents.sysml": "20f541db2adf523117b8943e41fead3312b118b235fbe151a1ad2a7407d65d87",
+    "models/science/updates.sysml": "6e2d1cab8e52d0b94b158e8f6a55d44305670c312c7b02d6b3d61359e4d53078",
+    "models/science/passage.sysml": "e213d6960c85dc9ccc1d0cb3b3a9f21ef06e894d958dfb407b2703b27be16c8b",
+    "models/science/fairing.sysml": "e62b4c0c104c3aa43565abd1bd54f345a475113ff28879c53aaf6fdd1ba481e0",
+    "models/science/keels.sysml": "bc338880a57b55b42bd7de576cf378ff4330e926218fa077a3edf10f7df95c9c",
+    "models/science/sources.json": "851a8965991d62c65834760bcb42b1dd367b47390a917f8a91ebf067dd1fb3fb",
+    "projects/hull/analysis/solar.py": "bd4abf4c4e559e2e0cfeea978203929e8744cd2ca395770e064824c0b41c948a",
+    "projects/hull/analysis/deck_cells.py": "d24ac02f76766155f702be49465bf6323dab8b2d58af2b0d1986c5b6f782979c",
+    "projects/hull/analysis/sea_trials.py": "7f1b698605263ab7d7a4762a39c89c266f811a37ac8a561a972906ef0a8f32eb",
+    "projects/hull/analysis/head_schedule.py": "45afc75941a5689b758ab17810c81cf8f2e5383c5d6e9499f35db938ef5b636a",
+    "projects/hull/analysis/endurance.py": "0260326a334ed6ec3a7d8a123870740d846c3dabf2a1773b28826bec8e2d876a",
+    "projects/hull/analysis/solar-era5.json.gz": "54f2c0d199ae9dcea70922c29449701cffab63336f5fba0c661abb238e75f749",
+    "reviews/sea_trials/head-fit.json": "8b48c901488b7cc53f3f600216c36c524532747c92508c949488a9713f5b173d",
+    "reviews/sea_trials/blank-fit.json": "7c0ed9492af8420bea08be032d2c4259e339c66257a72621a5846434cd2481d4",
+    "reviews/sea_trials/service_study.py": "98af14f9222995b2fa4de0e57bb5ab516fad0578497709944856815f0af7b742"
+  },
+  "basis": {
+    "target": {
+      "initialHours": 72,
+      "minimumDays": 7,
+      "targetDays": 14,
+      "designDays": 30,
+      "stretchDays": 90,
+      "deploymentPercent": 90,
+      "coveragePercent": 95,
+      "consecutiveMissLimit": 1,
+      "unexpectedVisits": 1,
+      "exposureDays": 30,
+      "personSecondsPerRoutineVisit": 3600
+    },
+    "screen": {
+      "degradation": 0.8,
+      "retainedFraction": 0.75,
+      "standbyExtraW": 0.45,
+      "departureDistanceM": 40,
+      "onwardSpeedMps": 0.55,
+      "flowMps": 0.18,
+      "beatFactor": 0.55,
+      "maneuverWh": 0.01,
+      "assistedPickupHours": 2,
+      "dutyGapHours": 6.0,
+      "verificationDays": 10,
+      "cleanDays": 7,
+      "consumableWindows": 40,
+      "forcedOutageHours": 24
+    },
+    "budget": {
+      "packWh": 501.11999999999995,
+      "usableWh": 350.78399999999993,
+      "deployableWh": 280.62719999999996,
+      "continuousW": 2.348888888888889,
+      "dailyWh": 59.70666666666667,
+      "actuatorW": 1,
+      "enabledFloorW": 0.1892429665673091
+    },
+    "wing": {
+      "spanM": 0.96,
+      "sailM2": 0.32,
+      "aspect": 2.8799999999999994
+    },
+    "head": {
+      "originJ": 0.001267,
+      "originBytes": 32,
+      "requestBytes": 3,
+      "replyBytes": 60,
+      "transactionS": 0.00546875,
+      "extraWireS": 0.0026909722222222218,
+      "planningWakeS": 0.0005,
+      "measuredWakeAvailable": false,
+      "measuredIdleAvailable": false,
+      "wakeJ": 2.2499999999999998e-05,
+      "serialIncrementA": 0.009000000000000001,
+      "attemptJ": 0.0013882577499999998,
+      "acquisitionS": 0.014,
+      "processingS": 0.006,
+      "wallS": 0.02596875,
+      "plannedIdleW": 0.00015000000000000001,
+      "allocationW": 0.005,
+      "activeLimit": 3,
+      "budgetIntervalMs": 1000,
+      "minGapMs": 200,
+      "deliveryMs": 100,
+      "slowDeliveryMs": 300,
+      "missedDeliveryMs": 1100,
+      "triggerAgeMs": 300,
+      "planW": 0.00431477325,
+      "wakeRoomS": 0.07403125,
+      "vesselProvisionW": 0.06
+    },
+    "solar": {
+      "minimumDailyWh": 39.66186666666668,
+      "assistMinimumDailyWh": 59.66186666666668,
+      "deckLength": 0.78,
+      "deckWidth": 0.086,
+      "deckCenterX": -0.12,
+      "innerY": 0.037,
+      "shaftRadius": 0.031,
+      "thicknessRatio": 0.12,
+      "faceSpan": 1.0,
+      "faceWidth": 0.1,
+      "axisGap": 0.04,
+      "pivot": 0.5,
+      "efficiency": 0.2,
+      "derating": 0.85,
+      "conversion": 0.9,
+      "rotary": 0.95,
+      "limitW": 20.0,
+      "awakeW": 0.04,
+      "channelW": 0.02,
+      "sleepW": 0.005,
+      "laminateKgM2": 2.0,
+      "supportKg": 0.2,
+      "cells": 12,
+      "bypassGroups": 3,
+      "bypassCellLoss": 0.6,
+      "headingDeg": 60.0,
+      "trimDeg": 35.0,
+      "lossFactor": 0.75,
+      "extraW": 0.25,
+      "days": 14,
+      "windowsPerDay": 4,
+      "secondsPerWindow": 300.0,
+      "payloadW": 10.0,
+      "propulsionW": 40.0,
+      "assistedHoursPerDay": 0.5,
+      "continuousW": 2.348888888888889,
+      "dailyWh": 59.70666666666667,
+      "deployableWh": 280.62719999999996
+    },
+    "cells": {
+      "lengthM": 0.125,
+      "widthM": 0.0208,
+      "count": 4,
+      "narrowWidthM": 0.00625,
+      "narrowCount": 12,
+      "cellV": 0.625,
+      "cellW": 0.63,
+      "cellG": 1.1,
+      "gapM": 0.0005,
+      "hotFraction": 0.85,
+      "bypassV": 0.35,
+      "blockingV": 0.05,
+      "perSide": 6,
+      "sectionLengthM": 0.13,
+      "sectionWidthM": 0.086,
+      "minimumInputV": 4.2,
+      "maximumInputV": 36.0,
+      "highVoltage": 16.8
+    },
+    "grossArrayW": 27.25961538461539,
+    "duty": {
+      "platform": {
+        "baseW": 2.3532036621388888,
+        "dailyWh": 60.42325725389317,
+        "visitWh": 0,
+        "travelIncrementWh": 0.9865923406399595,
+        "protectedWaitWh": 12.0086295465,
+        "homeWh": 0.5546090497278909,
+        "pairWh": 1.609577663893282,
+        "route": {
+          "travelS": 653.0612244897957,
+          "homeS": 326.53061224489784,
+          "dwellS": 300.0,
+          "slackForAllManeuversS": -53.06122448979568,
+          "equivalentTurnsS": 12.0,
+          "totalS": 965.0612244897957,
+          "idealRadiusM": 36.750000000000014,
+          "equivalentRadiusM": 36.015000000000015
+        }
+      },
+      "scheduled": {
+        "baseW": 2.3532036621388888,
+        "dailyWh": 63.756590587226505,
+        "visitWh": 0.8333333333333334,
+        "travelIncrementWh": 0.9865923406399595,
+        "protectedWaitWh": 12.0086295465,
+        "homeWh": 0.5546090497278909,
+        "pairWh": 2.4429109972266154,
+        "route": {
+          "travelS": 653.0612244897957,
+          "homeS": 326.53061224489784,
+          "dwellS": 300.0,
+          "slackForAllManeuversS": -53.06122448979568,
+          "equivalentTurnsS": 12.0,
+          "totalS": 965.0612244897957,
+          "idealRadiusM": 36.750000000000014,
+          "equivalentRadiusM": 36.015000000000015
+        }
+      },
+      "continuous": {
+        "baseW": 12.353203662138888,
+        "dailyWh": 300.42325725389315,
+        "visitWh": 0,
+        "travelIncrementWh": 0.9865923406399602,
+        "protectedWaitWh": 32.0086295465,
+        "homeWh": 1.4616385281859408,
+        "pairWh": 4.256969954142715,
+        "route": {
+          "travelS": 653.0612244897957,
+          "homeS": 326.53061224489784,
+          "dwellS": 300.0,
+          "slackForAllManeuversS": -53.06122448979568,
+          "equivalentTurnsS": 12.0,
+          "totalS": 965.0612244897957,
+          "idealRadiusM": 36.750000000000014,
+          "equivalentRadiusM": 36.015000000000015
+        }
+      }
+    },
+    "fixedDuty": {
+      "platform": {
+        "baseW": 2.3532036621388888,
+        "dailyWh": 59.434905298257725,
+        "visitWh": 0,
+        "travelIncrementWh": 0.7395043517310973,
+        "protectedWaitWh": 12.0086295465,
+        "homeWh": 0.1482686188428325,
+        "pairWh": 1.2032372330082235,
+        "route": {
+          "travelS": 409.4321666490429,
+          "homeS": 82.90155440414507,
+          "dwellS": 300.0,
+          "slackForAllManeuversS": 190.56783335095707,
+          "equivalentTurnsS": 12.0,
+          "totalS": 721.432166649043,
+          "idealRadiusM": 58.61776859504134,
+          "equivalentRadiusM": 57.44541322314051
+        }
+      },
+      "scheduled": {
+        "baseW": 2.3532036621388888,
+        "dailyWh": 62.76823863159106,
+        "visitWh": 0.8333333333333334,
+        "travelIncrementWh": 0.7395043517310973,
+        "protectedWaitWh": 12.0086295465,
+        "homeWh": 0.1482686188428325,
+        "pairWh": 2.036570566341557,
+        "route": {
+          "travelS": 409.4321666490429,
+          "homeS": 82.90155440414507,
+          "dwellS": 300.0,
+          "slackForAllManeuversS": 190.56783335095707,
+          "equivalentTurnsS": 12.0,
+          "totalS": 721.432166649043,
+          "idealRadiusM": 58.61776859504134,
+          "equivalentRadiusM": 57.44541322314051
+        }
+      },
+      "continuous": {
+        "baseW": 12.353203662138888,
+        "dailyWh": 299.4349052982577,
+        "visitWh": 0,
+        "travelIncrementWh": 0.7395043517310979,
+        "protectedWaitWh": 32.0086295465,
+        "homeWh": 0.3785507144099022,
+        "pairWh": 3.1738821403666764,
+        "route": {
+          "travelS": 409.4321666490429,
+          "homeS": 82.90155440414507,
+          "dwellS": 300.0,
+          "slackForAllManeuversS": 190.56783335095707,
+          "equivalentTurnsS": 12.0,
+          "totalS": 721.432166649043,
+          "idealRadiusM": 58.61776859504134,
+          "equivalentRadiusM": 57.44541322314051
+        }
+      }
+    }
+  },
+  "physical": false,
+  "scienceEligible": false,
+  "approvedLaunch": false,
+  "control": {
+    "all": {
+      "starts": 1083,
+      "clear": 704,
+      "worstWh": -402.9110871482347,
+      "worstStart": "2023-12-01",
+      "medianWh": 199.17924334597436,
+      "meanDailyPVWh": 64.53792826061375
+    },
+    "JJA": {
+      "starts": 276,
+      "clear": 276,
+      "worstWh": 211.5543025033511,
+      "worstStart": "2023-08-23",
+      "medianWh": 251.28352047141306,
+      "meanDailyPVWh": 108.40600915308565
+    },
+    "DJF": {
+      "starts": 258,
+      "clear": 31,
+      "worstWh": -402.9110871482347,
+      "worstStart": "2023-12-01",
+      "medianWh": -238.48301059550244,
+      "meanDailyPVWh": 25.608139499919755
+    },
+    "shoulder": {
+      "starts": 549,
+      "clear": 397,
+      "worstWh": -398.4335008409931,
+      "worstStart": "2023-11-30",
+      "medianWh": 197.63156309912523,
+      "meanDailyPVWh": 60.7789030765278
+    }
+  },
+  "coverage": {
+    "3": {
+      "windows": 12,
+      "minimumAccepted": 12,
+      "maximumSingleRun": 0,
+      "largestSpacingOfAcceptedSlotsH": 6.0,
+      "throughLastSlotInclusiveH": 66.08333333333333,
+      "lifetimeForCompleteExposureH": 72,
+      "consumablesForOneUseEach": 12
+    },
+    "7": {
+      "windows": 28,
+      "minimumAccepted": 27,
+      "maximumSingleRun": 1,
+      "largestSpacingOfAcceptedSlotsH": 12.0,
+      "throughLastSlotInclusiveH": 162.08333333333334,
+      "lifetimeForCompleteExposureH": 168,
+      "consumablesForOneUseEach": 28
+    },
+    "14": {
+      "windows": 56,
+      "minimumAccepted": 54,
+      "maximumSingleRun": 1,
+      "largestSpacingOfAcceptedSlotsH": 12.0,
+      "throughLastSlotInclusiveH": 330.0833333333333,
+      "lifetimeForCompleteExposureH": 336,
+      "consumablesForOneUseEach": 56
+    },
+    "30": {
+      "windows": 120,
+      "minimumAccepted": 114,
+      "maximumSingleRun": 1,
+      "largestSpacingOfAcceptedSlotsH": 12.0,
+      "throughLastSlotInclusiveH": 714.0833333333334,
+      "lifetimeForCompleteExposureH": 720,
+      "consumablesForOneUseEach": 120
+    },
+    "90": {
+      "windows": 360,
+      "minimumAccepted": 342,
+      "maximumSingleRun": 1,
+      "largestSpacingOfAcceptedSlotsH": 12.0,
+      "throughLastSlotInclusiveH": 2154.0833333333335,
+      "lifetimeForCompleteExposureH": 2160,
+      "consumablesForOneUseEach": 360
+    }
+  },
+  "matched": {
+    "rated": {
+      "platform": {
+        "3": {
+          "all": {
+            "n": 1094,
+            "clear": 1094,
+            "firstDeniedHour": null,
+            "worstMarginWh": 102.03176152681888
+          },
+          "JJA": {
+            "n": 276,
+            "clear": 276,
+            "firstDeniedHour": null,
+            "worstMarginWh": 197.39452219180947
+          },
+          "DJF": {
+            "n": 269,
+            "clear": 269,
+            "firstDeniedHour": null,
+            "worstMarginWh": 102.03176152681888
+          },
+          "shoulder": {
+            "n": 549,
+            "clear": 549,
+            "firstDeniedHour": null,
+            "worstMarginWh": 126.13514247032853
+          },
+          "disjoint": {
+            "n": 365,
+            "clear": 365
+          }
+        },
+        "7": {
+          "all": {
+            "n": 1090,
+            "clear": 903,
+            "firstDeniedHour": 117,
+            "worstMarginWh": -110.35426190292804
+          },
+          "JJA": {
+            "n": 276,
+            "clear": 276,
+            "firstDeniedHour": null,
+            "worstMarginWh": 195.18341904608934
+          },
+          "DJF": {
+            "n": 265,
+            "clear": 119,
+            "firstDeniedHour": 117,
+            "worstMarginWh": -110.35426190292804
+          },
+          "shoulder": {
+            "n": 549,
+            "clear": 508,
+            "firstDeniedHour": 127,
+            "worstMarginWh": -92.37291842599001
+          },
+          "disjoint": {
+            "n": 156,
+            "clear": 129
+          }
+        },
+        "14": {
+          "all": {
+            "n": 1083,
+            "clear": 680,
+            "firstDeniedHour": 117,
+            "worstMarginWh": -424.9519849159051
+          },
+          "JJA": {
+            "n": 276,
+            "clear": 276,
+            "firstDeniedHour": null,
+            "worstMarginWh": 195.18341904608934
+          },
+          "DJF": {
+            "n": 258,
+            "clear": 16,
+            "firstDeniedHour": 117,
+            "worstMarginWh": -424.9519849159051
+          },
+          "shoulder": {
+            "n": 549,
+            "clear": 388,
+            "firstDeniedHour": 127,
+            "worstMarginWh": -420.47439860866336
+          },
+          "disjoint": {
+            "n": 78,
+            "clear": 48
+          }
+        },
+        "30": {
+          "all": {
+            "n": 1067,
+            "clear": 607,
+            "firstDeniedHour": 117,
+            "worstMarginWh": -1125.5906335183522
+          },
+          "JJA": {
+            "n": 276,
+            "clear": 276,
+            "firstDeniedHour": null,
+            "worstMarginWh": 97.34103987299929
+          },
+          "DJF": {
+            "n": 242,
+            "clear": 4,
+            "firstDeniedHour": 117,
+            "worstMarginWh": -1125.5906335183522
+          },
+          "shoulder": {
+            "n": 549,
+            "clear": 327,
+            "firstDeniedHour": 127,
+            "worstMarginWh": -1124.3991443515474
+          },
+          "disjoint": {
+            "n": 36,
+            "clear": 19
+          }
+        },
+        "90": {
+          "all": {
+            "n": 1007,
+            "clear": 425,
+            "firstDeniedHour": 117,
+            "worstMarginWh": -3537.857575715833
+          },
+          "JJA": {
+            "n": 276,
+            "clear": 149,
+            "firstDeniedHour": 980,
+            "worstMarginWh": -1459.7548806226728
+          },
+          "DJF": {
+            "n": 240,
+            "clear": 3,
+            "firstDeniedHour": 117,
+            "worstMarginWh": -3334.9889653481555
+          },
+          "shoulder": {
+            "n": 491,
+            "clear": 273,
+            "firstDeniedHour": 127,
+            "worstMarginWh": -3537.857575715833
+          },
+          "disjoint": {
+            "n": 12,
+            "clear": 6
+          }
+        }
+      },
+      "scheduled": {
+        "3": {
+          "all": {
+            "n": 1094,
+            "clear": 1094,
+            "firstDeniedHour": null,
+            "worstMarginWh": 92.03176152681885
+          },
+          "JJA": {
+            "n": 276,
+            "clear": 276,
+            "firstDeniedHour": null,
+            "worstMarginWh": 191.56118885847616
+          },
+          "DJF": {
+            "n": 269,
+            "clear": 269,
+            "firstDeniedHour": null,
+            "worstMarginWh": 92.03176152681885
+          },
+          "shoulder": {
+            "n": 549,
+            "clear": 549,
+            "firstDeniedHour": null,
+            "worstMarginWh": 116.1351424703285
+          },
+          "disjoint": {
+            "n": 365,
+            "clear": 365
+          }
+        },
+        "7": {
+          "all": {
+            "n": 1090,
+            "clear": 863,
+            "firstDeniedHour": 110,
+            "worstMarginWh": -133.68759523626164
+          },
+          "JJA": {
+            "n": 276,
+            "clear": 276,
+            "firstDeniedHour": null,
+            "worstMarginWh": 184.28431630067678
+          },
+          "DJF": {
+            "n": 265,
+            "clear": 108,
+            "firstDeniedHour": 110,
+            "worstMarginWh": -133.68759523626164
+          },
+          "shoulder": {
+            "n": 549,
+            "clear": 479,
+            "firstDeniedHour": 120,
+            "worstMarginWh": -115.70625175932355
+          },
+          "disjoint": {
+            "n": 156,
+            "clear": 124
+          }
+        },
+        "14": {
+          "all": {
+            "n": 1083,
+            "clear": 659,
+            "firstDeniedHour": 110,
+            "worstMarginWh": -471.6186515825726
+          },
+          "JJA": {
+            "n": 276,
+            "clear": 276,
+            "firstDeniedHour": null,
+            "worstMarginWh": 184.28431630067678
+          },
+          "DJF": {
+            "n": 258,
+            "clear": 7,
+            "firstDeniedHour": 110,
+            "worstMarginWh": -471.6186515825726
+          },
+          "shoulder": {
+            "n": 549,
+            "clear": 376,
+            "firstDeniedHour": 120,
+            "worstMarginWh": -467.1410652753309
+          },
+          "disjoint": {
+            "n": 78,
+            "clear": 46
+          }
+        },
+        "30": {
+          "all": {
+            "n": 1067,
+            "clear": 583,
+            "firstDeniedHour": 110,
+            "worstMarginWh": -1225.590633518354
+          },
+          "JJA": {
+            "n": 276,
+            "clear": 276,
+            "firstDeniedHour": null,
+            "worstMarginWh": 72.19828986746651
+          },
+          "DJF": {
+            "n": 242,
+            "clear": 1,
+            "firstDeniedHour": 110,
+            "worstMarginWh": -1225.590633518354
+          },
+          "shoulder": {
+            "n": 549,
+            "clear": 306,
+            "firstDeniedHour": 120,
+            "worstMarginWh": -1224.3991443515501
+          },
+          "disjoint": {
+            "n": 36,
+            "clear": 19
+          }
+        },
+        "90": {
+          "all": {
+            "n": 1007,
+            "clear": 397,
+            "firstDeniedHour": 110,
+            "worstMarginWh": -3837.857575715847
+          },
+          "JJA": {
+            "n": 276,
+            "clear": 140,
+            "firstDeniedHour": 823,
+            "worstMarginWh": -1671.6874750822126
+          },
+          "DJF": {
+            "n": 240,
+            "clear": 1,
+            "firstDeniedHour": 110,
+            "worstMarginWh": -3634.988965348169
+          },
+          "shoulder": {
+            "n": 491,
+            "clear": 256,
+            "firstDeniedHour": 120,
+            "worstMarginWh": -3837.857575715847
+          },
+          "disjoint": {
+            "n": 12,
+            "clear": 6
+          }
+        }
+      },
+      "continuous": {
+        "3": {
+          "all": {
+            "n": 1094,
+            "clear": 0,
+            "firstDeniedHour": 20,
+            "worstMarginWh": -637.9682384731803
+          },
+          "JJA": {
+            "n": 276,
+            "clear": 0,
+            "firstDeniedHour": 21,
+            "worstMarginWh": -513.17517533526
+          },
+          "DJF": {
+            "n": 269,
+            "clear": 0,
+            "firstDeniedHour": 20,
+            "worstMarginWh": -637.9682384731803
+          },
+          "shoulder": {
+            "n": 549,
+            "clear": 0,
+            "firstDeniedHour": 20,
+            "worstMarginWh": -613.8648575296709
+          },
+          "disjoint": {
+            "n": 365,
+            "clear": 0
+          }
+        },
+        "7": {
+          "all": {
+            "n": 1090,
+            "clear": 0,
+            "firstDeniedHour": 20,
+            "worstMarginWh": -1810.3542619029304
+          },
+          "JJA": {
+            "n": 276,
+            "clear": 0,
+            "firstDeniedHour": 21,
+            "worstMarginWh": -1424.5072547714694
+          },
+          "DJF": {
+            "n": 265,
+            "clear": 0,
+            "firstDeniedHour": 20,
+            "worstMarginWh": -1810.3542619029304
+          },
+          "shoulder": {
+            "n": 549,
+            "clear": 0,
+            "firstDeniedHour": 20,
+            "worstMarginWh": -1792.3729184259923
+          },
+          "disjoint": {
+            "n": 156,
+            "clear": 0
+          }
+        },
+        "14": {
+          "all": {
+            "n": 1083,
+            "clear": 0,
+            "firstDeniedHour": 20,
+            "worstMarginWh": -3804.9519849159005
+          },
+          "JJA": {
+            "n": 276,
+            "clear": 0,
+            "firstDeniedHour": 21,
+            "worstMarginWh": -2951.37966373415
+          },
+          "DJF": {
+            "n": 258,
+            "clear": 0,
+            "firstDeniedHour": 20,
+            "worstMarginWh": -3804.9519849159005
+          },
+          "shoulder": {
+            "n": 549,
+            "clear": 0,
+            "firstDeniedHour": 20,
+            "worstMarginWh": -3800.4743986086582
+          },
+          "disjoint": {
+            "n": 78,
+            "clear": 0
+          }
+        },
+        "30": {
+          "all": {
+            "n": 1067,
+            "clear": 0,
+            "firstDeniedHour": 20,
+            "worstMarginWh": -8345.590633518397
+          },
+          "JJA": {
+            "n": 276,
+            "clear": 0,
+            "firstDeniedHour": 21,
+            "worstMarginWh": -6822.9429871265165
+          },
+          "DJF": {
+            "n": 242,
+            "clear": 0,
+            "firstDeniedHour": 20,
+            "worstMarginWh": -8345.590633518397
+          },
+          "shoulder": {
+            "n": 549,
+            "clear": 0,
+            "firstDeniedHour": 20,
+            "worstMarginWh": -8344.399144351592
+          },
+          "disjoint": {
+            "n": 36,
+            "clear": 0
+          }
+        },
+        "90": {
+          "all": {
+            "n": 1007,
+            "clear": 0,
+            "firstDeniedHour": 20,
+            "worstMarginWh": -25157.857575715654
+          },
+          "JJA": {
+            "n": 276,
+            "clear": 0,
+            "firstDeniedHour": 21,
+            "worstMarginWh": -22766.828752076046
+          },
+          "DJF": {
+            "n": 240,
+            "clear": 0,
+            "firstDeniedHour": 20,
+            "worstMarginWh": -24954.988965348024
+          },
+          "shoulder": {
+            "n": 491,
+            "clear": 0,
+            "firstDeniedHour": 20,
+            "worstMarginWh": -25157.857575715654
+          },
+          "disjoint": {
+            "n": 12,
+            "clear": 0
+          }
+        }
+      }
+    },
+    "fixed": {
+      "platform": {
+        "3": {
+          "all": {
+            "n": 1094,
+            "clear": 1094,
+            "firstDeniedHour": null,
+            "worstMarginWh": 104.99681739372525
+          },
+          "JJA": {
+            "n": 276,
+            "clear": 276,
+            "firstDeniedHour": null,
+            "worstMarginWh": 199.1241381141715
+          },
+          "DJF": {
+            "n": 269,
+            "clear": 269,
+            "firstDeniedHour": null,
+            "worstMarginWh": 104.99681739372525
+          },
+          "shoulder": {
+            "n": 549,
+            "clear": 549,
+            "firstDeniedHour": null,
+            "worstMarginWh": 129.10019833723484
+          },
+          "disjoint": {
+            "n": 365,
+            "clear": 365
+          }
+        },
+        "7": {
+          "all": {
+            "n": 1090,
+            "clear": 920,
+            "firstDeniedHour": 119,
+            "worstMarginWh": -103.43579821347998
+          },
+          "JJA": {
+            "n": 276,
+            "clear": 276,
+            "firstDeniedHour": null,
+            "worstMarginWh": 197.9013869240868
+          },
+          "DJF": {
+            "n": 265,
+            "clear": 128,
+            "firstDeniedHour": 119,
+            "worstMarginWh": -103.43579821347998
+          },
+          "shoulder": {
+            "n": 549,
+            "clear": 516,
+            "firstDeniedHour": 129,
+            "worstMarginWh": -85.454454736542
+          },
+          "disjoint": {
+            "n": 156,
+            "clear": 130
+          }
+        },
+        "14": {
+          "all": {
+            "n": 1083,
+            "clear": 691,
+            "firstDeniedHour": 119,
+            "worstMarginWh": -411.1150575370099
+          },
+          "JJA": {
+            "n": 276,
+            "clear": 276,
+            "firstDeniedHour": null,
+            "worstMarginWh": 197.9013869240868
+          },
+          "DJF": {
+            "n": 258,
+            "clear": 23,
+            "firstDeniedHour": 119,
+            "worstMarginWh": -411.1150575370099
+          },
+          "shoulder": {
+            "n": 549,
+            "clear": 392,
+            "firstDeniedHour": 129,
+            "worstMarginWh": -406.63747122976815
+          },
+          "disjoint": {
+            "n": 78,
+            "clear": 50
+          }
+        },
+        "30": {
+          "all": {
+            "n": 1067,
+            "clear": 612,
+            "firstDeniedHour": 119,
+            "worstMarginWh": -1095.940074849293
+          },
+          "JJA": {
+            "n": 276,
+            "clear": 276,
+            "firstDeniedHour": null,
+            "worstMarginWh": 104.50659155135662
+          },
+          "DJF": {
+            "n": 242,
+            "clear": 6,
+            "firstDeniedHour": 119,
+            "worstMarginWh": -1095.940074849293
+          },
+          "shoulder": {
+            "n": 549,
+            "clear": 330,
+            "firstDeniedHour": 129,
+            "worstMarginWh": -1094.7485856824887
+          },
+          "disjoint": {
+            "n": 36,
+            "clear": 19
+          }
+        },
+        "90": {
+          "all": {
+            "n": 1007,
+            "clear": 432,
+            "firstDeniedHour": 119,
+            "worstMarginWh": -3448.9058997086627
+          },
+          "JJA": {
+            "n": 276,
+            "clear": 152,
+            "firstDeniedHour": 987,
+            "worstMarginWh": -1404.1600831181813
+          },
+          "DJF": {
+            "n": 240,
+            "clear": 6,
+            "firstDeniedHour": 119,
+            "worstMarginWh": -3246.0372893409876
+          },
+          "shoulder": {
+            "n": 491,
+            "clear": 274,
+            "firstDeniedHour": 129,
+            "worstMarginWh": -3448.9058997086627
+          },
+          "disjoint": {
+            "n": 12,
+            "clear": 6
+          }
+        }
+      },
+      "scheduled": {
+        "3": {
+          "all": {
+            "n": 1094,
+            "clear": 1094,
+            "firstDeniedHour": null,
+            "worstMarginWh": 94.99681739372525
+          },
+          "JJA": {
+            "n": 276,
+            "clear": 276,
+            "firstDeniedHour": null,
+            "worstMarginWh": 193.2908047808382
+          },
+          "DJF": {
+            "n": 269,
+            "clear": 269,
+            "firstDeniedHour": null,
+            "worstMarginWh": 94.99681739372525
+          },
+          "shoulder": {
+            "n": 549,
+            "clear": 549,
+            "firstDeniedHour": null,
+            "worstMarginWh": 119.10019833723484
+          },
+          "disjoint": {
+            "n": 365,
+            "clear": 365
+          }
+        },
+        "7": {
+          "all": {
+            "n": 1090,
+            "clear": 877,
+            "firstDeniedHour": 113,
+            "worstMarginWh": -126.76913154681364
+          },
+          "JJA": {
+            "n": 276,
+            "clear": 276,
+            "firstDeniedHour": null,
+            "worstMarginWh": 187.99063613430968
+          },
+          "DJF": {
+            "n": 265,
+            "clear": 109,
+            "firstDeniedHour": 113,
+            "worstMarginWh": -126.76913154681364
+          },
+          "shoulder": {
+            "n": 549,
+            "clear": 492,
+            "firstDeniedHour": 122,
+            "worstMarginWh": -108.78778806987543
+          },
+          "disjoint": {
+            "n": 156,
+            "clear": 125
+          }
+        },
+        "14": {
+          "all": {
+            "n": 1083,
+            "clear": 672,
+            "firstDeniedHour": 113,
+            "worstMarginWh": -457.78172420367594
+          },
+          "JJA": {
+            "n": 276,
+            "clear": 276,
+            "firstDeniedHour": null,
+            "worstMarginWh": 187.99063613430968
+          },
+          "DJF": {
+            "n": 258,
+            "clear": 12,
+            "firstDeniedHour": 113,
+            "worstMarginWh": -457.78172420367594
+          },
+          "shoulder": {
+            "n": 549,
+            "clear": 384,
+            "firstDeniedHour": 122,
+            "worstMarginWh": -453.3041378964343
+          },
+          "disjoint": {
+            "n": 78,
+            "clear": 47
+          }
+        },
+        "30": {
+          "all": {
+            "n": 1067,
+            "clear": 594,
+            "firstDeniedHour": 113,
+            "worstMarginWh": -1195.9400748492903
+          },
+          "JJA": {
+            "n": 276,
+            "clear": 276,
+            "firstDeniedHour": null,
+            "worstMarginWh": 80.33992488468911
+          },
+          "DJF": {
+            "n": 242,
+            "clear": 2,
+            "firstDeniedHour": 113,
+            "worstMarginWh": -1195.9400748492903
+          },
+          "shoulder": {
+            "n": 549,
+            "clear": 316,
+            "firstDeniedHour": 122,
+            "worstMarginWh": -1194.748585682486
+          },
+          "disjoint": {
+            "n": 36,
+            "clear": 19
+          }
+        },
+        "90": {
+          "all": {
+            "n": 1007,
+            "clear": 409,
+            "firstDeniedHour": 113,
+            "worstMarginWh": -3748.905899708668
+          },
+          "JJA": {
+            "n": 276,
+            "clear": 145,
+            "firstDeniedHour": 956,
+            "worstMarginWh": -1604.244722726864
+          },
+          "DJF": {
+            "n": 240,
+            "clear": 1,
+            "firstDeniedHour": 113,
+            "worstMarginWh": -3546.037289340993
+          },
+          "shoulder": {
+            "n": 491,
+            "clear": 263,
+            "firstDeniedHour": 122,
+            "worstMarginWh": -3748.905899708668
+          },
+          "disjoint": {
+            "n": 12,
+            "clear": 6
+          }
+        }
+      },
+      "continuous": {
+        "3": {
+          "all": {
+            "n": 1094,
+            "clear": 0,
+            "firstDeniedHour": 20,
+            "worstMarginWh": -635.0031826062743
+          },
+          "JJA": {
+            "n": 276,
+            "clear": 0,
+            "firstDeniedHour": 21,
+            "worstMarginWh": -510.21011946835347
+          },
+          "DJF": {
+            "n": 269,
+            "clear": 0,
+            "firstDeniedHour": 20,
+            "worstMarginWh": -635.0031826062743
+          },
+          "shoulder": {
+            "n": 549,
+            "clear": 0,
+            "firstDeniedHour": 20,
+            "worstMarginWh": -610.8998016627647
+          },
+          "disjoint": {
+            "n": 365,
+            "clear": 0
+          }
+        },
+        "7": {
+          "all": {
+            "n": 1090,
+            "clear": 0,
+            "firstDeniedHour": 20,
+            "worstMarginWh": -1803.4357982134838
+          },
+          "JJA": {
+            "n": 276,
+            "clear": 0,
+            "firstDeniedHour": 21,
+            "worstMarginWh": -1417.588791082022
+          },
+          "DJF": {
+            "n": 265,
+            "clear": 0,
+            "firstDeniedHour": 20,
+            "worstMarginWh": -1803.4357982134838
+          },
+          "shoulder": {
+            "n": 549,
+            "clear": 0,
+            "firstDeniedHour": 20,
+            "worstMarginWh": -1785.4544547365454
+          },
+          "disjoint": {
+            "n": 156,
+            "clear": 0
+          }
+        },
+        "14": {
+          "all": {
+            "n": 1083,
+            "clear": 0,
+            "firstDeniedHour": 20,
+            "worstMarginWh": -3791.1150575370066
+          },
+          "JJA": {
+            "n": 276,
+            "clear": 0,
+            "firstDeniedHour": 21,
+            "worstMarginWh": -2937.5427363552544
+          },
+          "DJF": {
+            "n": 258,
+            "clear": 0,
+            "firstDeniedHour": 20,
+            "worstMarginWh": -3791.1150575370066
+          },
+          "shoulder": {
+            "n": 549,
+            "clear": 0,
+            "firstDeniedHour": 20,
+            "worstMarginWh": -3786.6374712297643
+          },
+          "disjoint": {
+            "n": 78,
+            "clear": 0
+          }
+        },
+        "30": {
+          "all": {
+            "n": 1067,
+            "clear": 0,
+            "firstDeniedHour": 20,
+            "worstMarginWh": -8315.940074849337
+          },
+          "JJA": {
+            "n": 276,
+            "clear": 0,
+            "firstDeniedHour": 21,
+            "worstMarginWh": -6793.292428457456
+          },
+          "DJF": {
+            "n": 242,
+            "clear": 0,
+            "firstDeniedHour": 20,
+            "worstMarginWh": -8315.940074849337
+          },
+          "shoulder": {
+            "n": 549,
+            "clear": 0,
+            "firstDeniedHour": 20,
+            "worstMarginWh": -8314.748585682533
+          },
+          "disjoint": {
+            "n": 36,
+            "clear": 0
+          }
+        },
+        "90": {
+          "all": {
+            "n": 1007,
+            "clear": 0,
+            "firstDeniedHour": 20,
+            "worstMarginWh": -25068.905899708156
+          },
+          "JJA": {
+            "n": 276,
+            "clear": 0,
+            "firstDeniedHour": 21,
+            "worstMarginWh": -22677.877076068613
+          },
+          "DJF": {
+            "n": 240,
+            "clear": 0,
+            "firstDeniedHour": 20,
+            "worstMarginWh": -24866.03728934051
+          },
+          "shoulder": {
+            "n": 491,
+            "clear": 0,
+            "firstDeniedHour": 20,
+            "worstMarginWh": -25068.905899708156
+          },
+          "disjoint": {
+            "n": 12,
+            "clear": 0
+          }
+        }
+      }
+    },
+    "idling": {
+      "platform": {
+        "3": {
+          "all": {
+            "n": 1094,
+            "clear": 1094,
+            "firstDeniedHour": null,
+            "worstMarginWh": 150.67718353278042
+          },
+          "JJA": {
+            "n": 276,
+            "clear": 276,
+            "firstDeniedHour": null,
+            "worstMarginWh": 222.5279902282229
+          },
+          "DJF": {
+            "n": 269,
+            "clear": 269,
+            "firstDeniedHour": null,
+            "worstMarginWh": 150.67718353278042
+          },
+          "shoulder": {
+            "n": 549,
+            "clear": 549,
+            "firstDeniedHour": null,
+            "worstMarginWh": 174.78056447629004
+          },
+          "disjoint": {
+            "n": 365,
+            "clear": 365
+          }
+        },
+        "7": {
+          "all": {
+            "n": 1090,
+            "clear": 1090,
+            "firstDeniedHour": null,
+            "worstMarginWh": 3.1517227776474215
+          },
+          "JJA": {
+            "n": 276,
+            "clear": 276,
+            "firstDeniedHour": null,
+            "worstMarginWh": 222.52799022822265
+          },
+          "DJF": {
+            "n": 265,
+            "clear": 265,
+            "firstDeniedHour": null,
+            "worstMarginWh": 3.1517227776474215
+          },
+          "shoulder": {
+            "n": 549,
+            "clear": 549,
+            "firstDeniedHour": null,
+            "worstMarginWh": 21.133066254585486
+          },
+          "disjoint": {
+            "n": 156,
+            "clear": 156
+          }
+        },
+        "14": {
+          "all": {
+            "n": 1083,
+            "clear": 857,
+            "firstDeniedHour": 168,
+            "worstMarginWh": -197.9400155547561
+          },
+          "JJA": {
+            "n": 276,
+            "clear": 276,
+            "firstDeniedHour": null,
+            "worstMarginWh": 222.5279902282226
+          },
+          "DJF": {
+            "n": 258,
+            "clear": 119,
+            "firstDeniedHour": 168,
+            "worstMarginWh": -197.9400155547561
+          },
+          "shoulder": {
+            "n": 549,
+            "clear": 462,
+            "firstDeniedHour": 186,
+            "worstMarginWh": -193.4624292475143
+          },
+          "disjoint": {
+            "n": 78,
+            "clear": 61
+          }
+        },
+        "30": {
+          "all": {
+            "n": 1067,
+            "clear": 733,
+            "firstDeniedHour": 168,
+            "worstMarginWh": -639.1364134587382
+          },
+          "JJA": {
+            "n": 276,
+            "clear": 276,
+            "firstDeniedHour": null,
+            "worstMarginWh": 205.80686192759103
+          },
+          "DJF": {
+            "n": 242,
+            "clear": 79,
+            "firstDeniedHour": 168,
+            "worstMarginWh": -639.1364134587382
+          },
+          "shoulder": {
+            "n": 549,
+            "clear": 378,
+            "firstDeniedHour": 186,
+            "worstMarginWh": -637.9449242919334
+          },
+          "disjoint": {
+            "n": 36,
+            "clear": 25
+          }
+        },
+        "90": {
+          "all": {
+            "n": 1007,
+            "clear": 547,
+            "firstDeniedHour": 168,
+            "worstMarginWh": -2080.832048367395
+          },
+          "JJA": {
+            "n": 276,
+            "clear": 198,
+            "firstDeniedHour": 1510,
+            "worstMarginWh": -624.7016196612232
+          },
+          "DJF": {
+            "n": 240,
+            "clear": 73,
+            "firstDeniedHour": 168,
+            "worstMarginWh": -1875.62630516935
+          },
+          "shoulder": {
+            "n": 491,
+            "clear": 276,
+            "firstDeniedHour": 186,
+            "worstMarginWh": -2080.832048367395
+          },
+          "disjoint": {
+            "n": 12,
+            "clear": 6
+          }
+        }
+      },
+      "scheduled": {
+        "3": {
+          "all": {
+            "n": 1094,
+            "clear": 1094,
+            "firstDeniedHour": null,
+            "worstMarginWh": 140.67718353278045
+          },
+          "JJA": {
+            "n": 276,
+            "clear": 276,
+            "firstDeniedHour": null,
+            "worstMarginWh": 216.6946568948896
+          },
+          "DJF": {
+            "n": 269,
+            "clear": 269,
+            "firstDeniedHour": null,
+            "worstMarginWh": 140.67718353278045
+          },
+          "shoulder": {
+            "n": 549,
+            "clear": 549,
+            "firstDeniedHour": null,
+            "worstMarginWh": 164.78056447629007
+          },
+          "disjoint": {
+            "n": 365,
+            "clear": 365
+          }
+        },
+        "7": {
+          "all": {
+            "n": 1090,
+            "clear": 1083,
+            "firstDeniedHour": 154,
+            "worstMarginWh": -20.181610555686007
+          },
+          "JJA": {
+            "n": 276,
+            "clear": 276,
+            "firstDeniedHour": null,
+            "worstMarginWh": 216.69465689488925
+          },
+          "DJF": {
+            "n": 265,
+            "clear": 259,
+            "firstDeniedHour": 154,
+            "worstMarginWh": -20.181610555686007
+          },
+          "shoulder": {
+            "n": 549,
+            "clear": 548,
+            "firstDeniedHour": 166,
+            "worstMarginWh": -2.20026707874797
+          },
+          "disjoint": {
+            "n": 156,
+            "clear": 155
+          }
+        },
+        "14": {
+          "all": {
+            "n": 1083,
+            "clear": 815,
+            "firstDeniedHour": 154,
+            "worstMarginWh": -244.6066822214234
+          },
+          "JJA": {
+            "n": 276,
+            "clear": 276,
+            "firstDeniedHour": null,
+            "worstMarginWh": 216.69465689488925
+          },
+          "DJF": {
+            "n": 258,
+            "clear": 99,
+            "firstDeniedHour": 154,
+            "worstMarginWh": -244.6066822214234
+          },
+          "shoulder": {
+            "n": 549,
+            "clear": 440,
+            "firstDeniedHour": 166,
+            "worstMarginWh": -240.12909591418185
+          },
+          "disjoint": {
+            "n": 78,
+            "clear": 58
+          }
+        },
+        "30": {
+          "all": {
+            "n": 1067,
+            "clear": 706,
+            "firstDeniedHour": 154,
+            "worstMarginWh": -739.1364134587402
+          },
+          "JJA": {
+            "n": 276,
+            "clear": 276,
+            "firstDeniedHour": null,
+            "worstMarginWh": 186.6401952609238
+          },
+          "DJF": {
+            "n": 242,
+            "clear": 60,
+            "firstDeniedHour": 154,
+            "worstMarginWh": -739.1364134587402
+          },
+          "shoulder": {
+            "n": 549,
+            "clear": 370,
+            "firstDeniedHour": 166,
+            "worstMarginWh": -737.9449242919355
+          },
+          "disjoint": {
+            "n": 36,
+            "clear": 24
+          }
+        },
+        "90": {
+          "all": {
+            "n": 1007,
+            "clear": 525,
+            "firstDeniedHour": 154,
+            "worstMarginWh": -2379.1653817007127
+          },
+          "JJA": {
+            "n": 276,
+            "clear": 190,
+            "firstDeniedHour": 1471,
+            "worstMarginWh": -775.5349529945569
+          },
+          "DJF": {
+            "n": 240,
+            "clear": 59,
+            "firstDeniedHour": 154,
+            "worstMarginWh": -2175.626305169319
+          },
+          "shoulder": {
+            "n": 491,
+            "clear": 276,
+            "firstDeniedHour": 166,
+            "worstMarginWh": -2379.1653817007127
+          },
+          "disjoint": {
+            "n": 12,
+            "clear": 6
+          }
+        }
+      },
+      "continuous": {
+        "3": {
+          "all": {
+            "n": 1094,
+            "clear": 0,
+            "firstDeniedHour": 21,
+            "worstMarginWh": -589.3228164672199
+          },
+          "JJA": {
+            "n": 276,
+            "clear": 0,
+            "firstDeniedHour": 22,
+            "worstMarginWh": -464.5297533292993
+          },
+          "DJF": {
+            "n": 269,
+            "clear": 0,
+            "firstDeniedHour": 21,
+            "worstMarginWh": -589.3228164672199
+          },
+          "shoulder": {
+            "n": 549,
+            "clear": 0,
+            "firstDeniedHour": 21,
+            "worstMarginWh": -565.2194355237103
+          },
+          "disjoint": {
+            "n": 365,
+            "clear": 0
+          }
+        },
+        "7": {
+          "all": {
+            "n": 1090,
+            "clear": 0,
+            "firstDeniedHour": 21,
+            "worstMarginWh": -1696.8482772223529
+          },
+          "JJA": {
+            "n": 276,
+            "clear": 0,
+            "firstDeniedHour": 22,
+            "worstMarginWh": -1311.0012700908928
+          },
+          "DJF": {
+            "n": 265,
+            "clear": 0,
+            "firstDeniedHour": 21,
+            "worstMarginWh": -1696.8482772223529
+          },
+          "shoulder": {
+            "n": 549,
+            "clear": 0,
+            "firstDeniedHour": 21,
+            "worstMarginWh": -1678.8669337454148
+          },
+          "disjoint": {
+            "n": 156,
+            "clear": 0
+          }
+        },
+        "14": {
+          "all": {
+            "n": 1083,
+            "clear": 0,
+            "firstDeniedHour": 21,
+            "worstMarginWh": -3577.9400155547396
+          },
+          "JJA": {
+            "n": 276,
+            "clear": 0,
+            "firstDeniedHour": 22,
+            "worstMarginWh": -2724.3676943729965
+          },
+          "DJF": {
+            "n": 258,
+            "clear": 0,
+            "firstDeniedHour": 21,
+            "worstMarginWh": -3577.9400155547396
+          },
+          "shoulder": {
+            "n": 549,
+            "clear": 0,
+            "firstDeniedHour": 21,
+            "worstMarginWh": -3573.4624292474978
+          },
+          "disjoint": {
+            "n": 78,
+            "clear": 0
+          }
+        },
+        "30": {
+          "all": {
+            "n": 1067,
+            "clear": 0,
+            "firstDeniedHour": 21,
+            "worstMarginWh": -7859.136413458675
+          },
+          "JJA": {
+            "n": 276,
+            "clear": 0,
+            "firstDeniedHour": 22,
+            "worstMarginWh": -6336.488767066828
+          },
+          "DJF": {
+            "n": 242,
+            "clear": 0,
+            "firstDeniedHour": 21,
+            "worstMarginWh": -7859.136413458675
+          },
+          "shoulder": {
+            "n": 549,
+            "clear": 0,
+            "firstDeniedHour": 21,
+            "worstMarginWh": -7857.94492429187
+          },
+          "disjoint": {
+            "n": 36,
+            "clear": 0
+          }
+        },
+        "90": {
+          "all": {
+            "n": 1007,
+            "clear": 0,
+            "firstDeniedHour": 21,
+            "worstMarginWh": -23698.494915537
+          },
+          "JJA": {
+            "n": 276,
+            "clear": 0,
+            "firstDeniedHour": 22,
+            "worstMarginWh": -21307.466091897346
+          },
+          "DJF": {
+            "n": 240,
+            "clear": 0,
+            "firstDeniedHour": 21,
+            "worstMarginWh": -23495.626305169397
+          },
+          "shoulder": {
+            "n": 491,
+            "clear": 0,
+            "firstDeniedHour": 21,
+            "worstMarginWh": -23698.494915537
+          },
+          "disjoint": {
+            "n": 12,
+            "clear": 0
+          }
+        }
+      }
+    },
+    "hot": {
+      "platform": {
+        "3": {
+          "all": {
+            "n": 1094,
+            "clear": 1094,
+            "firstDeniedHour": null,
+            "worstMarginWh": 99.51931747455399
+          },
+          "JJA": {
+            "n": 276,
+            "clear": 276,
+            "firstDeniedHour": null,
+            "worstMarginWh": 193.0957377035631
+          },
+          "DJF": {
+            "n": 269,
+            "clear": 269,
+            "firstDeniedHour": null,
+            "worstMarginWh": 99.51931747455399
+          },
+          "shoulder": {
+            "n": 549,
+            "clear": 549,
+            "firstDeniedHour": null,
+            "worstMarginWh": 119.97462075880881
+          },
+          "disjoint": {
+            "n": 365,
+            "clear": 365
+          }
+        },
+        "7": {
+          "all": {
+            "n": 1090,
+            "clear": 851,
+            "firstDeniedHour": 115,
+            "worstMarginWh": -117.6471262617772
+          },
+          "JJA": {
+            "n": 276,
+            "clear": 276,
+            "firstDeniedHour": null,
+            "worstMarginWh": 172.01051410033577
+          },
+          "DJF": {
+            "n": 265,
+            "clear": 104,
+            "firstDeniedHour": 115,
+            "worstMarginWh": -117.6471262617772
+          },
+          "shoulder": {
+            "n": 549,
+            "clear": 471,
+            "firstDeniedHour": 124,
+            "worstMarginWh": -102.42261317565203
+          },
+          "disjoint": {
+            "n": 156,
+            "clear": 120
+          }
+        },
+        "14": {
+          "all": {
+            "n": 1083,
+            "clear": 627,
+            "firstDeniedHour": 115,
+            "worstMarginWh": -449.34184088345296
+          },
+          "JJA": {
+            "n": 276,
+            "clear": 276,
+            "firstDeniedHour": null,
+            "worstMarginWh": 172.01051410033577
+          },
+          "DJF": {
+            "n": 258,
+            "clear": 0,
+            "firstDeniedHour": 115,
+            "worstMarginWh": -449.34184088345296
+          },
+          "shoulder": {
+            "n": 549,
+            "clear": 351,
+            "firstDeniedHour": 124,
+            "worstMarginWh": -445.54040015951944
+          },
+          "disjoint": {
+            "n": 78,
+            "clear": 44
+          }
+        },
+        "30": {
+          "all": {
+            "n": 1067,
+            "clear": 539,
+            "firstDeniedHour": 115,
+            "worstMarginWh": -1191.7124728271538
+          },
+          "JJA": {
+            "n": 276,
+            "clear": 276,
+            "firstDeniedHour": null,
+            "worstMarginWh": 35.79529563888843
+          },
+          "DJF": {
+            "n": 242,
+            "clear": 0,
+            "firstDeniedHour": 115,
+            "worstMarginWh": -1191.7124728271538
+          },
+          "shoulder": {
+            "n": 549,
+            "clear": 263,
+            "firstDeniedHour": 124,
+            "worstMarginWh": -1190.709211890236
+          },
+          "disjoint": {
+            "n": 36,
+            "clear": 18
+          }
+        },
+        "90": {
+          "all": {
+            "n": 1007,
+            "clear": 356,
+            "firstDeniedHour": 115,
+            "worstMarginWh": -3793.107543167651
+          },
+          "JJA": {
+            "n": 276,
+            "clear": 124,
+            "firstDeniedHour": 787,
+            "worstMarginWh": -1828.9947709948588
+          },
+          "DJF": {
+            "n": 240,
+            "clear": 0,
+            "firstDeniedHour": 115,
+            "worstMarginWh": -3621.0976994662346
+          },
+          "shoulder": {
+            "n": 491,
+            "clear": 232,
+            "firstDeniedHour": 124,
+            "worstMarginWh": -3793.107543167651
+          },
+          "disjoint": {
+            "n": 12,
+            "clear": 6
+          }
+        }
+      },
+      "scheduled": {
+        "3": {
+          "all": {
+            "n": 1094,
+            "clear": 1094,
+            "firstDeniedHour": null,
+            "worstMarginWh": 89.51931747455396
+          },
+          "JJA": {
+            "n": 276,
+            "clear": 276,
+            "firstDeniedHour": null,
+            "worstMarginWh": 187.26240437022977
+          },
+          "DJF": {
+            "n": 269,
+            "clear": 269,
+            "firstDeniedHour": null,
+            "worstMarginWh": 89.51931747455396
+          },
+          "shoulder": {
+            "n": 549,
+            "clear": 549,
+            "firstDeniedHour": null,
+            "worstMarginWh": 109.97462075880881
+          },
+          "disjoint": {
+            "n": 365,
+            "clear": 365
+          }
+        },
+        "7": {
+          "all": {
+            "n": 1090,
+            "clear": 803,
+            "firstDeniedHour": 108,
+            "worstMarginWh": -140.98045959511086
+          },
+          "JJA": {
+            "n": 276,
+            "clear": 276,
+            "firstDeniedHour": null,
+            "worstMarginWh": 152.84384743366917
+          },
+          "DJF": {
+            "n": 265,
+            "clear": 81,
+            "firstDeniedHour": 108,
+            "worstMarginWh": -140.98045959511086
+          },
+          "shoulder": {
+            "n": 549,
+            "clear": 446,
+            "firstDeniedHour": 117,
+            "worstMarginWh": -125.75594650898557
+          },
+          "disjoint": {
+            "n": 156,
+            "clear": 115
+          }
+        },
+        "14": {
+          "all": {
+            "n": 1083,
+            "clear": 615,
+            "firstDeniedHour": 108,
+            "worstMarginWh": -496.0085075501205
+          },
+          "JJA": {
+            "n": 276,
+            "clear": 276,
+            "firstDeniedHour": null,
+            "worstMarginWh": 149.452575427421
+          },
+          "DJF": {
+            "n": 258,
+            "clear": 0,
+            "firstDeniedHour": 108,
+            "worstMarginWh": -496.0085075501205
+          },
+          "shoulder": {
+            "n": 549,
+            "clear": 339,
+            "firstDeniedHour": 117,
+            "worstMarginWh": -492.207066826187
+          },
+          "disjoint": {
+            "n": 78,
+            "clear": 43
+          }
+        },
+        "30": {
+          "all": {
+            "n": 1067,
+            "clear": 506,
+            "firstDeniedHour": 108,
+            "worstMarginWh": -1291.7124728271551
+          },
+          "JJA": {
+            "n": 276,
+            "clear": 275,
+            "firstDeniedHour": 718,
+            "worstMarginWh": -3.9216093493284347
+          },
+          "DJF": {
+            "n": 242,
+            "clear": 0,
+            "firstDeniedHour": 108,
+            "worstMarginWh": -1291.7124728271551
+          },
+          "shoulder": {
+            "n": 549,
+            "clear": 231,
+            "firstDeniedHour": 117,
+            "worstMarginWh": -1290.709211890237
+          },
+          "disjoint": {
+            "n": 36,
+            "clear": 17
+          }
+        },
+        "90": {
+          "all": {
+            "n": 1007,
+            "clear": 326,
+            "firstDeniedHour": 108,
+            "worstMarginWh": -4093.1075431676845
+          },
+          "JJA": {
+            "n": 276,
+            "clear": 109,
+            "firstDeniedHour": 718,
+            "worstMarginWh": -2086.437092110921
+          },
+          "DJF": {
+            "n": 240,
+            "clear": 0,
+            "firstDeniedHour": 108,
+            "worstMarginWh": -3921.097699466256
+          },
+          "shoulder": {
+            "n": 491,
+            "clear": 217,
+            "firstDeniedHour": 117,
+            "worstMarginWh": -4093.1075431676845
+          },
+          "disjoint": {
+            "n": 12,
+            "clear": 5
+          }
+        }
+      },
+      "continuous": {
+        "3": {
+          "all": {
+            "n": 1094,
+            "clear": 0,
+            "firstDeniedHour": 20,
+            "worstMarginWh": -640.4806825254451
+          },
+          "JJA": {
+            "n": 276,
+            "clear": 0,
+            "firstDeniedHour": 21,
+            "worstMarginWh": -534.6900114721103
+          },
+          "DJF": {
+            "n": 269,
+            "clear": 0,
+            "firstDeniedHour": 20,
+            "worstMarginWh": -640.4806825254451
+          },
+          "shoulder": {
+            "n": 549,
+            "clear": 0,
+            "firstDeniedHour": 20,
+            "worstMarginWh": -620.0253792411903
+          },
+          "disjoint": {
+            "n": 365,
+            "clear": 0
+          }
+        },
+        "7": {
+          "all": {
+            "n": 1090,
+            "clear": 0,
+            "firstDeniedHour": 20,
+            "worstMarginWh": -1817.6471262617802
+          },
+          "JJA": {
+            "n": 276,
+            "clear": 0,
+            "firstDeniedHour": 21,
+            "worstMarginWh": -1490.3562947038617
+          },
+          "DJF": {
+            "n": 265,
+            "clear": 0,
+            "firstDeniedHour": 20,
+            "worstMarginWh": -1817.6471262617802
+          },
+          "shoulder": {
+            "n": 549,
+            "clear": 0,
+            "firstDeniedHour": 20,
+            "worstMarginWh": -1802.422613175656
+          },
+          "disjoint": {
+            "n": 156,
+            "clear": 0
+          }
+        },
+        "14": {
+          "all": {
+            "n": 1083,
+            "clear": 0,
+            "firstDeniedHour": 20,
+            "worstMarginWh": -3829.3418408834473
+          },
+          "JJA": {
+            "n": 276,
+            "clear": 0,
+            "firstDeniedHour": 21,
+            "worstMarginWh": -3105.1629910210927
+          },
+          "DJF": {
+            "n": 258,
+            "clear": 0,
+            "firstDeniedHour": 20,
+            "worstMarginWh": -3829.3418408834473
+          },
+          "shoulder": {
+            "n": 549,
+            "clear": 0,
+            "firstDeniedHour": 20,
+            "worstMarginWh": -3825.5404001595134
+          },
+          "disjoint": {
+            "n": 78,
+            "clear": 0
+          }
+        },
+        "30": {
+          "all": {
+            "n": 1067,
+            "clear": 0,
+            "firstDeniedHour": 20,
+            "worstMarginWh": -8411.712472827196
+          },
+          "JJA": {
+            "n": 276,
+            "clear": 0,
+            "firstDeniedHour": 21,
+            "worstMarginWh": -7119.900125387105
+          },
+          "DJF": {
+            "n": 242,
+            "clear": 0,
+            "firstDeniedHour": 20,
+            "worstMarginWh": -8411.712472827196
+          },
+          "shoulder": {
+            "n": 549,
+            "clear": 0,
+            "firstDeniedHour": 20,
+            "worstMarginWh": -8410.709211890278
+          },
+          "disjoint": {
+            "n": 36,
+            "clear": 0
+          }
+        },
+        "90": {
+          "all": {
+            "n": 1007,
+            "clear": 0,
+            "firstDeniedHour": 20,
+            "worstMarginWh": -25413.107543167484
+          },
+          "JJA": {
+            "n": 276,
+            "clear": 0,
+            "firstDeniedHour": 21,
+            "worstMarginWh": -23384.690192020666
+          },
+          "DJF": {
+            "n": 240,
+            "clear": 0,
+            "firstDeniedHour": 20,
+            "worstMarginWh": -25241.09769946616
+          },
+          "shoulder": {
+            "n": 491,
+            "clear": 0,
+            "firstDeniedHour": 20,
+            "worstMarginWh": -25413.107543167484
+          },
+          "disjoint": {
+            "n": 12,
+            "clear": 0
+          }
+        }
+      }
+    },
+    "low": {
+      "platform": {
+        "3": {
+          "all": {
+            "n": 1094,
+            "clear": 1094,
+            "firstDeniedHour": null,
+            "worstMarginWh": 97.87227081806924
+          },
+          "JJA": {
+            "n": 276,
+            "clear": 276,
+            "firstDeniedHour": null,
+            "worstMarginWh": 188.66106313996755
+          },
+          "DJF": {
+            "n": 269,
+            "clear": 269,
+            "firstDeniedHour": null,
+            "worstMarginWh": 97.87227081806924
+          },
+          "shoulder": {
+            "n": 549,
+            "clear": 549,
+            "firstDeniedHour": null,
+            "worstMarginWh": 115.9360565257015
+          },
+          "disjoint": {
+            "n": 365,
+            "clear": 365
+          }
+        },
+        "7": {
+          "all": {
+            "n": 1090,
+            "clear": 808,
+            "firstDeniedHour": 114,
+            "worstMarginWh": -122.42800400813383
+          },
+          "JJA": {
+            "n": 276,
+            "clear": 276,
+            "firstDeniedHour": null,
+            "worstMarginWh": 143.0275147913477
+          },
+          "DJF": {
+            "n": 265,
+            "clear": 86,
+            "firstDeniedHour": 114,
+            "worstMarginWh": -122.42800400813383
+          },
+          "shoulder": {
+            "n": 549,
+            "clear": 446,
+            "firstDeniedHour": 122,
+            "worstMarginWh": -109.01074640043043
+          },
+          "disjoint": {
+            "n": 156,
+            "clear": 116
+          }
+        },
+        "14": {
+          "all": {
+            "n": 1083,
+            "clear": 602,
+            "firstDeniedHour": 114,
+            "worstMarginWh": -465.3307464621788
+          },
+          "JJA": {
+            "n": 276,
+            "clear": 276,
+            "firstDeniedHour": null,
+            "worstMarginWh": 131.72994192705033
+          },
+          "DJF": {
+            "n": 258,
+            "clear": 0,
+            "firstDeniedHour": 114,
+            "worstMarginWh": -465.3307464621788
+          },
+          "shoulder": {
+            "n": 549,
+            "clear": 326,
+            "firstDeniedHour": 122,
+            "worstMarginWh": -461.97255673174755
+          },
+          "disjoint": {
+            "n": 78,
+            "clear": 43
+          }
+        },
+        "30": {
+          "all": {
+            "n": 1067,
+            "clear": 475,
+            "firstDeniedHour": 114,
+            "worstMarginWh": -1235.0590119295898
+          },
+          "JJA": {
+            "n": 276,
+            "clear": 271,
+            "firstDeniedHour": 648,
+            "worstMarginWh": -94.57202713568745
+          },
+          "DJF": {
+            "n": 242,
+            "clear": 0,
+            "firstDeniedHour": 114,
+            "worstMarginWh": -1235.0590119295898
+          },
+          "shoulder": {
+            "n": 549,
+            "clear": 204,
+            "firstDeniedHour": 122,
+            "worstMarginWh": -1234.179145054487
+          },
+          "disjoint": {
+            "n": 36,
+            "clear": 16
+          }
+        },
+        "90": {
+          "all": {
+            "n": 1007,
+            "clear": 293,
+            "firstDeniedHour": 114,
+            "worstMarginWh": -3960.4380773860794
+          },
+          "JJA": {
+            "n": 276,
+            "clear": 96,
+            "firstDeniedHour": 648,
+            "worstMarginWh": -2169.586459656338
+          },
+          "DJF": {
+            "n": 240,
+            "clear": 0,
+            "firstDeniedHour": 114,
+            "worstMarginWh": -3808.6578696103097
+          },
+          "shoulder": {
+            "n": 491,
+            "clear": 197,
+            "firstDeniedHour": 122,
+            "worstMarginWh": -3960.4380773860794
+          },
+          "disjoint": {
+            "n": 12,
+            "clear": 4
+          }
+        }
+      },
+      "scheduled": {
+        "3": {
+          "all": {
+            "n": 1094,
+            "clear": 1094,
+            "firstDeniedHour": null,
+            "worstMarginWh": 87.87227081806924
+          },
+          "JJA": {
+            "n": 276,
+            "clear": 276,
+            "firstDeniedHour": null,
+            "worstMarginWh": 180.3277298066342
+          },
+          "DJF": {
+            "n": 269,
+            "clear": 269,
+            "firstDeniedHour": null,
+            "worstMarginWh": 87.87227081806924
+          },
+          "shoulder": {
+            "n": 549,
+            "clear": 549,
+            "firstDeniedHour": null,
+            "worstMarginWh": 105.9360565257015
+          },
+          "disjoint": {
+            "n": 365,
+            "clear": 365
+          }
+        },
+        "7": {
+          "all": {
+            "n": 1090,
+            "clear": 758,
+            "firstDeniedHour": 106,
+            "worstMarginWh": -145.76133734146748
+          },
+          "JJA": {
+            "n": 276,
+            "clear": 276,
+            "firstDeniedHour": null,
+            "worstMarginWh": 123.86084812468101
+          },
+          "DJF": {
+            "n": 265,
+            "clear": 52,
+            "firstDeniedHour": 106,
+            "worstMarginWh": -145.76133734146748
+          },
+          "shoulder": {
+            "n": 549,
+            "clear": 430,
+            "firstDeniedHour": 115,
+            "worstMarginWh": -132.34407973376386
+          },
+          "disjoint": {
+            "n": 156,
+            "clear": 107
+          }
+        },
+        "14": {
+          "all": {
+            "n": 1083,
+            "clear": 567,
+            "firstDeniedHour": 106,
+            "worstMarginWh": -511.99741312884646
+          },
+          "JJA": {
+            "n": 276,
+            "clear": 276,
+            "firstDeniedHour": null,
+            "worstMarginWh": 95.30376223155221
+          },
+          "DJF": {
+            "n": 258,
+            "clear": 0,
+            "firstDeniedHour": 106,
+            "worstMarginWh": -511.99741312884646
+          },
+          "shoulder": {
+            "n": 549,
+            "clear": 291,
+            "firstDeniedHour": 115,
+            "worstMarginWh": -508.6392233984152
+          },
+          "disjoint": {
+            "n": 78,
+            "clear": 41
+          }
+        },
+        "30": {
+          "all": {
+            "n": 1067,
+            "clear": 452,
+            "firstDeniedHour": 106,
+            "worstMarginWh": -1335.0590119295907
+          },
+          "JJA": {
+            "n": 276,
+            "clear": 265,
+            "firstDeniedHour": 593,
+            "worstMarginWh": -194.57202713568762
+          },
+          "DJF": {
+            "n": 242,
+            "clear": 0,
+            "firstDeniedHour": 106,
+            "worstMarginWh": -1335.0590119295907
+          },
+          "shoulder": {
+            "n": 549,
+            "clear": 187,
+            "firstDeniedHour": 115,
+            "worstMarginWh": -1334.1791450544874
+          },
+          "disjoint": {
+            "n": 36,
+            "clear": 16
+          }
+        },
+        "90": {
+          "all": {
+            "n": 1007,
+            "clear": 258,
+            "firstDeniedHour": 106,
+            "worstMarginWh": -4260.438077386112
+          },
+          "JJA": {
+            "n": 276,
+            "clear": 85,
+            "firstDeniedHour": 593,
+            "worstMarginWh": -2469.5864596563342
+          },
+          "DJF": {
+            "n": 240,
+            "clear": 0,
+            "firstDeniedHour": 106,
+            "worstMarginWh": -4108.65786961035
+          },
+          "shoulder": {
+            "n": 491,
+            "clear": 173,
+            "firstDeniedHour": 115,
+            "worstMarginWh": -4260.438077386112
+          },
+          "disjoint": {
+            "n": 12,
+            "clear": 4
+          }
+        }
+      },
+      "continuous": {
+        "3": {
+          "all": {
+            "n": 1094,
+            "clear": 0,
+            "firstDeniedHour": 19,
+            "worstMarginWh": -642.12772918193
+          },
+          "JJA": {
+            "n": 276,
+            "clear": 0,
+            "firstDeniedHour": 21,
+            "worstMarginWh": -548.7941818284899
+          },
+          "DJF": {
+            "n": 269,
+            "clear": 0,
+            "firstDeniedHour": 19,
+            "worstMarginWh": -642.12772918193
+          },
+          "shoulder": {
+            "n": 549,
+            "clear": 0,
+            "firstDeniedHour": 20,
+            "worstMarginWh": -624.0639434742977
+          },
+          "disjoint": {
+            "n": 365,
+            "clear": 0
+          }
+        },
+        "7": {
+          "all": {
+            "n": 1090,
+            "clear": 0,
+            "firstDeniedHour": 19,
+            "worstMarginWh": -1822.4280040081367
+          },
+          "JJA": {
+            "n": 276,
+            "clear": 0,
+            "firstDeniedHour": 21,
+            "worstMarginWh": -1533.5239986595411
+          },
+          "DJF": {
+            "n": 265,
+            "clear": 0,
+            "firstDeniedHour": 19,
+            "worstMarginWh": -1822.4280040081367
+          },
+          "shoulder": {
+            "n": 549,
+            "clear": 0,
+            "firstDeniedHour": 20,
+            "worstMarginWh": -1809.0107464004336
+          },
+          "disjoint": {
+            "n": 156,
+            "clear": 0
+          }
+        },
+        "14": {
+          "all": {
+            "n": 1083,
+            "clear": 0,
+            "firstDeniedHour": 19,
+            "worstMarginWh": -3845.330746462171
+          },
+          "JJA": {
+            "n": 276,
+            "clear": 0,
+            "firstDeniedHour": 21,
+            "worstMarginWh": -3205.97650557586
+          },
+          "DJF": {
+            "n": 258,
+            "clear": 0,
+            "firstDeniedHour": 19,
+            "worstMarginWh": -3845.330746462171
+          },
+          "shoulder": {
+            "n": 549,
+            "clear": 0,
+            "firstDeniedHour": 20,
+            "worstMarginWh": -3841.972556731741
+          },
+          "disjoint": {
+            "n": 78,
+            "clear": 0
+          }
+        },
+        "30": {
+          "all": {
+            "n": 1067,
+            "clear": 0,
+            "firstDeniedHour": 19,
+            "worstMarginWh": -8455.059011929628
+          },
+          "JJA": {
+            "n": 276,
+            "clear": 0,
+            "firstDeniedHour": 21,
+            "worstMarginWh": -7314.572027135722
+          },
+          "DJF": {
+            "n": 242,
+            "clear": 0,
+            "firstDeniedHour": 19,
+            "worstMarginWh": -8455.059011929628
+          },
+          "shoulder": {
+            "n": 549,
+            "clear": 0,
+            "firstDeniedHour": 20,
+            "worstMarginWh": -8454.179145054526
+          },
+          "disjoint": {
+            "n": 36,
+            "clear": 0
+          }
+        },
+        "90": {
+          "all": {
+            "n": 1007,
+            "clear": 0,
+            "firstDeniedHour": 19,
+            "worstMarginWh": -25580.438077385897
+          },
+          "JJA": {
+            "n": 276,
+            "clear": 0,
+            "firstDeniedHour": 21,
+            "worstMarginWh": -23789.586459656162
+          },
+          "DJF": {
+            "n": 240,
+            "clear": 0,
+            "firstDeniedHour": 19,
+            "worstMarginWh": -25428.657869610168
+          },
+          "shoulder": {
+            "n": 491,
+            "clear": 0,
+            "firstDeniedHour": 20,
+            "worstMarginWh": -25580.438077385897
+          },
+          "disjoint": {
+            "n": 12,
+            "clear": 0
+          }
+        }
+      }
+    },
+    "standby": {
+      "platform": {
+        "3": {
+          "all": {
+            "n": 1094,
+            "clear": 1094,
+            "firstDeniedHour": null,
+            "worstMarginWh": 68.73176152681913
+          },
+          "JJA": {
+            "n": 276,
+            "clear": 276,
+            "firstDeniedHour": null,
+            "worstMarginWh": 178.96457448381778
+          },
+          "DJF": {
+            "n": 269,
+            "clear": 269,
+            "firstDeniedHour": null,
+            "worstMarginWh": 68.73176152681913
+          },
+          "shoulder": {
+            "n": 549,
+            "clear": 549,
+            "firstDeniedHour": null,
+            "worstMarginWh": 92.8351424703286
+          },
+          "disjoint": {
+            "n": 365,
+            "clear": 365
+          }
+        },
+        "7": {
+          "all": {
+            "n": 1090,
+            "clear": 770,
+            "firstDeniedHour": 96,
+            "worstMarginWh": -186.85426190292958
+          },
+          "JJA": {
+            "n": 276,
+            "clear": 276,
+            "firstDeniedHour": null,
+            "worstMarginWh": 154.5718689784534
+          },
+          "DJF": {
+            "n": 265,
+            "clear": 60,
+            "firstDeniedHour": 96,
+            "worstMarginWh": -186.85426190292958
+          },
+          "shoulder": {
+            "n": 549,
+            "clear": 434,
+            "firstDeniedHour": 105,
+            "worstMarginWh": -168.87291842599137
+          },
+          "disjoint": {
+            "n": 156,
+            "clear": 110
+          }
+        },
+        "14": {
+          "all": {
+            "n": 1083,
+            "clear": 615,
+            "firstDeniedHour": 96,
+            "worstMarginWh": -577.05198491591
+          },
+          "JJA": {
+            "n": 276,
+            "clear": 276,
+            "firstDeniedHour": null,
+            "worstMarginWh": 154.57186897845335
+          },
+          "DJF": {
+            "n": 258,
+            "clear": 0,
+            "firstDeniedHour": 96,
+            "worstMarginWh": -577.05198491591
+          },
+          "shoulder": {
+            "n": 549,
+            "clear": 339,
+            "firstDeniedHour": 105,
+            "worstMarginWh": -572.5743986086685
+          },
+          "disjoint": {
+            "n": 78,
+            "clear": 43
+          }
+        },
+        "30": {
+          "all": {
+            "n": 1067,
+            "clear": 519,
+            "firstDeniedHour": 96,
+            "worstMarginWh": -1450.4906335183398
+          },
+          "JJA": {
+            "n": 276,
+            "clear": 275,
+            "firstDeniedHour": 717,
+            "worstMarginWh": -5.6850434658664994
+          },
+          "DJF": {
+            "n": 242,
+            "clear": 0,
+            "firstDeniedHour": 96,
+            "worstMarginWh": -1450.4906335183398
+          },
+          "shoulder": {
+            "n": 549,
+            "clear": 244,
+            "firstDeniedHour": 105,
+            "worstMarginWh": -1449.2991443515357
+          },
+          "disjoint": {
+            "n": 36,
+            "clear": 17
+          }
+        },
+        "90": {
+          "all": {
+            "n": 1007,
+            "clear": 339,
+            "firstDeniedHour": 96,
+            "worstMarginWh": -4510.757575715914
+          },
+          "JJA": {
+            "n": 276,
+            "clear": 116,
+            "firstDeniedHour": 717,
+            "worstMarginWh": -2197.5708084155285
+          },
+          "DJF": {
+            "n": 240,
+            "clear": 0,
+            "firstDeniedHour": 96,
+            "worstMarginWh": -4307.888965348233
+          },
+          "shoulder": {
+            "n": 491,
+            "clear": 223,
+            "firstDeniedHour": 105,
+            "worstMarginWh": -4510.757575715914
+          },
+          "disjoint": {
+            "n": 12,
+            "clear": 5
+          }
+        }
+      },
+      "scheduled": {
+        "3": {
+          "all": {
+            "n": 1094,
+            "clear": 1094,
+            "firstDeniedHour": null,
+            "worstMarginWh": 58.73176152681913
+          },
+          "JJA": {
+            "n": 276,
+            "clear": 276,
+            "firstDeniedHour": null,
+            "worstMarginWh": 173.13124115048444
+          },
+          "DJF": {
+            "n": 269,
+            "clear": 269,
+            "firstDeniedHour": null,
+            "worstMarginWh": 58.73176152681913
+          },
+          "shoulder": {
+            "n": 549,
+            "clear": 549,
+            "firstDeniedHour": null,
+            "worstMarginWh": 82.83514247032863
+          },
+          "disjoint": {
+            "n": 365,
+            "clear": 365
+          }
+        },
+        "7": {
+          "all": {
+            "n": 1090,
+            "clear": 734,
+            "firstDeniedHour": 92,
+            "worstMarginWh": -210.18759523626278
+          },
+          "JJA": {
+            "n": 276,
+            "clear": 276,
+            "firstDeniedHour": null,
+            "worstMarginWh": 135.4052023117867
+          },
+          "DJF": {
+            "n": 265,
+            "clear": 39,
+            "firstDeniedHour": 92,
+            "worstMarginWh": -210.18759523626278
+          },
+          "shoulder": {
+            "n": 549,
+            "clear": 419,
+            "firstDeniedHour": 101,
+            "worstMarginWh": -192.20625175932474
+          },
+          "disjoint": {
+            "n": 156,
+            "clear": 106
+          }
+        },
+        "14": {
+          "all": {
+            "n": 1083,
+            "clear": 598,
+            "firstDeniedHour": 92,
+            "worstMarginWh": -623.7186515825771
+          },
+          "JJA": {
+            "n": 276,
+            "clear": 276,
+            "firstDeniedHour": null,
+            "worstMarginWh": 132.82832456551068
+          },
+          "DJF": {
+            "n": 258,
+            "clear": 0,
+            "firstDeniedHour": 92,
+            "worstMarginWh": -623.7186515825771
+          },
+          "shoulder": {
+            "n": 549,
+            "clear": 322,
+            "firstDeniedHour": 101,
+            "worstMarginWh": -619.2410652753357
+          },
+          "disjoint": {
+            "n": 78,
+            "clear": 43
+          }
+        },
+        "30": {
+          "all": {
+            "n": 1067,
+            "clear": 487,
+            "firstDeniedHour": 92,
+            "worstMarginWh": -1550.4906335183364
+          },
+          "JJA": {
+            "n": 276,
+            "clear": 274,
+            "firstDeniedHour": 694,
+            "worstMarginWh": -44.32327649832928
+          },
+          "DJF": {
+            "n": 242,
+            "clear": 0,
+            "firstDeniedHour": 92,
+            "worstMarginWh": -1550.4906335183364
+          },
+          "shoulder": {
+            "n": 549,
+            "clear": 213,
+            "firstDeniedHour": 101,
+            "worstMarginWh": -1549.2991443515323
+          },
+          "disjoint": {
+            "n": 36,
+            "clear": 17
+          }
+        },
+        "90": {
+          "all": {
+            "n": 1007,
+            "clear": 307,
+            "firstDeniedHour": 92,
+            "worstMarginWh": -4810.7575757159575
+          },
+          "JJA": {
+            "n": 276,
+            "clear": 105,
+            "firstDeniedHour": 694,
+            "worstMarginWh": -2452.955360492387
+          },
+          "DJF": {
+            "n": 240,
+            "clear": 0,
+            "firstDeniedHour": 92,
+            "worstMarginWh": -4607.888965348284
+          },
+          "shoulder": {
+            "n": 491,
+            "clear": 202,
+            "firstDeniedHour": 101,
+            "worstMarginWh": -4810.7575757159575
+          },
+          "disjoint": {
+            "n": 12,
+            "clear": 5
+          }
+        }
+      },
+      "continuous": {
+        "3": {
+          "all": {
+            "n": 1094,
+            "clear": 0,
+            "firstDeniedHour": 19,
+            "worstMarginWh": -671.2682384731817
+          },
+          "JJA": {
+            "n": 276,
+            "clear": 0,
+            "firstDeniedHour": 20,
+            "worstMarginWh": -546.4751753352606
+          },
+          "DJF": {
+            "n": 269,
+            "clear": 0,
+            "firstDeniedHour": 19,
+            "worstMarginWh": -671.2682384731817
+          },
+          "shoulder": {
+            "n": 549,
+            "clear": 0,
+            "firstDeniedHour": 19,
+            "worstMarginWh": -647.164857529672
+          },
+          "disjoint": {
+            "n": 365,
+            "clear": 0
+          }
+        },
+        "7": {
+          "all": {
+            "n": 1090,
+            "clear": 0,
+            "firstDeniedHour": 19,
+            "worstMarginWh": -1886.8542619029272
+          },
+          "JJA": {
+            "n": 276,
+            "clear": 0,
+            "firstDeniedHour": 20,
+            "worstMarginWh": -1501.0072547714658
+          },
+          "DJF": {
+            "n": 265,
+            "clear": 0,
+            "firstDeniedHour": 19,
+            "worstMarginWh": -1886.8542619029272
+          },
+          "shoulder": {
+            "n": 549,
+            "clear": 0,
+            "firstDeniedHour": 19,
+            "worstMarginWh": -1868.8729184259882
+          },
+          "disjoint": {
+            "n": 156,
+            "clear": 0
+          }
+        },
+        "14": {
+          "all": {
+            "n": 1083,
+            "clear": 0,
+            "firstDeniedHour": 19,
+            "worstMarginWh": -3957.0519849159105
+          },
+          "JJA": {
+            "n": 276,
+            "clear": 0,
+            "firstDeniedHour": 20,
+            "worstMarginWh": -3103.479663734157
+          },
+          "DJF": {
+            "n": 258,
+            "clear": 0,
+            "firstDeniedHour": 19,
+            "worstMarginWh": -3957.0519849159105
+          },
+          "shoulder": {
+            "n": 549,
+            "clear": 0,
+            "firstDeniedHour": 19,
+            "worstMarginWh": -3952.5743986086686
+          },
+          "disjoint": {
+            "n": 78,
+            "clear": 0
+          }
+        },
+        "30": {
+          "all": {
+            "n": 1067,
+            "clear": 0,
+            "firstDeniedHour": 19,
+            "worstMarginWh": -8670.490633518355
+          },
+          "JJA": {
+            "n": 276,
+            "clear": 0,
+            "firstDeniedHour": 20,
+            "worstMarginWh": -7147.842987126501
+          },
+          "DJF": {
+            "n": 242,
+            "clear": 0,
+            "firstDeniedHour": 19,
+            "worstMarginWh": -8670.490633518355
+          },
+          "shoulder": {
+            "n": 549,
+            "clear": 0,
+            "firstDeniedHour": 19,
+            "worstMarginWh": -8669.299144351548
+          },
+          "disjoint": {
+            "n": 36,
+            "clear": 0
+          }
+        },
+        "90": {
+          "all": {
+            "n": 1007,
+            "clear": 0,
+            "firstDeniedHour": 19,
+            "worstMarginWh": -26130.757575715324
+          },
+          "JJA": {
+            "n": 276,
+            "clear": 0,
+            "firstDeniedHour": 20,
+            "worstMarginWh": -23739.728752075658
+          },
+          "DJF": {
+            "n": 240,
+            "clear": 0,
+            "firstDeniedHour": 19,
+            "worstMarginWh": -25927.88896534765
+          },
+          "shoulder": {
+            "n": 491,
+            "clear": 0,
+            "firstDeniedHour": 19,
+            "worstMarginWh": -26130.757575715324
+          },
+          "disjoint": {
+            "n": 12,
+            "clear": 0
+          }
+        }
+      }
+    },
+    "aged": {
+      "platform": {
+        "3": {
+          "all": {
+            "n": 1094,
+            "clear": 1094,
+            "firstDeniedHour": null,
+            "worstMarginWh": 31.874961526818907
+          },
+          "JJA": {
+            "n": 276,
+            "clear": 276,
+            "firstDeniedHour": null,
+            "worstMarginWh": 127.23772219180951
+          },
+          "DJF": {
+            "n": 269,
+            "clear": 269,
+            "firstDeniedHour": null,
+            "worstMarginWh": 31.874961526818907
+          },
+          "shoulder": {
+            "n": 549,
+            "clear": 549,
+            "firstDeniedHour": null,
+            "worstMarginWh": 55.978342470328556
+          },
+          "disjoint": {
+            "n": 365,
+            "clear": 365
+          }
+        },
+        "7": {
+          "all": {
+            "n": 1090,
+            "clear": 776,
+            "firstDeniedHour": 85,
+            "worstMarginWh": -180.51106190292802
+          },
+          "JJA": {
+            "n": 276,
+            "clear": 276,
+            "firstDeniedHour": null,
+            "worstMarginWh": 125.02661904608938
+          },
+          "DJF": {
+            "n": 265,
+            "clear": 62,
+            "firstDeniedHour": 85,
+            "worstMarginWh": -180.51106190292802
+          },
+          "shoulder": {
+            "n": 549,
+            "clear": 438,
+            "firstDeniedHour": 97,
+            "worstMarginWh": -162.52971842598998
+          },
+          "disjoint": {
+            "n": 156,
+            "clear": 110
+          }
+        },
+        "14": {
+          "all": {
+            "n": 1083,
+            "clear": 638,
+            "firstDeniedHour": 85,
+            "worstMarginWh": -495.10878491590506
+          },
+          "JJA": {
+            "n": 276,
+            "clear": 276,
+            "firstDeniedHour": null,
+            "worstMarginWh": 125.02661904608935
+          },
+          "DJF": {
+            "n": 258,
+            "clear": 1,
+            "firstDeniedHour": 85,
+            "worstMarginWh": -495.10878491590506
+          },
+          "shoulder": {
+            "n": 549,
+            "clear": 361,
+            "firstDeniedHour": 97,
+            "worstMarginWh": -490.63119860866334
+          },
+          "disjoint": {
+            "n": 78,
+            "clear": 44
+          }
+        },
+        "30": {
+          "all": {
+            "n": 1067,
+            "clear": 578,
+            "firstDeniedHour": 85,
+            "worstMarginWh": -1195.7474335183524
+          },
+          "JJA": {
+            "n": 276,
+            "clear": 276,
+            "firstDeniedHour": null,
+            "worstMarginWh": 27.184239872999314
+          },
+          "DJF": {
+            "n": 242,
+            "clear": 1,
+            "firstDeniedHour": 85,
+            "worstMarginWh": -1195.7474335183524
+          },
+          "shoulder": {
+            "n": 549,
+            "clear": 301,
+            "firstDeniedHour": 97,
+            "worstMarginWh": -1194.5559443515472
+          },
+          "disjoint": {
+            "n": 36,
+            "clear": 19
+          }
+        },
+        "90": {
+          "all": {
+            "n": 1007,
+            "clear": 398,
+            "firstDeniedHour": 85,
+            "worstMarginWh": -3608.014375715833
+          },
+          "JJA": {
+            "n": 276,
+            "clear": 138,
+            "firstDeniedHour": 794,
+            "worstMarginWh": -1529.911680622673
+          },
+          "DJF": {
+            "n": 240,
+            "clear": 1,
+            "firstDeniedHour": 85,
+            "worstMarginWh": -3405.1457653481557
+          },
+          "shoulder": {
+            "n": 491,
+            "clear": 259,
+            "firstDeniedHour": 97,
+            "worstMarginWh": -3608.014375715833
+          },
+          "disjoint": {
+            "n": 12,
+            "clear": 6
+          }
+        }
+      },
+      "scheduled": {
+        "3": {
+          "all": {
+            "n": 1094,
+            "clear": 1094,
+            "firstDeniedHour": null,
+            "worstMarginWh": 21.87496152681888
+          },
+          "JJA": {
+            "n": 276,
+            "clear": 276,
+            "firstDeniedHour": null,
+            "worstMarginWh": 121.40438885847617
+          },
+          "DJF": {
+            "n": 269,
+            "clear": 269,
+            "firstDeniedHour": null,
+            "worstMarginWh": 21.87496152681888
+          },
+          "shoulder": {
+            "n": 549,
+            "clear": 549,
+            "firstDeniedHour": null,
+            "worstMarginWh": 45.97834247032853
+          },
+          "disjoint": {
+            "n": 365,
+            "clear": 365
+          }
+        },
+        "7": {
+          "all": {
+            "n": 1090,
+            "clear": 736,
+            "firstDeniedHour": 79,
+            "worstMarginWh": -203.84439523626162
+          },
+          "JJA": {
+            "n": 276,
+            "clear": 276,
+            "firstDeniedHour": null,
+            "worstMarginWh": 114.12751630067679
+          },
+          "DJF": {
+            "n": 265,
+            "clear": 41,
+            "firstDeniedHour": 79,
+            "worstMarginWh": -203.84439523626162
+          },
+          "shoulder": {
+            "n": 549,
+            "clear": 419,
+            "firstDeniedHour": 92,
+            "worstMarginWh": -185.86305175932353
+          },
+          "disjoint": {
+            "n": 156,
+            "clear": 106
+          }
+        },
+        "14": {
+          "all": {
+            "n": 1083,
+            "clear": 620,
+            "firstDeniedHour": 79,
+            "worstMarginWh": -541.7754515825726
+          },
+          "JJA": {
+            "n": 276,
+            "clear": 276,
+            "firstDeniedHour": null,
+            "worstMarginWh": 114.12751630067679
+          },
+          "DJF": {
+            "n": 258,
+            "clear": 0,
+            "firstDeniedHour": 79,
+            "worstMarginWh": -541.7754515825726
+          },
+          "shoulder": {
+            "n": 549,
+            "clear": 344,
+            "firstDeniedHour": 92,
+            "worstMarginWh": -537.2978652753309
+          },
+          "disjoint": {
+            "n": 78,
+            "clear": 44
+          }
+        },
+        "30": {
+          "all": {
+            "n": 1067,
+            "clear": 565,
+            "firstDeniedHour": 79,
+            "worstMarginWh": -1295.7474335183538
+          },
+          "JJA": {
+            "n": 276,
+            "clear": 276,
+            "firstDeniedHour": null,
+            "worstMarginWh": 2.041489867466538
+          },
+          "DJF": {
+            "n": 242,
+            "clear": 0,
+            "firstDeniedHour": 79,
+            "worstMarginWh": -1295.7474335183538
+          },
+          "shoulder": {
+            "n": 549,
+            "clear": 289,
+            "firstDeniedHour": 92,
+            "worstMarginWh": -1294.55594435155
+          },
+          "disjoint": {
+            "n": 36,
+            "clear": 18
+          }
+        },
+        "90": {
+          "all": {
+            "n": 1007,
+            "clear": 379,
+            "firstDeniedHour": 79,
+            "worstMarginWh": -3908.014375715847
+          },
+          "JJA": {
+            "n": 276,
+            "clear": 131,
+            "firstDeniedHour": 720,
+            "worstMarginWh": -1741.8442750822123
+          },
+          "DJF": {
+            "n": 240,
+            "clear": 0,
+            "firstDeniedHour": 79,
+            "worstMarginWh": -3705.1457653481693
+          },
+          "shoulder": {
+            "n": 491,
+            "clear": 248,
+            "firstDeniedHour": 92,
+            "worstMarginWh": -3908.014375715847
+          },
+          "disjoint": {
+            "n": 12,
+            "clear": 6
+          }
+        }
+      },
+      "continuous": {
+        "3": {
+          "all": {
+            "n": 1094,
+            "clear": 0,
+            "firstDeniedHour": 14,
+            "worstMarginWh": -708.1250384731803
+          },
+          "JJA": {
+            "n": 276,
+            "clear": 0,
+            "firstDeniedHour": 15,
+            "worstMarginWh": -583.3319753352599
+          },
+          "DJF": {
+            "n": 269,
+            "clear": 0,
+            "firstDeniedHour": 14,
+            "worstMarginWh": -708.1250384731803
+          },
+          "shoulder": {
+            "n": 549,
+            "clear": 0,
+            "firstDeniedHour": 14,
+            "worstMarginWh": -684.0216575296708
+          },
+          "disjoint": {
+            "n": 365,
+            "clear": 0
+          }
+        },
+        "7": {
+          "all": {
+            "n": 1090,
+            "clear": 0,
+            "firstDeniedHour": 14,
+            "worstMarginWh": -1880.5110619029306
+          },
+          "JJA": {
+            "n": 276,
+            "clear": 0,
+            "firstDeniedHour": 15,
+            "worstMarginWh": -1494.6640547714696
+          },
+          "DJF": {
+            "n": 265,
+            "clear": 0,
+            "firstDeniedHour": 14,
+            "worstMarginWh": -1880.5110619029306
+          },
+          "shoulder": {
+            "n": 549,
+            "clear": 0,
+            "firstDeniedHour": 14,
+            "worstMarginWh": -1862.5297184259925
+          },
+          "disjoint": {
+            "n": 156,
+            "clear": 0
+          }
+        },
+        "14": {
+          "all": {
+            "n": 1083,
+            "clear": 0,
+            "firstDeniedHour": 14,
+            "worstMarginWh": -3875.1087849159007
+          },
+          "JJA": {
+            "n": 276,
+            "clear": 0,
+            "firstDeniedHour": 15,
+            "worstMarginWh": -3021.5364637341504
+          },
+          "DJF": {
+            "n": 258,
+            "clear": 0,
+            "firstDeniedHour": 14,
+            "worstMarginWh": -3875.1087849159007
+          },
+          "shoulder": {
+            "n": 549,
+            "clear": 0,
+            "firstDeniedHour": 14,
+            "worstMarginWh": -3870.6311986086585
+          },
+          "disjoint": {
+            "n": 78,
+            "clear": 0
+          }
+        },
+        "30": {
+          "all": {
+            "n": 1067,
+            "clear": 0,
+            "firstDeniedHour": 14,
+            "worstMarginWh": -8415.747433518398
+          },
+          "JJA": {
+            "n": 276,
+            "clear": 0,
+            "firstDeniedHour": 15,
+            "worstMarginWh": -6893.099787126516
+          },
+          "DJF": {
+            "n": 242,
+            "clear": 0,
+            "firstDeniedHour": 14,
+            "worstMarginWh": -8415.747433518398
+          },
+          "shoulder": {
+            "n": 549,
+            "clear": 0,
+            "firstDeniedHour": 14,
+            "worstMarginWh": -8414.555944351592
+          },
+          "disjoint": {
+            "n": 36,
+            "clear": 0
+          }
+        },
+        "90": {
+          "all": {
+            "n": 1007,
+            "clear": 0,
+            "firstDeniedHour": 14,
+            "worstMarginWh": -25228.01437571565
+          },
+          "JJA": {
+            "n": 276,
+            "clear": 0,
+            "firstDeniedHour": 15,
+            "worstMarginWh": -22836.985552076043
+          },
+          "DJF": {
+            "n": 240,
+            "clear": 0,
+            "firstDeniedHour": 14,
+            "worstMarginWh": -25025.14576534802
+          },
+          "shoulder": {
+            "n": 491,
+            "clear": 0,
+            "firstDeniedHour": 14,
+            "worstMarginWh": -25228.01437571565
+          },
+          "disjoint": {
+            "n": 12,
+            "clear": 0
+          }
+        }
+      }
+    },
+    "outage": {
+      "platform": {
+        "3": {
+          "all": {
+            "n": 1094,
+            "clear": 1094,
+            "firstDeniedHour": null,
+            "worstMarginWh": 95.2564518664372
+          },
+          "JJA": {
+            "n": 276,
+            "clear": 276,
+            "firstDeniedHour": null,
+            "worstMarginWh": 150.78318275600947
+          },
+          "DJF": {
+            "n": 269,
+            "clear": 269,
+            "firstDeniedHour": null,
+            "worstMarginWh": 95.2564518664372
+          },
+          "shoulder": {
+            "n": 549,
+            "clear": 549,
+            "firstDeniedHour": null,
+            "worstMarginWh": 106.28668918817704
+          },
+          "disjoint": {
+            "n": 365,
+            "clear": 365
+          }
+        },
+        "7": {
+          "all": {
+            "n": 1090,
+            "clear": 857,
+            "firstDeniedHour": 114,
+            "worstMarginWh": -117.19129148349447
+          },
+          "JJA": {
+            "n": 276,
+            "clear": 276,
+            "firstDeniedHour": null,
+            "worstMarginWh": 148.57207961028934
+          },
+          "DJF": {
+            "n": 265,
+            "clear": 107,
+            "firstDeniedHour": 114,
+            "worstMarginWh": -117.19129148349447
+          },
+          "shoulder": {
+            "n": 549,
+            "clear": 474,
+            "firstDeniedHour": 122,
+            "worstMarginWh": -106.06104930061434
+          },
+          "disjoint": {
+            "n": 156,
+            "clear": 122
+          }
+        },
+        "14": {
+          "all": {
+            "n": 1083,
+            "clear": 663,
+            "firstDeniedHour": 114,
+            "worstMarginWh": -443.6379401868636
+          },
+          "JJA": {
+            "n": 276,
+            "clear": 276,
+            "firstDeniedHour": null,
+            "worstMarginWh": 148.57207961028934
+          },
+          "DJF": {
+            "n": 258,
+            "clear": 9,
+            "firstDeniedHour": 114,
+            "worstMarginWh": -441.6472441661675
+          },
+          "shoulder": {
+            "n": 549,
+            "clear": 378,
+            "firstDeniedHour": 122,
+            "worstMarginWh": -443.6379401868636
+          },
+          "disjoint": {
+            "n": 78,
+            "clear": 46
+          }
+        },
+        "30": {
+          "all": {
+            "n": 1067,
+            "clear": 593,
+            "firstDeniedHour": 114,
+            "worstMarginWh": -1143.8866337281634
+          },
+          "JJA": {
+            "n": 276,
+            "clear": 276,
+            "firstDeniedHour": null,
+            "worstMarginWh": 97.34103987299889
+          },
+          "DJF": {
+            "n": 242,
+            "clear": 2,
+            "firstDeniedHour": 114,
+            "worstMarginWh": -1142.6921852006312
+          },
+          "shoulder": {
+            "n": 549,
+            "clear": 315,
+            "firstDeniedHour": 122,
+            "worstMarginWh": -1143.8866337281634
+          },
+          "disjoint": {
+            "n": 36,
+            "clear": 19
+          }
+        },
+        "90": {
+          "all": {
+            "n": 1007,
+            "clear": 412,
+            "firstDeniedHour": 114,
+            "worstMarginWh": -3566.7915308558554
+          },
+          "JJA": {
+            "n": 276,
+            "clear": 149,
+            "firstDeniedHour": 980,
+            "worstMarginWh": -1459.7548806226778
+          },
+          "DJF": {
+            "n": 240,
+            "clear": 2,
+            "firstDeniedHour": 114,
+            "worstMarginWh": -3350.0410219636146
+          },
+          "shoulder": {
+            "n": 491,
+            "clear": 261,
+            "firstDeniedHour": 122,
+            "worstMarginWh": -3566.7915308558554
+          },
+          "disjoint": {
+            "n": 12,
+            "clear": 6
+          }
+        }
+      },
+      "scheduled": {
+        "3": {
+          "all": {
+            "n": 1094,
+            "clear": 1094,
+            "firstDeniedHour": null,
+            "worstMarginWh": 85.25645186643717
+          },
+          "JJA": {
+            "n": 276,
+            "clear": 276,
+            "firstDeniedHour": null,
+            "worstMarginWh": 142.4498494226761
+          },
+          "DJF": {
+            "n": 269,
+            "clear": 269,
+            "firstDeniedHour": null,
+            "worstMarginWh": 85.25645186643717
+          },
+          "shoulder": {
+            "n": 549,
+            "clear": 549,
+            "firstDeniedHour": null,
+            "worstMarginWh": 96.28668918817701
+          },
+          "disjoint": {
+            "n": 365,
+            "clear": 365
+          }
+        },
+        "7": {
+          "all": {
+            "n": 1090,
+            "clear": 801,
+            "firstDeniedHour": 106,
+            "worstMarginWh": -140.52462481682795
+          },
+          "JJA": {
+            "n": 276,
+            "clear": 276,
+            "firstDeniedHour": null,
+            "worstMarginWh": 133.78258761814453
+          },
+          "DJF": {
+            "n": 265,
+            "clear": 80,
+            "firstDeniedHour": 106,
+            "worstMarginWh": -140.52462481682795
+          },
+          "shoulder": {
+            "n": 549,
+            "clear": 445,
+            "firstDeniedHour": 115,
+            "worstMarginWh": -129.39438263394777
+          },
+          "disjoint": {
+            "n": 156,
+            "clear": 113
+          }
+        },
+        "14": {
+          "all": {
+            "n": 1083,
+            "clear": 635,
+            "firstDeniedHour": 106,
+            "worstMarginWh": -490.304606853531
+          },
+          "JJA": {
+            "n": 276,
+            "clear": 276,
+            "firstDeniedHour": null,
+            "worstMarginWh": 133.78258761814453
+          },
+          "DJF": {
+            "n": 258,
+            "clear": 1,
+            "firstDeniedHour": 106,
+            "worstMarginWh": -488.31391083283506
+          },
+          "shoulder": {
+            "n": 549,
+            "clear": 358,
+            "firstDeniedHour": 115,
+            "worstMarginWh": -490.304606853531
+          },
+          "disjoint": {
+            "n": 78,
+            "clear": 44
+          }
+        },
+        "30": {
+          "all": {
+            "n": 1067,
+            "clear": 578,
+            "firstDeniedHour": 106,
+            "worstMarginWh": -1243.8866337281656
+          },
+          "JJA": {
+            "n": 276,
+            "clear": 276,
+            "firstDeniedHour": null,
+            "worstMarginWh": 72.19828986746654
+          },
+          "DJF": {
+            "n": 242,
+            "clear": 0,
+            "firstDeniedHour": 106,
+            "worstMarginWh": -1242.6921852006321
+          },
+          "shoulder": {
+            "n": 549,
+            "clear": 302,
+            "firstDeniedHour": 115,
+            "worstMarginWh": -1243.8866337281656
+          },
+          "disjoint": {
+            "n": 36,
+            "clear": 19
+          }
+        },
+        "90": {
+          "all": {
+            "n": 1007,
+            "clear": 392,
+            "firstDeniedHour": 106,
+            "worstMarginWh": -3866.7915308558695
+          },
+          "JJA": {
+            "n": 276,
+            "clear": 140,
+            "firstDeniedHour": 823,
+            "worstMarginWh": -1671.6874750822121
+          },
+          "DJF": {
+            "n": 240,
+            "clear": 0,
+            "firstDeniedHour": 106,
+            "worstMarginWh": -3650.0410219636283
+          },
+          "shoulder": {
+            "n": 491,
+            "clear": 252,
+            "firstDeniedHour": 115,
+            "worstMarginWh": -3866.7915308558695
+          },
+          "disjoint": {
+            "n": 12,
+            "clear": 6
+          }
+        }
+      },
+      "continuous": {
+        "3": {
+          "all": {
+            "n": 1094,
+            "clear": 0,
+            "firstDeniedHour": 19,
+            "worstMarginWh": -644.743548133562
+          },
+          "JJA": {
+            "n": 276,
+            "clear": 0,
+            "firstDeniedHour": 19,
+            "worstMarginWh": -572.5348359789273
+          },
+          "DJF": {
+            "n": 269,
+            "clear": 0,
+            "firstDeniedHour": 19,
+            "worstMarginWh": -644.743548133562
+          },
+          "shoulder": {
+            "n": 549,
+            "clear": 0,
+            "firstDeniedHour": 19,
+            "worstMarginWh": -633.7133108118221
+          },
+          "disjoint": {
+            "n": 365,
+            "clear": 0
+          }
+        },
+        "7": {
+          "all": {
+            "n": 1090,
+            "clear": 0,
+            "firstDeniedHour": 19,
+            "worstMarginWh": -1817.191291483497
+          },
+          "JJA": {
+            "n": 276,
+            "clear": 0,
+            "firstDeniedHour": 19,
+            "worstMarginWh": -1499.0273691614566
+          },
+          "DJF": {
+            "n": 265,
+            "clear": 0,
+            "firstDeniedHour": 19,
+            "worstMarginWh": -1817.191291483497
+          },
+          "shoulder": {
+            "n": 549,
+            "clear": 0,
+            "firstDeniedHour": 19,
+            "worstMarginWh": -1806.0610493006166
+          },
+          "disjoint": {
+            "n": 156,
+            "clear": 0
+          }
+        },
+        "14": {
+          "all": {
+            "n": 1083,
+            "clear": 0,
+            "firstDeniedHour": 19,
+            "worstMarginWh": -3823.637940186859
+          },
+          "JJA": {
+            "n": 276,
+            "clear": 0,
+            "firstDeniedHour": 19,
+            "worstMarginWh": -3032.155150253041
+          },
+          "DJF": {
+            "n": 258,
+            "clear": 0,
+            "firstDeniedHour": 19,
+            "worstMarginWh": -3821.647244166165
+          },
+          "shoulder": {
+            "n": 549,
+            "clear": 0,
+            "firstDeniedHour": 19,
+            "worstMarginWh": -3823.637940186859
+          },
+          "disjoint": {
+            "n": 78,
+            "clear": 0
+          }
+        },
+        "30": {
+          "all": {
+            "n": 1067,
+            "clear": 0,
+            "firstDeniedHour": 19,
+            "worstMarginWh": -8363.886633728207
+          },
+          "JJA": {
+            "n": 276,
+            "clear": 0,
+            "firstDeniedHour": 19,
+            "worstMarginWh": -6857.524856226129
+          },
+          "DJF": {
+            "n": 242,
+            "clear": 0,
+            "firstDeniedHour": 19,
+            "worstMarginWh": -8362.692185200676
+          },
+          "shoulder": {
+            "n": 549,
+            "clear": 0,
+            "firstDeniedHour": 19,
+            "worstMarginWh": -8363.886633728207
+          },
+          "disjoint": {
+            "n": 36,
+            "clear": 0
+          }
+        },
+        "90": {
+          "all": {
+            "n": 1007,
+            "clear": 0,
+            "firstDeniedHour": 19,
+            "worstMarginWh": -25186.791530855673
+          },
+          "JJA": {
+            "n": 276,
+            "clear": 0,
+            "firstDeniedHour": 19,
+            "worstMarginWh": -22795.247177731966
+          },
+          "DJF": {
+            "n": 240,
+            "clear": 0,
+            "firstDeniedHour": 19,
+            "worstMarginWh": -24970.04102196349
+          },
+          "shoulder": {
+            "n": 491,
+            "clear": 0,
+            "firstDeniedHour": 19,
+            "worstMarginWh": -25186.791530855673
+          },
+          "disjoint": {
+            "n": 12,
+            "clear": 0
+          }
+        }
+      }
+    },
+    "noPV": {
+      "platform": {
+        "3": {
+          "all": {
+            "n": 1094,
+            "clear": 1094,
+            "firstDeniedHour": null,
+            "worstMarginWh": 84.34879869182035
+          },
+          "JJA": {
+            "n": 276,
+            "clear": 276,
+            "firstDeniedHour": null,
+            "worstMarginWh": 84.34879869182035
+          },
+          "DJF": {
+            "n": 269,
+            "clear": 269,
+            "firstDeniedHour": null,
+            "worstMarginWh": 85.00879869182035
+          },
+          "shoulder": {
+            "n": 549,
+            "clear": 549,
+            "firstDeniedHour": null,
+            "worstMarginWh": 84.34879869182035
+          },
+          "disjoint": {
+            "n": 365,
+            "clear": 365
+          }
+        },
+        "7": {
+          "all": {
+            "n": 1090,
+            "clear": 0,
+            "firstDeniedHour": 104,
+            "worstMarginWh": -161.344230323751
+          },
+          "JJA": {
+            "n": 276,
+            "clear": 0,
+            "firstDeniedHour": 104,
+            "worstMarginWh": -161.344230323751
+          },
+          "DJF": {
+            "n": 265,
+            "clear": 0,
+            "firstDeniedHour": 105,
+            "worstMarginWh": -159.80423032375091
+          },
+          "shoulder": {
+            "n": 549,
+            "clear": 0,
+            "firstDeniedHour": 104,
+            "worstMarginWh": -161.344230323751
+          },
+          "disjoint": {
+            "n": 156,
+            "clear": 0
+          }
+        },
+        "14": {
+          "all": {
+            "n": 1083,
+            "clear": 0,
+            "firstDeniedHour": 104,
+            "worstMarginWh": -591.3070311010048
+          },
+          "JJA": {
+            "n": 276,
+            "clear": 0,
+            "firstDeniedHour": 104,
+            "worstMarginWh": -591.3070311010048
+          },
+          "DJF": {
+            "n": 258,
+            "clear": 0,
+            "firstDeniedHour": 105,
+            "worstMarginWh": -588.2270311010031
+          },
+          "shoulder": {
+            "n": 549,
+            "clear": 0,
+            "firstDeniedHour": 104,
+            "worstMarginWh": -591.3070311010048
+          },
+          "disjoint": {
+            "n": 78,
+            "clear": 0
+          }
+        },
+        "30": {
+          "all": {
+            "n": 1067,
+            "clear": 0,
+            "firstDeniedHour": 104,
+            "worstMarginWh": -1574.0791471632929
+          },
+          "JJA": {
+            "n": 276,
+            "clear": 0,
+            "firstDeniedHour": 104,
+            "worstMarginWh": -1574.0791471632929
+          },
+          "DJF": {
+            "n": 242,
+            "clear": 0,
+            "firstDeniedHour": 105,
+            "worstMarginWh": -1568.2491471632975
+          },
+          "shoulder": {
+            "n": 549,
+            "clear": 0,
+            "firstDeniedHour": 104,
+            "worstMarginWh": -1574.0791471632929
+          },
+          "disjoint": {
+            "n": 36,
+            "clear": 0
+          }
+        },
+        "90": {
+          "all": {
+            "n": 1007,
+            "clear": 0,
+            "firstDeniedHour": 104,
+            "worstMarginWh": -5259.144582396878
+          },
+          "JJA": {
+            "n": 276,
+            "clear": 0,
+            "firstDeniedHour": 104,
+            "worstMarginWh": -5257.109582396894
+          },
+          "DJF": {
+            "n": 240,
+            "clear": 0,
+            "firstDeniedHour": 105,
+            "worstMarginWh": -5249.629582396861
+          },
+          "shoulder": {
+            "n": 491,
+            "clear": 0,
+            "firstDeniedHour": 104,
+            "worstMarginWh": -5259.144582396878
+          },
+          "disjoint": {
+            "n": 12,
+            "clear": 0
+          }
+        }
+      },
+      "scheduled": {
+        "3": {
+          "all": {
+            "n": 1094,
+            "clear": 1094,
+            "firstDeniedHour": null,
+            "worstMarginWh": 74.34879869182038
+          },
+          "JJA": {
+            "n": 276,
+            "clear": 276,
+            "firstDeniedHour": null,
+            "worstMarginWh": 74.34879869182038
+          },
+          "DJF": {
+            "n": 269,
+            "clear": 269,
+            "firstDeniedHour": null,
+            "worstMarginWh": 75.00879869182035
+          },
+          "shoulder": {
+            "n": 549,
+            "clear": 549,
+            "firstDeniedHour": null,
+            "worstMarginWh": 74.34879869182038
+          },
+          "disjoint": {
+            "n": 365,
+            "clear": 365
+          }
+        },
+        "7": {
+          "all": {
+            "n": 1090,
+            "clear": 0,
+            "firstDeniedHour": 99,
+            "worstMarginWh": -184.6775636570846
+          },
+          "JJA": {
+            "n": 276,
+            "clear": 0,
+            "firstDeniedHour": 99,
+            "worstMarginWh": -184.6775636570846
+          },
+          "DJF": {
+            "n": 265,
+            "clear": 0,
+            "firstDeniedHour": 99,
+            "worstMarginWh": -183.13756365708457
+          },
+          "shoulder": {
+            "n": 549,
+            "clear": 0,
+            "firstDeniedHour": 99,
+            "worstMarginWh": -184.6775636570846
+          },
+          "disjoint": {
+            "n": 156,
+            "clear": 0
+          }
+        },
+        "14": {
+          "all": {
+            "n": 1083,
+            "clear": 0,
+            "firstDeniedHour": 99,
+            "worstMarginWh": -637.973697767671
+          },
+          "JJA": {
+            "n": 276,
+            "clear": 0,
+            "firstDeniedHour": 99,
+            "worstMarginWh": -637.973697767671
+          },
+          "DJF": {
+            "n": 258,
+            "clear": 0,
+            "firstDeniedHour": 99,
+            "worstMarginWh": -634.89369776767
+          },
+          "shoulder": {
+            "n": 549,
+            "clear": 0,
+            "firstDeniedHour": 99,
+            "worstMarginWh": -637.973697767671
+          },
+          "disjoint": {
+            "n": 78,
+            "clear": 0
+          }
+        },
+        "30": {
+          "all": {
+            "n": 1067,
+            "clear": 0,
+            "firstDeniedHour": 99,
+            "worstMarginWh": -1674.0791471632874
+          },
+          "JJA": {
+            "n": 276,
+            "clear": 0,
+            "firstDeniedHour": 99,
+            "worstMarginWh": -1674.0791471632874
+          },
+          "DJF": {
+            "n": 242,
+            "clear": 0,
+            "firstDeniedHour": 99,
+            "worstMarginWh": -1668.249147163293
+          },
+          "shoulder": {
+            "n": 549,
+            "clear": 0,
+            "firstDeniedHour": 99,
+            "worstMarginWh": -1674.0791471632874
+          },
+          "disjoint": {
+            "n": 36,
+            "clear": 0
+          }
+        },
+        "90": {
+          "all": {
+            "n": 1007,
+            "clear": 0,
+            "firstDeniedHour": 99,
+            "worstMarginWh": -5559.144582396852
+          },
+          "JJA": {
+            "n": 276,
+            "clear": 0,
+            "firstDeniedHour": 99,
+            "worstMarginWh": -5557.109582396871
+          },
+          "DJF": {
+            "n": 240,
+            "clear": 0,
+            "firstDeniedHour": 99,
+            "worstMarginWh": -5549.62958239684
+          },
+          "shoulder": {
+            "n": 491,
+            "clear": 0,
+            "firstDeniedHour": 99,
+            "worstMarginWh": -5559.144582396852
+          },
+          "disjoint": {
+            "n": 12,
+            "clear": 0
+          }
+        }
+      },
+      "continuous": {
+        "3": {
+          "all": {
+            "n": 1094,
+            "clear": 0,
+            "firstDeniedHour": 19,
+            "worstMarginWh": -655.6512013081797
+          },
+          "JJA": {
+            "n": 276,
+            "clear": 0,
+            "firstDeniedHour": 19,
+            "worstMarginWh": -655.6512013081797
+          },
+          "DJF": {
+            "n": 269,
+            "clear": 0,
+            "firstDeniedHour": 19,
+            "worstMarginWh": -654.9912013081793
+          },
+          "shoulder": {
+            "n": 549,
+            "clear": 0,
+            "firstDeniedHour": 19,
+            "worstMarginWh": -655.6512013081797
+          },
+          "disjoint": {
+            "n": 365,
+            "clear": 0
+          }
+        },
+        "7": {
+          "all": {
+            "n": 1090,
+            "clear": 0,
+            "firstDeniedHour": 19,
+            "worstMarginWh": -1861.3442303237503
+          },
+          "JJA": {
+            "n": 276,
+            "clear": 0,
+            "firstDeniedHour": 19,
+            "worstMarginWh": -1861.3442303237503
+          },
+          "DJF": {
+            "n": 265,
+            "clear": 0,
+            "firstDeniedHour": 19,
+            "worstMarginWh": -1859.8042303237512
+          },
+          "shoulder": {
+            "n": 549,
+            "clear": 0,
+            "firstDeniedHour": 19,
+            "worstMarginWh": -1861.3442303237503
+          },
+          "disjoint": {
+            "n": 156,
+            "clear": 0
+          }
+        },
+        "14": {
+          "all": {
+            "n": 1083,
+            "clear": 0,
+            "firstDeniedHour": 19,
+            "worstMarginWh": -3971.307031101005
+          },
+          "JJA": {
+            "n": 276,
+            "clear": 0,
+            "firstDeniedHour": 19,
+            "worstMarginWh": -3971.307031101005
+          },
+          "DJF": {
+            "n": 258,
+            "clear": 0,
+            "firstDeniedHour": 19,
+            "worstMarginWh": -3968.2270311010016
+          },
+          "shoulder": {
+            "n": 549,
+            "clear": 0,
+            "firstDeniedHour": 19,
+            "worstMarginWh": -3971.307031101005
+          },
+          "disjoint": {
+            "n": 78,
+            "clear": 0
+          }
+        },
+        "30": {
+          "all": {
+            "n": 1067,
+            "clear": 0,
+            "firstDeniedHour": 19,
+            "worstMarginWh": -8794.079147163315
+          },
+          "JJA": {
+            "n": 276,
+            "clear": 0,
+            "firstDeniedHour": 19,
+            "worstMarginWh": -8794.079147163315
+          },
+          "DJF": {
+            "n": 242,
+            "clear": 0,
+            "firstDeniedHour": 19,
+            "worstMarginWh": -8788.249147163333
+          },
+          "shoulder": {
+            "n": 549,
+            "clear": 0,
+            "firstDeniedHour": 19,
+            "worstMarginWh": -8794.079147163315
+          },
+          "disjoint": {
+            "n": 36,
+            "clear": 0
+          }
+        },
+        "90": {
+          "all": {
+            "n": 1007,
+            "clear": 0,
+            "firstDeniedHour": 19,
+            "worstMarginWh": -26879.14458239613
+          },
+          "JJA": {
+            "n": 276,
+            "clear": 0,
+            "firstDeniedHour": 19,
+            "worstMarginWh": -26877.109582396115
+          },
+          "DJF": {
+            "n": 240,
+            "clear": 0,
+            "firstDeniedHour": 19,
+            "worstMarginWh": -26869.629582396126
+          },
+          "shoulder": {
+            "n": 491,
+            "clear": 0,
+            "firstDeniedHour": 19,
+            "worstMarginWh": -26879.14458239613
+          },
+          "disjoint": {
+            "n": 12,
+            "clear": 0
+          }
+        }
+      }
+    },
+    "eight": {
+      "platform": {
+        "3": {
+          "all": {
+            "n": 1094,
+            "clear": 1094,
+            "firstDeniedHour": null,
+            "worstMarginWh": 96.50118398159648
+          },
+          "JJA": {
+            "n": 276,
+            "clear": 276,
+            "firstDeniedHour": null,
+            "worstMarginWh": 179.50489807929034
+          },
+          "DJF": {
+            "n": 269,
+            "clear": 269,
+            "firstDeniedHour": null,
+            "worstMarginWh": 96.50118398159648
+          },
+          "shoulder": {
+            "n": 549,
+            "clear": 549,
+            "firstDeniedHour": null,
+            "worstMarginWh": 112.56962681516771
+          },
+          "disjoint": {
+            "n": 365,
+            "clear": 365
+          }
+        },
+        "7": {
+          "all": {
+            "n": 1090,
+            "clear": 769,
+            "firstDeniedHour": 113,
+            "worstMarginWh": -126.41378083193939
+          },
+          "JJA": {
+            "n": 276,
+            "clear": 276,
+            "firstDeniedHour": null,
+            "worstMarginWh": 119.79905134045751
+          },
+          "DJF": {
+            "n": 265,
+            "clear": 59,
+            "firstDeniedHour": 113,
+            "worstMarginWh": -126.41378083193939
+          },
+          "shoulder": {
+            "n": 549,
+            "clear": 434,
+            "firstDeniedHour": 120,
+            "worstMarginWh": -114.47748095742787
+          },
+          "disjoint": {
+            "n": 156,
+            "clear": 110
+          }
+        },
+        "14": {
+          "all": {
+            "n": 1083,
+            "clear": 543,
+            "firstDeniedHour": 113,
+            "worstMarginWh": -478.70103797337174
+          },
+          "JJA": {
+            "n": 276,
+            "clear": 276,
+            "firstDeniedHour": null,
+            "worstMarginWh": 72.97010348677045
+          },
+          "DJF": {
+            "n": 258,
+            "clear": 0,
+            "firstDeniedHour": 113,
+            "worstMarginWh": -478.70103797337174
+          },
+          "shoulder": {
+            "n": 549,
+            "clear": 267,
+            "firstDeniedHour": 120,
+            "worstMarginWh": -475.71209645113606
+          },
+          "disjoint": {
+            "n": 78,
+            "clear": 40
+          }
+        },
+        "30": {
+          "all": {
+            "n": 1067,
+            "clear": 438,
+            "firstDeniedHour": 113,
+            "worstMarginWh": -1271.173091531764
+          },
+          "JJA": {
+            "n": 276,
+            "clear": 258,
+            "firstDeniedHour": 530,
+            "worstMarginWh": -245.8782966946934
+          },
+          "DJF": {
+            "n": 242,
+            "clear": 0,
+            "firstDeniedHour": 113,
+            "worstMarginWh": -1271.173091531764
+          },
+          "shoulder": {
+            "n": 549,
+            "clear": 180,
+            "firstDeniedHour": 120,
+            "worstMarginWh": -1270.4191979040215
+          },
+          "disjoint": {
+            "n": 36,
+            "clear": 15
+          }
+        },
+        "90": {
+          "all": {
+            "n": 1007,
+            "clear": 233,
+            "firstDeniedHour": 113,
+            "worstMarginWh": -4098.404795585733
+          },
+          "JJA": {
+            "n": 276,
+            "clear": 76,
+            "firstDeniedHour": 530,
+            "worstMarginWh": -2489.242793685523
+          },
+          "DJF": {
+            "n": 240,
+            "clear": 0,
+            "firstDeniedHour": 113,
+            "worstMarginWh": -3962.2131871560105
+          },
+          "shoulder": {
+            "n": 491,
+            "clear": 157,
+            "firstDeniedHour": 120,
+            "worstMarginWh": -4098.404795585733
+          },
+          "disjoint": {
+            "n": 12,
+            "clear": 2
+          }
+        }
+      },
+      "scheduled": {
+        "3": {
+          "all": {
+            "n": 1094,
+            "clear": 1094,
+            "firstDeniedHour": null,
+            "worstMarginWh": 86.50118398159651
+          },
+          "JJA": {
+            "n": 276,
+            "clear": 276,
+            "firstDeniedHour": null,
+            "worstMarginWh": 169.50489807929034
+          },
+          "DJF": {
+            "n": 269,
+            "clear": 269,
+            "firstDeniedHour": null,
+            "worstMarginWh": 86.50118398159651
+          },
+          "shoulder": {
+            "n": 549,
+            "clear": 549,
+            "firstDeniedHour": null,
+            "worstMarginWh": 102.56962681516771
+          },
+          "disjoint": {
+            "n": 365,
+            "clear": 365
+          }
+        },
+        "7": {
+          "all": {
+            "n": 1090,
+            "clear": 720,
+            "firstDeniedHour": 105,
+            "worstMarginWh": -149.7471141652731
+          },
+          "JJA": {
+            "n": 276,
+            "clear": 276,
+            "firstDeniedHour": null,
+            "worstMarginWh": 100.63238467379088
+          },
+          "DJF": {
+            "n": 265,
+            "clear": 31,
+            "firstDeniedHour": 105,
+            "worstMarginWh": -149.7471141652731
+          },
+          "shoulder": {
+            "n": 549,
+            "clear": 413,
+            "firstDeniedHour": 114,
+            "worstMarginWh": -137.81081429076147
+          },
+          "disjoint": {
+            "n": 156,
+            "clear": 104
+          }
+        },
+        "14": {
+          "all": {
+            "n": 1083,
+            "clear": 508,
+            "firstDeniedHour": 105,
+            "worstMarginWh": -525.36770464004
+          },
+          "JJA": {
+            "n": 276,
+            "clear": 276,
+            "firstDeniedHour": null,
+            "worstMarginWh": 30.47010348677037
+          },
+          "DJF": {
+            "n": 258,
+            "clear": 0,
+            "firstDeniedHour": 105,
+            "worstMarginWh": -525.36770464004
+          },
+          "shoulder": {
+            "n": 549,
+            "clear": 232,
+            "firstDeniedHour": 114,
+            "worstMarginWh": -522.378763117804
+          },
+          "disjoint": {
+            "n": 78,
+            "clear": 37
+          }
+        },
+        "30": {
+          "all": {
+            "n": 1067,
+            "clear": 361,
+            "firstDeniedHour": 105,
+            "worstMarginWh": -1371.1730915317635
+          },
+          "JJA": {
+            "n": 276,
+            "clear": 235,
+            "firstDeniedHour": 413,
+            "worstMarginWh": -345.8782966946935
+          },
+          "DJF": {
+            "n": 242,
+            "clear": 0,
+            "firstDeniedHour": 105,
+            "worstMarginWh": -1371.1730915317635
+          },
+          "shoulder": {
+            "n": 549,
+            "clear": 126,
+            "firstDeniedHour": 114,
+            "worstMarginWh": -1370.419197904022
+          },
+          "disjoint": {
+            "n": 36,
+            "clear": 11
+          }
+        },
+        "90": {
+          "all": {
+            "n": 1007,
+            "clear": 166,
+            "firstDeniedHour": 105,
+            "worstMarginWh": -4398.404795585757
+          },
+          "JJA": {
+            "n": 276,
+            "clear": 55,
+            "firstDeniedHour": 413,
+            "worstMarginWh": -2789.2427936855206
+          },
+          "DJF": {
+            "n": 240,
+            "clear": 0,
+            "firstDeniedHour": 105,
+            "worstMarginWh": -4262.213187156041
+          },
+          "shoulder": {
+            "n": 491,
+            "clear": 111,
+            "firstDeniedHour": 114,
+            "worstMarginWh": -4398.404795585757
+          },
+          "disjoint": {
+            "n": 12,
+            "clear": 0
+          }
+        }
+      },
+      "continuous": {
+        "3": {
+          "all": {
+            "n": 1094,
+            "clear": 0,
+            "firstDeniedHour": 19,
+            "worstMarginWh": -643.4988160184026
+          },
+          "JJA": {
+            "n": 276,
+            "clear": 0,
+            "firstDeniedHour": 21,
+            "worstMarginWh": -560.4951019207091
+          },
+          "DJF": {
+            "n": 269,
+            "clear": 0,
+            "firstDeniedHour": 19,
+            "worstMarginWh": -643.4988160184026
+          },
+          "shoulder": {
+            "n": 549,
+            "clear": 0,
+            "firstDeniedHour": 20,
+            "worstMarginWh": -627.4303731848313
+          },
+          "disjoint": {
+            "n": 365,
+            "clear": 0
+          }
+        },
+        "7": {
+          "all": {
+            "n": 1090,
+            "clear": 0,
+            "firstDeniedHour": 19,
+            "worstMarginWh": -1826.4137808319415
+          },
+          "JJA": {
+            "n": 276,
+            "clear": 0,
+            "firstDeniedHour": 21,
+            "worstMarginWh": -1567.708884491422
+          },
+          "DJF": {
+            "n": 265,
+            "clear": 0,
+            "firstDeniedHour": 19,
+            "worstMarginWh": -1826.4137808319415
+          },
+          "shoulder": {
+            "n": 549,
+            "clear": 0,
+            "firstDeniedHour": 20,
+            "worstMarginWh": -1814.4774809574292
+          },
+          "disjoint": {
+            "n": 156,
+            "clear": 0
+          }
+        },
+        "14": {
+          "all": {
+            "n": 1083,
+            "clear": 0,
+            "firstDeniedHour": 19,
+            "worstMarginWh": -3858.7010379733665
+          },
+          "JJA": {
+            "n": 276,
+            "clear": 0,
+            "firstDeniedHour": 21,
+            "worstMarginWh": -3283.721637972468
+          },
+          "DJF": {
+            "n": 258,
+            "clear": 0,
+            "firstDeniedHour": 19,
+            "worstMarginWh": -3858.7010379733665
+          },
+          "shoulder": {
+            "n": 549,
+            "clear": 0,
+            "firstDeniedHour": 20,
+            "worstMarginWh": -3855.7120964511305
+          },
+          "disjoint": {
+            "n": 78,
+            "clear": 0
+          }
+        },
+        "30": {
+          "all": {
+            "n": 1067,
+            "clear": 0,
+            "firstDeniedHour": 19,
+            "worstMarginWh": -8491.173091531797
+          },
+          "JJA": {
+            "n": 276,
+            "clear": 0,
+            "firstDeniedHour": 21,
+            "worstMarginWh": -7465.878296694728
+          },
+          "DJF": {
+            "n": 242,
+            "clear": 0,
+            "firstDeniedHour": 19,
+            "worstMarginWh": -8491.173091531797
+          },
+          "shoulder": {
+            "n": 549,
+            "clear": 0,
+            "firstDeniedHour": 20,
+            "worstMarginWh": -8490.419197904053
+          },
+          "disjoint": {
+            "n": 36,
+            "clear": 0
+          }
+        },
+        "90": {
+          "all": {
+            "n": 1007,
+            "clear": 0,
+            "firstDeniedHour": 19,
+            "worstMarginWh": -25718.404795585542
+          },
+          "JJA": {
+            "n": 276,
+            "clear": 0,
+            "firstDeniedHour": 21,
+            "worstMarginWh": -24109.242793685375
+          },
+          "DJF": {
+            "n": 240,
+            "clear": 0,
+            "firstDeniedHour": 19,
+            "worstMarginWh": -25582.21318715588
+          },
+          "shoulder": {
+            "n": 491,
+            "clear": 0,
+            "firstDeniedHour": 20,
+            "worstMarginWh": -25718.404795585542
+          },
+          "disjoint": {
+            "n": 12,
+            "clear": 0
+          }
+        }
+      }
+    },
+    "stacked": {
+      "platform": {
+        "3": {
+          "all": {
+            "n": 1094,
+            "clear": 1080,
+            "firstDeniedHour": 69,
+            "worstMarginWh": -7.468862221129115
+          },
+          "JJA": {
+            "n": 276,
+            "clear": 276,
+            "firstDeniedHour": null,
+            "worstMarginWh": 71.61289106887213
+          },
+          "DJF": {
+            "n": 269,
+            "clear": 255,
+            "firstDeniedHour": 69,
+            "worstMarginWh": -7.468862221129115
+          },
+          "shoulder": {
+            "n": 549,
+            "clear": 549,
+            "firstDeniedHour": null,
+            "worstMarginWh": 7.85886524206191
+          },
+          "disjoint": {
+            "n": 365,
+            "clear": 360
+          }
+        },
+        "7": {
+          "all": {
+            "n": 1090,
+            "clear": 494,
+            "firstDeniedHour": 69,
+            "worstMarginWh": -274.5544522772724
+          },
+          "JJA": {
+            "n": 276,
+            "clear": 272,
+            "firstDeniedHour": 126,
+            "worstMarginWh": -29.567578608833003
+          },
+          "DJF": {
+            "n": 265,
+            "clear": 0,
+            "firstDeniedHour": 69,
+            "worstMarginWh": -274.5544522772724
+          },
+          "shoulder": {
+            "n": 549,
+            "clear": 222,
+            "firstDeniedHour": 74,
+            "worstMarginWh": -263.2048174626782
+          },
+          "disjoint": {
+            "n": 156,
+            "clear": 72
+          }
+        },
+        "14": {
+          "all": {
+            "n": 1083,
+            "clear": 289,
+            "firstDeniedHour": 69,
+            "worstMarginWh": -705.8799384378461
+          },
+          "JJA": {
+            "n": 276,
+            "clear": 221,
+            "firstDeniedHour": 126,
+            "worstMarginWh": -166.53926210292295
+          },
+          "DJF": {
+            "n": 258,
+            "clear": 0,
+            "firstDeniedHour": 69,
+            "worstMarginWh": -705.8799384378461
+          },
+          "shoulder": {
+            "n": 549,
+            "clear": 68,
+            "firstDeniedHour": 74,
+            "worstMarginWh": -703.0288578948961
+          },
+          "disjoint": {
+            "n": 78,
+            "clear": 21
+          }
+        },
+        "30": {
+          "all": {
+            "n": 1067,
+            "clear": 188,
+            "firstDeniedHour": 69,
+            "worstMarginWh": -1679.7071914111773
+          },
+          "JJA": {
+            "n": 276,
+            "clear": 151,
+            "firstDeniedHour": 126,
+            "worstMarginWh": -712.346680831136
+          },
+          "DJF": {
+            "n": 242,
+            "clear": 0,
+            "firstDeniedHour": 69,
+            "worstMarginWh": -1679.7071914111773
+          },
+          "shoulder": {
+            "n": 549,
+            "clear": 37,
+            "firstDeniedHour": 74,
+            "worstMarginWh": -1678.9684957084885
+          },
+          "disjoint": {
+            "n": 36,
+            "clear": 5
+          }
+        },
+        "90": {
+          "all": {
+            "n": 1007,
+            "clear": 21,
+            "firstDeniedHour": 69,
+            "worstMarginWh": -5194.932352975036
+          },
+          "JJA": {
+            "n": 276,
+            "clear": 0,
+            "firstDeniedHour": 126,
+            "worstMarginWh": -3676.0393396148447
+          },
+          "DJF": {
+            "n": 240,
+            "clear": 0,
+            "firstDeniedHour": 69,
+            "worstMarginWh": -5066.296220198972
+          },
+          "shoulder": {
+            "n": 491,
+            "clear": 21,
+            "firstDeniedHour": 75,
+            "worstMarginWh": -5194.932352975036
+          },
+          "disjoint": {
+            "n": 12,
+            "clear": 0
+          }
+        }
+      },
+      "scheduled": {
+        "3": {
+          "all": {
+            "n": 1094,
+            "clear": 1026,
+            "firstDeniedHour": 66,
+            "worstMarginWh": -17.468862221129115
+          },
+          "JJA": {
+            "n": 276,
+            "clear": 276,
+            "firstDeniedHour": null,
+            "worstMarginWh": 61.61289106887213
+          },
+          "DJF": {
+            "n": 269,
+            "clear": 207,
+            "firstDeniedHour": 66,
+            "worstMarginWh": -17.468862221129115
+          },
+          "shoulder": {
+            "n": 549,
+            "clear": 543,
+            "firstDeniedHour": 71,
+            "worstMarginWh": -2.1411347579380617
+          },
+          "disjoint": {
+            "n": 365,
+            "clear": 344
+          }
+        },
+        "7": {
+          "all": {
+            "n": 1090,
+            "clear": 446,
+            "firstDeniedHour": 66,
+            "worstMarginWh": -297.88778561060553
+          },
+          "JJA": {
+            "n": 276,
+            "clear": 270,
+            "firstDeniedHour": 120,
+            "worstMarginWh": -52.90091194216632
+          },
+          "DJF": {
+            "n": 265,
+            "clear": 0,
+            "firstDeniedHour": 66,
+            "worstMarginWh": -297.88778561060553
+          },
+          "shoulder": {
+            "n": 549,
+            "clear": 176,
+            "firstDeniedHour": 71,
+            "worstMarginWh": -286.53815079601156
+          },
+          "disjoint": {
+            "n": 156,
+            "clear": 64
+          }
+        },
+        "14": {
+          "all": {
+            "n": 1083,
+            "clear": 246,
+            "firstDeniedHour": 66,
+            "worstMarginWh": -752.5466051045129
+          },
+          "JJA": {
+            "n": 276,
+            "clear": 203,
+            "firstDeniedHour": 120,
+            "worstMarginWh": -211.53926210292363
+          },
+          "DJF": {
+            "n": 258,
+            "clear": 0,
+            "firstDeniedHour": 66,
+            "worstMarginWh": -752.5466051045129
+          },
+          "shoulder": {
+            "n": 549,
+            "clear": 43,
+            "firstDeniedHour": 71,
+            "worstMarginWh": -749.695524561563
+          },
+          "disjoint": {
+            "n": 78,
+            "clear": 18
+          }
+        },
+        "30": {
+          "all": {
+            "n": 1067,
+            "clear": 163,
+            "firstDeniedHour": 66,
+            "worstMarginWh": -1779.707191411173
+          },
+          "JJA": {
+            "n": 276,
+            "clear": 133,
+            "firstDeniedHour": 120,
+            "worstMarginWh": -812.346680831137
+          },
+          "DJF": {
+            "n": 242,
+            "clear": 0,
+            "firstDeniedHour": 66,
+            "worstMarginWh": -1779.707191411173
+          },
+          "shoulder": {
+            "n": 549,
+            "clear": 30,
+            "firstDeniedHour": 71,
+            "worstMarginWh": -1778.968495708484
+          },
+          "disjoint": {
+            "n": 36,
+            "clear": 4
+          }
+        },
+        "90": {
+          "all": {
+            "n": 1007,
+            "clear": 13,
+            "firstDeniedHour": 66,
+            "worstMarginWh": -5494.9323529751
+          },
+          "JJA": {
+            "n": 276,
+            "clear": 0,
+            "firstDeniedHour": 120,
+            "worstMarginWh": -3976.0393396148656
+          },
+          "DJF": {
+            "n": 240,
+            "clear": 0,
+            "firstDeniedHour": 66,
+            "worstMarginWh": -5366.296220199036
+          },
+          "shoulder": {
+            "n": 491,
+            "clear": 13,
+            "firstDeniedHour": 71,
+            "worstMarginWh": -5494.9323529751
+          },
+          "disjoint": {
+            "n": 12,
+            "clear": 0
+          }
+        }
+      },
+      "continuous": {
+        "3": {
+          "all": {
+            "n": 1094,
+            "clear": 0,
+            "firstDeniedHour": 13,
+            "worstMarginWh": -747.4688622211298
+          },
+          "JJA": {
+            "n": 276,
+            "clear": 0,
+            "firstDeniedHour": 14,
+            "worstMarginWh": -668.387108931128
+          },
+          "DJF": {
+            "n": 269,
+            "clear": 0,
+            "firstDeniedHour": 13,
+            "worstMarginWh": -747.4688622211298
+          },
+          "shoulder": {
+            "n": 549,
+            "clear": 0,
+            "firstDeniedHour": 13,
+            "worstMarginWh": -732.1411347579387
+          },
+          "disjoint": {
+            "n": 365,
+            "clear": 0
+          }
+        },
+        "7": {
+          "all": {
+            "n": 1090,
+            "clear": 0,
+            "firstDeniedHour": 13,
+            "worstMarginWh": -1974.554452277269
+          },
+          "JJA": {
+            "n": 276,
+            "clear": 0,
+            "firstDeniedHour": 14,
+            "worstMarginWh": -1729.567578608831
+          },
+          "DJF": {
+            "n": 265,
+            "clear": 0,
+            "firstDeniedHour": 13,
+            "worstMarginWh": -1974.554452277269
+          },
+          "shoulder": {
+            "n": 549,
+            "clear": 0,
+            "firstDeniedHour": 13,
+            "worstMarginWh": -1963.2048174626764
+          },
+          "disjoint": {
+            "n": 156,
+            "clear": 0
+          }
+        },
+        "14": {
+          "all": {
+            "n": 1083,
+            "clear": 0,
+            "firstDeniedHour": 13,
+            "worstMarginWh": -4085.879938437849
+          },
+          "JJA": {
+            "n": 276,
+            "clear": 0,
+            "firstDeniedHour": 14,
+            "worstMarginWh": -3543.5708010410763
+          },
+          "DJF": {
+            "n": 258,
+            "clear": 0,
+            "firstDeniedHour": 13,
+            "worstMarginWh": -4085.879938437849
+          },
+          "shoulder": {
+            "n": 549,
+            "clear": 0,
+            "firstDeniedHour": 13,
+            "worstMarginWh": -4083.0288578949003
+          },
+          "disjoint": {
+            "n": 78,
+            "clear": 0
+          }
+        },
+        "30": {
+          "all": {
+            "n": 1067,
+            "clear": 0,
+            "firstDeniedHour": 13,
+            "worstMarginWh": -8899.70719141118
+          },
+          "JJA": {
+            "n": 276,
+            "clear": 0,
+            "firstDeniedHour": 14,
+            "worstMarginWh": -7932.346680831156
+          },
+          "DJF": {
+            "n": 242,
+            "clear": 0,
+            "firstDeniedHour": 13,
+            "worstMarginWh": -8899.70719141118
+          },
+          "shoulder": {
+            "n": 549,
+            "clear": 0,
+            "firstDeniedHour": 13,
+            "worstMarginWh": -8898.96849570849
+          },
+          "disjoint": {
+            "n": 36,
+            "clear": 0
+          }
+        },
+        "90": {
+          "all": {
+            "n": 1007,
+            "clear": 0,
+            "firstDeniedHour": 13,
+            "worstMarginWh": -26814.93235297444
+          },
+          "JJA": {
+            "n": 276,
+            "clear": 0,
+            "firstDeniedHour": 14,
+            "worstMarginWh": -25296.039339614297
+          },
+          "DJF": {
+            "n": 240,
+            "clear": 0,
+            "firstDeniedHour": 13,
+            "worstMarginWh": -26686.29622019839
+          },
+          "shoulder": {
+            "n": 491,
+            "clear": 0,
+            "firstDeniedHour": 13,
+            "worstMarginWh": -26814.93235297444
+          },
+          "disjoint": {
+            "n": 12,
+            "clear": 0
+          }
+        }
+      }
+    }
+  },
+  "extraContinuousW": {
+    "rated-platform": {
+      "all": {
+        "forAllW": -1.2572719584629424,
+        "forTargetShareW": -0.9829989241712014
+      },
+      "JJA": {
+        "forAllW": 1.1580713467884485,
+        "forTargetShareW": 1.794799459528257
+      },
+      "DJF": {
+        "forAllW": -1.2572719584629424,
+        "forTargetShareW": -1.1294143937137822
+      },
+      "shoulder": {
+        "forAllW": -1.257143972912643,
+        "forTargetShareW": -0.7809097402483558
+      },
+      "2022": {
+        "forAllW": -1.251896565350365,
+        "forTargetShareW": -0.9149106114118893
+      },
+      "2023": {
+        "forAllW": -1.2572719584629424,
+        "forTargetShareW": -1.0251061702197233
+      },
+      "2024": {
+        "forAllW": -1.2260434841898742,
+        "forTargetShareW": -1.001812800065222
+      }
+    },
+    "rated-scheduled": {
+      "all": {
+        "forAllW": -1.3960082949875556,
+        "forTargetShareW": -1.1214792895952161
+      },
+      "JJA": {
+        "forAllW": 1.0186950825123375,
+        "forTargetShareW": 1.6554231952521459
+      },
+      "DJF": {
+        "forAllW": -1.3953683672360584,
+        "forTargetShareW": -1.2682787157886959
+      },
+      "shoulder": {
+        "forAllW": -1.3960082949875556,
+        "forTargetShareW": -0.9190061490214719
+      },
+      "2022": {
+        "forAllW": -1.390760887425278,
+        "forTargetShareW": -1.0528790346347061
+      },
+      "2023": {
+        "forAllW": -1.3960082949875556,
+        "forTargetShareW": -1.1640984778449357
+      },
+      "2024": {
+        "forAllW": -1.3640119074126908,
+        "forTargetShareW": -1.1408051076904342
+      }
+    },
+    "fixed-platform": {
+      "all": {
+        "forAllW": -1.2164445679174145,
+        "forTargetShareW": -0.9417875769747758
+      },
+      "JJA": {
+        "forAllW": 1.1994106795351738,
+        "forTargetShareW": 1.8358828211743834
+      },
+      "DJF": {
+        "forAllW": -1.2164445679174145,
+        "forTargetShareW": -1.0882030465173569
+      },
+      "shoulder": {
+        "forAllW": -1.2159326257162166,
+        "forTargetShareW": -0.739954364152529
+      },
+      "2022": {
+        "forAllW": -1.210685218153939,
+        "forTargetShareW": -0.8739552353160626
+      },
+      "2023": {
+        "forAllW": -1.2164445679174145,
+        "forTargetShareW": -0.9838948230232976
+      },
+      "2024": {
+        "forAllW": -1.1850881080940472,
+        "forTargetShareW": -0.9607294384190955
+      }
+    },
+    "fixed-scheduled": {
+      "all": {
+        "forAllW": -1.35479694779113,
+        "forTargetShareW": -1.0805239134993894
+      },
+      "JJA": {
+        "forAllW": 1.0600344152590626,
+        "forTargetShareW": 1.6967625279988712
+      },
+      "DJF": {
+        "forAllW": -1.3544129911402316,
+        "forTargetShareW": -1.2270673685922697
+      },
+      "shoulder": {
+        "forAllW": -1.35479694779113,
+        "forTargetShareW": -0.8780507729256452
+      },
+      "2022": {
+        "forAllW": -1.349549540228852,
+        "forTargetShareW": -1.0119236585388793
+      },
+      "2023": {
+        "forAllW": -1.35479694779113,
+        "forTargetShareW": -1.1227591450982106
+      },
+      "2024": {
+        "forAllW": -1.3231845168671637,
+        "forTargetShareW": -1.0995937604940085
+      }
+    },
+    "idling-platform": {
+      "all": {
+        "forAllW": -0.5863968585052866,
+        "forTargetShareW": -0.3120074699242078
+      },
+      "JJA": {
+        "forAllW": 1.8279050398382881,
+        "forTargetShareW": 2.464608318393746
+      },
+      "DJF": {
+        "forAllW": -0.585647501959321,
+        "forTargetShareW": -0.45875646017580884
+      },
+      "shoulder": {
+        "forAllW": -0.5863968585052866,
+        "forTargetShareW": -0.10930652424050687
+      },
+      "2022": {
+        "forAllW": -0.5811513626835272,
+        "forTargetShareW": -0.24319156045303142
+      },
+      "2023": {
+        "forAllW": -0.5863968585052866,
+        "forTargetShareW": -0.3545959002865874
+      },
+      "2024": {
+        "forAllW": -0.5544243125440866,
+        "forTargetShareW": -0.33124095460399217
+      }
+    },
+    "idling-scheduled": {
+      "all": {
+        "forAllW": -0.7255273905395705,
+        "forTargetShareW": -0.45126289471615266
+      },
+      "JJA": {
+        "forAllW": 1.6886496150463437,
+        "forTargetShareW": 2.32522800084414
+      },
+      "DJF": {
+        "forAllW": -0.7237788919323174,
+        "forTargetShareW": -0.5976372066947708
+      },
+      "shoulder": {
+        "forAllW": -0.7255273905395705,
+        "forTargetShareW": -0.24731302145584236
+      },
+      "2022": {
+        "forAllW": -0.7201570019601502,
+        "forTargetShareW": -0.38132295042602793
+      },
+      "2023": {
+        "forAllW": -0.7255273905395705,
+        "forTargetShareW": -0.49397621783619317
+      },
+      "2024": {
+        "forAllW": -0.6924308097594223,
+        "forTargetShareW": -0.47012170112295415
+      }
+    },
+    "aged-platform": {
+      "all": {
+        "forAllW": -1.473650213409575,
+        "forTargetShareW": -1.1947664355576566
+      },
+      "JJA": {
+        "forAllW": 0.9110572812429181,
+        "forTargetShareW": 1.5465197310697225
+      },
+      "DJF": {
+        "forAllW": -1.4683926641832086,
+        "forTargetShareW": -1.3459501844225006
+      },
+      "shoulder": {
+        "forAllW": -1.473650213409575,
+        "forTargetShareW": -0.990773525574645
+      },
+      "2022": {
+        "forAllW": -1.4683926641832086,
+        "forTargetShareW": -1.127937143169179
+      },
+      "2023": {
+        "forAllW": -1.473650213409575,
+        "forTargetShareW": -1.2424348818767115
+      },
+      "2024": {
+        "forAllW": -1.4381325475247895,
+        "forTargetShareW": -1.2232740358072873
+      }
+    },
+    "aged-scheduled": {
+      "all": {
+        "forAllW": -1.612916850694655,
+        "forTargetShareW": -1.3341499072699894
+      },
+      "JJA": {
+        "forAllW": 0.7716738095305851,
+        "forTargetShareW": 1.406785756075632
+      },
+      "DJF": {
+        "forAllW": -1.607308798186531,
+        "forTargetShareW": -1.4847494839985702
+      },
+      "shoulder": {
+        "forAllW": -1.612916850694655,
+        "forTargetShareW": -1.1288718185871995
+      },
+      "2022": {
+        "forAllW": -1.607308798186531,
+        "forTargetShareW": -1.2668532771725012
+      },
+      "2023": {
+        "forAllW": -1.612916850694655,
+        "forTargetShareW": -1.381351015880033
+      },
+      "2024": {
+        "forAllW": -1.5770486815281117,
+        "forTargetShareW": -1.3625406730923673
+      }
+    },
+    "eight-platform": {
+      "all": {
+        "forAllW": -1.4163579974851697,
+        "forTargetShareW": -1.2309069351012534
+      },
+      "JJA": {
+        "forAllW": 0.23913509563833266,
+        "forTargetShareW": 0.6651989925852317
+      },
+      "DJF": {
+        "forAllW": -1.4163579974851697,
+        "forTargetShareW": -1.323312502417463
+      },
+      "shoulder": {
+        "forAllW": -1.407526994514507,
+        "forTargetShareW": -1.0961381506359231
+      },
+      "2022": {
+        "forAllW": -1.412006488774988,
+        "forTargetShareW": -1.1854720647449457
+      },
+      "2023": {
+        "forAllW": -1.4163579974851697,
+        "forTargetShareW": -1.252792464202461
+      },
+      "2024": {
+        "forAllW": -1.3949844105851599,
+        "forTargetShareW": -1.2433215334803012
+      }
+    },
+    "eight-scheduled": {
+      "all": {
+        "forAllW": -1.554454406258286,
+        "forTargetShareW": -1.3690033438743696
+      },
+      "JJA": {
+        "forAllW": 0.09988681691252124,
+        "forTargetShareW": 0.5249268294570246
+      },
+      "DJF": {
+        "forAllW": -1.554454406258286,
+        "forTargetShareW": -1.4614089111905795
+      },
+      "shoulder": {
+        "forAllW": -1.5456234032876233,
+        "forTargetShareW": -1.2342345594090396
+      },
+      "2022": {
+        "forAllW": -1.5501028975481044,
+        "forTargetShareW": -1.323568473518062
+      },
+      "2023": {
+        "forAllW": -1.554454406258286,
+        "forTargetShareW": -1.390760887425278
+      },
+      "2024": {
+        "forAllW": -1.5330808193582763,
+        "forTargetShareW": -1.3814179422534174
+      }
+    },
+    "stacked-platform": {
+      "all": {
+        "forAllW": -2.08851989968074,
+        "forTargetShareW": -1.9124472187371289
+      },
+      "JJA": {
+        "forAllW": -0.5449533436747456,
+        "forTargetShareW": -0.13976120232367856
+      },
+      "DJF": {
+        "forAllW": -2.08851989968074,
+        "forTargetShareW": -2.002910923001365
+      },
+      "shoulder": {
+        "forAllW": -2.084849251994626,
+        "forTargetShareW": -1.7852770376117502
+      },
+      "2022": {
+        "forAllW": -2.084375620035127,
+        "forTargetShareW": -1.870293974341752
+      },
+      "2023": {
+        "forAllW": -2.08851989968074,
+        "forTargetShareW": -1.9383785685196777
+      },
+      "2024": {
+        "forAllW": -2.06791690944255,
+        "forTargetShareW": -1.9245248337043435
+      }
+    },
+    "stacked-scheduled": {
+      "all": {
+        "forAllW": -2.226583615874587,
+        "forTargetShareW": -2.0505109349309754
+      },
+      "JJA": {
+        "forAllW": -0.6843195477572139,
+        "forTargetShareW": -0.27889059042639736
+      },
+      "DJF": {
+        "forAllW": -2.226583615874587,
+        "forTargetShareW": -2.1418034951243348
+      },
+      "shoulder": {
+        "forAllW": -2.2237418241175955,
+        "forTargetShareW": -1.923340753805597
+      },
+      "2022": {
+        "forAllW": -2.222439336228974,
+        "forTargetShareW": -2.0083576905355986
+      },
+      "2023": {
+        "forAllW": -2.226583615874587,
+        "forTargetShareW": -2.0759686527540264
+      },
+      "2024": {
+        "forAllW": -2.205980625636397,
+        "forTargetShareW": -2.062588549898191
+      }
+    }
+  },
+  "targetSizing": {
+    "rated": {
+      "all": {
+        "n": 1083,
+        "clear": 659,
+        "target": 975,
+        "marginAtTargetWh": -374.7592788033138,
+        "maxClearAtCap": 1083,
+        "extraDeployableWhAbove": 374.7592788033138,
+        "grossYieldFactor": 2.5819053649902344,
+        "extraAvailableWhDay": 78.68734394987851
+      },
+      "JJA": {
+        "n": 276,
+        "clear": 276,
+        "target": 249,
+        "marginAtTargetWh": 222.36157555792067,
+        "maxClearAtCap": 276,
+        "extraDeployableWhAbove": 0.0,
+        "grossYieldFactor": 1.0,
+        "extraAvailableWhDay": 0.0
+      },
+      "DJF": {
+        "n": 258,
+        "clear": 7,
+        "target": 233,
+        "marginAtTargetWh": -425.1408635667225,
+        "maxClearAtCap": 258,
+        "extraDeployableWhAbove": 425.1408635667225,
+        "grossYieldFactor": 3.2725791931152344,
+        "extraAvailableWhDay": 57.428113216144
+      },
+      "shoulder": {
+        "n": 549,
+        "clear": 376,
+        "target": 495,
+        "marginAtTargetWh": -310.58687631469434,
+        "maxClearAtCap": 549,
+        "extraDeployableWhAbove": 310.58687631469434,
+        "grossYieldFactor": 1.998443603515625,
+        "extraAvailableWhDay": 57.600656600408165
+      },
+      "2022": {
+        "n": 365,
+        "clear": 222,
+        "target": 329,
+        "marginAtTargetWh": -355.400315324385,
+        "maxClearAtCap": 365,
+        "extraDeployableWhAbove": 355.400315324385,
+        "grossYieldFactor": 2.3486061096191406,
+        "extraAvailableWhDay": 71.85818791153254
+      },
+      "2023": {
+        "n": 365,
+        "clear": 215,
+        "target": 329,
+        "marginAtTargetWh": -389.19577015840684,
+        "maxClearAtCap": 365,
+        "extraDeployableWhAbove": 389.19577015840684,
+        "grossYieldFactor": 2.779773712158203,
+        "extraAvailableWhDay": 82.95536241245803
+      },
+      "2024": {
+        "n": 353,
+        "clear": 222,
+        "target": 318,
+        "marginAtTargetWh": -384.54120823360165,
+        "maxClearAtCap": 353,
+        "extraDeployableWhAbove": 384.54120823360165,
+        "grossYieldFactor": 2.6563377380371094,
+        "extraAvailableWhDay": 81.22812886283891
+      }
+    },
+    "fixed": {
+      "all": {
+        "n": 1083,
+        "clear": 672,
+        "target": 975,
+        "marginAtTargetWh": -360.92235142441757,
+        "maxClearAtCap": 1083,
+        "extraDeployableWhAbove": 360.92235142441757,
+        "grossYieldFactor": 2.5234947204589844,
+        "extraAvailableWhDay": 76.99496828073606
+      },
+      "JJA": {
+        "n": 276,
+        "clear": 276,
+        "target": 249,
+        "marginAtTargetWh": 224.09119148028267,
+        "maxClearAtCap": 276,
+        "extraDeployableWhAbove": 0.0,
+        "grossYieldFactor": 1.0,
+        "extraAvailableWhDay": 0.0
+      },
+      "DJF": {
+        "n": 258,
+        "clear": 12,
+        "target": 233,
+        "marginAtTargetWh": -411.3039361878259,
+        "maxClearAtCap": 258,
+        "extraDeployableWhAbove": 411.3039361878259,
+        "grossYieldFactor": 3.1946792602539062,
+        "extraAvailableWhDay": 55.75331990832163
+      },
+      "shoulder": {
+        "n": 549,
+        "clear": 384,
+        "target": 495,
+        "marginAtTargetWh": -296.74994893579833,
+        "maxClearAtCap": 549,
+        "extraDeployableWhAbove": 296.74994893579833,
+        "grossYieldFactor": 1.9547843933105469,
+        "extraAvailableWhDay": 55.519634335768686
+      },
+      "2022": {
+        "n": 365,
+        "clear": 225,
+        "target": 329,
+        "marginAtTargetWh": -341.5633879454889,
+        "maxClearAtCap": 365,
+        "extraDeployableWhAbove": 341.5633879454889,
+        "grossYieldFactor": 2.290252685546875,
+        "extraAvailableWhDay": 69.82139385237761
+      },
+      "2023": {
+        "n": 365,
+        "clear": 223,
+        "target": 329,
+        "marginAtTargetWh": -375.3588427795104,
+        "maxClearAtCap": 365,
+        "extraDeployableWhAbove": 375.3588427795104,
+        "grossYieldFactor": 2.715618133544922,
+        "extraAvailableWhDay": 81.33278574741338
+      },
+      "2024": {
+        "n": 353,
+        "clear": 224,
+        "target": 318,
+        "marginAtTargetWh": -370.7042808547054,
+        "maxClearAtCap": 353,
+        "extraDeployableWhAbove": 370.7042808547054,
+        "grossYieldFactor": 2.5920562744140625,
+        "extraAvailableWhDay": 79.48471753133
+      }
+    },
+    "idling": {
+      "all": {
+        "n": 1083,
+        "clear": 815,
+        "target": 975,
+        "marginAtTargetWh": -151.06471733981277,
+        "maxClearAtCap": 1083,
+        "extraDeployableWhAbove": 151.06471733981277,
+        "grossYieldFactor": 1.611541748046875,
+        "extraAvailableWhDay": 39.046265759263775
+      },
+      "JJA": {
+        "n": 276,
+        "clear": 276,
+        "target": 249,
+        "marginAtTargetWh": 239.77218051727542,
+        "maxClearAtCap": 276,
+        "extraDeployableWhAbove": 0.0,
+        "grossYieldFactor": 1.0,
+        "extraAvailableWhDay": 0.0
+      },
+      "DJF": {
+        "n": 258,
+        "clear": 99,
+        "target": 233,
+        "marginAtTargetWh": -198.12889420557315,
+        "maxClearAtCap": 258,
+        "extraDeployableWhAbove": 198.12889420557315,
+        "grossYieldFactor": 2.0488510131835938,
+        "extraAvailableWhDay": 27.567667670542036
+      },
+      "shoulder": {
+        "n": 549,
+        "clear": 440,
+        "target": 495,
+        "marginAtTargetWh": -83.57490695354443,
+        "maxClearAtCap": 549,
+        "extraDeployableWhAbove": 83.57490695354443,
+        "grossYieldFactor": 1.2620353698730469,
+        "extraAvailableWhDay": 16.15410642716312
+      },
+      "2022": {
+        "n": 365,
+        "clear": 280,
+        "target": 329,
+        "marginAtTargetWh": -128.3883459632354,
+        "maxClearAtCap": 365,
+        "extraDeployableWhAbove": 128.3883459632354,
+        "grossYieldFactor": 1.4777374267578125,
+        "extraAvailableWhDay": 30.727085106968122
+      },
+      "2023": {
+        "n": 365,
+        "clear": 271,
+        "target": 329,
+        "marginAtTargetWh": -162.1838007972567,
+        "maxClearAtCap": 365,
+        "extraDeployableWhAbove": 162.1838007972567,
+        "grossYieldFactor": 1.7318344116210938,
+        "extraAvailableWhDay": 45.283869476760074
+      },
+      "2024": {
+        "n": 353,
+        "clear": 264,
+        "target": 318,
+        "marginAtTargetWh": -157.61220508782208,
+        "maxClearAtCap": 353,
+        "extraDeployableWhAbove": 157.61220508782208,
+        "grossYieldFactor": 1.6842041015625,
+        "extraAvailableWhDay": 43.682410585387316
+      }
+    },
+    "eight": {
+      "all": {
+        "n": 1083,
+        "clear": 508,
+        "target": 975,
+        "marginAtTargetWh": -460.5407352962517,
+        "maxClearAtCap": 1083,
+        "extraDeployableWhAbove": 460.5407352962517,
+        "grossYieldFactor": 3.8631515502929688,
+        "extraAvailableWhDay": 100.54056638367263
+      },
+      "JJA": {
+        "n": 276,
+        "clear": 276,
+        "target": 249,
+        "marginAtTargetWh": 149.98346277335423,
+        "maxClearAtCap": 276,
+        "extraDeployableWhAbove": 0.0,
+        "grossYieldFactor": 1.0,
+        "extraAvailableWhDay": 0.0
+      },
+      "DJF": {
+        "n": 258,
+        "clear": 0,
+        "target": 233,
+        "marginAtTargetWh": -493.93350399659744,
+        "maxClearAtCap": 258,
+        "extraDeployableWhAbove": 493.93350399659744,
+        "grossYieldFactor": 4.905696868896484,
+        "extraAvailableWhDay": 66.39003581934992
+      },
+      "shoulder": {
+        "n": 549,
+        "clear": 232,
+        "target": 495,
+        "marginAtTargetWh": -417.13016967797535,
+        "maxClearAtCap": 549,
+        "extraDeployableWhAbove": 417.13016967797535,
+        "grossYieldFactor": 2.987232208251953,
+        "extraAvailableWhDay": 78.19409240592552
+      },
+      "2022": {
+        "n": 365,
+        "clear": 177,
+        "target": 329,
+        "marginAtTargetWh": -447.35153446392053,
+        "maxClearAtCap": 365,
+        "extraDeployableWhAbove": 447.35153446392053,
+        "grossYieldFactor": 3.5162582397460938,
+        "extraAvailableWhDay": 93.5543470283869
+      },
+      "2023": {
+        "n": 365,
+        "clear": 154,
+        "target": 329,
+        "marginAtTargetWh": -470.07094560187886,
+        "maxClearAtCap": 365,
+        "extraDeployableWhAbove": 470.07094560187886,
+        "grossYieldFactor": 4.158576965332031,
+        "extraAvailableWhDay": 104.68321660793384
+      },
+      "2024": {
+        "n": 353,
+        "clear": 177,
+        "target": 318,
+        "marginAtTargetWh": -466.9080066176542,
+        "maxClearAtCap": 353,
+        "extraDeployableWhAbove": 466.9080066176542,
+        "grossYieldFactor": 3.9745826721191406,
+        "extraAvailableWhDay": 103.41442188920752
+      }
+    },
+    "stacked": {
+      "all": {
+        "n": 1083,
+        "clear": 246,
+        "target": 975,
+        "marginAtTargetWh": -690.9518031418796,
+        "maxClearAtCap": 1083,
+        "extraDeployableWhAbove": 690.9518031418796,
+        "grossYieldFactor": 5.85992431640625,
+        "extraAvailableWhDay": 126.64789444125267
+      },
+      "JJA": {
+        "n": 276,
+        "clear": 203,
+        "target": 249,
+        "marginAtTargetWh": -85.794157291998,
+        "maxClearAtCap": 276,
+        "extraDeployableWhAbove": 85.794157291998,
+        "grossYieldFactor": 1.1268386840820312,
+        "extraAvailableWhDay": 8.860555128739106
+      },
+      "DJF": {
+        "n": 258,
+        "clear": 0,
+        "target": 233,
+        "marginAtTargetWh": -722.7523172655611,
+        "maxClearAtCap": 258,
+        "extraDeployableWhAbove": 722.7523172655611,
+        "grossYieldFactor": 7.291412353515625,
+        "extraAvailableWhDay": 90.53312642056798
+      },
+      "shoulder": {
+        "n": 549,
+        "clear": 43,
+        "target": 495,
+        "marginAtTargetWh": -650.0703698458548,
+        "maxClearAtCap": 549,
+        "extraDeployableWhAbove": 650.0703698458548,
+        "grossYieldFactor": 4.422374725341797,
+        "extraAvailableWhDay": 109.38512700791156
+      },
+      "2022": {
+        "n": 365,
+        "clear": 63,
+        "target": 329,
+        "marginAtTargetWh": -678.4852274031995,
+        "maxClearAtCap": 365,
+        "extraDeployableWhAbove": 678.4852274031995,
+        "grossYieldFactor": 5.2326202392578125,
+        "extraAvailableWhDay": 120.13022680117284
+      },
+      "2023": {
+        "n": 365,
+        "clear": 100,
+        "target": 329,
+        "marginAtTargetWh": -700.1042082916414,
+        "maxClearAtCap": 365,
+        "extraDeployableWhAbove": 700.1042082916414,
+        "grossYieldFactor": 6.2733917236328125,
+        "extraAvailableWhDay": 129.6702105599133
+      },
+      "2024": {
+        "n": 353,
+        "clear": 83,
+        "target": 318,
+        "marginAtTargetWh": -697.0805023344886,
+        "maxClearAtCap": 353,
+        "extraDeployableWhAbove": 697.0805023344886,
+        "grossYieldFactor": 5.904090881347656,
+        "extraAvailableWhDay": 127.52513368950233
+      }
+    }
+  },
+  "dailyPVWh": {
+    "rated": {
+      "all": 64.04546946201079,
+      "JJA": 110.2518588196114,
+      "DJF": 22.9723571893769,
+      "shoulder": 61.09073351152993
+    },
+    "hot": {
+      "all": 54.24892645121549,
+      "JJA": 93.45506208711969,
+      "DJF": 19.402137051604942,
+      "shoulder": 51.73997652732641
+    },
+    "low": {
+      "all": 47.82821249796794,
+      "JJA": 82.4461178465926,
+      "DJF": 17.061869368047432,
+      "shoulder": 45.611704505232154
+    },
+    "noPV": {
+      "all": -0.823558394160584,
+      "JJA": -0.971105072463768,
+      "DJF": -0.6695940959409595,
+      "shoulder": -0.8253825136612022
+    },
+    "eight": {
+      "all": 42.79211644695819,
+      "JJA": 73.90672502497814,
+      "DJF": 15.161243171006824,
+      "shoulder": 40.789083095864044
+    },
+    "stacked": {
+      "all": 40.48080523987148,
+      "JJA": 69.84852029722383,
+      "DJF": 14.384204264718466,
+      "shoulder": 38.59863676707951
+    }
+  },
+  "pairedRowsSha256": "3aebe2f2a366e21b7beaba4431756d04d1d67d77ee28f4a91b13babd3f9e7183"
+}

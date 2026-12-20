@@ -144,6 +144,7 @@ export function Ensemble({
   save,
   provenance,
   experiments,
+  selectiveSurvey,
 }) {
   const worker = useRef(null);
   const [count, number] = useState(10),
@@ -183,7 +184,8 @@ export function Ensemble({
         delete arm.low_power_control;
         if (key !== "economy")
           arm.low_power_control = key === "selective" ? "adaptive" : key;
-        if (key === "selective") arm.survey = batch.jobs[0].survey;
+        if (key === "selective")
+          arm.survey = job.survey ?? selectiveSurvey(job);
         arms[key] = arm;
       }
     } else arms.current = job;
@@ -322,11 +324,24 @@ export function Ensemble({
             <table>
               <thead>
                 <tr>
-                  {["Replay seed", "Outcome", "Wh", "Cells", "Eligible"].map(
-                    (x) => (
-                      <th key={x}>{x}</th>
-                    ),
-                  )}
+                  {[
+                    "Replay seed",
+                    "Outcome",
+                    "Wh",
+                    "Cells",
+                    "Eligible",
+                    ...(job?.sea
+                      ? [
+                          "Tilt °",
+                          "Knockdown s",
+                          "Wind usable / attempts",
+                          "Outside target",
+                          "Weed %",
+                        ]
+                      : []),
+                  ].map((x) => (
+                    <th key={x}>{x}</th>
+                  ))}
                 </tr>
               </thead>
               <tbody>
@@ -350,6 +365,31 @@ export function Ensemble({
                       {m.cells}/{m.total_cells}
                     </td>
                     <td>{m.eligible}</td>
+                    {job?.sea && (
+                      <>
+                        <td>
+                          {((180 * m.peak_tilt_rad) / Math.PI).toFixed(1)}
+                        </td>
+                        <td>
+                          {m.domain.knockdown_ms == null
+                            ? "—"
+                            : (m.domain.knockdown_ms / 1000).toFixed(2)}
+                        </td>
+                        <td>
+                          {job.sea.sensor === "Legacy"
+                            ? "—"
+                            : m.sea.wind.scores.accepted +
+                              " / " +
+                              m.sea.wind.attempts}
+                        </td>
+                        <td>
+                          {job.sea.sensor === "Legacy"
+                            ? "—"
+                            : m.sea.wind.scores.beyond_target}
+                        </td>
+                        <td>{Math.round(m.sea.carry.weed * 100)}</td>
+                      </>
+                    )}
                   </tr>
                 ))}
               </tbody>
@@ -365,12 +405,12 @@ function safeFinish(m) {
   const truth = m.geography?.truth;
   return (
     m.terminal === "finish" &&
-    (!truth ||
-      (!m.entered_exclusion &&
-        !m.collision &&
-        !truth.ground &&
-        !truth.restricted &&
-        !truth.vegetation))
+    m.fault === "None" &&
+    m.domain?.knockdown_ms == null &&
+    !m.entered_exclusion &&
+    !m.collision &&
+    m.reserve_margin_wh > 0 &&
+    (!truth || (!truth.ground && !truth.restricted && !truth.vegetation))
   );
 }
 function PilotResults({ rows, arms }) {

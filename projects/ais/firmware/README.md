@@ -1,6 +1,16 @@
 # N1 receiver bench core
 
-This is C with an optional Thumb fast path for the [selected N1](../cad/node/README.md). It consumes captured samples and produces position payloads. It does not configure a radio or boot the board. Keep the [two-radio receiver](../cad/README.md) as the comparison instrument.
+The [Rust receiver](src/lib.rs) and [Embassy queue](src/service.rs) target the [selected N1](../cad/node/README.md). It consumes captured samples and produces position payloads. It does not configure a radio or boot the board. Keep the [two-radio receiver](../cad/README.md) as the comparison instrument.
+
+## Rust entry
+
+Run [the peripheral checks](../../../tools/peripherals/README.md). The `blue-n1` library uses an equalized lean receiver by default. The host `n1-replay` reads IQ pairs and accepts the same block length, optional reset index and byte-order cut as the C replay. Its optional fourth argument selects lean, legacy, adaptive or fixed. All four modes share the same callback contract.
+
+Begin an [Acquisition](src/service.rs) with a unique boot epoch, pass each software-owned DMA half to `completed` and schedule heartbeat generation separately. Run `transmit` on a separate Embassy task using a bounded UART. Cancel both on driver timeout, overflow, queue loss, radio fault or ambiguous buffer ownership. Invalidate the link, clear pending records and open a new epoch. The [reader and link](src/link.rs) require a synchronized heartbeat, uninterrupted sequence and fresh valid position. A stale report cannot restore availability. The board owns interrupt scheduling and the independent timeout. ST radio and board initialization remain external. The no-std build makes no radio transmission.
+
+The [queue measurement](src/bin/queued.rs) runs the same `Acquisition` and `transmit_one` on an emulated Thumb core. The [matched comparison](../../../reviews/sea_trials/rust-baseline.md#executable-and-resource-boundary) distinguishes producer time, consumer work and the unresolved 4.096 ms hardware deadline. Moving the frequently accessed counters ahead of the signal and packet buffers shortens addressing instructions. The private field order has no wire or persistence contract.
+
+The following capture procedure and historical studies describe the C and Thumb reference used for regression. Earlier instruction counts, receiver sizes and bench assumptions need separate confirmation for Rust.
 
 ## Capture
 

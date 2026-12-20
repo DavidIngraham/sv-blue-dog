@@ -3,21 +3,29 @@
 mod bindings;
 mod contacts;
 mod current;
+mod displacement;
 mod dynamic;
 #[cfg(not(target_arch = "wasm32"))]
 mod feather;
 mod forecast;
+mod head_schedule;
 mod heave;
 mod ingress;
 mod integrated;
+mod loiter;
 mod mems;
 mod navigation;
 mod plant;
 mod power;
 mod reach;
+mod sea;
 mod section;
 mod sensors;
 mod session;
+#[cfg(not(target_arch = "wasm32"))]
+mod sortie;
+mod storm;
+mod underbody;
 mod world;
 mod worm;
 use blue_sailing::{guidance::*, *};
@@ -45,6 +53,11 @@ struct Leg {
 #[derive(Deserialize, Serialize, Clone)]
 #[serde(deny_unknown_fields)]
 struct Job {
+    #[cfg(not(target_arch = "wasm32"))]
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    sortie: Option<sortie::Request>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    sea: Option<Box<sea::Trial>>,
     #[serde(default, skip_serializing_if = "Option::is_none")]
     reach: Option<Box<reach::Trial>>,
     #[serde(default, skip_serializing_if = "Option::is_none")]
@@ -106,6 +119,16 @@ struct Job {
     settle_ms: Option<u64>,
 }
 impl Job {
+    fn matching_tail(&self) -> bool {
+        match &self.integrated {
+            Some(p) => p.matched_lab(self),
+            None => !self
+                .sea
+                .as_ref()
+                .and_then(|s| s.installed.as_ref())
+                .is_some_and(|l| l.identity == "SC-01-PV2-960-BLANK"),
+        }
+    }
     fn tracking(&self) -> bool {
         self.estimation_trial
             || self
@@ -134,6 +157,8 @@ fn is_false(v: &bool) -> bool {
 #[derive(Deserialize)]
 #[serde(deny_unknown_fields)]
 struct Batch {
+    #[serde(default)]
+    regional: Option<String>,
     schema: u32,
     config: Config,
     jobs: Vec<Job>,
@@ -168,6 +193,8 @@ fn frame(b: &State, p: &Plant, ctrl: &Controller, io: &Sim) -> Value {
 
 #[derive(Default)]
 struct Stats {
+    domain: sea::Domain,
+    wind_score: sea::WindScore,
     bench: Vec<Value>,
     edges: EdgeChecks,
     samples: Vec<u64>,
@@ -271,6 +298,7 @@ fn make_plant<'a>(c: &'a Config, world: &'a World, j: &Job) -> Plant<'a> {
     }
 }
 struct Simulation {
+    trip: Option<Box<reach::Trip>>,
     navigator: geography::Navigator,
     actual: reach::Actual,
     damage: Option<Box<ingress::StateLog>>,
@@ -294,6 +322,9 @@ struct Simulation {
 impl Simulation {
     fn new(mut c: Config, j: Job) -> Result<Self, &'static str> {
         j.validate_changes(c.control_ms)?;
+        if !j.matching_tail() {
+            return Err("Inconsistent sealed tail or payload");
+        }
         if let Some(p) = &j.integrated {
             if !p.validate(&c, &j) {
                 return Err("Invalid SC-01 integrated profile or fingerprint");
@@ -453,7 +484,10 @@ impl Simulation {
             (None | Some(mems::Navigation::Legacy), None) => (),
             _ => return Err("Navigation and sensor profile disagree"),
         }
-        let world = World::new(j.scenario.clone(), &c, j.seed, j.bins)?;
+        let mut world = World::new(j.scenario.clone(), &c, j.seed, j.bins)?;
+        if j.sea.is_some() {
+            world.install(sea::Sea::install(&j, &mut c)?, c.gravity);
+        }
         let s = &world.scenario;
         if (j.estimation_trial || j.estimators.is_some()) && j.sensor.is_none()
             || j.estimation_trial && j.estimators.is_some()
@@ -482,6 +516,8 @@ impl Simulation {
             }));
         }
         let io = Sim {
+            #[cfg(not(target_arch = "wasm32"))]
+            wind_delay_ms: j.sortie.map(|r| r.delay()),
             equipment: j
                 .integrated
                 .clone()
@@ -490,11 +526,18 @@ impl Simulation {
             ..Sim::default()
         };
 
-        let b = make_plant(&c, &world, &j).initial();
+        let mut b = make_plant(&c, &world, &j).initial();
+        if let Some(x) = &world.sea {
+            x.launch(&c, &mut b, &world);
+        }
         let stats = Stats {
             close: f64::INFINITY,
             shore: s.bank - c.length / 2.,
-            min_dist: s.end,
+            min_dist: j
+                .reach
+                .as_deref()
+                .and_then(|r| r.region)
+                .map_or(s.end, |v| v.target[0].hypot(v.target[1]) as f64),
             ..Stats::default()
         };
         if let Some(r) = &j.reach {
@@ -506,6 +549,7 @@ impl Simulation {
             r.validate(&c)?;
         }
         let mut sim = Self {
+            trip: j.reach.as_deref().and_then(reach::Trial::prepare),
             navigator: geography::Navigator::default(),
             actual: reach::Actual::default(),
             damage,
@@ -574,6 +618,10 @@ impl Simulation {
         if j.sensor.is_none() {
             ctrl = ctrl.with_legacy_navigation();
         }
+        // The map's launch is a fixed synthetic point, never latched from
+        // a noisy first fix. Non-integrated receiver fixtures observe the CG.
+        let arm = j.integrated.as_ref().map_or(V::ZERO, |p| p.fix_offset(c));
+        ctrl = ctrl.with_home_reference(arm.as_vec3().to_array(), 0.);
         if c.transverse.is_some() {
             ctrl = ctrl.with_economy(c.sail_rate as f32);
         } else if let Some(p) = c.section.as_ref().filter(|p| p.version == 2) {
@@ -624,11 +672,60 @@ impl Simulation {
         if j.ingress.is_some() {
             ctrl.inputs.water_watch = Some(WaterWatch::default());
         }
+        if let Some(x) = j.sea.as_ref().filter(|s| s.sensor != sea::Sensor::Legacy) {
+            #[cfg(not(target_arch = "wasm32"))]
+            if let Some(r) = j.sortie {
+                ctrl.inputs.sonic.preventive = r.trim();
+            }
+            let z = c.deck + (c.sail * c.aspect).sqrt() + 0.0765;
+            ctrl.inputs.sonic.mount = Some(sonic::Mount {
+                arm: (V::new(c.mast, 0., z) - c.cg).as_vec3().to_array(),
+                rig: c.rig().as_vec3().to_array(),
+                neutral: c.section.as_ref().unwrap().neutral() as f32,
+                shear: (z / (c.rig().z + c.cg.z)).powf(j.integrated.as_ref().unwrap().wind_shear)
+                    as f32,
+                motion: x.sensor != sea::Sensor::Raw,
+                calibrate: x.sensor == sea::Sensor::Corrected,
+                gust_mps: x.gust_mps as f32,
+                trim: x.gust_trim_rad as f32,
+                depower: x.depower,
+            });
+        }
         Ok(ctrl)
     }
     fn trace_header(&self) -> Value {
         let mut header = json!({"schema":1, "world":self.world,
             "heave_profile":heave::profile(self.c.control_ms,self.job.sensor.as_ref())});
+        if let Some(t) = &self.trip {
+            header["world"]["regional"] = t.summary(true)
+        }
+        if self.job.sea.is_some() {
+            header["world"]["loadedCg"] = json!(self.c.cg);
+            if let Some(p) = self.job.sea.as_ref().and_then(|s| s.storm.as_ref()) {
+                header["world"]["loadedBeam"] = json!(p.beam(&self.c));
+                header["world"]["loadedMass"] = json!(self.c.mass);
+            }
+            if let Some(m) = self.ctrl.inputs.sonic.mount {
+                let fixture = sonic::SPAN960;
+                let difference = |a: [f32; 3], b: [f32; 3]| {
+                    a.iter()
+                        .zip(b)
+                        .map(|(x, y)| (x - y).abs())
+                        .fold(0_f32, f32::max)
+                };
+                header["world"]["matchesBench"] = json!(
+                    difference(fixture.rig, m.rig) < 1e-5
+                        && difference(fixture.arm, m.arm) < 1e-5
+                        && (m.shear - fixture.shear).abs() < 1e-5
+                        && m.neutral == fixture.neutral
+                        && m.motion
+                        && m.calibrate
+                        && m.depower
+                        && m.gust_mps == fixture.gust_mps
+                        && m.trim == fixture.trim
+                );
+            }
+        }
         if self.job.sensor.is_some() {
             header["filter_profile"] = blue_sailing::filter_profile();
         }
@@ -680,7 +777,17 @@ impl Simulation {
             &self.io,
         );
         if let Some(r) = &self.job.reach {
-            f["geography"] = r.report(&self.navigator, &self.actual)
+            f["geography"] = r.report(&self.navigator, &self.actual);
+            if let Some(t) = &self.trip {
+                f["geography"]["regional"] = t.summary(false)
+            }
+        }
+        if let Some(x) = &self.world.sea {
+            f["exposure"] = json!(x.carry);
+            f["wind_solution"] = json!(self.ctrl.inputs.sonic.solution);
+            if x.trial.storm.is_some() {
+                f["storm"] = json!(self.stats.domain.storm);
+            }
         }
         f["operator"] = json!(self.ctrl.helm);
         if let Some(x) = &self.io.equipment {
@@ -757,7 +864,11 @@ impl Simulation {
     fn grant(&mut self) {
         if let Some(x) = &mut self.io.equipment {
             x.return_margin_wh = self.b.wh - self.ctrl.goal.reserve as f64;
-            if self.elapsed % self.c.control_ms == 0 {
+            if self.job.ingress.as_ref().is_some_and(|p| p.unpowered) {
+                x.host = false;
+                x.enabled = false;
+                x.motion_latched = true;
+            } else if self.elapsed % self.c.control_ms == 0 {
                 x.interlock(self.elapsed);
                 if x.motion_latched {
                     self.io.record.abort = if self.io.record.abort == Fault::None {
@@ -800,7 +911,7 @@ impl Simulation {
                     self.io.record,
                 )
                 .expect("validated trial");
-                self.navigator = geography::Navigator::default();
+                self.navigator.restart(self.io.record.lost);
                 x.restarted = true;
             }
             x.powered = powered;
@@ -817,9 +928,24 @@ impl Simulation {
         let t = self.elapsed as f64 * 0.001;
         let (_, pitch, roll) = self.b.angles();
         let tilt = (pitch.cos() * roll.cos()).clamp(-1., 1.).acos();
+        self.stats
+            .domain
+            .track(&plant, &self.b, tilt, self.elapsed, j);
+        if self.stats.domain.knockdown_ms.is_some() && j.sea.is_some() {
+            self.ctrl.inhibit(Fault::Domain);
+            self.io.output = Output::default();
+        }
         self.stats.max_tilt = self.stats.max_tilt.max(tilt);
-        self.stats.max_y = self.stats.max_y.max(self.b.p.y.abs());
-        let dist = (s.end - self.b.p.x).hypot(self.b.p.y);
+        let (along, cross, dist, extent) = self.trip.as_deref().map_or(
+            (
+                self.b.p.x,
+                self.b.p.y,
+                (s.end - self.b.p.x).hypot(self.b.p.y),
+                s.end,
+            ),
+            |t| t.measure(self.b.p),
+        );
+        self.stats.max_y = self.stats.max_y.max(cross.abs());
         self.stats.min_dist = self.stats.min_dist.min(dist);
         if powered && self.elapsed % IMU_PERIOD_MS == 0 {
             self.stats.heave.capture(self.elapsed, self.b.p.z - c.cg.z);
@@ -834,6 +960,11 @@ impl Simulation {
                     .forecast
                     .capture(self.elapsed, self.b.p.z - c.cg.z);
             }
+            self.io.fast_wind = self.ctrl.inputs.sonic.fast(self.elapsed)
+                || j.sea.as_ref().is_some_and(|t| t.installed.is_some())
+                    && self.ctrl.inputs.sonic.solution.is_none_or(|x| {
+                        self.elapsed.saturating_sub(x.ms) >= head_schedule::TRIGGER_MS
+                    });
             self.io.capture(
                 &self.b,
                 &plant,
@@ -865,7 +996,7 @@ impl Simulation {
                 if self.io.equipment.as_ref().is_none_or(|e| e.link) {
                     r.receive(&mut self.navigator, self.elapsed);
                 }
-                r.chart().expect("validated reach")
+                r.chart(self.trip.as_deref()).expect("validated reach")
             });
             let out = execute_chart(
                 &mut self.ctrl,
@@ -943,6 +1074,9 @@ impl Simulation {
                 self.stats.abort.get_or_insert(self.elapsed);
                 self.stats.requested_at.get_or_insert(self.b.p);
             }
+            if let (Some(x), Some(p)) = (&self.io.equipment, &j.sea) {
+                self.stats.wind_score.measure(x, &self.ctrl.inputs, p);
+            }
             let estimate = self.ctrl.inputs.at(self.elapsed);
             let valid = if j.sensor.is_some() {
                 estimate.nav_valid
@@ -988,6 +1122,7 @@ impl Simulation {
             self.stats.armed |= out.enabled(self.elapsed, 1);
             if !self.stats.hit
                 && !self.stats.grounded
+                && !j.integrated.as_ref().is_some_and(|p| p.blank())
                 && !j.survey.is_some_and(|p| p.home)
                 && self.elapsed % (c.sample_period_s * 1000) == 0
             {
@@ -996,8 +1131,8 @@ impl Simulation {
                     out.enabled(self.elapsed, 1),
                     tilt <= c.tilt,
                     self.b.az.abs() <= c.vertical,
-                    self.b.p.y.abs() <= c.sample_width_m,
-                    (0.0..=s.end).contains(&self.b.p.x),
+                    cross.abs() <= c.sample_width_m,
+                    (0.0..=extent).contains(&along),
                 ];
                 if let Some(i) = gates.iter().position(|pass| !pass) {
                     self.stats.rejected[i] += 1;
@@ -1017,8 +1152,8 @@ impl Simulation {
                         );
                         if x.valid > before {
                             self.stats.valid_cells.insert(
-                                ((self.b.p.x / c.cell_m).floor() as u32)
-                                    .min((s.end / c.cell_m).ceil() as u32 - 1),
+                                ((along / c.cell_m).floor() as u32)
+                                    .min((extent / c.cell_m).ceil() as u32 - 1),
                             );
                         }
                     }
@@ -1034,13 +1169,13 @@ impl Simulation {
                     }) {
                         self.stats.settled_samples += 1;
                         self.stats.settled_cells.insert(
-                            ((self.b.p.x / c.cell_m).floor() as u32)
-                                .min((s.end / c.cell_m).ceil() as u32 - 1),
+                            ((along / c.cell_m).floor() as u32)
+                                .min((extent / c.cell_m).ceil() as u32 - 1),
                         );
                     }
                     self.stats.cells.insert(
-                        ((self.b.p.x / c.cell_m).floor() as u32)
-                            .min((s.end / c.cell_m).ceil() as u32 - 1),
+                        ((along / c.cell_m).floor() as u32)
+                            .min((extent / c.cell_m).ceil() as u32 - 1),
                     );
                     self.stats.longest = self.stats.longest.max(self.elapsed - self.stats.last);
                     self.stats.last = self.elapsed;
@@ -1053,8 +1188,8 @@ impl Simulation {
             if self.io.output.enabled(self.elapsed, 1)
                 && tilt <= c.tilt
                 && self.b.az.abs() <= c.vertical
-                && self.b.p.y.abs() <= c.sample_width_m
-                && (0.0..=s.end).contains(&self.b.p.x)
+                && cross.abs() <= c.sample_width_m
+                && (0.0..=extent).contains(&along)
                 && !self.stats.hit
                 && !self.stats.grounded
                 && !plant.loads(&self.b, t).immersed_deck
@@ -1068,18 +1203,19 @@ impl Simulation {
             Some("collision")
         } else if self.stats.grounded {
             Some("shore")
-        } else if tilt > 1.1
-            || !self.b.p.is_finite()
-            || !self.b.w.is_finite()
-            || self.b.v.length() > 10.
-        {
+        } else if self.stats.domain.stop.is_some() {
             Some("outside_model")
         } else if self.io.equipment.as_ref().is_some_and(|e| e.locked_out()) {
             Some("supply_lockout")
         } else if self.b.wh <= 0. {
             Some("empty")
+        } else if j.sea.is_some() && self.stats.domain.knockdown_ms.is_some() {
+            (self.elapsed >= s.seconds * 1000).then_some("knockdown")
         } else if self.io.output.mode == Mode::Finish {
-            Some(if dist <= 4. { "finish" } else { "false_finish" })
+            Some(reach::score_finish(
+                self.trip.as_ref().is_some_and(|t| t.home()),
+                dist,
+            ))
         } else if (self.damage.is_none()
             || j.integrated.is_some()
                 && self
@@ -1087,6 +1223,7 @@ impl Simulation {
                     .as_ref()
                     .is_some_and(|x| x.requested_ms.is_none()))
             && self.stats.abort.is_some_and(|a| self.elapsed >= a + 15000)
+            && j.sea.as_ref().is_none_or(|s| s.storm.is_none())
         {
             Some("await_team")
         } else if self.elapsed >= s.seconds * 1000 {
@@ -1153,7 +1290,9 @@ impl Simulation {
                 d.samples.push(demand);
             }
         }
-        if j.integrated.is_none() && self.damage.as_ref().is_some_and(|x| !x.powered) {
+        if (j.integrated.is_none() || j.ingress.as_ref().is_some_and(|p| p.unpowered))
+            && self.damage.as_ref().is_some_and(|x| !x.powered)
+        {
             next.wh = self.b.wh;
         } else if let Some(p) = &j.h1_steering {
             let watts = self.dynamic.steering(
@@ -1220,12 +1359,20 @@ impl Simulation {
             self.stats.actor_clearance_m[i] = Some(prev.unwrap_or(d).min(d));
             self.stats.hit = self.stats.close <= 0.;
         }
-        self.stats.shore = self
-            .stats
-            .shore
-            .min(s.bank - self.b.p.y.abs().max(next.p.y.abs()) - c.length * 0.5);
+        if self.trip.is_none() {
+            self.stats.shore = self
+                .stats
+                .shore
+                .min(s.bank - self.b.p.y.abs().max(next.p.y.abs()) - c.length * 0.5);
+        }
         if let Some(r) = &j.reach {
-            self.actual.score(r, &self.b, &next, c, t);
+            self.actual.score(
+                r,
+                self.trip.as_deref_mut(),
+                (&self.b, &next),
+                (c, j.sea.as_ref().and_then(|s| s.installed.as_ref())),
+                t + seconds,
+            );
         }
         self.stats.grounded = self.stats.shore <= 0. || self.actual.ground;
         if self.elapsed % 50 == 0 {
@@ -1234,12 +1381,26 @@ impl Simulation {
             self.stats.deck |= wet;
             self.stats.wet_ticks += u32::from(wet);
         }
-        self.stats.error += self.b.p.y.powi(2) * dt as f64;
+        self.stats.error += self
+            .trip
+            .as_deref()
+            .map_or(self.b.p.y, |t| t.measure(self.b.p).1)
+            .powi(2)
+            * dt as f64;
         if self.elapsed % c.control_ms == 0 {
             self.stats.forecast.clear_matches();
         }
         if let (Some(p), Some(x)) = (&j.ingress, &mut self.damage) {
             x.update(p, &self.b, &mut self.c, world, self.elapsed, seconds);
+        }
+        if self.world.sea.is_some() {
+            let h = sea::exposure(&self.c, &self.b, &self.world, t);
+            self.world.sea.as_mut().unwrap().shaft_rate = (next.sail - self.b.sail) / seconds;
+            self.world
+                .sea
+                .as_mut()
+                .unwrap()
+                .update(&self.c, &self.b, h, self.actual.in_weeds, dt);
         }
         self.elapsed += dt;
         self.b = next;
@@ -1266,6 +1427,15 @@ impl Simulation {
  "request_ms":self.stats.abort,"fault":self.ctrl.record.abort,"retrieval_requests":u32::from(self.stats.abort.is_some()),
  "eligible":self.stats.samples.len(),"attempts":self.stats.attempts,"cells":self.stats.cells.len(),"total_cells":(s.end/c.cell_m).ceil()as u32,
  "longest_gap_ms":longest,"samples_ms":self.stats.samples});
+        metrics["domain"] = json!(self.stats.domain);
+        if let Some(x) = &world.sea {
+            metrics["sea"] = json!({"carry":x.carry,"submerged_ms":x.submerged_ms,"spray":x.spray,"cad":displacement::CAD});
+            if let Some(e) = &self.io.equipment {
+                metrics["sea"]["wind"] = json!({"attempts":e.attempted,"stock_disagree":e.stock_disagree,"outside_incidence":e.outside_flow,
+                "acquisition_j":e.acquisition_j,"hardware_rejected":e.rejected_wind,"wet_rejected":e.wet_reject,
+                "receiver_rejected":self.ctrl.inputs.sonic.rejected,"scores":self.stats.wind_score});
+            }
+        }
         metrics["guidance_error"] = self.stats.guidance_error.metrics();
         if let Some(x) = &self.damage {
             metrics["ingress"] = json!(x);
@@ -1276,7 +1446,14 @@ impl Simulation {
             }
         }
         if let Some(r) = &j.reach {
-            metrics["geography"] = r.report(&self.navigator, &self.actual)
+            metrics["geography"] = r.report(&self.navigator, &self.actual);
+            if let Some(t) = &self.trip {
+                let (_, _, dist, extent) = t.measure(self.b.p);
+                metrics["geography"]["regional"] = t.summary(true);
+                metrics["min_bank_m"] = Value::Null;
+                metrics["end_error_m"] = json!(dist);
+                metrics["total_cells"] = json!((extent / c.cell_m).ceil() as u32);
+            }
         }
         if j.bench_trace {
             metrics["bench"] = json!(&self.stats.bench);
@@ -1364,6 +1541,9 @@ impl Simulation {
 
 #[cfg(not(target_arch = "wasm32"))]
 fn run(c: &Config, j: &Job) -> Value {
+    if let Some(request) = j.sortie {
+        return sortie::run(c, j, request);
+    }
     let mut sim = Simulation::new(c.clone(), j.clone()).expect("unsupported job");
     let mut frames = vec![];
     if !j.trace {
@@ -1409,9 +1589,10 @@ fn main() {
     if std::env::args().nth(1).as_deref() == Some("feather") {
         return feather::study();
     }
-    let batch: Batch =
+    let mut batch: Batch =
         serde_json::from_reader(io::stdin().lock()).expect("invalid v1 sailing batch");
     assert_eq!(batch.schema, 1);
+    batch.mount().expect("regional chart admission failed");
     if std::env::args().nth(1).as_deref() == Some("reach-release") {
         println!(
             "{}",

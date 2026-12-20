@@ -59,6 +59,68 @@ impl Bay {
             && self.floor >= -c.length
             && self.roof <= c.deck + 1e-6
     }
+    // Rough-water probes can reach side-on and inverted attitudes. Slice
+    // along the axis with the greatest world-vertical projection, from the
+    // low side. Return the same mass-weighted first moment as fill().
+    fn storm_fill(self, vol: f64, up: V, c: &Config) -> (f64, Ballast) {
+        let size = V::new(self.length, self.width, self.roof - self.floor);
+        let center = V::new(self.center_x, 0., 0.5 * (self.floor + self.roof));
+        let projected = size * up.abs();
+        let axis = projected.max_position();
+        let step = projected[axis];
+        let mut lo = up.dot(center) - 0.5 * projected.element_sum();
+        let mut hi = lo + projected.element_sum();
+        let mut water = Ballast {
+            kg: vol * c.rho,
+            arm: V::ZERO,
+            inertia: V::ZERO,
+        };
+        if vol == 0. {
+            return (lo, water);
+        }
+        if vol >= self.volume() {
+            let a = center - c.cg;
+            let sq = a * a + size * size / 12.;
+            water.arm = a * water.kg;
+            water.inertia = (V::splat(sq.element_sum()) - sq) * water.kg;
+            return (hi, water);
+        }
+        let mut direction = V::ZERO;
+        direction[axis] = up[axis].signum() * size[axis];
+        let u = (axis + 1) % 3;
+        let v = (axis + 2) % 3;
+        let points = std::array::from_fn::<_, 32, _>(|i| {
+            let mut a = center - direction * 0.5;
+            a[u] += size[u] * ((i / 4) as f64 - 3.5) / 8.;
+            a[v] += size[v] * ((i % 4) as f64 - 1.5) / 4.;
+            (a, a.dot(up))
+        });
+        let target = vol / self.volume() * 32.;
+        for _ in 0..36 {
+            let mid = 0.5 * (lo + hi);
+            let sum = points
+                .iter()
+                .map(|(_, z)| ((mid - z) / step).clamp(0., 1.))
+                .sum::<f64>();
+            if sum < target {
+                lo = mid
+            } else {
+                hi = mid
+            }
+        }
+        for (a, z) in points {
+            let fraction = ((hi - z) / step).clamp(0., 1.);
+            let dm = self.volume() * fraction * c.rho / 32.;
+            let arm = a + direction * 0.5 * fraction - c.cg;
+            let mut dimensions = direction * fraction;
+            dimensions[u] = size[u] / 8.;
+            dimensions[v] = size[v] / 4.;
+            let sq = arm * arm + dimensions * dimensions / 12.;
+            water.arm += dm * arm;
+            water.inertia += dm * (V::splat(sq.element_sum()) - sq);
+        }
+        (hi, water)
+    }
     // Equal area vertical columns. Solve a horizontal free surface by volume.
     fn fill(self, vol: f64, up: V, c: &Config) -> (f64, Ballast) {
         let area = self.width * self.length / 32.;
@@ -186,12 +248,14 @@ fn flow(head: f64, area: f64, c: &Config, p: &Trial) -> f64 {
 impl StateLog {
     pub fn update(&mut self, p: &Trial, b: &State, c: &mut Config, w: &World, ms: u64, dt: f64) {
         let up = b.q.conjugate() * V::Z;
-        if up.z <= 0. {
+        let storm = w.sea.as_ref().is_some_and(|s| s.trial.storm.is_some());
+        if !storm && up.z <= 0. {
             return;
         }
         if dt == 0. {
-            let (level, mut a) = p.main.fill(self.main_m3, up, c);
-            let (other, d) = p.steering.fill(self.steering_m3, up, c);
+            let fill = if storm { Bay::storm_fill } else { Bay::fill };
+            let (level, mut a) = fill(p.main, self.main_m3, up, c);
+            let (other, d) = fill(p.steering, self.steering_m3, up, c);
             self.surfaces = [level, other];
             a.kg += d.kg;
             a.inertia += d.inertia;
@@ -203,7 +267,7 @@ impl StateLog {
             let deck = b.point(V::Z * c.deck - c.cg);
             self.freeboard_m = deck.z - w.elevation(deck, t);
             self.depth_m = if self.main_m3 > 0. {
-                ((level - p.detector_m.dot(up)) / up.z).max(0.)
+                ((level - p.detector_m.dot(up)) / if storm { 1. } else { up.z }).max(0.)
             } else {
                 0.
             };

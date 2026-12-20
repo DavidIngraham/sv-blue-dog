@@ -27,6 +27,9 @@ pub struct Profile {
     static_friction_coefficient: f64,
     pregear_efficiency: f64,
     pub friction_nm: f64,
+    /// Optional additional rotary seal drag, separate from W105's base bearing.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    seal_nm: Option<f64>,
     motor_drag_nm: f64,
     motor_viscous_nm_per_rad_s: f64,
     backlash_rad: f64,
@@ -118,6 +121,10 @@ impl Assembly {
     }
 }
 impl Profile {
+    fn total_drag_nm(&self) -> f64 {
+        self.friction_nm + self.seal_nm.unwrap_or(0.)
+    }
+
     /// V2 final approach. A first-order speed loop coasts about v*tau
     /// when the setpoint goes to zero. Reserve one encoder count and
     /// allow for current response and one worst-case sampling interval.
@@ -179,6 +186,7 @@ impl Profile {
                 .all(|x| (0.05..=1.).contains(&x))
             && [
                 p.friction_nm,
+                p.seal_nm.unwrap_or(0.),
                 p.motor_drag_nm,
                 p.motor_viscous_nm_per_rad_s,
                 p.wake_j,
@@ -691,7 +699,7 @@ impl Drive {
             dt * p.motor_drag_nm * p.ratio / self.jm,
         ) / (1. + dt * p.motor_viscous_nm_per_rad_s / p.motor_inertia_kg_m2);
         let brake = p.planetary.map_or(0., |g| g.brake_nm);
-        let friction = p.friction_nm
+        let friction = p.total_drag_nm()
             + if self.awake && self.waking <= 1e-12 {
                 0.
             } else {
@@ -737,7 +745,7 @@ impl Drive {
             let breakaway = (side * torque - p.motor_drag_nm * p.ratio)
                 * self.summary.breakaway_efficiency
                 + side * load
-                - p.friction_nm;
+                - p.total_drag_nm();
             let (shared, c) =
                 if start && self.summary.locked && breakaway <= 0. && side * torque >= 0. {
                     (0., 0.)
@@ -1047,7 +1055,7 @@ impl Drive {
         m.magnetic_wh += dmag.max(0.) * dh;
         m.brake_wh += dumped * dh;
         m.motor_drag_wh += drag_loss * dh;
-        m.shaft_friction_wh += p.friction_nm * shaft_v.abs() * dh;
+        m.shaft_friction_wh += p.total_drag_nm() * shaft_v.abs() * dh;
         m.opposing_load_wh += (-load * shaft_v).max(0.) * dh;
         m.assisting_load_wh += (load * shaft_v).max(0.) * dh;
         x.bus_w = bus;
@@ -1066,8 +1074,8 @@ impl Drive {
         x.breakaway_nm = ((p.torque_nm_per_a * static_amps - p.motor_drag_nm)
             * p.ratio
             * m.breakaway_efficiency
-            - p.friction_nm)
-            .min(p.rating_nm - p.motor_drag_nm * p.ratio * m.breakaway_efficiency - p.friction_nm);
+            - p.total_drag_nm())
+        .min(p.rating_nm - p.motor_drag_nm * p.ratio * m.breakaway_efficiency - p.total_drag_nm());
         x.no_progress_ms = 1000. * self.jam;
         if m.tripped && m.trip_sample.is_none() {
             m.trip_sample = Some(x);
@@ -1219,13 +1227,13 @@ fn dyno(p: &Profile, compact: bool) -> Value {
     let available = ((p.torque_nm_per_a * iq - p.motor_drag_nm - p.motor_viscous_nm_per_rad_s * w)
         * m.efficiency
         * p.ratio
-        - p.friction_nm)
-        .max(0.);
+        - p.total_drag_nm())
+    .max(0.);
     let static_kt = p.torque_nm_per_a * p.ratio * m.breakaway_efficiency;
     let start_a = p
         .allowance()
         .min(p.rail_v * 0.5773502691896258 / p.resistance());
-    let losses = p.motor_drag_nm * p.ratio * m.breakaway_efficiency + p.friction_nm;
+    let losses = p.motor_drag_nm * p.ratio * m.breakaway_efficiency + p.total_drag_nm();
     let mut result = json!({"speedRadS":speed,"riseMs":rise,"riseOK":rise.is_some_and(|t|t<=p.dyno_rise_ms as f64),
         "peakA":m.peak_a,"peakW":m.peak_w,"standbyW":hold.report().mean_w,"locked":m.locked,
         "efficiency":m.efficiency,"reverseEfficiency":m.reverse_efficiency,
@@ -1317,6 +1325,19 @@ mod tests {
 
     // Rounded 2250S012BX4-like test fixture. Studies resolve motor choices
     // and installation from BlueDogWormDrive, not these test values.
+    #[test]
+    fn seal_is_additive_and_keeps_the_nominal_mount() {
+        let base = v2();
+        let sealed = Profile {
+            seal_nm: Some(0.05),
+            ..base
+        };
+        assert_eq!(sealed.friction_nm, base.friction_nm);
+        assert!((sealed.total_drag_nm() - base.total_drag_nm() - 0.05).abs() < 1e-12);
+        assert!(json!(base).get("sealNm").is_none());
+        assert_eq!(json!(sealed)["sealNm"], 0.05);
+    }
+
     fn trial() -> Profile {
         Profile {
             rail_v: 12.,
@@ -1333,6 +1354,7 @@ mod tests {
             static_friction_coefficient: 0.10,
             pregear_efficiency: 0.90,
             friction_nm: 0.02,
+            seal_nm: None,
             motor_drag_nm: 0.0008,
             motor_viscous_nm_per_rad_s: 2.48e-6,
             backlash_rad: 0.003,
@@ -1753,6 +1775,10 @@ mod tests {
         assert!(serde_json::from_value::<Profile>(v).is_err());
         for p in [
             Profile { ratio: 0., ..p },
+            Profile {
+                seal_nm: Some(-0.01),
+                ..p
+            },
             Profile { inner_ms: 0., ..p },
             Profile {
                 friction_coefficient: 0.2,

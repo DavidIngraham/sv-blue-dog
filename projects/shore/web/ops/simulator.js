@@ -1,0 +1,372 @@
+// Sandbox-only truth and controls. The operational view imports no sample,
+// fault, radio or estimator from the simulator. Reports travel via the station.
+import { esc, fmt } from "../common.js";
+
+export function clockPanel({
+  $,
+  $$,
+  state,
+  current,
+  fleet,
+  user,
+  notify,
+  icon,
+  clearDraft,
+  render,
+  refresh,
+}) {
+  let host,
+    opening,
+    focused,
+    setting = false;
+  const status = $("#sim-status"),
+    body = $("#sim-body"),
+    root = $("#preview");
+  const options = (rows, value) =>
+    rows
+      .map(
+        (x) =>
+          `<option value="${esc(x)}" ${value === x ? "selected" : ""}>${esc(x)}</option>`,
+      )
+      .join("");
+  const menu = (name, label, choices, value) =>
+    `<label class="label">${label}<select id="${name}" data-setting="${name}" aria-label="${label}">${options(choices, value)}</select></label>`;
+  const toggle = (id, label, value) =>
+    `<button data-toggle="${id}" ${id === "bench" ? 'data-tip="Grant simulator control for this boat only. Required before issuing a simulated command or boot activation. This grants no physical authority."' : ""} aria-pressed="${!!value}" class="outline ${value ? "on" : ""}">${label}</button>`;
+  const limit = (
+    name,
+    label,
+    min,
+    max,
+    step,
+    units,
+    value,
+    commit = false,
+  ) => `<label class="label" for="env-${name}">${label}<output>${fmt(value, 2)} ${units}</output></label>
+ <input type="range" aria-label="${label}" data-unit="${units}" id="env-${name}" data-${commit ? "environment" : "setting"}="${name}" min="${min}" max="${max}" step="${step}" value="${value}">`;
+  const active = () => !!host && focused && !setting;
+  function read() {
+    if (!host || !focused || $("#simulation").hidden) return;
+    const s = host.snapshot(focused);
+    if (!s) return;
+    root.dataset.clock = s.trial_s ?? "";
+    status.innerHTML = `<b>${esc(current()?.name)}</b><span class="flex"></span><em>${esc(s.terminal || s.fault || (s.run ? "Running" : "Paused"))}</em><time>T+${fmt(s.trial_s, 1)} s</time>`;
+    const values = $("#truth-data");
+    if (!setting) body.inert = !!state.back;
+    if (values)
+      values.innerHTML = [
+        ["HDG", fmt(s.heading_deg, 1) + "°"],
+        ["SOG", fmt(s.speed_mps, 1) + " m/s"],
+        ["Heel", fmt(s.heel_deg, 1) + "°"],
+        ["Rate", fmt(s.rate, 2) + "×"],
+        ["Lag", fmt(s.lag_s, 1) + " s"],
+        ["Memory", fmt(s.memory_mb, 1) + " MiB"],
+      ]
+        .map(([k, v]) => `<span><small>${k}</small>${v}</span>`)
+        .join("");
+    const boot = $("#truth-boot");
+    if (boot)
+      boot.textContent = [
+        user.platform ? "No lab" : "HAB-01A",
+        "Trial boot " + (s.boot_epoch ?? "—"),
+        s.rebooted ? "restarted" : null,
+        s.edge?.running
+          ? "FW v" + s.edge.running.version + " · slot " + s.edge.running.slot
+          : null,
+      ]
+        .filter(Boolean)
+        .join(" · ");
+    root.dataset.cycle = s.cycle ?? "";
+    root.dataset.queued = s.queued ?? "";
+    root.dataset.path = s.linkActive ?? "";
+    const spacing = $("#truth-spacing");
+    if (spacing)
+      spacing.textContent = Number.isFinite(s.nearest_m)
+        ? `Near ${s.nearest_id} ${fmt(s.nearest_m, 0)} m · Min ${s.closest_id} ${fmt(s.closest_m, 0)} m`
+        : "";
+    const link = $("#sim-link");
+    if (link)
+      link.textContent = [
+        s.linkActive,
+        s.reason,
+        s.fault,
+        "Q " + (s.queued ?? "—"),
+        s.cycle != null ? "#" + s.cycle : "",
+      ]
+        .filter(Boolean)
+        .join(" · ");
+    const display=$("#shared-radio");
+    if (display) {
+      const { report: g, local, fleetLoad }=s.gateway;
+      display.hidden=!local;
+      // This is an evidence warning for a tested traffic mix, never an
+      // admission limit. Do not copy simulation queue depth to Operations.
+      const pressure=local>=12 ? " · Overload in 12-boat test" :
+        fleetLoad>0 && g?.remaining_bytes===0 ? " · Window full" : "";
+      display.classList.toggle("amber",!!pressure);
+      display.textContent=local?`LoRa · ${local} hulls · Q ${fleetLoad} · ${g?`${g.used_bytes}/${g.budget_bytes} B in ${g.window_s}s`:"Awaiting"}${pressure}`:"";
+      display.dataset.used=g?.used_bytes??"";
+      display.dataset.total=g?.total_bytes??"";
+      display.dataset.count=local;
+      display.dataset.queued=fleetLoad;
+      display.dataset.retry=g?.retry_utc??"";
+    }
+    if ($("#run-trial")) $("#run-trial").textContent = s.run ? "Pause" : "Run";
+    if ($("#advance")) $("#advance").disabled = !!s.run || !!s.terminal;
+  }
+  const presets = (s) => s.presets;
+  const windModel =
+    "Active weather, independent of pending edits. Simulation checks acoustic paths after motion compensation. W1G firmware checks raw disagreement first and can reject more reports. Missing wind can force retrieval. A return command does not confirm recovery.";
+  function controls() {
+    if (!host || !focused) return;
+    const s = host.snapshot(focused);
+    if (!s) {
+      body.innerHTML = '<div class="section">No simulation</div>';
+      return;
+    }
+    const y = body.scrollTop;
+    const preset = Object.entries(presets(s)).find(
+      ([, values]) =>
+        values && Object.keys(values).every((k) => s[k] === values[k]),
+    )?.[0];
+    body.innerHTML = `<section class="section">
+    <div class="truth-grid" id="truth-data"></div>
+    <div id="truth-model" tabindex="0" data-tip="${esc(windModel)}">${esc(preset ?? "Custom")} · W1G compensated</div>
+    <div id="truth-boot" class="muted" tabindex="0" data-tip="Trial seconds start with seven seconds of estimator warm-up. The station UTC clock keeps running during a pause or a slow physics step."></div><div id="truth-spacing" data-tip="Paired simulator positions only. The minimum resets with a restart."></div>
+    <div class="segment"><button id="run-trial" data-toggle="run">Run</button><button id="advance" data-run="advance">+5 s</button><button id="restart" data-run="reset">Restart</button></div>
+    ${menu("camera", "Camera", s.cameras || ["Reach", "Chase", "Beam", "Aerial", "Bow", "W1G"], s.camera)}
+    ${menu("site", "Start", s.sites || [], s.site)}
+    </section><section class="section">
+    <div class="row"><small>Communications</small></div>
+    ${menu("link", "Path", ["Auto", "LTE", "LoRa", "Dock", "Offline"], s.link)}
+    ${s.link === "Auto" ? `<div class="twocol">${toggle("catm", "Cat-M", s.catm)}${toggle("lora", "LoRa", s.lora)}</div>` : ""}
+    <div id="sim-link" class="reason"></div>
+    <button class="wide outline" data-run="challenge" data-tip="Simulation only. Force every boat onto one LoRa gateway with a shared 1,536-byte window every 5 seconds. Restore prior link selections with a second click." aria-pressed="${!!s.gateway.challenge}">${s.gateway.challenge?"Restore fleet links":"Fleet on LoRa"}</button>
+    <div class="reason" id="shared-radio" tabindex="0" data-tip="Simulation. Q counts queued reports. Twelve hulls recording every 7.5 s needed ≥125,200 B in five minutes against 92,160 B available. Four simultaneous holds and 10% lost acknowledgments gave a 32.3 s update gap. Six passed that software test. No field limit established."></div>
+    ${limit("delay", "Latency", 0, 3000, 20, "ms", s.delay)}
+    ${limit("loss", "Loss", 0, 100, 1, "%", s.loss)}
+    <div class="twocol">${toggle("bench", "Bench grant", s.bench)}<button data-run="step" class="outline">Exchange</button></div>
+    ${menu("nav", "Sim lights", ["Unknown", "On", "Off"], s.nav == null ? "Unknown" : s.nav ? "On" : "Off")}
+    <button data-run="helm_fault" class="wide stop" data-tip="Latch steering overload on this simulated device. Survives a controller restart.">Latch helm fault</button></section>
+    <details open class="section"><summary>Conditions</summary>
+    <div class="twocol">${Object.keys(presets(s))
+      .map(
+        (k) =>
+          `<button class="outline ${preset === k ? "on" : ""}" data-weather="${k}" data-tip="${k==="Dry calm" ? "Dry calm · no imposed rain, 0.03 m waves and 0.02 m swell. Spray remains active." : k==="Light dry" ? "Same as Light, with only the imposed rain removed." : "Preview "+k+" settings. Restart to apply."}" aria-pressed="${preset === k}">${k}</button>`,
+      )
+      .join("")}</div>
+    ${[
+      ["wind", "Wind E", -20, 20, 0.1, "m/s"],
+      ["cross", "Wind N", -20, 20, 0.1, "m/s"],
+      ["flow", "Current E", -3, 3, 0.01, "m/s"],
+      ["drift", "Current N", -3, 3, 0.01, "m/s"],
+      ["rain", "Rain forcing", 0, 1, 0.01, "×"],
+      ["wave", "Wave Hs", 0, 1.5, 0.01, "m"],
+      ["period", "Period", 1, 8, 0.1, "s"],
+      ["swell", "Swell Hs", 0, 1.5, 0.01, "m"],
+      ["swellPeriod", "Swell period", 1, 10, 0.1, "s"],
+      ["duration", "Trial", 30, 900, 30, "s"],
+    ]
+      .map((row) => limit(...row, s[row[0]], true))
+      .join("")}
+    <button class="outline wide" data-run="conditions">Restart with conditions</button></details>
+    ${user.platform ? "" : `<details class="section" id="lab"><summary>Science</summary><label class="label">Product<input name="quantity" value="wind_speed" maxlength="60"></label>
+    <label class="label">Units<input name="unit" value="m/s" maxlength="24"></label>
+    <label class="label">Value<input name="value" type="number" step="any"></label>
+    <label class="label">Uncertainty<input name="uncertainty" type="number" min="0" value="0.1" step="any"></label>
+    <button class="outline wide" data-run="sample">Record sample</button></details>`}
+    ${
+      user.static || user.role !== "admin"
+        ? ""
+        : `<details class="section" id="test-updates"><summary>Update trials</summary>
+    <div class="twocol">${Object.entries({
+      base: "Chart",
+      closure: "Closure",
+      level: "Level",
+      ota: "Firmware",
+    })
+      .map(
+        ([k, v]) => `<button class="outline" data-package="${k}">${v}</button>`,
+      )
+      .join("")}</div>
+    <button class="outline wide" data-boot="restart">Restart controller</button>
+    <div class="twocol"><button class="outline" data-boot="healthy">Boot OK</button><button class="outline" data-boot="failed">Fail boot</button></div></details>`
+    }`;
+    body.scrollTop = y;
+    read();
+  }
+  async function send(next) {
+    if (!active() || state.back || !state.demo) return;
+    setting = true;
+    const id = focused;
+    clearDraft();
+    render();
+    const details = $$("#sim-body details").map((d) => d.open);
+    body.inert = true;
+    try {
+      await host.configure(id, next);
+      if (next.package) notify("Draft ready · Transfers");
+      if (id === focused) {
+        controls();
+        $$("#sim-body details").forEach((d, i) => (d.open = details[i]));
+      }
+      await refresh();
+    } catch (e) {
+      notify(e.message);
+    } finally {
+      setting = false;
+      body.inert = !!state.back;
+    }
+  }
+  body.oninput = (e) => {
+    const field = e.target;
+    if (field.dataset.environment) {
+      field.dataset.changed = field.value;
+      for (const b of $$("[data-weather]")) {
+        b.classList.remove("on");
+        b.setAttribute("aria-pressed", "false");
+      }
+    }
+    if (field.type === "range")
+      field.previousElementSibling.querySelector("output").textContent =
+        field.value + " " + field.dataset.unit;
+  };
+  body.onchange = (e) => {
+    const input = e.target,
+      key = input.dataset.setting;
+    if (!key) return;
+    const v = input.value;
+    send({
+      [key]:
+        key === "nav"
+          ? v === "Unknown"
+            ? null
+            : v === "On"
+          : input.type === "range"
+            ? Number(v)
+            : v,
+    });
+  };
+  body.onclick = async (e) => {
+    const b = e.target.closest("button");
+    if (!b || !active()) return;
+    const d = b.dataset;
+    if (d.run==="challenge") {
+      if(state.back||!state.demo)return;
+      clearDraft();
+      host.challenge();
+      controls();
+      render();
+      return;
+    }
+    if (d.weather) {
+      const choice = presets(host.snapshot(focused))[d.weather];
+      if (!choice) return;
+      for (const [key, value] of Object.entries(choice)) {
+        const input = $("#env-" + key);
+        if (!input) continue;
+        input.value = value;
+        input.dataset.changed = String(value);
+        input.previousElementSibling.querySelector("output").textContent =
+          fmt(value, 2) + " " + input.dataset.unit;
+      }
+      for (const btn of $$("[data-weather]")) {
+        btn.classList.toggle("on", btn === b);
+        btn.setAttribute("aria-pressed", String(btn === b));
+      }
+      return;
+    }
+    if (d.run === "conditions")
+      return send({
+        reset: true,
+        ...Object.fromEntries(
+          $$("#sim-body [data-environment][data-changed]").map((e) => [
+            e.dataset.environment,
+            Number(e.dataset.changed),
+          ]),
+        ),
+      });
+    if (d.run === "sample" && !user.platform) {
+      const [name, unit, value, uncertainty] = $$("#lab input").map((el) =>
+        el.value.trim(),
+      );
+      if (
+        !name ||
+        !unit ||
+        !value ||
+        !uncertainty ||
+        !Number.isFinite(+value) ||
+        !(+uncertainty >= 0)
+      )
+        return notify("Invalid sample");
+      return send({
+        sample: { name, unit, value: +value, uncertainty: +uncertainty },
+      });
+    }
+    if (d.package) {
+      const id = focused;
+      const { confirmStep } = await import("../common.js");
+      if (
+        (await confirmStep(
+          "Simulation · " + b.textContent,
+          id + " · draft for approval",
+          "Create draft",
+        )) &&
+        id === focused
+      )
+        return send({ package: d.package });
+      return;
+    }
+    if (d.boot) return send({ boot: d.boot });
+    if (d.toggle)
+      return send({ [d.toggle]: !host.snapshot(focused)[d.toggle] });
+    if (d.run) return send({ [d.run]: d.run === "advance" ? 5 : true });
+  };
+  function focus(id) {
+    if (!id || focused === id) return;
+    focused = id;
+    if (host) {
+      host.focus(id);
+      controls();
+    }
+  }
+  async function open() {
+    if (!user.demo) return;
+    if (!host) {
+      if (opening) return opening;
+      const ids = fleet.map((v) => v.id);
+      if (!ids.length) {
+        status.textContent = "No devices";
+        return;
+      }
+      focused = current()?.id || ids[0];
+      status.textContent = "Loading sailing model…";
+      opening = (async () => {
+        const { mountSimulator } = await import("../sim/host.js");
+        host = await mountSimulator(root, user, {
+          focus: focused,
+          vessels: ids,
+        });
+        host.focus(focused);
+        controls();
+        setInterval(read, 300);
+        addEventListener("pagehide", () => host?.dispose(), { once: true });
+        new ResizeObserver(() => {
+          if (!root.hidden && root.clientWidth) host?.resize();
+        }).observe(root);
+      })();
+      try {
+        await opening;
+      } catch (e) {
+        status.textContent = e.message;
+        throw e;
+      } finally {
+        opening = null;
+      }
+    } else {
+      host.resize();
+      read();
+    }
+  }
+  return { open, focus };
+}

@@ -1,5 +1,7 @@
 # W1G • upward-facing wing tip
 
+[Latest lightweight trial](DFM/Ribs/README.md) · [Ribbed assembly STEP](DFM/Ribs/W1G-Ribbed.step) · [One-piece reflector](DFM/Ribs/Mirror.3mf)
+
 **For a home build start with the [stock-tube DFM set, locating fixtures and P1S guide](DFM/README.md).** That trial has a 22.2 × 16.6 tube, smaller plug, thinner seat with adhesive allowance and a split transition. The 22 × 19.5 reference assembly below remains a separate fit study.
 
 19 December 2026 · SC-01 H1 fit candidate · [SolidCraft](W1G-Tip.sc) · [Assembly STEP](W1G-Tip.step) · [Reflector STEP](W1G-Reflector.step) · [Fit and size sweep](W1G-Tip.json)

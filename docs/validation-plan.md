@@ -2,6 +2,35 @@
 
 [Series guide](index.md) · Previous · [What the studies show](simulation-studies.md)
 
+## What would qualify the peripheral firmware?
+
+The [peripheral tests](../tools/peripherals/README.md) compare the Rust candidates with reference software and independently signed reset fixtures. The S1 replay covers 100,000 control frames. The [N1 receiver and transmit queue](../reviews/sea_trials/rust-baseline.md#executable-and-resource-boundary) reached 143,365 emulated instructions against a 150,000-instruction screen. An always-ready memory sink drained the queue. Interrupts, peripheral timing and asynchronous scheduling remain unmeasured. The W1 image has startup code for a standalone bench. N1 and S1 still need their board applications. The update library still needs a protected supervisor, keys and boot handoff.
+
+Before connecting drives, compare accepted reports, reject reasons and persistent state under saturation and missing, delayed or repeated input. Check timing at board pins with the intended interrupt load. Test the optional individual wind paths on both receiver assignments. A rejected or disagreeing acquisition must never become a valid observation.
+
+| Boundary | Independent check on the installed hardware |
+| --- | --- |
+| N1 radio to controller | Inject two channels of known timing and amplitude. Remove a capture buffer and interrupt the serial connection. Reconcile reports and gaps on the controller clock. |
+| W1G to controller | Synchronize the analog waveforms, capture trigger, encoder and attitude. Test wet and distorted signals. Check the distinction between path quality and an accepted wind vector. |
+| Each S1 to its bridge | Test the calibrated motor identity, positive and negative demand, loss of permission and missed current samples. Measure time to inhibit. Require a fresh local release after reset or trip. |
+| Update service to local supervisor | Interrupt each write and the confirmation step. Reject stale authority, wrong hardware and damaged images. Test rollback with the gateway absent and the drive supply inhibited. |
+
+## What should the new shafts do when power disappears?
+
+I would secure each [cartridge](../projects/servo/cad/README.md) in a guarded load fixture and verify independent inhibition before applying external torque. Test both signs at 10 and 16.8 V, then repeat at the onset of thermal derating. Log phase currents, bus voltage, winding and board temperatures, shaft angle and reaction torque. Compare the encoder directions with a separate angle gauge before installing the spur drive.
+
+Test loss of supply, a jam and an interrupted turn separately. Record the highest coast speed and stop load, seal leakage, bus rise and any motion after torque is inhibited. A retrieval message cannot establish that an unpowered helm will stay centered or that a wing will turn into the wind. I need a demonstrated recoverable state for both axes before testing an unattended mission.
+
+## What survives a lost radio link?
+
+For SC-029 through SC-032 I would isolate the local station from the remote server, remove cellular coverage and interrupt a log transfer. Leave a hole in the sequence, restart the gateway, resend an identical record and then send a conflicting copy. Check the original journal, the acknowledged range, the live status age and the energy needed to keep reporting every 30 seconds on a working link. Physical radio throughput, time to acknowledge an abort and battery cost still need measurement.
+
+The [local edge tests](../projects/shore/edge/README.md) include a map revision, an interrupted transfer, a failed firmware trial and command retries. Require separate review of the chart source and the resulting bytes. A small level update must match the installed reach and datum. Check rejected signatures and wrong epochs after a reset. Confirm no drive becomes enabled by installation, a reconnect or an expired grant.
+
+In the [fleet comparison](../projects/shore/server/tests/fleet.py), I can ask the same question of two stations. What happens if another operator assigns a nearby destination after I review a loiter area? Both stations must check again at confirmation. Inspect each recipient separately, including one without loiter support. Look for a signed instruction, a receipt and a subsequent guidance report. Only the last of those identifies what the boat says it is doing.
+
+For publication, submit a valid position and an uncredited sample together. Confirm only the position appears. Grant credit, withdraw the result, replay the original records and restart the service. Check the public map and downloads for the withdrawal and for any private fields. I still need to repeat this with real instruments and gateway outages, and check that two boats sampling one scheduled window cannot multiply campaign credit.
+
 ## How would I check a steering decision?
 
 Replay the [H1 courses](simulation-studies.md#when-does-steering-save-energy) with the same loads on both axes. Synchronize battery current and voltage with commanded and measured angles. Separate disabled, holding, moving and stalled intervals. Check simultaneous peaks, motion after power removal and the delay between a jam and isolation. Repeat on new load histories after fitting the motor constants.
@@ -14,6 +43,18 @@ Compare [predicted return progress](mission-simulation.md#how-much-energy-stays-
 
 For the [heel-control comparison](simulation-studies.md#can-heel-control-improve-coverage), sweep both leading edges through broadside and back at 1.8 and 5 m/s. Measure forces and shaft moment at several inclinations, including beyond 20° of heel. Check the delay before lift returns. On matched supervised passes, synchronize instrument flags with motion and battery draw. Check whether one second inside the motion limits predicts an acceptable reading, especially upwind and in crossing seas.
 
+### How would I check the Gorge model?
+
+Start with the [960 and 720 mm wing kits](../projects/hull/cad/SC01/rig.md). Keep the full-height calculation as a reference. Weigh the head and spar, measure the loaded center of gravity, then measure righting moment against heel in still water with the rig dry, flooded and partly sealed. Record drainage, rudder immersion and recovery from a restrained knockdown. Compare these results with the predicted waterline and moment curve. Use separate trials for fitting and for testing. Check the smaller wing's lift, drag, stall and shaft moment on both tacks before transferring the full-height wing data.
+
+At the Hatchery, record directional wave spectra, water level, current, gusts and passing wakes at the same place and time. Use a second instrument for vessel attitude and angular rates. Hold back whole weather periods to test the predicted distribution of crest heights, encounter periods, tilt and first loss of steering. Repeat with smaller time steps and more hull cells. An unresolved difference in the decision to keep sailing leaves that condition outside the usable model.
+
+Check the [W1G head](simulation-studies.md#what-wind-does-the-wing-tip-see) against independent, undisturbed wind at 2, 5, 10, 15 and 20 m/s. Turn through 30° heading increments at −20°, 0° and +20° heel. Sweep shaft speed, pitch and roll, then repeat with spray, pooled water and dirt. Log raw echoes, capture clocks, measured shaft and attitude, reference wind and power. Test on runs excluded from calibration. The [trial targets](../models/science/hull.sysml) allow 5° and the larger of 0.5 m/s or 5% speed error within one second. Count missing, stale and suppressed measurements as misses. Verify that late data, a reboot or an inverted launch cannot restore motion authority incorrectly.
+
+At lower speeds I would bracket the [predicted disagreement threshold](../reviews/sea_trials/navigation.md#which-physical-effect-should-i-measure). Repeat with a common timing signal, exchanged electronics and reversed shot order. Compare the fixture alone and with the wing, matching yaw and surface wetness. Record the rejected paths as carefully as the accepted ones.
+
+Repeat weed encounters with known strands and a surveyed patch edge, including an unmapped edge. Measure drag, yaw response, steering current, time to clear, optical attenuation and panel output through the return. Challenge the same encounter with a depleted pack, a sensor dropout and a controller restart.
+
 ### Which wing measurements come first?
 
 The [prebuild checks](simulation-studies.md#which-assumptions-matter-most-before-building-h1) put the highest priority on wing force and shaft moment. I would start with both signs of load on each incoming edge and compare the results with the [simulated load cases](../projects/hull/analysis/README.md#repeat-the-prebuild-checks). The largest sampled nominal force was 9.22 N and the largest absolute shaft moment was 0.92 N·m. They occurred at different instants outside the nominal aerodynamic range. Neither value establishes a fixture rating or a design limit.
@@ -25,6 +66,10 @@ Next compare the recorded turn histories with a moving wing. Check how long the 
 ## What would establish a useful campaign?
 
 First, agree on a single observation product and its acceptance limits. Bench-test timestamps, depth and position metadata against an independent record. Drop observations, reboot during storage, repeat an upload and check that one scheduled slot can earn at most one credit. A deployment without any accepted match has undefined cost per accepted match.
+
+For SC-033 through SC-037, register the deployment cohort, schedule, configuration, sites and matched conventional method before starting. Record the commissioning time and three separate deadlines. When was hands-on service first required? When did the instrument or the delivered coverage first cease to qualify? When was safe recovery first lost? Carry ties and gaps through restarts and delayed repairs. A record that ends after three healthy days gives three days of evidence, with the later failure time unknown.
+
+I would first challenge the [service record](../projects/hull/analysis/service_record.py) with two separated misses and then two consecutive misses out of 56, a late correction, an exhausted consumable, a lost day, a missed trip and a repair that requires relaunch. Check the final time and cause against an independent log. Sum both technicians’ hours on a shared visit, account separately for remote support and compare actual costs per accepted observation. Preserve incomplete deployments in the denominator. Repeated starts in the same weather require a separate analysis of dependence.
 
 Before a supervised pilot I need evidence for traffic coverage, recovery access, energy reserve, pack isolation and the loaded boat’s stability. Compare the mobile record with an independent reference. Include invalid data, missed launches and all service effort in the campaign report. Expand the reach or duration only when the prior conditions remain supported.
 
@@ -62,6 +107,8 @@ For SC-021 through SC-027 I would check the shoreline and depth grid against ind
 In simulation I can hide a shoal from the controller, delay an update or block the return. I need to follow the boat after a steering veto because momentum and current can carry it into danger while it waits for help. Before a field trial I still need measurements of drift, stopping and turning, recovery response time, and the controller's storage, latency and power costs.
 
 ## Will weed slide clear?
+
+For [R1](../projects/hull/cad/SC01/Rudder/README.md), measure both signs of hinge moment at several immersion depths. Check the shaft, guide, gap and two seals after repeated wet loading. Compare the covered stock with a bare swept blade and the rectangular control under the same tow conditions. Stop on overload, loss of steering or leakage. A steering hold cannot force a physically jammed blade back to centre.
 
 For SC-017 I would start by dragging a soft line along the finished bow, keel root, sampling faces and toe. Repeat across the stern at full steering travel. Check the powered variant separately. A smooth hull can still collect strands in a rudder gap. Then tow the loaded hull through representative vegetation, with a blank and with each fitted lab. Record what stays attached, steering effort and any interruption to flow or optical measurements. Set acceptable limits before the trial.
 

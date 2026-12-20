@@ -162,6 +162,8 @@ pub struct Sample {
 }
 #[derive(Serialize)]
 pub struct World {
+    #[serde(skip)]
+    pub sea: Option<Box<super::sea::Sea>>,
     pub scenario: Scenario,
     pub waves: Vec<Wave>,
     pub gust_phase: f64,
@@ -362,17 +364,80 @@ impl World {
             }
         }
         Ok(Self {
+            sea: None,
             scenario: s,
             waves,
             systems,
             gust_phase: TAU * uniform(seed, 2, 0),
         })
     }
+    pub fn install(&mut self, sea: super::sea::Sea, g: f64) {
+        if sea.trial.forcing {
+            let mut tail = Vec::new();
+            for a in &mut self.waves {
+                // First bound harmonic per component. Preserve component variance.
+                let k = a.k.length();
+                let opposition = (-a.k.dot(self.scenario.current) / a.sigma).clamp(0., 0.45);
+                let f = (0.5 * k * a.a * (1. + opposition)).min(0.16);
+                a.a /= (1. + f * f).sqrt();
+                tail.push(Wave {
+                    a: a.a * f,
+                    k: 2. * a.k,
+                    sigma: 2. * a.sigma,
+                    omega: 2. * a.omega,
+                    phase: 2. * a.phase,
+                    bed: a.bed * a.bed,
+                });
+            }
+            self.waves.extend(tail);
+            // Narrow oblique group, converging at the nominal path at t=12s.
+            if sea.trial.wake_m > 0. && self.scenario.hs > 0. {
+                for i in -2..=2 {
+                    let sigma = TAU * (0.83 + 0.09 * i as f64);
+                    let k = V::new(0.6, 0.8, 0.)
+                        * dispersion(
+                            sigma * sigma / g,
+                            self.scenario.jonswap.and_then(|s| s.depth),
+                        );
+                    let omega = sigma + k.dot(self.scenario.current);
+                    self.waves.push(Wave {
+                        a: sea.trial.wake_m / 5.,
+                        k,
+                        sigma,
+                        omega,
+                        phase: 12. * (omega - k.x * self.scenario.launch_speed),
+                        bed: 0.,
+                    });
+                }
+            }
+        }
+        self.sea = Some(Box::new(sea));
+    }
+    pub fn shear(&self, p: V, eta: f64) -> V {
+        self.sea
+            .as_ref()
+            .filter(|s| s.trial.forcing)
+            .map_or(V::ZERO, |s| {
+                self.scenario.current * ((p.z - eta).clamp(-1., 0.) * s.trial.shear_per_s)
+            })
+    }
     pub fn wind(&self, p: V, t: f64) -> V {
         let s = &self.scenario;
         let q = t * 0.43 + self.gust_phase + 0.015 * p.x;
         let k = s.gust * (0.65 * q.sin() + 0.35 * (q * 2.36).sin());
-        s.wind * (1. + k) + V::Z.cross(s.wind) * (s.gust * 0.55 * (q * 0.6).cos())
+        let u = s.wind * (1. + k) + V::Z.cross(s.wind) * (s.gust * 0.55 * (q * 0.6).cos());
+        self.sea
+            .as_ref()
+            .filter(|a| a.trial.forcing)
+            .map_or(u, |a| {
+                let x = (t / a.trial.ramp_s.max(0.001)).clamp(0., 1.);
+                let ramp = if a.trial.ramp_s == 0. {
+                    1.
+                } else {
+                    x * x * (3. - 2. * x)
+                };
+                s.wind + (u - s.wind + a.gust(s.wind, p, t)) * ramp
+            })
     }
     pub fn sample(&self, p: V, t: f64) -> Sample {
         sample_waves(&self.waves, p, t)

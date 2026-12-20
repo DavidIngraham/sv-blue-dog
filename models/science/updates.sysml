@@ -270,6 +270,156 @@ package BlueDogScienceUpdates {
     }
     view UpdateTransportView : SequenceView { expose UpdateTransport; }
 
+    part stationTrial {
+        doc /* Version 1 simulation. A status report every 30 s on a working
+         * link preempts retained batches. Staleness is based on acquisition
+         * time, not receipt time. Only explicit low energy without emergency
+         * or powered recovery uses the longer age. Preserve the original
+         * clock on retransmission. The simulated byte limits do not qualify
+         * airtime or assert a radio packet size. */
+        attribute edgePath : String = "projects/shore/edge";
+        attribute servicePath : String = "projects/shore/server";
+        attribute applicationPath : String = "projects/shore/station";
+        attribute statusS : Integer = 30;
+        attribute normalAgeS : Integer = 120;
+        attribute lowEnergyAgeS : Integer = 600;
+        attribute commandAgeS : Integer = 30;
+        attribute smallBytes : Integer = 1024;
+        attribute rangeBytes : Integer = 16384;
+        attribute artifactBytes : Integer = 16777216;
+    }
+    item def StationRecord {
+        item context : ObservationContext;
+        attribute vesselId : String;
+        attribute acquisitionUtcS : Integer;
+        attribute kind : String;
+        attribute schema : String;
+        attribute payload : String;
+        doc /* Preserve the versioned object and its quality fields. The
+         * vessel, source, source epoch and sequence identify one immutable
+         * record. Reuse with different content is a conflict. An acknowledgment
+         * names the contiguous prefix, not a deletion instruction. */
+    }
+    action retainRecord;
+    action forwardLocal;
+    action receiveBatch;
+    action evaluateAccess;
+    action approveRelease;
+    action qualifyRevision;
+    action exposePublished {
+        doc /* Publish only an approved field projection. New fixes require
+         * an accepted status with explicit position validity. A first science
+         * credit requires separate observation and schedule checks. Neither
+         * submission nor transmission confers credit. Keep source records
+         * private and retain withdrawals independently of resubmission.
+         * An isolated demo cannot submit to a field station. */
+    }
+    allocate retainRecord to BlueDogScience::vessel.core.vc1;
+    allocate forwardLocal to BlueDogScience::operations.shoreReview.station.localGateway;
+    allocate receiveBatch to BlueDogScience::operations.shoreReview.station.recordStore;
+    allocate evaluateAccess to BlueDogScience::operations.shoreReview.station.accessService;
+    allocate approveRelease to BlueDogScience::operations.shoreReview.administrator;
+    allocate qualifyRevision to BlueDogScience::vessel.core.vc1;
+    allocate exposePublished to BlueDogScience::operations.shoreReview.station.publication;
+    dependency localHop from forwardLocal to BlueDogScience::vessel::rotatingMast::gateway::localRadio;
+    dependency networkHop from RoutineAndBatch to BlueDogScience::vessel::rotatingMast::gateway::cellular;
+    dependency recordDelivery from receiveBatch to retainRecord;
+    dependency visibility from exposePublished to evaluateAccess;
+    dependency mapSource from approveRelease to BlueDogScience::compileReach;
+    dependency mapReview from qualifyRevision to approveRelease;
+    dependency packageGuard from BlueDogScience::planRoute to qualifyRevision;
+    dependency linkRule from forwardLocal to BlueDogScienceRequirements::localTransport;
+    dependency roleRule from evaluateAccess to BlueDogScienceRequirements::shoreAccess;
+    dependency mapRule from qualifyRevision to BlueDogScienceRequirements::chartProvision;
+    dependency shareRule from exposePublished to BlueDogScienceRequirements::sciencePublication;
+
+    calc def PermitAutomaticPublication {
+        in accepted : Boolean;
+        in approvedFields : Boolean;
+        in newStatus : Boolean;
+        in validFix : Boolean;
+        in newScienceCredit : Boolean;
+        in withdrawn : Boolean;
+        in synthetic : Boolean;
+        in isolatedDemo : Boolean;
+        return published : Boolean = accepted and approvedFields and not withdrawn
+            and (synthetic == isolatedDemo)
+            and ((newStatus and validFix) or newScienceCredit);
+        doc /* Applies only to the automatic event. Existing private records
+         * stay private. An explicit correction or re-release requires a
+         * separate authorized decision. The local demo has no field route. */
+    }
+
+    calc def AllowTransfer {
+        in dock : Boolean;
+        in cellular : Boolean;
+        in localRadio : Boolean;
+        in completePackage : Boolean;
+        in approved : Boolean;
+        in exactContext : Boolean;
+        in transferBytes : Integer;
+        return allowed : Boolean = approved and exactContext and transferBytes > 0
+            and transferBytes <= stationTrial.artifactBytes
+            and (dock or cellular or (localRadio and not completePackage
+                 and transferBytes <= stationTrial.smallBytes));
+        doc /* Test the whole declared update before sending any range.
+         * Delivery cannot authorize boot, chart use or motion. */
+    }
+
+    occurrence def LocalReconnect {
+        part vessel;
+        part radio;
+        part station;
+        message persistCurrent of StationRecord from vessel to vessel;
+        then message offerOverLocal of StationRecord from vessel to radio;
+        then message retainAtStation of StationRecord from radio to station;
+        then message loseAcknowledgment from station to radio;
+        then message retryAfterReconnect of StationRecord from vessel to station;
+        then message confirmContiguousPrefix from station to vessel;
+        then message resumeDeferredRange of Chunk from station to vessel;
+        then message verifyAndReadmitLocally from vessel to vessel;
+    }
+    view LocalReconnectView : SequenceView { expose LocalReconnect; }
+    dependency localDecision from LocalReconnect to AllowTransfer;
+    dependency replayCase from LocalReconnect to BlueDogScienceRequirements::localTransport;
+
+    part peripheralTrial {
+        doc /* Firmware implementation candidates. Each target keeps its own
+         * hardware identity, image, service test and local recovery decision.
+         * An Embassy executor or a successfully linked library supplies none
+         * of the evidence required to grant motion or activate an update. */
+        attribute checks : String = "tools/peripherals/check.sh";
+        part receiver {
+            attribute sources : String = "projects/ais/firmware";
+            doc /* Receive only. A decoded frame cannot establish coverage
+             * during a gap in input samples or a receiver restart. */
+        }
+        part anemometer {
+            attribute sources : String = "projects/wind/firmware";
+            doc /* Keep sensor frame, capture time, reciprocal path quality
+             * and validity distinct from VC1 motion and flow corrections.
+             * A legacy vector alone cannot stand in for four path speeds. */
+        }
+        part actuator {
+            attribute sources : String = "projects/servo/firmware";
+            attribute motor : String = BlueDogScienceBudget::servoHardware.motorSku;
+            doc /* Both axes need their own settings and fresh local authority.
+             * A simulated alternate motor does not authorize its use here. */
+        }
+        part supervisor {
+            attribute sources : String = "libraries/boot";
+            doc /* Independent boot selection and transfer service. Preserve
+             * prior image and inhibits through interrupted staging and trial.
+             * Local recovery must work with the network absent. */
+        }
+    }
+    dependency listens from peripheralTrial::receiver to BlueDogScience::vessel::rotatingMast::ais;
+    dependency senses from peripheralTrial::anemometer to BlueDogScience::vessel::rotatingMast::wind;
+    dependency trims from peripheralTrial::actuator to BlueDogScience::vessel::wingDrive::s1;
+    dependency steers from peripheralTrial::actuator to BlueDogScience::vessel::rudderDrive::s1;
+    dependency transfer from peripheralTrial::supervisor to TrialAndCommit;
+    dependency recoveryCase from peripheralTrial::supervisor to FailedTrial;
+
     dependency telemetry from RoutineAndBatch to BlueDogScienceRequirements::dataService;
     dependency installation from TrialAndCommit to BlueDogScienceRequirements::firmwareService;
     dependency rollback from FailedTrial to BlueDogScienceRequirements::firmwareService;

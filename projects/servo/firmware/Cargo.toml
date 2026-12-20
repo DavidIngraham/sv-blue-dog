@@ -1,0 +1,13 @@
+[package]
+name = "blue-s1"
+version.workspace = true
+edition.workspace = true
+publish.workspace = true
+[features]
+default = []
+g431 = ["dep:embassy-stm32", "dep:cortex-m"]
+
+[dependencies]
+libm.workspace = true
+cortex-m = { workspace = true, optional = true }
+embassy-stm32 = { workspace = true, optional = true, features = ["stm32g431cb"] }

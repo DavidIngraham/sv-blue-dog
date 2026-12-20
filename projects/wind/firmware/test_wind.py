@@ -104,6 +104,28 @@ def packet(seq, stamp, cmd=2, status=0, payload=b""):
     )
 
 
+@pytest.mark.parametrize("swap", [False, True])
+def test_edges(swap):
+    """Check opt-in W1G edge ordering, stale frames and failed acquisitions."""
+    cmd = 7 + 16 * swap
+    assert command("edges", swap) == bytes([165, cmd, 255 - cmd])
+    values = (0.875, 1.125, -3.125, -2.875, 0.25, 10.0)
+    p = packet(8, 2000, cmd, payload=struct.pack("<6f", *values))
+    record, _ = decode(p, cmd)
+    assert record["path_mps"] == values[:4]
+    for bad in (
+        p[:-1],
+        p[:-1] + bytes([p[-1] ^ 1]),
+        packet(8, 2000, cmd, payload=struct.pack("<6f", 2.0, 0.0, *values[2:])),
+        packet(8, 2000, cmd, 32, payload=struct.pack("<6f", *values)),
+    ):
+        with pytest.raises(ValueError):
+            decode(bad, cmd)
+    with pytest.raises(ValueError):
+        decode(p, cmd, record)
+    assert "path_mps" not in decode(packet(8, 2000, cmd, 32), cmd)[0]
+
+
 def test_uart():
     """Handle wrap, stale time, checksum faults and short diagnostic responses."""
     assert command("step", True) == bytes([165, 19, 236])

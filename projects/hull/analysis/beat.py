@@ -77,7 +77,7 @@ def gearbox(base, p, name):
         base, p, "original" if name == "legacy" else "margin", pilot="combined"
     )
     w = j["worm"]
-    if w["ratio"] != 5 * 6 * 6 or j["integrated"]["motor"] != "DFRobot FIT1034":
+    if w["ratio"] != p["wheelTeeth"] * p["ratioStage"] or j["integrated"]["motor"] != "DFRobot FIT1034":
         raise ValueError("Expected S1 2804 wing and 180:1 reduction")
     if name in ("planet", "dynamic", "braked"):
         brake = name == "braked"

@@ -1,4 +1,5 @@
 import React, { useState } from "react";
+import { Atlas } from "./Atlas.jsx";
 
 const reasons = [
   "Within limits",
@@ -30,9 +31,24 @@ function checksum(data) {
   return h;
 }
 const point = ([x, y]) => x + "," + -y;
-export function Reach({ r, reaches, start, close, plot }) {
+export function Reach({
+  r,
+  reaches,
+  start,
+  close,
+  plot,
+  atlas,
+  sim,
+  batch,
+  selectScene,
+  map,
+}) {
   const [draft, set] = useState(() =>
-    structuredClone(r.job.reach ?? reaches["Gorge ENC"] ?? reaches.bar),
+    structuredClone(
+      map && atlas
+        ? reaches[atlas.sites[0].name]
+        : (r.job.reach ?? reaches["Gorge ENC"] ?? reaches.bar),
+    ),
   );
   const [risk, shade] = useState(true);
   const [error, warn] = useState("");
@@ -107,6 +123,24 @@ export function Reach({ r, reaches, start, close, plot }) {
       warn(e.message);
     }
   }
+  if (draft.region && atlas)
+    return (
+      <Atlas
+        {...{
+          r,
+          atlas,
+          sim,
+          batch,
+          selectScene,
+          reaches,
+          start,
+          close,
+          plot,
+          reasons,
+          legacy: update,
+        }}
+      />
+    );
   const cells = [];
   for (let j = 0; j < 48; j++)
     for (let i = 0; i < 64; i++) {

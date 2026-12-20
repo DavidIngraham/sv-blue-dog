@@ -2,7 +2,15 @@
 
 This is a **host-tested prototype** for the [firmware service](../../models/vehicle/architecture/firmware-service.sysml) and [trial and rollback scenarios](../../models/science/updates.sysml). It exercises an application or a replaceable second stage behind an independent supervisor. It has no authority to activate a vessel update.
 
-## How it works
+## Rust entry
+
+Run [the peripheral checks](../../tools/peripherals/README.md). The [Rust service](src/lib.rs) owns one reset-scoped authorization state. The [protected board adapters](src/stm32.rs) provide the U575 Embassy flash driver, a narrow WL33 ST HAL boundary, bounded asynchronous UART exchanges and a one-shot independent watchdog. The platform must verify partition protection, provision separate public keys, keep a unique epoch and implement the supervisor. Do not construct a second service to bypass a failed arm or write attempt.
+
+Use `Config::factory` during isolated factory provisioning. At reset call `Partitions::acquire`, `Service::open` and `verified_slot`. The BDU1 handler checks maintenance before mutating flash. An accepted trial requires local handoff even after a lost UART reply. `vector` reauthenticates the signed extent and checks the stack and entry address. Only `local_confirm` can seal an observed trial. Reset after any commit attempt. Rust uses SHA-256 and strict Ed25519 verification from maintained RustCrypto and ed25519-dalek libraries.
+
+The [signed software fixtures](tests/reset.rs) reproduce the Python host wire format. They exercise rejected and stale grants, malformed frames, torn mutations, deadline expiry during observation and independent re-selection. Each of 593 durable byte prefixes for each of three program widths (4, 8 and 16 bytes) runs through two resets. The synthetic slots are 256 bytes and the signed artifacts use 208 bytes. The larger C fixture and GCC sizes below describe historical software evidence.
+
+## How the reference selector works
 
 The [C core](boot.c) uses four isolated logical regions. Two hold complete images. Two retain alternate confirmed selectors. Factory provisioning starts with signed slot zero and blank selectors. At reset the supervisor picks the highest valid sealed version and verifies the exact signed image again. Missing selectors, ambiguous version or a mismatched selected image return −1 for recovery. Do not jump on failure.
 
@@ -18,7 +26,7 @@ With GCC on PATH or CC set, run `uv run python -m pytest -q -s libraries/boot`. 
 
 Arm GCC 13.2.1 at -Os produced 984 bytes of selector object text for Cortex-M0+ and 992 for M33. The context occupies 96 bytes on M0+. These figures exclude runtime helpers, cryptography, drivers, application and recovery code. Run [arm.sh](../../projects/ais/analysis/arm.sh) from the checkout root.
 
-## STM32 integration
+## STM32 reference integration
 
 Run [fetch.sh](fetch.sh) once in Linux or WSL from the checkout root. It downloads specific revisions into build/analysis/boot/deps and checks each archive digest on download. Run [build.sh](build.sh) there, then run the Python tests in the normal project environment. The [service tests](test_service.py) require those sources and otherwise skip. They execute the C verifier with native GCC, Python-signed artifacts and simulated memory. They cover wrong targets, keys, stale grants, failed confirmation, transfer retries, reset, tampering and successful activation.
 

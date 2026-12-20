@@ -12,7 +12,15 @@ def test_repository_markdown_links_resolve():
     pages = [
         ROOT / "README.md",
         ROOT / "TESTING.md",
+        *ROOT.joinpath("brand").rglob("README.md"),
         ROOT / "libraries/README.md",
+        ROOT / "libraries/boot/README.md",
+        ROOT / "tools/peripherals/README.md",
+        ROOT / "projects/shore/README.md",
+        ROOT / "projects/shore/API.md",
+        ROOT / "projects/shore/web/README.md",
+        ROOT / "projects/shore/edge/README.md",
+        *ROOT.joinpath("reviews", "sea_trials").glob("*.md"),
         *ROOT.joinpath("projects").glob("*/cad/**/*.md"),
         *ROOT.joinpath("projects").glob("*/analysis/**/*.md"),
         *ROOT.joinpath("projects").glob("*/firmware/**/*.md"),
@@ -85,6 +93,8 @@ def test_rendered_internal_links_and_fragments_resolve(rendered_site):
             if url.scheme or url.netloc:
                 continue
             target = (page.parent / unquote(url.path)).resolve() if url.path else page
+            if target.is_dir() and url.path.endswith("/"):
+                target = (target / "index.html").resolve()
             if target not in pages or (
                 url.fragment and unquote(url.fragment) not in pages[target].ids
             ):
@@ -103,7 +113,7 @@ def test_science_is_the_published_design(rendered_site):
         archived = (pages / "archive" / f"{page}.md").read_text(encoding="utf-8")
         assert "sysml-report" not in source
         assert "Gorge baseline" in archived
-        for number in range(1, 28):
+        for number in range(1, 38):
             assert f"{prefix}{number:03d}" in source
     architecture = (pages / "architecture.md").read_text(encoding="utf-8")
     assert "rotatingMast" in architecture and "labCarrier" in architecture
@@ -128,6 +138,12 @@ def check_public_site(site):
 
     info = json.loads((site / "build.json").read_text())
     assert info["modelScope"] == "SC-01"
+    for name in ("index.html", "mission-simulation.html"):
+        text = (site / name).read_text(encoding="utf-8")
+        assert 'href="watch/"' in text and 'href="fleet/?boats=3"' in text
+    from tools.shore.pages import verify
+
+    verify(site, info["demonstrations"])
     for page in ("index", "mission-simulation", "simulation-studies"):
         assert 'href="sail.html"' in (site / f"{page}.html").read_text(encoding="utf8")
         assert 'href="solar.html"' in (site / f"{page}.html").read_text(encoding="utf8")
@@ -174,12 +190,14 @@ def check_public_site(site):
         ), page
         if page.name != "archive.md":
             assert "Gorge Challenge" not in article, page
-    for asset in ("blue-dog.svg", "masthead.css"):
-        assert (site / "assets" / asset).is_file()
+    assert (site / "assets/masthead.css").is_file()
+    for asset in ("blue-dog.svg", "blue-dog-small-on-blue.svg"):
+        expected = (ROOT / "brand" / asset).read_bytes()
+        assert (site / "assets" / asset).read_bytes() == expected
     for name, prefix in (("index.html", ""), ("methods/modeling.html", "../")):
         html = (site / name).read_text(encoding="utf8")
         assert f'src="{prefix}assets/blue-dog.svg"' in html
-        assert f'href="{prefix}assets/blue-dog.svg"' in html
+        assert f'href="{prefix}assets/blue-dog-small-on-blue.svg"' in html
         assert f'href="{prefix}assets/masthead.css"' in html
         assert f'href="{prefix}restarting-sv-blue-dog.html"' in html
     pages = site / "imports/docs"

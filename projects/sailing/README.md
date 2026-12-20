@@ -1,5 +1,21 @@
 # Sailing simulator
 
+## Regional chart and drawing
+
+Open the solar simulator and choose **Reach map**. Select a starting point, inspect the proposed track, choose a destination or pick a closer point on the chart. **Local chart** shows the detailed onboard cells. A displayed track can still be withheld by the mission guard. The six starts, both endpoints and chart transition logic share [one offline BD02 package](../../evidence/course/hood-lyle/README.md). No authority to launch follows from this software trial.
+
+The 960 mm and 720 mm kits follow [the linked SC-01 assembly](../hull/cad/SC01/Assembly-index.json) with 1,033 and 1,043 native bodies. The 37-body radio, X sheets and W1G move with the mast. R1 and the output clamps move with the helm. The [viewer export](../hull/analysis/rig_view.py) verifies sources and body bounds, then reduces drawing detail for the browser. It uses the matching STEP to recover the helm housing when the native OBJ triangulation omits it.
+
+For each kit the [installed load](../hull/cad/SC01/Checks.json) includes provisions. The 23.984 and 24.003 kg of raw solids become 25.592 and 25.618 kg in the installed simulation. The solver uses the selected mass, center of gravity, inertia, trim and waterline, with probe position, [actuator inertia](../servo/cad/Inertia.json) and seal drag matched to the kit. The 21.04 kg [control loading](../hull/analysis/fixtures/sea/load-cases.json) remains available for reference experiments. The wave and aerodynamic force calculations retain the reference flow models. The water trial, calibration and structural gates remain open.
+
+The [local station](../shore/web/README.md) can run this same engine with its chart and production mesh. The station's operator view receives messages through the simulated link. The split-screen vessel uses simulator truth, so a link outage need not freeze the boat.
+
+Run `uv run python -m projects.hull.analysis.rig_view` after changing the source assemblies. Regeneration needs the measured SolidCraft CLI version, with `fast-simplification==0.1.13` installed in `.tools/mesh-export` or the active Python environment. Normal publishing needs neither. A stale retained display fails the binding. Verify a published local build with `BLUE_BROWSER=chrome node projects/sailing/replay/hood-lyle-check.mjs build/site/solar.html build/analysis/browser`.
+
+From this package, run `cargo test --locked`, `cargo check --locked --no-default-features --lib`, then `cargo build --locked --release --no-default-features --features region-bench --bin u575 --target thumbv8m.main-none-eabihf`. The U575 bench linked 181,256 bytes of text and 113,288 bytes of static RAM. Static allocations include 76,288 bytes of search scratch and 18,592 bytes for the passage and cache storage. The external image is excluded. Earlier disassembly suggested about 26 kB of boot and 7 kB of loop stack frames. These are estimates from individual prologues. Actual watermark, nested calls, interrupts, timing, fragmentation and media faults still require target testing.
+
+[BLUE_CHART](src/region_bench.rs) is a debugger-fed ReadAt mailbox. Wait for startup before writing its configuration, then submit the fresh mission key in BLUE_IO last. Return the requested byte range, received length and matching serial acknowledgement, in that order. The bench clears old words at boot, consumes authorization once and inhibits on a read timeout. It has no authenticated arming, live media update, persistent authority epoch or measured bus deadline. The [reader and planner](src/region.rs) need a real bounded-latency read implementation and independently approved immutable package identity before live use.
+
 ## H1 sailing lab
 
 After the toolchain setup below, run these commands from the repository root.

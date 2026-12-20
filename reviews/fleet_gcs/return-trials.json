@@ -1,0 +1,677 @@
+{
+  "study": "SC-01 protected home leg after transit and five continuous seconds in the selected disk",
+  "scope": "Deterministic software comparison. A second instance uses only guarded direct objectives at the same timestamps. Both instances share the controller and sensor models. This does not establish physical arrival or award science credit.",
+  "date": "2026-12-19",
+  "node": "v24.24.0",
+  "model": "SC-01-PV2-960",
+  "installedKg": 25.591801430769582,
+  "chartRevision": 1,
+  "localAxes": "East and north metres relative to launch. Times in vessel milliseconds. Wind and current in m/s. Height in m. Heading in radians counter-clockwise from east.",
+  "homeEN": [
+    0,
+    0
+  ],
+  "regionOriginEN": [
+    -7299.256250711172,
+    972.9569520441083
+  ],
+  "sampleMs": 100,
+  "equality": "Ordered time, terminal state, controller estimate, actuator command and physical position. JSON rows with a trailing line feed per comparison.",
+  "sha256": {
+    "solver": "124a07c31fc0a90d1129dd4d45058e36970b334c9af26cb1596954f459112a8c",
+    "cartridge": "5d974b668a888eca37e90f804baf315150f992fbdc865ecc77b169a828c99525",
+    "chart": "165c3c19a68faa4798ecf1bacd16d3544163177d42d02721faeff83378c4c434",
+    "cad": "5052a5548f406d73f1c383ae28edc9a467e7b9a0b5172a69350798ed4f4a7cec",
+    "load": "28c90a1872a1f3d237d5cbd1a38d23d6b9b3672bae57c9031c9f131e7f631413",
+    "comparator": "acc9af23b3274b6d58505cd79bcdd6600e5ff974711337cc9871361da3c10517",
+    "host": "762a027aba41fc96885e01dd733470c5c8c05e6644cc219cdd0918455bfc5309",
+    "engine": "edb71bf5effe7d2c84b7e1bf5e670a8587a7250d6357a621401ed5b0229bac78"
+  },
+  "trials": [
+    {
+      "mode": "installed",
+      "settings": {
+        "site": "Hood River Bridge",
+        "wind": 6.7,
+        "cross": 0,
+        "flow": -0.18,
+        "drift": 0,
+        "wave": 0.07070687637101031,
+        "period": 1.1160642777199676,
+        "swell": 0.06838616362275868,
+        "swellPeriod": 1.0915080270957616,
+        "duration": 900
+      },
+      "seed": 4201,
+      "goal": {
+        "lat_deg": 45.715,
+        "lon_deg": -121.4934849,
+        "radius_m": 20,
+        "dwell_s": 5
+      },
+      "transitions": [
+        {
+          "phase": "accepted",
+          "ms": 8000,
+          "pos": [
+            7.85,
+            -0.02
+          ],
+          "courseTarget": [
+            120,
+            0
+          ],
+          "mode": "Sail",
+          "fault": "None",
+          "nav": true,
+          "reason": 0
+        },
+        {
+          "phase": "transit",
+          "ms": 8100,
+          "pos": [
+            7.97,
+            -0.01
+          ],
+          "courseTarget": [
+            40,
+            0
+          ],
+          "mode": "Sail",
+          "fault": "None",
+          "nav": true,
+          "reason": 0
+        },
+        {
+          "phase": "degraded",
+          "ms": 10700,
+          "pos": [
+            10.71,
+            -0.04
+          ],
+          "courseTarget": [
+            40,
+            0
+          ],
+          "mode": "Drift",
+          "fault": "None",
+          "nav": true,
+          "reason": 0
+        },
+        {
+          "phase": "reacquire",
+          "ms": 16700,
+          "pos": [
+            11.65,
+            3.4
+          ],
+          "courseTarget": [
+            40,
+            0
+          ],
+          "mode": "Sail",
+          "fault": "None",
+          "nav": true,
+          "reason": 0
+        },
+        {
+          "phase": "degraded",
+          "ms": 17700,
+          "pos": [
+            11.95,
+            2.99
+          ],
+          "courseTarget": [
+            40,
+            0
+          ],
+          "mode": "Drift",
+          "fault": "None",
+          "nav": true,
+          "reason": 0
+        },
+        {
+          "phase": "reacquire",
+          "ms": 18700,
+          "pos": [
+            12.11,
+            2.61
+          ],
+          "courseTarget": [
+            40,
+            0
+          ],
+          "mode": "Sail",
+          "fault": "None",
+          "nav": true,
+          "reason": 0
+        },
+        {
+          "phase": "degraded",
+          "ms": 29500,
+          "pos": [
+            14.5,
+            3.9
+          ],
+          "courseTarget": [
+            40,
+            0
+          ],
+          "mode": "Drift",
+          "fault": "None",
+          "nav": true,
+          "reason": 0
+        },
+        {
+          "phase": "reacquire",
+          "ms": 31300,
+          "pos": [
+            14.5,
+            3.12
+          ],
+          "courseTarget": [
+            40,
+            0
+          ],
+          "mode": "Sail",
+          "fault": "None",
+          "nav": true,
+          "reason": 0
+        },
+        {
+          "phase": "loiter",
+          "ms": 46900,
+          "pos": [
+            20.02,
+            0.81
+          ],
+          "courseTarget": [
+            39.82,
+            -10.4
+          ],
+          "mode": "Sail",
+          "fault": "None",
+          "nav": true,
+          "reason": 0
+        },
+        {
+          "phase": "return",
+          "ms": 51900,
+          "pos": [
+            21.67,
+            -0.55
+          ],
+          "courseTarget": [
+            0,
+            0
+          ],
+          "mode": "Sail",
+          "fault": "None",
+          "nav": true,
+          "reason": 0
+        },
+        {
+          "phase": "interrupted",
+          "ms": 262600,
+          "pos": [
+            -81.87,
+            3.75
+          ],
+          "courseTarget": [
+            0,
+            0
+          ],
+          "mode": "Retrieve",
+          "fault": "Stale",
+          "nav": false,
+          "reason": 0
+        }
+      ],
+      "firstDriftInThirtySecondSamples": {
+        "phase": "return",
+        "ms": 141900,
+        "nav": true,
+        "pos": [
+          -29.13,
+          0.72
+        ],
+        "centerM": 69.14,
+        "homeM": 29.14,
+        "dwellMs": 0,
+        "courseTarget": [
+          0,
+          0
+        ],
+        "wattsHours": 350.63,
+        "mode": "Drift",
+        "helmHeading": 0,
+        "windConfidence": 0.6463767886161804,
+        "windAgeMs": 2300,
+        "fault": "None",
+        "reason": 0
+      },
+      "nearestObservedEstimateM": 5.14,
+      "nearest": {
+        "ms": 101100,
+        "estimate": [
+          -3.130274772644043,
+          -4.079695701599121
+        ],
+        "truth": [
+          -3.1120349574166712,
+          -4.541651250931056
+        ],
+        "navAgeMs": 50,
+        "mode": "Sail",
+        "enabled": true
+      },
+      "lostGrantWindowsMs": [
+        {
+          "start": 55100,
+          "end": 55500
+        },
+        {
+          "start": 97900,
+          "end": 99100
+        },
+        {
+          "start": 102700,
+          "end": 102900
+        },
+        {
+          "start": 136500,
+          "end": 139700
+        },
+        {
+          "start": 140700,
+          "end": 146700
+        },
+        {
+          "start": 148700,
+          "end": 148900
+        },
+        {
+          "start": 154900,
+          "end": 155300
+        },
+        {
+          "start": 191900,
+          "end": 192500
+        },
+        {
+          "start": 193500,
+          "end": 195900
+        },
+        {
+          "start": 196900,
+          "end": 199900
+        },
+        {
+          "start": 203100,
+          "end": 203300
+        },
+        {
+          "start": 241500,
+          "end": 242100
+        },
+        {
+          "start": 243100,
+          "end": 243500
+        }
+      ],
+      "terminal": "await_team",
+      "terminalMs": 277600,
+      "targets": [
+        {
+          "ms": 8000,
+          "target": [
+            39.99837112426758,
+            0
+          ]
+        },
+        {
+          "ms": 46900,
+          "target": [
+            39.81549072265625,
+            -10.398391723632812
+          ]
+        },
+        {
+          "ms": 51900,
+          "target": [
+            0,
+            0
+          ]
+        }
+      ],
+      "frames": 2696,
+      "traceSha256": "860827a4f585e176854f81cc6fb3480e8aed8d7762b67c2ecf15055a09ab2394"
+    },
+    {
+      "mode": "flat",
+      "settings": {
+        "site": "Hood River Bridge",
+        "wind": 6.7,
+        "cross": 0,
+        "flow": -0.18,
+        "drift": 0,
+        "wave": 0,
+        "period": 1.1160642777199676,
+        "swell": 0,
+        "swellPeriod": 1.0915080270957616,
+        "duration": 900
+      },
+      "seed": 4201,
+      "goal": {
+        "lat_deg": 45.715,
+        "lon_deg": -121.4934849,
+        "radius_m": 20,
+        "dwell_s": 5
+      },
+      "transitions": [
+        {
+          "phase": "accepted",
+          "ms": 8000,
+          "pos": [
+            8.29,
+            -0.17
+          ],
+          "courseTarget": [
+            120,
+            0
+          ],
+          "mode": "Sail",
+          "fault": "None",
+          "nav": true,
+          "reason": 0
+        },
+        {
+          "phase": "transit",
+          "ms": 8100,
+          "pos": [
+            8.41,
+            -0.18
+          ],
+          "courseTarget": [
+            40,
+            0
+          ],
+          "mode": "Sail",
+          "fault": "None",
+          "nav": true,
+          "reason": 0
+        },
+        {
+          "phase": "loiter",
+          "ms": 18100,
+          "pos": [
+            20.05,
+            -0.05
+          ],
+          "courseTarget": [
+            41.07,
+            -10.35
+          ],
+          "mode": "Sail",
+          "fault": "None",
+          "nav": true,
+          "reason": 0
+        },
+        {
+          "phase": "return",
+          "ms": 23100,
+          "pos": [
+            24.88,
+            -2.17
+          ],
+          "courseTarget": [
+            0,
+            0
+          ],
+          "mode": "Sail",
+          "fault": "None",
+          "nav": true,
+          "reason": 0
+        },
+        {
+          "phase": "interrupted",
+          "ms": 545900,
+          "pos": [
+            63.24,
+            -417.42
+          ],
+          "courseTarget": [
+            0,
+            0
+          ],
+          "mode": "Retrieve",
+          "fault": "Domain",
+          "nav": true,
+          "reason": 9
+        }
+      ],
+      "firstDriftInThirtySecondSamples": {
+        "phase": "return",
+        "ms": 53100,
+        "nav": true,
+        "pos": [
+          14.41,
+          -19.19
+        ],
+        "centerM": 31.98,
+        "homeM": 24,
+        "dwellMs": 0,
+        "courseTarget": [
+          0,
+          0
+        ],
+        "wattsHours": 350.73,
+        "mode": "Drift",
+        "helmHeading": 0,
+        "windConfidence": 0.6073772311210632,
+        "windAgeMs": 17700,
+        "fault": "None",
+        "reason": 0
+      },
+      "nearestObservedEstimateM": 20.86,
+      "nearest": {
+        "ms": 43600,
+        "estimate": [
+          16.984689712524414,
+          -12.115043640136719
+        ],
+        "truth": [
+          16.978826668687475,
+          -12.004165583522973
+        ],
+        "navAgeMs": 50,
+        "mode": "Drift",
+        "enabled": false
+      },
+      "lostGrantWindowsMs": [
+        {
+          "start": 25300,
+          "end": 27100
+        },
+        {
+          "start": 36500,
+          "end": 545900
+        }
+      ],
+      "terminal": "await_team",
+      "terminalMs": 560900,
+      "targets": [
+        {
+          "ms": 8000,
+          "target": [
+            39.99837112426758,
+            0
+          ]
+        },
+        {
+          "ms": 18100,
+          "target": [
+            41.06607437133789,
+            -10.345046997070312
+          ]
+        },
+        {
+          "ms": 23100,
+          "target": [
+            0,
+            0
+          ]
+        }
+      ],
+      "frames": 5529,
+      "traceSha256": "26fb2219fc14c23d7dcd24d57a1e7f644b80d2e82c2e7400e744cbfc309c6b2e"
+    },
+    {
+      "mode": "light-flat",
+      "settings": {
+        "site": "Hood River Bridge",
+        "wind": 3,
+        "cross": 0,
+        "flow": -0.18,
+        "drift": 0,
+        "wave": 0,
+        "period": 1.1160642777199676,
+        "swell": 0,
+        "swellPeriod": 1.0915080270957616,
+        "duration": 900
+      },
+      "seed": 4201,
+      "goal": {
+        "lat_deg": 45.715,
+        "lon_deg": -121.4934849,
+        "radius_m": 20,
+        "dwell_s": 5
+      },
+      "transitions": [
+        {
+          "phase": "accepted",
+          "ms": 8000,
+          "pos": [
+            4.48,
+            -0.11
+          ],
+          "courseTarget": [
+            120,
+            0
+          ],
+          "mode": "Sail",
+          "fault": "None",
+          "nav": true,
+          "reason": 0
+        },
+        {
+          "phase": "transit",
+          "ms": 8100,
+          "pos": [
+            4.54,
+            -0.12
+          ],
+          "courseTarget": [
+            40,
+            0
+          ],
+          "mode": "Sail",
+          "fault": "None",
+          "nav": true,
+          "reason": 0
+        },
+        {
+          "phase": "loiter",
+          "ms": 42200,
+          "pos": [
+            20.07,
+            -0.06
+          ],
+          "courseTarget": [
+            40.53,
+            -10.39
+          ],
+          "mode": "Sail",
+          "fault": "None",
+          "nav": true,
+          "reason": 0
+        },
+        {
+          "phase": "return",
+          "ms": 47200,
+          "pos": [
+            21.9,
+            -1.3
+          ],
+          "courseTarget": [
+            0,
+            0
+          ],
+          "mode": "Sail",
+          "fault": "None",
+          "nav": true,
+          "reason": 0
+        },
+        {
+          "phase": "interrupted",
+          "ms": 109000,
+          "pos": [
+            -0.32,
+            -12.96
+          ],
+          "courseTarget": [
+            0,
+            0
+          ],
+          "mode": "Retrieve",
+          "fault": "Turn",
+          "nav": true,
+          "reason": 0
+        }
+      ],
+      "nearestObservedEstimateM": 12.21,
+      "nearest": {
+        "ms": 90100,
+        "estimate": [
+          5.866455554962158,
+          -10.709980964660645
+        ],
+        "truth": [
+          5.959233694482876,
+          -10.600190265485503
+        ],
+        "navAgeMs": 50,
+        "mode": "Sail",
+        "enabled": true
+      },
+      "lostGrantWindowsMs": [],
+      "terminal": "await_team",
+      "terminalMs": 124000,
+      "targets": [
+        {
+          "ms": 8000,
+          "target": [
+            39.99837112426758,
+            0
+          ]
+        },
+        {
+          "ms": 42200,
+          "target": [
+            40.53160858154297,
+            -10.386320114135742
+          ]
+        },
+        {
+          "ms": 47200,
+          "target": [
+            0,
+            0
+          ]
+        }
+      ],
+      "frames": 1160,
+      "traceSha256": "df7bdeca75fe446b8fa89af897a20e6b010d959eb0b2da5a6b19ba04d38ba754"
+    }
+  ]
+}

@@ -7,6 +7,13 @@ from tools.boat_analysis.model.runtime import scalar_calculation
 NS = "BlueDogPowerSupervisor::"
 
 
+def test_vc1_inhibited_profile_matches_bench(native_model):
+    """The no-output integration must use the actual PS1 bench profile."""
+    from tools.peripherals.ps1 import PROFILE, render
+
+    assert PROFILE.read_text(encoding="utf-8") == render(native_model)
+
+
 def test_bench_profile_and_bank_assignment(native_model):
     """Check separate installed bank bindings and the actual bench profile."""
     for path, count in [

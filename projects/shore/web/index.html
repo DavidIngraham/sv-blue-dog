@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="color-scheme" content="light" />
+    <title>Columbia River observations · Blue Dog</title>
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      href="/brand/blue-dog-small-on-blue.svg"
+    />
+    <link rel="stylesheet" href="/base.css" />
+    <script type="module" src="/public.js"></script>
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <header>
+      <div class="row">
+        <a class="brand" aria-label="SV Blue Dog" href="/">
+          <picture>
+            <source
+              media="(max-width: 650px)"
+              srcset="/brand/ink/blue-dog-small-white.svg"
+            />
+            <img src="/brand/ink/blue-dog-wide-white.svg" alt="SV Blue Dog" />
+          </picture>
+          <strong>SV Blue Dog</strong>
+        </a>
+        <span class="section">Field observations</span>
+        <div class="grow"></div>
+        <div id="session" class="row"></div>
+      </div>
+    </header>
+    <div id="alerts" role="status" aria-live="polite"></div>
+    <main id="main"><p role="status">Loading approved observations…</p></main>
+    <footer>
+      Blue Dog · Columbia River, Oregon and Washington<span
+        >All times UTC · Geographic display only</span
+      >
+    </footer>
+    <noscript>This dashboard needs JavaScript. Enable it and reload.</noscript>
+  </body>
+</html>

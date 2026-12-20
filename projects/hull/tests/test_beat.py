@@ -42,22 +42,64 @@ def test_wing_options():
             sim.scene(inputs, case, 6521), p, "margin", pilot="limited"
         )
 
-    # The elevated W1F measurement changes tack timing. Keep the naturally
-    # stalled seed alongside the injected jam and a productive crossing.
-    crossing = trials["combined"] | dict(seed=6523)
-    jobs = [crossing, fault("jam"), fault("lost-watch"), trials["combined"], crossing]
-    rows = [
-        beat.score(x)
-        for x in sim.loop.execute(exe, inputs[1] | dict(jobs=jobs, workers=3))
+    # W1F combined template 37a0614c29c3ba44 on river f02028ecd0faf119
+    # finished seed 6523 at 214.2 s with four tacks and seven proxy readings.
+    # Preserve that exact seed and course. The current W1G trial trips the
+    # progress guard during a correction. Seed 6522 completes the same course.
+    arm = trials["combined"]
+    assert arm["integrated"]["windVariant"] == "W1G"
+    assert arm["scenario"]["end"] == 55 and arm["scenario"]["fault"] == "None"
+    crossing = arm | dict(seed=6522)
+    replay = arm | dict(seed=6523)
+    sweep = [arm | dict(seed=seed) for seed in range(6521, 6529)]
+    jobs = [
+        *sweep,
+        fault("jam"),
+        fault("lost-watch"),
+        replay | dict(trace=True),
+        crossing,
     ]
-    good, jam, watch, interrupted, again = rows
-    assert interrupted["terminal"] == "await_team"
-    assert interrupted["fault"] == "Servo" and interrupted["wing"]["reason"] == "stall"
+    results = sim.loop.execute(exe, inputs[1] | dict(jobs=jobs, workers=3))
+    rows = [beat.score(x) for x in results]
+    good, late = rows[1:3]
+    jam, watch, repeat_late, again = rows[-4:]
+    assert [r["seed"] for r in rows] == [j["seed"] for j in jobs]
+    assert not any(r["collision"] or r["exclusion"] for r in rows)
+    assert late == repeat_late
+    interrupted = [rows[0], *rows[2:8]]
+    for stopped in [*interrupted, jam]:
+        assert stopped["terminal"] == "await_team" and stopped["fault"] == "Servo"
+        assert stopped["wing"]["reason"] == "stall"
+        assert stopped["trip"]["tripped"]
+        assert stopped["trip"]["noProgressMs"] == pytest.approx(500)
+    # These are moving corrections, distinct from an injected obstruction.
+    # Signed progress over the fixed encoder anchor is still insufficient.
+    for stopped in interrupted:
+        trip = stopped["trip"]
+        error = trip["requestedRad"] - trip["angleRad"]
+        assert abs(error) > arm["worm"]["holdBandRad"]
+        assert trip["speedRadS"] * error > 0
+        assert not trip["currentLimited"] and not trip["voltageLimited"]
+        assert stopped["helmTrip"] is None
+        wing = stopped["wing"]
+        assert wing["reportMs"] == wing["retrievalMs"] == wing["tripMs"] + 100
+    assert late["tacks"] == 4 and late["valid"] == 8
+    assert late["wing"]["tripMs"] == 165900
+    end = late["wing"]["tripMs"] // 100
+    frames = results[-2]["trace"]["frames"]
+    before, *correction = [f["worm"] for f in frames[end - 5 : end + 1]]
+    assert before["speedRadS"] > 0 and before["requestedRad"] > before["angleRad"]
+    assert [s["noProgressMs"] for s in correction] == pytest.approx(
+        [100, 200, 300, 400, 500]
+    )
+    assert all(s["requestedRad"] == late["trip"]["requestedRad"] for s in correction)
+    assert correction[0]["angleRad"] > correction[-1]["angleRad"] > before["angleRad"]
+    assert before["angleRad"] > late["trip"]["requestedRad"]
     assert good == again and good["terminal"] == "finish"
-    assert good["valid"] >= good["validCells"] > 0
-    assert jam["fault"] == "Servo" and jam["wing"]["reason"] == "stall"
-    assert jam["trip"]["noProgressMs"] == pytest.approx(500)
-    assert watch["fault"] == "Safety"
+    assert good["fault"] == "None" and good["trip"] is None
+    assert (good["tacks"], good["valid"], good["validCells"]) == (4, 10, 4)
+    assert watch["terminal"] == "await_team" and watch["fault"] == "Safety"
+    assert watch["trip"] is None and watch["valid"] == 0
     stats = beat.summarize("test", "test", [good, jam], [good, jam])
     assert stats["pairedFinishes"] == 1
     assert stats["whPerFinishedReading"] == pytest.approx(

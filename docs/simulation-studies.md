@@ -8,7 +8,13 @@ The [HAB and methane research study](ecological-sampling.md) uses literature and
 
 ## How much does the chart change a sampling leg?
 
-The [installed simulator](https://davidingraham.github.io/sv-blue-dog/solar.html) uses [NOAA chart features](../evidence/course/2026-10-11/sources.json) near 45.694785° N, 121.682784° W. In 3,072 two-metre cells the chart gives 1,076 land cells and 1,996 wet cells with lower depth bounds of 1.8 or 3.6 m. Chart depth is a conservative proxy for scoring. I test a shoreline shifted 3 m west and 2 m north, a 25 cm depth reduction, a 15 cm stage overestimate and an unreported vegetation patch. These are sensitivity cases. The true errors and local gauge transfer remain unknown.
+The [installed simulator](https://davidingraham.github.io/sv-blue-dog/solar.html) opens on the Columbia near the Hood River bridge. The [regional dataset](../evidence/course/hood-lyle/sources.json) combines NOAA electronic chart features, a US Geological Survey elevation model and aerial imagery from the National Agriculture Imagery Program. The six 50 m trial lines sample different parts of the reach toward Lyle. Each line starts in local charted water near its namesake. The bridge spans come from chart footprints. Their steelwork is illustrative. The charted drying areas near the Klickitat mouth give a reference outline for Lyle Sandbar. Today's exposed sand can differ with pool level and sediment.
+
+The [offline package](../evidence/course/hood-lyle/columbia.json) spans seven NOAA cells. A directory of 120,558 tile addresses points to 60,505 stored tiles in a 2,254,064-byte file. Each available tile covers 64 by 64 metres at 2 m spacing. The full package belongs on external storage. The [target reader](../projects/sailing/src/region.rs) checks the approved identity and digest before loading a bounded set of tiles. The controller bench image uses 181,256 bytes of program text and 113,288 bytes of static memory against a 192 KiB working budget. I still need measured stack use, storage timing and energy on the actual board.
+
+The six trial lines exercise local starts while a 16.85 km preview tests continuity across the reach. That preview crosses a fairway. It fails the 900-second mission screen before it can authorize a passage. The package has a synthetic clock and no qualified relationship to a live gauge. The [local station trial](architecture.md#what-if-the-cellular-link-disappears) added a small synthetic exclusion near Koberg Beach. The revised package closed 306 previously wet cells. I would still check the source survey, seasonal vegetation and level reference independently.
+
+The **Gorge breeze** comparison below uses the [earlier NOAA chart window](../evidence/course/2026-10-11/sources.json) near 45.694785° N, 121.682784° W. In 3,072 two-metre cells the chart gives 1,076 land cells and 1,996 wet cells with lower depth bounds of 1.8 or 3.6 m. Chart depth is a conservative proxy for scoring. I test a shoreline shifted 3 m west and 2 m north, a 25 cm depth reduction, a 15 cm stage overestimate and an unreported vegetation patch. These are sensitivity cases. The true errors and local gauge transfer remain unknown.
 
 ### How large are the waves in the chart trial?
 
@@ -26,7 +32,7 @@ I used the [Hood River foil simulator](https://usedwatersports.com/downwind-sim/
 | Classic | 12.9 / 0.85 | 1.30 m | 3.2 s | 3.0 | 17° | 0.78–1.45 |
 | Extreme | 17.0 / 1.30 | 1.65 m | 3.6 s | 3.3 | 15° | 0.80–1.35 |
 
-Each benchmark uses 16 components. The reference places one frequency in each uneven bin, weights energy by bin width, and draws a Gaussian heading whose spread increases with the square root of relative frequency. The spectral peak widths are 0.07 below and 0.09 above the peak. Blue Dog matches those linear targets with its own seeded draws. Classic gives about 16 m between deep-water peak crests. The reference also sharpens and skews crests and varies amplitude by position. Blue Dog keeps linear forces and uses broken foam as a visual cue. These are unvalidated stress inputs, excluded from mission release. The ordinary 0.60 m height limit remains in force.
+Each benchmark uses 16 components. The reference places one frequency in each uneven bin, weights energy by bin width, and draws a Gaussian heading whose spread increases with the square root of relative frequency. The spectral peak widths are 0.07 below and 0.09 above the peak. Blue Dog matches those linear targets with its own seeded draws. Classic gives about 16 m between deep-water peak crests. The reference also sharpens and skews crests and varies amplitude by position. The reference run keeps linear forces and uses broken foam as a visual cue. These are unvalidated stress inputs, excluded from mission release. The ordinary 0.60 m height limit remains in force.
 
 I compared PV2 on four pilots and four matched seeds per mode over a 50 m eastbound leg. In the breeze, ordinary guidance finished clear in 16 of 16 cases and chart guidance in 12 of 16, with four maneuver vetoes. The shifted chart gave the same counts. Both modes encountered the hidden vegetation on all 16 attempts. On both Hatchery maps all attempts with the wind-based forcing left the boat model's validity range. In another 96 runs using the reference spectra the release check refused all three configurations. The marginal case ended with 24 waits for assistance and eight model-limit stops. All 64 classic and extreme attempts left the model range. These stops cannot predict capsizing or survival.
 
@@ -52,6 +58,50 @@ Across that matrix, recorded groundings fell from 192 to 32 and vegetation conta
 In a separate release check on seed 1, the open-water boat completed both legs. The planner withheld the prohibited and adverse-current routes. The sandbar looked passable on the chart, but one of four independent return forecasts needed retrieval. SC-006 withheld that departure too. This is why a successful outward simulation cannot establish that a sampling mission is feasible.
 
 Upwind, the controller starts a tack earlier when the bank leaves too little room to turn. Only the selective sampling policy obtained valid readings in these eight seeds per pilot. It collected 78 readings on eight clear finishes, compared with 59 on seven for the same policy without geographic guidance. Including the interrupted attempt, net battery energy per such reading fell from 68.3 to 55.9 mWh. I would repeat this comparison on independent reaches and winds before changing the sampling policy. The same seeds informed the tack adjustment.
+
+### Which rig would I test in the Gorge?
+
+The [960 mm interchangeable rig](../projects/hull/cad/SC01/README.md#interchangeable-gorge-trial) is my ordinary trial candidate. The 1,200 mm reference remains a numerical control. In the [matched comparison](../projects/hull/analysis/fixtures/sea/load-cases.json) I held chord, total rig mass, K1 hull, PV2 panels, S1 planetary drive and stall protection fixed. The current manufacturing fit has a different mass and trim. The shorter wing has 0.32 m² of sail. I lowered the spar and W1G together and used the chord orientation from the assembly to cast the moving solar shadow.
+
+The [trial configuration](../models/science/hull.sysml) uses the exterior of the assembled hull, keel and steering surfaces for buoyancy. Water can collect and drain, foils can lose lift after leaving the water and a submerged rig displaces water and resists motion. The waves retain the station and fetch assumptions above. I added crest sharpening, opposing flow, depth-dependent current, spatial gusts and a synthetic crossing wake. Launch attitude follows the wave phase. These effects have yet to be measured locally.
+
+I ranked three spans and four control settings on four matched seeds per course. First I counted finishes clear of hazards with reserve intact, then tilt and stall trips, valid synthetic readings and battery withdrawal. The [ranking and checks](../reviews/sailing_loop/gorge.json) distinguish those seeds from eight fresh draws per case. Each pilot saw the same forcing for a given seed. A full-height run with the earlier physics produced 79 readings on eight upwind legs. With the new loads, [wind estimation](#what-wind-does-the-wing-tip-see), gust relief and fouling, that became five. Even the direction of a benefit can depend on the model.
+
+I checked a 55 m upwind line in 5.5 m/s wind, a 0.12 m swell and crossing traffic. I applied a separate energy and headway decision before each leg, carrying charge and fouling through the turn. I crossed the two spans and hold times to separate their effects. All four combinations brought all eight boats home. Section counts give each section at most one credit per outward pass. Energy includes both legs.
+
+| Wing, sampling hold / cycle | Readings | Sections of 48 | Mean round trip | Gross draw | Solar input | Net battery |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| 1,200 mm, 6 / 14 s | 5 | 5 | 269 s | 6.925 Wh | 3.892 Wh | 3.033 Wh |
+| 1,200 mm, 8 / 16 s | 4 | 4 | 269 s | 6.919 Wh | 3.895 Wh | 3.025 Wh |
+| 960 mm, 6 / 14 s | 92 | 31 | 284 s | 7.348 Wh | 4.509 Wh | 2.839 Wh |
+| 960 mm, 8 / 16 s | 108 | 32 | 301 s | 7.803 Wh | 4.794 Wh | 3.009 Wh |
+
+The shorter wing accounts for most of the gain. I would use the longer hold for repeated readings and keep the shorter hold available for low charge. At 8 seconds, the four middle sections yielded data on every pass. Neither endpoint did. The lab consumed 6.692 Wh and the drives 0.232 Wh across those eight trips. Extra sunlight during the longer passages offset the increase in gross demand. Net withdrawal fell just 0.8% relative to the full-height reference. Holding the recorded trajectories and loads fixed, a 2.7% reduction in solar input to both boats would erase that margin. The shorter hold on the 960 mm rig could tolerate a 31% reduction on the same basis. I would budget for the higher gross demand until shadow and charging measurements support the credit.
+
+On the [single-leg draws](../reviews/sailing_loop/gorge.csv), both rigs completed eight clear runs. The shorter rig yielded 279 readings against 294. On **Gorge breeze** the selective pilot improved from one to five clear finishes out of eight. Damped steering finished six on the shorter rig, but yielded only one reading across the eight upwind attempts. The optimized selective pilot spent about 70% of its upwind time outside the supported aerodynamic range. I need measured forces for the shorter aspect ratio before I can rely on this ranking.
+
+I also [replayed the 16 upwind legs in the browser solver](../reviews/sailing_loop/gorge-web.json). At full height the native and browser totals were five and two readings. With the 960 mm wing they were 108 and 104. These are single legs without a return. On seed 4203 the starting water heights differed by less than a trillionth of a meter. By 80.6 seconds rudder commands differed slightly. At 125.1 seconds one boat was tacking while the other was still sailing. The directional result survived this test. Exact reading counts depend on the executable and the feedback trajectory.
+
+Neither rig finished a 25-second Hatchery challenge. In **Hatchery sets**, the full-height rig crossed the 63° tilt threshold eight times in eight trials and the shorter rig seven times. The other attempt requested assistance. That threshold stops steering. A diagnostic run can continue to record inversion and recovery. It cannot earn mission credit. The threshold does not predict a capsize. On four shorter-duration checks, increasing the hull integration from 405 to 1,007 cells changed the number of tilt trips from four to three. In **Hatchery classic**, all four tripped within 4.13 seconds and changing the time step from 10 to 5 milliseconds shifted each first trip by at most 10 milliseconds.
+
+The independent static calculation gives a righting arm at 20° heel of 11.3 mm with the tall wing and 13.6 mm with the shorter wing. With a fully sealed rig the calculation found no stable pitch solution from 130° through inversion on the sampled grid. None of six inverted full-height launches in the classic case returned below 20° for two seconds. Self-righting remains open.
+
+Spray and persistent wetting interrupted wind observations. Vegetation added drag and steering load after contact and could shed gradually. A separate surface film attenuated the lab signal and dirt reduced charging. Every hidden weed encounter disqualified the pass even when the boat reached the finish. The combined low-charge and weed cases all requested assistance. I have no field frequencies for these events. The [repeat procedure](../projects/hull/analysis/README.md#repeat-the-gorge-comparison) preserves the assumptions for a future comparison with measurements.
+
+### What happens after the pilot stops?
+
+A steering trip ends the usable trial. I can still follow the passive roll to ask whether a different rig would help after that trip. The [shoulder-float study](../reviews/sailing_loop/storm.md) contains 608 simulated attempts including design screening, ordinary service, stress comparisons, sensitivity checks and passive starts. The matched stress subset uses eight common seeds per condition and a 25-second exposure. The table uses the same revised hydrodynamics for all three configurations.
+
+| Knockdowns in eight attempts | 960 mm | 720 mm | 720 mm with shoulders |
+| --- | ---: | ---: | ---: |
+| Hatchery sets | 5 | 1 | 1 |
+| Marginal | 2 | 0 | 0 |
+| Classic | 8 | 5 | 1 |
+| Extreme | 8 | 6 | 3 |
+
+The two 50 × 70 mm shoulders improved the calculated 20° righting arm of the 720 mm wing from 15.9 to 28.5 mm. Wider floats could trap the boat upside down. At 178° without retained wing air, only 2.24 mm of righting arm remained with the selected pair. I would start with a restrained inversion test. Neither this calculation nor the knockdown count demonstrates recovery at the new [manufacturing weight](../projects/hull/cad/SC01/README.md).
+
+**No stress run earned a valid observation.** Every marginal, classic and extreme run with shoulders crossed the operating limit. Refining the time step and wet-volume calculation moved one peak by 4.39°. Removing the assumed incident pressure gradient changed some peaks by more than 12°. A longer classic exposure produced an additional knockdown. These differences are large enough to require measured wave and motion records before setting an operating limit.
 
 ## What happens when the equipment sails together?
 
@@ -87,7 +137,7 @@ I ran [matched single legs](../projects/hull/analysis/integrated.md#repeat-the-m
 
 At 43.497 s on seed 6521, the drive had spent half a second without the required encoder progress. The winding was at 25.8 °C and the drive reached its 0.45 A command ceiling. The opposing load was 0.760 N·m. After motor drag, static worm loss and shaft friction, only 0.631 N·m was available to start moving. All 23 trips reached the current limit and none reached the voltage limit. In 21 cases the load still exceeded static capacity at the instant of the trip. A finer hull step changed two counts in the total, so I would use this test to identify a mechanism rather than estimate a failure probability.
 
-The [sizing calculation](../models/science/budget.sysml) assumes 80% efficiency for the whole transmission. I1 passes that value to the stage ahead of the inherited worm, which reduces combined efficiency to 23.6% at rest and 29.6% in motion. The [gear train](../projects/servo/cad/README.md) remains undesigned. The 65% sensitivity also permits backdriving. I would measure breakaway torque, running loss and holding slip under load before choosing a larger motor.
+The [sizing calculation](../models/science/budget.sysml) assumes 80% efficiency for the whole transmission. I1 passes that value to the stage ahead of the inherited worm, which reduces combined efficiency to 23.6% at rest and 29.6% in motion. I use this as a comparison for the [S1 cartridge design](../projects/servo/cad/README.md). The 65% sensitivity also permits backdriving. I would measure breakaway torque, running loss and holding slip under load before choosing a larger motor.
 
 ### Which pilot makes better use of the battery?
 
@@ -150,6 +200,43 @@ I replayed 45 Q16 command and load histories on each drive. All five contenders 
 
 Holding a stationary wing also differs from stopping it. Cutting power at 1.45 rad/s under a 0.75 N·m assisting load produced 0.91° of travel for Q16, 0.94° for the hybrid and 4.83° for the spring brake. The unbraked planetary went to the travel stop. The brake model assumes immediate engagement, and the worm model depends on when backlash closes. These angles need a physical coast test.
 
+### What can the installed drives deliver?
+
+I would test the [direct helm and hollow mast drive](../projects/servo/cad/README.md) with the same 2804 motor and board on both axes. Three planetary stages drive the rudder stock at 99.021∶1. The wing adds one spur pair to leave space for the rotary cables and reaches 182.776∶1. Both drives retain the 500 ms no-progress trip.
+
+For the [matched comparison](../projects/servo/cad/Drive-Checks.json) I held the 960 mm rig, 21.043 kg reference loading, eight weather draws and sampling controller fixed. The second row adds a trial 0.05 N·m of rotary seal resistance at both outputs. The third keeps that resistance and changes the transmissions. Each passage had to authorize an outward leg and reassess its return.
+
+| Transmission assumption | Returns in eight attempts | Valid outward readings on safe returns | Total net Wh | Wh per valid reading |
+|---|---:|---:|---:|---:|
+| 180∶1 wing and 60∶1 worm helm | 8 | 108 | 3.009 | 0.0279 |
+| Same pair with extra seal load | 7 | 77 | 2.741 | 0.0356 |
+| Drawn drives with extra seal load | 8 | 107 | 3.000 | 0.0280 |
+
+The drawn drives recovered the eighth return. The shortfall of one reading relative to the original control is too small to support a ranking. On the separate matched upwind leg, mean drive energy rose from 0.0259 to 0.0296 Wh while mean duration fell from 254 to 250 seconds. Using less total energy on a failed passage would give a misleading impression of efficiency.
+
+Holding 0.1875 N·m at the helm in the ten-second fixture takes an estimated 153 mW against 4 mW for the assumed self-locking worm. The new helm slips and trips at 0.75 N·m. At 0.75 N·m the wing uses 151 mW against 163 mW for the earlier planetary. Both new axes coast to the simulated fixture stops after a power cut. The test uses wider stops than the physical rudder. I need to measure actual coast speed and impact before accepting the loss of passive retention.
+
+I would reduce requested speed before increasing current. At 25 °C and the model's lowest bus voltage, a 1 N·m wing load allows about 1.01 rad/s against a 1.45 rad/s request. At 55 °C the same move cannot start. At the helm, 0.4 N·m allows about 1.73 rad/s at 25 °C and 1.09 at 55 °C. The [loaded calculation](../projects/servo/analysis/drive_margin.py) uses provisional winding parameters and another motor's drag and heat capacity. The 3.79 and 10.56 N·m wing moments used to check the structure are broadside exposures. I want to shed those loads before the drive reaches its limit.
+
+### How much science can the loaded boat bring home?
+
+I ran the [same passages with the drawn drives](../projects/servo/cad/Installed-Checks.json) in both boats. Both have the 960 mm wing, the same seal allowance, a 55 m upwind line, the same eight weather draws, eight-second sampling holds and a fresh return decision before each leg. The second case uses the [provisioned assembly](../projects/hull/cad/SC01/Checks.json) to set displacement, center of gravity, whole-boat and shaft inertia, trim and the sampling probe's position relative to the center of gravity. These are historical comparisons on a synthetic course. The mark tolerance is 4 m. Only one of those eight provisioned returns ended within 3 m by simulated position.
+
+| Loading | Returns | Valid readings | Total net Wh including returns | Valid readings per net Wh |
+|---|---:|---:|---:|---:|
+| 21.043 kg control | 8/8 | 107 | 3.000 | 35.7 |
+| 25.592 kg installed estimate | 8/8 | 72 | 3.729 | 19.3 |
+
+The largest loss came at the tilt check. The controller tried to sample 1,190 times. It rejected 1,014 for tilt and 38 for other reasons. Of the 138 eligible readings, only 72 met the dwell requirement. The control had 213 eligible readings from 1,004 attempts. The loaded boat took 40 tacks and 2,373 seconds across the eight outward legs, compared with 34 tacks and 1,999 seconds. None of those outward legs tripped the wing servo.
+
+The extra time mattered more than drive power. On the outward legs the lab used 6.591 Wh against 5.553 Wh. The drives used 0.272 Wh against 0.237 Wh. Those figures are gross consumption by equipment. The table charges battery withdrawal after solar generation on both legs. I would check tilt and actual water flow past the sensor before increasing motor size or relaxing any sample criterion.
+
+The [steering comparison](../projects/servo/cad/Steering-Checks.json) kept the selective survey running while switching between economy, damped and adaptive steering. The three produced matching command histories for every outward draw. In the adaptive trace for seed 4201, 562 of 563 valid traffic scans reported a contact. The pilot needs a clear scan before it will soften steering or reuse its previous route. No damping appeared in the 2,815 frames. This is a poor test of their differences in clear water. Moving gust relief earlier under the same survey left seven returns and 38 valid readings.
+
+The 720 mm wing **with shoulders** deserves a separate handling trial. It rejected only 242 of 1,125 attempts for tilt and yielded 524 valid readings on seven completed outward legs. The eighth boat failed a turn after 26.1 seconds, requested retrieval and drifted 72.6 m during the rest of the six-minute observation. The smaller kit cannot authorize a passage in this model. I gave it no return or mission credit. The kit changes buoyancy, center of gravity and inertia together. Eight draws cannot isolate any one of those effects or establish a reliable field rate.
+
+In the 25-second **Hatchery sets** trial every loaded boat crossed the knockdown threshold. Starting with the wing already turned into the wind raised the number of wing stalls from one to five in eight draws. On the ordinary start, the stalled wing moved another 0.286 rad to the simulation stop within 0.8 seconds after the trip. All 224 subsequent observations showed the motor disabled. I would keep the protection and exclude these conditions. Inhibition alone cannot hold a reversible gearbox.
+
 ### Can electrical braking replace the spring brake?
 
 I tried [phase shorting with intermittent field-oriented control](../projects/hull/analysis/integrated.md#how-phase-shorting-works) on the same planetary drive. The bridge stays awake and connects the windings together at low speed near the target angle. Motion generates a current that opposes rotation. The servo corrects drift when the error reaches about 0.69°. This mode uses no release coil.
@@ -192,9 +279,25 @@ At a 5 ms hull step the tuned pilot still finished 24 against 19 for the origina
 
 With an energy decision before each leg on the fresh draws, the tuned setting returned all 24 boats with 176 valid outward readings. The original returned 17 with 147. Including the return, energy per reading increased by 0.7%, from 0.0619 to 0.0623 Wh. I would take the tuned setting into a controlled bench comparison for its completion rate. None of the synthetic readings earned scientific credit.
 
+### Can a sealed boat return from a charted goal?
+
+The [blank configuration](../reviews/sea_trials/blank-fit.json) replaces the optical instrument and its port with an unbored fairing. The dry trunk, solar deck and recovery systems stay aboard. Allowing 20 g for sealing puts the estimated boat at 24.807 kg. There is no lab load or sampling credit. The deepest end of the keel moves with trim. I used 0.463 m draft for the provisioned boat and at least 0.459 m for the blank, including the heavier closure case. A 1.00 m sounding in the boundary test no longer clears every uncertainty and motion allowance.
+
+I kept the same mark test as a regression. With the current wind sampling schedule, [seven provisioned runs and four blank runs](../reviews/sea_trials/upwind.json) reached both marks. None of those returns finished within 3 m. The blank suffered two timeouts, a servo trip and one shore contact after losing wind information. This course has no operational chart or authority. It cannot substitute for a charted return.
+
+In the [charted test](../reviews/sea_trials/holdout.json) the pilot had to accept a goal 40 m east or west at eight seconds. The boat then had to spend five continuous seconds inside a 20 m circle, return on a protected leg and finish within 3 m of the launch origin by both estimate and simulated position. Every rejected departure or assignment, interrupted dwell, exhausted margin and request for help counted against it.
+
+The blank managed [five complete trips out of sixty](../reviews/sea_trials/nominal.csv). The test used six places in the Gorge, 3 m/s wind towards the east, 0.18 m/s westward current and 0.08 m wind waves with 0.05 m swell. One boat never acquired wind before the decision. Thirteen lost it before dispatch, 32 on the way out and nine returning. Each loss led to a retrieval request at the first 100 ms control check after the one-second age limit.
+
+The [separate weather comparison](../reviews/sea_trials/physical-baseline.md) used new draws at the same places. Reducing the two wave heights to 0.03 and 0.02 m and turning rain off raised the blank from three to 53 complete trips in 60. Six fresh-wind failures and a failed turn remained. I would test the wet acoustic paths, time from capture to receipt and the ability to recover an inhibited boat before relying on a dry replay.
+
+Those trials assume the controller receives the acoustic paths it needs to compensate for motion. In a [diagnostic replay](../reviews/sea_trials/wet-bench.md), the head firmware rejected six readings the simulator had used. When I imposed its earlier disagreement check on the [wet comparison](../reviews/sea_trials/navigation.md), neither loading completed a trip. I would verify the signal path and collection timing on the moving rig before selecting a sampling interval.
+
 ## SC-01 campaign screen
 
-The [active comparison](energy.md) asks whether either trial configuration can serve 56 planned windows in 14 days without replenishment. Both reach reserve in under five days. The calculation uses a constant daily allowance. It provides no prediction of arrival times, accepted observations or docking success.
+The [battery-only comparison](energy.md) asks whether the boat can serve 56 planned windows in 14 days without replenishment. Both lab and blank reach reserve within five days on the constant daily allowances. With solar, scheduled lab duty and protected assistance energy, 659 of 1,083 two-week starts clear the chronological energy test. Only seven of 258 winter starts do. The blank can isolate platform demand but cannot conduct the campaign.
+
+I would track the time to first required service, first loss of qualifying observations and first loss of recovery margin separately. The earliest event limits the useful interval. The [paired endurance trials](../reviews/sea_trials/service-draws.json) use the same weather blocks for both loads and deliberately vary equipment condition. Their stress cases help size the next experiment. No measured repair rate, field calibration life or affordability result follows from those draws.
 
 The [wet-lab model](../models/science/wet-labs.sysml) compares one installed load with the example allowance. It also checks whether a reported installation can supply a record for a given window. These are decisions on supplied inputs. No lab has demonstrated a full day of energy use or a completed [workshop exchange](validation-plan.md#can-two-labs-share-the-same-boat).
 
@@ -304,7 +407,7 @@ The [current S1 calculation](../projects/power_distribution/analysis/quiescent.p
 
 The [direct 4S calculation](../projects/servo/analysis/fit1034.py) integrates current ripple between switching edges at 101 modulation levels. Both 360 and 1,440 rotor angles give a worst peak excursion of 81.4 mA with 16.8 V and 20% less inductance than nominal. I selected 25 kHz because at 20 kHz the same sensitivity would consume more than the full 100 mA reserve. Above the 0.46 A sampled trip, only 8.6 mA remains for error and transients after allowing for ripple. I need to measure that margin on the winding.
 
-At 80% gear efficiency the wing and helm require 0.419 and 0.427 A at their sizing loads. At 65% they require 0.516 and 0.525 A. Neither higher demand fits the 0.45 A command. These are component challenges. The existing vessel governor still applies.
+With the current reductions and a nominal 80% gear efficiency the simple sizing points require 0.413 A for the wing and 0.259 A for the helm. At 65% they require 0.508 and 0.318 A. Those figures exclude motor drag, the extra seal load and the gross torque governor. The [loaded shaft calculation](../projects/servo/cad/README.md) shows why meeting a current figure alone cannot guarantee a move.
 
 At the command ceiling I estimate 0.85 W of winding heat and 0.31 W in the bridge. With 40 °C local air the winding needs a thermal resistance below about 23.6 °C/W to stay under the proposed 60 °C cutoff. Derating begins at 50 °C. A stationary motor can concentrate current in one phase, so the [firmware](../projects/servo/firmware/README.md) also monitors each phase separately. I have no sealed-housing thermal measurement or continuous torque rating.
 
@@ -493,7 +596,7 @@ The [calculation](../projects/hull/cad/F1/immersion.json) holds hull shape and l
 
 ## Can the controller recognize a leak?
 
-[Run these experiments in the H1 simulator](https://davidingraham.github.io/sv-blue-dog/sail.html). Under **Coverage → Probes**, compare **Leak** with **StuckDry** to see how a silent detector changes the outcome.
+[Run these experiments in the H1 reference simulator](https://davidingraham.github.io/sv-blue-dog/sail.html). Under **Coverage → Probes**, compare **Leak** with **StuckDry** to see how a silent detector changes the outcome.
 
 I ran [nine matched H1 probes](../projects/hull/analysis/twin.py) lasting 24 seconds in still fresh water. The powered boat started at 0.30 m/s. The [trial settings](../models/science/mission.sysml) assume a 350 mm² opening at four seconds, a 2 mm wet threshold and 300 ms confirmation. The detector receives the local level at the sump. The controller receives a contact signal or observes a missing report.
 
@@ -510,6 +613,10 @@ I ran [nine matched H1 probes](../projects/hull/analysis/twin.py) lasting 24 sec
 The two unpowered probes started with water already in the main bay. Opening a 150 mm² path to steering transferred about 2.37 L during the trial. Both runs ended with the centre of the deck above water. The separate fully flooded calculation on the coarse mesh gives about 4.5 kg of additional displacement with steering sealed and a 3.4 kg deficit if both spaces flood. A short trajectory can end before the floatation margin disappears.
 
 The [dynamic model](../projects/sailing/src/river/ingress.rs) represents two vented rectangular spaces with volumes derived from the hull loft. A pressure difference drives flow in either direction. The water surface stays horizontal as the boat tilts, changing the carried mass, gravity moment and diagonal inertia. Internal waves, intake momentum, trapped air and detailed obstructions remain unresolved. The alarm thresholds, link response and retained memory are hypotheses. Eligibility refers to a simulated sampling instant. No instrument record, physical rescue or verified stability follows from these runs.
+
+In a [separate response check](../reviews/sea_trials/pickup.json) I applied the two-tank approximation to both 960 mm configurations. I opened the inlet at 12 seconds. The loaded detector stayed wet from 13.5 seconds and confirmed at 13.8. In the blank, the first wet indication at 17.6 seconds cleared before confirmation. A new indication at 18.8 seconds held and confirmed at 19.1. Both software runs suspended sampling, recorded the gap and requested retrieval at confirmation.
+
+I stopped interpreting the leak trajectory at the first sampled deck immersion. That occurred just 72.4 seconds after the loaded request and 58.6 seconds after the blank request. These are cutoffs in a simplified simulation. The calculation cannot establish even a minute of safe physical waiting. The [separate flotation check](../reviews/sea_trials/blank-float.json) uses the actual partition shapes and buoyancy inserts. Both loadings lose enough displacement to sink if the main and steering spaces flood together. I need to verify the barrier and physically capture the test article before relying on its alarm.
 
 ## Will it come back upright?
 
@@ -674,7 +781,17 @@ The larger uncertainty is how faint a signal each receiver can hear. If the sing
 
 ## What wind does the wing tip see?
 
-The [W1G reference head](../projects/wind/cad/W1G/README.md) places the upward faces 62 mm above the wing and the reflector 29 mm higher. The acoustic midpoint remains 76.5 mm above the wing. The shaft turns with the crescent. The installed trial uses the 4 mm central post and retains uncalibrated boundary-layer and tip-flow assumptions. The matched PV1 results below used the downward W1F control.
+The [W1G reference head](../projects/wind/cad/W1G/README.md) places the upward faces 62 mm above the wing and the reflector 29 mm higher. The acoustic midpoint remains 76.5 mm above the wing. The shaft turns with the crescent. The [Gorge trial](#which-rig-would-i-test-in-the-gorge) includes the 4 mm central post, head, reflector and nearby wing in a [local air-flow calculation](../projects/hull/analysis/head_flow.json). I sampled both reflected legs of four paths at twelve headings and three elevations. I also checked empty flow, two finer-grid directions and 28 and 30 mm gaps. The calculation uses a Reynolds number near 145 based on the 56 mm reflector. The 4 mm post spans only 1.6 cells on that grid. It cannot establish the full-speed boundary layer or the evolution of the wing-tip vortex. I varied installed path gains by up to 8% and used the nominal map for correction. Sharing the underlying map makes the result optimistic.
+
+The [path comparison](../reviews/sea_trials/navigation.md#is-constant-wetness-the-whole-problem) changed my test priorities. At zero elevation and 0° to the head, two nominally redundant paths differ enough in the calculation to exceed the firmware threshold at just 1.68 m/s of apparent wind. A finer grid gives 1.47 m/s. In a dry simulation with the receiver check applied before compensation, all 120 boats requested recovery. The strongest effect came from the unequal flow predicted along paired paths. I need to separate flow obstruction from electronic delay and motion with independent measurements before changing the head.
+
+Eight directed times include head motion, shot timing, timer resolution, wet attenuation and echo errors. The [experimental estimator](../projects/sailing/src/sonic.rs) aligns the shaft encoder and navigation measurements with capture time. It corrects for shaft rotation, heel, pitch and motion of the sensor about the center of gravity. It estimates horizontal true wind and the apparent wind at the wing. A near-horizontal ambient flow and the assumed wind gradient limit the reconstruction. [Motion correction at sea](https://journals.ametsoc.org/view/journals/atot/15/2/1520-0426_1998_015_0547_dcfefm_2_0_co_2.xml) and [flow distortion at a sonic anemometer](https://amt.copernicus.org/articles/12/237/2019/) motivate separate checks of these two effects.
+
+On the 1.20 m upwind passes, motion correction alone completed none of eight. Correction for the predicted path distortion allowed seven finishes. Adaptive acquisition reduced the burst count from 10,762 to 4,578 and restored the eighth finish. With the complete shorter rig, the estimator accepted 4,006 of 4,471 bursts. Accepted true-wind errors averaged 0.95° and 0.27 m/s in absolute value. Of those, 175 exceeded at least one trial target. Missing estimates are additional failures. In the intense spray case, only 113 of 14,349 attempts produced an estimate and all runs timed out.
+
+The [reference waveform replay](../projects/wind/firmware/README.md) combines the paths. At the nominal gap it reported clean status on 58 of 180 dry inputs and 20 of 180 wet inputs. This replay uses synthetic receiver signals. The experimental four-path interface runs in simulation. The Rust head can return those paths under a bench command. The ordinary reply remains a combined vector. The diagnostic cannot authorize steering. I need to [test the actual link and head](validation-plan.md#how-would-i-check-the-gorge-model) before using its results to plan a mission.
+
+The following PV1 comparison used the downward W1F control.
 
 I used four adjustable [trial inputs](../models/science/hull.sysml) to test sensitivity. A height exponent of 0.10 changes true wind relative to midspan. Exponential velocity deficits near the reflector and housing use a 2 mm length scale, reducing path-averaged speed by 13.8%. A crossflow deficit that decays with distance above the tip removes 2.9% of the component across the chord. A directional wake behind the centre post affects the four paths differently. These are assumed flow profiles. They omit resolved vortices, separation, spray and changes in wing loading from the fairing.
 

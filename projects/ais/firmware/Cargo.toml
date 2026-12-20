@@ -1,0 +1,36 @@
+[package]
+name = "blue-n1"
+version.workspace = true
+edition.workspace = true
+publish.workspace = true
+
+[[bin]]
+name = "n1-replay"
+path = "src/bin/replay.rs"
+required-features = ["host"]
+
+[[bin]]
+name = "n1-kernel"
+path = "src/bin/kernel.rs"
+test = false
+required-features = ["probe"]
+
+[[bin]]
+name = "n1-queued"
+path = "src/bin/queued.rs"
+test = false
+required-features = ["probe"]
+
+[features]
+probe = ["wl33"]
+host = []
+wl33 = ["dep:cortex-m", "dep:embassy-executor"]
+
+[dependencies]
+embassy-sync.workspace = true
+embedded-io-async.workspace = true
+cortex-m = {workspace = true, optional = true}
+embassy-executor = {workspace = true, optional = true}
+
+[dev-dependencies]
+critical-section = {version="1",features=["std"]}

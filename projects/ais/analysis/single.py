@@ -11,10 +11,11 @@ from pathlib import Path
 import numpy as np
 import scipy
 from scipy import signal, ndimage
-from .simulate import load
+from .simulate import model_inputs
 from .prepare import ROOT, HERE, OUT, REVISION, digest
 
-CFG, _ = load()
+# The synthetic receiver needs the model's channel pair and bit rate only.
+CFG = model_inputs()
 RATE = CFG[16]
 FS = 125000
 CENTER = sum(CFG[:2]) / 2

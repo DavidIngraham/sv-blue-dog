@@ -1,6 +1,22 @@
 package BlueDogScienceRequirements {
     private import BlueDogScience::*;
     private import DocumentQueries::*;
+    dependency gorgeAdmission from BlueDogScienceHull::gorgeTrial to reachAdmission;
+    dependency gorgeObservations from BlueDogScienceHull::gorgeTrial to observationIntegrity;
+    dependency gorgeEnergy from BlueDogScienceHull::gorgeTrial to protectedReturn;
+    dependency gorgeWeeds from BlueDogScienceHull::gorgeTrial to weedShedding;
+    dependency gorgeFlotation from BlueDogScienceHull::gorgeTrial to passiveFlotation;
+    dependency stormAdmission from BlueDogScienceHull::stormTrial to reachAdmission;
+    dependency stormRecovery from BlueDogScienceHull::stormTrial to retrieval;
+    dependency stormFit from BlueDogScienceHull::stormTrial to packaging;
+    dependency stormProfile from BlueDogScienceHull::stormTrial to weedShedding;
+    dependency stormFlotation from BlueDogScienceHull::stormTrial to passiveFlotation;
+    dependency reachSource from BlueDogScience::bridgeToLyle to reachPackage;
+    dependency localWater from BlueDogScience::bridgeToLyle to geographicContainment;
+    dependency localDepth from BlueDogScience::bridgeToLyle to bottomClearance;
+    dependency regionalRoutes from BlueDogScience::bridgeToLyle to navigableReturn;
+    dependency regionalRecovery from BlueDogScience::bridgeToLyle to geographicRecovery;
+    dependency regionalStorage from BlueDogScience::bridgeToLyle to navigationResources;
     requirement def <'SC-001'> CampaignPlan {
         doc /* Before release the investigator shall identify the reach, product, schedule, depth, tolerances, reference method and acceptance criteria. */
     }
@@ -325,16 +341,167 @@ package BlueDogScienceRequirements {
     }
 
     requirement def <'SC-027'> NavigationResources {
-        doc /* Geographic planning shall fit the allocated VC1 storage, RAM, control deadline and energy limits. */
+        doc /* VC1 shall retain the full reviewed reach offline and plan across tile boundaries within the allocated storage, RAM, control deadline and energy limits. */
     }
     requirement navigationResources : NavigationResources;
     dependency navigationResourcesNeed from navigationResources to reachAdmission;
     satisfy navigationResources by vessel.core.vc1;
     verification def <'V-SC-027'> VerifyNavigationResources {
         metadata plannedTest : VerificationCases::VerificationMethod { kind = VerificationCases::VerificationMethodKind::test; }
-        doc /* Measure cold cache, replanning time and incremental energy on target hardware. */
+        doc /* Load the entire selected reach. Traverse adjacent tiles in both directions without a link. Reject missing or stale data before crossing. Measure cold cache, replanning time and incremental energy on target hardware. */
         objective acceptance { verify BlueDogScienceRequirements::navigationResources; }
     }
+
+    requirement def <'SC-028'> StructuralMargins {
+        doc /* Provisional. The loaded vessel shall meet the structuralScreen
+         * limits at each governing service and survival load combination.
+         * Review rig, steering, retainers, structure, payload and seals in
+         * both directions under sailing, slam, broach, grounding, handling,
+         * tow, inverted recovery and single-compartment flooding. Preserve
+         * service function and containment. No loose ballast or detached
+         * appendage in survival. Missing loads or allowables remain open. */
+    }
+    requirement structuralMargins : StructuralMargins;
+    dependency structureNeed from structuralMargins to retrieval;
+    dependency structureFit from structuralMargins to packaging;
+    dependency structureCases from structuralMargins to BlueDogScienceHull::structuralScreen;
+    dependency rigLoads from BlueDogScienceHull::gorgeCandidate to structuralMargins;
+    dependency survivalLoads from BlueDogScienceHull::stormCandidate to structuralMargins;
+    dependency ballastPath from BlueDogScience::options::modularKeel to structuralMargins;
+    satisfy structuralMargins by vessel;
+    verification def <'V-SC-028'> VerifyStructuralMargins {
+        metadata plannedAnalyze : VerificationCases::VerificationMethod { kind = VerificationCases::VerificationMethodKind::analyze; }
+        metadata plannedTest : VerificationCases::VerificationMethod { kind = VerificationCases::VerificationMethodKind::test; }
+        doc /* Bound applied loads from synchronized trials. Reconcile finite
+         * element stresses with equilibrium, refinement and strain for the
+         * configuration. Establish wet and aged material and joint lower
+         * bounds by coupons, proof assemblies and cyclic trials. Measure play,
+         * clearance, deflection, leakage and restraint before and after.
+         * Require a separate disposition per mode, case and load path. */
+        objective acceptance { verify BlueDogScienceRequirements::structuralMargins; }
+    }
+
+    requirement def <'SC-029'> LocalTransport {
+        doc /* The station shall support routine traffic locally through a LoRa gateway without a remote server when LTE-M is unavailable. Preserve identity, priority and verified progress across outages and restarts. Accept only bounded approved small updates on LoRa. Require dock or LTE-M for complete charts and firmware, regardless of chunk size. */
+    }
+    requirement localTransport : LocalTransport;
+    dependency localService from localTransport to dataService;
+    dependency remoteService from localTransport to firmwareService;
+    satisfy localTransport by operations.shoreReview.station.localGateway;
+    verification def <'V-SC-029'> VerifyLocalTransport {
+        metadata plannedTest : VerificationCases::VerificationMethod { kind = VerificationCases::VerificationMethodKind::test; }
+        doc /* Disconnect LTE-M and the remote station for a day. Change paths mid-transfer, reset both endpoints and lose acknowledgments. Inject holes, conflicting retries, stale records, excess backlog and fragmented full updates. Check current status, measured airtime, deadlines, energy, bounded storage and contiguous recovery at dock and on LTE-M. */
+        objective acceptance { verify BlueDogScienceRequirements::localTransport; }
+    }
+
+    requirement def <'SC-030'> ShoreAccess {
+        doc /* The station shall limit anonymous access at the public root to approved fields of published vessel tracks and credited science. Require separate operator login at /ops/ and enforce the current role, assigned vessels and device scope on every protected operation, including fleet dispatch, transport, publication, chart review and firmware activation. Keep each browser demonstration isolated from field authority and records. */
+    }
+    requirement shoreAccess : ShoreAccess;
+    dependency controlledAccess from shoreAccess to dataService;
+    satisfy shoreAccess by operations.shoreReview.station.accessService;
+    verification def <'V-SC-030'> VerifyShoreAccess {
+        metadata plannedTest : VerificationCases::VerificationMethod { kind = VerificationCases::VerificationMethodKind::test; }
+        doc /* Exercise anonymous, operator, administrator and device access using direct requests and the browser. Challenge cross-vessel access, revoked grants, stale sessions, tampering, wrong signing role, epoch, replay and simulated ingress at a field station. Compare hosted and isolated browser decisions for an authorized fleet, mixed recipients, revised mission objects and duplicate dispatch. Verify receipt and guidance evidence separately. Check display age, confidential fields, audit records and latched inhibits after reset. */
+        objective acceptance { verify BlueDogScienceRequirements::shoreAccess; }
+    }
+
+    requirement def <'SC-031'> ChartProvision {
+        doc /* The station shall prepare and independently approve a reach revision before delivery. VC1 shall verify scope, provenance, time, generation, integrity and compatibility before use. Retain the prior reviewed copy across interrupted replacement and revoke progression until renewed route admission. */
+    }
+    requirement chartProvision : ChartProvision;
+    dependency provisionBasis from chartProvision to reachPackage;
+    dependency provisionUse from chartProvision to navigableReturn;
+    satisfy chartProvision by operations.shoreReview.station.chartPreparation;
+    verification def <'V-SC-031'> VerifyChartProvision {
+        metadata plannedTest : VerificationCases::VerificationMethod { kind = VerificationCases::VerificationMethodKind::test; }
+        doc /* Add a surveyed exclusion, independently review source and result, then interrupt each staging and commit boundary. Try corrupt tiles, wrong frame, stale validity, rollback and an unauthorized release. Exercise separate small level updates matching the installed digest. Confirm a missing usable chart or stage bound inhibits departure. */
+        objective acceptance { verify BlueDogScienceRequirements::chartProvision; }
+    }
+
+    requirement def <'SC-032'> SciencePublication {
+        doc /* The station shall preserve extensible versioned records with original identity, units, uncertainty and quality context. Retain gaps and rejected observations. Preserve one credit per scheduled product window. Automatically publish the approved fields of each newly accepted explicitly valid position and each newly credited science observation. Preserve withdrawals across retries, corrections and restart. A demonstration shall publish only its own synthetic results. */
+    }
+    requirement sciencePublication : SciencePublication;
+    dependency publicationQuality from sciencePublication to observationIntegrity;
+    dependency publicationRights from sciencePublication to shoreAccess;
+    satisfy sciencePublication by operations.shoreReview.station.publication;
+    verification def <'V-SC-032'> VerifySciencePublication {
+        metadata plannedTest : VerificationCases::VerificationMethod { kind = VerificationCases::VerificationMethodKind::test; }
+        doc /* Ingest multiple product schemas, interrupted and repeated samples and uncommissioned instruments. Reconcile records with the journal, references and schedule. Check automatic publication of a valid fix and first science credit. Challenge invalid and missing fixes, duplicate window credit, late arrivals, corrections and withdrawal followed by retry and restart. Verify public views and replay exclude private pose, faults, commands, credentials and simulator truth. */
+        objective acceptance { verify BlueDogScienceRequirements::sciencePublication; }
+    }
+
+    requirement def <'SC-033'> ServiceEndurance {
+        doc /* For a commissioned SC-01 science product the campaign shall sustain science without required hands-on service or loss of science or recovery capability for 14 days in at least 90 percent of the declared deployments. Use the serviceTargets record and ScienceInterval for each deployment. Retain the 72-hour initial screen, seven-day minimum viable interval, 30-day design goal and 90-day stretch goal as separate maturity milestones. */
+    }
+    requirement serviceEndurance : ServiceEndurance;
+    dependency serviceEnduranceNeed from serviceEndurance to mission;
+    dependency serviceEnduranceTarget from serviceEndurance to BlueDogScienceEndurance::serviceTargets;
+    satisfy serviceEndurance by operations;
+    verification def <'V-SC-033'> VerifyServiceEndurance {
+        metadata plannedTest : VerificationCases::VerificationMethod { kind = VerificationCases::VerificationMethodKind::test; }
+        doc /* Follow the declared subjects, reach, duty, season, product and recovery arrangement. Timestamp physical visits, loss of observation quality and recovery margin independently. Challenge mixed faults, delayed pickup, retries, aborted starts, missing follow-up and relaunch. Count each deployment once and disclose censoring, denominators, weather dependence and uncertainty. Synthetic cases do not qualify hardware. */
+        objective acceptance { verify BlueDogScienceRequirements::serviceEndurance; }
+    }
+
+    requirement def <'SC-034'> ScienceContinuity {
+        doc /* Across each declared service horizon the observing system shall earn matched credit for at least 95 percent of all scheduled windows per product with at most one consecutive missed window. Preserve all failed, late, interrupted and unserved slots, including both campaign ends. */
+    }
+    requirement scienceContinuity : ScienceContinuity;
+    dependency scienceContinuityNeed from scienceContinuity to scheduledCoverage;
+    dependency scienceContinuityTarget from scienceContinuity to BlueDogScienceEndurance::serviceTargets;
+    satisfy scienceContinuity by operations.scheduler;
+    verification def <'V-SC-034'> VerifyScienceContinuity {
+        metadata plannedTest : VerificationCases::VerificationMethod { kind = VerificationCases::VerificationMethodKind::test; }
+        doc /* Reconcile every planned slot against unique eligible observations, independent references and disposition. Inject invalid calibration, fouling, exhausted consumables, service gaps, duplicates, restarts and withdrawals. Verify 54 of 56 can pass only with isolated misses, and 53 cannot pass. */
+        objective acceptance { verify BlueDogScienceRequirements::scienceContinuity; }
+    }
+
+    requirement def <'SC-035'> InterventionBurden {
+        doc /* For the declared campaign the observing system shall require at most one unscheduled hands-on intervention per 30 deployed vessel-days. */
+    }
+    requirement interventionBurden : InterventionBurden;
+    dependency interventionBurdenNeed from interventionBurden to mission;
+    dependency interventionBurdenTarget from interventionBurden to BlueDogScienceEndurance::serviceTargets;
+    satisfy interventionBurden by operations.retrievalTeam;
+    verification def <'V-SC-035'> VerifyInterventionBurden {
+        metadata plannedTest : VerificationCases::VerificationMethod { kind = VerificationCases::VerificationMethodKind::test; }
+        doc /* Reconcile the vessel clock with independent service and rescue logs. Charge each unscheduled visit including emergency retrieval, retain failed exposure, and exclude time ashore from deployed vessel-days. Report scheduled visits, remote interventions, unattended dock cycles and downtime separately. */
+        objective acceptance { verify BlueDogScienceRequirements::interventionBurden; }
+    }
+
+    requirement def <'SC-036'> VisitEffort {
+        doc /* Routine hands-on service shall consume at most one person-hour per visit across all personnel. The battery exchange limit remains independently applicable. */
+    }
+    requirement visitEffort : VisitEffort;
+    dependency visitEffortNeed from visitEffort to serviceIsolation;
+    dependency visitEffortTarget from visitEffort to BlueDogScienceEndurance::serviceTargets;
+    satisfy visitEffort by operations.workshopTechnician;
+    verification def <'V-SC-036'> VerifyVisitEffort {
+        metadata plannedTest : VerificationCases::VerificationMethod { kind = VerificationCases::VerificationMethodKind::test; }
+        doc /* Record individual labor from first service task through checks and recommissioning. Sum overlapping personnel. Retain travel, remote labor, recovery and corrective maintenance in campaign totals even when outside routine service. Check the boundary and mixed visits. */
+        objective acceptance { verify BlueDogScienceRequirements::visitEffort; }
+    }
+
+    requirement def <'SC-037'> ConventionalComparison {
+        doc /* Shore review shall compare full campaign cost per accepted observation against a conventional method for the same product, schedule, reach and reference support. */
+    }
+    requirement conventionalComparison : ConventionalComparison;
+    dependency conventionalComparisonNeed from conventionalComparison to scientificYield;
+    dependency conventionalComparisonTarget from conventionalComparison to BlueDogScienceEndurance::serviceTargets;
+    satisfy conventionalComparison by operations.shoreReview;
+    verification def <'V-SC-037'> VerifyConventionalComparison {
+        metadata plannedTest : VerificationCases::VerificationMethod { kind = VerificationCases::VerificationMethodKind::test; }
+        doc /* Include deployment, service, labor, recovery, failed attempts and analysis on both sides. Reject unequal currency, accounting period, quality or scope. Report unavailable when costs are incomplete or accepted count is zero. No affordability threshold is implied. */
+        objective acceptance { verify BlueDogScienceRequirements::conventionalComparison; }
+    }
+
+    dependency intervalBasis from serviceEndurance to scienceContinuity;
+    dependency intervalReserve from serviceEndurance to protectedReturn;
+    dependency intervalResponse from serviceEndurance to retrieval;
+    dependency intervalIdentity from scienceContinuity to labIdentity;
+    dependency intervalMethod from BlueDogScienceEndurance::assessInterval to serviceEndurance;
 
     calc def Requirements :> Query {
         WhereType(source = OwnedElements(source = Named(qualifiedName = "BlueDogScienceRequirements")), type = "RequirementUsage", exact = true)

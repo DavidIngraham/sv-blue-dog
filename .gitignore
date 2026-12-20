@@ -20,6 +20,7 @@ __pycache__/
 
 .pytest_cache/
 build/
+/target/
 
 # Generated independent example exports
 examples/**/generated/

@@ -8,6 +8,12 @@
 /projects/hull/cad/PV2/*.step -text
 /projects/hull/cad/PV2/*.sc -text
 /projects/hull/cad/SC01/*.step -text
+/projects/hull/cad/SC01/**/*.sc -text
+/projects/hull/cad/SC01/Rudder/*.step -text
+/projects/hull/cad/SC01/*.csv text eol=lf
+/projects/hull/cad/K1/*.sc -text
+/projects/servo/cad/S1-*.sc -text
+/projects/wind/cad/W1G/DFM/*.sc -text
 /projects/wind/cad/W1G/*.step -text
 /projects/wind/cad/W1G/*.sc -text
 /projects/wind/cad/W1G/*.csv -text
@@ -20,6 +26,7 @@
 
 *.sysml text eol=lf
 *.py text eol=lf
+/projects/hull/analysis/head_flow.cpp text eol=lf
 *.json text eol=lf
 *.lock text eol=lf
 
@@ -45,6 +52,12 @@ evidence/vsp-geometry/*.vsp3 -text
 
 # Run the firmware cross-builds under Linux from this checkout.
 /libraries/boot/*.sh text eol=lf
+/tools/peripherals/*.sh text eol=lf
+/tools/shore/*.sh text eol=lf
+*.bd02 binary
+*.npz binary
+/projects/sailing/src/columbia.rs text eol=lf
+/Cargo.lock text eol=lf
 /projects/wind/firmware/arm.sh text eol=lf
 /projects/ais/analysis/arm.sh text eol=lf
 /projects/servo/firmware/arm.sh text eol=lf

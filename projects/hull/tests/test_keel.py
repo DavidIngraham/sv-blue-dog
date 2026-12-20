@@ -75,7 +75,26 @@ def test_retained_parts_and_mass(study):
             path = folder / (case + ext)
             assert trade.digest(path) == data["sha256"][path.name]
     assert "C1-closure" not in data["cad"]["K1-C1"]["groups"]
-    assert "C1-lab" in data["cad"]["K1-C1"]["groups"]
+    installed = data["cad"]["K1-C1"]
+    assert installed["bodies"] == len(installed["mm3"]) == 95
+    for z in (-11, 21, 74, 103):
+        assert installed["mm3"][f"Mast film {z}"] == pytest.approx(
+            0.1 * installed["mm3"][f"Mast facing {z}"]
+        )
+    assert "Dry tray lift clearance" in installed["reserves"]
+    assert set(installed["reserves"]).isdisjoint(installed["mm3"])
+    assert {
+        "Mast port shear cheek",
+        "Mast aft crosshead 0",
+        "Mast fore crosshead 1",
+        "Mast keel foot",
+        "Gland to skin doubler",
+        "Forepeak seal port",
+        "Steering seal starboard",
+        "Lab dry trunk",
+        "Dense insert",
+    } <= installed["mm3"].keys()
+    assert not any("rail" in s.lower() for s in installed["mm3"])
     for case in ("K0", "K1"):
         row = trade.load_case(p, c, r, d, case, data["cad"])
         assert row["installedKg"] == pytest.approx(data[case]["installedKg"])

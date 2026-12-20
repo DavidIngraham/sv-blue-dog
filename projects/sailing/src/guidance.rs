@@ -118,6 +118,115 @@ pub(crate) fn home(b: &Belief, g: &Intent, side: f32) -> Option<f32> {
     };
     Some(angle(b.wind_from + 0.86 * leg))
 }
+/// The regional leg remains fixed after a missed approach. Preserve the
+/// signed along-track distance so that crossing the endpoint perpendicular
+/// can produce a reciprocal rather than another up-track command.
+pub(crate) fn recover(b: &Belief, g: &Intent, side: f32) -> Option<f32> {
+    let dx = g.end - b.x;
+    let aim = atan2f(-b.y, dx);
+    if angle(aim - b.wind_from).abs() >= UPWIND_CLOSE {
+        Some(aim)
+    } else if b.wind_from.abs() <= 1.15 {
+        home(b, g, side)
+    } else {
+        // An overshoot downwind can make the target itself upwind. Select
+        // the sailable side nearest the signed bearing without pointing in irons.
+        let z = angle(aim - b.wind_from);
+        let tack = if z.abs() > 0.14 { z.signum() } else { side };
+        Some(angle(b.wind_from + 0.86 * tack))
+    }
+}
+
+/// The estimator consumes the displaced fix. Bound its projected lever for
+/// any roll, pitch or heading. Do not also subtract a rotated lever.
+pub(crate) fn home_allowance([x, y, z]: [f32; 3], datum_m: f32) -> f32 {
+    if ![x, y, z, datum_m].iter().all(|v| v.is_finite()) || datum_m < 0. {
+        return f32::NAN;
+    }
+    hypotf(hypotf(x, y), z) + datum_m
+}
+
+#[test]
+fn arrival_surveys_and_heading_changes() {
+    let r = home_allowance([0.18, -0.04, 0.2], 0.);
+    for a in [[-0.18, 0.04, 0.2], [0.04, 0.18, 0.2], [0.2, -0.04, -0.18]] {
+        assert!((home_allowance(a, 0.) - r).abs() < 1e-6);
+    }
+    let mut b = Belief {
+        x: 2.7,
+        y: 0.,
+        nav_valid: true,
+        nav_variance: [0.005; 15],
+        ..Default::default()
+    };
+    assert!(confirmed_home(&b, 0, 3.));
+    assert!(!confirmed_home(&b, 0, 3. - r));
+    b.x = 2.45;
+    assert!(confirmed_home(&b, 0, 3. - r));
+    assert!(!confirmed_home(
+        &b,
+        0,
+        3. - home_allowance([0.18, -0.04, 0.2], 0.2)
+    ));
+    for bad in [
+        home_allowance([f32::INFINITY, 0., 0.], 0.),
+        home_allowance([0.; 3], -0.1),
+    ] {
+        assert!(!confirmed_home(&b, 0, 3. - bad));
+    }
+}
+
+/// Horizontal RMS radius with a conservative sum for unknown position and
+/// velocity correlation during extrapolation. Two radii are a design screen,
+/// not a calibrated GNSS integrity bound. Missing covariance cannot certify
+/// the final home circle. Position estimates have already been time-aligned.
+pub(crate) fn confirmed_home(b: &Belief, now: u64, radius: f32) -> bool {
+    let v = b.nav_variance;
+    if !b.nav_valid
+        || now < b.nav_at_ms
+        || ![v[0], v[1], v[3], v[4]]
+            .iter()
+            .all(|x| x.is_finite() && *x > 0.)
+    {
+        return false;
+    }
+    let age = (now - b.nav_at_ms) as f32 / 1000.;
+    let rms = libm::sqrtf(v[0] + v[1]) + age * libm::sqrtf(v[3] + v[4]);
+    hypotf(b.x, b.y) + 2. * rms <= radius
+}
+
+#[test]
+fn regional_recovery_uses_signed_range_and_covariance() {
+    let g = Intent {
+        end: 20.,
+        corridor: 15.,
+        limit: 150.,
+        reserve: 70.,
+    };
+    let mut b = Belief {
+        x: 24.,
+        y: 1.,
+        nav_valid: true,
+        ..Default::default()
+    };
+    for wind in [0., 1.8, -2.9] {
+        b.wind_from = wind;
+        let h = recover(&b, &g, 1.).unwrap();
+        assert!(cosf(h) < 0.);
+        assert!(angle(h - wind).abs() >= UPWIND_CLOSE);
+    }
+    b.x = 2.;
+    b.y = 0.;
+    assert!(!confirmed_home(&b, 0, 3.));
+    b.nav_variance = [0.04; 15];
+    assert!(confirmed_home(&b, 50, 3.));
+    b.x = 2.7;
+    assert!(!confirmed_home(&b, 50, 3.));
+    b.x = 1.;
+    b.nav_variance[4] = f32::NAN;
+    assert!(!confirmed_home(&b, 0, 3.));
+}
+
 /// After a diversion build a small speed margin for further tacks. Point
 /// higher again as steerage falls. Only the upwind approach changes.
 pub(crate) fn returning(b: &Belief, g: &Intent, side: f32) -> Option<f32> {

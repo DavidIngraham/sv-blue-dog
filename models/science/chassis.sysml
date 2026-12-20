@@ -120,6 +120,88 @@ package BlueDogChassis {
          * requires its own retention, isolation and reviewed vent path. */
     }
 
+    part serviceHull {
+        doc /* SC-01 installed K1 structure. Keep C1 above as the dimension
+         * reference and earlier rail comparison. Form the shell to a fitted
+         * set of bonded half-bulkheads and use local transverse load frames,
+         * with bonded glass plate webs at bearing height, floor knees at the
+         * K1 cups, metal backing plates and serviceable, keyed drive drops.
+         * No wet penetration by mounting screws. Retain each end cell,
+         * steering, lab, keel and shoe independently of the main compartment.
+         * The seal is a separate gasket compressed to a hard stop. The solar
+         * carriers come off before the deck closure. No seal or buoyancy
+         * credit from solar, loose equipment, the installed drives or pump.
+         * SI units. Resistances are sizing assumptions pending coupons,
+         * including laminate direction, wet ageing, print and adhesive data. */
+        part shellFrames;
+        part wingSeat;
+        part helmSeat;
+        part sealedLab;
+        part passiveVolumes;
+        part wiring;
+        part pumpAccess;
+        part solarClips;
+        part compressionLands;
+        part moduleReserves;
+        attribute plateM : Real = 0.003;
+        attribute bulkheadM : Real = 0.0024;
+        attribute tabWidthM : Real = 0.012;
+        attribute glassDensity : Real = 1850;
+        attribute glassModulusPa : Real = 13000000000;
+        attribute glassBendingPa : Real = 90000000;
+        attribute glassShearPa : Real = 20000000;
+        attribute glassBearingPa : Real = 45000000;
+        attribute wetBondPa : Real = 2000000;
+        attribute backingM : Real = 0.004;
+        attribute plateClearanceM : Real = 0.00015;
+        attribute deckSeatM : Real = 0.012;
+        attribute gasketM : Real = 0.001;
+        attribute sealFraction : Real = 0.25;
+        attribute coverM : Real = 0.0025;
+        attribute mountBoreM : Real = 0.0045;
+        attribute toolM : Real = 0.010;
+        attribute pumpFloorM : Real = 0.010;
+        attribute wingMinX : Real = 0.060;
+        attribute wingMaxX : Real = 0.191;
+        attribute wingHalfY : Real = 0.045;
+        attribute wingFootZ : Real = -0.048;
+        attribute helmMinX : Real = -0.562;
+        attribute helmMaxX : Real = -0.438;
+        attribute helmHalfY : Real = 0.042;
+        attribute helmFootZ : Real = -0.007;
+        attribute dryHeadM : Real = 0.25;
+        attribute invertedHeadM : Real = 0.66;
+        attribute inspectionMultiplier : Real = 1.25;
+        /* Mirror these inserts inside the main space. Wet fitting and
+          * material qualification remain open. Cast US Composites FOAM-0204
+          * off vessel, then gauge and weigh each moulding. 2 lb/ft3 is the
+          * supplier free-rise nominal. The working mass allows 35 kg/m3.
+          * The uptake fraction and thermal extremes are sensitivities, not
+          * immersion ratings, operating limits or battery prescriptions. */
+         attribute insertAftM : Real = -0.377;
+         attribute insertToeForeM : Real = -0.192;
+         attribute insertTowerForeM : Real = -0.325;
+         attribute insertMainAftM : Real = -0.189;
+         attribute insertMainForeM : Real = -0.047;
+         attribute insertInnerM : Real = 0.076;
+         attribute insertToeOuterM : Real = 0.110;
+         attribute insertTowerOuterM : Real = 0.128;
+         attribute insertMainOuterM : Real = 0.144;
+         attribute insertToeBottomM : Real = -0.027;
+         attribute insertToeTopM : Real = -0.007;
+         attribute insertMainBottomM : Real = -0.020;
+         attribute insertTopM : Real = 0.104;
+         attribute insertDensity : Real = 35;
+         attribute wetVolumeFraction : Real = 0.05;
+         attribute sealPressurePa : Real = 101325;
+         attribute sealReferenceK : Real = 293.15;
+         attribute sealHotK : Real = 328.15;
+         attribute sealColdK : Real = 273.15;
+         attribute gasketForceMinPa : Real = 28000;
+         attribute gasketForceMaxPa : Real = 106000;
+         attribute screwMaxNm : Real = 0.11;
+    }
+
     part allowance {
         doc /* C1 provisional kg allocations at the subsystem boundary.
          * Printed includes rails, partitions, floors, keel cap and straps, coamings, trunk and

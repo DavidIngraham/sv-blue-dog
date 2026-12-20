@@ -1,0 +1,208 @@
+/* The authenticated instrument lives outside the environment/truth controls. */
+.station-rail {
+  display: grid;
+  gap: 9px;
+  min-width: 0;
+}
+#received-vessel {
+  background: #0f2738;
+  border: 1px solid #37586d;
+  border-radius: 8px;
+  color: #ecf6fc;
+  font-variant-numeric: tabular-nums;
+  min-width: 0;
+  overflow: hidden;
+  container-type: inline-size;
+}
+#received-vessel [hidden] {
+  display: none !important;
+}
+.rx-stage {
+  height: clamp(168px, 19vh, 230px);
+  position: relative;
+  background: radial-gradient(#15354a, #091a28);
+}
+.rx-vessel {
+  display: block;
+  width: 100%;
+  height: 100%;
+  cursor: grab;
+  touch-action: none;
+}
+.rx-mode,
+.rx-lights,
+.rx-message,
+.rx-alarms,
+.rx-controls {
+  position: absolute;
+}
+.rx-mode,
+.rx-lights,
+.rx-message,
+.rx-alarms {
+  font-size: 10px;
+  line-height: 1.4;
+  font-weight: 650;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  text-shadow: 0 1px 4px #09151b;
+  background: #081f2da8;
+  padding: 2px 5px;
+  border-radius: 3px;
+}
+.rx-mode {
+  top: 5px;
+  left: 4px;
+  color: #99e2ed;
+}
+#received-vessel:is(
+    [data-mode="Held"],
+    [data-mode="Stale"],
+    [data-mode="Replay"]
+  )
+  .rx-mode {
+  color: #ffbf77;
+}
+.rx-lights {
+  top: 5px;
+  right: 4px;
+  color: #b2ccdb;
+}
+.rx-lights.lit {
+  color: #c3f8b9;
+}
+.rx-message {
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  white-space: nowrap;
+}
+.rx-alarms {
+  bottom: 5px;
+  left: 4px;
+  color: #b2ccdb;
+  max-width: calc(100% - 76px);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.rx-alarms.active {
+  background: #562818;
+  color: #ffca77;
+}
+.rx-controls {
+  bottom: 5px;
+  right: 6px;
+  display: flex;
+  gap: 4px;
+}
+.rx-controls button {
+  min-height: 27px;
+  padding: 4px 5px;
+  line-height: 1;
+  background: #092033e8;
+  border: 1px solid #42677d;
+  color: #c8dfeb;
+}
+.rx-controls button:hover,
+.rx-controls button[aria-pressed="true"] {
+  background: #174460;
+  color: #8efffa;
+}
+.rx-controls svg {
+  width: 15px;
+  height: 15px;
+}
+.rx-heave,
+.rx-angles {
+  padding: 6px 9px;
+  border-top: 1px solid #2a475c;
+}
+.rx-heave {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+.rx-heave small,
+.rx-angles small {
+  display: block;
+  font-size: 10px;
+  font-weight: 600;
+  line-height: 1.2;
+  color: #acceea;
+  letter-spacing: 0.025em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+.rx-heave svg {
+  height: 32px;
+  min-width: 0;
+  flex: 1;
+  color: #64eae0;
+}
+.rx-heave output,
+.rx-angles b {
+  font:
+    600 16px/1.2 Consolas,
+    monospace;
+  white-space: nowrap;
+}
+.rx-angles {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 6px;
+}
+.rx-angles b {
+  display: block;
+  font-size: 14px;
+}
+.rx-origin {
+  font-size: 11px;
+  line-height: 1.4;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  color: #a8c4d5;
+  margin: 0 9px 6px;
+}
+#received-vessel.rx-wide .rx-stage {
+  height: clamp(265px, 42vh, 486px);
+}
+.console-grid:has(.rx-wide) {
+  grid-template-columns: minmax(0, 1fr) minmax(330px, 41%);
+}
+@container (max-width:290px) {
+  .rx-angles {
+    gap: 2px;
+    padding-inline: 6px;
+  }
+  .rx-origin {
+    font-size: 10px;
+  }
+  .rx-angles small {
+    font-size: 9px;
+  }
+  .rx-angles b {
+    font-size: 12px;
+  }
+  .rx-heave {
+    padding-block: 4px;
+  }
+}
+@media (max-width: 790px) {
+  .console-grid:has(.rx-wide) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .console-grid .nav-pane {
+    min-width: 0;
+  }
+  .console-grid .station-rail {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .rx-stage {
+    height: clamp(190px, 26vh, 245px);
+  }
+  #received-vessel.rx-wide .rx-stage {
+    height: clamp(240px, 38vh, 420px);
+  }
+}

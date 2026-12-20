@@ -1,0 +1,1279 @@
+{
+  "runtime": "df402e904b2d227aef4718b908adcf3630241706",
+  "inputs": {
+    "service_draws.py": "ac0920fd8aabe86feb8d63ebe1d9e054b889fecde0b99d21edb773aa96299c6e",
+    "service-energy.json": "7be81be426fb6727b4d2828359cc55f1b56585a74ed09802db1377176f511c56",
+    "service_study.py": "98af14f9222995b2fa4de0e57bb5ab516fad0578497709944856815f0af7b742"
+  },
+  "rowDigest": "3aebe2f2a366e21b7beaba4431756d04d1d67d77ee28f4a91b13babd3f9e7183",
+  "drawDigest": "d5eb6c6ba8b4ef09c12d8a7c70fb5104fa0a4bbbf49494bd5650a1f820182adc",
+  "first": "2022-01-01",
+  "last": "2024-10-03",
+  "availableStarts": 1007,
+  "reference14d": 1083,
+  "draws": 8192,
+  "seed": 20261219033,
+  "rng": "PCG64",
+  "powerCells": [
+    "rated",
+    "aged",
+    "eight",
+    "low",
+    "hot",
+    "standby",
+    "outage",
+    "stacked"
+  ],
+  "strata": {
+    "all": {
+      "distinctStarts": 1007,
+      "draws": 8192,
+      "exactWeatherClear": 657,
+      "rateLimitPer30d": null
+    },
+    "JJA": {
+      "distinctStarts": 276,
+      "draws": 2248,
+      "exactWeatherClear": 276,
+      "rateLimitPer30d": 0.22577253355248503
+    },
+    "DJF": {
+      "distinctStarts": 240,
+      "draws": 1962,
+      "exactWeatherClear": 7,
+      "rateLimitPer30d": null
+    },
+    "shoulder": {
+      "distinctStarts": 491,
+      "draws": 3982,
+      "exactWeatherClear": 374,
+      "rateLimitPer30d": null
+    }
+  },
+  "matched": {
+    "rated": {
+      "platform": {
+        "3": {
+          "n": 8192,
+          "clearThroughHorizon": 8192,
+          "firstCause": {
+            "censored": 8192
+          },
+          "firstPhysical": {
+            "events": 0,
+            "censored": 8192,
+            "medianEventH": null
+          },
+          "firstScience": null,
+          "firstEnergy": {
+            "events": 0,
+            "censored": 8192,
+            "medianEventH": null
+          },
+          "observedVesselDays": 24576.0,
+          "unexpectedDemands": 0,
+          "scheduled": null,
+          "potentiallyAvailable": null,
+          "atMostOneConsecutiveMiss": null,
+          "maxConsecutiveMiss": null,
+          "earliestH": 72.0,
+          "followupHoursP10MedianP90": [
+            72.0,
+            72.0,
+            72.0
+          ],
+          "clearBySeason": {
+            "JJA": 2248,
+            "DJF": 1962,
+            "shoulder": 3982
+          }
+        },
+        "7": {
+          "n": 8192,
+          "clearThroughHorizon": 7053,
+          "firstCause": {
+            "censored": 7053,
+            "energy": 1139
+          },
+          "firstPhysical": {
+            "events": 0,
+            "censored": 8192,
+            "medianEventH": null
+          },
+          "firstScience": null,
+          "firstEnergy": {
+            "events": 1139,
+            "censored": 7053,
+            "medianEventH": 145.0
+          },
+          "observedVesselDays": 56239.666666666664,
+          "unexpectedDemands": 0,
+          "scheduled": null,
+          "potentiallyAvailable": null,
+          "atMostOneConsecutiveMiss": null,
+          "maxConsecutiveMiss": null,
+          "earliestH": 117.0,
+          "followupHoursP10MedianP90": [
+            151.0,
+            168.0,
+            168.0
+          ],
+          "clearBySeason": {
+            "JJA": 2248,
+            "DJF": 990,
+            "shoulder": 3815
+          }
+        },
+        "14": {
+          "n": 8192,
+          "clearThroughHorizon": 5504,
+          "firstCause": {
+            "censored": 5504,
+            "energy": 2688
+          },
+          "firstPhysical": {
+            "events": 0,
+            "censored": 8192,
+            "medianEventH": null
+          },
+          "firstScience": null,
+          "firstEnergy": {
+            "events": 2688,
+            "censored": 5504,
+            "medianEventH": 175.0
+          },
+          "observedVesselDays": 98657.16666666667,
+          "unexpectedDemands": 0,
+          "scheduled": null,
+          "potentiallyAvailable": null,
+          "atMostOneConsecutiveMiss": null,
+          "maxConsecutiveMiss": null,
+          "earliestH": 117.0,
+          "followupHoursP10MedianP90": [
+            151.0,
+            336.0,
+            336.0
+          ],
+          "clearBySeason": {
+            "JJA": 2248,
+            "DJF": 146,
+            "shoulder": 3110
+          }
+        },
+        "30": {
+          "n": 8192,
+          "clearThroughHorizon": 4909,
+          "firstCause": {
+            "censored": 4909,
+            "energy": 3283
+          },
+          "firstPhysical": {
+            "events": 0,
+            "censored": 8192,
+            "medianEventH": null
+          },
+          "firstScience": null,
+          "firstEnergy": {
+            "events": 3283,
+            "censored": 4909,
+            "medianEventH": 196.0
+          },
+          "observedVesselDays": 181120.70833333334,
+          "unexpectedDemands": 0,
+          "scheduled": null,
+          "potentiallyAvailable": null,
+          "atMostOneConsecutiveMiss": null,
+          "maxConsecutiveMiss": null,
+          "earliestH": 117.0,
+          "followupHoursP10MedianP90": [
+            151.0,
+            720.0,
+            720.0
+          ],
+          "clearBySeason": {
+            "JJA": 2248,
+            "DJF": 31,
+            "shoulder": 2630
+          }
+        },
+        "90": {
+          "n": 8192,
+          "clearThroughHorizon": 3421,
+          "firstCause": {
+            "censored": 3421,
+            "energy": 4771
+          },
+          "firstPhysical": {
+            "events": 0,
+            "censored": 8192,
+            "medianEventH": null
+          },
+          "firstScience": null,
+          "firstEnergy": {
+            "events": 4771,
+            "censored": 3421,
+            "medianEventH": 270.0
+          },
+          "observedVesselDays": 430958.0416666667,
+          "unexpectedDemands": 0,
+          "scheduled": null,
+          "potentiallyAvailable": null,
+          "atMostOneConsecutiveMiss": null,
+          "maxConsecutiveMiss": null,
+          "earliestH": 117.0,
+          "followupHoursP10MedianP90": [
+            151.0,
+            1487.0,
+            2160.0
+          ],
+          "clearBySeason": {
+            "JJA": 1209,
+            "DJF": 26,
+            "shoulder": 2186
+          }
+        }
+      },
+      "scheduled": {
+        "3": {
+          "n": 8192,
+          "clearThroughHorizon": 8192,
+          "firstCause": {
+            "censored": 8192
+          },
+          "firstPhysical": {
+            "events": 0,
+            "censored": 8192,
+            "medianEventH": null
+          },
+          "firstScience": {
+            "events": 0,
+            "censored": 8192,
+            "medianEventH": null
+          },
+          "firstEnergy": {
+            "events": 0,
+            "censored": 8192,
+            "medianEventH": null
+          },
+          "observedVesselDays": 24576.0,
+          "unexpectedDemands": 0,
+          "scheduled": 98304,
+          "potentiallyAvailable": 98304,
+          "atMostOneConsecutiveMiss": 8192,
+          "maxConsecutiveMiss": 0,
+          "earliestH": 72.0,
+          "followupHoursP10MedianP90": [
+            72.0,
+            72.0,
+            72.0
+          ],
+          "bothClear": 8192,
+          "platformOnly": 0,
+          "clearBySeason": {
+            "JJA": 2248,
+            "DJF": 1962,
+            "shoulder": 3982
+          }
+        },
+        "7": {
+          "n": 8192,
+          "clearThroughHorizon": 6810,
+          "firstCause": {
+            "censored": 6810,
+            "energy": 1382
+          },
+          "firstPhysical": {
+            "events": 0,
+            "censored": 8192,
+            "medianEventH": null
+          },
+          "firstScience": {
+            "events": 0,
+            "censored": 8192,
+            "medianEventH": null
+          },
+          "firstEnergy": {
+            "events": 1382,
+            "censored": 6810,
+            "medianEventH": 140.0
+          },
+          "observedVesselDays": 55669.75,
+          "unexpectedDemands": 0,
+          "scheduled": 229376,
+          "potentiallyAvailable": 223178,
+          "atMostOneConsecutiveMiss": 6973,
+          "maxConsecutiveMiss": 9,
+          "earliestH": 110.0,
+          "followupHoursP10MedianP90": [
+            143.0,
+            168.0,
+            168.0
+          ],
+          "bothClear": 6810,
+          "platformOnly": 243,
+          "clearBySeason": {
+            "JJA": 2248,
+            "DJF": 911,
+            "shoulder": 3651
+          }
+        },
+        "14": {
+          "n": 8192,
+          "clearThroughHorizon": 5331,
+          "firstCause": {
+            "censored": 5331,
+            "energy": 2861
+          },
+          "firstPhysical": {
+            "events": 0,
+            "censored": 8192,
+            "medianEventH": null
+          },
+          "firstScience": {
+            "events": 0,
+            "censored": 8192,
+            "medianEventH": null
+          },
+          "firstEnergy": {
+            "events": 2861,
+            "censored": 5331,
+            "medianEventH": 168.0
+          },
+          "observedVesselDays": 96276.875,
+          "unexpectedDemands": 0,
+          "scheduled": 458752,
+          "potentiallyAvailable": 386116,
+          "atMostOneConsecutiveMiss": 5389,
+          "maxConsecutiveMiss": 37,
+          "earliestH": 110.0,
+          "followupHoursP10MedianP90": [
+            143.0,
+            336.0,
+            336.0
+          ],
+          "bothClear": 5331,
+          "platformOnly": 173,
+          "clearBySeason": {
+            "JJA": 2248,
+            "DJF": 64,
+            "shoulder": 3019
+          }
+        },
+        "30": {
+          "n": 8192,
+          "clearThroughHorizon": 4712,
+          "firstCause": {
+            "censored": 4712,
+            "energy": 3480
+          },
+          "firstPhysical": {
+            "events": 0,
+            "censored": 8192,
+            "medianEventH": null
+          },
+          "firstScience": {
+            "events": 0,
+            "censored": 8192,
+            "medianEventH": null
+          },
+          "firstEnergy": {
+            "events": 3480,
+            "censored": 4712,
+            "medianEventH": 186.0
+          },
+          "observedVesselDays": 175165.08333333334,
+          "unexpectedDemands": 0,
+          "scheduled": 983040,
+          "potentiallyAvailable": 701931,
+          "atMostOneConsecutiveMiss": 4712,
+          "maxConsecutiveMiss": 101,
+          "earliestH": 110.0,
+          "followupHoursP10MedianP90": [
+            143.0,
+            720.0,
+            720.0
+          ],
+          "bothClear": 4712,
+          "platformOnly": 197,
+          "clearBySeason": {
+            "JJA": 2248,
+            "DJF": 11,
+            "shoulder": 2453
+          }
+        },
+        "90": {
+          "n": 8192,
+          "clearThroughHorizon": 3207,
+          "firstCause": {
+            "censored": 3207,
+            "energy": 4985
+          },
+          "firstPhysical": {
+            "events": 0,
+            "censored": 8192,
+            "medianEventH": null
+          },
+          "firstScience": {
+            "events": 0,
+            "censored": 8192,
+            "medianEventH": null
+          },
+          "firstEnergy": {
+            "events": 4985,
+            "censored": 3207,
+            "medianEventH": 243.0
+          },
+          "observedVesselDays": 411052.9583333333,
+          "unexpectedDemands": 0,
+          "scheduled": 2949120,
+          "potentiallyAvailable": 1646064,
+          "atMostOneConsecutiveMiss": 3207,
+          "maxConsecutiveMiss": 341,
+          "earliestH": 110.0,
+          "followupHoursP10MedianP90": [
+            143.0,
+            1276.0,
+            2160.0
+          ],
+          "bothClear": 3207,
+          "platformOnly": 214,
+          "clearBySeason": {
+            "JJA": 1138,
+            "DJF": 11,
+            "shoulder": 2058
+          }
+        }
+      }
+    },
+    "variable": {
+      "platform": {
+        "3": {
+          "n": 8192,
+          "clearThroughHorizon": 8183,
+          "firstCause": {
+            "censored": 8183,
+            "energy": 9
+          },
+          "firstPhysical": {
+            "events": 0,
+            "censored": 8192,
+            "medianEventH": null
+          },
+          "firstScience": null,
+          "firstEnergy": {
+            "events": 9,
+            "censored": 8183,
+            "medianEventH": 70.0
+          },
+          "observedVesselDays": 24575.25,
+          "unexpectedDemands": 0,
+          "scheduled": null,
+          "potentiallyAvailable": null,
+          "atMostOneConsecutiveMiss": null,
+          "maxConsecutiveMiss": null,
+          "earliestH": 69.0,
+          "followupHoursP10MedianP90": [
+            72.0,
+            72.0,
+            72.0
+          ],
+          "clearBySeason": {
+            "JJA": 2248,
+            "DJF": 1953,
+            "shoulder": 3982
+          }
+        },
+        "7": {
+          "n": 8192,
+          "clearThroughHorizon": 6164,
+          "firstCause": {
+            "censored": 6164,
+            "energy": 2028
+          },
+          "firstPhysical": {
+            "events": 0,
+            "censored": 8192,
+            "medianEventH": null
+          },
+          "firstScience": null,
+          "firstEnergy": {
+            "events": 2028,
+            "censored": 6164,
+            "medianEventH": 129.0
+          },
+          "observedVesselDays": 53892.083333333336,
+          "unexpectedDemands": 0,
+          "scheduled": null,
+          "potentiallyAvailable": null,
+          "atMostOneConsecutiveMiss": null,
+          "maxConsecutiveMiss": null,
+          "earliestH": 69.0,
+          "followupHoursP10MedianP90": [
+            125.0,
+            168.0,
+            168.0
+          ],
+          "clearBySeason": {
+            "JJA": 2245,
+            "DJF": 631,
+            "shoulder": 3288
+          }
+        },
+        "14": {
+          "n": 8192,
+          "clearThroughHorizon": 4707,
+          "firstCause": {
+            "censored": 4707,
+            "energy": 3485
+          },
+          "firstPhysical": {
+            "events": 0,
+            "censored": 8192,
+            "medianEventH": null
+          },
+          "firstScience": null,
+          "firstEnergy": {
+            "events": 3485,
+            "censored": 4707,
+            "medianEventH": 150.0
+          },
+          "observedVesselDays": 90232.0,
+          "unexpectedDemands": 0,
+          "scheduled": null,
+          "potentiallyAvailable": null,
+          "atMostOneConsecutiveMiss": null,
+          "maxConsecutiveMiss": null,
+          "earliestH": 69.0,
+          "followupHoursP10MedianP90": [
+            125.0,
+            336.0,
+            336.0
+          ],
+          "clearBySeason": {
+            "JJA": 2192,
+            "DJF": 36,
+            "shoulder": 2479
+          }
+        },
+        "30": {
+          "n": 8192,
+          "clearThroughHorizon": 3966,
+          "firstCause": {
+            "censored": 3966,
+            "energy": 4226
+          },
+          "firstPhysical": {
+            "events": 0,
+            "censored": 8192,
+            "medianEventH": null
+          },
+          "firstScience": null,
+          "firstEnergy": {
+            "events": 4226,
+            "censored": 3966,
+            "medianEventH": 170.0
+          },
+          "observedVesselDays": 158361.875,
+          "unexpectedDemands": 0,
+          "scheduled": null,
+          "potentiallyAvailable": null,
+          "atMostOneConsecutiveMiss": null,
+          "maxConsecutiveMiss": null,
+          "earliestH": 69.0,
+          "followupHoursP10MedianP90": [
+            125.0,
+            607.5,
+            720.0
+          ],
+          "clearBySeason": {
+            "JJA": 2093,
+            "DJF": 7,
+            "shoulder": 1866
+          }
+        },
+        "90": {
+          "n": 8192,
+          "clearThroughHorizon": 2463,
+          "firstCause": {
+            "censored": 2463,
+            "energy": 5729
+          },
+          "firstPhysical": {
+            "events": 0,
+            "censored": 8192,
+            "medianEventH": null
+          },
+          "firstScience": null,
+          "firstEnergy": {
+            "events": 5729,
+            "censored": 2463,
+            "medianEventH": 222.0
+          },
+          "observedVesselDays": 350463.6666666667,
+          "unexpectedDemands": 0,
+          "scheduled": null,
+          "potentiallyAvailable": null,
+          "atMostOneConsecutiveMiss": null,
+          "maxConsecutiveMiss": null,
+          "earliestH": 69.0,
+          "followupHoursP10MedianP90": [
+            125.0,
+            607.5,
+            2160.0
+          ],
+          "clearBySeason": {
+            "JJA": 847,
+            "DJF": 7,
+            "shoulder": 1609
+          }
+        }
+      },
+      "scheduled": {
+        "3": {
+          "n": 8192,
+          "clearThroughHorizon": 8157,
+          "firstCause": {
+            "censored": 8157,
+            "energy": 35
+          },
+          "firstPhysical": {
+            "events": 0,
+            "censored": 8192,
+            "medianEventH": null
+          },
+          "firstScience": {
+            "events": 0,
+            "censored": 8192,
+            "medianEventH": null
+          },
+          "firstEnergy": {
+            "events": 35,
+            "censored": 8157,
+            "medianEventH": 69.0
+          },
+          "observedVesselDays": 24571.708333333332,
+          "unexpectedDemands": 0,
+          "scheduled": 98304,
+          "potentiallyAvailable": 98301,
+          "atMostOneConsecutiveMiss": 8192,
+          "maxConsecutiveMiss": 1,
+          "earliestH": 66.0,
+          "followupHoursP10MedianP90": [
+            72.0,
+            72.0,
+            72.0
+          ],
+          "bothClear": 8157,
+          "platformOnly": 26,
+          "clearBySeason": {
+            "JJA": 2248,
+            "DJF": 1928,
+            "shoulder": 3981
+          }
+        },
+        "7": {
+          "n": 8192,
+          "clearThroughHorizon": 5810,
+          "firstCause": {
+            "censored": 5810,
+            "energy": 2382
+          },
+          "firstPhysical": {
+            "events": 0,
+            "censored": 8192,
+            "medianEventH": null
+          },
+          "firstScience": {
+            "events": 0,
+            "censored": 8192,
+            "medianEventH": null
+          },
+          "firstEnergy": {
+            "events": 2382,
+            "censored": 5810,
+            "medianEventH": 125.0
+          },
+          "observedVesselDays": 52910.125,
+          "unexpectedDemands": 0,
+          "scheduled": 229376,
+          "potentiallyAvailable": 212540,
+          "atMostOneConsecutiveMiss": 5942,
+          "maxConsecutiveMiss": 17,
+          "earliestH": 66.0,
+          "followupHoursP10MedianP90": [
+            118.0,
+            168.0,
+            168.0
+          ],
+          "bothClear": 5810,
+          "platformOnly": 354,
+          "clearBySeason": {
+            "JJA": 2245,
+            "DJF": 459,
+            "shoulder": 3106
+          }
+        },
+        "14": {
+          "n": 8192,
+          "clearThroughHorizon": 4474,
+          "firstCause": {
+            "censored": 4474,
+            "energy": 3718
+          },
+          "firstPhysical": {
+            "events": 0,
+            "censored": 8192,
+            "medianEventH": null
+          },
+          "firstScience": {
+            "events": 0,
+            "censored": 8192,
+            "medianEventH": null
+          },
+          "firstEnergy": {
+            "events": 3718,
+            "censored": 4474,
+            "medianEventH": 145.0
+          },
+          "observedVesselDays": 87464.0,
+          "unexpectedDemands": 0,
+          "scheduled": 458752,
+          "potentiallyAvailable": 351220,
+          "atMostOneConsecutiveMiss": 4503,
+          "maxConsecutiveMiss": 45,
+          "earliestH": 66.0,
+          "followupHoursP10MedianP90": [
+            118.0,
+            336.0,
+            336.0
+          ],
+          "bothClear": 4474,
+          "platformOnly": 233,
+          "clearBySeason": {
+            "JJA": 2165,
+            "DJF": 10,
+            "shoulder": 2299
+          }
+        },
+        "30": {
+          "n": 8192,
+          "clearThroughHorizon": 3699,
+          "firstCause": {
+            "censored": 3699,
+            "energy": 4493
+          },
+          "firstPhysical": {
+            "events": 0,
+            "censored": 8192,
+            "medianEventH": null
+          },
+          "firstScience": {
+            "events": 0,
+            "censored": 8192,
+            "medianEventH": null
+          },
+          "firstEnergy": {
+            "events": 4493,
+            "censored": 3699,
+            "medianEventH": 156.0
+          },
+          "observedVesselDays": 151651.70833333334,
+          "unexpectedDemands": 0,
+          "scheduled": 983040,
+          "potentiallyAvailable": 608261,
+          "atMostOneConsecutiveMiss": 3702,
+          "maxConsecutiveMiss": 109,
+          "earliestH": 66.0,
+          "followupHoursP10MedianP90": [
+            118.0,
+            461.5,
+            720.0
+          ],
+          "bothClear": 3699,
+          "platformOnly": 267,
+          "clearBySeason": {
+            "JJA": 2032,
+            "DJF": 0,
+            "shoulder": 1667
+          }
+        },
+        "90": {
+          "n": 8192,
+          "clearThroughHorizon": 2196,
+          "firstCause": {
+            "censored": 2196,
+            "energy": 5996
+          },
+          "firstPhysical": {
+            "events": 0,
+            "censored": 8192,
+            "medianEventH": null
+          },
+          "firstScience": {
+            "events": 0,
+            "censored": 8192,
+            "medianEventH": null
+          },
+          "firstEnergy": {
+            "events": 5996,
+            "censored": 2196,
+            "medianEventH": 212.0
+          },
+          "observedVesselDays": 327739.9166666667,
+          "unexpectedDemands": 0,
+          "scheduled": 2949120,
+          "potentiallyAvailable": 1313153,
+          "atMostOneConsecutiveMiss": 2196,
+          "maxConsecutiveMiss": 349,
+          "earliestH": 66.0,
+          "followupHoursP10MedianP90": [
+            118.0,
+            461.5,
+            2160.0
+          ],
+          "bothClear": 2196,
+          "platformOnly": 267,
+          "clearBySeason": {
+            "JJA": 747,
+            "DJF": 0,
+            "shoulder": 1449
+          }
+        }
+      }
+    },
+    "coupled": {
+      "platform": {
+        "3": {
+          "n": 8192,
+          "clearThroughHorizon": 8046,
+          "firstCause": {
+            "censored": 8046,
+            "energy": 9,
+            "repair": 137
+          },
+          "firstPhysical": {
+            "events": 137,
+            "censored": 8055,
+            "medianEventH": 35.55111111111111
+          },
+          "firstScience": null,
+          "firstEnergy": {
+            "events": 9,
+            "censored": 8183,
+            "medianEventH": 70.0
+          },
+          "observedVesselDays": 24380.45810185185,
+          "unexpectedDemands": 137,
+          "scheduled": null,
+          "potentiallyAvailable": null,
+          "atMostOneConsecutiveMiss": null,
+          "maxConsecutiveMiss": null,
+          "earliestH": 0.22333333333333333,
+          "followupHoursP10MedianP90": [
+            72.0,
+            72.0,
+            72.0
+          ],
+          "clearBySeason": {
+            "JJA": 2207,
+            "DJF": 1925,
+            "shoulder": 3914
+          }
+        },
+        "7": {
+          "n": 8192,
+          "clearThroughHorizon": 5930,
+          "firstCause": {
+            "censored": 5930,
+            "energy": 1961,
+            "repair": 301
+          },
+          "firstPhysical": {
+            "events": 301,
+            "censored": 7891,
+            "medianEventH": 79.33444444444444
+          },
+          "firstScience": null,
+          "firstEnergy": {
+            "events": 1961,
+            "censored": 6231,
+            "medianEventH": 129.0
+          },
+          "observedVesselDays": 52905.42104166667,
+          "unexpectedDemands": 301,
+          "scheduled": null,
+          "potentiallyAvailable": null,
+          "atMostOneConsecutiveMiss": null,
+          "maxConsecutiveMiss": null,
+          "earliestH": 0.22333333333333333,
+          "followupHoursP10MedianP90": [
+            119.0,
+            168.0,
+            168.0
+          ],
+          "clearBySeason": {
+            "JJA": 2153,
+            "DJF": 618,
+            "shoulder": 3159
+          }
+        },
+        "14": {
+          "n": 8192,
+          "clearThroughHorizon": 4319,
+          "firstCause": {
+            "censored": 4319,
+            "energy": 3351,
+            "repair": 522
+          },
+          "firstPhysical": {
+            "events": 522,
+            "censored": 7670,
+            "medianEventH": 142.6823611111111
+          },
+          "firstScience": null,
+          "firstEnergy": {
+            "events": 3351,
+            "censored": 4841,
+            "medianEventH": 150.0
+          },
+          "observedVesselDays": 87052.94564814815,
+          "unexpectedDemands": 522,
+          "scheduled": null,
+          "potentiallyAvailable": null,
+          "atMostOneConsecutiveMiss": null,
+          "maxConsecutiveMiss": null,
+          "earliestH": 0.22333333333333333,
+          "followupHoursP10MedianP90": [
+            119.0,
+            336.0,
+            336.0
+          ],
+          "clearBySeason": {
+            "JJA": 2013,
+            "DJF": 34,
+            "shoulder": 2272
+          }
+        },
+        "30": {
+          "n": 8192,
+          "clearThroughHorizon": 3275,
+          "firstCause": {
+            "censored": 3275,
+            "energy": 4004,
+            "repair": 913
+          },
+          "firstPhysical": {
+            "events": 913,
+            "censored": 7279,
+            "medianEventH": 277.59055555555557
+          },
+          "firstScience": null,
+          "firstEnergy": {
+            "events": 4004,
+            "censored": 4188,
+            "medianEventH": 168.0
+          },
+          "observedVesselDays": 146536.50247685186,
+          "unexpectedDemands": 913,
+          "scheduled": null,
+          "potentiallyAvailable": null,
+          "atMostOneConsecutiveMiss": null,
+          "maxConsecutiveMiss": null,
+          "earliestH": 0.22333333333333333,
+          "followupHoursP10MedianP90": [
+            119.0,
+            388.0,
+            720.0
+          ],
+          "clearBySeason": {
+            "JJA": 1720,
+            "DJF": 5,
+            "shoulder": 1550
+          }
+        },
+        "90": {
+          "n": 8192,
+          "clearThroughHorizon": 1213,
+          "firstCause": {
+            "censored": 1213,
+            "energy": 5011,
+            "repair": 1968
+          },
+          "firstPhysical": {
+            "events": 1968,
+            "censored": 6224,
+            "medianEventH": 802.5247222222222
+          },
+          "firstScience": null,
+          "firstEnergy": {
+            "events": 5011,
+            "censored": 3181,
+            "medianEventH": 196.0
+          },
+          "observedVesselDays": 274595.80377314816,
+          "unexpectedDemands": 1968,
+          "scheduled": null,
+          "potentiallyAvailable": null,
+          "atMostOneConsecutiveMiss": null,
+          "maxConsecutiveMiss": null,
+          "earliestH": 0.22333333333333333,
+          "followupHoursP10MedianP90": [
+            119.0,
+            388.0,
+            2160.0
+          ],
+          "clearBySeason": {
+            "JJA": 419,
+            "DJF": 4,
+            "shoulder": 790
+          }
+        }
+      },
+      "scheduled": {
+        "3": {
+          "n": 8192,
+          "clearThroughHorizon": 7879,
+          "firstCause": {
+            "censored": 7879,
+            "energy": 34,
+            "repair": 131,
+            "coverage": 148
+          },
+          "firstPhysical": {
+            "events": 131,
+            "censored": 8061,
+            "medianEventH": 33.719722222222224
+          },
+          "firstScience": {
+            "events": 148,
+            "censored": 8044,
+            "medianEventH": 30.083333333333332
+          },
+          "firstEnergy": {
+            "events": 34,
+            "censored": 8158,
+            "medianEventH": 69.0
+          },
+          "observedVesselDays": 24136.230844907408,
+          "unexpectedDemands": 131,
+          "scheduled": 98304,
+          "potentiallyAvailable": 97050,
+          "atMostOneConsecutiveMiss": 7946,
+          "maxConsecutiveMiss": 11,
+          "earliestH": 0.08333333333333333,
+          "followupHoursP10MedianP90": [
+            72.0,
+            72.0,
+            72.0
+          ],
+          "bothClear": 7879,
+          "platformOnly": 167,
+          "clearBySeason": {
+            "JJA": 2163,
+            "DJF": 1856,
+            "shoulder": 3860
+          }
+        },
+        "7": {
+          "n": 8192,
+          "clearThroughHorizon": 5358,
+          "firstCause": {
+            "censored": 5358,
+            "energy": 2248,
+            "repair": 290,
+            "coverage": 296
+          },
+          "firstPhysical": {
+            "events": 290,
+            "censored": 7902,
+            "medianEventH": 79.31416666666667
+          },
+          "firstScience": {
+            "events": 296,
+            "censored": 7896,
+            "medianEventH": 78.08333333333333
+          },
+          "firstEnergy": {
+            "events": 2248,
+            "censored": 5944,
+            "medianEventH": 125.0
+          },
+          "observedVesselDays": 50992.51967592593,
+          "unexpectedDemands": 290,
+          "scheduled": 229376,
+          "potentiallyAvailable": 207677,
+          "atMostOneConsecutiveMiss": 5499,
+          "maxConsecutiveMiss": 27,
+          "earliestH": 0.22333333333333333,
+          "followupHoursP10MedianP90": [
+            100.09872222222224,
+            168.0,
+            168.0
+          ],
+          "bothClear": 5358,
+          "platformOnly": 572,
+          "clearBySeason": {
+            "JJA": 2064,
+            "DJF": 426,
+            "shoulder": 2868
+          }
+        },
+        "14": {
+          "n": 8192,
+          "clearThroughHorizon": 460,
+          "firstCause": {
+            "censored": 460,
+            "energy": 2675,
+            "cleaning": 2661,
+            "energy+cleaning": 27,
+            "exhausted": 563,
+            "calibration": 552,
+            "energy+calibration": 3,
+            "exhausted+calibration": 552,
+            "energy+exhausted+calibration": 2,
+            "repair": 347,
+            "coverage": 350
+          },
+          "firstPhysical": {
+            "events": 4707,
+            "censored": 3485,
+            "medianEventH": 168.0
+          },
+          "firstScience": {
+            "events": 4710,
+            "censored": 3482,
+            "medianEventH": 168.0
+          },
+          "firstEnergy": {
+            "events": 2707,
+            "censored": 5485,
+            "medianEventH": 128.0
+          },
+          "observedVesselDays": 60157.247881944444,
+          "unexpectedDemands": 347,
+          "scheduled": 458752,
+          "potentiallyAvailable": 246391,
+          "atMostOneConsecutiveMiss": 462,
+          "maxConsecutiveMiss": 55,
+          "earliestH": 0.22333333333333333,
+          "followupHoursP10MedianP90": [
+            100.09872222222224,
+            168.0,
+            240.0
+          ],
+          "bothClear": 460,
+          "platformOnly": 3859,
+          "clearBySeason": {
+            "JJA": 232,
+            "DJF": 0,
+            "shoulder": 228
+          }
+        },
+        "30": {
+          "n": 8192,
+          "clearThroughHorizon": 325,
+          "firstCause": {
+            "censored": 325,
+            "energy": 2737,
+            "cleaning": 2661,
+            "energy+cleaning": 27,
+            "exhausted": 563,
+            "calibration": 552,
+            "energy+calibration": 3,
+            "exhausted+calibration": 552,
+            "energy+exhausted+calibration": 2,
+            "repair": 381,
+            "coverage": 389
+          },
+          "firstPhysical": {
+            "events": 4741,
+            "censored": 3451,
+            "medianEventH": 168.0
+          },
+          "firstScience": {
+            "events": 4749,
+            "censored": 3443,
+            "medianEventH": 168.0
+          },
+          "firstEnergy": {
+            "events": 2769,
+            "censored": 5423,
+            "medianEventH": 131.0
+          },
+          "observedVesselDays": 66273.8084375,
+          "unexpectedDemands": 381,
+          "scheduled": 983040,
+          "potentiallyAvailable": 273925,
+          "atMostOneConsecutiveMiss": 327,
+          "maxConsecutiveMiss": 119,
+          "earliestH": 0.22333333333333333,
+          "followupHoursP10MedianP90": [
+            100.09872222222224,
+            168.0,
+            240.0
+          ],
+          "bothClear": 325,
+          "platformOnly": 2950,
+          "clearBySeason": {
+            "JJA": 180,
+            "DJF": 0,
+            "shoulder": 145
+          }
+        },
+        "90": {
+          "n": 8192,
+          "clearThroughHorizon": 69,
+          "firstCause": {
+            "censored": 69,
+            "energy": 2823,
+            "cleaning": 2661,
+            "energy+cleaning": 27,
+            "exhausted": 563,
+            "calibration": 552,
+            "energy+calibration": 3,
+            "exhausted+calibration": 552,
+            "energy+exhausted+calibration": 2,
+            "repair": 454,
+            "coverage": 486
+          },
+          "firstPhysical": {
+            "events": 4814,
+            "censored": 3378,
+            "medianEventH": 168.0
+          },
+          "firstScience": {
+            "events": 4846,
+            "censored": 3346,
+            "medianEventH": 168.0
+          },
+          "firstEnergy": {
+            "events": 2855,
+            "censored": 5337,
+            "medianEventH": 135.0
+          },
+          "observedVesselDays": 77042.71542824074,
+          "unexpectedDemands": 454,
+          "scheduled": 2949120,
+          "potentiallyAvailable": 335937,
+          "atMostOneConsecutiveMiss": 69,
+          "maxConsecutiveMiss": 359,
+          "earliestH": 0.22333333333333333,
+          "followupHoursP10MedianP90": [
+            100.09872222222224,
+            168.0,
+            240.0
+          ],
+          "bothClear": 69,
+          "platformOnly": 1144,
+          "clearBySeason": {
+            "JJA": 23,
+            "DJF": 0,
+            "shoulder": 46
+          }
+        }
+      }
+    }
+  },
+  "status": "Virtual diagnostic only. No field credits, reliability or safety acceptance.",
+  "idealRateLimitPer30d": 0.22577253355248503
+}

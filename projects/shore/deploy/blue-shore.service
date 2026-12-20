@@ -1,0 +1,24 @@
+[Unit]
+Description=Blue Dog shore station
+After=local-fs.target
+
+[Service]
+Type=simple
+User=blue-shore
+Group=blue-shore
+UMask=0077
+WorkingDirectory=/opt/blue-shore
+EnvironmentFile=/etc/blue-shore.env
+ExecStart=/opt/blue-shore/blue-shore serve --data /var/lib/blue-shore/station --web /opt/blue-shore/web --origin ${ORIGIN} --listen 127.0.0.1:8170 --cesium cesium --geography geography --brand brand
+Restart=on-failure
+RestartSec=3
+KillSignal=SIGINT
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths=/var/lib/blue-shore/station
+RestrictAddressFamilies=AF_UNIX AF_INET AF_INET6
+
+[Install]
+WantedBy=multi-user.target

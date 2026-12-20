@@ -296,13 +296,15 @@ pub struct Load {
     pub moment: V,
 }
 impl Load {
-    fn add(&mut self, point: V, f: V) {
+    pub(super) fn add(&mut self, point: V, f: V) {
         self.force += f;
         self.moment += point.cross(f);
     }
 }
 #[derive(Default, Serialize, Debug)]
 pub struct Forces {
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub storm: Option<super::storm::Loads>,
     #[serde(skip_serializing_if = "Option::is_none")]
     pub section: Option<super::section::Sample>,
     pub sail: Load,
@@ -437,7 +439,10 @@ impl Plant<'_> {
         if let Some(water) = c.water {
             f.gravity.add(water.arm, -up * water.kg * c.gravity);
         }
-        if let Some(h) = &c.loft {
+        let mut wet_body = 1.;
+        if let Some(sea) = &world.sea {
+            wet_body = sea.hull(c, b, world, t, up, &mut f);
+        } else if let Some(h) = &c.loft {
             h.buoyancy(c, b, world, t, up, &mut f);
         } else {
             // Six wall-sided columns. The displacement centroid is trimmed under the
@@ -460,10 +465,10 @@ impl Plant<'_> {
             }
         }
         let sample = world.sample(b.p, t);
-        let water = b.q.conjugate() * sample.orbital - b.v;
-        f.hull.force =
-            self.drag_scale * c.drag * water * water.abs() + V::Z * c.heave_damping * water.z;
-        f.hull.moment = -c.damping * b.w;
+        let water = b.q.conjugate() * (sample.orbital + world.shear(b.p, sample.height)) - b.v;
+        f.hull.force += wet_body
+            * (self.drag_scale * c.drag * water * water.abs() + V::Z * c.heave_damping * water.z);
+        f.hull.moment -= wet_body * c.damping * b.w;
         if let Some((arm, cd_area, wave_drag)) = c.hydro {
             // Face load and wave encounter resistance in body coordinates.
             let point = b.point(arm);
@@ -476,7 +481,7 @@ impl Plant<'_> {
             let orbital = (b.q.conjugate() * sample.orbital).x;
             f.hull.force.x -= wave_drag * c.drag.x * b.v.x * orbital.abs();
         }
-        if c.span_strips > 0 {
+        if c.span_strips > 0 && world.sea.is_none() {
             // Relative acceleration term for the existing diagonal added
             // mass. Buoyancy already accounts for wave elevation.
             f.hull.force += c.mass * c.added * (b.q.conjugate() * sample.accel);
@@ -521,6 +526,12 @@ impl Plant<'_> {
         }
         f.sail.add(r, force);
         f.sail.moment.z += torque;
+        if let Some(sea) = &world.sea {
+            let exposed = sea.rig(c, b, world, t, up, &mut f);
+            f.sail.force *= exposed;
+            f.sail.moment *= exposed;
+            sea.storm_loads(c, b, world, t, up, &mut f);
+        }
         for (surface, x, span, area, chord, z) in [
             (
                 &mut f.keel,
@@ -558,13 +569,20 @@ impl Plant<'_> {
                     let wet = (0.5 + (wave.height - p.z) / (dz * projection.abs().max(1e-10)))
                         .clamp(0., 1.);
                     let r = r - V::Z * (projection.signum() * 0.5 * dz * (1. - wet));
-                    let flow = b.q.conjugate() * wave.orbital - b.v - b.w.cross(r);
+                    let flow = b.q.conjugate() * (wave.orbital + world.shear(p, wave.height))
+                        - b.v
+                        - b.w.cross(r);
+                    let authority = world.sea.as_ref().map_or(1., |s| {
+                        let i = usize::from(x == -c.arm);
+                        (1. - 0.78 * s.carry.vent[i])
+                            * (1. - s.carry.weed * if i == 1 { 0.6 } else { 0.2 })
+                    });
                     surface.add(
                         r,
                         foil(
                             flow,
                             chord,
-                            area * weight * wet,
+                            area * weight * wet * authority,
                             span * span / area,
                             false,
                             c,
@@ -587,6 +605,12 @@ impl Plant<'_> {
                 r,
                 foil(flow, chord, area * immersion, span * span / area, false, c),
             );
+        }
+        if let Some(sea) = &world.sea {
+            let weeds = sea.trial.weed_area_m2 * sea.carry.weed;
+            let a = V::new(-c.arm, 0.03, -c.depth - 0.5 * c.rudder_span) - c.cg;
+            let flow = water - b.w.cross(a);
+            f.rudder.add(a, 0.5 * c.rho * weeds * flow.length() * flow);
         }
         for load in [f.gravity, f.flotation, f.hull, f.sail, f.keel, f.rudder] {
             f.total.force += load.force;
@@ -613,9 +637,24 @@ impl Plant<'_> {
             m += V::splat(water.kg);
             inertia += water.inertia;
         }
-        let momentum = m * b.v;
-        let dv = (f.force - b.w.cross(momentum)) / m;
-        let dw = (f.moment - b.w.cross(inertia * b.w) - b.v.cross(momentum)) / inertia;
+        if let Some(sea) = &self.world.sea {
+            m += V::splat(sea.carry.water_kg + sea.carry.wing_kg);
+            inertia += V::new(1., 1., 0.)
+                * sea.carry.wing_kg
+                * (c.deck + (c.sail * c.aspect).sqrt() - c.cg.z).powi(2);
+        }
+        let (dv, dw) = if let Some(s) = loads.storm {
+            let sea = self.world.sea.as_ref().unwrap();
+            let mass =
+                c.mass + sea.carry.water_kg + sea.carry.wing_kg + c.water.map_or(0., |w| w.kg);
+            s.accelerations(b, mass, inertia, f)
+        } else {
+            let momentum = m * b.v;
+            (
+                (f.force - b.w.cross(momentum)) / m,
+                (f.moment - b.w.cross(inertia * b.w) - b.v.cross(momentum)) / inertia,
+            )
+        };
         let jam = self.world.scenario.fault;
         let stuck =
             matches!(jam, FaultCase::Stuck | FaultCase::Combined) && t >= self.world.scenario.onset;
@@ -699,7 +738,12 @@ impl Plant<'_> {
         let helm_demand = |motion: Motion, hinge: f64| {
             [
                 cmd.map_or(b.rudder, |u| u.rudder as f64),
-                motion.hinge(self.c, hinge),
+                motion.hinge(self.c, hinge)
+                    - self.world.sea.as_ref().map_or(0., |s| {
+                        s.carry.weed
+                            * 0.18
+                            * (cmd.map_or(0., |u| u.rudder as f64 - b.rudder) * 50.).tanh()
+                    }),
                 u8::from(cmd.is_some()) as f64,
                 0.,
             ]

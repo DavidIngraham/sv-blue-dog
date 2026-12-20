@@ -24,12 +24,12 @@ const links = [
   ["Forcing", "wind current eta weather water_cg", "M169 33H247", 209, 21],
   [
     "Inflow",
-    "apparent_flu_mps water_relative_flu",
+    "apparent_flu_mps water_relative_flu exposure",
     "M526 55V70H390V55",
     456,
     70,
   ],
-  ["Loads", "forces_flu", "M403 33H481", 443, 21],
+  ["Loads", "forces_flu storm", "M403 33H481", 443, 21],
   ["Gates", "sampling eligible ns", "M637 33H715", 677, 21],
   [
     "Truth",
@@ -39,7 +39,7 @@ const links = [
     94,
   ],
   ["Packets", "packet", "M560 178V258", 603, 218],
-  ["Belief", "estimate contacts", "M483 281H405", 443, 269],
+  ["Belief", "estimate contacts wind_solution", "M483 281H405", 443, 269],
   ["Target", "operator objective", "M169 281H247", 209, 269],
   ["Orders", "command supervisor", "M326 260V180", 367, 218],
   ["Angles", "sail encoder rudder", "M326 136V56", 366, 78],

@@ -1,0 +1,215 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self' file:; connect-src https://api.open-meteo.com; img-src 'self' file: data:; style-src 'self' file: 'unsafe-inline'; object-src 'none'; base-uri 'none'; form-action 'none'"
+    />
+    <title>SV Blue Dog · Fleet workstation · Local concept</title>
+    <link rel="icon" href="icon.svg" />
+    <link rel="stylesheet" href="deck.css" />
+    <script defer src="reach.js"></script>
+    <link rel="stylesheet" href="plotter.css" />
+    <script defer src="sailing.js"></script>
+    <script defer src="w1g-reports.js"></script>
+    <script defer src="weather-archive.js"></script>
+    <script defer src="weather.js"></script>
+    <link rel="stylesheet" href="telemetry-panel.css" />
+    <script defer src="pose-reports.js"></script>
+    <script defer src="observation.js"></script>
+    <script defer src="pose-geometry.js"></script>
+    <script defer src="pose.js"></script>
+    <script defer src="telemetry-panel.js"></script>
+    <script defer src="plotter.js"></script>
+    <script defer src="chart.js"></script>
+    <script defer src="boat.js"></script>
+    <script defer src="deck.js"></script>
+  </head>
+  <body>
+    <header id="top">
+      <div class="brand"><img alt="" src="mark.svg" /><b>SV Blue Dog</b></div>
+      <span
+        class="badge"
+        tabindex="0"
+        data-tip="Isolated design prototype. Scripted vessels. No device or station. Only the optional chart weather request accesses a network."
+        ><i data-i="cube"></i>LOCAL SIM</span
+      >
+      <nav id="views" aria-label="Workspaces">
+        <button data-view="ops" data-tip="Fleet, chart and vessel instruments">
+          <i data-i="fleet"></i>Operations
+        </button>
+        <button
+          data-view="plan"
+          data-tip="Persistent chart objects and mission planning"
+        >
+          <i data-i="edit"></i>Planning
+        </button>
+        <button
+          data-view="sim"
+          data-tip="Dock simulated truth and scenario controls beside operations"
+        >
+          <i data-i="cube"></i>Simulation
+        </button>
+      </nav>
+      <div class="flex"></div>
+      <button id="mode" data-tip="Jump to the latest reports">
+        <b></b><span>SIM · NOW</span>
+      </button>
+      <div class="clock"><time id="now"></time> <small>UTC</small></div>
+      <button id="layout" data-tip="Configure docked panels">
+        <i data-i="layout"></i>
+      </button>
+      <div id="panels" class="menu" hidden></div>
+    </header>
+    <main id="workspace">
+      <aside id="fleet" class="panel">
+        <div class="bar">
+          <i data-i="fleet"></i>Fleet <em id="count">06</em>
+          <div class="flex"></div>
+          <button data-hide="fleet" data-tip="Collapse fleet">
+            <i data-i="left"></i>
+          </button>
+        </div>
+        <div id="manifest"></div>
+        <div class="shelf">
+          <div class="bar">
+            <i data-i="layers"></i>Objects <em id="objects-count"></em>
+            <div class="flex"></div>
+            <button id="add-object" data-tip="Choose a chart drawing tool">
+              <i data-i="plus"></i>
+            </button>
+          </div>
+          <div id="objects"></div>
+        </div>
+        <div
+          id="fleet-grip"
+          class="grip"
+          role="separator"
+          aria-label="Resize fleet"
+          aria-orientation="vertical"
+          tabindex="0"
+          data-tip="Drag to resize. Arrow keys adjust panel width."
+        ></div>
+      </aside>
+      <section id="chart" aria-label="Columbia River chart">
+        <canvas
+          tabindex="0"
+          id="map"
+          aria-label="Interactive chart. Arrows pan. Plus and minus zoom. Escape cancels a draft."
+        ></canvas>
+        <div class="map-name">
+          <span>Columbia River</span><span>Hood River · Lyle</span>
+        </div>
+        <button
+          id="layers"
+          aria-controls="layer-menu"
+          aria-expanded="false"
+          data-tip="Chart layers · Sailing, Weather and Planning"
+        >
+          <i data-i="layers"></i><span>Layers</span><i data-i="down"></i>
+        </button>
+        <section id="layer-menu" aria-label="Chart layers" hidden></section>
+        <div id="wind-points"></div>
+        <div id="legend" aria-label="Displayed vectors"></div>
+        <div id="sources" aria-label="Wind sources"></div>
+        <input
+          type="file"
+          id="measurements"
+          aria-label="Choose local wind JSON"
+          accept=".json,application/json"
+          hidden
+        />
+        <div class="tools" id="drawbar" aria-label="Chart tools"></div>
+        <div id="map-actions"></div>
+        <div class="north" data-tip="True north · WGS84" tabindex="0">
+          <b>N</b
+          ><svg viewBox="0 0 36 44">
+            <path d="M18 2 31 39 18 31 5 39Z" fill="#d9e8ec" />
+            <path d="M18 2 18 31 31 39Z" fill="#598597" />
+          </svg>
+        </div>
+        <div class="tools" id="zoom">
+          <button data-map="in" data-tip="Zoom in (+)">
+            <i data-i="plus"></i></button
+          ><button data-map="out" data-tip="Zoom out (−)">
+            <i data-i="minus"></i></button
+          ><button data-map="all" data-tip="Hood River Bridge to Lyle Sandbar">
+            <i data-i="expand"></i></button
+          ><button data-map="reset" data-tip="Fit fleet">
+            <i data-i="focus"></i>
+          </button>
+        </div>
+        <div id="map-foot">
+          <span id="pos"></span
+          ><span
+            id="credit"
+            tabindex="0"
+            data-tip="NOAA electronic chart extract and USGS 3DEP. Display only. Mock objects and vessel reports."
+            >NOAA ENC · USGS 3DEP</span
+          >
+        </div>
+      </section>
+      <aside id="inspect" class="panel">
+        <div id="inspect-content"></div>
+        <div
+          id="inspect-grip"
+          class="grip"
+          role="separator"
+          aria-label="Resize inspector"
+          aria-orientation="vertical"
+          tabindex="0"
+          data-tip="Drag to resize. Arrow keys adjust panel width."
+        ></div>
+      </aside>
+      <aside id="simulation" class="panel" hidden>
+        <div class="bar">
+          <i data-i="cube"></i>Simulation <span class="sim-label">TRUTH</span>
+          <div class="flex"></div>
+          <button data-hide="sim" data-tip="Close simulator dock">
+            <i data-i="close"></i>
+          </button>
+        </div>
+        <section id="preview">
+          <canvas
+            id="boat"
+            tabindex="0"
+            aria-label="SC-01 CAD preview"
+            data-tip="Drag to orbit the 3D drawing. Mock wind and waves affect the preview."
+          ></canvas
+          ><small id="truth"></small
+          ><button id="freeze" data-tip="Pause simulated time">
+            <i data-i="pause"></i>
+          </button>
+        </section>
+        <div id="sim-body"></div>
+      </aside>
+    </main>
+    <footer id="bottom">
+      <div class="time-controls">
+        <button id="play" data-tip="Play or pause recorded reports">
+          <i data-i="play"></i></button
+        ><button id="speed" data-tip="Replay speed">1×</button
+        ><time id="time"></time
+        ><button id="latest" data-tip="Return to live simulation">
+          <i data-i="latest"></i>Now
+        </button>
+      </div>
+      <div class="scale">
+        <canvas id="ticks"></canvas
+        ><input
+          aria-label="Report playhead"
+          id="cursor"
+          type="range"
+          min="0"
+          max="1800"
+          value="1800"
+        />
+      </div>
+      <div id="alerts"></div>
+    </footer>
+    <div id="hint" role="tooltip" hidden></div>
+    <div id="notice" role="status" hidden></div>
+  </body>
+</html>

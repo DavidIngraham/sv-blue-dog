@@ -1,5 +1,6 @@
 #![no_std]
 //! Platform-neutral vessel control.
+pub mod columbia;
 mod current;
 #[cfg(any(feature = "host", feature = "drive-health"))]
 mod drive_health;
@@ -7,9 +8,12 @@ mod energy;
 mod estimators;
 pub mod geography;
 pub mod guidance;
+mod head_table;
 mod navigation;
 mod observation;
 mod predictive;
+pub mod region;
+pub mod sonic;
 mod survey;
 pub use survey::{Beat, SurveySettings};
 mod tracker;
@@ -126,6 +130,9 @@ pub struct Controller {
     pub helm: Helm,
     pub goal: Intent,
     pub planner: Planner,
+    /// Horizontal support of an uncorrected fix, plus home datum uncertainty.
+    /// A missing commissioning entry cannot establish a regional arrival.
+    home_allowance_m: f32,
     /// Version 1 feedback proposal, restricted to the same belief as guidance.
     pub feedback: fn(&Belief, f32, bool, bool) -> (f32, f32),
     crescent: Option<guidance::Crescent>,
@@ -168,6 +175,7 @@ impl Controller {
             helm: Helm::Route,
             goal,
             planner,
+            home_allowance_m: f32::NAN,
             feedback: guidance::track,
             crescent: None,
             loaded_rate: None,
@@ -194,6 +202,22 @@ impl Controller {
             empty_scans: 0,
             last: None,
         }
+    }
+    /// Bind the uncorrected receiver arm from CG in forward/left/up metres.
+    /// Supply the horizontal uncertainty of the surveyed home in the same
+    /// coordinates. A home derived from an earlier receiver fix would also
+    /// require that fix's own offset and uncertainty. Invalid inputs fail shut.
+    pub fn with_home_reference(mut self, arm: [f32; 3], home_error_m: f32) -> Self {
+        self.home_allowance_m = guidance::home_allowance(arm, home_error_m);
+        self
+    }
+    /// Apply the same reference and navigation uncertainty at both ends of
+    /// a regional mission. The center must use the commissioned chart frame.
+    pub fn inside_disk(&self, belief: &Belief, now: u64, center: [f32; 2], radius_m: f32) -> bool {
+        let mut b = *belief;
+        b.x -= center[0];
+        b.y -= center[1];
+        radius_m.is_finite() && guidance::confirmed_home(&b, now, radius_m - self.home_allowance_m)
     }
     /// Select the transverse installation before the first control cycle.
     pub fn with_crescent(mut self) -> Self {
@@ -284,8 +308,19 @@ impl Controller {
         self.activity
     }
 
-    fn route(&mut self, b: &Belief, scan: &Packet, now: u64, goal: &Intent) -> bool {
-        let may_reuse = self.low_power == Some(LowPowerControl::Adaptive)
+    /// Invalidate only route-local guidance after an admitted objective
+    /// change. Safety latches, maneuver timers and history survive.
+    #[cfg(feature = "host")]
+    pub fn redirect(&mut self, end: f32) {
+        self.goal.end = end;
+        self.plan = guidance::CourseMemory::default();
+        if let Some((_, state)) = &mut self.survey {
+            *state = survey::Survey::default();
+        }
+    }
+    fn route(&mut self, b: &Belief, scan: &Packet, now: u64, goal: &Intent, home: bool) -> bool {
+        let may_reuse = !home
+            && self.low_power == Some(LowPowerControl::Adaptive)
             && self.economy.is_some()
             && self.previous.mode == Mode::Sail
             && self.tactics.started.is_none()
@@ -301,7 +336,9 @@ impl Controller {
         {
             self.activity.planning = planning;
         }
-        let planner = if self.survey.as_ref().is_some_and(|(p, _)| p.home) {
+        let planner = if home {
+            guidance::recover
+        } else if self.survey.as_ref().is_some_and(|(p, _)| p.home) {
             guidance::home
         } else {
             self.planner
@@ -510,15 +547,37 @@ impl Controller {
                     }
                 }
                 let mut local_goal = self.goal;
+                // Tactics see the active track as +X. Estimation, collision,
+                // manual helm, the guard and feedback all remain in ENU.
+                let mut track = b;
+                let mut course = 0.;
+                let mut finish = [self.goal.end, 0.];
+                let mut home = false;
                 if let Some((nav, map)) = geo.as_ref() {
+                    if let Some((a, d, target)) = map.leg(&b) {
+                        finish = target;
+                        // Only the final regional leg to the launch point is
+                        // a recovery approach. Keep intermediate chart legs.
+                        home = target == [0., 0.] && d == target;
+                        course = atan2f(d[1] - a[1], d[0] - a[0]);
+                        local_goal.end = hypotf(d[1] - a[1], d[0] - a[0]);
+                        let (c, s) = unit(course);
+                        track.x = (b.x - a[0]) * c + (b.y - a[1]) * s;
+                        track.y = -(b.x - a[0]) * s + (b.y - a[1]) * c;
+                        track.vx = b.vx * c + b.vy * s;
+                        track.vy = -b.vx * s + b.vy * c;
+                        track.yaw = angle(b.yaw - course);
+                        track.wind_from = angle(b.wind_from - course);
+                    }
                     local_goal.corridor =
-                        map.tack_corridor(&b, self.goal.corridor, nav.log.stage_m);
+                        map.tack_corridor(&track, self.goal.corridor, nav.log.stage_m);
                 }
-                let projected = b.y + 60. * b.vy;
+                let projected = track.y + 60. * track.vy;
                 let emergency = self.avoiding.filter(|(until, _)| now <= *until);
-                if b.y.abs() >= self.goal.limit
+                if (home && !self.home_allowance_m.is_finite())
+                    || track.y.abs() >= self.goal.limit
                     || (projected.abs() >= self.goal.limit
-                        && emergency.is_some_and(|(_, h)| sinf(h) * projected >= 0.))
+                        && emergency.is_some_and(|(_, h)| sinf(h - course) * projected >= 0.))
                 {
                     self.inhibit(Fault::Domain);
                 } else if let Some((_, h)) = emergency {
@@ -531,9 +590,11 @@ impl Controller {
                     out.mode = Mode::Avoid;
                 } else if projected.abs() >= self.goal.limit {
                     self.tactics.started = None;
-                    out.heading = -projected.signum() * 0.8;
+                    out.heading = angle(course - projected.signum() * 0.8);
                     out.mode = Mode::Boundary;
-                } else if hypotf(self.goal.end - b.x, b.y) <= 3.0 {
+                } else if hypotf(finish[0] - b.x, finish[1] - b.y) <= 3.0
+                    && (!home || self.inside_disk(&b, now, [0.; 2], 3.0))
+                {
                     self.record.finished = true;
                 } else if let Some(target) = self.helm_target(b.yaw) {
                     self.tactics.started = None;
@@ -541,7 +602,16 @@ impl Controller {
                     self.tactics.target = target;
                     out.mode = Mode::Sail;
                     out.heading = target;
-                } else if !self.route(&b, &scan, now, &local_goal) {
+                } else if !{
+                    if course != 0. {
+                        self.tactics.target = angle(self.tactics.target - course);
+                    }
+                    let valid = self.route(&track, &scan, now, &local_goal, home);
+                    if course != 0. {
+                        self.tactics.target = angle(self.tactics.target + course);
+                    }
+                    valid
+                } {
                     self.inhibit(Fault::Turn);
                 } else {
                     out.heading = self.tactics.target;
@@ -562,13 +632,19 @@ impl Controller {
                     if steering {
                         *state = survey::Survey::default();
                     } else {
+                        if course != 0. {
+                            out.heading = angle(out.heading - course);
+                        }
                         state.guide(
                             *p,
-                            &b,
+                            &track,
                             &local_goal,
                             &mut out,
                             scan.count == 0 && timely_scan(&scan, now),
                         );
+                        if course != 0. {
+                            out.heading = angle(out.heading + course);
+                        }
                         unload = out.sail;
                     }
                 }
@@ -613,6 +689,18 @@ impl Controller {
         } else if self.armed {
             self.tactics.started = None;
             out.mode = Mode::Drift;
+            // A rejected wind solve leaves a still-fresh accepted packet
+            // available under the established Receiver rules. Once those
+            // rules withdraw authority, neither chart offers a reviewed
+            // drift-only maneuver. Record a passive projection and request
+            // retrieval immediately. The first fault stays latched.
+            if let Some((nav, map)) = geo {
+                if !self.record.finished && !self.inputs.all(now) && nav.log.reason == 0 {
+                    let located = self.inputs.fresh(GNSS, now) && self.inputs.attitude_fresh(now);
+                    let f = nav.inhibited(map, located.then_some(&b), now);
+                    self.inhibit(f);
+                }
+            }
         }
         if self.record.finished {
             out.mode = Mode::Finish;
@@ -710,6 +798,15 @@ impl Controller {
             if let Helm::Manual { rudder, sail } = self.helm {
                 out.rudder = rudder.clamp(-0.52, 0.52);
                 out.sail = sail.clamp(-1.57, 1.57);
+            }
+        }
+        if !manual
+            && out.mode == Mode::Sail
+            && out.enabled(now, self.epoch)
+            && self.inputs.fresh(WIND, now)
+        {
+            if let Some(sail) = self.inputs.sonic.ease(now, &b, out.sail) {
+                out.sail = sail;
             }
         }
         #[cfg(feature = "host")]

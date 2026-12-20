@@ -2,7 +2,7 @@
 //! a solved orientation. Both profiles use the standard timestamped packets.
 use super::{
     contacts::{ScanTruth, Traffic},
-    mems,
+    head_schedule as w1, mems,
     plant::*,
     world::*,
 };
@@ -83,8 +83,43 @@ fn local_health_disturbances_follow_capture_clock() {
     assert_eq!(r.drive_health.unwrap().reason, HealthReason::Corrupt);
 }
 
+/// A failed command consumes a slot too. The queue contains only capture
+/// times, never validity or a simulator truth variable. A controller restart
+/// cannot make a previously used head slot available again.
+#[derive(Default)]
+pub(super) struct HeadBudget([Option<u64>; w1::ATTEMPTS]);
+impl HeadBudget {
+    fn issue(&mut self, now: u64) -> bool {
+        if self.0[0].is_some_and(|t| now.saturating_sub(t) < w1::MIN_GAP_MS)
+            || self.0[w1::ATTEMPTS - 1].is_some_and(|t| now.saturating_sub(t) < w1::WINDOW_MS)
+        {
+            return false;
+        }
+        self.0.rotate_right(1);
+        self.0[0] = Some(now);
+        true
+    }
+}
+
+#[test]
+fn command_gap_retry_ceiling_and_rewind() {
+    let mut budget = HeadBudget::default();
+    assert!(budget.issue(0));
+    assert!(!budget.issue(w1::MIN_GAP_MS - 1));
+    for i in 1..w1::ATTEMPTS {
+        assert!(budget.issue(i as u64 * w1::MIN_GAP_MS));
+    }
+    assert!(!budget.issue(0));
+    assert!(!budget.issue(w1::WINDOW_MS - 1));
+    assert!(budget.issue(w1::WINDOW_MS));
+    assert!(!budget.issue(w1::WINDOW_MS));
+}
+
 #[derive(Default)]
 pub struct Sim {
+    pub fast_wind: bool,
+    pub(super) wind_budget: HeadBudget,
+    pub(super) wind_delay_ms: Option<u64>,
     pub(super) equipment: Option<Box<super::integrated::Equipment>>,
     pub errors: mems::Errors,
     pub now: u64,
@@ -185,7 +220,7 @@ impl Sim {
             sensors.map_or((IMU_PERIOD_MS, IMU_DELAY_MS), |cfg| {
                 (cfg.imu_period_ms, cfg.imu_delay_ms)
             }),
-            (200, 100),
+            (w1::MIN_GAP_MS, self.wind_delay_ms.unwrap_or(w1::NOMINAL_MS)),
             (100, 50),
             (500, s.latency),
             sensors.map_or((200, 100), |cfg| (cfg.mag_period_ms, cfg.mag_delay_ms)),
@@ -276,12 +311,37 @@ impl Sim {
                     ]);
                 }
                 WIND => {
+                    if world.sea.as_ref().is_some_and(|s| s.trial.adaptive)
+                        && !self.fast_wind
+                        && now % 800 != 0
+                    {
+                        continue;
+                    }
                     if let Some(e) = &mut self.equipment {
+                        if world
+                            .sea
+                            .as_ref()
+                            .is_some_and(|s| s.trial.installed.is_some())
+                            && (!e.mast || !self.wind_budget.issue(now))
+                        {
+                            continue;
+                        }
                         let Some(measured) = e.wind(b, plant, now, n(0)) else {
                             continue;
                         };
-                        v[0] = angle((-measured.y).atan2(-measured.x) as f32);
-                        v[1] = measured.length() as f32;
+                        if world
+                            .sea
+                            .as_ref()
+                            .is_some_and(|s| s.trial.sensor != super::sea::Sensor::Legacy)
+                        {
+                            p.count = 4;
+                            v[..4].copy_from_slice(&e.path_mps.map(|x| x as f32));
+                            v[4] = e.spread_us as f32;
+                            v[5] = e.peak_us as f32;
+                        } else {
+                            v[0] = angle((-measured.y).atan2(-measured.x) as f32);
+                            v[1] = measured.length() as f32;
+                        }
                     } else {
                         v[0] = angle(((-wind.y).atan2(-wind.x) + 0.06 * n(0)) as f32);
                         v[1] = (wind.with_z(0.).length() + 0.3 * n(1)).max(0.) as f32;
@@ -290,7 +350,12 @@ impl Sim {
                 STATUS => {
                     v[..4].copy_from_slice(&[
                         b.wh as f32,
-                        (b.sail + 0.01 * n(1)) as f32,
+                        (b.sail
+                            + 0.01 * n(1)
+                            + world.sea.as_ref().map_or(0., |a| {
+                                a.trial.encoder_bias_rad
+                                    + a.trial.lash_rad * (self.output.sail as f64 - b.sail).signum()
+                            })) as f32,
                         (b.rudder + 0.01 * n(2)) as f32,
                         1.,
                     ]);

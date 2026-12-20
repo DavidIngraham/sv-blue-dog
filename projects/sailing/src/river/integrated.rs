@@ -33,7 +33,7 @@ pub(super) struct Installation {
     wind_lid_m: f64,
     wind_plate_m: f64,
     wind_blend_m: f64,
-    wind_shear: f64,
+    pub(super) wind_shear: f64,
     wind_layer_m: f64,
     wind_tip_gain: f64,
     wind_wake_gain: f64,
@@ -94,7 +94,7 @@ pub(super) struct Installation {
     wind_w: f64,
     radio_active_w: f64,
     radio_idle_w: f64,
-    payload_w: f64,
+    pub(super) payload_w: f64,
     conversion: f64,
     ais_w: f64,
     voltage_limit_v: f64,
@@ -163,6 +163,34 @@ pub struct Event {
 }
 
 impl Installation {
+    /// Static planning datum in the dry body frame. No sampled sensor or plant state.
+    pub(super) fn fix_offset(&self, c: &Config) -> V {
+        V::new(self.fix_arm_m, 0., self.fix_height_m) - c.cg
+    }
+    /// A physically separate K1 tail. Never infer its presence from a failed
+    /// probe, a zero power reading, service mode or an absent configuration.
+    pub(super) fn blank(&self) -> bool {
+        self.lab == "SEALED-BLANK"
+    }
+    pub(super) fn matched_lab(&self, j: &Job) -> bool {
+        let blank = j
+            .sea
+            .as_ref()
+            .and_then(|s| s.installed.as_ref())
+            .is_some_and(|l| l.identity == "SC-01-PV2-960-BLANK");
+        if !blank {
+            return self.lab == "HAB-01A";
+        }
+        self.blank()
+            && self.payload_w == 0.
+            && self.probe_area == 0.
+            && self.probe == V::ZERO
+            && self.carry.pending.is_empty()
+            && self.carry.signal == [0.; 3]
+            && !self.pump
+            && j.survey
+                .is_none_or(|s| !s.mission && s.beat.is_none_or(|b| !b.sample))
+    }
     pub fn active(&self, x: Failure, t: u64) -> bool {
         self.events
             .iter()
@@ -173,7 +201,7 @@ impl Installation {
         p.version == "SC-01-I1"
             && p.keel_variant == "K1"
             && p.wind_variant == "W1G"
-            && p.lab == "HAB-01A"
+            && p.matched_lab(j)
             && !p.motor.is_empty()
             && !p.ais.is_empty()
             && c.loft
@@ -187,7 +215,8 @@ impl Installation {
             && j.helm_drive
                 .is_some_and(|d| d.matches(p.helm_ratio, p.phase_limit_a))
             && j.ingress.as_ref().is_some_and(|i| {
-                !i.unpowered
+                (!i.unpowered
+                    || j.leg.is_none() && j.sea.as_ref().is_some_and(|s| s.storm.is_some()))
                     && i.cycle_ms.is_none()
                     && (0.0..=i.steering.volume()).contains(&self.carry.steering_m3)
             })
@@ -406,6 +435,20 @@ pub(super) struct Equipment {
     proof_since: Option<u64>,
     pub healthy: bool,
     pub wind_mps: [f64; 2],
+    pub path_mps: [f64; 4],
+    pub delay_us: [f64; 8],
+    pub spread_us: f64,
+    pub peak_us: f64,
+    pub stock_disagree: u64,
+    pub attempted: u64,
+    pub wet_reject: u64,
+    pub outside_flow: u64,
+    pub acquisition_j: f64,
+    #[serde(skip)]
+    pending_j: f64,
+    #[serde(skip)]
+    pub reference: Option<(u64, V, V)>,
+
     pub wind_free_mps: [f64; 2],
     pub wind_local_mps: [f64; 2],
     pub wind_height_m: f64,
@@ -414,6 +457,10 @@ pub(super) struct Equipment {
     pub wind_tip_loss: f64,
     pub wind_wake_loss: f64,
     pub wind_valid: bool,
+    #[serde(skip)]
+    pub last_wind_attempt: Option<u64>,
+    #[serde(skip)]
+    pub last_wind_acquired: Option<u64>,
     pub rejected_wind: u64,
     pub mast: bool,
     pub nav: bool,
@@ -615,8 +662,7 @@ impl Equipment {
         }
     }
     pub fn antenna(&self, c: &Config) -> V {
-        let p = self.p.as_ref().unwrap();
-        V::new(p.fix_arm_m, 0., p.fix_height_m) - c.cg
+        self.p.as_ref().unwrap().fix_offset(c)
     }
     pub fn own_fix(&mut self, packet: &Packet) {
         let v = packet.data;
@@ -743,6 +789,13 @@ impl Equipment {
     pub fn wind(&mut self, b: &plant::State, plant: &Plant, t: u64, n: f64) -> Option<V> {
         let p = self.p.as_ref().unwrap();
         self.wind_valid = false;
+        self.last_wind_attempt = Some(t);
+        self.attempted += 1;
+        if let Some(a) = &plant.world.sea {
+            if self.mast {
+                self.pending_j += a.trial.attempt_j;
+            }
+        }
         if !self.mast || p.active(Failure::Wind, t) {
             self.rejected_wind += 1;
             return None;
@@ -764,6 +817,84 @@ impl Equipment {
             + b.q.conjugate() * plant.world.wind(point, time) * (self.wind_shear_ratio - 1.);
         self.wind_free_mps = [w.x, w.y];
         let (s, c) = b.chord_angle(plant.c).sin_cos();
+        if let Some(a) = plant
+            .world
+            .sea
+            .as_ref()
+            .filter(|sea| sea.trial.sensor != sea::Sensor::Legacy)
+        {
+            // Four TX slots with paired receivers. Lattice path integrals
+            // include vertical flow on both legs of the image path.
+            let h = V::new(c * w.x + s * w.y, c * w.y - s * w.x, w.z);
+            let wet = a.carry.wet;
+            let u = |i| uniform(a.seed, 3020 + i, a.carry.age_ms);
+            let el = h.z.atan2(h.with_z(0.).length());
+            self.outside_flow += u64::from(el.abs() > 20f64.to_radians());
+            let rate = a.shaft_rate;
+            let gain = 1. + a.trial.path_gain_uncertainty * (2. * uniform(a.seed, 3040, 0) - 1.);
+            let span = p.wind_circle_m * std::f64::consts::FRAC_1_SQRT_2;
+            let path2 = span * span + 4. * p.acoustic_path_m.powi(2);
+            let sound = p.sound_mps * ((273.15 + p.air_c) / 293.15).sqrt();
+            let hz = p.clock_hz * p.wind_clock_divisions;
+            let mut lo = f64::INFINITY;
+            let mut hi = f64::NEG_INFINITY;
+            let mut peak: f64 = 0.;
+            let mut blank = false;
+            for (i, [fwd, rev]) in [[0, 1], [3, 2], [0, 3], [1, 2]].into_iter().enumerate() {
+                let mut times = [0.; 2];
+                for (k, shot) in [fwd, rev].into_iter().enumerate() {
+                    let dt = shot as f64 * 0.003;
+                    let table = sonic::paths((h.y.atan2(h.x) - rate * dt) as f32, el as f32);
+                    let projection = (table[i] as f64
+                        + table[4 + i] as f64 * (2. * u(i as u64) - 1.))
+                        * h.length()
+                        * gain;
+                    let along = span * projection * if k == 0 { 1. } else { -1. };
+                    let q = sound * sound - h.length_squared();
+                    let ideal = ((along * along + q * path2).sqrt() - along) / q;
+                    let lane = (2 * i + k) as u64;
+                    let echo = p.echo_s
+                        * (0.35 * n + 0.2 * (u(20 + lane) - 0.5) + 8. * wet * u(40 + lane));
+                    let time = ((ideal + echo) * hz).round() / hz;
+                    times[k] = time;
+                    self.delay_us[2 * i + k] = (time - path2.sqrt() / sound) * 1e6;
+                    peak = peak.max(self.delay_us[2 * i + k].abs());
+                    blank |= u(60 + lane) < wet.powi(3) * 0.25;
+                }
+                self.path_mps[i] = path2 / (2. * span) * (times[0].recip() - times[1].recip());
+                let sum = (times[0] + times[1]) * 1e6;
+                lo = lo.min(sum);
+                hi = hi.max(sum);
+            }
+            self.spread_us = hi - lo;
+            self.peak_us = peak;
+            let [a1, a2, d1, d2] = self.path_mps;
+            let k = 0.5 * std::f64::consts::FRAC_1_SQRT_2;
+            let local = V::new(k * (a1 + a2 + d1 + d2), k * (d1 + d2 - a1 - a2), 0.);
+            self.wind_local_mps = [local.x, local.y];
+            self.wind_mps = self.wind_local_mps;
+            let disagree = (a1 - a2).abs().max((d1 - d2).abs()) > 0.4;
+            self.stock_disagree += u64::from(disagree);
+            if blank
+                || peak > 11.
+                || self.spread_us > 0.28
+                || local.length() > 22.
+                || !local.is_finite()
+                || disagree && a.trial.sensor != sea::Sensor::Corrected
+            {
+                self.wet_reject += u64::from(wet > 0.2);
+                self.rejected_wind += 1;
+                return None;
+            }
+            self.wind_valid = true;
+            self.last_wind_acquired = Some(t);
+            self.reference = Some((
+                t,
+                plant.world.wind(b.point(plant.c.rig()), time),
+                b.apparent(plant.c.rig(), plant.world, time),
+            ));
+            return Some(local);
+        }
         // Analytical path averages of exponential wall deficits at the two
         // ends of the gap and of the trial tip crossflow attenuation.
         let gap = p.acoustic_path_m;
@@ -858,7 +989,7 @@ impl Equipment {
         let arm = b.point(p.probe);
         self.depth_m = world.elevation(arm, t as f64 / 1000.) - arm.z;
         let submerged = self.depth_m >= p.sample_depth_m;
-        let lab = !p.active(Lab, t) && self.nav;
+        let lab = !p.blank() && !p.active(Lab, t) && self.nav;
         self.warm_s = if lab && submerged {
             self.warm_s + dt
         } else {
@@ -867,6 +998,7 @@ impl Equipment {
         if lab && submerged {
             // Normalized synthetic pigment, accessory pigment and turbidity.
             let scale = p.calibration_scale
+                * world.sea.as_ref().map_or(1., |a| 1. - 0.7 * a.carry.film)
                 * (1. - p.fouling_per_hour * (self.carry.clock_ms + t) as f64 / 3600000.).max(0.);
             let patch = (-((arm.x - 25.) / 8.).powi(2)).exp();
             for (x, target) in self.carry.signal.iter_mut().zip([
@@ -901,8 +1033,19 @@ impl Equipment {
             0.
         } else if !p.panels.is_empty() && local.z > 0. {
             // Trace four rays per STEP section against the rotating wing envelope.
-            let (s, c) = b.sail.sin_cos();
+            // CAD x is the directed chord. Preserve the archived encoder
+            // convention on old jobs, including jobs without a crescent.
+            let angle = if world.sea.is_some() {
+                b.sail + std::f64::consts::FRAC_PI_2
+            } else {
+                b.sail
+            };
+            let (s, c) = angle.sin_cos();
             let [x, y, z, u, v, h] = p.wing_box;
+            let h = h + world
+                .sea
+                .as_ref()
+                .map_or(0., |a| a.trial.span_m - a.trial.installed_span_m);
             let dx = c * local.x + s * local.y;
             let dy = c * local.y - s * local.x;
             let clip = |a: f64, b: f64, d: f64| {
@@ -940,7 +1083,13 @@ impl Equipment {
                     .abs()
         };
         let solar = if sun.z > 0. {
-            (p.irradiance * p.deck_area * p.deck_fraction * p.efficiency * local.z.max(0.) * shade)
+            (p.irradiance
+                * world.sea.as_ref().map_or(1., |a| 1. - 0.65 * a.carry.dirt)
+                * p.deck_area
+                * p.deck_fraction
+                * p.efficiency
+                * local.z.max(0.)
+                * shade)
                 .min(p.limit_w)
         } else {
             0.
@@ -963,6 +1112,8 @@ impl Equipment {
                 0.
             }
             + if solar > 0. { p.awake_w } else { p.sleep_w };
+        self.service_w += self.pending_j / dt;
+        self.acquisition_j += std::mem::take(&mut self.pending_j);
         self.radio_w = if !self.mast {
             0.
         } else if t < self.tx_until {
@@ -1003,6 +1154,9 @@ impl Equipment {
     }
     pub fn observe(&mut self, t: u64, settled: bool) {
         let p = self.p.as_ref().unwrap();
+        if p.blank() {
+            return;
+        }
         let valid = settled
             && self.warm_s >= p.warmup_s
             && self.depth_m >= p.sample_depth_m

@@ -1,6 +1,28 @@
 import React from "react";
 
 const fmt = (v, n = 2) => (Number.isFinite(v) ? v.toFixed(n) : "—");
+const seaFlows = [
+  [
+    "Air → four paths",
+    "integrated.path_mps.0 integrated.path_mps.1 integrated.path_mps.2 integrated.path_mps.3 integrated.spread_us integrated.peak_us integrated.stock_disagree",
+  ],
+  [
+    "Echoes → delays",
+    Array.from({ length: 8 }, (_, i) => "integrated.delay_us." + i).join(" "),
+  ],
+  [
+    "Paths → estimate",
+    "wind_solution.speed wind_solution.wind_from wind_solution.apparent wind_solution.apparent_speed wind_solution.gust wind_solution.confidence wind_solution.incidence wind_solution.disagreement",
+  ],
+  [
+    "Water → drag and losses",
+    "exposure.water_kg exposure.wing_kg exposure.vent.0 exposure.vent.1 exposure.wet exposure.weed exposure.film exposure.dirt",
+  ],
+  [
+    "Acquisition → energy",
+    "integrated.acquisition_j integrated.attempted integrated.rejected_wind integrated.wet_reject integrated.outside_flow",
+  ],
+];
 const flows = [
   [
     "AIS → navigation",
@@ -174,6 +196,20 @@ export function Installation({ chart, r, wiring, scenes, plot, start, close }) {
           {r.job.scenario.name} · seed {r.job.seed} · {fmt(f.ns / 1e9, 1)} s ·
           single leg · {e.inhibit || "no inhibit"}
         </p>
+        {r.job.sea && (
+          <p>
+            CAD · {r.job.sea.spanM.toFixed(2)} m · {r.job.sea.sensor} ·{" "}
+            {e.attempted} bursts · {e.rejected_wind} sensor rejects ·{" "}
+            {fmt(e.acquisition_j, 3)} J.{" "}
+            {f.wind_solution
+              ? "Last estimate " +
+                fmt(f.wind_solution.speed) +
+                " m/s · age " +
+                fmt(f.ns / 1e9 - f.wind_solution.ms / 1000, 1) +
+                " s"
+              : "No experimental solution"}
+          </p>
+        )}
         <div className="fitGrid">
           <section>
             <h3>Traffic &amp; watch</h3>
@@ -234,7 +270,7 @@ export function Installation({ chart, r, wiring, scenes, plot, start, close }) {
         </div>
         <h3>Plot a data flow</h3>
         <div className="fitLinks">
-          {flows.map(([name, keys]) => (
+          {(r.job.sea ? [...seaFlows, ...flows] : flows).map(([name, keys]) => (
             <button key={name} onClick={() => plot(keys.split(" "))}>
               {name}
             </button>

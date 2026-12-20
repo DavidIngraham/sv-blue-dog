@@ -169,6 +169,7 @@ impl Heave {
 
 #[derive(Default)]
 pub struct Receiver {
+    pub sonic: crate::sonic::Estimator,
     #[cfg(feature = "host")]
     pub water_watch: Option<WaterWatch>,
     pub estimate: Belief,
@@ -336,8 +337,8 @@ impl Receiver {
                         || v[4].abs() > 100.
                 }
                 WIND => {
-                    v[0].abs() > 3.15
-                        || !(0.0..=60.).contains(&v[1])
+                    (self.sonic.mount.is_none()
+                        && (p.count != 0 || v[0].abs() > 3.15 || !(0.0..=60.).contains(&v[1])))
                         || (!self.legacy && !self.attitude_fresh(now))
                 }
                 STATUS => v[0] < 0. || v[1].abs() > 3.15 || v[2].abs() > 1.,
@@ -351,6 +352,15 @@ impl Receiver {
         {
             p.valid = 0;
         }
+        let solved = if i == WIND && self.sonic.mount.is_some() && p.valid == 1 {
+            let s = self.sonic.observe(&p);
+            if s.is_none() {
+                return false;
+            }
+            s
+        } else {
+            None
+        };
         self.latest[i] = Some(p);
         if i == STATUS {
             self.denied |= p.valid != 1 || v[3] != 1.;
@@ -378,6 +388,9 @@ impl Receiver {
             let available = self.attitude_fresh(now) && self.fresh(GNSS, now);
             let b = &mut self.estimate;
             b.nav_valid = available;
+            if i == IMU {
+                self.sonic.pose(b);
+            }
             if !available || b.outside_tilt() || (i == IMU && now - p.capture > HEAVE_MAX_AGE_MS) {
                 self.reset_heave();
             } else if let Some(w) = &mut self.wave {
@@ -431,6 +444,20 @@ impl Receiver {
                     self.heave.publish(b);
                 }
             }
+            WIND if solved.is_some() => {
+                let s = solved.unwrap();
+                b.apparent = s.apparent;
+                b.apparent_speed_mps = s.apparent_speed;
+                let (x, y) = unit(s.wind_from);
+                let a = if dt == 0. {
+                    1.
+                } else {
+                    1. - libm::expf(-dt / 0.55)
+                };
+                self.wind[0] += a * (x * s.speed - self.wind[0]);
+                self.wind[1] += a * (y * s.speed - self.wind[1]);
+                b.wind_from = atan2f(self.wind[1], self.wind[0]);
+            }
             WIND => {
                 b.apparent = v[0];
                 b.apparent_speed_mps = v[1];
@@ -443,6 +470,7 @@ impl Receiver {
             STATUS => {
                 b.wh = v[0];
                 b.sail = v[1];
+                self.sonic.status(p.capture, v[1]);
                 b.rudder = v[2];
                 b.permitted = v[3] == 1.;
             }

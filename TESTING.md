@@ -39,12 +39,24 @@ additional assertion failures.
 | Change | Checks | Publish on main |
 | --- | --- | --- |
 | Public articles or browser UI | Fast suite, SC-01 preparation and a real site build with link and browser checks | Yes |
-| Standalone electronics, firmware, test equipment and shared footprints | Fast suite, prototype host tests and hardware contracts | No |
+| Standalone electronics, test equipment and shared footprints | Fast suite, prototype host tests and hardware contracts | No |
+| Shore service, field gateway or operator interface | Local closure preparation, locked edge and service checks, loopback service test | No |
+| Onboard Rust peripherals, shared boot code or root Cargo workspace | Prototype tests plus locked Rust host checks and Cortex-M builds | No |
 | Hardware files consumed by the installed simulator | Prototype checks, affected simulator checks and public site | Yes |
 | Repository guides | Fast suite and SC-01 preparation | No |
 | Models, native simulator and H1 | Fast suite, selected SC-01 and simulator checks, public site and Rust tests for native changes | Yes |
 | Unknown paths, shared dependencies or unavailable base | All bounded release checks, including hardware and Rust | Yes |
 | Untested revision at 07:23 UTC or manual Model and documentation dispatch | Full acceptance including regression, benchmarks, combined exports, evidence, packaging, hardware, public site and runtime portability | No |
+
+Run `bash tools/peripherals/check.sh` from the root for the [peripheral workspace](Cargo.toml). Install rustfmt, Clippy, host GCC, Arm binutils and the Rust targets `thumbv6m-none-eabi`, `thumbv7em-none-eabihf` and `thumbv8m.main-none-eabihf`. The [sailing simulator](projects/sailing/README.md) keeps its independent lockfile. Run its Cargo commands in `projects/sailing`. Reference C fixtures remain part of the firmware comparisons. The firmware route does not authorize flashing or activation.
+
+The [shore service](projects/shore/API.md#fleet-operations) uses separate locked workspaces for `edge`, `station` and `server`. The station builds natively and for `wasm32-unknown-unknown`. The [paired trace](projects/shore/server/tests/fleet.py) drives a disposable loopback service and the worker binary with the same fleet records, reviews and retries. Point it at the debug server and release WebAssembly binary. The [existing HTTP tests](projects/shore/server/tests/smoke.py) also cover device scopes, transfers, revocation and rollback. CI sets `BLUE_EDGE_PIN` to the [synthetic map package](projects/shore/edge/prepare.py). Clock and edge tests run on affected changes. No test credentials or software results confer field authority.
+
+A change to the station alone does not publish the site. If a change also affects the public simulator, run a short [hosted exercise](projects/shore/web/tests/fleet.mjs) against the generated cartridge. Full acceptance runs the longer station tests, builds the isolated [static fleet](tools/shore/fleet.sh), checks [mixed radio delivery](projects/shore/web/tests/gateway.mjs) and exercises the app using an ordinary loopback file server. The Pages upload excludes the station and its data.
+
+The [R1 geometry and steering study](projects/hull/cad/SC01/Rudder/README.md) has a bounded regression in `projects/hull/tests/test_rudder.py`. Rebuilding the native CAD and running the two-grid section study require local SolidCraft and a C++17 compiler. The [shaft calculations](projects/servo/cad/README.md#reproduction) check the gearbox, voltage, shaft inertia and seal assumptions. Run `uv run python -m tools.testing projects/servo/tests/test_cartridges.py` for bounded checks of the drawings and numerical limits. The longer `projects.servo.analysis.installed` and `projects.servo.analysis.steering` comparisons use the same native binary, loading ledger and weather seeds. Regenerate those jobs in order when the physical configuration changes.
+
+The public build checks the embedded Columbia reach with `BLUE_BROWSER=chrome node projects/sailing/replay/hood-lyle-check.mjs build/site/solar.html build/analysis/browser`. Use `msedge` for a local Edge installation. The independent geography tests run with `uv run python -m tools.testing projects/hull/tests/test_hood_lyle.py`.
 
 Every route checks repository links and prepares SC-01. The hardware route
 also checks both SWD adapters against their released board layouts with

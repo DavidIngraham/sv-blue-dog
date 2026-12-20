@@ -1,0 +1,28 @@
+[
+  {
+    "site": "Mosier",
+    "lat": 45.69265081494693,
+    "lon": -121.39294127477875,
+    "east": 6.83570519463216,
+    "north": -0.29856207787666944,
+    "captureMs": 1800000004800,
+    "fixMs": 1800000004950,
+    "frameMs": 1800000005000,
+    "confidence": 0.7436932921409607,
+    "valid": true,
+    "source": "SC-01 W1G · simulated import example"
+  },
+  {
+    "site": "Memaloose Island",
+    "lat": 45.70110024107735,
+    "lon": -121.34194193886697,
+    "east": 6.83468339253855,
+    "north": -0.2875175900970058,
+    "captureMs": 1800000004800,
+    "fixMs": 1800000004950,
+    "frameMs": 1800000005000,
+    "confidence": 0.6310436129570007,
+    "valid": true,
+    "source": "SC-01 W1G · simulated import example"
+  }
+]

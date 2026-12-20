@@ -1,0 +1,1420 @@
+{
+  "audit": {
+    "observer": "bb5a6871912c5d49967420ef2f16d49648e97f97529d25a8d086e15d5333b933",
+    "active": "0c20c931a4a378a8837db52965f67bec652fc5101949aa7f2f9c48faa95276b0",
+    "compiler": "rustc 1.99.0 (b940084d7 2026-09-28)\nbinary: rustc\ncommit-hash: b940084d7eb6a299eb4bfeb8e34901bc051e7ac4\ncommit-date: 2026-09-28\nhost: x86_64-unknown-linux-gnu\nrelease: 1.99.0\nLLVM version: 23.1.1\n",
+    "diagnosticOnly": true,
+    "probes": {
+      "sensitivity.py": "44d56a0a1b95d001b436afe571bd2497d2b49acd801002c8f46bfa5aaedb410b",
+      "passive.rs": "711bc1465c6c53b9fe9fb85478db2e3132ec91b63472f9eb50f1560b9971c0f8",
+      "cross_site.py": "25b15495532a1a0bea2371845acd4ae264fc1865d38910e9bae21137f60b449c"
+    },
+    "host": {
+      "src/board_time.rs": "48f2c72af3862529e6a53d21e065e977b3d867610c42d183ee6fdf252abaff08",
+      "src/columbia.rs": "65a37e82f566c118c05dbf3f1b0c82724d277089fe5aebe0fc6992d9ba9948b7",
+      "src/current.rs": "777fbf27311e0956714ff4b1b979121fdf71173ce8b1008d8cd205eb4ddd5779",
+      "src/drive_health.rs": "e68ca2d9d8bbcbfd53d2fd0b015bebf51ffae597d3bce5b6ad39c0fe40dfc4e4",
+      "src/energy.rs": "5112f063b8f63c230d80d78553e12232d1e0a20de8f313fef80a4a99d18c7cf3",
+      "src/estimators.rs": "ab93502b0501c2d39d11be7447a8daccf5e9f1cd60f1057369da29f867cff253",
+      "src/geography.rs": "fa11d5dfe5b92240c16a9439a592c9bbe7215d505b4ad628d55a3ecf95b550f0",
+      "src/guidance.rs": "fb5667bd62a949073975327deae569989349c5a289f9924750a0bc1f5bbd1b3a",
+      "src/head_table.rs": "880f5ce911f770aca275fa1eb74cdd7718eeecccccd932cd184c73c4325396e9",
+      "src/lib.rs": "d61fd71775b6885de887c1f2feee749cab9d0c8b8ca4c2b700030bd9ffe33609",
+      "src/navigation.rs": "6afc65a37ce69b3924e8edb167c49d4c459bf60bc08799b544e32d7f109ffbf9",
+      "src/observation.rs": "6faac45207a521d0d9a8d5dee8cf98596c5d2bf225b0c49d42d611c31238ff71",
+      "src/predictive.rs": "6b567acbe54dde728da9b610a7014836d0467f7746cbf47fb1059d545637d6f0",
+      "src/region.rs": "f309a3af9bcfe51660a6fc061a99511225566b2140738ed961c754d2b90e9d51",
+      "src/region_bench.rs": "9bcbec5138ff9cf8b3494a22385be5b33044851b9cb5122049f7aad17bc45237",
+      "src/river/bindings.rs": "fc3deb338c8ce4af0895588450eda009e6499409a1385ae8bd62f18ddc858d1a",
+      "src/river/browser.rs": "38a7402065c39c056caae86d4eeaac8ceb390033e6aa280734b425d0464a1a8e",
+      "src/river/contacts.rs": "555a6af3b73d14ac223cae689bf19cd2cafee9d8f030a2fab48ab0db5fa84be0",
+      "src/river/current.rs": "593782bd0ed7eaf65e5a183962deff60af6e7f35cf285e91aa1234e91f5d59c8",
+      "src/river/displacement.rs": "9a015efeb45e30bff516e12dc69b19ac178ae4d6a047f320261dc1dc584a4597",
+      "src/river/dynamic.rs": "3a84b3e1d4c9f09b76478b5d016ad583bf73cfc9308c842a004aecbf8cc3a6f7",
+      "src/river/feather.rs": "89fe19fdcd841da51ee71c9800e48cd239d727bc41395c35b878f3ffd9aae35c",
+      "src/river/forecast.rs": "4bd5a3f73176772785ad6ce5cbde80665bbc03ebf5516784a71da8c356fc38d8",
+      "src/river/head_schedule.rs": "ff31d5861cd2abe7a210d4e8a0d4661833cc2204976f647fe0cfe68c4db8b21e",
+      "src/river/heave.rs": "e433f9fc786a8665a1346ab944ceb5f81426bb837478d8393d76b6bf2a8a8af3",
+      "src/river/ingress.rs": "7da8f2d9168d5189f71af369098369ccc7ad7464f2552a5e3d4ed43e1ddfdbaa",
+      "src/river/integrated.rs": "5e34dbf7ed037b6a5d43e26eb65fee6a326f12a65878f6f4c495deeb50d93572",
+      "src/river/loiter.rs": "9a1f82a049234e5e40bf4cb828ea3d12ba179dcc0285e761a66cf0f08b1a288a",
+      "src/river/main.rs": "17db5688ab3bf9f2e7c222ba072a3f76e5497e1af3dc4a6a34fba1772a1f4936",
+      "src/river/mems.rs": "907cd3078e5b650176d5c6b7240add9da7783e5d92976c301e995a7613245bb3",
+      "src/river/navigation.rs": "4fe4f8310f7c57ae1526c6fe13ae07897f062a7327eac7e733cf20c40ef4145f",
+      "src/river/plant.rs": "0e95078bd77f912deb0559f7869546cd7413b8ffcabe05d76ad2793108d1e337",
+      "src/river/power.rs": "51edf5dd5188a1b278b5153d564872e47db41f966860935fedd7d998819ef26d",
+      "src/river/reach.rs": "e0304f5c6c43221a9f21210f3f062ecbfdfbcf452e3ba32d2594a6b8b310d505",
+      "src/river/sea.rs": "2eb4ff8702f54ed298d670850bd65dd6ad2c91923d84b65dd3d0a78693dfecca",
+      "src/river/section.rs": "3e3c9499df806d91116989eb8b1db37a56099e039026d87ec3c6ff2fa3bc87f1",
+      "src/river/sensors.rs": "0421c0ce31d646986fb0cf74ffd3e69217e2169b76f76af8b3bce4146b222bb8",
+      "src/river/session.rs": "213984290838c5155725dbe7d68430e9c81b236d564e394f91cb1ab441824d55",
+      "src/river/sortie.rs": "d2724e220fa5e4e3f75c9cf72e35602ea80960340b40b12f0b0a7cb1f531e8bf",
+      "src/river/storm.rs": "5ec9354ddc5c98bfb19c709c94ccaa0abc6bb28609ad7be7289544013f42f4ad",
+      "src/river/underbody.rs": "0eed58c06a7ab8456b4f2561960863256ddd761792a667cd11df8d9dce4174fa",
+      "src/river/world.rs": "4dd25ea5a52379c50368cc698f37020e3515ac944bb7f85c94227c7463de392c",
+      "src/river/worm.rs": "4860bd8aa84a6c98827717d21c93442e1398aa82e7de910c2e3a5164a2bd083f",
+      "src/sonic.rs": "efe4aac0a2dd50078a601dc8b1eecc30cb4b7e1b18645f63cdbe1dc2cc5b2e24",
+      "src/survey.rs": "4a56206b36f39e9458a4010eb0e0aee30eeb7268af1c48c97398eab65238d79d",
+      "src/tracker.rs": "b48c09b58f150db66bce395c073af9c4a2f9d1de9adf65ebe71fc66086988c64",
+      "src/u575.rs": "7b64413178d9a36ac20d8ec4888a049644e4e500c08b984680c4ab306152eb72",
+      "src/wave.rs": "e22ace0c66346a1db4c3c34a7a1982158462e13e77941527dde64d718a2d8d51"
+    }
+  },
+  "synthetic": true,
+  "reviewedManeuver": false,
+  "motionAuthority": false,
+  "physicalQualification": false,
+  "windowS": 6,
+  "sourceSha256": "71ae6065cc23a81831b607952f586f0dffe3ef6e44e2effe76063b3a3253b23a",
+  "energyUnits": "Wh",
+  "summary": {
+    "nominal": {
+      "cases": {
+        "science": {
+          "runs": 60,
+          "counts": {
+            "retrieval": 39,
+            "preview": 14,
+            "returned": 7
+          },
+          "lost": 53,
+          "clearSweepFull": 53,
+          "stops": {},
+          "reacquiredByDeadline": 42,
+          "opportunity": 41,
+          "relapsed": 31,
+          "freshAtEnd": 25,
+          "opportunityMedianMs": 2400.0,
+          "maxSeparationM": 5.236983354180616,
+          "matchedAnyAuthority": false,
+          "allConditionsFresh": 42
+        },
+        "platform": {
+          "runs": 60,
+          "counts": {
+            "retrieval": 43,
+            "preview": 14,
+            "returned": 3
+          },
+          "lost": 57,
+          "clearSweepFull": 57,
+          "stops": {},
+          "reacquiredByDeadline": 46,
+          "opportunity": 46,
+          "relapsed": 29,
+          "freshAtEnd": 32,
+          "opportunityMedianMs": 1800.0,
+          "maxSeparationM": 5.029301272198213,
+          "matchedAnyAuthority": false,
+          "allConditionsFresh": 46
+        }
+      },
+      "energy": {
+        "t8": {
+          "n": 60,
+          "science": {
+            "service": 0.13209813295951206,
+            "drive": 0.06481142368425606,
+            "radio": 0.06641666666666579,
+            "pump": 0.0,
+            "lab": 1.3333333333333508,
+            "solar": 0.8556006656694063,
+            "dissipation": 0.0018330913546989853,
+            "rejected": 0.0,
+            "gross": 1.5966595566437847,
+            "net": 0.7428919823250908,
+            "error": 3.986682511891715e-12
+          },
+          "platform": {
+            "service": 0.1320969760780537,
+            "drive": 0.06474828981519834,
+            "radio": 0.04166666666666579,
+            "pump": 0.0,
+            "lab": 0.0,
+            "solar": 0.8627606985548802,
+            "dissipation": 0.0012986196502109526,
+            "rejected": 0.6229501463433849,
+            "gross": 0.23851193255991784,
+            "net": 0.0,
+            "error": -1.3665631126702493e-12
+          },
+          "maxErrorWh": 1.1588958959141138e-12,
+          "combinedSeconds": 480.0
+        },
+        "untilFirst": {
+          "n": 60,
+          "science": {
+            "service": 0.42955721139450226,
+            "drive": 0.2556493797707495,
+            "radio": 0.21361666666667845,
+            "pump": 0.0,
+            "lab": 4.335833333333239,
+            "solar": 3.1891083872560677,
+            "dissipation": 0.004643498243562324,
+            "rejected": 0.0,
+            "gross": 5.2346565911651695,
+            "net": 2.050191702149334,
+            "error": 3.3301629683013534e-12
+          },
+          "platform": {
+            "service": 0.42956261017464115,
+            "drive": 0.2720624255866256,
+            "radio": 0.10846666666667135,
+            "pump": 0.0,
+            "lab": 0.0,
+            "solar": 3.2112867619156447,
+            "dissipation": 0.006099143224140994,
+            "rejected": 2.3950959162631307,
+            "gross": 0.810091702427938,
+            "net": 0.0,
+            "error": -4.350695151367212e-13
+          },
+          "maxErrorWh": 3.3558156253832294e-12,
+          "combinedSeconds": 1560.9
+        },
+        "return": {
+          "n": 3,
+          "science": {
+            "service": 0.08161661094161743,
+            "drive": 0.04776103256494687,
+            "radio": 0.041227777777781194,
+            "pump": 0.0,
+            "lab": 0.8238888888887819,
+            "solar": 0.6309401223256502,
+            "dissipation": 0.0007846484081431533,
+            "rejected": 0.0,
+            "gross": 0.9944943101731274,
+            "net": 0.36433883625466024,
+            "error": 9.600376049689885e-13
+          },
+          "platform": {
+            "service": 0.07985636683309899,
+            "drive": 0.049126004846684786,
+            "radio": 0.019122222222225184,
+            "pump": 0.0,
+            "lab": 0.0,
+            "solar": 0.6245314766258389,
+            "dissipation": 0.0012707311817245367,
+            "rejected": 0.47515615153986346,
+            "gross": 0.14810459390200897,
+            "net": 0.0,
+            "error": -2.2418733536255786e-12
+          },
+          "maxErrorWh": 1.8580137428614307e-12,
+          "scienceSeconds": 296.6,
+          "scienceM": 144.90222790456494,
+          "platformSeconds": 290.20000000000005,
+          "platformM": 144.9421836949694
+        }
+      }
+    },
+    "calm": {
+      "cases": {
+        "science": {
+          "runs": 60,
+          "counts": {
+            "returned": 58,
+            "retrieval": 1,
+            "preview": 1
+          },
+          "lost": 2,
+          "clearSweepFull": 2,
+          "stops": {},
+          "reacquiredByDeadline": 2,
+          "opportunity": 2,
+          "relapsed": 1,
+          "freshAtEnd": 2,
+          "opportunityMedianMs": 3800.0,
+          "maxSeparationM": 3.9776860827751332,
+          "matchedAnyAuthority": false,
+          "allConditionsFresh": 2
+        },
+        "platform": {
+          "runs": 60,
+          "counts": {
+            "returned": 53,
+            "retrieval": 7
+          },
+          "lost": 7,
+          "clearSweepFull": 6,
+          "stops": {
+            "different inhibit": 1
+          },
+          "reacquiredByDeadline": 7,
+          "opportunity": 6,
+          "relapsed": 2,
+          "freshAtEnd": 5,
+          "opportunityMedianMs": 500.0,
+          "maxSeparationM": 3.7175928976193484,
+          "matchedAnyAuthority": false,
+          "allConditionsFresh": 7
+        }
+      },
+      "energy": {
+        "t8": {
+          "n": 60,
+          "science": {
+            "service": 0.1320726815674287,
+            "drive": 0.06176038684357675,
+            "radio": 0.0716666666666658,
+            "pump": 0.0,
+            "lab": 1.3333333333333508,
+            "solar": 0.8556217669181493,
+            "dissipation": 0.001818173060631485,
+            "rejected": 0.0,
+            "gross": 1.5988330684110221,
+            "net": 0.7450294745512451,
+            "error": 2.259133852211548e-12
+          },
+          "platform": {
+            "service": 0.13207191031312315,
+            "drive": 0.0620297171685924,
+            "radio": 0.04166666666666579,
+            "pump": 0.0,
+            "lab": 0.0,
+            "solar": 0.8591683570816648,
+            "dissipation": 0.0012666791790507473,
+            "rejected": 0.6221333837551128,
+            "gross": 0.23576829414838135,
+            "net": 0.0,
+            "error": 8.801466500063526e-13
+          },
+          "maxErrorWh": 1.123276818781882e-12,
+          "combinedSeconds": 480.0
+        },
+        "untilFirst": {
+          "n": 60,
+          "science": {
+            "service": 1.7276723398602651,
+            "drive": 0.8179715079255336,
+            "radio": 0.9203388888889837,
+            "pump": 0.0,
+            "lab": 17.441944444443866,
+            "solar": 13.699209871347803,
+            "dissipation": 0.014614333230468752,
+            "rejected": 0.0,
+            "gross": 20.907927181118648,
+            "net": 7.223331643016934,
+            "error": -1.5619552526380254e-11
+          },
+          "platform": {
+            "service": 1.7276731111145707,
+            "drive": 0.8926431771120571,
+            "radio": 0.4105888888889583,
+            "pump": 0.0,
+            "lab": 0.0,
+            "solar": 13.727169889597311,
+            "dissipation": 0.029475629241067485,
+            "rejected": 10.666789083270032,
+            "gross": 3.030905177115586,
+            "net": 0.0,
+            "error": 2.93737603684896e-11
+          },
+          "maxErrorWh": 5.115019519053021e-12,
+          "combinedSeconds": 6279.1
+        },
+        "return": {
+          "n": 52,
+          "science": {
+            "service": 1.6798427528197344,
+            "drive": 0.7884431730709933,
+            "radio": 0.8965833333334308,
+            "pump": 0.0,
+            "lab": 16.959166666666302,
+            "solar": 13.285018821600923,
+            "dissipation": 0.014304603319619132,
+            "rejected": 0.0,
+            "gross": 20.32403592589046,
+            "net": 7.0533217076235815,
+            "error": -1.4425766137193818e-11
+          },
+          "platform": {
+            "service": 1.675608900755799,
+            "drive": 0.8653278205446292,
+            "radio": 0.39752777777784687,
+            "pump": 0.0,
+            "lab": 0.0,
+            "solar": 13.290055923578047,
+            "dissipation": 0.02844583420111565,
+            "rejected": 10.323145590325169,
+            "gross": 2.938464499078275,
+            "net": 0.0,
+            "error": 2.6513180539922132e-11
+          },
+          "maxErrorWh": 5.071831843395103e-12,
+          "scienceSeconds": 6105.3,
+          "scienceM": 2907.4779650478617,
+          "platformSeconds": 6089.9,
+          "platformM": 2918.99426187825
+        }
+      }
+    },
+    "film-25": {
+      "cases": {
+        "science": {
+          "runs": 60,
+          "counts": {
+            "returned": 32,
+            "retrieval": 28
+          },
+          "lost": 28,
+          "clearSweepFull": 17,
+          "stops": {
+            "different inhibit": 11
+          },
+          "reacquiredByDeadline": 28,
+          "opportunity": 17,
+          "relapsed": 2,
+          "freshAtEnd": 16,
+          "opportunityMedianMs": 400.0,
+          "maxSeparationM": 5.680265836710031,
+          "matchedAnyAuthority": false,
+          "allConditionsFresh": 28
+        },
+        "platform": {
+          "runs": 60,
+          "counts": {
+            "retrieval": 28,
+            "returned": 29,
+            "preview": 3
+          },
+          "lost": 31,
+          "clearSweepFull": 21,
+          "stops": {
+            "different inhibit": 10
+          },
+          "reacquiredByDeadline": 31,
+          "opportunity": 21,
+          "relapsed": 3,
+          "freshAtEnd": 21,
+          "opportunityMedianMs": 400.0,
+          "maxSeparationM": 6.163952475818286,
+          "matchedAnyAuthority": false,
+          "allConditionsFresh": 31
+        }
+      },
+      "energy": {
+        "t8": {
+          "n": 60,
+          "science": {
+            "service": 0.1320973617052065,
+            "drive": 0.07430282494699117,
+            "radio": 0.0686666666666658,
+            "pump": 0.0,
+            "lab": 1.3333333333333508,
+            "solar": 0.8518855925144445,
+            "dissipation": 0.0019010960241050083,
+            "rejected": 0.0,
+            "gross": 1.6084001866522144,
+            "net": 0.7584156901683627,
+            "error": -6.487964679391389e-12
+          },
+          "platform": {
+            "service": 0.1320969760780537,
+            "drive": 0.07341319638215403,
+            "radio": 0.04166666666666579,
+            "pump": 0.0,
+            "lab": 0.0,
+            "solar": 0.8562903444667799,
+            "dissipation": 0.0012322314370757533,
+            "rejected": 0.6078812738986699,
+            "gross": 0.24717683912687355,
+            "net": 0.0,
+            "error": -4.160729052959944e-12
+          },
+          "maxErrorWh": 1.5270892189667151e-12,
+          "combinedSeconds": 480.0
+        },
+        "untilFirst": {
+          "n": 60,
+          "science": {
+            "service": 1.2323616173190572,
+            "drive": 0.8352024948336202,
+            "radio": 0.5696833333333896,
+            "pump": 0.0,
+            "lab": 12.439166666666495,
+            "solar": 9.547688582245392,
+            "dissipation": 0.011985972639431013,
+            "rejected": 0.0,
+            "gross": 15.07641411215256,
+            "net": 5.540711502544241,
+            "error": 2.3583435551643994e-12
+          },
+          "platform": {
+            "service": 1.2323654735905851,
+            "drive": 0.8561896069962821,
+            "radio": 0.29418333333337593,
+            "pump": 0.0,
+            "lab": 0.0,
+            "solar": 9.641829308856044,
+            "dissipation": 0.019249006572399602,
+            "rejected": 7.239841888348792,
+            "gross": 2.382738413920243,
+            "net": 0.0,
+            "error": -1.4609792542419342e-11
+          },
+          "maxErrorWh": 4.2461034688301424e-12,
+          "combinedSeconds": 4478.1
+        },
+        "return": {
+          "n": 24,
+          "science": {
+            "service": 0.7762421400187465,
+            "drive": 0.4926643282395465,
+            "radio": 0.3767111111111516,
+            "pump": 0.0,
+            "lab": 7.835555555555391,
+            "solar": 6.059467186316857,
+            "dissipation": 0.0072915674943091905,
+            "rejected": 0.0,
+            "gross": 9.481173134924836,
+            "net": 3.4289975161074153,
+            "error": -5.126538082933507e-12
+          },
+          "platform": {
+            "service": 0.7693667649105754,
+            "drive": 0.504173998610617,
+            "radio": 0.18232222222225386,
+            "pump": 0.0,
+            "lab": 0.0,
+            "solar": 6.0191480871890795,
+            "dissipation": 0.012127461370017923,
+            "rejected": 4.551157640058875,
+            "gross": 1.4558629857434462,
+            "net": 0.0,
+            "error": -1.6740275832205498e-11
+          },
+          "maxErrorWh": 4.2461034688301424e-12,
+          "scienceSeconds": 2820.8,
+          "scienceM": 1353.8907606808611,
+          "platformSeconds": 2795.8,
+          "platformM": 1364.6631741216183
+        }
+      }
+    },
+    "film-00": {
+      "cases": {
+        "science": {
+          "runs": 60,
+          "counts": {
+            "retrieval": 21,
+            "returned": 39
+          },
+          "lost": 21,
+          "clearSweepFull": 2,
+          "stops": {
+            "different inhibit": 19
+          },
+          "reacquiredByDeadline": 21,
+          "opportunity": 2,
+          "relapsed": 0,
+          "freshAtEnd": 2,
+          "opportunityMedianMs": 400.0,
+          "maxSeparationM": 1.8655581829771826,
+          "matchedAnyAuthority": false,
+          "allConditionsFresh": 21
+        },
+        "platform": {
+          "runs": 60,
+          "counts": {
+            "returned": 45,
+            "retrieval": 13,
+            "preview": 1,
+            "stall-trip": 1
+          },
+          "lost": 15,
+          "clearSweepFull": 5,
+          "stops": {
+            "different inhibit": 10
+          },
+          "reacquiredByDeadline": 15,
+          "opportunity": 5,
+          "relapsed": 0,
+          "freshAtEnd": 5,
+          "opportunityMedianMs": 600.0,
+          "maxSeparationM": 3.4471740694957367,
+          "matchedAnyAuthority": false,
+          "allConditionsFresh": 14
+        }
+      },
+      "energy": {
+        "t8": {
+          "n": 60,
+          "science": {
+            "service": 0.13209581919659538,
+            "drive": 0.07428444949026744,
+            "radio": 0.0686666666666658,
+            "pump": 0.0,
+            "lab": 1.3333333333333508,
+            "solar": 0.8518328980488878,
+            "dissipation": 0.0019012832896143066,
+            "rejected": 0.0,
+            "gross": 1.6083802686868796,
+            "net": 0.7584486539275304,
+            "error": 7.554547265531397e-14
+          },
+          "platform": {
+            "service": 0.13209504794228982,
+            "drive": 0.07373329918290057,
+            "radio": 0.04166666666666579,
+            "pump": 0.0,
+            "lab": 0.0,
+            "solar": 0.8559746850850195,
+            "dissipation": 0.001229271000499726,
+            "rejected": 0.6072504002936512,
+            "gross": 0.24749501379185618,
+            "net": 0.0,
+            "error": 9.875780748735963e-13
+          },
+          "maxErrorWh": 1.2207942989839182e-12,
+          "combinedSeconds": 480.0
+        },
+        "untilFirst": {
+          "n": 60,
+          "science": {
+            "service": 1.6020095720542287,
+            "drive": 1.095511345924975,
+            "radio": 0.7068055555556313,
+            "pump": 0.0,
+            "lab": 16.17027777777741,
+            "solar": 12.447940839395491,
+            "dissipation": 0.015353234118788113,
+            "rejected": 0.0,
+            "gross": 19.574604251312245,
+            "net": 7.1420166460393375,
+            "error": -3.793115127548319e-12
+          },
+          "platform": {
+            "service": 1.6020095720542287,
+            "drive": 1.15517653793661,
+            "radio": 0.38040555555561745,
+            "pump": 0.0,
+            "lab": 0.0,
+            "solar": 12.565900116874337,
+            "dissipation": 0.0250180130304776,
+            "rejected": 9.403290438314116,
+            "gross": 3.137591665546456,
+            "net": 0.0,
+            "error": 1.6711755243536963e-11
+          },
+          "maxErrorWh": 6.0643712274099926e-12,
+          "combinedSeconds": 5821.3
+        },
+        "return": {
+          "n": 33,
+          "science": {
+            "service": 1.0563014546602416,
+            "drive": 0.6743643940743441,
+            "radio": 0.5087500000000545,
+            "pump": 0.0,
+            "lab": 10.662499999999564,
+            "solar": 8.192944032154479,
+            "dissipation": 0.010138420871068868,
+            "rejected": 0.0,
+            "gross": 12.901915848734205,
+            "net": 4.719110237464122,
+            "error": -1.3326617587239298e-11
+          },
+          "platform": {
+            "service": 1.060318746854987,
+            "drive": 0.717333666306754,
+            "radio": 0.25106111111115476,
+            "pump": 0.0,
+            "lab": 0.0,
+            "solar": 8.27744953519383,
+            "dissipation": 0.016515140762819427,
+            "rejected": 6.232220870163417,
+            "gross": 2.028713524272896,
+            "net": 0.0,
+            "error": 5.301675765068126e-12
+          },
+          "maxErrorWh": 4.625300142890865e-12,
+          "scienceSeconds": 3838.5,
+          "scienceM": 1838.2169174489704,
+          "platformSeconds": 3853.1,
+          "platformM": 1862.5794099669254
+        }
+      }
+    },
+    "raw-wet": {
+      "cases": {
+        "science": {
+          "runs": 60,
+          "counts": {
+            "retrieval": 43,
+            "preview": 16,
+            "stall-trip": 1
+          },
+          "lost": 59,
+          "clearSweepFull": 58,
+          "stops": {
+            "different inhibit": 1
+          },
+          "reacquiredByDeadline": 50,
+          "opportunity": 49,
+          "relapsed": 27,
+          "freshAtEnd": 30,
+          "opportunityMedianMs": 1000.0,
+          "maxSeparationM": 3.380278586690285,
+          "matchedAnyAuthority": false,
+          "allConditionsFresh": 49
+        },
+        "platform": {
+          "runs": 60,
+          "counts": {
+            "retrieval": 46,
+            "preview": 14
+          },
+          "lost": 60,
+          "clearSweepFull": 60,
+          "stops": {},
+          "reacquiredByDeadline": 51,
+          "opportunity": 51,
+          "relapsed": 24,
+          "freshAtEnd": 36,
+          "opportunityMedianMs": 1000.0,
+          "maxSeparationM": 3.3958761939296576,
+          "matchedAnyAuthority": false,
+          "allConditionsFresh": 51
+        }
+      },
+      "energy": {
+        "t8": {
+          "n": 60,
+          "science": {
+            "service": 0.13209851858666483,
+            "drive": 0.06444022105664343,
+            "radio": 0.06616666666666579,
+            "pump": 0.0,
+            "lab": 1.3333333333333508,
+            "solar": 0.8562642487789826,
+            "dissipation": 0.001827877815830103,
+            "rejected": 0.0,
+            "gross": 1.5960387396433249,
+            "net": 0.7416023686725453,
+            "error": 7.627199219428782e-12
+          },
+          "platform": {
+            "service": 0.1320973617052065,
+            "drive": 0.06463679286041626,
+            "radio": 0.04166666666666579,
+            "pump": 0.0,
+            "lab": 0.0,
+            "solar": 0.8628453163433999,
+            "dissipation": 0.0012993615632715084,
+            "rejected": 0.6231451335460747,
+            "gross": 0.23840082123228853,
+            "net": 0.0,
+            "error": -1.7651539951923922e-12
+          },
+          "maxErrorWh": 1.1588958959141138e-12,
+          "combinedSeconds": 480.0
+        },
+        "untilFirst": {
+          "n": 60,
+          "science": {
+            "service": 0.2568750453764296,
+            "drive": 0.1272823837043485,
+            "radio": 0.14980555555555863,
+            "pump": 0.0,
+            "lab": 2.5927777777778247,
+            "solar": 1.6949263748454402,
+            "dissipation": 0.003534410180913792,
+            "rejected": 0.0,
+            "gross": 3.1267407624141614,
+            "net": 1.4353487977452914,
+            "error": 4.3435632694766024e-12
+          },
+          "platform": {
+            "service": 0.2568765878850407,
+            "drive": 0.12859937623034334,
+            "radio": 0.06885555555555484,
+            "pump": 0.0,
+            "lab": 0.0,
+            "solar": 1.711235022020619,
+            "dissipation": 0.0027195061179037124,
+            "rejected": 1.2541839962381687,
+            "gross": 0.4543315196709389,
+            "net": 0.0,
+            "error": 6.392213147687897e-12
+          },
+          "maxErrorWh": 2.3304969065662817e-12,
+          "combinedSeconds": 933.4
+        },
+        "return": {
+          "n": 0,
+          "science": {},
+          "platform": {},
+          "maxErrorWh": null,
+          "scienceSeconds": 0.0,
+          "scienceM": 0.0,
+          "platformSeconds": 0.0,
+          "platformM": 0.0
+        }
+      }
+    },
+    "raw-calm": {
+      "cases": {
+        "science": {
+          "runs": 60,
+          "counts": {
+            "retrieval": 59,
+            "preview": 1
+          },
+          "lost": 60,
+          "clearSweepFull": 60,
+          "stops": {},
+          "reacquiredByDeadline": 60,
+          "opportunity": 60,
+          "relapsed": 1,
+          "freshAtEnd": 59,
+          "opportunityMedianMs": 400.0,
+          "maxSeparationM": 2.723106725327531,
+          "matchedAnyAuthority": false,
+          "allConditionsFresh": 60
+        },
+        "platform": {
+          "runs": 60,
+          "counts": {
+            "retrieval": 60
+          },
+          "lost": 60,
+          "clearSweepFull": 60,
+          "stops": {},
+          "reacquiredByDeadline": 60,
+          "opportunity": 60,
+          "relapsed": 1,
+          "freshAtEnd": 60,
+          "opportunityMedianMs": 400.0,
+          "maxSeparationM": 2.865038581345817,
+          "matchedAnyAuthority": false,
+          "allConditionsFresh": 60
+        }
+      },
+      "energy": {
+        "t8": {
+          "n": 60,
+          "science": {
+            "service": 0.13207499533034536,
+            "drive": 0.06178017271516632,
+            "radio": 0.0716666666666658,
+            "pump": 0.0,
+            "lab": 1.3333333333333508,
+            "solar": 0.8556044630456273,
+            "dissipation": 0.001818364448057515,
+            "rejected": 0.0,
+            "gross": 1.5988551680455283,
+            "net": 0.7450690694460604,
+            "error": 1.8980685079217352e-12
+          },
+          "platform": {
+            "service": 0.1320742240760398,
+            "drive": 0.06209570970182743,
+            "radio": 0.04166666666666579,
+            "pump": 0.0,
+            "lab": 0.0,
+            "solar": 0.8591480284762218,
+            "dissipation": 0.0012663378222235028,
+            "rejected": 0.6220450902095536,
+            "gross": 0.23583660044453303,
+            "net": 0.0,
+            "error": 8.820028041256478e-14
+          },
+          "maxErrorWh": 1.123276818781882e-12,
+          "combinedSeconds": 480.0
+        },
+        "untilFirst": {
+          "n": 60,
+          "science": {
+            "service": 0.5174162392020932,
+            "drive": 0.19342719737004785,
+            "radio": 0.32902777777779024,
+            "pump": 0.0,
+            "lab": 5.223888888888835,
+            "solar": 3.420399141010461,
+            "dissipation": 0.006868726154070664,
+            "rejected": 0.0,
+            "gross": 6.263760103238766,
+            "net": 2.8502296883839904,
+            "error": -1.6139953956662012e-12
+          },
+          "platform": {
+            "service": 0.5174204811007738,
+            "drive": 0.19535987016828618,
+            "radio": 0.12697777777778435,
+            "pump": 0.0,
+            "lab": 0.0,
+            "solar": 3.4554225640442646,
+            "dissipation": 0.0057410293982885765,
+            "rejected": 2.609923405605116,
+            "gross": 0.8397581290468443,
+            "net": 0.0,
+            "error": 5.9843519029101344e-12
+          },
+          "maxErrorWh": 3.140668280998682e-12,
+          "combinedSeconds": 1880.6
+        },
+        "return": {
+          "n": 0,
+          "science": {},
+          "platform": {},
+          "maxErrorWh": null,
+          "scienceSeconds": 0.0,
+          "scienceM": 0.0,
+          "platformSeconds": 0.0,
+          "platformM": 0.0
+        }
+      }
+    },
+    "raw-00": {
+      "cases": {
+        "science": {
+          "runs": 60,
+          "counts": {
+            "retrieval": 60
+          },
+          "lost": 60,
+          "clearSweepFull": 60,
+          "stops": {},
+          "reacquiredByDeadline": 60,
+          "opportunity": 60,
+          "relapsed": 18,
+          "freshAtEnd": 46,
+          "opportunityMedianMs": 600.0,
+          "maxSeparationM": 3.0544218034969974,
+          "matchedAnyAuthority": false,
+          "allConditionsFresh": 60
+        },
+        "platform": {
+          "runs": 60,
+          "counts": {
+            "retrieval": 59,
+            "preview": 1
+          },
+          "lost": 60,
+          "clearSweepFull": 60,
+          "stops": {},
+          "reacquiredByDeadline": 60,
+          "opportunity": 60,
+          "relapsed": 13,
+          "freshAtEnd": 56,
+          "opportunityMedianMs": 600.0,
+          "maxSeparationM": 3.1957534168630817,
+          "matchedAnyAuthority": false,
+          "allConditionsFresh": 60
+        }
+      },
+      "energy": {
+        "t8": {
+          "n": 60,
+          "science": {
+            "service": 0.13209620482374815,
+            "drive": 0.07421399355266758,
+            "radio": 0.0686666666666658,
+            "pump": 0.0,
+            "lab": 1.3333333333333508,
+            "solar": 0.8518557752992928,
+            "dissipation": 0.0019009201315969716,
+            "rejected": 0.0,
+            "gross": 1.6083101983764323,
+            "net": 0.75835534321061,
+            "error": -1.87347186375586e-12
+          },
+          "platform": {
+            "service": 0.13209581919659538,
+            "drive": 0.07372996088132543,
+            "radio": 0.04166666666666579,
+            "pump": 0.0,
+            "lab": 0.0,
+            "solar": 0.8558869569647733,
+            "dissipation": 0.001229007479383325,
+            "rejected": 0.6071655027406564,
+            "gross": 0.2474924467445866,
+            "net": 0.0,
+            "error": -1.4702648820641429e-13
+          },
+          "maxErrorWh": 1.2207942989839182e-12,
+          "combinedSeconds": 480.0
+        },
+        "untilFirst": {
+          "n": 60,
+          "science": {
+            "service": 0.4595157099354745,
+            "drive": 0.2278434582392839,
+            "radio": 0.2692166666666765,
+            "pump": 0.0,
+            "lab": 4.638333333333235,
+            "solar": 3.026731541676217,
+            "dissipation": 0.006383159391765851,
+            "rejected": 0.0,
+            "gross": 5.59490916817467,
+            "net": 2.5745607858911512,
+            "error": -9.325335642573762e-13
+          },
+          "platform": {
+            "service": 0.4595141674268634,
+            "drive": 0.23650253775754634,
+            "radio": 0.11376666666667143,
+            "pump": 0.0,
+            "lab": 0.0,
+            "solar": 3.0709025966299257,
+            "dissipation": 0.004938156165325868,
+            "rejected": 2.2561810686048034,
+            "gross": 0.8097833718510812,
+            "net": 0.0,
+            "error": -8.715438960804622e-12
+          },
+          "maxErrorWh": 3.0584007548739578e-12,
+          "combinedSeconds": 1669.8
+        },
+        "return": {
+          "n": 0,
+          "science": {},
+          "platform": {},
+          "maxErrorWh": null,
+          "scienceSeconds": 0.0,
+          "scienceM": 0.0,
+          "platformSeconds": 0.0,
+          "platformM": 0.0
+        }
+      }
+    }
+  },
+  "faults": [
+    {
+      "case": {
+        "site": "Hood River Bridge",
+        "seed": 4201,
+        "profile": "science",
+        "weather": "calm",
+        "east_m": 40,
+        "north_m": 0,
+        "trim": 0,
+        "challenge": "one gap"
+      },
+      "result": "returned",
+      "passive": null
+    },
+    {
+      "case": {
+        "site": "Hood River Bridge",
+        "seed": 4201,
+        "profile": "science",
+        "weather": "calm",
+        "east_m": 40,
+        "north_m": 0,
+        "trim": 0,
+        "challenge": "extended wind loss"
+      },
+      "result": "retrieval",
+      "passive": {
+        "requestMs": 12700,
+        "initialReason": 14,
+        "firstWindMs": 2400,
+        "firstAllMs": 2400,
+        "firstOpportunityMs": 2400,
+        "firstRelapseMs": null,
+        "freshSuffixMs": 3600,
+        "lastMeasuredMs": 18700,
+        "sampledSeparationM": 2.6958854835578174,
+        "stoppedMs": null,
+        "stop": null,
+        "clearSeconds": 6.0
+      }
+    },
+    {
+      "case": {
+        "site": "Hood River Bridge",
+        "seed": 4201,
+        "profile": "science",
+        "weather": "calm",
+        "east_m": 40,
+        "north_m": 0,
+        "trim": 0,
+        "challenge": "position and wind"
+      },
+      "result": "retrieval",
+      "passive": {
+        "requestMs": 12000,
+        "initialReason": 13,
+        "firstWindMs": 0,
+        "firstAllMs": 0,
+        "firstOpportunityMs": null,
+        "firstRelapseMs": null,
+        "freshSuffixMs": 0,
+        "lastMeasuredMs": 18000,
+        "sampledSeparationM": 2.709954649604527,
+        "stoppedMs": 0,
+        "stop": "different inhibit",
+        "clearSeconds": 0
+      }
+    },
+    {
+      "case": {
+        "site": "Hood River Bridge",
+        "seed": 4201,
+        "profile": "science",
+        "weather": "calm",
+        "east_m": 40,
+        "north_m": 0,
+        "trim": 0,
+        "challenge": "reboot after wind"
+      },
+      "result": "retrieval",
+      "passive": {
+        "requestMs": 12700,
+        "initialReason": 14,
+        "firstWindMs": null,
+        "firstAllMs": null,
+        "firstOpportunityMs": null,
+        "firstRelapseMs": null,
+        "freshSuffixMs": 0,
+        "lastMeasuredMs": 18700,
+        "sampledSeparationM": 2.6958854835578174,
+        "stoppedMs": 1400,
+        "stop": "system",
+        "clearSeconds": 1.3
+      }
+    },
+    {
+      "case": {
+        "site": "Hood River Bridge",
+        "seed": 4201,
+        "profile": "science",
+        "weather": "calm",
+        "east_m": 40,
+        "north_m": 0,
+        "trim": 0,
+        "challenge": "blocked sweep"
+      },
+      "result": "retrieval",
+      "passive": {
+        "requestMs": 12600,
+        "initialReason": 5,
+        "firstWindMs": 0,
+        "firstAllMs": 0,
+        "firstOpportunityMs": null,
+        "firstRelapseMs": null,
+        "freshSuffixMs": 0,
+        "lastMeasuredMs": 18600,
+        "sampledSeparationM": 2.6992834261126344,
+        "stoppedMs": 0,
+        "stop": "different inhibit",
+        "clearSeconds": 0
+      }
+    },
+    {
+      "case": {
+        "site": "Hood River Bridge",
+        "seed": 4201,
+        "profile": "science",
+        "weather": "calm",
+        "east_m": 40,
+        "north_m": 0,
+        "trim": 0,
+        "challenge": "traffic and wind"
+      },
+      "result": "retrieval",
+      "passive": {
+        "requestMs": 12900,
+        "initialReason": 14,
+        "firstWindMs": 2200,
+        "firstAllMs": 2200,
+        "firstOpportunityMs": null,
+        "firstRelapseMs": null,
+        "freshSuffixMs": 0,
+        "lastMeasuredMs": 18900,
+        "sampledSeparationM": 2.3056084879490144,
+        "stoppedMs": 0,
+        "stop": "contact or late scan",
+        "clearSeconds": 0
+      }
+    },
+    {
+      "case": {
+        "site": "Hood River Bridge",
+        "seed": 4201,
+        "profile": "science",
+        "weather": "calm",
+        "east_m": 40,
+        "north_m": 0,
+        "trim": 0,
+        "challenge": "authority"
+      },
+      "result": "retrieval",
+      "passive": {
+        "requestMs": 12000,
+        "initialReason": 0,
+        "firstWindMs": 0,
+        "firstAllMs": 0,
+        "firstOpportunityMs": null,
+        "firstRelapseMs": null,
+        "freshSuffixMs": 0,
+        "lastMeasuredMs": 18000,
+        "sampledSeparationM": 2.709954649604527,
+        "stoppedMs": 0,
+        "stop": "different inhibit",
+        "clearSeconds": 0
+      }
+    },
+    {
+      "case": {
+        "site": "Hood River Bridge",
+        "seed": 4201,
+        "profile": "science",
+        "weather": "calm",
+        "east_m": 40,
+        "north_m": 0,
+        "trim": 0,
+        "challenge": "expired level"
+      },
+      "result": "retrieval",
+      "passive": {
+        "requestMs": 12000,
+        "initialReason": 7,
+        "firstWindMs": 0,
+        "firstAllMs": 0,
+        "firstOpportunityMs": null,
+        "firstRelapseMs": null,
+        "freshSuffixMs": 0,
+        "lastMeasuredMs": 18000,
+        "sampledSeparationM": 2.709954649604527,
+        "stoppedMs": 0,
+        "stop": "different inhibit",
+        "clearSeconds": 0
+      }
+    },
+    {
+      "case": {
+        "site": "Hood River Bridge",
+        "seed": 4201,
+        "profile": "science",
+        "weather": "calm",
+        "east_m": 40,
+        "north_m": 0,
+        "trim": 0,
+        "challenge": "startup"
+      },
+      "result": "returned",
+      "passive": null
+    },
+    {
+      "case": {
+        "site": "Hood River Bridge",
+        "seed": 4201,
+        "profile": "platform",
+        "weather": "calm",
+        "east_m": 40,
+        "north_m": 0,
+        "trim": 0,
+        "challenge": "one gap"
+      },
+      "result": "returned",
+      "passive": null
+    },
+    {
+      "case": {
+        "site": "Hood River Bridge",
+        "seed": 4201,
+        "profile": "platform",
+        "weather": "calm",
+        "east_m": 40,
+        "north_m": 0,
+        "trim": 0,
+        "challenge": "extended wind loss"
+      },
+      "result": "retrieval",
+      "passive": {
+        "requestMs": 12700,
+        "initialReason": 14,
+        "firstWindMs": 2400,
+        "firstAllMs": 2400,
+        "firstOpportunityMs": 2400,
+        "firstRelapseMs": null,
+        "freshSuffixMs": 3600,
+        "lastMeasuredMs": 18700,
+        "sampledSeparationM": 2.745792669442871,
+        "stoppedMs": null,
+        "stop": null,
+        "clearSeconds": 6.0
+      }
+    },
+    {
+      "case": {
+        "site": "Hood River Bridge",
+        "seed": 4201,
+        "profile": "platform",
+        "weather": "calm",
+        "east_m": 40,
+        "north_m": 0,
+        "trim": 0,
+        "challenge": "position and wind"
+      },
+      "result": "retrieval",
+      "passive": {
+        "requestMs": 12000,
+        "initialReason": 13,
+        "firstWindMs": 0,
+        "firstAllMs": 0,
+        "firstOpportunityMs": null,
+        "firstRelapseMs": null,
+        "freshSuffixMs": 0,
+        "lastMeasuredMs": 18000,
+        "sampledSeparationM": 2.792117694184289,
+        "stoppedMs": 0,
+        "stop": "different inhibit",
+        "clearSeconds": 0
+      }
+    },
+    {
+      "case": {
+        "site": "Hood River Bridge",
+        "seed": 4201,
+        "profile": "platform",
+        "weather": "calm",
+        "east_m": 40,
+        "north_m": 0,
+        "trim": 0,
+        "challenge": "reboot after wind"
+      },
+      "result": "retrieval",
+      "passive": {
+        "requestMs": 12700,
+        "initialReason": 14,
+        "firstWindMs": null,
+        "firstAllMs": null,
+        "firstOpportunityMs": null,
+        "firstRelapseMs": null,
+        "freshSuffixMs": 0,
+        "lastMeasuredMs": 18700,
+        "sampledSeparationM": 2.745792669442871,
+        "stoppedMs": 1400,
+        "stop": "system",
+        "clearSeconds": 1.3
+      }
+    },
+    {
+      "case": {
+        "site": "Hood River Bridge",
+        "seed": 4201,
+        "profile": "platform",
+        "weather": "calm",
+        "east_m": 40,
+        "north_m": 0,
+        "trim": 0,
+        "challenge": "blocked sweep"
+      },
+      "result": "retrieval",
+      "passive": {
+        "requestMs": 12600,
+        "initialReason": 5,
+        "firstWindMs": 0,
+        "firstAllMs": 0,
+        "firstOpportunityMs": null,
+        "firstRelapseMs": null,
+        "freshSuffixMs": 0,
+        "lastMeasuredMs": 18600,
+        "sampledSeparationM": 2.7525428210206275,
+        "stoppedMs": 0,
+        "stop": "different inhibit",
+        "clearSeconds": 0
+      }
+    },
+    {
+      "case": {
+        "site": "Hood River Bridge",
+        "seed": 4201,
+        "profile": "platform",
+        "weather": "calm",
+        "east_m": 40,
+        "north_m": 0,
+        "trim": 0,
+        "challenge": "traffic and wind"
+      },
+      "result": "retrieval",
+      "passive": {
+        "requestMs": 12900,
+        "initialReason": 14,
+        "firstWindMs": 2200,
+        "firstAllMs": 2200,
+        "firstOpportunityMs": null,
+        "firstRelapseMs": null,
+        "freshSuffixMs": 0,
+        "lastMeasuredMs": 18900,
+        "sampledSeparationM": 2.2693909198168964,
+        "stoppedMs": 0,
+        "stop": "contact or late scan",
+        "clearSeconds": 0
+      }
+    },
+    {
+      "case": {
+        "site": "Hood River Bridge",
+        "seed": 4201,
+        "profile": "platform",
+        "weather": "calm",
+        "east_m": 40,
+        "north_m": 0,
+        "trim": 0,
+        "challenge": "authority"
+      },
+      "result": "retrieval",
+      "passive": {
+        "requestMs": 12000,
+        "initialReason": 0,
+        "firstWindMs": 0,
+        "firstAllMs": 0,
+        "firstOpportunityMs": null,
+        "firstRelapseMs": null,
+        "freshSuffixMs": 0,
+        "lastMeasuredMs": 18000,
+        "sampledSeparationM": 2.792117694184289,
+        "stoppedMs": 0,
+        "stop": "different inhibit",
+        "clearSeconds": 0
+      }
+    },
+    {
+      "case": {
+        "site": "Hood River Bridge",
+        "seed": 4201,
+        "profile": "platform",
+        "weather": "calm",
+        "east_m": 40,
+        "north_m": 0,
+        "trim": 0,
+        "challenge": "expired level"
+      },
+      "result": "retrieval",
+      "passive": {
+        "requestMs": 12000,
+        "initialReason": 7,
+        "firstWindMs": 0,
+        "firstAllMs": 0,
+        "firstOpportunityMs": null,
+        "firstRelapseMs": null,
+        "freshSuffixMs": 0,
+        "lastMeasuredMs": 18000,
+        "sampledSeparationM": 2.792117694184289,
+        "stoppedMs": 0,
+        "stop": "different inhibit",
+        "clearSeconds": 0
+      }
+    },
+    {
+      "case": {
+        "site": "Hood River Bridge",
+        "seed": 4201,
+        "profile": "platform",
+        "weather": "calm",
+        "east_m": 40,
+        "north_m": 0,
+        "trim": 0,
+        "challenge": "startup"
+      },
+      "result": "returned",
+      "passive": null
+    }
+  ],
+  "pairsSha256": "978871a9fefdca7afc195a3eb3877b90ca35d4ae23c7593f8ccec636a84349c4"
+}

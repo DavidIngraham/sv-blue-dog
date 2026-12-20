@@ -114,7 +114,7 @@ jobs:
           path: .tools/stock-v0.13.0-df402e904
           key: ${{ steps.opensysml-cache.outputs.cache-primary-key }}
       - uses: actions/setup-node@v4
-        if: steps.plan.outputs.site == 'true'
+        if: steps.plan.outputs.site == 'true' || steps.plan.outputs.shore == 'true'
         with:
           node-version: "22"
       - run: uv sync --locked
@@ -123,6 +123,7 @@ jobs:
         run: |
           rustup target add wasm32-unknown-unknown
           npm ci --prefix projects/sailing/replay --no-audit --no-fund
+          npm ci --ignore-scripts --no-fund --no-audit --prefix projects/shore/web
       - name: Select the pinned compiler
         run: python3 -c 'from tools.boat_analysis.model.install import binary_path; print("OPENSYSML_BINARY=" + str(binary_path()))' >> "$GITHUB_ENV"
       - name: Check fast modules
@@ -138,6 +139,17 @@ jobs:
           mkdir -p build/analysis/s1
           gcc -std=c11 -O2 -Wall -Wextra -Werror projects/servo/firmware/{s1,test_s1}.c -lm -o build/analysis/s1/test
           build/analysis/s1/test
+      - name: Check Rust peripheral firmware on host and Cortex-M targets
+        if: steps.plan.outputs.peripherals == 'true'
+        run: |
+          rustup component add rustfmt clippy
+          rustup target add thumbv6m-none-eabi thumbv7em-none-eabihf thumbv8m.main-none-eabihf
+          if ! command -v arm-none-eabi-size >/dev/null; then
+            sudo apt-get update -qq
+            sudo apt-get install -y --no-install-recommends binutils-arm-none-eabi
+          fi
+          bash tools/peripherals/check.sh
+          uv run --no-project --with unicorn==2.1.4 python -m tools.peripherals.vc1_probe
       - name: Check affected prototype model contracts
         if: steps.plan.outputs.hardware == 'true' && steps.plan.outputs.suite == 'fast'
         run: uv run python -m pytest -q projects/servo/tests projects/power_supervisor/tests
@@ -147,6 +159,43 @@ jobs:
         run: cargo test --locked
       - name: Validate SC-01, deployment and observation budgets
         run: uv run python -m tools.boat_analysis.cli prepare
+      - name: Replay N1 receiver fixtures and the inhibited U575 mailbox
+        if: steps.plan.outputs.peripherals == 'true' && steps.plan.outputs.suite == 'acceptance'
+        run: |
+          uv run --locked python -m reviews.sea_trials.duty
+          uv run --locked python -m pytest -q --durations=30 --junitxml=build/test-results/n1-configuration.xml tests/tooling/runtime/test_n1_configuration.py
+          uv run python -m projects.ais.analysis.prepare
+          uv run python -m projects.ais.analysis.acquisition
+          uv run --no-project --with unicorn==2.1.4 python -m tools.peripherals.probe
+          bash tools/peripherals/queue.sh
+          uv run --no-project --with unicorn==2.1.4 python -m tools.peripherals.queue_probe
+          bash tools/peripherals/mailbox.sh
+          uv run --no-project --with unicorn==2.1.4 python -m tools.peripherals.u575_probe
+      - name: Check local shore service and store-and-forward delivery
+        if: steps.plan.outputs.shore == 'true'
+        run: |
+          if [[ "${{ steps.plan.outputs.site }}" != true ]]; then npm ci --ignore-scripts --no-fund --no-audit --prefix projects/shore/web; fi
+          export CARGO_TARGET_DIR="$PWD/build/analysis/shore-target"
+          if [[ "${{ steps.plan.outputs.site }}" != true ]]; then rustup target add wasm32-unknown-unknown; fi
+          rustup component add rustfmt clippy
+          mkdir -p build/analysis/shore/maps
+          uv run python -m projects.shore.edge.prepare --out build/analysis/shore/maps \
+            --revision 2 --valid-from 1800000000 --valid-to 1800086400 \
+            --overlay projects/shore/edge/tests/closure.geojson > build/analysis/shore/trial.json
+          digest=$(python3 -c "import json; print(json.load(open('build/analysis/shore/trial.json'))['sha256'])")
+          export BLUE_EDGE_PIN="$PWD/build/analysis/shore/maps/$digest.json"
+          for package in edge station server; do
+            manifest=projects/shore/$package/Cargo.toml
+            cargo fmt --manifest-path "$manifest" -- --check
+            cargo clippy --locked --manifest-path "$manifest" --all-targets -- -D warnings
+            cargo test --locked --manifest-path "$manifest"
+          done
+          cargo build --locked --manifest-path projects/shore/server/Cargo.toml
+          cargo build --locked --release --target wasm32-unknown-unknown --manifest-path projects/shore/station/Cargo.toml
+          node --test projects/shore/web/tests/clock.mjs projects/shore/web/tests/service.mjs
+          python3 projects/shore/server/tests/smoke.py "$CARGO_TARGET_DIR/debug/blue-shore"
+          python3 projects/shore/server/tests/fleet.py "$CARGO_TARGET_DIR/debug/blue-shore" \
+            "$CARGO_TARGET_DIR/wasm32-unknown-unknown/release/blue_station.wasm"
       - name: Check affected SC-01 and simulator interfaces
         if: steps.plan.outputs.focused != ''
         env:
@@ -160,12 +209,57 @@ jobs:
           name: SC-01
           path: build/analysis/SC-01/mission.json
           if-no-files-found: error
-      - name: Build and exercise the public H1 site
+      - name: Build and exercise the public labs, watch and fleet
         if: steps.plan.outputs.site == 'true'
         run: |
+          # Reuse the compiled station without changing the model's cached solver path.
+          export BLUE_FLEET_TARGET="$PWD/build/analysis/shore-target"
           uv run python -m tools.publishing.build
           uv run python -c 'from pathlib import Path; from tests.tooling.publishing.test_documentation import check_public_site; check_public_site(Path("build/site").resolve())'
+          BLUE_BROWSER=chrome BLUE_REVISION="$GITHUB_SHA" node projects/shore/web/tests/pages.mjs build/site build/analysis/browser/pages quick
           node projects/sailing/replay/twin-check.mjs build/site chrome build/analysis/browser
+          BLUE_BROWSER=chrome node projects/sailing/replay/hood-lyle-check.mjs build/site/solar.html build/analysis/browser
+      - name: Keep the tested disconnected demonstrations
+        if: steps.plan.outputs.site == 'true'
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: river-demonstrations
+          path: |
+            build/analysis/shore/river-demos.zip
+            build/analysis/browser/pages/
+            build/site/build.json
+          if-no-files-found: error
+          compression-level: 0
+      - name: Check the native fleet against the built simulator
+        if: steps.plan.outputs.shore == 'true' && steps.plan.outputs.site == 'true' && steps.plan.outputs.suite == 'fast'
+        run: |
+          base=build/analysis/shore
+          mkdir -p "$base/browser"
+          digest=$(python3 -c "import json; print(json.load(open('build/analysis/shore/trial.json'))['sha256'])")
+          uv run --locked python projects/shore/web/cartridge.py build/site/solar.html "$base/browser/cartridge.json" --overlay "$base/maps/$digest.json"
+          uv run --locked python projects/shore/web/geography.py "$base/browser/geography"
+          BLUE_BROWSER=chrome node projects/shore/web/tests/fleet.mjs "$base/browser/cartridge.json" \
+            "$base/fleet/qa" build/analysis/shore-target/debug/blue-shore "$base/maps/$digest.json" quick "$base/browser/geography"
+      - name: Exercise the hosted and static stations against the built simulator
+        if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
+        run: |
+          export CARGO_TARGET_DIR="$PWD/build/analysis/shore-target"
+          cargo test --locked --release --manifest-path projects/shore/edge/Cargo.toml --test capacity -- --ignored --test-threads=1
+          cargo build --locked --release -p blue-vc1-bench --features host --bin vc1-station
+          python3 -m reviews.sea_trials.rehearsal "$CARGO_TARGET_DIR/debug/blue-shore" "$CARGO_TARGET_DIR/release/vc1-station"
+          digest=$(python3 -c "import json; print(json.load(open('build/analysis/shore/trial.json'))['sha256'])")
+          BLUE_BROWSER=chrome node projects/shore/web/tests/station.mjs build/site/solar.html \
+            build/analysis/shore/browser build/analysis/shore-target/debug/blue-shore \
+            "build/analysis/shore/maps/$digest.json"
+          bash tools/shore/fleet.sh build/analysis/shore/browser/cartridge.json
+          node projects/shore/web/tests/solvers.mjs
+          node projects/shore/web/tests/gateway.mjs
+          BLUE_BROWSER=chrome node projects/shore/web/tests/pages.mjs build/site build/analysis/browser/gateway gateway-12
+          python3 -m http.server 8173 --bind 127.0.0.1 --directory build/analysis/shore/preview &
+          server=$!
+          trap 'kill "$server"' EXIT
+          curl -fsS --retry 5 --retry-connrefused http://127.0.0.1:8173/fleet/ >/dev/null
+          BLUE_BROWSER=chrome node projects/shore/web/tests/static.mjs
       - if: inputs.replay_gorge
         run: uv run python -m tools.boat_analysis.environment.climatology
       - if: inputs.replay_gorge

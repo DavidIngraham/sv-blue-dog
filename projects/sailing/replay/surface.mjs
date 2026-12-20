@@ -39,14 +39,17 @@ export function meshField(radius = 72) {
   const z = new Float64Array(size),
     east = z.slice(),
     north = z.slice();
-  function update(waves, { p, ns, eta }, scale = 1) {
+  function update(waves, { p, ns, eta }, scale = 1, regional = false) {
     const t = ns * 1e-9;
     z.fill(0);
     east.fill(0);
     north.fill(0);
     for (let i = 0; i < n; i++) {
       const a = (i - radius) / radius;
-      offset[i] = scale * (4 * a + 9 * a ** 3 + 50 * a ** 9) + 1500 * a ** 31;
+      offset[i] =
+        scale * (4 * a + 9 * a ** 3 + 50 * a ** 9) +
+        1500 * a ** 31 +
+        (regional ? 10000 * a ** 49 : 0);
     }
     for (const { a, k, omega, phase } of waves) {
       const base = k[0] * p[0] + k[1] * p[1] - omega * t + phase;

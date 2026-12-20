@@ -1,0 +1,1594 @@
+{
+  "runtime": "df402e904b2d227aef4718b908adcf3630241706",
+  "physical": false,
+  "inputs": {
+    "reviews/sea_trials/blank_float.py": "e712f7035d00fe3e81ec7610d95cd65b294a7bff92ae4ddf14deb98c3dc0c3ae",
+    "reviews/sea_trials/blank-fit.json": "7c0ed9492af8420bea08be032d2c4259e339c66257a72621a5846434cd2481d4",
+    "projects/hull/cad/K1/K1-Blank.sc": "11fc1558b3c5df4f4362c6040eed15211c1ccbd25543c1e31930e779129440e2",
+    "projects/hull/cad/K1/K1-C1.sc": "d52a6cce093c347a32af6991fae4832da17fd5ae393a9d7b2d1acadeaace3d3c",
+    "projects/hull/cad/K1/K1.sc": "cfeba01ad11de6973112a5b903f6eccd3e1cf068786dc543f023b92019c2b9d5",
+    "projects/hull/cad/SC01/Service-checks.json": "26b93bcd17e178b7a1b78dc80bc4854673fe1dceec435380b421ee422463995d",
+    "projects/hull/analysis/righting.py": "55ea5e5afa2b317673e958fa550cce871b4d09177512ad33fd56e8aceb26a6aa",
+    "projects/hull/analysis/service_audit.py": "5ff35900c5dfcd784113539d3dd0437c9a584ecad4d7f781dc6253a46b8f35a0",
+    "projects/hull/analysis/production.py": "36bdf8ce5d9c50c1cda808b8e1c5a6ac323a4a35b59dcefb171cf383ca449eb6"
+  },
+  "nominalL": {
+    "Afterpeak": 1.2243996106881967,
+    "LossSteering": 7.928966300097095,
+    "Steering": 7.901915132105701,
+    "LossBow": 8.606789172630627,
+    "Bow": 7.953389172630626,
+    "Closed hull": 59.29101727594673,
+    "Ballast shoe": 2.1791609017257345,
+    "Sealed blade": 6.962273701365657,
+    "Port toe": 0.12580000000000002,
+    "Port tower": 0.300144,
+    "Port main": 1.1973440000000004,
+    "Starboard toe": 0.12580000000000002,
+    "Starboard tower": 0.30014399999999997,
+    "Starboard main": 1.1973440000000004
+  },
+  "loaded": {
+    "intact": {
+      "massKg": 25.591801430769582,
+      "cgM": [
+        -0.08044037116108675,
+        0.0005573176550452679,
+        -0.07837257045597346
+      ],
+      "buoyantL": 68.39158372446357,
+      "surplusL": 42.799782293693994,
+      "searchStarts": 42,
+      "stableInverted": false,
+      "outcome": "upright equilibrium found",
+      "freeboardMm": {
+        "stern": 107.54541398324957,
+        "bow": 153.94184827684236,
+        "steeringLow": 110.26199807080154,
+        "aftPanelLow": 110.97198043255747
+      },
+      "stableTiltsDeg": [
+        2.190269459140232
+      ]
+    },
+    "mainBare": {
+      "massKg": 25.591801430769582,
+      "cgM": [
+        -0.08044037116108675,
+        0.0005573176550452679,
+        -0.07837257045597346
+      ],
+      "buoyantL": 25.941452866728277,
+      "surplusL": 0.34965143595869563,
+      "searchStarts": 6,
+      "stableInverted": false,
+      "outcome": "upright equilibrium found",
+      "freeboardMm": {
+        "stern": -137.08040594913368,
+        "bow": 34.19498009833998,
+        "steeringLow": -125.73690206061679,
+        "aftPanelLow": -120.83651786042049
+      },
+      "stableTiltsDeg": [
+        7.606415776642331
+      ]
+    },
+    "main": {
+      "massKg": 25.591801430769582,
+      "cgM": [
+        -0.08044037116108675,
+        0.0005573176550452679,
+        -0.07837257045597346
+      ],
+      "buoyantL": 29.188028866728274,
+      "surplusL": 3.596227435958693,
+      "searchStarts": 42,
+      "stableInverted": false,
+      "outcome": "upright equilibrium found",
+      "freeboardMm": {
+        "stern": 27.6814720824989,
+        "bow": 34.50223304566359,
+        "steeringLow": 27.597621050172307,
+        "aftPanelLow": 26.864419231329407
+      },
+      "stableTiltsDeg": [
+        0.7985845139377026
+      ]
+    },
+    "mainUptake": {
+      "massKg": 25.754130230769583,
+      "cgM": [
+        -0.08102998279004886,
+        0.0005538048706743082,
+        -0.07763510394691844
+      ],
+      "buoyantL": 29.188028866728274,
+      "surplusL": 3.43389863595869,
+      "searchStarts": 6,
+      "stableInverted": false,
+      "outcome": "upright equilibrium found",
+      "freeboardMm": {
+        "stern": 26.307118477261923,
+        "bow": 33.53001251737159,
+        "steeringLow": 26.258126837260164,
+        "aftPanelLow": 25.55068937441635
+      },
+      "stableTiltsDeg": [
+        0.7988191885599958
+      ]
+    },
+    "mainWingWater": {
+      "massKg": 26.754130230769583,
+      "cgM": [
+        -0.07407666451038757,
+        0.0005331050809260553,
+        -0.05211997420587276
+      ],
+      "buoyantL": 29.188028866728274,
+      "surplusL": 2.433898635958692,
+      "searchStarts": 6,
+      "stableInverted": false,
+      "outcome": "upright equilibrium found",
+      "freeboardMm": {
+        "stern": 23.87235774137173,
+        "bow": 18.123362553841844,
+        "steeringLow": 22.1653106561414,
+        "aftPanelLow": 19.701916935051244
+      },
+      "stableTiltsDeg": [
+        1.6574807424575515
+      ]
+    },
+    "mainOnlyStarboard": {
+      "massKg": 25.754130230769583,
+      "cgM": [
+        -0.08102998279004886,
+        0.0005538048706743082,
+        -0.07763510394691844
+      ],
+      "buoyantL": 27.564740866728275,
+      "surplusL": 1.8106106359586926,
+      "searchStarts": 6,
+      "stableInverted": false,
+      "outcome": "upright equilibrium found",
+      "freeboardMm": {
+        "stern": 6.545640847078545,
+        "bow": 21.68390284330225,
+        "steeringLow": -1.345664852421038,
+        "aftPanelLow": -16.328647463702936
+      },
+      "stableTiltsDeg": [
+        11.553582596701682
+      ]
+    },
+    "mainOnlyPort": {
+      "massKg": 25.754130230769583,
+      "cgM": [
+        -0.08102998279004886,
+        0.0005538048706743082,
+        -0.07763510394691844
+      ],
+      "buoyantL": 27.564740866728275,
+      "surplusL": 1.8106106359586926,
+      "searchStarts": 6,
+      "stableInverted": false,
+      "outcome": "upright equilibrium found",
+      "freeboardMm": {
+        "stern": 8.577800811040333,
+        "bow": 22.047785553713027,
+        "steeringLow": 2.177763933803277,
+        "aftPanelLow": -10.076569126305131
+      },
+      "stableTiltsDeg": [
+        9.463720706031712
+      ]
+    },
+    "mainAndAfterpeak": {
+      "massKg": 25.754130230769583,
+      "cgM": [
+        -0.08102998279004886,
+        0.0005538048706743082,
+        -0.07763510394691844
+      ],
+      "buoyantL": 27.96672641096392,
+      "surplusL": 2.212596180194336,
+      "searchStarts": 6,
+      "stableInverted": false,
+      "outcome": "upright equilibrium found",
+      "freeboardMm": {
+        "stern": 5.181965417583925,
+        "bow": 42.83073012268426,
+        "steeringLow": 7.253221185094716,
+        "aftPanelLow": 7.598568708918805
+      },
+      "stableTiltsDeg": [
+        1.8503416345906463
+      ]
+    },
+    "singleLostAfterpeak": {
+      "massKg": 25.591801430769582,
+      "cgM": [
+        -0.08044037116108675,
+        0.0005573176550452679,
+        -0.07837257045597346
+      ],
+      "buoyantL": 66.91283734122484,
+      "surplusL": 41.32103591045526,
+      "searchStarts": 6,
+      "stableInverted": false,
+      "outcome": "upright equilibrium found",
+      "freeboardMm": {
+        "stern": 104.80913446618347,
+        "bow": 154.48622698285794,
+        "steeringLow": 107.8123993593098,
+        "aftPanelLow": 108.73654545791534
+      },
+      "stableTiltsDeg": [
+        2.3005676448037073
+      ]
+    },
+    "mainAndSteering": {
+      "massKg": 25.754130230769583,
+      "cgM": [
+        -0.08102998279004886,
+        0.0005538048706743082,
+        -0.07763510394691844
+      ],
+      "buoyantL": 21.290578786651658,
+      "surplusL": -4.463551444117926,
+      "outcome": "insufficient total volume",
+      "stableTiltsDeg": []
+    },
+    "singleLostSteering": {
+      "massKg": 25.591801430769582,
+      "cgM": [
+        -0.08044037116108675,
+        0.0005573176550452679,
+        -0.07837257045597346
+      ],
+      "buoyantL": 60.209956908310346,
+      "surplusL": 34.61815547754077,
+      "searchStarts": 6,
+      "stableInverted": false,
+      "outcome": "upright equilibrium found",
+      "freeboardMm": {
+        "stern": 57.25487619553526,
+        "bow": 187.6761745110098,
+        "steeringLow": 66.17111581017342,
+        "aftPanelLow": 70.38532783032618
+      },
+      "stableTiltsDeg": [
+        5.7250595460197
+      ]
+    },
+    "mainAndBow": {
+      "massKg": 25.754130230769583,
+      "cgM": [
+        -0.08102998279004886,
+        0.0005538048706743082,
+        -0.07763510394691844
+      ],
+      "buoyantL": 21.240694571399267,
+      "surplusL": -4.513435659370319,
+      "outcome": "insufficient total volume",
+      "stableTiltsDeg": []
+    },
+    "singleLostBow": {
+      "massKg": 25.591801430769582,
+      "cgM": [
+        -0.08044037116108675,
+        0.0005573176550452679,
+        -0.07837257045597346
+      ],
+      "buoyantL": 59.53349879597371,
+      "surplusL": 33.941697365204135,
+      "searchStarts": 6,
+      "stableInverted": false,
+      "outcome": "upright equilibrium found",
+      "freeboardMm": {
+        "stern": 126.65350084009897,
+        "bow": 109.63283580893601,
+        "steeringLow": 124.80983013062375,
+        "aftPanelLow": 123.08109205620407
+      },
+      "stableTiltsDeg": [
+        1.0622194822230875
+      ]
+    },
+    "mainAndSealed blade": {
+      "massKg": 25.754130230769583,
+      "cgM": [
+        -0.08102998279004886,
+        0.0005538048706743082,
+        -0.07763510394691844
+      ],
+      "buoyantL": 22.488672424722438,
+      "surplusL": -3.265457806047145,
+      "outcome": "insufficient total volume",
+      "stableTiltsDeg": []
+    },
+    "singleLostSealed blade": {
+      "massKg": 25.591801430769582,
+      "cgM": [
+        -0.08044037116108675,
+        0.0005573176550452679,
+        -0.07837257045597346
+      ],
+      "buoyantL": 61.43478335498336,
+      "surplusL": 35.84298192421379,
+      "searchStarts": 6,
+      "stableInverted": false,
+      "outcome": "upright equilibrium found",
+      "freeboardMm": {
+        "stern": 90.01051575566537,
+        "bow": 123.69028512351274,
+        "steeringLow": 92.246701131043,
+        "aftPanelLow": 93.22000192178687
+      },
+      "stableTiltsDeg": [
+        1.4901215224912996
+      ]
+    },
+    "mainAndBallast shoe": {
+      "massKg": 25.754130230769583,
+      "cgM": [
+        -0.08102998279004886,
+        0.0005538048706743082,
+        -0.07763510394691844
+      ],
+      "buoyantL": 27.01201927317582,
+      "surplusL": 1.2578890424062363,
+      "searchStarts": 6,
+      "stableInverted": false,
+      "outcome": "upright equilibrium found",
+      "freeboardMm": {
+        "stern": 8.828711075497452,
+        "bow": 14.842631362635046,
+        "steeringLow": 8.933067610294373,
+        "aftPanelLow": 8.595631312528212
+      },
+      "stableTiltsDeg": [
+        0.5004034475840099
+      ]
+    },
+    "singleLostBallast shoe": {
+      "massKg": 25.591801430769582,
+      "cgM": [
+        -0.08044037116108675,
+        0.0005573176550452679,
+        -0.07837257045597346
+      ],
+      "buoyantL": 65.95813020343674,
+      "surplusL": 40.36632877266716,
+      "searchStarts": 6,
+      "stableInverted": false,
+      "outcome": "upright equilibrium found",
+      "freeboardMm": {
+        "stern": 98.32225056105298,
+        "bow": 146.69609200781866,
+        "steeringLow": 101.54174987537527,
+        "aftPanelLow": 102.95302543288211
+      },
+      "stableTiltsDeg": [
+        2.1386283310233556
+      ]
+    },
+    "drySealedWing": {
+      "massKg": 25.591801430769582,
+      "cgM": [
+        -0.08044037116108675,
+        0.0005573176550452679,
+        -0.07837257045597346
+      ],
+      "buoyantL": 79.94526555486358,
+      "surplusL": 54.353464124094,
+      "searchStarts": 42,
+      "stableInverted": false,
+      "outcome": "upright equilibrium found",
+      "freeboardMm": {
+        "stern": 107.54541398324984,
+        "bow": 153.94184827684262,
+        "steeringLow": 110.26199807080181,
+        "aftPanelLow": 110.97198043255773
+      },
+      "stableTiltsDeg": [
+        2.190269459140232
+      ]
+    },
+    "mainSealedWing": {
+      "massKg": 25.591801430769582,
+      "cgM": [
+        -0.08044037116108675,
+        0.0005573176550452679,
+        -0.07837257045597346
+      ],
+      "buoyantL": 40.741710697128276,
+      "surplusL": 15.149909266358698,
+      "searchStarts": 42,
+      "stableInverted": false,
+      "outcome": "upright equilibrium found",
+      "freeboardMm": {
+        "stern": 27.6814720824987,
+        "bow": 34.50223304566343,
+        "steeringLow": 27.59762105017211,
+        "aftPanelLow": 26.864419231329208
+      },
+      "stableTiltsDeg": [
+        0.7985845139377026
+      ]
+    }
+  },
+  "scope": "Flotation only. Independent mast analyses excluded.",
+  "variants": {
+    "0": {
+      "intact": {
+        "massKg": 24.78673263076958,
+        "cgM": [
+          -0.07387001961927551,
+          0.0005754192363407856,
+          -0.07451472044885779
+        ],
+        "buoyantL": 68.39158372446357,
+        "surplusL": 43.604851093693995,
+        "searchStarts": 42,
+        "stableInverted": false,
+        "outcome": "upright equilibrium found",
+        "freeboardMm": {
+          "stern": 114.58977322360481,
+          "bow": 151.4363452610369,
+          "steeringLow": 116.4045236651563,
+          "aftPanelLow": 116.37440043142749
+        },
+        "stableTiltsDeg": [
+          1.9523982910425204
+        ]
+      },
+      "mainBare": {
+        "massKg": 24.78673263076958,
+        "cgM": [
+          -0.07387001961927551,
+          0.0005754192363407856,
+          -0.07451472044885779
+        ],
+        "buoyantL": 25.941452866728277,
+        "surplusL": 1.154720235958695,
+        "searchStarts": 6,
+        "stableInverted": false,
+        "outcome": "upright equilibrium found",
+        "freeboardMm": {
+          "stern": 6.748248880441963,
+          "bow": 15.565636649367704,
+          "steeringLow": 6.581160419929034,
+          "aftPanelLow": 5.531597379905037
+        },
+        "stableTiltsDeg": [
+          1.102138582320338
+        ]
+      },
+      "main": {
+        "massKg": 24.78673263076958,
+        "cgM": [
+          -0.07387001961927551,
+          0.0005754192363407856,
+          -0.07451472044885779
+        ],
+        "buoyantL": 29.188028866728274,
+        "surplusL": 4.401296235958693,
+        "searchStarts": 42,
+        "stableInverted": false,
+        "outcome": "upright equilibrium found",
+        "freeboardMm": {
+          "stern": 36.497492892552415,
+          "bow": 36.3928302219454,
+          "steeringLow": 35.745833824518826,
+          "aftPanelLow": 34.45197865444197
+        },
+        "stableTiltsDeg": [
+          0.9473539469444415
+        ]
+      },
+      "mainUptake": {
+        "massKg": 24.949061430769582,
+        "cgM": [
+          -0.07452140652632701,
+          0.0005716753233927453,
+          -0.07377855775176542
+        ],
+        "buoyantL": 29.188028866728274,
+        "surplusL": 4.238967435958693,
+        "searchStarts": 6,
+        "stableInverted": false,
+        "outcome": "upright equilibrium found",
+        "freeboardMm": {
+          "stern": 35.11130675163402,
+          "bow": 35.42410465249573,
+          "steeringLow": 34.398362202408364,
+          "aftPanelLow": 33.13563257881012
+        },
+        "stableTiltsDeg": [
+          0.9370050430790546
+        ]
+      },
+      "mainWingWater": {
+        "massKg": 25.949061430769582,
+        "cgM": [
+          -0.0676031830289077,
+          0.0005496446489917486,
+          -0.04762044179976066
+        ],
+        "buoyantL": 29.188028866728274,
+        "surplusL": 3.2389674359586915,
+        "searchStarts": 6,
+        "stableInverted": false,
+        "outcome": "upright equilibrium found",
+        "freeboardMm": {
+          "stern": 32.99719629847981,
+          "bow": 19.996512001741394,
+          "steeringLow": 30.312220732036465,
+          "aftPanelLow": 26.778751353857103
+        },
+        "stableTiltsDeg": [
+          2.280050181145968
+        ]
+      },
+      "mainOnlyStarboard": {
+        "massKg": 24.949061430769582,
+        "cgM": [
+          -0.07452140652632701,
+          0.0005716753233927453,
+          -0.07377855775176542
+        ],
+        "buoyantL": 27.564740866728275,
+        "surplusL": 2.6156794359586955,
+        "searchStarts": 6,
+        "stableInverted": false,
+        "outcome": "upright equilibrium found",
+        "freeboardMm": {
+          "stern": 16.85500588474345,
+          "bow": 23.25639306855213,
+          "steeringLow": 6.8026528665724015,
+          "aftPanelLow": -11.173141214882122
+        },
+        "stableTiltsDeg": [
+          13.522987988348195
+        ]
+      },
+      "mainOnlyPort": {
+        "massKg": 24.949061430769582,
+        "cgM": [
+          -0.07452140652632701,
+          0.0005716753233927453,
+          -0.07377855775176542
+        ],
+        "buoyantL": 27.564740866728275,
+        "surplusL": 2.6156794359586955,
+        "searchStarts": 6,
+        "stableInverted": false,
+        "outcome": "upright equilibrium found",
+        "freeboardMm": {
+          "stern": 18.48560673473044,
+          "bow": 23.895632610180257,
+          "steeringLow": 10.256256177268526,
+          "aftPanelLow": -4.474224645385405
+        },
+        "stableTiltsDeg": [
+          11.052436356222731
+        ]
+      },
+      "mainAndAfterpeak": {
+        "massKg": 24.949061430769582,
+        "cgM": [
+          -0.07452140652632701,
+          0.0005716753233927453,
+          -0.07377855775176542
+        ],
+        "buoyantL": 27.96672641096392,
+        "surplusL": 3.0176649801943385,
+        "searchStarts": 6,
+        "stableInverted": false,
+        "outcome": "upright equilibrium found",
+        "freeboardMm": {
+          "stern": 16.807344558580468,
+          "bow": 43.97997810669081,
+          "steeringLow": 18.074361374245143,
+          "aftPanelLow": 17.928599655243218
+        },
+        "stableTiltsDeg": [
+          1.493575849663254
+        ]
+      },
+      "singleLostAfterpeak": {
+        "massKg": 24.78673263076958,
+        "cgM": [
+          -0.07387001961927551,
+          0.0005754192363407856,
+          -0.07451472044885779
+        ],
+        "buoyantL": 66.91283734122484,
+        "surplusL": 42.12610471045526,
+        "searchStarts": 6,
+        "stableInverted": false,
+        "outcome": "upright equilibrium found",
+        "freeboardMm": {
+          "stern": 112.42356917334335,
+          "bow": 151.52053805942188,
+          "steeringLow": 114.48017636019271,
+          "aftPanelLow": 114.67531682729256
+        },
+        "stableTiltsDeg": [
+          1.9807155293406207
+        ]
+      },
+      "mainAndSteering": {
+        "massKg": 24.949061430769582,
+        "cgM": [
+          -0.07452140652632701,
+          0.0005716753233927453,
+          -0.07377855775176542
+        ],
+        "buoyantL": 21.290578786651658,
+        "surplusL": -3.6584826441179232,
+        "outcome": "insufficient total volume",
+        "stableTiltsDeg": []
+      },
+      "singleLostSteering": {
+        "massKg": 24.78673263076958,
+        "cgM": [
+          -0.07387001961927551,
+          0.0005754192363407856,
+          -0.07451472044885779
+        ],
+        "buoyantL": 60.209956908310346,
+        "surplusL": 35.42322427754076,
+        "searchStarts": 6,
+        "stableInverted": false,
+        "outcome": "upright equilibrium found",
+        "freeboardMm": {
+          "stern": 68.48032099546921,
+          "bow": 182.26029099236038,
+          "steeringLow": 76.00828485668826,
+          "aftPanelLow": 79.25041621615001
+        },
+        "stableTiltsDeg": [
+          5.046644655017527
+        ]
+      },
+      "mainAndBow": {
+        "massKg": 24.949061430769582,
+        "cgM": [
+          -0.07452140652632701,
+          0.0005716753233927453,
+          -0.07377855775176542
+        ],
+        "buoyantL": 21.240694571399267,
+        "surplusL": -3.7083668593703156,
+        "outcome": "insufficient total volume",
+        "stableTiltsDeg": []
+      },
+      "singleLostBow": {
+        "massKg": 24.78673263076958,
+        "cgM": [
+          -0.07387001961927551,
+          0.0005754192363407856,
+          -0.07451472044885779
+        ],
+        "buoyantL": 59.53349879597371,
+        "surplusL": 34.746766165204136,
+        "searchStarts": 6,
+        "stableInverted": false,
+        "outcome": "upright equilibrium found",
+        "freeboardMm": {
+          "stern": 135.20116818547268,
+          "bow": 104.85120481586635,
+          "steeringLow": 132.22803604515593,
+          "aftPanelLow": 129.69037530952775
+        },
+        "stableTiltsDeg": [
+          1.6305558331245398
+        ]
+      },
+      "mainAndSealed blade": {
+        "massKg": 24.949061430769582,
+        "cgM": [
+          -0.07452140652632701,
+          0.0005716753233927453,
+          -0.07377855775176542
+        ],
+        "buoyantL": 22.488672424722438,
+        "surplusL": -2.4603890060471425,
+        "outcome": "insufficient total volume",
+        "stableTiltsDeg": []
+      },
+      "singleLostSealed blade": {
+        "massKg": 24.78673263076958,
+        "cgM": [
+          -0.07387001961927551,
+          0.0005754192363407856,
+          -0.07451472044885779
+        ],
+        "buoyantL": 61.43478335498336,
+        "surplusL": 36.64805072421378,
+        "searchStarts": 6,
+        "stableInverted": false,
+        "outcome": "upright equilibrium found",
+        "freeboardMm": {
+          "stern": 96.10658835216809,
+          "bow": 121.91070135999179,
+          "steeringLow": 97.74804690372882,
+          "aftPanelLow": 98.36926602704766
+        },
+        "stableTiltsDeg": [
+          1.1627513424786173
+        ]
+      },
+      "mainAndBallast shoe": {
+        "massKg": 24.949061430769582,
+        "cgM": [
+          -0.07452140652632701,
+          0.0005716753233927453,
+          -0.07377855775176542
+        ],
+        "buoyantL": 27.01201927317582,
+        "surplusL": 2.0629578424062394,
+        "searchStarts": 6,
+        "stableInverted": false,
+        "outcome": "upright equilibrium found",
+        "freeboardMm": {
+          "stern": 18.99794432280784,
+          "bow": 17.97686226535329,
+          "steeringLow": 18.536930226477978,
+          "aftPanelLow": 17.82584299137727
+        },
+        "stableTiltsDeg": [
+          0.49393612705789736
+        ]
+      },
+      "singleLostBallast shoe": {
+        "massKg": 24.78673263076958,
+        "cgM": [
+          -0.07387001961927551,
+          0.0005754192363407856,
+          -0.07451472044885779
+        ],
+        "buoyantL": 65.95813020343674,
+        "surplusL": 41.17139757266716,
+        "searchStarts": 6,
+        "stableInverted": false,
+        "outcome": "upright equilibrium found",
+        "freeboardMm": {
+          "stern": 104.80300911471889,
+          "bow": 144.6727925796462,
+          "steeringLow": 107.36223687430808,
+          "aftPanelLow": 108.36197986553046
+        },
+        "stableTiltsDeg": [
+          1.7890874551679519
+        ]
+      },
+      "drySealedWing": {
+        "massKg": 24.78673263076958,
+        "cgM": [
+          -0.07387001961927551,
+          0.0005754192363407856,
+          -0.07451472044885779
+        ],
+        "buoyantL": 79.94526555486358,
+        "surplusL": 55.158532924094004,
+        "searchStarts": 42,
+        "stableInverted": false,
+        "outcome": "upright equilibrium found",
+        "freeboardMm": {
+          "stern": 114.58977322361483,
+          "bow": 151.43634526104694,
+          "steeringLow": 116.40452366516632,
+          "aftPanelLow": 116.37440043143752
+        },
+        "stableTiltsDeg": [
+          1.9523982910425204
+        ]
+      },
+      "mainSealedWing": {
+        "massKg": 24.78673263076958,
+        "cgM": [
+          -0.07387001961927551,
+          0.0005754192363407856,
+          -0.07451472044885779
+        ],
+        "buoyantL": 40.741710697128276,
+        "surplusL": 15.954978066358699,
+        "searchStarts": 42,
+        "stableInverted": false,
+        "outcome": "upright equilibrium found",
+        "freeboardMm": {
+          "stern": 36.49749289243951,
+          "bow": 36.39283022183248,
+          "steeringLow": 35.74583382440592,
+          "aftPanelLow": 34.451978654329054
+        },
+        "stableTiltsDeg": [
+          0.9473539469444415
+        ]
+      }
+    },
+    "20": {
+      "intact": {
+        "massKg": 24.80673263076958,
+        "cgM": [
+          -0.07399992788472831,
+          0.0005749553145136707,
+          -0.07454574854120995
+        ],
+        "buoyantL": 68.39158372446357,
+        "surplusL": 43.584851093694,
+        "searchStarts": 42,
+        "stableInverted": false,
+        "outcome": "upright equilibrium found",
+        "freeboardMm": {
+          "stern": 114.43543242681069,
+          "bow": 151.47064244531026,
+          "steeringLow": 116.26846897158909,
+          "aftPanelLow": 116.2537835332166
+        },
+        "stableTiltsDeg": [
+          1.9558499418712187
+        ]
+      },
+      "mainBare": {
+        "massKg": 24.80673263076958,
+        "cgM": [
+          -0.07399992788472831,
+          0.0005749553145136707,
+          -0.07454574854120995
+        ],
+        "buoyantL": 25.941452866728277,
+        "surplusL": 1.1347202359586959,
+        "searchStarts": 6,
+        "stableInverted": false,
+        "outcome": "upright equilibrium found",
+        "freeboardMm": {
+          "stern": 6.516066587594835,
+          "bow": 15.460128105287794,
+          "steeringLow": 6.363039253125493,
+          "aftPanelLow": 5.326931217825944
+        },
+        "stableTiltsDeg": [
+          1.0983396971921213
+        ]
+      },
+      "main": {
+        "massKg": 24.80673263076958,
+        "cgM": [
+          -0.07399992788472831,
+          0.0005749553145136707,
+          -0.07454574854120995
+        ],
+        "buoyantL": 29.188028866728274,
+        "surplusL": 4.381296235958693,
+        "searchStarts": 42,
+        "stableInverted": false,
+        "outcome": "upright equilibrium found",
+        "freeboardMm": {
+          "stern": 36.298823774334,
+          "bow": 36.314741113151484,
+          "steeringLow": 35.559590248407716,
+          "aftPanelLow": 34.27688027121168
+        },
+        "stableTiltsDeg": [
+          0.9427457598154003
+        ]
+      },
+      "mainUptake": {
+        "massKg": 24.96906143076958,
+        "cgM": [
+          -0.07464994847726787,
+          0.0005712174164546108,
+          -0.07380997378424783
+        ],
+        "buoyantL": 29.188028866728274,
+        "surplusL": 4.218967435958693,
+        "searchStarts": 6,
+        "stableInverted": false,
+        "outcome": "upright equilibrium found",
+        "freeboardMm": {
+          "stern": 34.91290062039437,
+          "bow": 35.346004125272,
+          "steeringLow": 34.21230013565031,
+          "aftPanelLow": 32.96059812719122
+        },
+        "stableTiltsDeg": [
+          0.932576863509893
+        ]
+      },
+      "mainWingWater": {
+        "massKg": 25.96906143076958,
+        "cgM": [
+          -0.0677321032191251,
+          0.0005492213417032222,
+          -0.047670793683577885
+        ],
+        "buoyantL": 29.188028866728274,
+        "surplusL": 3.2189674359586924,
+        "searchStarts": 6,
+        "stableInverted": false,
+        "outcome": "upright equilibrium found",
+        "freeboardMm": {
+          "stern": 32.79741355568092,
+          "bow": 19.92332450054468,
+          "steeringLow": 30.141699384048138,
+          "aftPanelLow": 26.648038909409337
+        },
+        "stableTiltsDeg": [
+          2.2539894889190286
+        ]
+      },
+      "mainOnlyStarboard": {
+        "massKg": 24.96906143076958,
+        "cgM": [
+          -0.07464994847726787,
+          0.0005712174164546108,
+          -0.07380997378424783
+        ],
+        "buoyantL": 27.564740866728275,
+        "surplusL": 2.5956794359586963,
+        "searchStarts": 6,
+        "stableInverted": false,
+        "outcome": "upright equilibrium found",
+        "freeboardMm": {
+          "stern": 16.629355503135145,
+          "bow": 23.179418055166238,
+          "steeringLow": 6.617099713373534,
+          "aftPanelLow": -11.302006369942589
+        },
+        "stableTiltsDeg": [
+          13.48486333845047
+        ]
+      },
+      "mainOnlyPort": {
+        "massKg": 24.96906143076958,
+        "cgM": [
+          -0.07464994847726787,
+          0.0005712174164546108,
+          -0.07380997378424783
+        ],
+        "buoyantL": 27.564740866728275,
+        "surplusL": 2.5956794359586963,
+        "searchStarts": 6,
+        "stableInverted": false,
+        "outcome": "upright equilibrium found",
+        "freeboardMm": {
+          "stern": 18.26982679943663,
+          "bow": 23.815629016813148,
+          "steeringLow": 10.075910079998991,
+          "aftPanelLow": -4.60485422783195
+        },
+        "stableTiltsDeg": [
+          11.019484897961544
+        ]
+      },
+      "mainAndAfterpeak": {
+        "massKg": 24.96906143076958,
+        "cgM": [
+          -0.07464994847726787,
+          0.0005712174164546108,
+          -0.07380997378424783
+        ],
+        "buoyantL": 27.96672641096392,
+        "surplusL": 2.9976649801943394,
+        "searchStarts": 6,
+        "stableInverted": false,
+        "outcome": "upright equilibrium found",
+        "freeboardMm": {
+          "stern": 16.56085517094958,
+          "bow": 43.921618081732646,
+          "steeringLow": 17.844688148917044,
+          "aftPanelLow": 17.71186016389646
+        },
+        "stableTiltsDeg": [
+          1.4976562802568645
+        ]
+      },
+      "singleLostAfterpeak": {
+        "massKg": 24.80673263076958,
+        "cgM": [
+          -0.07399992788472831,
+          0.0005749553145136707,
+          -0.07454574854120995
+        ],
+        "buoyantL": 66.91283734122484,
+        "surplusL": 42.10610471045526,
+        "searchStarts": 6,
+        "stableInverted": false,
+        "outcome": "upright equilibrium found",
+        "freeboardMm": {
+          "stern": 112.25787125064129,
+          "bow": 151.56408848360695,
+          "steeringLow": 114.33352411057466,
+          "aftPanelLow": 114.54364261789068
+        },
+        "stableTiltsDeg": [
+          1.9860617020832418
+        ]
+      },
+      "mainAndSteering": {
+        "massKg": 24.96906143076958,
+        "cgM": [
+          -0.07464994847726787,
+          0.0005712174164546108,
+          -0.07380997378424783
+        ],
+        "buoyantL": 21.290578786651658,
+        "surplusL": -3.6784826441179224,
+        "outcome": "insufficient total volume",
+        "stableTiltsDeg": []
+      },
+      "singleLostSteering": {
+        "massKg": 24.80673263076958,
+        "cgM": [
+          -0.07399992788472831,
+          0.0005749553145136707,
+          -0.07454574854120995
+        ],
+        "buoyantL": 60.209956908310346,
+        "surplusL": 35.403224277540765,
+        "searchStarts": 6,
+        "stableInverted": false,
+        "outcome": "upright equilibrium found",
+        "freeboardMm": {
+          "stern": 68.23196802517322,
+          "bow": 182.35960796195224,
+          "steeringLow": 75.78906868153875,
+          "aftPanelLow": 79.05173923579892
+        },
+        "stableTiltsDeg": [
+          5.060546495743789
+        ]
+      },
+      "mainAndBow": {
+        "massKg": 24.96906143076958,
+        "cgM": [
+          -0.07464994847726787,
+          0.0005712174164546108,
+          -0.07380997378424783
+        ],
+        "buoyantL": 21.240694571399267,
+        "surplusL": -3.7283668593703148,
+        "outcome": "insufficient total volume",
+        "stableTiltsDeg": []
+      },
+      "singleLostBow": {
+        "massKg": 24.80673263076958,
+        "cgM": [
+          -0.07399992788472831,
+          0.0005749553145136707,
+          -0.07454574854120995
+        ],
+        "buoyantL": 59.53349879597371,
+        "surplusL": 34.72676616520413,
+        "searchStarts": 6,
+        "stableInverted": false,
+        "outcome": "upright equilibrium found",
+        "freeboardMm": {
+          "stern": 135.02378237843448,
+          "bow": 104.91409917914315,
+          "steeringLow": 132.07154487680216,
+          "aftPanelLow": 129.5493925194067
+        },
+        "stableTiltsDeg": [
+          1.6196293729120115
+        ]
+      },
+      "mainAndSealed blade": {
+        "massKg": 24.96906143076958,
+        "cgM": [
+          -0.07464994847726787,
+          0.0005712174164546108,
+          -0.07380997378424783
+        ],
+        "buoyantL": 22.488672424722438,
+        "surplusL": -2.4803890060471416,
+        "outcome": "insufficient total volume",
+        "stableTiltsDeg": []
+      },
+      "singleLostSealed blade": {
+        "massKg": 24.80673263076958,
+        "cgM": [
+          -0.07399992788472831,
+          0.0005749553145136707,
+          -0.07454574854120995
+        ],
+        "buoyantL": 61.43478335498336,
+        "surplusL": 36.62805072421378,
+        "searchStarts": 6,
+        "stableInverted": false,
+        "outcome": "upright equilibrium found",
+        "freeboardMm": {
+          "stern": 95.97297959654212,
+          "bow": 121.9319717941892,
+          "steeringLow": 97.62611004697817,
+          "aftPanelLow": 98.25421190928526
+        },
+        "stableTiltsDeg": [
+          1.1691117109130857
+        ]
+      },
+      "mainAndBallast shoe": {
+        "massKg": 24.96906143076958,
+        "cgM": [
+          -0.07464994847726787,
+          0.0005712174164546108,
+          -0.07380997378424783
+        ],
+        "buoyantL": 27.01201927317582,
+        "surplusL": 2.0429578424062402,
+        "searchStarts": 6,
+        "stableInverted": false,
+        "outcome": "upright equilibrium found",
+        "freeboardMm": {
+          "stern": 18.764822684043423,
+          "bow": 17.86977444754436,
+          "steeringLow": 18.314074075084903,
+          "aftPanelLow": 17.609917891051012
+        },
+        "stableTiltsDeg": [
+          0.492140419589873
+        ]
+      },
+      "singleLostBallast shoe": {
+        "massKg": 24.80673263076958,
+        "cgM": [
+          -0.07399992788472831,
+          0.0005749553145136707,
+          -0.07454574854120995
+        ],
+        "buoyantL": 65.95813020343674,
+        "surplusL": 41.151397572667165,
+        "searchStarts": 6,
+        "stableInverted": false,
+        "outcome": "upright equilibrium found",
+        "freeboardMm": {
+          "stern": 104.66108454999551,
+          "bow": 144.69765716719334,
+          "steeringLow": 107.23323896275649,
+          "aftPanelLow": 108.2410131180448
+        },
+        "stableTiltsDeg": [
+          1.7958606149509304
+        ]
+      },
+      "drySealedWing": {
+        "massKg": 24.80673263076958,
+        "cgM": [
+          -0.07399992788472831,
+          0.0005749553145136707,
+          -0.07454574854120995
+        ],
+        "buoyantL": 79.94526555486358,
+        "surplusL": 55.13853292409401,
+        "searchStarts": 42,
+        "stableInverted": false,
+        "outcome": "upright equilibrium found",
+        "freeboardMm": {
+          "stern": 114.43543242682281,
+          "bow": 151.47064244532234,
+          "steeringLow": 116.2684689716012,
+          "aftPanelLow": 116.25378353322873
+        },
+        "stableTiltsDeg": [
+          1.9558499418712187
+        ]
+      },
+      "mainSealedWing": {
+        "massKg": 24.80673263076958,
+        "cgM": [
+          -0.07399992788472831,
+          0.0005749553145136707,
+          -0.07454574854120995
+        ],
+        "buoyantL": 40.741710697128276,
+        "surplusL": 15.934978066358699,
+        "searchStarts": 42,
+        "stableInverted": false,
+        "outcome": "upright equilibrium found",
+        "freeboardMm": {
+          "stern": 36.29882377419544,
+          "bow": 36.314741113013,
+          "steeringLow": 35.559590248269174,
+          "aftPanelLow": 34.276880271073125
+        },
+        "stableTiltsDeg": [
+          0.9427457598154003
+        ]
+      }
+    },
+    "100": {
+      "intact": {
+        "massKg": 24.886732630769583,
+        "cgM": [
+          -0.07451747295423643,
+          0.0005731070837377179,
+          -0.0746693622016428
+        ],
+        "buoyantL": 68.39158372446357,
+        "surplusL": 43.50485109369399,
+        "searchStarts": 42,
+        "stableInverted": false,
+        "outcome": "upright equilibrium found",
+        "freeboardMm": {
+          "stern": 113.81968893255996,
+          "bow": 151.6065974910211,
+          "steeringLow": 115.72520822187646,
+          "aftPanelLow": 115.77137299734757
+        },
+        "stableTiltsDeg": [
+          1.970319656119353
+        ]
+      },
+      "mainBare": {
+        "massKg": 24.886732630769583,
+        "cgM": [
+          -0.07451747295423643,
+          0.0005731070837377179,
+          -0.0746693622016428
+        ],
+        "buoyantL": 25.941452866728277,
+        "surplusL": 1.0547202359586922,
+        "searchStarts": 6,
+        "stableInverted": false,
+        "outcome": "upright equilibrium found",
+        "freeboardMm": {
+          "stern": 5.587934287384613,
+          "bow": 15.037840777581678,
+          "steeringLow": 5.4905710891608095,
+          "aftPanelLow": 4.507350362465729
+        },
+        "stableTiltsDeg": [
+          1.0842319400546971
+        ]
+      },
+      "main": {
+        "massKg": 24.886732630769583,
+        "cgM": [
+          -0.07451747295423643,
+          0.0005731070837377179,
+          -0.0746693622016428
+        ],
+        "buoyantL": 29.188028866728274,
+        "surplusL": 4.30129623595869,
+        "searchStarts": 42,
+        "stableInverted": false,
+        "outcome": "upright equilibrium found",
+        "freeboardMm": {
+          "stern": 35.50463249584968,
+          "bow": 36.00213277249773,
+          "steeringLow": 34.81472568433243,
+          "aftPanelLow": 33.57600922002072
+        },
+        "stableTiltsDeg": [
+          0.92501700917188
+        ]
+      },
+      "mainUptake": {
+        "massKg": 25.049061430769584,
+        "cgM": [
+          -0.07516206363804034,
+          0.0005693931008632794,
+          -0.07393513624216767
+        ],
+        "buoyantL": 29.188028866728274,
+        "surplusL": 4.13896743595869,
+        "searchStarts": 6,
+        "stableInverted": false,
+        "outcome": "upright equilibrium found",
+        "freeboardMm": {
+          "stern": 34.11974950993012,
+          "bow": 35.03335250045035,
+          "steeringLow": 33.468157428740426,
+          "aftPanelLow": 32.259990573702396
+        },
+        "stableTiltsDeg": [
+          0.9155705683469784
+        ]
+      },
+      "mainWingWater": {
+        "massKg": 26.049061430769584,
+        "cgM": [
+          -0.06824580432801278,
+          0.0005475346127032913,
+          -0.04787142803346431
+        ],
+        "buoyantL": 29.188028866728274,
+        "surplusL": 3.1389674359586888,
+        "searchStarts": 6,
+        "stableInverted": false,
+        "outcome": "upright equilibrium found",
+        "freeboardMm": {
+          "stern": 31.998583339913765,
+          "bow": 19.630173633403118,
+          "steeringLow": 29.455580148059326,
+          "aftPanelLow": 26.11370245208542
+        },
+        "stableTiltsDeg": [
+          2.1550484427292167
+        ]
+      },
+      "mainOnlyStarboard": {
+        "massKg": 25.049061430769584,
+        "cgM": [
+          -0.07516206363804034,
+          0.0005693931008632794,
+          -0.07393513624216767
+        ],
+        "buoyantL": 27.564740866728275,
+        "surplusL": 2.5156794359586927,
+        "searchStarts": 6,
+        "stableInverted": false,
+        "outcome": "upright equilibrium found",
+        "freeboardMm": {
+          "stern": 15.715017379371261,
+          "bow": 22.869474744624682,
+          "steeringLow": 5.857956835772498,
+          "aftPanelLow": -11.844235050596936
+        },
+        "stableTiltsDeg": [
+          13.340197420656363
+        ]
+      },
+      "mainOnlyPort": {
+        "massKg": 25.049061430769584,
+        "cgM": [
+          -0.07516206363804034,
+          0.0005693931008632794,
+          -0.07393513624216767
+        ],
+        "buoyantL": 27.564740866728275,
+        "surplusL": 2.5156794359586927,
+        "searchStarts": 6,
+        "stableInverted": false,
+        "outcome": "upright equilibrium found",
+        "freeboardMm": {
+          "stern": 17.399395408244473,
+          "bow": 23.49458175419481,
+          "steeringLow": 9.343135495723402,
+          "aftPanelLow": -5.146373377866865
+        },
+        "stableTiltsDeg": [
+          10.89364517223111
+        ]
+      },
+      "mainAndAfterpeak": {
+        "massKg": 25.049061430769584,
+        "cgM": [
+          -0.07516206363804034,
+          0.0005693931008632794,
+          -0.07393513624216767
+        ],
+        "buoyantL": 27.96672641096392,
+        "surplusL": 2.9176649801943357,
+        "searchStarts": 6,
+        "stableInverted": false,
+        "outcome": "upright equilibrium found",
+        "freeboardMm": {
+          "stern": 15.561684528273716,
+          "bow": 43.689114905461864,
+          "steeringLow": 16.909085837763854,
+          "aftPanelLow": 16.82036629246234
+        },
+        "stableTiltsDeg": [
+          1.5184786096311098
+        ]
+      },
+      "singleLostAfterpeak": {
+        "massKg": 24.886732630769583,
+        "cgM": [
+          -0.07451747295423643,
+          0.0005731070837377179,
+          -0.0746693622016428
+        ],
+        "buoyantL": 66.91283734122484,
+        "surplusL": 42.02610471045526,
+        "searchStarts": 6,
+        "stableInverted": false,
+        "outcome": "upright equilibrium found",
+        "freeboardMm": {
+          "stern": 111.59623370298524,
+          "bow": 151.73744509396434,
+          "steeringLow": 113.74757130697655,
+          "aftPanelLow": 114.016911172142
+        },
+        "stableTiltsDeg": [
+          2.0079762653913895
+        ]
+      },
+      "mainAndSteering": {
+        "massKg": 25.049061430769584,
+        "cgM": [
+          -0.07516206363804034,
+          0.0005693931008632794,
+          -0.07393513624216767
+        ],
+        "buoyantL": 21.290578786651658,
+        "surplusL": -3.758482644117926,
+        "outcome": "insufficient total volume",
+        "stableTiltsDeg": []
+      },
+      "singleLostSteering": {
+        "massKg": 24.886732630769583,
+        "cgM": [
+          -0.07451747295423643,
+          0.0005731070837377179,
+          -0.0746693622016428
+        ],
+        "buoyantL": 60.209956908310346,
+        "surplusL": 35.32322427754076,
+        "searchStarts": 6,
+        "stableInverted": false,
+        "outcome": "upright equilibrium found",
+        "freeboardMm": {
+          "stern": 67.24092954248779,
+          "bow": 182.75496629740093,
+          "steeringLow": 74.9139241987163,
+          "aftPanelLow": 78.25798848555989
+        },
+        "stableTiltsDeg": [
+          5.116172050569777
+        ]
+      },
+      "mainAndBow": {
+        "massKg": 25.049061430769584,
+        "cgM": [
+          -0.07516206363804034,
+          0.0005693931008632794,
+          -0.07393513624216767
+        ],
+        "buoyantL": 21.240694571399267,
+        "surplusL": -3.8083668593703184,
+        "outcome": "insufficient total volume",
+        "stableTiltsDeg": []
+      },
+      "singleLostBow": {
+        "massKg": 24.886732630769583,
+        "cgM": [
+          -0.07451747295423643,
+          0.0005731070837377179,
+          -0.0746693622016428
+        ],
+        "buoyantL": 59.53349879597371,
+        "surplusL": 34.64676616520413,
+        "searchStarts": 6,
+        "stableInverted": false,
+        "outcome": "upright equilibrium found",
+        "freeboardMm": {
+          "stern": 134.3173698562837,
+          "bow": 105.16239572626101,
+          "steeringLow": 131.4479530899092,
+          "aftPanelLow": 128.98707328844
+        },
+        "stableTiltsDeg": [
+          1.5764144327327239
+        ]
+      },
+      "mainAndSealed blade": {
+        "massKg": 25.049061430769584,
+        "cgM": [
+          -0.07516206363804034,
+          0.0005693931008632794,
+          -0.07393513624216767
+        ],
+        "buoyantL": 22.488672424722438,
+        "surplusL": -2.5603890060471453,
+        "outcome": "insufficient total volume",
+        "stableTiltsDeg": []
+      },
+      "singleLostSealed blade": {
+        "massKg": 24.886732630769583,
+        "cgM": [
+          -0.07451747295423643,
+          0.0005731070837377179,
+          -0.0746693622016428
+        ],
+        "buoyantL": 61.43478335498336,
+        "surplusL": 36.54805072421378,
+        "searchStarts": 6,
+        "stableInverted": false,
+        "outcome": "upright equilibrium found",
+        "freeboardMm": {
+          "stern": 95.43932663876333,
+          "bow": 122.01649027423905,
+          "steeringLow": 97.13903726201464,
+          "aftPanelLow": 97.79459982999673
+        },
+        "stableTiltsDeg": [
+          1.1945414019650045
+        ]
+      },
+      "mainAndBallast shoe": {
+        "massKg": 25.049061430769584,
+        "cgM": [
+          -0.07516206363804034,
+          0.0005693931008632794,
+          -0.07393513624216767
+        ],
+        "buoyantL": 27.01201927317582,
+        "surplusL": 1.9629578424062364,
+        "searchStarts": 6,
+        "stableInverted": false,
+        "outcome": "upright equilibrium found",
+        "freeboardMm": {
+          "stern": 17.832901474085645,
+          "bow": 17.441234657708122,
+          "steeringLow": 17.423110560491025,
+          "aftPanelLow": 16.746562846732488
+        },
+        "stableTiltsDeg": [
+          0.4856085468761703
+        ]
+      },
+      "singleLostBallast shoe": {
+        "massKg": 24.886732630769583,
+        "cgM": [
+          -0.07451747295423643,
+          0.0005731070837377179,
+          -0.0746693622016428
+        ],
+        "buoyantL": 65.95813020343674,
+        "surplusL": 41.07139757266716,
+        "searchStarts": 6,
+        "stableInverted": false,
+        "outcome": "upright equilibrium found",
+        "freeboardMm": {
+          "stern": 104.09451721851877,
+          "bow": 144.7962996395399,
+          "steeringLow": 106.71820524055516,
+          "aftPanelLow": 107.7579719685762
+        },
+        "stableTiltsDeg": [
+          1.8229220731593188
+        ]
+      },
+      "drySealedWing": {
+        "massKg": 24.886732630769583,
+        "cgM": [
+          -0.07451747295423643,
+          0.0005731070837377179,
+          -0.0746693622016428
+        ],
+        "buoyantL": 79.94526555486358,
+        "surplusL": 55.058532924094,
+        "searchStarts": 42,
+        "stableInverted": false,
+        "outcome": "upright equilibrium found",
+        "freeboardMm": {
+          "stern": 113.81968893258608,
+          "bow": 151.60659749104715,
+          "steeringLow": 115.72520822190256,
+          "aftPanelLow": 115.77137299737367
+        },
+        "stableTiltsDeg": [
+          1.970319656119353
+        ]
+      },
+      "mainSealedWing": {
+        "massKg": 24.886732630769583,
+        "cgM": [
+          -0.07451747295423643,
+          0.0005731070837377179,
+          -0.0746693622016428
+        ],
+        "buoyantL": 40.741710697128276,
+        "surplusL": 15.854978066358695,
+        "searchStarts": 42,
+        "stableInverted": false,
+        "outcome": "upright equilibrium found",
+        "freeboardMm": {
+          "stern": 35.5046324954086,
+          "bow": 36.00213277205671,
+          "steeringLow": 34.81472568389135,
+          "aftPanelLow": 33.576009219579646
+        },
+        "stableTiltsDeg": [
+          0.92501700917188
+        ]
+      }
+    }
+  }
+}

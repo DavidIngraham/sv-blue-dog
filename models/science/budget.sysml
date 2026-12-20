@@ -98,10 +98,42 @@ package BlueDogScienceBudget {
         attribute localCapUF : Real = 10;
         attribute sharedCapUF : Real = 22;
         attribute suppressorV : Real = 18;
-        attribute wingRatio : Real = 180;
+        doc /* PV2 S1 cartridge trials. REV-41-1603, -1602 and -1601 use the
+         * actual tooth ratios in the REV UltraPlanetary cartridge table.
+         * The mast needs a hollow spindle and slip ring, so drive its wheel
+         * directly from the offset output flange. Stock steering uses a
+         * coaxial arc yoke around the independent load sensor. Preserve
+         * original I1 planetary and worm trials as matching controls only.
+         * The 40 Nm catalogue failure test is not an allowable rating. */
+        attribute wingSource : String = "projects/servo/cad/S1-Wing.sc";
+        attribute helmSource : String = "projects/servo/cad/S1-Rudder.sc";
+        attribute cartridgeFive : Real = 68 / 13;
+        attribute cartridgeFour : Real = 76 / 21;
+        attribute cartridgeThree : Real = 84 / 29;
+        attribute wheelTeeth : Integer = 80;
+        attribute pinionTeeth : Integer = 24;
+        attribute moduleMm : Real = 1;
+        attribute faceMm : Real = 8;
+        attribute pressureDeg : Real = 20;
+        attribute stageFailureNm : Real = 40;
+        attribute centerMm : Real = (wheelTeeth + pinionTeeth) * moduleMm / 2;
+        attribute wingRatio : Real = cartridgeFive * cartridgeFour * cartridgeThree * wheelTeeth / pinionTeeth;
+        attribute controlWingRatio : Real = 180;
+        attribute controlHelmRatio : Real = 60;
+        attribute wingSealTrialNm : Real = 0.05;
+        attribute helmSealTrialNm : Real = 0.05;
+        attribute wingMountX : Real = 66;
+        attribute wingMountEndX : Real = 185;
+        attribute wingMountHalfY : Real = 39;
+        attribute helmMountX : Real = -556;
+        attribute helmMountEndX : Real = -444;
+        attribute helmMountHalfY : Real = 36;
+        attribute radioPassageMm : Real = 6.4;
+        attribute radioOffsetMm : Real = 15.8;
+        attribute encoderGapMm : Real = 1.2;
         attribute referenceRatio : Real = 120;
         attribute lowWingSpeed : Real = 0.8;
-        attribute helmRatio : Real = 60;
+        attribute helmRatio : Real = cartridgeFive * cartridgeFive * cartridgeFour;
         attribute phaseLimitA : Real = 0.55;
         attribute polePairs : Real = 7;
         doc /* DFRobot FIT1034, product-3005, AS5600, delta. Vendor phase

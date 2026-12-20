@@ -9,7 +9,7 @@ from functools import lru_cache
 import zipfile
 from xml.etree import ElementTree as ET
 import numpy as np
-from .prepare import OUT, ROOT, HERE, digest, REVISION
+from .prepare import OUT, ROOT, HERE, digest, REVISION, model_files, source_files
 
 ARCHIVE = "61281768ae41ed6944cc4c61eff128366c9d55568a40a3dd449023aa28841033"
 BOARD = ROOT / "projects/ais/cad/BlueDog_AIS.kicad_sch"
@@ -25,13 +25,22 @@ def lin(x):
     return 10 ** (x / 10)
 
 
-def load():
-    """Reject stale sources, unsupported hardware and mismatched RF networks."""
+def model_inputs():
+    """Return revision A's ordered input vector after validating the model export."""
     cfg = json.loads((OUT / "configuration.json").read_text())
-    if cfg["revision"] != REVISION or any(
-        digest(ROOT / p) != h for p, h in cfg["sources"].items()
+    files = source_files((*model_files(), HERE / "screen.sysml"))
+    if (
+        cfg["subject"] != "BlueDogRfScreen::revisionA"
+        or cfg["revision"] != REVISION
+        or cfg["sources"] != {str(p.relative_to(ROOT)): digest(p) for p in files}
     ):
         raise ValueError("Refresh the OpenSysML export")
+    return cfg["values"]
+
+
+def load():
+    """Reject stale sources, unsupported hardware and mismatched RF networks."""
+    inputs = model_inputs()
     if (
         digest(BOARD)
         != "ca50fcde49f6ee4dcb6a0b6879b396452b42ee1296d6f10d8ada94a32d56755e"
@@ -72,7 +81,7 @@ def load():
         return float(s[:-1]) * {"p": 1e-12, "n": 1e-9}[s[-1]]
 
     values = {k: value(k) for k in "L1 L2 L3 C1 C2 C3 C10 C11 C20 C21 L4 L5".split()}
-    return cfg["values"], values
+    return inputs, values
 
 
 @lru_cache(maxsize=32)

@@ -1,0 +1,205 @@
+{
+  "id": "SC01-FIRST-60-v1",
+  "declaredOn": "2026-12-19",
+  "subject": "SC-01-PV2-960-BLANK",
+  "sourceSha256": {
+    "cartridge": "5d974b668a888eca37e90f804baf315150f992fbdc865ecc77b169a828c99525",
+    "control": "21ce7c28880193c02105791cbec329f8b29e6cd6a3b514af78df72990a915444",
+    "passages": "05415965e4ce71ba5130eb25fccec0e3a3affc48d35010f1360bb060295274c2",
+    "solver": "124a07c31fc0a90d1129dd4d45058e36970b334c9af26cb1596954f459112a8c"
+  },
+  "protocol": "Launch from original six BD02 origins using Light weather (same local periods, wind east 3 m/s, Hs wind 0.08 m and swell 0.05 m, preserve other inputs). After acquisition at t=8 s dispatch one geographic goal, circle radius 20 m, dwell 5 continuous seconds then return home. Keep all 60 draws, count launch or dispatch refusal, incomplete dwell, abort, late, contact, stall or reserve violation as failure. Score estimated and truth home errors separately against 3 m. No credit from an incidental arrival after an interrupted goal.",
+  "deadlineS": 900,
+  "dispatchMs": 8000,
+  "radiusM": 20,
+  "dwellS": 5,
+  "homeRadiusM": 3,
+  "weather": {
+    "wind": 3,
+    "wave": 0.08,
+    "swell": 0.05
+  },
+  "development": {
+    "seeds": [
+      4201,
+      4202,
+      4203,
+      4204,
+      4205,
+      4206,
+      4207,
+      4208
+    ],
+    "site": "Hood River Bridge"
+  },
+  "cases": [
+    {
+      "site": "Hood River Bridge",
+      "targetEN": [
+        40,
+        0
+      ],
+      "seeds": [
+        17481623,
+        17481720,
+        17481817,
+        17481914,
+        17482011
+      ]
+    },
+    {
+      "site": "Hood River Bridge",
+      "targetEN": [
+        -40,
+        0
+      ],
+      "seeds": [
+        17482108,
+        17482205,
+        17482302,
+        17482399,
+        17482496
+      ]
+    },
+    {
+      "site": "Koberg Beach",
+      "targetEN": [
+        40,
+        0
+      ],
+      "seeds": [
+        17482593,
+        17482690,
+        17482787,
+        17482884,
+        17482981
+      ]
+    },
+    {
+      "site": "Koberg Beach",
+      "targetEN": [
+        -40,
+        0
+      ],
+      "seeds": [
+        17483078,
+        17483175,
+        17483272,
+        17483369,
+        17483466
+      ]
+    },
+    {
+      "site": "Eighteenmile Island",
+      "targetEN": [
+        40,
+        0
+      ],
+      "seeds": [
+        17483563,
+        17483660,
+        17483757,
+        17483854,
+        17483951
+      ]
+    },
+    {
+      "site": "Eighteenmile Island",
+      "targetEN": [
+        -40,
+        0
+      ],
+      "seeds": [
+        17484048,
+        17484145,
+        17484242,
+        17484339,
+        17484436
+      ]
+    },
+    {
+      "site": "Mosier",
+      "targetEN": [
+        40,
+        0
+      ],
+      "seeds": [
+        17484533,
+        17484630,
+        17484727,
+        17484824,
+        17484921
+      ]
+    },
+    {
+      "site": "Mosier",
+      "targetEN": [
+        -40,
+        0
+      ],
+      "seeds": [
+        17485018,
+        17485115,
+        17485212,
+        17485309,
+        17485406
+      ]
+    },
+    {
+      "site": "Memaloose Island",
+      "targetEN": [
+        40,
+        0
+      ],
+      "seeds": [
+        17485503,
+        17485600,
+        17485697,
+        17485794,
+        17485891
+      ]
+    },
+    {
+      "site": "Memaloose Island",
+      "targetEN": [
+        -40,
+        0
+      ],
+      "seeds": [
+        17485988,
+        17486085,
+        17486182,
+        17486279,
+        17486376
+      ]
+    },
+    {
+      "site": "Lyle Sandbar",
+      "targetEN": [
+        40,
+        0
+      ],
+      "seeds": [
+        17486473,
+        17486570,
+        17486667,
+        17486764,
+        17486861
+      ]
+    },
+    {
+      "site": "Lyle Sandbar",
+      "targetEN": [
+        -40,
+        0
+      ],
+      "seeds": [
+        17486958,
+        17487055,
+        17487152,
+        17487249,
+        17487346
+      ]
+    }
+  ]
+}

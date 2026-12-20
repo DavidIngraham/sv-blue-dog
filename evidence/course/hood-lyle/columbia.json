@@ -1,0 +1,103 @@
+{
+  "reach": 20261219,
+  "reference": 77,
+  "valid_from": 1800000000,
+  "valid_to": 1800086400,
+  "revision": 1,
+  "format": "BD02",
+  "sha256": "165c3c19a68faa4798ecf1bacd16d3544163177d42d02721faeff83378c4c434",
+  "crc32": 2815532912,
+  "bytes": 2254064,
+  "origin": [
+    -121.4,
+    45.70625
+  ],
+  "lower": [
+    -13632,
+    -9068
+  ],
+  "tileShape": [
+    426,
+    283
+  ],
+  "tileSide": 32,
+  "cellM": 2,
+  "present": 60505,
+  "depthCells": 6021027,
+  "sites": [
+    {
+      "name": "Hood River Bridge",
+      "tile": [
+        98,
+        156
+      ],
+      "cellCm": 910,
+      "coarseCm": 910,
+      "component": 1
+    },
+    {
+      "name": "Koberg Beach",
+      "tile": [
+        136,
+        132
+      ],
+      "cellCm": 540,
+      "coarseCm": 540,
+      "component": 1
+    },
+    {
+      "name": "Eighteenmile Island",
+      "tile": [
+        185,
+        118
+      ],
+      "cellCm": 360,
+      "coarseCm": 360,
+      "component": 1
+    },
+    {
+      "name": "Mosier",
+      "tile": [
+        221,
+        118
+      ],
+      "cellCm": 360,
+      "coarseCm": 360,
+      "component": 1
+    },
+    {
+      "name": "Memaloose Island",
+      "tile": [
+        283,
+        132
+      ],
+      "cellCm": 360,
+      "coarseCm": 360,
+      "component": 1
+    },
+    {
+      "name": "Lyle Sandbar",
+      "tile": [
+        341,
+        116
+      ],
+      "cellCm": 540,
+      "coarseCm": 360,
+      "component": 1
+    }
+  ],
+  "sourceCells": [
+    "US5WA3CS",
+    "US5WA3DN",
+    "US5WA3DO",
+    "US5WA3DP",
+    "US5WA3DQ",
+    "US5WA3DR",
+    "US5WA3DS"
+  ],
+  "source": "evidence/course/2026-10-11/chart-features.geojson",
+  "sourceSha256": "e1ed337c6adbd79065cd06f8eeaa8707af027bd59330377a4a0ae9206f3c75ae",
+  "inputsSha256": "dd81fe6d2c858d09f61fc7850e49d6357de90cc94046142a82342f63d51b0090",
+  "runtime": "df402e904b2d227aef4718b908adcf3630241706",
+  "use": "Simulation trial only. Lower bounds in cm. Zero or missing means unknown. No live stage or release authority."
+}

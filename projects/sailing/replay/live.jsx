@@ -1,6 +1,7 @@
 import React, { useState, useEffect, useRef } from "react";
 import { createRoot } from "react-dom/client";
-import { river } from "./river.mjs";
+import { river, installedKit } from "./river.mjs";
+import { at, coords } from "./landscape.mjs";
 import { engine } from "./engine.mjs";
 import { Helm, Ensemble } from "./Trials.jsx";
 import { Reach } from "./Reach.jsx";
@@ -32,11 +33,109 @@ const {
 } = JSON.parse(document.getElementById("data").textContent);
 const c = { ...batch.config, pivot };
 const driveTrials = installedWiring?.driveTrials;
-const views = ["Chase", "Beam", "Aerial", "Bow", ...(windHead ? ["W1G"] : [])];
+const gorgeTrial = installedWiring?.seaTrial;
+const atlas = installedWiring?.atlas;
+const samplingWindows = gorgeTrial
+  ? [batch.jobs[0].survey.beat, installedWiring.shortSurvey.beat]
+  : [];
+function bindKit(job, choice) {
+  const fit =
+    installedWiring?.fits?.[choice] || installedWiring?.fits?.reference;
+  if (!fit || !job.integrated) return job;
+  const next = {
+    ...job,
+    integrated: { ...job.integrated, probe: [...fit.probe] },
+  };
+  if (fit.sea) next.sea = structuredClone(fit.sea);
+  for (const axis of ["worm", "helm_drive"])
+    if (next[axis].ratio === fit[axis].ratio)
+      next[axis] = {
+        ...next[axis],
+        wingInertiaKgM2: fit[axis].wingInertiaKgM2,
+      };
+  return next;
+}
+function seaProfile(d, choice) {
+  const next = { ...d };
+  const storm = choice === "storm";
+  const short = choice === "short" || storm;
+  if (choice === "off") delete next.sea;
+  else
+    next.sea = {
+      ...structuredClone(gorgeTrial),
+      spanM: storm
+        ? installedWiring.storm.spanM
+        : short
+          ? gorgeTrial.intermediateSpanM
+          : gorgeTrial.installedSpanM,
+      ...(storm ? { storm: structuredClone(installedWiring.storm.trial) } : {}),
+    };
+  if (next.survey?.beat)
+    next.survey = structuredClone(
+      short ? installedWiring.shortSurvey : batch.jobs[0].survey,
+    );
+  if (d.sea?.storm && next.ingress)
+    next.ingress = { ...next.ingress, unpowered: false };
+  return bindKit(next, choice);
+}
+const production = installedWiring?.production;
+function kit(job) {
+  if (!job.sea) return "off";
+  if (job.sea.storm) return "storm";
+  return job.sea.spanM === gorgeTrial.intermediateSpanM ? "short" : "standard";
+}
+// The saved cases are reference jobs. Rebind a complete installation when
+// moving between a chart, a local scenario and another departure point.
+function selectScene(name, prior) {
+  let next = seaProfile(structuredClone(installedScenes[name]), kit(prior));
+  next.seed = prior.seed;
+  if (prior.sea) next.sea = structuredClone(prior.sea);
+  if (next.sea?.storm && next.sea.start === "Inverted" && next.ingress) {
+    next.ingress.unpowered = true;
+    next.scenario.launch_speed = 0;
+  }
+  const arm = trialName(prior);
+  if (arm && arm !== "pv2") next = trialJob(next, arm);
+  if (prior.survey?.beat && next.survey?.beat)
+    next.survey = structuredClone(prior.survey);
+  return next;
+}
+
+function drawing(job) {
+  const storm = !!job.sea?.storm;
+  if (!storm && (!job.sea || job.sea.spanM !== gorgeTrial?.intermediateSpanM))
+    return null;
+  if (!production)
+    return storm ? installedWiring.storm.rig : installedWiring.span960;
+  return installedKit(production, storm);
+}
+
+function selectiveSurvey(job) {
+  return structuredClone(
+    job.sea && (job.sea.storm || job.sea.spanM === gorgeTrial.intermediateSpanM)
+      ? installedWiring.shortSurvey
+      : batch.jobs[0].survey,
+  );
+}
+const views = [
+  "Chase",
+  "Beam",
+  "Aerial",
+  "Bow",
+  ...(windHead ? ["W1G"] : []),
+  ...(atlas ? ["Reach"] : []),
+];
+function trialBeat(job, key) {
+  return key === "pv2" && job.sea?.installed
+    ? installedWiring.shortSurvey.beat
+    : driveTrials[key].beat;
+}
 function trialName(job) {
   return Object.keys(driveTrials ?? {}).find((k) => {
     const v = driveTrials[k];
     return (
+      v.worm.ratio === job.worm.ratio &&
+      (!v.helm || v.helm.ratio === job.helm_drive.ratio) &&
       v.worm.leadRad === job.worm.leadRad &&
       v.worm.pregearEfficiency === job.worm.pregearEfficiency &&
       v.worm.planetary?.brakeNm === job.worm.planetary?.brakeNm &&
@@ -44,7 +143,7 @@ function trialName(job) {
       v.worm.wakeBandRad === job.worm.wakeBandRad &&
       v.worm.planetary?.correctionTauS === job.worm.planetary?.correctionTauS &&
       v.motor === job.integrated.motor &&
-      JSON.stringify(v.beat ?? null) ===
+      JSON.stringify(trialBeat(job, k) ?? null) ===
         JSON.stringify(job.survey?.beat ?? null)
     );
   });
@@ -52,15 +151,27 @@ function trialName(job) {
 function trialJob(job, k) {
   const v = driveTrials[k];
   const survey = { ...batch.jobs[0].survey };
-  if (v.beat) survey.beat = structuredClone(v.beat);
+  if (v.beat) survey.beat = structuredClone(trialBeat(job, k));
   else delete survey.beat;
-  return {
+  const result = {
     ...job,
     survey,
     low_power_control: "adaptive",
     worm: structuredClone(v.worm),
-    integrated: { ...job.integrated, motor: v.motor },
+    helm_drive: structuredClone(v.helm ?? job.helm_drive),
+    integrated: {
+      ...job.integrated,
+      motor: v.motor,
+      wingRatio: v.worm.ratio,
+      helmRatio: (v.helm ?? job.helm_drive).ratio,
+    },
   };
+  for (const axis of ["worm", "helm_drive"])
+    if (job.sea?.installed && k === "pv2") {
+      const fit = installedWiring.fits[job.sea.storm ? "storm" : "short"];
+      result[axis].wingInertiaKgM2 = fit[axis].wingInertiaKgM2;
+    }
+  return result;
 }
 const trialRig = batch.jobs[0].rig;
 const isTrial = (rig) =>
@@ -117,15 +228,16 @@ function save(name, data) {
   a.click();
   setTimeout(() => URL.revokeObjectURL(a.href), 10000);
 }
-function Plot({ f, history, s, reach }) {
+function Plot({ f, history, s, reach, route }) {
+  const [tx, ty] = reach?.region?.target ?? [s.end, 0];
   const sc = Math.min(
-    150 / (s.end + 8),
-    48 / Math.max(18, Math.abs(f.p[1]) + 4),
+    150 / (Math.abs(tx) + 8),
+    48 / Math.max(18, Math.abs(f.p[1] - ty / 2) + 4, Math.abs(ty / 2) + 4),
   );
-  const pt = ([x, y]) => [89 + sc * (x - s.end / 2), 54 - y * sc];
+  const pt = ([x, y]) => [89 + sc * (x - tx / 2), 54 - (y - ty / 2) * sc];
   const [x, y] = pt(f.p),
     [ax, ay] = pt([0, 0]),
-    [bx] = pt([s.end, 0]);
+    [bx, by] = pt([tx, ty]);
   const path = history
     .filter((v, i) => v.ns <= f.ns && i % 4 === 0)
     .map((v) => pt(v.p).join(","))
@@ -175,7 +287,11 @@ function Plot({ f, history, s, reach }) {
             />
           ))}
       <path
-        d={"M" + ax + " 54H" + bx}
+        d={
+          route?.length
+            ? "M" + route.map((p) => pt(p).join(",")).join("L")
+            : "M" + ax + " " + ay + "L" + bx + " " + by
+        }
         stroke="#def4fb"
         strokeDasharray="3 4"
         opacity=".7"
@@ -183,7 +299,7 @@ function Plot({ f, history, s, reach }) {
       <circle cx={ax} cy={ay} r="2" fill="white" />
       <circle
         cx={bx}
-        cy={ay}
+        cy={by}
         r="5"
         fill="none"
         stroke="#ffcc64"
@@ -231,6 +347,8 @@ function Setup({ job, close, start }) {
     j = s.jonswap;
   function update(obj, key, value) {
     obj[key] = value;
+    if (obj === s && key === "end" && d.reach?.region)
+      d.reach.region.target = [value, 0];
     set({ ...d });
   }
   function num(name, obj, key, min, max, step, unit = "", factor = 1) {
@@ -286,6 +404,12 @@ function Setup({ job, close, start }) {
           try {
             const { changes, ...next } = d;
             if (next.reach) next.reach.policy.flow = s.current.slice(0, 2);
+            if (next.ingress && (next.sea?.storm || job.sea?.storm)) {
+              next.ingress.unpowered = !!(
+                next.sea?.storm && next.sea.start === "Inverted"
+              );
+              if (next.ingress.unpowered) next.scenario.launch_speed = 0;
+            }
             start(next);
           } catch (e) {
             warn(e.message);
@@ -293,7 +417,18 @@ function Setup({ job, close, start }) {
         }}
       >
         <div className="scroll">
-          <h3>Objective · eastbound line</h3>
+          <h3>
+            {d.reach?.region
+              ? "Objective · regional chart"
+              : "Objective · eastbound line"}
+          </h3>
+          {d.reach?.region && (
+            <p>
+              Target {d.reach.region.target.map((n) => n.toFixed(1)).join(", ")}{" "}
+              m east, north. Editing Goal east sets a new eastbound leg. Pick
+              other headings in Reach map.
+            </p>
+          )}
           {num("Goal east", s, "end", 5, 500, 1, "m")}
           {num("Time limit", s, "seconds", 1, 3600, 1, "s")}
           {coverage && (
@@ -429,6 +564,162 @@ function Setup({ job, close, start }) {
           {d.changes?.length > 0 && (
             <p>Launching a new trial clears recorded helm inputs.</p>
           )}
+          {gorgeTrial && d.integrated && (
+            <>
+              <h3>Gorge validity study</h3>
+              <label>
+                Simulation model
+                <select
+                  aria-label="Simulation model"
+                  value={kit(d)}
+                  onChange={(e) => set(seaProfile(d, e.target.value))}
+                >
+                  <option value="off">Reference · original loads</option>
+                  <option value="standard">Reference · 1.20 m wing</option>
+                  <option value="short">CAD · 0.96 m wing</option>
+                  {installedWiring.storm && (
+                    <option value="storm">
+                      Experimental storm fit · 0.72 m
+                    </option>
+                  )}
+                </select>
+              </label>
+              {d.sea && (
+                <details open>
+                  <summary>Unreleased physics and sensor settings</summary>
+                  {drawing(d)?.bodies && (
+                    <p>
+                      SC-01 · {drawing(d).bodies} native bodies ·{" "}
+                      {drawing(d).massKg.toFixed(3)} kg raw solids.{" "}
+                      {d.sea.installed && (
+                        <strong>
+                          {" "}
+                          {d.sea.installed.massKg.toFixed(3)} kg with
+                          provisions.
+                        </strong>
+                      )}{" "}
+                      Dynamics include the CAD-based weight, center of gravity
+                      and trim. The water-force and wind models remain
+                      experimental.
+                    </p>
+                  )}
+                  {d.sea.storm && (
+                    <p>
+                      Experimental storm fit · 0.72 m wing and removable
+                      shoulder floats. Inverted launches have power off.
+                      Engineering trial only, no mission release.
+                    </p>
+                  )}
+                  <small>
+                    Experimental wind correction needs individual path speeds.
+                    Exposure persists within a run. A new trial starts clean. A
+                    tilt trip disables steering.
+                  </small>
+                  {d.survey?.beat && (
+                    <label>
+                      Sampling window
+                      <select
+                        aria-label="Sampling window"
+                        value={samplingWindows.findIndex(
+                          (b) =>
+                            b.holdMs === d.survey.beat.holdMs &&
+                            b.cycleMs === d.survey.beat.cycleMs,
+                        )}
+                        onChange={(e) => {
+                          const { holdMs, cycleMs } =
+                            samplingWindows[e.target.value];
+                          update(d.survey, "beat", {
+                            ...d.survey.beat,
+                            holdMs,
+                            cycleMs,
+                          });
+                        }}
+                      >
+                        {samplingWindows.map((b, i) => (
+                          <option key={b.holdMs} value={i}>
+                            {b.holdMs / 1000} s hold / {b.cycleMs / 1000} s
+                            cycle
+                          </option>
+                        ))}
+                        <option disabled value="-1">
+                          Custom
+                        </option>
+                      </select>
+                    </label>
+                  )}
+                  {[
+                    [
+                      "start",
+                      "Launch",
+                      ["Established", "Feather", "Drift", "Inverted"],
+                    ],
+                    [
+                      "sensor",
+                      "Wind processing",
+                      ["Legacy", "Raw", "Motion", "Corrected"],
+                    ],
+                  ].map(([k, title, options]) => (
+                    <label key={k}>
+                      {title}
+                      <select
+                        aria-label={title}
+                        value={d.sea[k]}
+                        onChange={(e) => update(d.sea, k, e.target.value)}
+                      >
+                        {options.map((v) => (
+                          <option key={v}>{v}</option>
+                        ))}
+                      </select>
+                    </label>
+                  ))}
+                  {[
+                    ["forcing", "Gusts, shear, steep crests and wakes"],
+                    ["foul", "Spray, weeds and surface film"],
+                    ["adaptive", "Adaptive wind cadence"],
+                    ["depower", "Gust relief"],
+                    ["fine", "Refined CAD integration"],
+                  ].map(([k, title]) => (
+                    <label key={k}>
+                      <input
+                        type="checkbox"
+                        checked={d.sea[k]}
+                        disabled={
+                          ["adaptive", "depower"].includes(k) &&
+                          d.sea.sensor === "Legacy"
+                        }
+                        onChange={(e) => update(d.sea, k, e.target.checked)}
+                      />
+                      {title}
+                    </label>
+                  ))}
+                  {num(
+                    "Wing sealed fraction",
+                    d.sea,
+                    "sealedFraction",
+                    0,
+                    1,
+                    0.05,
+                  )}
+                  {num("Rain intensity", d.sea, "rain", 0, 1, 0.05)}
+                  {num("Spray rate", d.sea, "sprayPerS", 0, 3, 0.05, "/s")}
+                  {num("Wind turbulence", d.sea, "turbulence", 0, 0.35, 0.01)}
+                  {num("Gust threshold", d.sea, "gustMps", 2, 25, 0.5, "m/s")}
+                  {num("Wake amplitude", d.sea, "wakeM", 0, 0.15, 0.005, "m")}
+                  {num("Shear", d.sea, "shearPerS", 0, 0.8, 0.01, "1/s")}
+                  {num("Gust ramp", d.sea, "rampS", 0, 30, 1, "s")}
+                  {num("Drain time", d.sea, "dryS", 0.1, 60, 0.1, "s")}
+                  {num(
+                    "Flow gain uncertainty",
+                    d.sea,
+                    "pathGainUncertainty",
+                    0,
+                    0.25,
+                    0.01,
+                  )}
+                </details>
+              )}
+            </>
+          )}
           {driveTrials && (
             <>
               <label>
@@ -449,9 +740,10 @@ function Setup({ job, close, start }) {
                 </select>
               </label>
               <small>
-                {d.integrated.motor} · {d.worm.ratio}∶1 · {d.worm.stallMs} ms
-                trip. Selecting a wing experiment restores its pilot.
-                Alternative motors use fixed mass and provisional losses.
+                {d.integrated.motor} · wing {+d.worm.ratio.toFixed(2)}∶1 · helm{" "}
+                {+d.helm_drive.ratio.toFixed(2)}∶1 · {d.worm.stallMs} ms trip.
+                Selecting a wing experiment restores its pilot. Alternative
+                motors use fixed mass and provisional losses.
               </small>
             </>
           )}
@@ -473,7 +765,7 @@ function Setup({ job, close, start }) {
                   delete next.low_power_control;
                   const v = e.target.value;
                   if (v === "selective") {
-                    next.survey = batch.jobs[0].survey;
+                    next.survey = selectiveSurvey(next);
                     next.low_power_control = "adaptive";
                   } else if (v !== "economy") next.low_power_control = v;
                   set(next);
@@ -525,9 +817,7 @@ function Setup({ job, close, start }) {
               value={s.name}
               onChange={(e) => {
                 if (installedScenes) {
-                  const next = structuredClone(installedScenes[e.target.value]);
-                  next.seed = d.seed;
-                  set(next);
+                  set(selectScene(e.target.value, d));
                   return;
                 }
                 const next = {
@@ -709,7 +999,7 @@ function Setup({ job, close, start }) {
             ))}
           {d.worm && (
             <p>
-              W105 · brushless wing · {d.worm.ratio}∶1 reduction
+              W105 · brushless wing · {+d.worm.ratio.toFixed(2)}∶1 reduction
               {d.worm.v2 && (
                 <>
                   <br />
@@ -813,15 +1103,22 @@ function Setup({ job, close, start }) {
                           ...d,
                           scenario: {
                             ...s,
-                            ...structuredClone(fields),
-                            end: 50,
+                            ...structuredClone(
+                              at(atlas, d.reach)?.weather?.[name] ?? fields,
+                            ),
+                            end:
+                              d.reach?.region && !name.startsWith("Hatchery")
+                                ? s.end
+                                : 50,
                           },
                           reach: structuredClone(
-                            reaches[
-                              name.startsWith("Hatchery")
-                                ? "Hatchery ENC"
-                                : "Gorge ENC"
-                            ],
+                            d.reach?.region && !name.startsWith("Hatchery")
+                              ? d.reach
+                              : reaches[
+                                  name.startsWith("Hatchery")
+                                    ? "Hatchery ENC"
+                                    : "Gorge ENC"
+                                ],
                           ),
                         })
                       }
@@ -832,8 +1129,12 @@ function Setup({ job, close, start }) {
                 )}
               </div>
               <p>
-                Loads the 50 m chart trial. KDLS hourly winds drive estimated
-                chop and longer waves over {(gorge.fetch[1] / 1000).toFixed(2)}{" "}
+                Gorge presets use the selected site. Hatchery selects the
+                separate 50 m chart trial. KDLS hourly winds drive estimated
+                chop and longer waves over{" "}
+                {((at(atlas, d.reach)?.fetch ?? gorge.fetch)[1] / 1000).toFixed(
+                  2,
+                )}{" "}
                 km of open water. Hatchery sets uses{" "}
                 {(gorge.hatcheryFetch[1] / 1000).toFixed(2)} km and opposing
                 flow. Uniform depth {j.depth ?? "∞"} m. No local wave
@@ -1716,7 +2017,8 @@ function Inspect({ f, history, run, close }) {
           modes
         </p>
         <p>
-          {job.h1_steering ? "SC-01 H1" : "NR-01"} · synthetic reach · Rust /
+          {job.h1_steering ? "SC-01 H1" : "NR-01"} ·{" "}
+          {job.reach?.region ? "Columbia River" : "simulation reach"} · Rust /
           WebAssembly
           <br />
           Measurements are virtual. No field qualification.
@@ -1799,10 +2101,17 @@ function App({ sim }) {
         arm,
         pivot,
         cg: job.section?.installation?.cg ?? [cgX, ...batch.config.cg.slice(1)],
-        mass: job.section?.installation?.mass ?? batch.config.mass,
+        mass:
+          job.sea?.installed?.massKg ??
+          job.section?.installation?.mass ??
+          batch.config.mass,
       });
     }
-    r.scene.setup(world, job.traffic?.second, job.reach);
+    if (world.loadedCg) c.cg = world.loadedCg;
+    const alternate = drawing(job);
+    r.scene.setup(world, job.traffic?.second, job.reach, alternate);
+    if (job.reach?.region && !r.job?.reach?.region) setView("Reach");
+    else if (!job.reach?.region && r.view === "Reach") setView("Chase");
     r.probe = probe;
     if (job.integrated)
       r.plots = [
@@ -1917,8 +2226,18 @@ function App({ sim }) {
       }
     }
     try {
-      r.scene = river(canvas.current, c, installedWiring?.array, windHead);
-      start(batch.jobs[0]);
+      r.scene = river(
+        canvas.current,
+        c,
+        installedWiring?.array,
+        windHead,
+        atlas,
+      );
+      start(
+        production && batch.jobs[0].reach?.region
+          ? seaProfile(batch.jobs[0], "short")
+          : batch.jobs[0],
+      );
       id = requestAnimationFrame(tick);
     } catch (e) {
       fail(e.message);
@@ -1947,6 +2266,7 @@ function App({ sim }) {
   }, [panel]);
   const f = display?.f,
     s = r.world?.scenario,
+    site = at(atlas, r.job?.reach),
     m = r.metrics;
   return (
     <>
@@ -1961,24 +2281,30 @@ function App({ sim }) {
         <>
           <header className="mast">
             <div className="brand">
-              <svg width="38" height="38" viewBox="0 0 40 40">
-                <path d="M19 2L2 29H19Z" fill="#59e0ce" />
-                <path d="M22 9V29H36ZM2 32L8 36H30L38 32Z" fill="white" />
-              </svg>
+              <img
+                width="42"
+                height="38"
+                alt=""
+                src={
+                  document.querySelector('meta[name="blue-dog-mark"]').content
+                }
+              />
               <div>
                 <b>
                   {blogHome ? (
                     <a href={blogHome} title="Return to the blog">
-                      ← BLUE DOG
+                      SV Blue Dog
                     </a>
                   ) : (
-                    "BLUE DOG"
+                    "SV Blue Dog"
                   )}
                 </b>
                 <small>
                   {r.job.integrated
                     ? installedWiring?.array
-                      ? "I1 / PV2"
+                      ? r.job.sea
+                        ? "CAD / " + r.job.sea.spanM.toFixed(2) + " m"
+                        : "I1 / PV2"
                       : "I1 / SINGLE LEG"
                     : r.job.h1_steering
                       ? "H1 / SIMULATION"
@@ -2002,6 +2328,8 @@ function App({ sim }) {
                     ? "selective"
                     : r.job.low_power_control || r.job.policy}{" "}
                 · {r.job.sensor ? "EKF" : "V1"}
+                {drawing(r.job)?.bodies &&
+                  ` · ${(r.job.sea.spanM * 1000).toFixed(0)} mm CAD · trial loads`}
               </em>
             </span>
             <nav>
@@ -2051,16 +2379,35 @@ function App({ sim }) {
                   : "PAUSED"}
               <span>{f.command.mode}</span>
             </div>
+            {atlas && (
+              <button
+                className="panel location"
+                onClick={() => handlePanel("map")}
+                aria-label="Reach map"
+              >
+                <span>Reach map</span>
+                {site && (
+                  <small>
+                    {coords(atlas, [
+                      site.x + site.eastScale * f.p[0],
+                      site.y + f.p[1],
+                    ])}
+                  </small>
+                )}
+              </button>
+            )}
             <div className="panel camera">
-              {views.map((n) => (
-                <button
-                  key={n}
-                  aria-pressed={r.view === n}
-                  onClick={() => setView(n)}
-                >
-                  {n}
-                </button>
-              ))}
+              {views
+                .filter((n) => n !== "Reach" || site)
+                .map((n) => (
+                  <button
+                    key={n}
+                    aria-pressed={r.view === n}
+                    onClick={() => setView(n)}
+                  >
+                    {n}
+                  </button>
+                ))}
             </div>
           </div>
           <section className="data">
@@ -2090,7 +2437,13 @@ function App({ sim }) {
               </div>
             </div>
             <div className="map panel">
-              <Plot f={f} history={r.history} s={s} reach={r.job.reach} />
+              <Plot
+                f={f}
+                history={r.history}
+                s={s}
+                reach={r.job.reach}
+                route={r.world.regional?.route}
+              />
               <footer>
                 <b>{Math.hypot(s.end - f.p[0], f.p[1]).toFixed(1)} m</b> to goal
               </footer>
@@ -2229,7 +2582,7 @@ function App({ sim }) {
           )}
           {panel === "ensemble" && (
             <Ensemble
-              {...{ r, batch, wasm, start, save, provenance }}
+              {...{ r, batch, wasm, start, save, provenance, selectiveSurvey }}
               experiments={
                 driveTrials &&
                 Object.fromEntries(
@@ -2239,9 +2592,10 @@ function App({ sim }) {
               close={() => open(null)}
             />
           )}
-          {panel === "reach" && (
+          {(panel === "reach" || panel === "map") && (
             <Reach
-              {...{ r, reaches, start }}
+              map={panel === "map"}
+              {...{ r, reaches, start, atlas, sim, batch, selectScene }}
               close={() => open(null)}
               plot={() => {
                 r.plots = [

@@ -1,0 +1,489 @@
+// One compiled river module may be shared. Every hull gets its own Rust
+// instance, estimator clocks, BD02 navigator, controller and physical state.
+import { origin, north, east } from "../common.js";
+import { engine } from "./engine.js";
+
+const angle = (r) => round((450 - (r * 180) / Math.PI) % 360) % 360;
+const round = (v) => Number(v.toFixed(2));
+const encoder = new TextEncoder();
+const legEN = ([lat, lon], [x, y]) => [
+  (lon - origin[0]) * east - x,
+  (lat - origin[1]) * north - y,
+];
+const milli = (x, max, sign = 1) =>
+  Number.isFinite(x) && Math.abs(Math.round(x * 1000)) <= max
+    ? Math.round(sign * x * 1000)
+    : null;
+export const cameras = ["Reach", "Chase", "Beam", "Aerial", "Bow", "W1G"];
+export function conditions(job) {
+  const s = job.scenario;
+  return {
+    site: s.name,
+    rain: job.sea.rain,
+    wind: s.wind[0],
+    cross: s.wind[1],
+    flow: s.current[0],
+    drift: s.current[1],
+    wave: s.hs,
+    period: s.period,
+    swell: s.jonswap.swell.hs,
+    swellPeriod: s.jonswap.swell.period,
+    duration: job.reach.policy.duration,
+  };
+}
+// Environmental inputs only. All cases retain the installed weather forcing,
+// gust, spray, wet-head rejection, wake, navigation and retrieval models.
+export const defaultWeather = "Dry calm";
+export function weatherCases(installed){
+  const light={...installed, wind:3,wave:0.08,swell:0.05};
+  return {
+    [defaultWeather]:{...light,rain:0,wave:0.03,swell:0.02},
+    Light:light,
+    "Light dry":{...light,rain:0},
+    Installed:installed,
+    Gorge:{...installed,wind:6.7,wave:0.21,swell:0.12},
+    Swell:{...installed,wind:10,wave:0.5,swell:0.35},
+  };
+}
+function admitted(data, sim, settings, slot) {
+  const job = structuredClone(data.jobs[settings.site]);
+  if (!job) throw Error("Unknown starting location");
+  const s = job.scenario;
+  if (slot >= 6) job.reach.region.origin[1] += slot === 11 ? -50 : 50;
+  job.seed += 101 * slot;
+  if (settings.rain!==undefined) {
+    if(!Number.isFinite(settings.rain)||settings.rain<0||settings.rain>1)
+      throw Error("Invalid rain forcing");
+    job.sea.rain=settings.rain;
+  }
+  s.wind[0] = settings.wind;
+  s.wind[1] = settings.cross;
+  s.current[0] = settings.flow;
+  s.current[1] = settings.drift;
+  job.reach.policy.flow = s.current.slice(0, 2);
+  s.hs = settings.wave;
+  s.period = settings.period;
+  s.jonswap.swell.hs = settings.swell;
+  s.jonswap.swell.period = settings.swellPeriod;
+  s.seconds = settings.duration;
+  const batch = { ...data.batch, jobs: [job] };
+  let cause;
+  for (const distance of [120, 80, 50]) {
+    s.end = distance;
+    job.reach.region.target = [distance, 0];
+    const verdict = sim.preview(batch);
+    if (verdict.permitted) return { job, world: sim.start(batch).world };
+    cause = verdict.regional?.rejection || verdict.decision?.reason;
+  }
+  throw Error("BD02 inhibits departure · " + cause);
+}
+function pose(b, ms, lights, valid) {
+  const nav = b.nav_at_ms,
+    hms = b.heave_at_ms ?? 0;
+  if (![nav, hms].every((v) => Number.isSafeInteger(v) && v >= 0 && v <= ms))
+    return;
+  return {
+    v: 1,
+    ms,
+    nav,
+    hms,
+    h:
+      valid && b.heave_valid && hms >= 6000 && ms - hms <= 150
+        ? milli(b.heave, 2147483647)
+        : null,
+    p: valid ? milli(b.pitch, 1571, -1) : null,
+    w: valid ? milli(b.sail, 3150) : null,
+    r: valid ? milli(b.rudder, 1000, -1) : null,
+    l: typeof lights === "boolean" ? lights : null,
+  };
+}
+
+export class Vessel {
+  static async create(data, binary, id, slot, settings, now) {
+    const solver = await engine(binary);
+    if (!solver.supportsLoiter)
+      throw Error("Fleet requires a current river.wasm");
+    const v = new Vessel();
+    v.data = data;
+    v.solver = solver;
+    v.id = id;
+    v.slot = slot;
+    v.seq = 0;
+    v.epoch = Date.now();
+    v.edge = { boot_epoch: 1 };
+    v.hold = false;
+    const { job, world } = admitted(data, solver, settings, slot);
+    v.job = job;
+    v.world = world;
+    v.config = job.sea.installed.identity;
+    v.service = data.service?.[settings.site];
+    v.ms = 0;
+    v.advance(7000, now);
+    return v;
+  }
+  advance(ms, now) {
+    if (this.terminal) return;
+    if (this.manualUntil && now >= this.manualUntil) {
+      this.hold = true;
+      this.phase = "expired";
+      this.manualUntil = null;
+    }
+    if (ms <= 0 && this.frame) return;
+    const response = this.solver.advance(this.ms + ms, this.hold);
+    this.frame = response.frame;
+    this.ms = Math.round(this.frame.ns / 1e6);
+    this.captured = now;
+    this.leg = response.leg;
+    this.terminal = response.metrics?.terminal;
+    this.dwell = response.goal?.remaining_ms;
+    if (this.task && !this.hold) {
+      if (this.ms < this.grant) this.phase = "accepted";
+      else if (this.terminal) {
+        // A protected home leg may finish after an interrupted dwell. The
+        // solver owns the loiter outcome, even when it reaches the dock.
+        this.phase = response.goal
+          ? response.goal.state
+          : this.frame.command.mode === "Finish"
+            ? "complete"
+            : "interrupted";
+      } else if (
+        this.frame.command.fault !== "None" ||
+        this.frame.geography.reason
+      )
+        this.phase = "interrupted";
+      else this.phase = response.goal?.state ?? "active";
+    }
+  }
+  describe(focus = false) {
+    const b = this.frame.estimate;
+    return {
+      id: this.id,
+      trial_s: this.ms / 1000,
+      heading_deg: angle(b.yaw),
+      speed_mps: round(Math.hypot(b.vx, b.vy)),
+      heel_deg: round((b.roll * 180) / Math.PI),
+      usable_wh: round(b.wh),
+      terminal: this.terminal,
+      task_id: this.task,
+      goal_state: this.phase,
+      // Physical coordinates are private to the simulation host. No truth
+      // position is copied into a status, science record or task decision.
+      simXY: this.frame.p
+        .slice(0, 2)
+        .map((x, i) => x + this.job.reach.region.origin[i]),
+      memory_mb: round(this.solver.memoryBytes() / 1048576),
+      ...(focus ? { frame: this.frame } : {}),
+    };
+  }
+  point([u, v]) {
+    const [x, y] = this.job.reach.region.origin;
+    return [
+      Number((origin[1] + (y + v) / north).toFixed(7)),
+      Number((origin[0] + (x + u) / east).toFixed(7)),
+    ];
+  }
+  make(kind, fields) {
+    const b = this.frame.estimate;
+    const [lat_deg, lon_deg] = this.point([b.x, b.y]);
+    return {
+      vessel_id: this.id,
+      source_id: this.id + "-wasm",
+      config_id: this.config,
+      clock_id: "demo-utc",
+      epoch: this.epoch,
+      seq: ++this.seq,
+      utc_s: this.captured,
+      kind,
+      schema: "blue." + kind + ".v1",
+      payload: { lat_deg, lon_deg, datum: "WGS84", ...fields },
+    };
+  }
+  status(path, lights, at, now) {
+    const f = this.frame,
+      b = f.estimate,
+      e = this.edge;
+    const valid = b.nav_valid === true && this.ms - b.nav_at_ms <= 300;
+    const recovery = !!(
+      e.helm_fault ||
+      this.terminal === "await_team" ||
+      f.command.mode === "Retrieve" ||
+      f.integrated.motion_latched ||
+      f.supervisor.lost
+    );
+    const emergency = !!e.aborted;
+    const faults = [
+      ...(f.command.fault === "None" ? [] : [f.command.fault]),
+      ...(f.geography.reason ? ["BD02 " + f.geography.reason] : []),
+      ...(e.helm_fault ? ["Helm"] : []),
+      ...(f.integrated.motion_latched ? ["Inhibit"] : []),
+      ...(emergency ? ["Abort"] : []),
+    ];
+    // Keep the 1.5 s duplex poll, but leave whole thin-link windows for
+    // science. Losses still advance real age. A paused boat cannot create
+    // a fresh fix by replying to a poll. Urgent changes override cadence.
+    const health = Number.isSafeInteger(now) && now > this.captured;
+    let heartbeat;
+    if (Number.isFinite(at)) {
+      const priority = JSON.stringify([
+        this.task,
+        this.phase,
+        lights,
+        path.generation,
+        faults,
+        valid,
+        recovery,
+        e.boot_epoch,
+        e.map?.sha256,
+        e.level?.id,
+        this.terminal,
+        b.wh <= f.supervisor.reserve_wh,
+      ]);
+      const slow = path.active === "LoRa" || path.active === "Offline";
+      const last = this.prior;
+      const held = last?.ms === this.ms || !!this.terminal;
+      // An ended or paused plant only has fresh link/latch information.
+      // Use acquisition UTC for every sensor, pose, guard and public fix.
+      // Heartbeat UTC indicates contact by the simulated device alone.
+      if (health && held) heartbeat = now;
+      if (
+        last &&
+        last.priority === priority &&
+        (last.ms === this.ms
+          ? !heartbeat || at - last.at < 15000
+          : slow && at - last.at < 7500)
+      )
+        return null;
+      this.prior = { ms: this.ms, at, priority };
+    }
+    const stamp = (t) => this.captured - Math.floor((this.ms - t) / 1000);
+    const s = f.wind_solution,
+      speed = round(Math.hypot(b.vx, b.vy));
+    const wind =
+      s && Number.isFinite(s.speed) && s.ms <= this.ms && s.confidence > 0;
+    const event = this.make("status", {
+      boot_epoch: e.boot_epoch,
+      heartbeat_utc: heartbeat,
+      position_valid: valid,
+      recovery,
+      emergency,
+      low_energy: b.wh <= f.supervisor.reserve_wh,
+      trial_ended: !!this.terminal,
+      terminal: this.terminal,
+      mode: this.hold ? "Hold" : f.command.mode,
+      faults,
+      service: this.service,
+      path: path.active,
+      link_mode: path.mode,
+      link_reason: path.reason,
+      heading_deg: angle(b.yaw),
+      speed_mps: speed,
+      heel_deg: round((b.roll * 180) / Math.PI),
+      pose: pose(b, this.ms, lights, valid),
+      usable_wh: round(b.wh),
+      reserve_wh: round(f.supervisor.reserve_wh),
+      return_wh: round(f.geography.return_wh),
+      chart_revision: f.geography.regional.header.revision,
+      chart_sha256: this.data.meta.sha256,
+      reach_id: this.data.meta.reach,
+      chart_datum: this.data.meta.reference,
+      installed_revision: e.map?.revision,
+      installed_sha256: e.map?.sha256,
+      installed_level_utc: e.level?.metadata?.utc_s,
+      gauge_qualified: false,
+      task_id: this.task,
+      goal_state: this.phase,
+      dwell_left_s:
+        this.dwell == null ? undefined : Math.ceil(this.dwell / 1000),
+      goal: this.goal,
+      control: f.operator.mode,
+      trial_s: this.ms / 1000,
+      loiter_v1: true,
+      heading_v1: true,
+      solar_w: round(f.integrated.solar_w),
+      ...(this.leg
+        ? {
+            leg_start: this.point(this.leg[0]),
+            leg_target: this.point(this.leg[1]),
+          }
+        : {}),
+      ...(wind
+        ? {
+            wind_mps: round(s.speed),
+            wind_from_deg: angle(s.wind_from),
+            wind_utc: stamp(s.ms),
+          }
+        : {}),
+      ...(valid && speed > 0
+        ? {
+            course_deg: angle(Math.atan2(b.vy, b.vx)),
+            course_utc: stamp(b.nav_at_ms),
+          }
+        : {}),
+    });
+    // Preserve the fault+boot+authority subset and the whole pose on thin
+    // links. Omitted channels are absent and must not be backfilled as fresh.
+    if (["LoRa", "Offline"].includes(path.active)) {
+      for (const group of [
+        ["service"],
+        [
+          "chart_sha256",
+          "reach_id",
+          "chart_datum",
+          "installed_revision",
+          "installed_sha256",
+          "installed_level_utc",
+          "gauge_qualified",
+          "trial_s",
+          "solar_w",
+          "control",
+          "goal",
+        ],
+        ["leg_start", "leg_target"],
+        ["return_wh", "link_reason"],
+        ["wind_utc", "wind_from_deg", "wind_mps"],
+        ["course_deg", "course_utc"],
+        ["pose"],
+      ]) {
+        if (encoder.encode(JSON.stringify(event)).length <= 980) break;
+        for (const field of group) delete event.payload[field];
+      }
+    }
+    return event;
+  }
+  measurement(q) {
+    if (this.service?.profile === "platform" || this.config === "SC-01-PV2-960-BLANK")
+      throw Error("Sealed blank · no laboratory");
+    const wind = this.frame.wind_solution,
+      synthetic = typeof q === "object";
+    if (!synthetic && !wind) throw Error("No W1G report");
+    const m = synthetic
+      ? q
+      : {
+          name: "wind_speed",
+          value: wind.speed,
+          unit: "m/s",
+          uncertainty: 0.5,
+        };
+    if (
+      !/^[\w-]{1,64}$/.test(m.name) ||
+      !Number.isFinite(m.value) ||
+      !Number.isFinite(m.uncertainty) ||
+      m.uncertainty < 0 ||
+      !m.unit
+    )
+      throw Error("Incomplete measurement");
+    return this.make("science", {
+      boot_epoch: this.edge.boot_epoch,
+      ...(["active", "transit", "loiter"].includes(this.phase) && !this.hold
+        ? { task_id: this.task }
+        : {}),
+      product_id: m.name,
+      window_id: "trial-" + this.epoch + "-" + this.ms,
+      sensor_id: synthetic ? "lab-synthetic" : "W1G",
+      commission_id: "virtual-bench",
+      calibration_id: "illustrative-only",
+      measurements: [m],
+      sample_valid: !!this.frame.estimate.nav_valid && (m.valid ?? true),
+    });
+  }
+  screen(m, commit = false) {
+    const f = this.frame;
+    if (
+      this.terminal ||
+      f.command.fault !== "None" ||
+      f.geography.reason ||
+      f.integrated.motion_latched ||
+      !f.estimate.nav_valid ||
+      this.edge.helm_fault ||
+      this.edge.aborted
+    )
+      throw Error("Trial stopped or protected");
+    const args = m.args;
+    if (
+      m.command === "loiter" ||
+      m.command === "objective" ||
+      args.mode === "return"
+    ) {
+      const end =
+        args.mode === "return"
+          ? [0, 0]
+          : legEN([args.lat_deg, args.lon_deg], this.job.reach.region.origin);
+      const result =
+        m.command === "loiter"
+          ? this.solver.loiter(end, args.radius_m, args.dwell_s, commit)
+          : this.solver.objective(end, commit);
+      if (!result.permitted) throw Error("BD02 veto " + result.reason);
+      return result.change;
+    }
+    let helm;
+    if (m.command === "heading")
+      helm = {
+        mode: "Heading",
+        yaw: (((450 - args.heading_deg) % 360) * Math.PI) / 180,
+      };
+    else if (m.command === "steer")
+      helm = {
+        mode: "Manual",
+        rudder: args.rudder_rad,
+        sail: Math.max(-1.57, Math.min(1.57, f.command.sail)),
+      };
+    else if (args.mode === "survey") helm = { mode: "Route" };
+    else throw Error("Unsupported simulated control");
+    if (helm.yaw > Math.PI) helm.yaw -= 2 * Math.PI;
+    if (commit) return this.solver.steer(helm);
+  }
+  preview(request) {
+    try {
+      this.screen(request.metadata);
+      return {
+        id: request.id,
+        ready: true,
+        reason: "Onboard simulation admitted",
+      };
+    } catch (error) {
+      return {
+        id: request.id,
+        ready: false,
+        reason: error.message.slice(0, 90),
+      };
+    }
+  }
+  apply(edge, now, initial = false) {
+    this.edge = edge;
+    const m = edge.last_command;
+    if (edge.helm_fault || edge.aborted || edge.trial) {
+      this.hold = true;
+      this.task = m?.task_id ?? this.task;
+      this.phase = "interrupted";
+      return;
+    }
+    if (!m || m.authority_epoch !== edge.boot_epoch || m.task_id === this.task)
+      return;
+    this.task = m.task_id;
+    this.manualUntil = null;
+    this.goal = null;
+    if (m.command === "abort" || m.args.mode === "hold") {
+      this.hold = true;
+      this.phase = "hold";
+      return;
+    }
+    if (initial || edge.command_expires_utc <= now) {
+      this.hold = true;
+      this.phase = "expired";
+      return;
+    }
+    try {
+      const cmd = this.screen(m, true);
+      this.grant = cmd.at_ms;
+      this.phase = "accepted";
+      this.hold = false;
+      if (["heading", "steer"].includes(m.command))
+        this.manualUntil = edge.command_expires_utc;
+      if (m.args.lat_deg !== undefined) this.goal = m.args;
+    } catch (error) {
+      this.phase = "rejected";
+      this.hold = true;
+      throw error;
+    }
+  }
+}

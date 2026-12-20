@@ -41,7 +41,7 @@ def trials(job, p):
     }
 
 
-def mission(binary, q, p, settings, out, seeds, variant):
+def mission(binary, q, p, settings, out, seeds, variant, *, physical=False):
     """Evaluate both sortie decisions, retaining denials and unreturned legs."""
     out.mkdir()
     batch = q[1] | dict(workers=12)
@@ -52,6 +52,10 @@ def mission(binary, q, p, settings, out, seeds, variant):
             j = dict(beat.corrections(base, p))[variant]
         else:
             j = dict(beat.cases(base, p, "upwind", False))[variant]
+        if physical:
+            from .solar_mission import fit_cartridges
+
+            j = fit_cartridges(j, sim.science.science_model(), p)
         j["survey"].update(
             approach=True,
             endpointEaseRad=settings["endpointEaseRad"],

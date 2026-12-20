@@ -47,6 +47,23 @@ fn fill(c: &mut Controller, t: u64) {
 }
 
 #[test]
+fn wind_ages_from_capture_and_never_from_retry_or_delivery() {
+    let mut c = make();
+    assert!(!c.inputs.fresh(WIND, 0));
+    let mut v = packet(WIND, 10);
+    v.received = 110;
+    assert!(c.inputs.receive(v, 110, 1));
+    assert!(!c.inputs.fresh(WIND, 109));
+    assert!(c.inputs.fresh(WIND, 1010));
+    assert!(!c.inputs.fresh(WIND, 1011));
+    v.received = 1200;
+    assert!(!c.inputs.receive(v, 1200, 1));
+    assert!(!c.inputs.fresh(WIND, 1200));
+    assert!(c.inputs.receive(packet(WIND, 1300), 1300, 1));
+    assert!(c.inputs.fresh(WIND, 1300));
+}
+
+#[test]
 fn missing_stale_reordered_and_wrong_epoch() {
     let mut c = make();
     assert_eq!(c.step(0).mode, Mode::Waiting);

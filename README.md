@@ -1,5 +1,10 @@
 # SV Blue Dog
 
+<a href="#web-artwork"><picture>
+  <source media="(prefers-color-scheme: dark)" srcset="brand/ink/blue-dog-white.svg">
+  <img src="brand/blue-dog.svg" width="132" alt="Ozzy looking up at the North Star above the Columbia.">
+</picture></a>
+
 I named this autonomous sailboat after my late blue heeler, Ozzy. [The story of Blue Dog](docs/restarting-sv-blue-dog.md) starts with sailing, SysML and a local take on Microtransat. A Sense of Place talk about harmful algal blooms gave me a reason to keep coming back to the same stretch of the Columbia. The working design, **SC-01**, pairs repeated surveys with a fixed reference, checks the quality of each observation and plans for recovery.
 
 Start with the [project journey](docs/restarting-sv-blue-dog.md), [development series](docs/index.md), and [focused requirements](docs/requirements.md).
@@ -8,11 +13,17 @@ The [running OOSEM maturity assessment](docs/current-assessment.md) connects eac
 
 ## Run the science mission
 
-[Open the H1 simulator](https://davidingraham.github.io/sv-blue-dog/sail.html) or [read the simulation guide](docs/mission-simulation.md). The Pages build also requires Rust with `rustup target add wasm32-unknown-unknown` and the locked frontend dependencies from `npm ci --prefix projects/sailing/replay --no-audit --no-fund`. Run these in Ubuntu WSL for Windows builds.
+[Watch a fleet](https://davidingraham.github.io/sv-blue-dog/watch/) to replay a synthetic River Watch record or [sail a fleet](https://davidingraham.github.io/sv-blue-dog/fleet/?boats=3) with the sailing models and station running in your browser. Both are isolated demonstrations. [Solar and swell lab](https://davidingraham.github.io/sv-blue-dog/solar.html) · [H1 reference](https://davidingraham.github.io/sv-blue-dog/sail.html) · [Simulation guide](docs/mission-simulation.md).
+
+The Pages build requires Node 22 or later, Rust with `rustup target add wasm32-unknown-unknown`, and the pinned dependencies from `npm ci --prefix projects/sailing/replay --no-audit --no-fund` and `npm ci --prefix projects/shore/web --ignore-scripts --no-audit --no-fund`. Run these commands in Ubuntu WSL for Windows builds. The site build also writes `build/analysis/shore/river-demos.zip`. Extract it and follow its local HTTP instructions for disconnected use.
 
 After setup, run `uv run python -m tools.boat_analysis.cli prepare`. It validates the [science source list](models/science/sources.json), checks requirement allocations and planned verification, then writes a source-stamped report to `build/analysis/SC-01/mission.json`. The report includes wet labs, sail and hybrid budgets and the [self-deployment study](models/science/passage.sysml). Use `uv run python -m tools.boat_analysis.cli passage` to compare outbound, work and return on a synthetic reach. The [H1/C1 study](projects/hull/cad/C1/README.md) covers the hull and removable equipment.
 
 Use the [experiment guide](reviews/README.md) and [evidence guide](evidence/README.md) to distinguish a planning case from measured performance. The [Gorge archive](docs/archive.md) preserves the historical course and scoring. Reproduce numerical exports and run historical regressions with `uv run python -m tools.boat_analysis.cli prepare --scope combined`. The old resistance audit is available via `audit --scope combined`.
+
+## Web artwork
+
+The [primary mark](brand/blue-dog.svg) and [wide drawing](brand/blue-dog-wide.svg) show Ozzy above the Columbia. Use the [white mark](brand/ink/blue-dog-white.svg), [white wordmark](brand/ink/blue-dog-wide-white.svg) or [small white icon](brand/ink/blue-dog-small-white.svg) on a dark background. The [site icon](brand/blue-dog-small-on-blue.svg) includes its own blue field. The white drawings preserve Ozzy’s markings when the background changes.
 
 ## Repository
 
