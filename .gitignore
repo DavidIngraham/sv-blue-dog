@@ -3,6 +3,7 @@
 *.SLDBAK
 *.swbak
 *.sc.bak
+.~*.sc.lock
 *.kicad_prl
 
 # Local execution logs. Retain original tracked evidence and run manifests.
