@@ -17,8 +17,11 @@ export async function commandReview(page, shot, { passageMode = false } = {}) {
   const wait = (selector, text) => loc(selector).filter({ hasText: text })
     .first().waitFor({ timeout: 22000 });
   const change = async (path) => {
-    await loc("#link").selectOption(path);
+    // A fault can be visible before the station refresh finishes. While
+    // the panel is inert its change handler will ignore a scripted selection.
+    await loc("#sim-body:not([inert]) #link").selectOption(path);
     await page.waitForFunction(value => !document.querySelector("#sim-body").inert &&
+      document.querySelector("#link")?.value === value &&
       document.querySelector("#preview").dataset.path === value, path);
   };
   const mark = async (offset) => {
