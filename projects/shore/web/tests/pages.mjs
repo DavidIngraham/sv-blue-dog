@@ -16,7 +16,9 @@ const gatewayMode = mode.startsWith("gateway-");
 const profiling = mode==="render" || mode==="render-3";
 const watchOnly = mode === "watch";
 const weatherMode = mode === "weather";
-const isolatedFleet = mode === "fleet" || gatewayMode || weatherMode;
+const commandsMode = mode === "commands";
+const passageMode = mode === "passage";
+const isolatedFleet = mode === "fleet" || gatewayMode || weatherMode || commandsMode;
 const remote = /^https:\/\//.test(source);
 const root = resolve(source);
 const mount = "/sv-blue-dog/";
@@ -71,19 +73,20 @@ async function privateDelivery(page) {
     const read=async()=> (await ask({op:"snapshot",limit:10})).vessels[0];
     try {
       const {now}=await init();
-      const service={v:1,profile:"science",qualified:false,observed_utc:now,
-        commissioned_utc:now-259200,elapsed_s:259200,censored:true,due_utc:now+3600,
+      const captured=now-1;
+      const service={v:1,profile:"science",qualified:false,observed_utc:captured,
+        commissioned_utc:captured-259200,elapsed_s:259200,censored:true,due_utc:captured+3600,
         scheduled:40,accepted:38,longest_miss:1,cause:"consumables",cost_minor:11400,currency:"USD"};
       const event=(epoch,seq,utc_s,value)=>({
         vessel_id,config_id,epoch,seq,utc_s,kind:"status",schema:"blue.status.v1",
         source_id:"private-fixture",clock_id:"fixture-utc",
         payload:{mode:"test",datum:"WGS84",position_valid:true,lat_deg:45.706,lon_deg:-121.4,heading_deg:90,speed_mps:2,service:value},
       });
-      const queued=await ask({...q,link:"Offline",events:[event(1,2,now,service),event(1,1,now-1,null)]});
+      const queued=await ask({...q,link:"Offline",events:[event(1,2,captured,service),event(1,1,captured-1,null)]});
       check(queued.status.queued===2 && !(await read()).status, "Undelivered state leak");
       worker.terminate();
       await init();
-      const resumed=await ask({...q,restart:true});
+      const resumed=await ask({...q,condition_reset:true});
       const first=await read();
       check(resumed.status.queued===0 && first.status.seq===2 &&
         first.status.payload.service?.accepted===38 && first.history.length===2,
@@ -92,14 +95,20 @@ async function privateDelivery(page) {
       check(publicData.tracks.length===2, "Missing public fixture positions");
       check(!/service|cost_minor|cause|commissioned_utc/.test(JSON.stringify(publicData)),
         "Public projection contains private service telemetry");
+      // Reboot sequence numbers cannot resolve a tie across two epochs.
+      // These observations also lack an authenticated stop identity.
+      await ask({...q,events:[event(2,1,captured,null)]});
+      const conflict=(await ask({op:"snapshot",limit:1})).vessels[0];
+      check(conflict.status===null && conflict.blocked?.motion==="ambiguous control status" &&
+        conflict.blocked.stop && conflict.blocked.abort, "Ambiguous report selected for control");
       const utc=(await ask({op:"snapshot"})).now;
-      await ask({...q,events:[event(2,1,utc,null)]});
+      await ask({...q,events:[event(2,2,utc,null)]});
       const second=await read();
       check(second.status.epoch===2 && !second.status.payload.service,"Superseded forecast carried forward");
       const malformed=[{...service,elapsed_s:2},{...service,longest_miss:0},{...service,profile:"platform"}];
       for (const value of malformed) {
         let rejected=false;
-        try { await ask({...q,events:[event(2,2,utc,value)]}); } catch { rejected=true; }
+        try { await ask({...q,events:[event(2,3,utc,value)]}); } catch { rejected=true; }
         check(rejected,"Accepted impossible private service status");
       }
       return {queued:queued.status.queued,restored:first.history.length,public_tracks:publicData.tracks.length,rejected:malformed.length};
@@ -191,7 +200,7 @@ try {
     await context.close();
   }
   const samples = mode==="render-3" ? ["3"] : ["3","6","12"];
-  for (const trial of profiling?samples:gatewayMode?[mode.split("-")[1]]:isolatedFleet?["3","3-platform"]:watchOnly?["watch","watch-phone","watch-narrow"]:mode==="quick"?["watch","3","3-platform"]:["watch","watch-phone","watch-narrow","3","3-phone","3-platform","3-platform-phone","6","12","12-phone"]) {
+  for (const trial of profiling?samples:gatewayMode?[mode.split("-")[1]]:isolatedFleet||passageMode?["3","3-platform"]:watchOnly?["watch","watch-phone","watch-narrow"]:mode==="quick"?["watch","3","3-platform"]:["watch","watch-phone","watch-narrow","3","3-phone","3-platform","3-platform-phone","6","12","12-phone"]) {
     const phone=trial.endsWith("-phone")||trial.endsWith("-narrow"),watch=trial.startsWith("watch"),count=parseInt(trial);
     const context=await browser.newContext({viewport:phone?{width:trial.endsWith("-narrow")?320:390,height:844}:{width:1560,height:960},
       isMobile:phone,hasTouch:phone,serviceWorkers:"block",acceptDownloads:true});
@@ -199,9 +208,17 @@ try {
     const platform=trial.startsWith("3-platform");
     const prefix="fleet/";
     const path=new URL(prefix,site).pathname;
+    const p=await context.newPage();
+    // Load the article with its own assets. Enforce the standalone fleet
+    // request policy from the first navigation away from the article.
+    if (passageMode) await p.goto(site.href, {waitUntil:"networkidle"});
     await context.route("**/*",async route=>{
       const req=route.request(), address=new URL(req.url());
       if(!["http:","https:"].includes(address.protocol))return route.continue();
+      // Chrome can request the article favicon after page load.
+      if(passageMode && !seen.length && !req.isNavigationRequest() && req.method()==="GET" &&
+        address.origin===site.origin && address.pathname.startsWith(site.pathname+"assets/"))
+        return route.continue();
       if(address.origin!==site.origin||!address.pathname.startsWith(path)||req.method()!=="GET"||
          /\/(api|session|events|commands|private)\//.test(address.pathname) ||
           (watch&&!publicFile(address.pathname.slice(path.length),false))) {
@@ -211,7 +228,6 @@ try {
       seen.push(address.pathname);
       return route.continue();
     });
-    const p=await context.newPage();
     p.on("pageerror",error=>bad.push(error.message));
     p.on("console",line=>{if(/Refused to .*policy|violates the following Content Security Policy/i.test(line.text()))bad.push(line.text())});
     p.on("response",response=>{
@@ -224,7 +240,11 @@ try {
     if (!watch) url.searchParams.set("boats",count);
     else if (!trial.endsWith("-narrow")) url.searchParams.set("view","watch");
     if (platform) url.searchParams.set("profile","platform");
-    await p.goto(url.href, {waitUntil:"domcontentloaded"});
+    if (passageMode) {
+      const link = p.locator('a[href="'+prefix+url.search+'"]').first();
+      await link.click();
+      await p.waitForURL(url.href, {waitUntil:"domcontentloaded"});
+    } else await p.goto(url.href, {waitUntil:"domcontentloaded"});
     async function shot(name) {
       await p.screenshot({path:join(dest,name+".png")});
     }
@@ -305,7 +325,7 @@ try {
           await p.locator("#service-toggle").filter({hasText:"No lab"}).waitFor({state:"attached"});
         } else {
           assert(!seen.some(u=>u.endsWith("/sim/platform.json")||u.endsWith("/pose-platform.js")));
-          if(!remote && !gatewayMode && !profiling && !weatherMode && trial==="3") results.private=await privateDelivery(p);
+          if(!remote && !gatewayMode && !profiling && !weatherMode && !commandsMode && !passageMode && trial==="3") results.private=await privateDelivery(p);
         }
         await context.setOffline(true);
         if (profiling) {
@@ -327,6 +347,28 @@ try {
           assert.equal((await context.cookies()).length, 0);
           console.log(trial, results[trial]);
           continue;
+        }
+        if (commandsMode || passageMode || (!remote && mode==="full" && ["3","3-platform"].includes(trial))) {
+          const { commandReview } = await import("./commands.mjs");
+          const outcome = await commandReview(p, name => shot(trial+"-"+name), { passageMode });
+          results[trial+"-commands"] = outcome;
+          assert.deepEqual(bad, []);
+          assert.equal((await context.cookies()).length, 0);
+          console.log(trial, outcome);
+          if (commandsMode || passageMode) continue;
+          // Preserve an independent in-motion timing sample for the full
+          // Pages checks after ending the deliberate fault exercise.
+          await context.setOffline(false);
+          const url = new URL(p.url());
+          url.searchParams.set("fresh", "1");
+          await p.goto(url.href);
+          await p.waitForFunction(async () => {
+            if (!document.querySelector("#preview[data-clock]")) return false;
+            const station = await import("./station.js");
+            const {vessels} = await station.fleet({op:"snapshot",limit:2});
+            return vessels.length === 3 && vessels.every(v=>v.status?.payload?.pose?.ms>0);
+          },undefined,{timeout:45000});
+          await context.setOffline(true);
         }
         if (gatewayMode) {
           const {gateway}=await import("./gateway-browser.mjs");

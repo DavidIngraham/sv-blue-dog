@@ -108,6 +108,13 @@ fn home_scoring_does_not_borrow_the_mark_tolerance() {
 }
 
 impl Trip {
+    /// Release every waypoint while keeping the installed chart available
+    /// to evaluate physical clearance as the unpowered boat drifts.
+    #[cfg(target_arch = "wasm32")]
+    pub(super) fn cancel(&mut self) {
+        let v = self.track.get_mut();
+        *v = Passage::new(v.header(), v.mission);
+    }
     pub(super) fn home(&self) -> bool {
         self.track.borrow().mission.target == [0., 0.]
     }

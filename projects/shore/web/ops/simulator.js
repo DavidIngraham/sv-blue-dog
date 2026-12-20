@@ -1,6 +1,7 @@
 // Sandbox-only truth and controls. The operational view imports no sample,
 // fault, radio or estimator from the simulator. Reports travel via the station.
 import { esc, fmt } from "../common.js";
+import { fleet as station, members } from "../station.js";
 
 export function clockPanel({
   $,
@@ -37,7 +38,7 @@ export function clockPanel({
   const menu = (name, label, choices, value) =>
     `<label class="label">${label}<select id="${name}" data-setting="${name}" aria-label="${label}">${options(choices, value)}</select></label>`;
   const toggle = (id, label, value) =>
-    `<button data-toggle="${id}" ${id === "bench" ? 'data-tip="Grant simulator control for this boat only. Required before issuing a simulated command or boot activation. This grants no physical authority."' : ""} aria-pressed="${!!value}" class="outline ${value ? "on" : ""}">${label}</button>`;
+    `<button data-toggle="${id}" aria-pressed="${!!value}" class="outline ${value ? "on" : ""}">${label}</button>`;
   const limit = (
     name,
     label,
@@ -92,6 +93,7 @@ export function clockPanel({
         s.edge?.running
           ? "FW v" + s.edge.running.version + " · slot " + s.edge.running.slot
           : null,
+        "Modeled solar " + (Number.isFinite(s.solar_model_w) ? fmt(s.solar_model_w, 1) + " W" : "—"),
       ]
         .filter(Boolean)
         .join(" · ");
@@ -204,7 +206,7 @@ export function clockPanel({
     <div class="reason" id="shared-radio" tabindex="0" data-tip="Simulation. Q counts queued reports. Twelve hulls recording every 7.5 s needed ≥125,200 B in five minutes against 92,160 B available. Four simultaneous holds and 10% lost acknowledgments gave a 32.3 s update gap. Six passed that software test. No field limit established."></div>
     ${limit("delay", "Latency", 0, 3000, 20, "ms", s.delay)}
     ${limit("loss", "Loss", 0, 100, 1, "%", s.loss)}
-    <div class="twocol">${toggle("bench", "Bench grant", s.bench)}<button data-run="step" class="outline">Exchange</button></div>
+    <button data-run="step" class="wide outline" data-tip="Poll the active link for pending messages">Exchange</button>
     ${menu("nav", "Sim lights", ["Unknown", "On", "Off"], s.nav == null ? "Unknown" : s.nav ? "On" : "Off")}
     <button data-run="helm_fault" class="wide stop" data-tip="Latch steering overload on this simulated device. Survives a controller restart.">Latch helm fault</button></section>
     <details open class="section"><summary>Conditions <small id="env-state">${draft ? "· Preview" : ""}</small></summary>
@@ -267,8 +269,6 @@ export function clockPanel({
     if (!active() || state.back || !state.demo) return;
     setting = true;
     const id = focused;
-    clearDraft();
-    render();
     const details = $$("#sim-body details").map((d) => d.open);
     body.inert = true;
     try {
@@ -429,14 +429,19 @@ export function clockPanel({
     if (!user.demo) return;
     if (!host) {
       if (opening) return opening;
-      const ids = fleet.map((v) => v.id);
-      if (!ids.length) {
-        status.textContent = "No devices";
-        return;
-      }
-      focused = current()?.id || ids[0];
       status.textContent = "Loading sailing model…";
       opening = (async () => {
+        if (state.back) throw Error("Return to live reports first");
+        // Enrol only at intentional simulator launch. A query string on
+        // Operations or a saved panel layout cannot create demo devices.
+        if (!user.static && user.role === "admin") {
+          await station({ op: "init", vessels: members() });
+          await refresh();
+        }
+        if (!state.connected || state.back) throw Error("No current station snapshot");
+        const ids = fleet.map((v) => v.id);
+        if (!ids.length) throw Error("No assigned devices");
+        focused = current()?.id || ids[0];
         const { mountSimulator } = await import("../sim/host.js");
         host = await mountSimulator(root, user, {
           focus: focused,

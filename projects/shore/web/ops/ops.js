@@ -22,12 +22,12 @@ import {
   river,
   download,
   confirmStep,
+  commandDetail,
 } from "../common.js";
 import { science } from "../science.js";
-import { newest } from "./telemetry-panel.js";
 import { transfers, taskLog } from "./tasks.js";
 
-import { bootStation, fleet, members } from "../station.js";
+import { bootStation, fleet } from "../station.js";
 import { mountFleet } from "./fleet.js";
 let workstation;
 function switchTools(tools) {
@@ -63,8 +63,6 @@ async function init() {
     location.pathname.endsWith("/sim/") ||
     location.pathname.endsWith("/sim/index.html");
   user = (await bootStation(api)) || (await signIn(opened));
-  if (user?.demo && !user.static && user.role === "admin")
-    await fleet({ op: "init", vessels: members() });
   if (!user) return;
   if (!user.static) boats = (await api("/vessels")).vessels;
   if (!boats.some((b) => b.vessel_id === boat))
@@ -76,7 +74,7 @@ async function init() {
   $("#main").innerHTML = `<div class="station-nav row">
     <h1>Ground control</h1>
     <label><span class="sr-only">Active vessel</span><select id="vessel" ${boats.length ? "" : "disabled"}>${boats.map((b) => `<option value="${esc(b.vessel_id)}" ${boat === b.vessel_id ? "selected" : ""}>${esc(b.label)} · ${esc(b.vessel_id)}</option>`).join("")}</select></label>
-    ${user.demo ? '<span class="badge caution">Simulation only</span>' : ""}
+    ${user.demo ? '<span class="badge caution" title="Isolated accounts, simulated devices and test releases only">Simulation only</span>' : '<span class="badge">Station</span>'}
     <button class="ghost" id="refresh">Refresh</button>
     </div>
     <nav class="row" aria-label="Station sections">${tabs()
@@ -124,16 +122,13 @@ function ageOf(e) {
         : 120;
   return { age, limit, stale: !Number.isFinite(age) || age < 0 || age > limit };
 }
-function latest(records) {
-  return newest(records);
-}
 function overview(e, log) {
   if (!e)
     return `<section class="panel"><h2>No status received</h2><p class="muted">Waiting for the first status from ${esc(boat)}. Check vessel assignment and telemetry transport.</p>${river()}</section>${taskLog(log, user)}`;
   const p = e.payload,
     a = ageOf(e);
   const faults = Array.isArray(p.faults)
-    ? p.faults.map(String).join(", ")
+    ? p.faults.map((f) => commandDetail(f)).join(", ")
     : String(p.faults || "");
   return `<div class="columns"><section class="card">
     <div class="box-title"><h2>${esc(boat)} · ${esc(p.mode || "Unknown mode")}</h2>${badge(a.age < 0 ? "Clock ahead" : (a.stale ? "Stale · " : "") + a.age + " s old", a.stale ? "fault" : "")}</div>
@@ -161,10 +156,23 @@ async function render(background = false) {
     el.setAttribute("aria-current", String(el.textContent === page)),
   );
   try {
+    // Re-read the assigned roster on entry. A simulator in another window
+    // may have enrolled additional devices since Operations was opened.
+    if (!background) {
+      const roster = await api("/vessels");
+      if (n !== seq) return;
+      boats = roster.vessels;
+      if (!boats.some((b) => b.vessel_id === boat))
+        boat = boats[0]?.vessel_id || "";
+      const select = $("#vessel");
+      select.disabled = !boats.length;
+      select.replaceChildren(...boats.map(({ label, vessel_id }) =>
+        new Option(label + " · " + vessel_id, vessel_id, false, vessel_id === boat)));
+    }
     if (page === "Access") {
       const [people, devices] = await Promise.all([
         api("/users"),
-        api("/devices"),
+        user.demo ? { devices: [] } : api("/devices"),
       ]);
       if (n === seq) access(root, people.users, devices.devices);
       return;
@@ -244,11 +252,21 @@ async function render(background = false) {
       );
       return;
     }
-    const [status, log] = await Promise.all([events("status"), tasks()]);
+    // Use exactly the current cut selected by Rust for both the overview
+    // and activation defaults. Raw archive order cannot choose a controller.
+    const [cut, log] = await Promise.all([fleet({op:"snapshot",limit:1}), tasks()]);
     if (n !== seq) return;
-    const e = latest(status);
-    if (page === "Overview") root.innerHTML = overview(e, log);
-    else transfers(root, user, boat, e, log, render);
+    const row = cut.vessels.find(v => v.id === boat);
+    if (!row) throw Error("Vessel no longer assigned");
+    const reason = !row.status && row.blocked?.motion !== "no status"
+      ? commandDetail(row.blocked?.motion) : "";
+    if (page === "Overview")
+      root.innerHTML = reason ? `<p class="warn">${esc(reason)}</p>${taskLog(log, user)}`
+        : overview(row.status, log);
+    else {
+      transfers(root, user, boat, row.status, log, render);
+      if (reason) root.insertAdjacentHTML("afterbegin", `<p class="warn">${esc(reason)}</p>`);
+    }
   } catch (e) {
     if (n !== seq) return;
     root.innerHTML = `<p class="error">Data unavailable. ${esc(e.message)}</p>`;
@@ -309,14 +327,14 @@ function access(root, users, devices) {
     <label>Initial password<input type="password" name="password" autocomplete="new-password" required></label>${fields({})}<button>Create account</button></form></section></div>
     <section class="card"><h2>Station accounts</h2><p class="muted">Changes invalidate active sessions for this account. Administrators have access to every vessel.</p>
     ${users.map((u, i) => `<details><summary>${esc(u.username)} · ${esc(u.role)} ${u.enabled ? "" : badge("Disabled", "fault")}</summary><form data-user="${i}">${fields(u)}<label class="row"><input name="enabled" type="checkbox" ${u.enabled ? "checked" : ""}>Account enabled</label><button>Save access</button></form></details>`).join("")}</section></div>
-    <section class="panel"><h2>Device credentials</h2><form id="issue" class="filters"><label>Vessel<select name="vessel_id">${options(vesselNames(), boat)}</select></label><label>Source ID<input name="source_id" required></label><label>Device scope<select name="scope">${options(["telemetry", "control"])}</select></label><button ${boats.length ? "" : "disabled"}>Issue credential</button></form>
+    ${user.demo ? "" : `<section class="panel"><h2>Device credentials</h2><form id="issue" class="filters"><label>Vessel<select name="vessel_id">${options(vesselNames(), boat)}</select></label><label>Source ID<input name="source_id" required></label><label>Device scope<select name="scope">${options(["telemetry", "control"])}</select></label><button ${boats.length ? "" : "disabled"}>Issue credential</button></form>
     ${table(
       ["Vessel", "Source", "Scope", "Status"],
       devices.map(
         (d) =>
           `<tr><td>${esc(d.vessel_id)}</td><td>${esc(d.source_id)}</td><td>${esc(d.scope)}</td><td>${d.enabled ? `<button class="danger" data-revoke="${esc(d.id)}">Revoke</button>` : "Revoked"}</td></tr>`,
       ),
-    )}</section>`;
+    )}</section>`}`;
   $("#new-vessel").onsubmit = perform(async (f) => {
     await post("/vessels", Object.fromEntries(new FormData(f)));
     boat = f.vessel_id.value;
@@ -364,6 +382,7 @@ function access(root, users, devices) {
         }
       })),
   );
+  if (user.demo) return;
   $("#issue").onsubmit = perform(async (f) => {
     const body = Object.fromEntries(new FormData(f));
     if (

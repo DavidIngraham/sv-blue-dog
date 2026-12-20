@@ -21,6 +21,12 @@ The [keel trade](science/keels.sysml) compares the integral K0 against the indep
 
 [Self-deployment](science/passage.sysml) is a branch of the survey. Read the native `BlueDogSciencePassage::Trials` query for the two directions, headway and energy counterexamples and first-slot test. The trip includes a day of observations and a protected return. Its assumptions are separate from the fourteen-day endurance comparison. [Update sequences](science/updates.sysml) cover data service and remote recovery of fitted images. [Research tables](science/research.sysml) present the source and measurement queries.
 
+## Who can command a boat?
+
+The [command boundary](science/command-boundary.sysml) describes the field station, hosted exercise and browser exercise. Start with `BlueDogCommandBoundary::ControlPath` for the operator, station, vessel and public reader. Only `SimulatedPath` adds a virtual environment. Inspect the native `Channels` and `Responsibilities` queries for the interfaces and allocations, then `Coverage` and `Procedures` for the scoped obligations and their checks. The SC-01 report nests these under the existing `verification_plan` entries.
+
+The [software and evidence review](../reviews/fleet_gcs/implementation.md#who-can-authorize-a-command) links each scope to a test and its limits. The [negative controls](../tests/tooling/runtime/test_command_boundary.py) challenge the owners, endpoint directions, clock boundary and procedure mappings. A resolved path identifies the intended check. Its result requires a separate execution.
+
 ## Model scope
 
 `validate`, `prepare`, `audit`, `science`, `passage`, `hull` and the public articles use the [science source set](science/sources.json) with the stock library dependencies. Register new SC-01 files explicitly. Keep mission rules, configuration values and acceptance decisions in native definitions. Leave hardware evidence and planned verification distinct. Use the [study guide](../reviews/README.md) to check applicability before reusing an experiment.

@@ -1,6 +1,6 @@
 // Private, delivered pose observations only. The chart and simulator cannot
 // supply this renderer with a target angle or a ground-truth animation frame.
-import { $, now, utc } from "../common.js";
+import { $, now, utc, commandDetail } from "../common.js";
 import { platform } from "../station.js";
 const finite = Number.isFinite;
 const safe = (m) => Number.isSafeInteger(m) && m >= 0;
@@ -19,27 +19,6 @@ const mrad = (n, max) =>
   Number.isSafeInteger(n) && Math.abs(n) <= max ? n / 1000 : null;
 const key = (e) =>
   JSON.stringify([e.vessel_id, e.config_id, e.source_id, e.clock_id, e.epoch]);
-// Frozen poses may share a UTC second. When the same source delivers an
-// older backlog later, its higher database row ID cannot supersede new data.
-export function newest(records) {
-  // Select the latest sample for each publisher before comparing publishers.
-  // Interleaved sequence numbers are only meaningful inside one epoch.
-  const heads = new Map();
-  for (const row of records) {
-    const stream = key(row),
-      prior = heads.get(stream);
-    if (
-      !prior ||
-      row.utc_s > prior.utc_s ||
-      (row.utc_s === prior.utc_s &&
-        (row.seq > prior.seq || (row.seq === prior.seq && row.id > prior.id)))
-    )
-      heads.set(stream, row);
-  }
-  return [...heads.values()].sort(
-    (a, b) => b.utc_s - a.utc_s || b.id - a.id,
-  )[0];
-}
 const mappings = new Map([
   ["Latched steering overload", "Helm"],
   ["Helm", "Helm"],
@@ -281,7 +260,7 @@ export function posePanel(root, vessel, demo) {
       faults = present ? d.faults : null;
     alarms.textContent = faults?.length
       ? d.causes
-          .map((f) => (f === "Latched steering overload" ? "Helm latched" : f))
+          .map((f) => commandDetail(f))
           .join(" · ")
       : faults
         ? "Clear"

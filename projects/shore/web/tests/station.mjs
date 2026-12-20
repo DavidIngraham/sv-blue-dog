@@ -227,9 +227,13 @@ async function run({ host }) {
     await cycle(() => click(onboard, "Pause"));
     await cycle(() => click(onboard, "+5 s"));
     await cycle(() => click(onboard, "Run"));
-    await cycle(() =>
-      onboard.locator("[data-toggle=bench][aria-pressed=false]").click(),
+    assert.equal(await onboard.locator("[data-toggle=bench]").count(), 0);
+    // Isolate the outage from a Cat-M upload already in progress. A full
+    // Cat-M status over the LoRa size limit must wait for a bulk link.
+    const queueDepth = async () => Number(
+      await onboard.locator("#preview").getAttribute("data-queued"),
     );
+    await until(async () => (await queueDepth()) === 0, "initial Cat-M drain");
     await link("Offline");
     const quantity = "optical_backscatter_" + randomBytes(3).toString("hex"),
       unit = "mm^-1·sr^-1";
@@ -254,9 +258,7 @@ async function run({ host }) {
     let highWater = 0;
     await until(
       async () => {
-        const n = Number(
-          await onboard.locator("#preview").getAttribute("data-queued"),
-        );
+        const n = await queueDepth();
         highWater = Math.max(highWater, n);
         assert(n <= 10, "unbounded LoRa queue");
         const order = (await records("/tasks")).tasks.find(
@@ -277,14 +279,18 @@ async function run({ host }) {
     console.log("LoRa command + science, backlog peak", highWater);
     await ops.locator("#access").click();
     await ops.locator("[data-manage=Overview]").click();
-    await until(
-      async () =>
-        Number(
-          await onboard.locator("#preview").getAttribute("data-queued"),
-        ) === 0,
-      "LoRa backlog drain",
-      45,
-    );
+    const draining = [];
+    try {
+      await until(async () => {
+        const n = await queueDepth();
+        if (draining.at(-1)?.depth !== n)
+          draining.push({ cycle: await onboard.locator("#preview").getAttribute("data-cycle"), depth:n });
+        assert(n <= 10, "unbounded LoRa queue");
+        return n === 0;
+      }, "LoRa backlog drain", 45);
+    } finally {
+      console.log("LoRa drain", JSON.stringify(draining));
+    }
     const science = (await records("/events?kind=science")).events;
     assert.equal(science.length, 1);
     assert.equal(await onboard.locator("#link").inputValue(), "LoRa");
@@ -445,9 +451,6 @@ async function run({ host }) {
       "map installation after dock resume",
       55,
     );
-    await cycle(() =>
-      onboard.locator("[data-toggle=bench][aria-pressed=true]").click(),
-    );
     await shot(onboard, "updated-chart");
     console.log(
       "Map review, partial transfer, LoRa deferral, dock resumption, signed level and newer closure passed",
@@ -479,7 +482,21 @@ async function run({ host }) {
     }
     await activate();
     assert.equal((await last()).state, "rejected");
-    await cycle(() => onboard.locator("[data-toggle=bench]").click());
+    // The new boot starts without a signed Hold. A simulator switch cannot
+    // authorize an update. Obtain a current stop receipt and retry at Dock.
+    await click(ops, "Commands");
+    await ops.locator("#inspect [data-act=controls]:enabled").click();
+    await ops.locator("[data-order=hold]").click();
+    await ops.locator("[data-act=review]").click();
+    await ops.locator("[data-act=dispatch]").click();
+    await until(async () => {
+      const t = await last();
+      return t.kind === "command" && t.metadata.args.mode === "hold" && t.state === "applied";
+    }, "signed hold in current boot");
+    await step();
+    await ops.locator("#access").click();
+    await ops.locator("[data-manage=Transfers]").click();
+    await ops.locator("#package").waitFor();
     await activate();
     assert.equal((await last()).state, "received");
     await cycle(() => click(onboard, "Fail boot"));
@@ -498,6 +515,8 @@ async function run({ host }) {
     await onboard.locator("#sim-link").filter({ hasText: /Helm/ }).waitFor();
     await click(ops, "Access");
     const account = ops.locator("#new-user");
+    await account.waitFor();
+    assert.equal(await ops.locator("#issue").count(), 0);
     await account.locator("[name=username]").fill("watch");
     await account.locator("[name=password]").fill(guest);
     await account.locator("[name=allowed]").first().check();
@@ -506,6 +525,9 @@ async function run({ host }) {
     await ops.getByText("Account created").waitFor();
     const watch = await open(guestContext, host + "/ops/");
     await login(watch, "watch", guest);
+    // The mobile drawer is collapsed and the authenticated snapshot
+    // arrives after the header. Verify the actual assigned boat as well.
+    await watch.locator("#manifest .member[data-vessel=sc01]").waitFor({ state: "attached" });
     assert.equal(await watch.locator("#manifest .member").count(), 1);
     await watch.locator("#access").click();
     assert.equal(await watch.locator("[data-manage=Review]").count(), 0);

@@ -73,7 +73,56 @@ export async function verifyGuidance(cartridge) {
   assert.deepEqual(home.route.at(-1), [0, 0]);
   assert.equal(home.decision.return_wh, 0);
   assert.equal(sim.advance(24740).frame.operator.mode, "Route");
+
+  // This seed loses a required observation around 24.9 s. Holding must
+  // leave the independent retrieval latch in force when that happens.
+  sim.advance(24740, true);
+  const loss = sim.advance(25740).frame;
+  assert.equal(loss.command.mode, "Retrieve");
+  assert.equal(loss.command.fault, "Stale");
+  assert.equal(loss.geography.reason, 14);
+  assert.throws(() => sim.objective(target, true), /unavailable/);
+
+  // Cancel after a signed replacement would have been scheduled but before
+  // the next control grant. A repeated poll with inhibit=false is no order.
+  sim.start(batch);
+  sim.advance(12740);
+  const heading = { mode: "Heading", yaw: 0 };
+  const pending = sim.steer(heading);
+  assert(pending.at_ms > 12740);
+  const stopped = sim.advance(12740, true);
+  const checkHeld = ({ frame, leg, goal }) => {
+    assert.equal(frame.operator.mode, "Hold");
+    assert.equal(frame.supervisor.enabled, false);
+    assert.equal(frame.command.mode, "Drift");
+    assert.equal(frame.geography.regional.next, 0);
+    assert.equal(leg, null);
+    assert.equal(goal, null);
+  };
+  checkHeld(stopped);
+  assert.throws(() => sim.steer({ mode: "Route" }), /guarded objective/);
+  assert.throws(() => sim.steer({ mode: "Hold" }));
+  assert.equal(sim.objective([89999, 0], true).permitted, false);
+  const drift = sim.advance(13740);
+  checkHeld(drift);
+  assert.notDeepEqual(drift.frame.p, stopped.frame.p);
+  assert(drift.frame.geography.projection, "chart watch must continue in drift");
+  assert.equal(drift.eligible, stopped.eligible, "no sample credit in hold");
+  assert(sim.steer(heading, false).at_ms > 13740);
+  checkHeld(sim.advance(13840));
+  const takeover = sim.steer(heading, true);
+  assert.equal(sim.advance(13840).frame.supervisor.enabled, false);
+  const manual = sim.advance(takeover.at_ms);
+  assert.equal(manual.frame.operator.mode, "Heading");
+  assert.equal(manual.leg, null);
+  checkHeld(sim.advance(takeover.at_ms, true));
+  const next = sim.objective(target, true);
+  assert.equal(next.permitted, true);
+  const resumed = sim.advance(next.change.at_ms);
+  assert.equal(resumed.frame.operator.mode, "Route");
+  assert.deepEqual(resumed.leg[1], target);
+  assert.equal(resumed.frame.supervisor.enabled, true);
   console.log(
-    "Installed mass and shaft inertia, protected replan, rejected command continuity and direct return passed",
+    "Installed geometry, protected replan, direct return, priority hold, drift watch and reviewed takeover passed",
   );
 }

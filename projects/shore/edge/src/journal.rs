@@ -30,6 +30,7 @@ CREATE TABLE IF NOT EXISTS journal(
 CREATE INDEX IF NOT EXISTS pending ON journal(delivered,kind,id);
 CREATE INDEX IF NOT EXISTS pending_sequence ON journal(delivered,epoch,seq,source);
 CREATE INDEX IF NOT EXISTS status_sequence ON journal(delivered,kind,epoch,seq,source);
+CREATE INDEX IF NOT EXISTS acquired_status ON journal(json_extract(body,'$.utc_s')) WHERE kind='status';
 CREATE TABLE IF NOT EXISTS priority(source TEXT PRIMARY KEY,epoch INTEGER,seq INTEGER);
 CREATE TABLE IF NOT EXISTS last_batch(id INTEGER PRIMARY KEY,head INTEGER NOT NULL);
 CREATE TABLE IF NOT EXISTS chunks(task INTEGER,offset INTEGER,bytes BLOB,PRIMARY KEY(task,offset));
@@ -430,6 +431,22 @@ impl Edge {
         tx.commit().map_err(err)?;
         Ok(true)
     }
+    /// Last local status, including an unsent fault, by original acquisition UTC.
+    pub fn local_status(&self) -> Result<Option<Event>> {
+        let mut q = self
+            .db
+            .prepare(
+                "SELECT body FROM journal WHERE kind='status' AND json_extract(body,'$.utc_s')=
+             (SELECT max(json_extract(body,'$.utc_s')) FROM journal WHERE kind='status')",
+            )
+            .map_err(err)?;
+        let group = q
+            .query_map([], |r| r.get::<_, String>(0))
+            .map_err(err)?
+            .map(|row| decode::<Event>(&row.map_err(err)?))
+            .collect::<Result<Vec<_>>>()?;
+        Ok(admission::newest(group.iter())?.cloned())
+    }
     /// Prefer the latest live status. Return a single stream, then oldest
     /// backlog, bounded independently of retained volume and link downtime.
     pub fn batch(&self, link: Link, limit: usize) -> Result<Vec<Event>> {
@@ -777,7 +794,7 @@ fn trial(
     let m = &t.metadata;
     require(
         s.trial.is_none()
-            && p.ready()
+            && p.activation_ready()
             && !s.aborted
             && !s.helm_fault
             && p.authority_epoch == s.epoch
@@ -873,10 +890,16 @@ impl Edge {
                     )
                 }
                 "command" => {
+                    if !t.is_stop() {
+                        t.verify_status_binding(
+                            &self.local_status()?.ok_or("no local status")?,
+                            now,
+                        )?;
+                    }
                     control(s, t, p)?;
                     Receipt::new(
                         "applied",
-                        "simulated command recorded, no motion authority",
+                        "command recorded, actuator response unconfirmed",
                         0,
                     )
                 }

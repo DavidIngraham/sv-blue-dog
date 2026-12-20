@@ -166,7 +166,7 @@ function ledger() {
           ) => `<button class="member ${v.id === state.focus ? "selected" : ""}" data-vessel="${esc(v.id)}" data-tip="${esc([v.caption, v.mode, v.sample?.payload?.link_reason, age(v) + " since fix", ...v.faults].filter(Boolean).join(" · "))}">
  ${vessel(v)}<span class="name">${esc(v.name)} <em>${hdg(state.public ? v.heading : v.course)}</em></span>
  <span class="charge">${state.public ? fmt(v.speed, 2) : fmt(v.charge, 0)}</span><span class="age ${v.stale ? "amber" : ""}">${age(v)}</span>
- <span class="status ${v.stale || v.faults.length ? "amber" : ""}">${v.faults.length ? '<i class="rx-alert">!</i>' : ""}${esc(v.mode)}</span><span class="link ${v.age > 30 ? "amber" : ""}">${v.age > 30 ? "! " : ""}${esc(v.link)}</span></button>`,
+ <span class="status ${v.stale || v.faults.length ? "amber" : ""}">${v.faults.length ? '<i class="rx-alert">!</i>' : ""}${esc(!v.stale && v.rail || v.mode)}</span><span class="link ${v.age > 30 ? "amber" : ""}">${v.age > 30 ? "! " : ""}${esc(v.link)}</span></button>`,
         )
         .join("") || "<em>No vessels</em>",
   );
@@ -547,7 +547,7 @@ async function initDeck(storageKey, adapter) {
   hooks = adapter;
   key = storageKey;
   const station = document.querySelector("#station");
-  station.innerHTML = workspace(state.public);
+  station.innerHTML = workspace(state.public, state.demo);
   let prefs = {};
   try {
     prefs = JSON.parse(localStorage.getItem(key)) || {};

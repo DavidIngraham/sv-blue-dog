@@ -329,11 +329,22 @@ impl Navigator {
         if self.log.inhibited_ms.is_some() {
             return Fault::Stale;
         }
+        self.log.inhibited_ms = Some(now);
+        let fault = self.drift_check(map, b, now);
+        if fault != Fault::None {
+            return fault;
+        }
+        self.log.reason = 14; // no reviewed drift-only leg after loss of sensing
+        Fault::Stale
+    }
+
+    /// Assess passive drift during a deliberate stop or loss of guidance.
+    /// No waypoint or active command is needed to monitor clearance.
+    pub(crate) fn drift_check(&mut self, map: &Chart, b: Option<&Belief>, now: u64) -> Fault {
         let p = map.p;
         let utc = p.start.saturating_add(now / 1000);
         let floor = self.floor(p, now);
         let log = &mut self.log;
-        log.inhibited_ms = Some(now);
         log.online = self.level.is_some_and(|l| utc < l.expires);
         log.level_age_s = self.level.map(|l| utc.saturating_sub(l.observed));
         log.observed_stage_m = self.level.map(|l| l.stage);
@@ -380,8 +391,7 @@ impl Navigator {
             log.reason = hazard;
             return Fault::Domain;
         }
-        log.reason = 14; // no reviewed drift-only leg
-        Fault::Stale
+        Fault::None
     }
     /// Reject future, expired, mismatched and replayed reports without replacing a good one.
     pub fn receive(&mut self, p: Policy, l: Level, utc: u64) -> bool {

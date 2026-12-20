@@ -1,11 +1,7 @@
 //! Positive field lists for River Watch. No raw payload or JSON merge is safe.
 use super::*;
 
-pub fn fix(p: &Value) -> bool {
-    p["datum"] == "WGS84"
-        && p["lat_deg"].as_f64().is_some_and(|x| x.abs() <= 90.)
-        && p["lon_deg"].as_f64().is_some_and(|x| x.abs() <= 180.)
-}
+pub use blue_edge::admission::fix;
 
 /// Only a newly accepted explicitly valid observation is auto-published.
 /// An older status may still be reviewed by an authorized administrator.

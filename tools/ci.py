@@ -52,6 +52,7 @@ INSTALLED = (
     "projects/power_distribution/cad/README.md",
 )
 SCIENCE = "tests/tooling/runtime/test_science.py"
+COMMAND_BOUNDARY = "tests/tooling/runtime/test_command_boundary.py"
 RUDDER = "projects/hull/tests/test_rudder.py"
 SHAFTS = "projects/servo/tests/test_cartridges.py"
 TWIN = "projects/hull/tests/test_sailing_twin.py"
@@ -130,6 +131,11 @@ def plan(paths, *, complete=False, nightly=False):
     public = hardware = native = peripherals = shore = False
     focused = set()
     for name in paths:
+        if name in (COMMAND_BOUNDARY, "tools/boat_analysis/science.py"):
+            # Challenge the same endpoints in both deployments as in the model.
+            shore = public = True
+            if name == COMMAND_BOUNDARY:
+                continue
         for check, dependencies in TRIAL_INPUTS.items():
             if name == check or name in dependencies:
                 focused.add(check)
@@ -182,6 +188,9 @@ def plan(paths, *, complete=False, nightly=False):
                 "models/science/mission.sysml",
                 "models/science/updates.sysml",
                 "models/science/requirements.sysml",
+                "models/science/command-boundary.sysml",
+                "models/science/sources.json",
+                "models/vehicle/architecture/interfaces.sysml",
                 "projects/sailing/Cargo.toml",
                 "projects/sailing/src/river/browser.rs",
                 "projects/sailing/src/river/loiter.rs",
@@ -288,6 +297,8 @@ def plan(paths, *, complete=False, nightly=False):
             continue
         else:
             broad = True
+    if shore or broad:
+        focused.add(COMMAND_BOUNDARY)
     if broad:
         focused.update((SCIENCE, TWIN, WIND, SOLAR, REACH, REGION, RUDDER))
         focused.update(ENDURANCE)

@@ -124,7 +124,7 @@ async function deliver(m, channel, extra, initial) {
   const delivery = m.selector.exchange(channel, drop);
   if (drop) m.dropped++;
   const preview =
-    m.preview && delivery.link !== "Offline"
+    !initial && !extra.restart && m.preview && delivery.link !== "Offline"
       ? await w.send({ op: "preview", id, preview: m.preview })
       : undefined;
   const result = await fleet({
@@ -136,14 +136,13 @@ async function deliver(m, channel, extra, initial) {
     preview,
     events: m.events,
     epoch: m.edge?.boot_epoch,
-    bench: s.bench,
     ...extra,
   });
   m.events = [];
   m.edge = result.status;
   m.cycle++;
   m.preview =
-    result.preview ?? (delivery.link === "Offline" ? m.preview : null);
+    result.preview ?? (delivery.link === "Offline" && !initial && !extra.restart ? m.preview : null);
   m.last = result;
   if(result.radio?.gateway)m.gateway.latest=result.radio.gateway;
   m.fault = null;
@@ -153,6 +152,7 @@ async function deliver(m, channel, extra, initial) {
     op: "accept",
     status: m.edge,
     initial,
+    reset: extra.condition_reset === true,
     now: stationNow(),
   });
   return delivery.link === "LoRa" ? result.radio?.airtime_ms : 0;
@@ -178,7 +178,6 @@ function settingsFor(id, data) {
     lora: true,
     delay: 0,
     loss: 0,
-    bench: false,
     nav: null,
   };
 }
@@ -280,6 +279,12 @@ export async function mountSimulator(root, user, { focus, vessels }) {
       group.set(id, modem(id, pool[i % count], settingsFor(id, data), gateway)),
     );
     const all = [...group.values()];
+    // A loaded exercise is a new controller boot. Never seed another
+    // startup passage for an existing journal, even with tied reports.
+    const previous = await fleet({ op: "snapshot", limit: 1 });
+    const restarting = previous.vessels
+      .filter(v => v.history.length || v.sequence || v.tasks.length)
+      .map(v => v.id);
     const first = await Promise.all(
       pool.map((w) =>
         w.send({
@@ -287,6 +292,7 @@ export async function mountSimulator(root, user, { focus, vessels }) {
           module,
           data: { jobs: data.jobs, batch: data.batch, meta: data.meta, service: data.service },
           hulls: all.filter((m) => m.w === w).map((m) => m.settings),
+          restarting,
           now: stationNow(),
         }),
       ),
@@ -348,12 +354,10 @@ export async function mountSimulator(root, user, { focus, vessels }) {
       draw();
     }
     choose(group.has(focus) ? focus : ids[0]);
-    const previous = await fleet({ op: "snapshot", limit: 1 });
     await Promise.all(
       all.map(async (m) => {
-        const seen = previous.vessels.find((v) => v.id === m.id)?.status;
-        m.rebooted = !!seen;
-        await transport(m, seen ? { restart: true } : {}, true);
+        m.rebooted = restarting.includes(m.id);
+        await transport(m, m.rebooted ? { condition_reset: true } : {}, true);
         await transport(m);
       }),
     );
@@ -534,9 +538,14 @@ export async function mountSimulator(root, user, { focus, vessels }) {
               settings: next,
               now: stationNow(),
             });
+            try {
+              await transport(m, { condition_reset: true }, true);
+            } catch (error) {
+              await m.w.send({ op: "discard", id });
+              throw error;
+            }
             m.local = state;
             Object.assign(s, next);
-            m.preview = null;
             m.rebooted = true;
             for (const other of all) {
               other.prev = null;
@@ -545,7 +554,6 @@ export async function mountSimulator(root, user, { focus, vessels }) {
             }
             spacing(all);
             if (id === selected) choose(id);
-            await transport(m, { restart: true }, true);
           } finally {
             m.paused = false;
           }
@@ -568,11 +576,13 @@ export async function mountSimulator(root, user, { focus, vessels }) {
         if (sample) m.events.push(await m.w.send({ op: "sample", sample, id }));
         if (kind) {
           if (user.static || user.role !== "admin")
-            throw Error("Local signed bench only");
+            throw Error("Hosted demo administrator required");
           const { draft } = await import("./draft.js");
           await draft(kind, id, m.edge, data);
         }
         const extra = {};
+        if (boot && (user.static || user.role !== "admin"))
+          throw Error("Hosted demo administrator required");
         if (boot === "restart") {
           extra.restart = true;
           m.rebooted = true;

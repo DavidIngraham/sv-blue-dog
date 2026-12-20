@@ -71,6 +71,7 @@ def test_unknown_and_shared_changes_run_all_release_checks(paths):
         ci.REACH,
         ci.REGION,
         ci.RUDDER,
+        ci.COMMAND_BOUNDARY,
         *ci.ENDURANCE,
         *ci.TRIAL_INPUTS,
     }
@@ -108,7 +109,7 @@ def test_scheduled_runs_cover_all_domains(mode):
             False,
             {ci.SCIENCE, ci.TWIN, ci.SOLAR},
         ),
-        ("projects/sailing/src/lib.rs", False, True, {ci.TWIN}),
+        ("projects/sailing/src/lib.rs", False, True, {ci.TWIN, ci.COMMAND_BOUNDARY}),
         (
             "projects/sailing/src/river/integrated.rs",
             False,
@@ -158,7 +159,11 @@ def test_peripheral_firmware_is_independent_of_web(path):
 def test_reach_and_firmware_overlap():
     """Rebuild for installed inputs and run only the affected target checks."""
     reach = ci.plan(["evidence/course/hood-lyle/sources.json"])
-    assert reach["site"] and set(reach["focused"].split()) == {ci.REACH, ci.REGION}
+    assert reach["site"] and set(reach["focused"].split()) == {
+        ci.REACH,
+        ci.REGION,
+        ci.COMMAND_BOUNDARY,
+    }
     for target in [
         "tools/boat_analysis/environment/region.py",
         "projects/sailing/src/columbia.rs",
@@ -302,6 +307,11 @@ def test_pages_workflow_keeps_full_checks_off_pushes(workflow):
     assert public["if"] == "steps.plan.outputs.site == 'true'"
     assert "check_public_site" in public["run"]
     assert "projects/shore/web/tests/pages.mjs" in public["run"]
+    assert "steps.plan.outputs.shore" in public["run"]
+    assert (
+        "pages.mjs build/site build/analysis/browser/pages/commands commands"
+        in public["run"]
+    )
     assert "projects/shore/web/tests/experiments.mjs" in public["run"]
     assert "twin-check.mjs build/analysis/shore/research" in public["run"]
     assert "build/site/solar.html" not in public["run"]
@@ -422,6 +432,9 @@ def test_local_kicad_tables_resolve():
     [
         "projects/shore/edge/src/lib.rs",
         "projects/shore/station/src/application.rs",
+        "models/science/command-boundary.sysml",
+        "models/vehicle/architecture/interfaces.sysml",
+        ci.COMMAND_BOUNDARY,
         "tools/shore/fleet.sh",
         "projects/shore/web/tests/station.mjs",
     ],
@@ -430,8 +443,11 @@ def test_shared_station_inputs_build_both_demos(path):
     """Rebuild public clients on changes to their shared Rust or JS sources."""
     plan = ci.plan([path])
     assert plan["shore"] and plan["site"] and not plan["peripherals"]
+    assert ci.COMMAND_BOUNDARY in plan["focused"].split()
+    assert ci.COMMAND_BOUNDARY in testing.inventory()
     private = ci.plan(["projects/shore/server/Cargo.toml"])
     assert private["shore"] and not private["site"]
+    assert ci.COMMAND_BOUNDARY in private["focused"].split()
     assert ci.plan([path, "docs/architecture.md"])["site"]
     assert ci.plan(["projects/sailing/src/region.rs"])["shore"]
     assert ci.plan(["projects/sailing/src/river/loiter.rs"])["shore"]

@@ -113,12 +113,51 @@ pub extern "C" fn loiter() -> *const u8 {
 
 #[no_mangle]
 pub extern "C" fn steer() -> *const u8 {
+    helm_request(true)
+}
+
+#[no_mangle]
+pub extern "C" fn preview_steer() -> *const u8 {
+    helm_request(false)
+}
+
+fn helm_request(commit: bool) -> *const u8 {
     write(RUN.with_borrow_mut(|slot| {
-        let helm = BYTES
+        let helm: Helm = BYTES
             .with_borrow(|data| serde_json::from_slice(data))
             .map_err(|_| "Invalid helm request")?;
-        let result = slot.as_mut().ok_or("No active trial")?.schedule(helm)?;
-        GOAL.with_borrow_mut(|slot| *slot = None);
+        let sim = slot.as_mut().ok_or("No active trial")?;
+        let result = sim.check_change(helm)?;
+        if matches!(helm, Helm::Route) && !matches!(sim.ctrl.helm, Helm::Route) {
+            return Err("A new guarded objective is required");
+        }
+        if sim.trip.is_some() && !matches!(helm, Helm::Route) {
+            // A short manual grant needs its own clearance and return basis.
+            // Use the chart guard's 2 s lead + 6 s look-ahead as a reference
+            // distance. The guard separately sweeps momentum and current on
+            // every tick. This check point is never an arrival objective.
+            let b = sim.ctrl.inputs.at(sim.elapsed);
+            let heading = match helm {
+                Helm::Heading { yaw } => yaw,
+                Helm::Manual { .. } => b.yaw,
+                _ => unreachable!(),
+            };
+            let p = sim.job.reach.as_ref().unwrap().policy;
+            let distance = 8. * p.progress.max(b.vx.hypot(b.vy));
+            let target = [
+                b.x + distance * heading.cos(),
+                b.y + distance * heading.sin(),
+            ];
+            let decision = sim.guarded_leg(target, commit, 0., None)?;
+            if decision["permitted"] != true {
+                return Ok(json!({"error":format!("BD02 veto {}",decision["reason"])}));
+            }
+        }
+        if commit {
+            // Replace the reference leg's scheduled change at the same tick.
+            sim.schedule(helm)?;
+            GOAL.with_borrow_mut(|slot| *slot = None);
+        }
         Ok(json!(result))
     }))
 }
@@ -135,21 +174,35 @@ pub extern "C" fn advance(target_ms: u32, inhibit: u32) -> *const u8 {
         GOAL.with_borrow_mut(|slot| {
             let target = u64::from(target_ms);
             if inhibit != 0 {
-                // A latched stop removes the actuator grant. Wind, swell,
-                // drift, sensing, energy use and chart hazards keep evolving.
+                // Cancel before even a zero-time read. Withdrawing the
+                // external inhibit cannot reissue a cancelled grant.
                 *slot = None;
-                while sim.elapsed < target && sim.terminal.is_none() {
-                    sim.io.output = Output::default();
-                    sim.advance();
+                sim.job.changes.truncate(sim.next_change);
+                if let Some(trip) = &mut sim.trip {
+                    if trip.active_leg().is_some() {
+                        trip.cancel();
+                        let log = &mut sim.navigator.log;
+                        log.route = Default::default();
+                        log.return_route = Default::default();
+                        log.projection = None;
+                        log.return_wh = 0.;
+                        log.outward_wh = 0.;
+                    }
                 }
-                sim.io.output = Output::default();
+                sim.stats.steady_since = None;
+                sim.io.output = sim.ctrl.hold(sim.elapsed);
+                sim.advance_to(target);
             } else if let Some(goal) = slot {
                 goal.advance_to(sim, target);
             } else {
                 sim.advance_to(target);
             }
         });
-        let leg = sim.trip.as_ref().and_then(|t| t.active_leg());
+        let leg = sim
+            .trip
+            .as_ref()
+            .filter(|_| matches!(sim.ctrl.helm, Helm::Route))
+            .and_then(|t| t.active_leg());
         let goal = GOAL.with_borrow(|slot| slot.as_ref().map(|g| g.report(sim.elapsed)));
         let value = json!({"frame":sim.snapshot(),"received":sim.io.log,"leg":leg,"goal":goal,
             "eligible":sim.stats.samples.len(),"metrics":sim.terminal.map(|_|sim.metrics())});

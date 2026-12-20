@@ -21,6 +21,7 @@ def test_repository_markdown_links_resolve():
         ROOT / "projects/shore/API.md",
         ROOT / "projects/shore/web/README.md",
         ROOT / "projects/shore/edge/README.md",
+        *ROOT.joinpath("reviews", "fleet_gcs").glob("*.md"),
         *ROOT.joinpath("reviews", "sea_trials").glob("*.md"),
         *ROOT.joinpath("projects").glob("*/cad/**/*.md"),
         *ROOT.joinpath("projects").glob("*/analysis/**/*.md"),

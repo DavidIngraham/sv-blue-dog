@@ -69,10 +69,11 @@ pub fn start(home: &Path, demo: bool) -> Setup<Keys> {
     private(home)?;
     let mut db = open(home)?;
     migrate(&mut db, false)?;
-    if db.query_row("SELECT demo FROM station WHERE id=1", [], |r| {
-        r.get::<_, bool>(0)
-    })? != demo
-    {
+    let (mode, offset): (bool, i64) =
+        db.query_row("SELECT demo,utc_offset FROM station WHERE id=1", [], |r| {
+            Ok((r.get(0)?, r.get(1)?))
+        })?;
+    if mode != demo || (!mode && offset != 0) {
         return Err("station mode mismatch, never share real data with a demo".into());
     }
     if demo {

@@ -7,6 +7,7 @@ use serde::{Deserialize, Serialize};
 use serde_json::{Value, json};
 use sha2::{Digest, Sha256};
 use std::fmt::Write;
+pub mod admission;
 #[cfg(feature = "sqlite")]
 mod journal;
 mod pose;
@@ -188,6 +189,9 @@ pub struct Keys {
 #[derive(Clone, Copy, Debug, Default)]
 pub struct Permit {
     pub authority_epoch: u64,
+    /// Positive evidence from local navigation admission. Does not select
+    /// a firmware slot or attest that interrupting service is safe.
+    pub motion_ready: bool,
     pub inventory_complete: bool,
     pub compatible: bool,
     pub sole_owner: bool,
@@ -205,6 +209,7 @@ impl Permit {
     pub fn bench(epoch: u64) -> Self {
         Self {
             authority_epoch: epoch,
+            motion_ready: true,
             inventory_complete: true,
             compatible: true,
             sole_owner: true,
@@ -216,11 +221,23 @@ impl Permit {
             helm_fault: false,
         }
     }
-    fn ready(self) -> bool {
+    #[cfg(feature = "sqlite")]
+    fn activation_ready(self) -> bool {
         self.inventory_complete
             && self.compatible
             && self.sole_owner
             && self.safe_to_interrupt
+            && self.power_qualified
+            && self.reserve_protected
+            && self.local_recovery_ready
+            && self.dependencies_available
+            && !self.helm_fault
+    }
+
+    fn movement_ready(self) -> bool {
+        self.motion_ready
+            && self.inventory_complete
+            && self.compatible
             && self.power_qualified
             && self.reserve_protected
             && self.local_recovery_ready
@@ -248,8 +265,10 @@ pub fn authorize_command(
         "unowned, wrong epoch or replayed command",
     )?;
     let action = text(m, "command")?;
-    let stop = action == "abort" || (action == "mode" && m["args"]["mode"] == "hold");
-    require(stop || (p.ready() && !inhibited), "steering inhibited")?;
+    require(
+        t.is_stop() || (p.movement_ready() && !inhibited),
+        "steering inhibited",
+    )?;
     Ok(match action {
         "abort" => "hold",
         "mode" => text(&m["args"], "mode")?,
@@ -314,7 +333,94 @@ fn exact(value: &Value, labels: &str) -> Result<()> {
     )
 }
 
+/// Stable identity of the status used to review a movement. New position
+/// samples can arrive during a review, but neither a new chart nor a new
+/// controller instance inherits its authorization. Unknown optional fields
+/// stay null on thin links. The acquisition timestamp is tested separately.
+pub fn status_binding(e: &Event, last_seq: u64) -> Value {
+    let p = &e.payload;
+    json!({"config_id":e.config_id, "authority_epoch":p["boot_epoch"],
+        "clock_id":e.clock_id, "epoch":e.epoch, "source_id":e.source_id,
+        "chart_revision":p["chart_revision"],"chart_sha256":p["chart_sha256"],
+        "level_digest":p["level_digest"], "last_seq":last_seq})
+}
+
+pub fn binding_digest(binding: &Value) -> String {
+    let mut canonical = binding.clone();
+    canonical.sort_all_objects();
+    sha256(canonical.to_string().as_bytes())
+}
+
 impl Task {
+    /// Compare a fleet command with local observations only. Callers must
+    /// also check signature, time, enrollment, sequence and local safety.
+    /// A newly queued movement cannot use the legacy unbound envelope.
+    pub fn verify_status_binding(&self, e: &Event, now: u64) -> Result<()> {
+        require(
+            self.kind == "command"
+                && !self.is_stop()
+                && self.vessel_id == e.vessel_id
+                && e.kind == "status"
+                && e.schema == "blue.status.v1"
+                && self.metadata["config_id"] == e.config_id
+                && self.metadata["authority_epoch"] == e.payload["boot_epoch"],
+            "wrong local control identity",
+        )?;
+        let prior = num(&self.metadata, "seq")?
+            .checked_sub(1)
+            .ok_or("invalid command sequence")?;
+        let action = if self.metadata["command"] == "mode" {
+            &self.metadata["args"]["mode"]
+        } else {
+            &self.metadata["command"]
+        };
+        admission::check_status(
+            now,
+            &self.vessel_id,
+            e,
+            action.as_str().ok_or("missing action")?,
+        )?;
+        let expected = binding_digest(&status_binding(e, prior));
+        require(
+            self.metadata["status_binding_sha256"] == expected,
+            "recipient, boot or chart changed",
+        )
+    }
+    /// A stop bypasses the navigation check only. Ownership, authentication,
+    /// expiry, configuration, boot and monotonic command order still apply.
+    pub fn is_stop(&self) -> bool {
+        self.kind == "command"
+            && (self.metadata["command"] == "abort"
+                || (self.metadata["command"] == "mode" && self.metadata["args"]["mode"] == "hold"))
+    }
+    /// A stop can bypass an outstanding guidance preview, never ownership,
+    /// authentication, the physical link budget or a latched inhibition.
+    pub fn command_priority(&self) -> radio::Priority {
+        if self.is_stop() {
+            if self.metadata["command"] == "abort" {
+                radio::Priority::Abort
+            } else {
+                radio::Priority::Hold
+            }
+        } else if self.kind == "command" {
+            radio::Priority::Urgent
+        } else {
+            radio::Priority::Idle
+        }
+    }
+
+    /// Station-only cancellation, distinct from a vessel receipt. The
+    /// caller checks that the earlier task is still outstanding. Neither
+    /// an old-boot task nor a latent preview can be resumed on reconnect.
+    pub fn supersedes(&self, prior: &Task) -> bool {
+        self.is_stop()
+            && prior.kind == "command"
+            && prior.vessel_id == self.vessel_id
+            && prior.id < self.id
+            && (self.metadata["authority_epoch"] != prior.metadata["authority_epoch"]
+                || self.metadata["config_id"] != prior.metadata["config_id"]
+                || self.command_priority() >= prior.command_priority())
+    }
     fn role(&self) -> Result<&'static str> {
         match self.kind.as_str() {
             "command" => Ok("command"),
@@ -362,7 +468,16 @@ impl Task {
         }
         match self.kind.as_str() {
             "command" => {
-                exact(m, "config_id authority_epoch seq command args")?;
+                if m.get("status_binding_sha256").is_some() {
+                    require(!self.is_stop(), "unexpected stop binding")?;
+                    exact(
+                        m,
+                        "config_id authority_epoch seq command args status_binding_sha256",
+                    )?;
+                    unhex::<32>(text(m, "status_binding_sha256")?)?;
+                } else {
+                    exact(m, "config_id authority_epoch seq command args")?;
+                }
                 let a = &m["args"];
                 match text(m, "command")? {
                     "abort" => exact(a, "")?,

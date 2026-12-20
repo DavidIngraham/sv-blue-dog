@@ -688,7 +688,7 @@ export function mountChart({
         const v = fleet.find((v) => v.id === id),
           q = assignment.preview?.results.find((q) => q.vessel_id === id);
         const color =
-          q?.state === "rejected"
+          q?.state === "rejected" || assignment.changed?.has(id)
             ? "#ff9270"
             : assignment.preview
               ? "#65e6cb"

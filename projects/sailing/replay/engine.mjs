@@ -21,7 +21,7 @@ export async function engine(binary) {
     start: (batch) => send(e.start, batch),
     preview: (batch) => send(e.preview, batch),
     score: (batch) => send(e.score, batch),
-    steer: (helm) => send(e.steer, helm),
+    steer: (helm, commit = true) => send(commit ? e.steer : e.preview_steer, helm),
     objective: (target, commit = false) => send(e.objective, [target, commit]),
     loiter: (center, radius, dwell, commit = false) =>
       send(e.loiter, [center, radius, dwell, commit]),

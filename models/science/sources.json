@@ -32,6 +32,7 @@
   "science/research.sysml",
   "science/hab-documents.sysml",
   "science/updates.sysml",
+  "science/command-boundary.sysml",
   "science/passage.sysml",
   "science/fairing.sysml",
   "science/keels.sysml"

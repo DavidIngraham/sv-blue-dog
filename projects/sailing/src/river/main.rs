@@ -901,6 +901,7 @@ impl Simulation {
                     .as_ref()
                     .is_some_and(|e| e.recovered && self.elapsed % self.c.control_ms == 0)
             {
+                let holding = matches!(self.ctrl.helm, Helm::Hold);
                 self.ctrl = Self::controller(
                     &self.c,
                     &self.job,
@@ -913,6 +914,9 @@ impl Simulation {
                     self.io.record,
                 )
                 .expect("validated trial");
+                if holding {
+                    self.io.output = self.ctrl.hold(self.elapsed);
+                }
                 self.navigator.restart(self.io.record.lost);
                 x.restarted = true;
             }

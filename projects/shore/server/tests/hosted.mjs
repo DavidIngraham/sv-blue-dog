@@ -1,9 +1,13 @@
 // Exercise a real, disposable production-profile Rust station, never an operator
 // volume. Run from the checkout root with the executable path as argument.
 // A packaged executable uses only its own web/Cesium/geography directories.
+// On Windows, an absolute Linux executable path starts the source checkout
+// via the same disposable WSL helper as fleet.mjs. The optional third
+// argument selects a Linux or repo-relative geography directory.
 import assert from "node:assert/strict";
 import { spawn, execFileSync } from "node:child_process";
 import { once } from "node:events";
+import { createInterface } from "node:readline";
 import { randomBytes } from "node:crypto";
 import { existsSync, mkdtempSync, rmSync, mkdirSync } from "node:fs";
 import { createServer } from "node:net";
@@ -14,36 +18,56 @@ import { chromium } from "../../../sailing/replay/node_modules/playwright-core/i
 import { publicFile, readOnly, download, terrainVisible } from "../../web/tests/watch-public.mjs";
 
 assert(process.argv[2], "node projects/shore/server/tests/hosted.mjs /path/to/blue-shore [report directory]");
-const exe = resolve(process.argv[2]);
+const wsl = process.platform === "win32" && process.argv[2].startsWith("/");
+const exe = wsl ? process.argv[2] : resolve(process.argv[2]);
 const bundle = dirname(exe);
-const packaged = existsSync(join(bundle, "SHA256SUMS"));
+const packaged = !wsl && existsSync(join(bundle, "SHA256SUMS"));
 const web = packaged ? join(bundle, "web") : resolve("projects/shore/web");
 const out = resolve(process.argv[3] ?? "build/analysis/shore/hosted");
 mkdirSync(out, { recursive: true });
 const local = "127.0.0.1";
-const sock = createServer().listen(0, local);
-await once(sock, "listening");
-const addr = local + ":" + sock.address().port;
-sock.close();
-await once(sock, "close");
-const origin = "http://" + addr;
-const volume = mkdtempSync(join(tmpdir(), "blue-watch-"));
-const data = ["--data", join(volume, "station")];
 const password = randomBytes(32).toString("hex");
-let service, browser;
+let service, browser, origin, volume;
 
-async function start() {
+async function localStation() {
+  const sock = createServer().listen(0, local);
+  await once(sock, "listening");
+  const addr = local + ":" + sock.address().port;
+  sock.close();
+  await once(sock, "close");
+  origin = "http://" + addr;
+  volume = mkdtempSync(join(tmpdir(), "blue-watch-"));
+  const data = ["--data", join(volume, "station")];
   execFileSync(exe, ["init", ...data, "--admin", "owner", "--password-stdin"], { input: password + "\n" });
   const args = ["serve", ...data, "--listen", addr, "--http-local", "--web", web,
     "--brand", resolve(packaged ? bundle : ".", "brand")];
   if (packaged) args.push("--cesium", join(bundle, "cesium"), "--geography", join(bundle, "geography"));
   service = spawn(exe, args, { stdio: ["ignore","ignore","inherit"] });
+}
+
+async function wslStation() {
+  service = spawn("wsl.exe", ["-d", "Ubuntu-24.04", "--", "python3",
+    "projects/shore/web/tests/serve.py"], {stdio:["pipe","pipe","inherit"]});
+  const lines = createInterface({input:service.stdout});
+  const geography = (process.argv[4] || "build/analysis/shore/geography").replaceAll("\\","/");
+  service.stdin.write(JSON.stringify({password, binary:exe, private:true, geography}) + "\n");
+  const port = await Promise.race([
+    once(lines,"line").then(([value]) => Number(value)),
+    once(service,"exit").then(() => {throw Error("WSL station exited during startup");}),
+  ]);
+  lines.close();
+  assert(Number.isInteger(port) && port>0 && port<=65535, "invalid WSL port");
+  origin = "http://" + local + ":" + port;
+}
+
+async function start() {
+  await (wsl ? wslStation() : localStation());
   for (let i = 0; i < 100; i++) {
     assert.equal(service.exitCode, null, "Rust station stopped during startup");
     try {
       const response = await fetch(origin + "/api/v1/public/tracks");
       assert(response.ok);
-      assert.equal(response.headers.get("x-blue-terrain"), packaged ? "1" : "0");
+      assert.equal(response.headers.get("x-blue-terrain"), packaged || wsl ? "1" : "0");
       assert.deepEqual((await response.json()).tracks, []);
       return;
     } catch (e) {
@@ -108,7 +132,7 @@ async function run() {
   await page.screenshot({path:join(out,"hosted-empty.png")});
   for (const path of ["/sim/", "/sim/engine.js", "/sim/cartridge.json", "/sim/experiments.js",
     "/public.js", "/map.js", "/recording.json", "/station-worker.js", "/blue_station.wasm",
-    "/ops/private.js", "/web/ops/index.html", "/tests/pages.mjs", "/ops/entry.js.map",
+    "/ops/private.js", "/ops/simulator.js", "/web/ops/index.html", "/tests/pages.mjs", "/ops/entry.js.map",
     "/geography/traffic.json", "/api/v1/sim/step"])
     assert.equal((await guest.request.get(origin+path)).status(), 404, path);
   for (const path of ["events","session","tasks","vessels","devices","audit","device/tasks"])
@@ -119,11 +143,26 @@ async function run() {
   await login.locator('input[type="password"]').waitFor();
   assert.equal(await login.locator('#station[data-view="public"]').count(),0);
   await login.close();
-  const user = await call(owner,"session",{username:"owner",password});
+  const user = await call(owner,"session",{username:wsl ? "reviewer" : "owner",password});
   assert.equal(user.demo,false);
   const csrf = {"X-CSRF-Token":user.csrf};
   const vessel_id="sc01", source_id="vc1";
   await call(owner,"vessels",{vessel_id,label:"private-roster-name"},csrf);
+  const field = await owner.newPage();
+  const leaks = [];
+  field.on("request", req => {
+    const path = new URL(req.url()).pathname;
+    if (path === "/ops/simulator.js" || path.startsWith("/sim/") || path.startsWith("/api/v1/sim/"))
+      leaks.push(path);
+  });
+  field.on("pageerror", e => leaks.push(e.message));
+  await field.goto(origin + "/ops/?mode=sim&profile=platform&experiment=solar&boats=3#Simulation");
+  await field.locator("#station #top").waitFor();
+  await field.locator("#manifest .member").first().waitFor();
+  assert.equal(await field.locator("#manifest .member").count(),1);
+  assert.equal(await field.locator('#simulation,#sim-body,[data-view="sim"],#preview').count(),0);
+  assert.deepEqual(leaks,[]);
+  await field.close();
   const token = (await call(owner,"devices",{vessel_id,source_id,scope:"telemetry"},csrf)).token;
   const base={vessel_id,source_id,config_id:"SC-01-PV2-960",clock_id:"gnss",epoch:12};
   const acquired = user.station_utc - 505;
@@ -154,7 +193,7 @@ async function run() {
   const csv = await download(page,"#watch-csv");
   assert(csv.includes("wind_speed") && csv.includes("8.3"));
   assert.equal((await page.locator("body").innerText()).includes("private-"),false);
-  if (packaged) {
+  if (packaged || wsl) {
     await page.locator("#terrain").click();
     await terrainVisible(page);
   }
@@ -192,8 +231,10 @@ try {
 } finally {
   if (browser) await browser.close();
   if (service && service.exitCode === null) {
-    service.kill();
-    await once(service, "exit");
+    const closed = once(service, "exit");
+    if (wsl) service.stdin.end("\n");
+    else service.kill();
+    await closed;
   }
-  rmSync(volume, {recursive:true,force:true});
+  if (volume) rmSync(volume, {recursive:true,force:true});
 }

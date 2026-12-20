@@ -8,6 +8,8 @@
 
 The [inhibited station rehearsal](rehearsal.py) launches fresh Rust processes in temporary directories, with separate operator, telemetry and control roles. Its clocks, inputs and outcomes are deliberately separate.
 
+The table preserves the recorded run. To repeat the chart case with the [current command interfaces](../../models/science/command-boundary.sysml), the rehearsal builds the server's Rust unit-test executable and invokes only `chart_station` on loopback. Its test clock starts at 1,800,000,000 UTC seconds so the original chart remains in scope. The disposable process uses field login and device routes with fresh keys. The ordinary server has no test clock entry point. The hosted browser demonstration has no device enrollment. The rehearsal reports the test executable digest separately from the ordinary station and inhibited controller.
+
 | Path | Evidence | Unresolved boundary |
 |---|---|---|
 | Production-mode service, no connected charts or sensors | Five private records plus five duplicate deliveries. HOLD applied, an ABORT for the previous boot was rejected, a new ABORT applied and a short HOLD applied. Four terminal receipts remained after retries. Independent station and controller restarts retained the inhibition. No fix went public. | Loopback only. Test credentials, file-backed control records and missing observations do not exercise a gateway or real protection circuits. |

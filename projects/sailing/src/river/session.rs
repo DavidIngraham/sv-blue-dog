@@ -13,6 +13,7 @@ impl Change {
     fn valid(self) -> bool {
         match self.helm {
             Helm::Route => true,
+            Helm::Hold => false,
             Helm::Manual { rudder, sail } => rudder.abs() <= 0.52 && sail.abs() <= 1.57,
             Helm::Heading { yaw } => yaw.abs() <= core::f32::consts::PI,
         }
@@ -44,7 +45,7 @@ impl Simulation {
         }
     }
 
-    pub(super) fn schedule(&mut self, helm: Helm) -> Result<Change, &'static str> {
+    pub(super) fn check_change(&self, helm: Helm) -> Result<Change, &'static str> {
         let period = self.c.control_ms;
         let change = Change {
             at_ms: (self.elapsed / period + 1) * period,
@@ -58,6 +59,11 @@ impl Simulation {
         {
             return Err("Cannot steer this trial at the next grant");
         }
+        Ok(change)
+    }
+
+    pub(super) fn schedule(&mut self, helm: Helm) -> Result<Change, &'static str> {
+        let change = self.check_change(helm)?;
         self.job.changes.truncate(self.next_change);
         self.job.changes.push(change);
         Ok(change)

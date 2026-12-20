@@ -3,6 +3,65 @@ import { $, esc } from "./display.js";
 // Same-origin station requests. CSRF state lives only in this page instance.
 let offset = 0;
 export const now = () => Math.floor(Date.now() / 1000) + offset;
+const faults = new Map([
+  ["Helm", "Helm fault latched"],
+  ["Latched steering overload", "Helm fault latched"],
+  ["Inhibit", "Motion inhibited"],
+  ["Recovery", "Recovery required"],
+  ["Reserve", "Energy reserve protected"],
+  ["Safety", "Safety limit reached"],
+  ["Stale", "Stale control inputs"],
+  ["Servo", "Servo fault"],
+  ["Turn", "Turn failed"],
+  ["Domain", "Navigation limit reached"],
+  ["Deadline", "Control deadline missed"],
+  ["Ingress", "Water ingress reported"],
+  ["Detector", "Detector fault"],
+  ["Abort", "Abort latched"],
+  ["Emergency", "Emergency stop latched"],
+  ["Wind sensor", "Wind sensor fault"],
+  ["Cat-M", "Cat-M fault"],
+  ["ambiguous control status", "Ambiguous control status · conflicting reports"],
+]);
+// Describe both stored BD02 verdicts and the current controller's fault list.
+// Keep the original decision and packet unchanged, including unknown reasons.
+export function commandDetail(raw, command) {
+  if (!raw) return "";
+  const text = String(raw);
+  const veto = text.match(/\bBD02 (?:veto )?(\d+|[A-Za-z]+)\b/);
+  if (!veto) return faults.get(text) || text;
+  const key = veto[1];
+  const meaning = {
+    1: "Unknown chart coverage",
+    2: "Land",
+    3: "Vegetation",
+    4: "Restricted water",
+    5: "Insufficient clearance",
+    6: "Chart or voyage time expired",
+    7: "No usable water level",
+    8: "No safe charted route",
+    9: command === "loiter"
+      ? "Too little time for passage, dwell and return"
+      : "Too little time for passage and return",
+    10: "Return reserve at risk",
+    11: "Maneuver blocked",
+    12: "Adverse current",
+    13: "Position unavailable",
+    14: "Stale inputs · no approved drift leg",
+    Bounds: "Outside chart bounds",
+    NoRoute: "No safe charted route",
+    Capacity: "Route search limit reached",
+    MissingLevel: "No usable water level",
+    Expired: "Chart expired",
+    Integrity: "Chart integrity check failed",
+    Format: "Invalid chart format",
+    Read: "Chart read failed",
+    Policy: "Chart policy mismatch",
+  };
+  return Object.hasOwn(meaning, key)
+    ? text.replace(veto[0], "BD02 " + key + " · " + meaning[key])
+    : text;
+}
 export function notice(text, severity = "info") {
   $("#alerts").innerHTML = text
     ? `<div class="row ${severity}"><span>${esc(text)}</span><button type="button" class="ghost">Dismiss</button></div>`

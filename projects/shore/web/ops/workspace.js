@@ -1,5 +1,5 @@
 // Identical chart workspace for hosted stations and the isolated browser.
-export const workspace = (readOnly) => `
+export const workspace = (readOnly, demo) => `
     <header id="top">
       <div class="brand"><img alt="" src="${new URL("../brand/ink/blue-dog-small-white.svg", import.meta.url).href}" /><b>SV Blue Dog</b></div>
       <span
@@ -20,16 +20,17 @@ export const workspace = (readOnly) => `
           data-tip="Persistent chart objects and mission planning"
         >
           <i data-i="edit"></i>Planning
-        </button>
-        <button
+        </button>`
+        }
+        ${demo && !readOnly ? `<button
           data-view="sim"
           data-tip="Dock simulated truth and scenario controls beside operations"
         >
           <i data-i="cube"></i>Simulation
-        </button>`
-        }
+        </button>` : ""}
       </nav>
       <div class="flex"></div>
+      ${readOnly ? "" : `<button id="hold-passage" disabled data-tip="Review an interruption for the focused vessel only">Hold</button>`}
       ${readOnly ? `` : `<button id="access" data-tip="Vessel records, station tools and account"><i data-i="dial"></i><span></span></button>`}<button id="mode" data-tip="Jump to the latest reports">
         <b></b><span>NOW</span>
       </button>
@@ -149,7 +150,7 @@ export const workspace = (readOnly) => `
         ></div>
       </aside>
       ${
-        readOnly
+        readOnly || !demo
           ? ``
           : `<aside id="simulation" class="panel" hidden>
         <div class="bar">

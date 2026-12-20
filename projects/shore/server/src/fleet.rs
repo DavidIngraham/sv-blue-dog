@@ -5,7 +5,7 @@ use blue_edge::Event;
 use blue_station::{Context, Station, Vessel};
 use std::collections::BTreeMap;
 
-fn load(r: &Request) -> Result<Station> {
+pub(crate) fn load(r: &Request) -> Result<Station> {
     let saved: Option<String> =
         r.db.query_row("SELECT state FROM fleet WHERE id=1", [], |row| row.get(0))
             .optional()?;
@@ -19,11 +19,14 @@ pub fn live(r: &Request, h: &auth::Human) -> Result<()> {
     }
     Ok(())
 }
-pub fn register_point(r: &Request, t: &blue_edge::Task) -> Result<()> {
+pub fn check_stop(r: &Request, h: &auth::Human, t: &blue_edge::Task) -> Result<()> {
+    let ctx = context(r, h, &json!({"op":"stop"}))?;
+    blue_station::check_stop(&ctx, t).map_err(|s| Failure(StatusCode::CONFLICT, s))
+}
+/// The short direct stop path retires the same pending reviews as /fleet.
+pub fn interrupt(r: &Request, t: &blue_edge::Task) -> Result<()> {
     let mut state = load(r)?;
-    state
-        .register_point(t)
-        .map_err(|s| Failure(StatusCode::CONFLICT, s))?;
+    state.interrupt(t);
     store(r, &state)
 }
 fn store(r: &Request, state: &Station) -> Result<()> {
@@ -46,6 +49,15 @@ fn context(r: &Request, h: &auth::Human, q: &Value) -> Result<Context> {
     let mut reports=r.db.prepare("SELECT data FROM events WHERE vessel=? AND kind='status' AND schema_id='blue.status.v1'
     AND utc<=?2 AND (received<=?2 OR (NOT ?3 AND received IS NULL)) ORDER BY utc DESC,epoch DESC,seq DESC,id DESC LIMIT ?4")?;
     let mut tasks=r.db.prepare("SELECT * FROM tasks WHERE vessel=? AND issued<=? AND kind='command' ORDER BY id DESC LIMIT ?")?;
+    // Check all streams at the latest acquired second even for a one-row
+    // command view. A receipt-order tie cannot choose a control identity.
+    let mut conflict = r.db.prepare(
+        "SELECT 1 FROM events WHERE vessel=?1 AND kind='status' AND schema_id='blue.status.v1'
+        AND utc=?2 AND (received<=?3 OR (NOT ?4 AND received IS NULL))
+        AND (source<>?5 OR epoch<>?6 OR json_extract(data,'$.clock_id')<>?7) LIMIT 1",
+    )?;
+    let mut ties = r.db.prepare("SELECT data FROM events WHERE vessel=?1 AND kind='status'
+        AND schema_id='blue.status.v1' AND utc=?2 AND (received<=?3 OR (NOT ?4 AND received IS NULL))")?;
     let mut past=r.db.prepare("SELECT state,detail,offset FROM task_changes WHERE task=? AND utc<=? ORDER BY utc DESC,id DESC LIMIT 1")?;
     for row in assigned {
         let (id, label) = row?;
@@ -56,10 +68,39 @@ fn context(r: &Request, h: &auth::Human, q: &Value) -> Result<Context> {
             history.push(serde_json::from_str::<Event>(&record?).map_err(|_| internal())?);
         }
         history.reverse();
+        let ambiguous = if let Some(last) = history.last() {
+            conflict.exists(params![
+                &id,
+                last.utc_s as i64,
+                at as i64,
+                replay,
+                &last.source_id,
+                last.epoch as i64,
+                &last.clock_id
+            ])?
+        } else {
+            false
+        };
+        let mut common_stop = ambiguous;
+        if ambiguous && let Some(last) = history.last() {
+            // Do not truncate to the UI history limit. One conflicting
+            // controller identity anywhere in this tied second denies stop.
+            for row in ties
+                .query_map(params![&id, last.utc_s as i64, at as i64, replay], |row| {
+                    row.get::<_, String>(0)
+                })?
+            {
+                let other = serde_json::from_str::<Event>(&row?).map_err(|_| internal())?;
+                if !blue_edge::admission::same_stop_identity(&id, last, &other) {
+                    common_stop = false;
+                    break;
+                }
+            }
+        }
         let mut records = vec![];
         if matches!(
             q["op"].as_str(),
-            Some("snapshot" | "review" | "confirm" | "summary")
+            Some("snapshot" | "review" | "confirm" | "summary" | "stop")
         ) {
             let count = if q["op"] == "summary" { -1i64 } else { 128 };
             for task in tasks.query_map(params![id, at as i64, count], delivery::decode)? {
@@ -71,16 +112,20 @@ fn context(r: &Request, h: &auth::Human, q: &Value) -> Result<Context> {
                         })
                         .optional()?
                         .unwrap_or_else(|| ("unknown".into(), String::new(), 0));
+                } else {
+                    row.disposition(r)?;
                 }
                 records.push(row.view(at as i64));
             }
         }
-        let sequence=r.db.query_row("SELECT coalesce(max(json_extract(metadata,'$.seq')),0) FROM tasks WHERE vessel=? AND kind='command'",[&id],|row|row.get::<_,i64>(0))? as u64;
+        let sequence=r.db.query_row("SELECT coalesce(max(json_extract(metadata,'$.seq')),0) FROM tasks WHERE vessel=? AND kind='command' AND state<>'draft' AND issued<=?",params![&id,at as i64],|row|row.get::<_,i64>(0))? as u64;
         vessels.insert(
             id,
             Vessel {
                 label,
                 history,
+                ambiguous,
+                common_stop,
                 tasks: records,
                 sequence,
             },
@@ -205,6 +250,7 @@ pub fn handle(r: &Request, h: &auth::Human) -> Result<Response> {
     for mut t in tasks {
         h.vessel(r, &t.vessel_id)?;
         blue_edge::sign(&mut t, &r.app.keys.command).map_err(bad)?;
+        delivery::interrupt(r, &h.name, &t)?;
         r.db.execute("INSERT INTO tasks(id,vessel,kind,issued,expires,digest,metadata,signature,state) VALUES(?,?,'command',?,?,'',?,?,'queued')",
     params![t.id as i64,t.vessel_id,r.now,t.expires_utc as i64,t.metadata.to_string(),t.signature])?;
         r.db.execute(

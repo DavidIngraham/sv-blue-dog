@@ -184,7 +184,7 @@ function pose(b, ms, lights, valid) {
 }
 
 export class Vessel {
-  static async create(data, binary, id, slot, settings, now) {
+  static async create(data, binary, id, slot, settings, now, restarting = false) {
     const solver = await engine(binary);
     if (!solver.supportsLoiter)
       throw Error("Fleet requires a current river.wasm");
@@ -196,7 +196,9 @@ export class Vessel {
     v.seq = 0;
     v.epoch = Date.now();
     v.edge = { boot_epoch: 1 };
-    v.hold = false;
+    // Keep startup sensing and drift active. A new controller in an
+    // existing exercise must wait for an order before any movement grant.
+    v.hold = restarting;
     const { job, world } = admitted(data, solver, settings, slot);
     v.job = job;
     v.world = world;
@@ -206,21 +208,25 @@ export class Vessel {
     v.advance(7000, now);
     return v;
   }
+  interrupt(phase) {
+    // Cancel at the current solver boundary, even between control grants or
+    // when the trial clock is paused. This is not a new sensor acquisition.
+    this.hold = true;
+    this.phase = phase;
+    this.goal = this.leg = this.dwell = this.manualUntil = this.grant = undefined;
+    this.frame = this.solver.advance(this.ms, true).frame;
+  }
   advance(ms, now) {
     if (this.terminal) return;
-    if (this.manualUntil && now >= this.manualUntil) {
-      this.hold = true;
-      this.phase = "expired";
-      this.manualUntil = null;
-    }
+    if (this.manualUntil && now >= this.manualUntil) this.interrupt("expired");
     if (ms <= 0 && this.frame) return;
     const response = this.solver.advance(this.ms + ms, this.hold);
     this.frame = response.frame;
     this.ms = Math.round(this.frame.ns / 1e6);
     this.captured = now;
-    this.leg = response.leg;
+    this.leg = this.hold ? undefined : response.leg;
     this.terminal = response.metrics?.terminal;
-    this.dwell = response.goal?.remaining_ms;
+    this.dwell = this.hold ? undefined : response.goal?.remaining_ms;
     if (this.task && !this.hold) {
       if (this.ms < this.grant) this.phase = "accepted";
       else if (this.terminal) {
@@ -249,6 +255,7 @@ export class Vessel {
       heel_deg: round((b.roll * 180) / Math.PI),
       usable_wh: round(b.wh),
       terminal: this.terminal,
+      solar_model_w: this.frame.integrated.solar_w,
       task_id: this.task,
       goal_state: this.phase,
       // Physical coordinates are private to the simulation host. No truth
@@ -300,6 +307,8 @@ export class Vessel {
       ...(f.command.fault === "None" ? [] : [f.command.fault]),
       ...(f.geography.reason ? ["BD02 " + f.geography.reason] : []),
       ...(e.helm_fault ? ["Helm"] : []),
+      ...(e.trial ? ["Firmware trial"] : []),
+      ...(this.goalError ? ["Command failed"] : []),
       ...(f.integrated.motion_latched ? ["Inhibit"] : []),
       ...(emergency ? ["Abort"] : []),
     ];
@@ -352,8 +361,9 @@ export class Vessel {
       recovery,
       emergency,
       low_energy: b.wh <= f.supervisor.reserve_wh,
+      // Report that the simulation has stopped, never its physics score.
+      // Receipt and arrival come from the controller independently.
       trial_ended: !!this.terminal,
-      terminal: this.terminal,
       mode: this.hold ? "Hold" : f.command.mode,
       faults,
       service: this.service,
@@ -366,7 +376,8 @@ export class Vessel {
       pose: pose(b, this.ms, lights, valid),
       usable_wh: round(b.wh),
       reserve_wh: round(f.supervisor.reserve_wh),
-      return_wh: round(f.geography.return_wh),
+      return_wh: this.hold || !Number.isFinite(f.geography.return_wh)
+        ? undefined : round(f.geography.return_wh),
       chart_revision: f.geography.regional.header.revision,
       chart_sha256: this.data.meta.sha256,
       reach_id: this.data.meta.reach,
@@ -377,14 +388,14 @@ export class Vessel {
       gauge_qualified: false,
       task_id: this.task,
       goal_state: this.phase,
+      goal_error: this.goalError,
       dwell_left_s:
         this.dwell == null ? undefined : Math.ceil(this.dwell / 1000),
       goal: this.goal,
-      control: f.operator.mode,
+      control: this.hold ? "Hold" : f.operator.mode,
       trial_s: this.ms / 1000,
       loiter_v1: true,
       heading_v1: true,
-      solar_w: round(f.integrated.solar_w),
       ...(this.leg
         ? {
             leg_start: this.point(this.leg[0]),
@@ -411,7 +422,6 @@ export class Vessel {
       for (const group of [
         ["service"],
         [
-          "chart_sha256",
           "reach_id",
           "chart_datum",
           "installed_revision",
@@ -419,7 +429,6 @@ export class Vessel {
           "installed_level_utc",
           "gauge_qualified",
           "trial_s",
-          "solar_w",
           "control",
           "goal",
         ],
@@ -427,6 +436,7 @@ export class Vessel {
         ["return_wh", "link_reason"],
         ["wind_utc", "wind_from_deg", "wind_mps"],
         ["course_deg", "course_utc"],
+        ["goal_error"],
         ["pose"],
       ]) {
         if (encoder.encode(JSON.stringify(event)).length <= 980) break;
@@ -473,26 +483,33 @@ export class Vessel {
   }
   screen(m, commit = false) {
     const f = this.frame;
-    if (
-      this.terminal ||
-      f.command.fault !== "None" ||
-      f.geography.reason ||
-      f.integrated.motion_latched ||
-      !f.estimate.nav_valid ||
-      this.edge.helm_fault ||
-      this.edge.aborted
-    )
-      throw Error("Trial stopped or protected");
+    if (this.edge.aborted) throw Error("Abort latched");
+    if (this.edge.helm_fault) throw Error("Steering overload latched");
+    if (this.edge.trial) throw Error("Firmware trial in progress");
+    if (f.geography.reason) throw Error("BD02 veto " + f.geography.reason);
+    if (f.command.fault !== "None") throw Error("Controller fault · " + f.command.fault);
+    if (this.terminal) throw Error(f.command.mode === "Finish" ? "Finish reported" : "Trial ended");
+    if (f.integrated.motion_latched) throw Error("Motion inhibit latched");
+    if (!f.estimate.nav_valid) throw Error("Position unavailable");
     const args = m.args;
+    const survey = args.mode === "survey";
     if (
       m.command === "loiter" ||
       m.command === "objective" ||
+      survey ||
       args.mode === "return"
     ) {
+      const region = this.job.reach?.region;
+      if (!region?.origin) throw Error("Regional chart unavailable");
+      if (survey && (!Array.isArray(region.target) || region.target.length !== 2 ||
+          !region.target.every(Number.isFinite)))
+        throw Error("Installed survey target unavailable");
+      // Survey is a new request for the installed ENU destination. Never
+      // restore a previously interrupted route or its loiter allowance.
       const end =
         args.mode === "return"
           ? [0, 0]
-          : legEN([args.lat_deg, args.lon_deg], this.job.reach.region.origin);
+          : survey ? region.target : legEN([args.lat_deg, args.lon_deg], region.origin);
       const result =
         m.command === "loiter"
           ? this.solver.loiter(end, args.radius_m, args.dwell_s, commit)
@@ -512,49 +529,64 @@ export class Vessel {
         rudder: args.rudder_rad,
         sail: Math.max(-1.57, Math.min(1.57, f.command.sail)),
       };
-    else if (args.mode === "survey") helm = { mode: "Route" };
     else throw Error("Unsupported simulated control");
     if (helm.yaw > Math.PI) helm.yaw -= 2 * Math.PI;
-    if (commit) return this.solver.steer(helm);
+    return this.solver.steer(helm, commit);
   }
   preview(request) {
     try {
       this.screen(request.metadata);
       return {
         id: request.id,
+        challenge: request.challenge,
         ready: true,
         reason: "Onboard simulation admitted",
       };
     } catch (error) {
       return {
         id: request.id,
+        challenge: request.challenge,
         ready: false,
         reason: error.message.slice(0, 90),
       };
     }
   }
   apply(edge, now, initial = false) {
+    if (edge.boot_epoch < this.edge.boot_epoch) return;
+    const reboot = this.edge.boot_epoch !== edge.boot_epoch;
+    if (!reboot && this.edge.aborted && !edge.aborted) return;
     this.edge = edge;
     const m = edge.last_command;
+    if (reboot) {
+      this.task = this.stopSeq = this.goalError = undefined;
+      // This includes reopening a journal and swapping in a new solver.
+      this.interrupt();
+    }
     if (edge.helm_fault || edge.aborted || edge.trial) {
-      this.hold = true;
-      this.task = m?.task_id ?? this.task;
-      this.phase = "interrupted";
+      this.goalError = undefined;
+      if (m?.authority_epoch === edge.boot_epoch) {
+        this.task = m.task_id;
+        if (m.command === "abort") this.stopSeq = m.seq;
+      }
+      if (!this.hold || this.phase !== "interrupted") this.interrupt("interrupted");
       return;
     }
+    if (this.manualUntil && now >= this.manualUntil) this.interrupt("expired");
     if (!m || m.authority_epoch !== edge.boot_epoch || m.task_id === this.task)
       return;
+    // A repeated reply to an earlier preview can never lift a later stop.
+    if (this.stopSeq != null && !(m.seq > this.stopSeq)) return;
     this.task = m.task_id;
+    this.goalError = undefined;
     this.manualUntil = null;
-    this.goal = null;
+    this.goal = this.leg = this.dwell = undefined;
     if (m.command === "abort" || m.args.mode === "hold") {
-      this.hold = true;
-      this.phase = "hold";
+      this.stopSeq = m.seq;
+      this.interrupt("hold");
       return;
     }
     if (initial || edge.command_expires_utc <= now) {
-      this.hold = true;
-      this.phase = "expired";
+      this.interrupt("expired");
       return;
     }
     try {
@@ -566,8 +598,8 @@ export class Vessel {
         this.manualUntil = edge.command_expires_utc;
       if (m.args.lat_deg !== undefined) this.goal = m.args;
     } catch (error) {
-      this.phase = "rejected";
-      this.hold = true;
+      this.goalError = error.message.slice(0, 90);
+      this.interrupt("rejected");
       throw error;
     }
   }

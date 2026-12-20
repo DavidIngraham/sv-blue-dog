@@ -205,7 +205,7 @@ export async function helm({
       assert.notEqual((await current()).payload.lon_deg, first.payload.lon_deg);
       // Pause telemetry on one radio only. Apply a fresh mission through the
       // service and assert no rescue by direct simulator access.
-      await toggle("bench");
+      assert.equal(await loc("[data-toggle=bench]").count(), 0);
       await change("#link", "Offline");
       await loc("#preview[data-path=Offline]").waitFor();
       await sim.waitForTimeout(1750);
@@ -259,11 +259,15 @@ export async function helm({
       );
       const rejected = await last();
       assert.match(rejected.detail, /BD02|guard|protected/i);
+      await loc(`.receipt[data-task="${rejected.id}"] .refusal`).filter({hasText:/BD02|guard|protected/i}).waitFor();
+      await loc("[data-last-refusal=sc01]").filter({hasText:/BD02|guard|protected/i}).waitFor();
+      await sim.locator("#ticker [data-vessel=sc01]").filter({hasText:/rejected.*(BD02|guard|protected)/i}).first().waitFor();
       assert.equal((await current()).payload.task_id, plan.id);
       await shot(sim, "gcs-rejected");
       await loc("#cursor").focus();
       for (let i = 0; i < 8; i++) await sim.keyboard.press("ArrowLeft");
       await loc(".rx-mode").filter({ hasText: "Replay" }).waitFor();
+      await loc("#command-reason").filter({hasText:/Replay/}).waitFor();
       assert(await loc("#inspect [data-act=loiter]").isDisabled());
       await press("#latest");
       await loc(".rx-mode").filter({ hasText: "Sim" }).waitFor();
@@ -281,6 +285,7 @@ export async function helm({
       assert.equal(await panel.getAttribute("data-samples"), "0");
       assert((await current("sc02")).id > other);
       await shot(sim, "gcs-stale");
+      await loc("#command-reason").filter({hasText:/Stale report/}).waitFor();
       await press("#inspect [data-act=loiter]");
       await loc("#map").click({ position: { x: 198, y: 264 } });
       assert(await loc("#inspect [data-act=quick]").isDisabled());

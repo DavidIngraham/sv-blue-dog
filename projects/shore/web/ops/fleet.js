@@ -5,9 +5,8 @@ import { fleet as call } from "../station.js";
 import { posePanel } from "./telemetry-panel.js";
 import { mountPlotter } from "./plotter.js";
 import { science } from "../science.js";
-import { clockPanel } from "./simulator.js";
 import { serviceCard } from "./service.js";
-import { esc, fmt } from "../common.js";
+import { esc, fmt, commandDetail } from "../common.js";
 
 import {
   $,
@@ -83,7 +82,11 @@ function object(row) {
 }
 function vesselReport(row, i) {
   const at = published();
+  // A station can withhold a current report even with history present.
+  // Never pick one of two equally recent streams on the client.
   const sample = row.status;
+  const unresolved = !sample && !state.back && row.blocked?.motion !== "no status" &&
+    (commandDetail(row.blocked?.motion) || (row.history?.length ? "No authoritative status" : ""));
   const p = sample?.payload || {};
   const history = (row.history || []).filter(
     (e) =>
@@ -146,17 +149,17 @@ function vesselReport(row, i) {
   const tasks = (row.tasks || [])
     .filter((t) => t.kind === "command" && t.issued_utc <= at)
     .sort((a, b) => a.issued_utc - b.issued_utc || a.id - b.id);
-  const route =
-    valid && Array.isArray(p.route)
-      ? p.route.map(waypoint).filter(Boolean)
-      : [];
   const goalPoint = geoPosition(p.goal);
   const guidance =
     valid &&
+    p.mode !== "Hold" && !p.emergency &&
     !p.trial_ended &&
     !["hold", "interrupted", "expired", "rejected", "complete"].includes(
       p.goal_state,
     );
+  const route = guidance && Array.isArray(p.route)
+    ? p.route.map(waypoint).filter(Boolean)
+    : [];
   const target = guidance && (waypoint(p.leg_target) || goalPoint);
   const start = guidance && waypoint(p.leg_start);
   const task = p.task_id == null ? null : tasks.find((q) => q.id === p.task_id);
@@ -173,18 +176,20 @@ function vesselReport(row, i) {
   if (p.emergency === true) faults.push("Emergency");
   if (p.recovery === true) faults.push("Recovery");
   const label = row.label || name(row.id);
-  const faultMeaning = (f) =>
-    f === "BD02 14"
-      ? "Stale input · no approved drift leg"
-      : f === "BD02 13"
-        ? "Position unavailable"
-        : f;
+  const chartFault = faults.find((f) => /^BD02 \d+/.test(f));
+  const cause = chartFault || faults[0];
+  const detail = commandDetail(cause, task?.metadata?.command);
   const phase = typeof p.goal_state === "string" ? p.goal_state : "";
+  const finish = p.mode === "Finish" && p.trial_ended;
+  const home = finish && (
+    (phase === "complete" && task?.metadata?.command === "loiter") ||
+    task?.metadata?.args?.mode === "return"
+  );
   const caption =
-    p.terminal === "await_team" || p.mode === "Retrieve"
+    p.mode === "Retrieve"
       ? "Retrieval"
       : p.trial_ended
-        ? phase || (p.mode === "Finish" ? "Home" : "Ended")
+        ? home ? "Home" : finish ? "Finished" : "Ended"
         : phase;
   return {
     id: row.id,
@@ -203,7 +208,7 @@ function vesselReport(row, i) {
       : stale
         ? sample
           ? "Stale"
-          : "Awaiting"
+          : unresolved ? "Status unclear" : "Awaiting"
         : caption || p.mode || "Unknown",
     charge: p.usable_wh,
     reserve: p.reserve_wh,
@@ -227,21 +232,67 @@ function vesselReport(row, i) {
     ].includes(caption.toLowerCase()),
     mission: caption || p.control || p.mode || "No active leg",
     sample,
+    unresolved,
     tasks,
     task,
     valid: !!valid,
-    faults: faults.map(faultMeaning),
+    blocked: row.blocked,
+    sequence: row.sequence,
+    finish: home ? "Home reported" : finish ? "Finish reported" : "",
+    cause: detail,
+    faults: faults.map((f) => commandDetail(f, task?.metadata?.command)),
+    rail: chartFault === "BD02 14" ? "Stale inputs"
+      : chartFault === "BD02 9" ? "Time limit"
+      : chartFault || (p.emergency ? "Emergency stop" : detail),
     label: [i % 3 === 1 ? 24 : -22, i % 2 ? 36 : -34],
   };
 }
-function blocked(v) {
-  return (
-    !v?.valid ||
-    !state.connected ||
-    !!state.back ||
-    v.faults.length > 0 ||
-    v.sample.payload.trial_ended === true
-  );
+// These are the station's read-only review results for the received cut.
+// A local check never issues permission or substitutes a simulator snapshot.
+const isStop = (command) => command === "hold" || command === "abort";
+function reason(v, command = "motion") {
+  if (state.back) return "Replay · commands locked";
+  if (!state.connected) return "Station offline";
+  // Equally recent reports may conflict on navigation but still agree on
+  // trusted identity. Only the station can establish that shorter binding.
+  if (isStop(command)) {
+    const gate = v?.blocked?.[command === "abort" ? "abort" : "stop"];
+    if (gate === null && v.blocked.stop !== undefined) return "";
+    if (gate === "no status") return "Awaiting first report";
+    return commandDetail(gate) || "Stop authority unavailable";
+  }
+  if (!v?.sample) return v?.unresolved || "Awaiting first report";
+  const key = ["loiter", "heading", "return"].includes(command) ? command : "motion";
+  const raw = v.blocked?.[key];
+  if (raw === null) return "";
+  if (!raw) return "Command status unavailable";
+  const p = v.sample.payload;
+  if (v.age === null) return "Report clock invalid";
+  if (v.stale) return `Stale report · ${age(v)} old`;
+  if (p.emergency) return "Emergency stop latched";
+  if (v.cause) return v.cause;
+  if (v.finish) return v.finish + " · trial ended";
+  if (p.trial_ended) return "Trial ended";
+  return commandDetail(raw, command);
+}
+const blocked = (v, command) => !!reason(v, command);
+function commandNote(v, command) {
+  const detail = reason(v, command);
+  const label = detail ? (state.back ? detail : `${v?.name || "Vessel"} · ${detail}`) : "";
+  return `<div id="command-reason" class="reason amber" role="status" ${label ? "" : "hidden"}>${esc(label)}</div>`;
+}
+function refusal(t) {
+  if (t?.state === "expired") return "Expired · no receipt";
+  if (t?.state === "superseded") return "Superseded · no delivery confirmed";
+  if (t?.state !== "rejected") return "";
+  return commandDetail(t.detail, t.metadata?.command) || "Reason unavailable";
+}
+function taskLabel(t) {
+  const meta = t.metadata;
+  return meta?.args?.mode || meta?.command || t.kind;
+}
+function pending(t) {
+  return t?.state === "queued" ? "Awaiting receipt" : "";
 }
 function dial(d) {
   let ticks = "",
@@ -347,8 +398,8 @@ const muted = (condition) => (condition ? "disabled" : "");
 const cap = (label, value, tip = "") =>
   `<div data-tip="${esc(tip)}"><small>${esc(label)}</small><b class="num">${esc(value)}</b></div>`;
 function receipt(t) {
-  const meta = t.metadata || {};
-  return `<div class="receipt" data-task="${esc(t.id)}" data-tip="${esc(t.detail || "No receipt")} · ${esc(t.vessel_id)} · #${esc(t.id)}"><time>${clock(t.issued_utc)}</time><span>#${esc(t.id)} ${esc(meta.command || t.kind)}</span><b class="${["applied", "arrived"].includes(t.state) ? "good" : "amber"}">${esc(t.state)}</b></div>`;
+  const detail = refusal(t) || pending(t);
+  return `<div class="receipt" data-task="${esc(t.id)}" tabindex="0" data-tip="${esc(t.detail || "No receipt")} · ${esc(t.vessel_id)} · #${esc(t.id)}"><time>${clock(t.issued_utc)}</time><span>#${esc(t.id)} ${esc(taskLabel(t))}</span><b class="${["applied", "arrived"].includes(t.state) ? "good" : "amber"}">${esc(t.state)}</b>${detail ? `<span class="refusal">${esc(detail)}</span>` : ""}</div>`;
 }
 // Last received fixes only. No radio interception, extrapolation or CPA.
 function nearest(v) {
@@ -372,11 +423,11 @@ function readout(v) {
   const tasks = v.tasks.slice(-8).reverse();
   return `<div class="section readout-block">
  ${state.dial ? dial(d) : ""}
- ${plotter.on("data") ? plotter.details(d) : `<div class="reading">${cap("Wind", plotter.speed(d.tws) + " " + plotter.units)}${cap("COG", plotter.bearing(d.cog))}${cap("Solar", fmt(p.solar_w, 1) + " W")}</div>`}
+ ${plotter.on("data") ? plotter.details(d) : `<div class="reading">${cap("Wind", plotter.speed(d.tws) + " " + plotter.units)}${cap("COG", plotter.bearing(d.cog))}${cap("Solar", number(p.solar_w) ? fmt(p.solar_w, 1) + " W" : "—")}</div>`}
  ${nearest(v)}
  <div class="row power"><small>Energy · Wh</small><b class="num">${fmt(v.charge, 1)}</b></div>
  <div class="energy" data-tip="Amber indicates the reserve share of reported usable energy. This is not battery state of charge.">${available ? Array.from({ length: 30 }, (_, i) => `<i class="${i < 30 * fraction ? "reserved" : ""}"></i>`).join("") : ""}</div>
- <div class="row"><em>Reserve ${fmt(v.reserve, 1)} Wh</em><em>Solar ${fmt(p.solar_w, 1)} W</em></div>
+ <div class="row"><em>Reserve ${fmt(v.reserve, 1)} Wh</em><em data-tip="Reported solar power. A dash means no measurement was delivered.">Solar ${number(p.solar_w) ? fmt(p.solar_w, 1) + " W" : "—"}</em></div>
  </div>
  <section class="section metadata">
  <div class="row"><small>${esc(v.link)} · ${esc(p.link_mode || "—")}</small><em>${esc(p.link_reason || "")}</em></div>
@@ -384,7 +435,7 @@ function readout(v) {
  <div class="row" data-tip="${esc(p.installed_sha256 || "Journal package not reported")}"><em>Installed package</em><em>${p.installed_revision ? "r" + esc(p.installed_revision) : "—"}</em></div>
  <div class="row" data-tip="${esc(p.level_digest || "No verified level digest in this report")}"><em>Active level · ${p.gauge_qualified === true ? "qualified" : p.gauge_qualified === false ? "unconfirmed" : "—"}</em><em>${p.level_utc ? clock(p.level_utc) + " UTC" : "—"}</em></div>
  <div class="row" data-tip="Journal receipt only. This does not establish that guidance uses the new level."><em>Installed level</em><em>${p.installed_level_utc ? clock(p.installed_level_utc) + " UTC" : "—"}</em></div>
- <div class="row"><em>Return ${fmt(p.return_wh, 1)} Wh</em><em>Depth ${fmt(p.depth_m, 1)} m</em></div>
+ <div class="row"><em>Return ${number(p.return_wh) ? fmt(p.return_wh, 1) + " Wh" : "—"}</em><em>Depth ${fmt(p.depth_m, 1)} m</em></div>
  ${alarms.map((f) => `<p class="amber">${esc(f)}</p>`).join("")}
  </section>
  <section class="section receipt-block"><div class="row"><small>${state.back ? "Replay · locked" : "Receipts"}</small><em>Issued · UTC</em></div>
@@ -393,15 +444,23 @@ function readout(v) {
 function focusView() {
   const v = current();
   if (!v) return '<div class="bar">No assigned vessels</div>';
-  const tip = `${v.caption} · ${v.sample?.source_id || "Awaiting report"} · ${clock(v.sample?.utc_s)} UTC`;
+  const tip = `${v.caption} · ${v.sample?.source_id || v.unresolved || "Awaiting report"} · ${clock(v.sample?.utc_s)} UTC`;
   const p = v.sample?.payload || {};
+  const last = v.tasks.at(-1);
+  const failed = refusal(last);
+  const localError = p.goal_state === "rejected" && p.goal_error
+    ? commandDetail(p.goal_error, v.task?.metadata?.command) : "";
   return `<div class="bar"><button class="readout" data-layer="data" data-tip="Toggle sailing data">${icon("pulse")}Sailing</button><button data-units data-tip="Set speed units"></button><button data-act="dial" aria-pressed="${!!state.dial}" data-tip="Toggle compass">${icon("dial")}</button><div class="flex"></div><button data-act="center" ${muted(!reported(v))} data-tip="Center vessel">${icon("focus")}</button><button data-hide="inspect" data-tip="Collapse inspector">${icon("right")}</button></div>
  <div class="section focus-section" data-focus="${esc(v.id)}">
- <div class="row"><div class="focus-title" data-tip="${esc(tip)}">${vessel(v)}<h1>${esc(v.name)}</h1></div><span class="chip ${v.stale || state.back ? "amber" : ""}">${esc(v.mode)}</span></div>
+ <div class="row"><div class="focus-title" data-tip="${esc(tip)}">${vessel(v)}<h1>${esc(v.name)}</h1></div><span class="chip ${blocked(v) ? "amber" : ""}">${esc(v.mode)}</span></div>
  <div class="row"><em>${reported(v) ? chart.geo(reported(v)) : "No position"}</em><em class="${v.stale ? "amber" : ""}">${age(v)}</em></div>
  ${p.trial_ended || v.heartbeat !== null ? `<div id="contact-age" class="row amber" data-tip="The last sensor capture is held. Device contact reports link and fault state only."><small>${p.trial_ended ? "Trial ended" : "Held fix"}</small><em>${number(v.heartbeat) ? "Contact · " + (v.heartbeat === 0 ? "&lt;1" : v.heartbeat) + "s" : "No fresh contact"}</em></div>` : ""}
  <div id="telemetry-anchor"></div>
- <div class="row action-label"><small data-tip="${esc(p.guidance || "No delivered guidance")}">${esc(p.control || "Guidance —")}</small><em>${v.task ? "#" + esc(v.task.id) + " · " : ""}${esc(p.goal_state || p.terminal || "")}${number(p.dwell_left_s) && p.goal_state === "loiter" ? " · " + Math.ceil(p.dwell_left_s) + " s → return" : ""}</em></div>
+ <div class="row action-label"><small data-tip="${esc(p.guidance || "No delivered guidance")}">${esc(p.control || "Guidance —")}</small><em>${v.task ? "#" + esc(v.task.id) + " · " : ""}${esc(p.goal_state || "")}${number(p.dwell_left_s) && p.goal_state === "loiter" ? " · " + Math.ceil(p.dwell_left_s) + " s → return" : ""}</em></div>
+ ${commandNote(v)}
+ ${pending(last) ? `<div class="reason amber" data-pending="${esc(v.id)}">#${esc(last.id)} ${esc(taskLabel(last))} queued · awaiting receipt</div>` : ""}
+ ${localError ? `<div class="reason amber">Onboard refusal · ${esc(localError)}</div>` : ""}
+ ${failed ? `<div class="reason amber" data-last-refusal="${esc(v.id)}">#${esc(last.id)} ${esc(last.state)} · ${esc(failed)}</div>` : ""}
  <div class="quick-actions"><button class="primary" data-act="loiter" ${muted(locked())} data-tip="Choose a loiter destination. Review before sending.">${icon("Loiter")}Loiter</button><button class="outline" data-tool="Objective" ${muted(locked())} data-tip="Set objective on chart">${icon("Site")}Go to</button><button class="outline" data-act="controls" ${muted(locked())} data-tip="Heading, helm, return, hold and abort" aria-label="Commands">···</button></div>
  </div>
  ${serviceCard(v, published(), { connected: state.connected, replay: !!state.back }, !!state.showService)}
@@ -468,22 +527,38 @@ function disarm() {
 }
 async function transition(fn) {
   if (working) return;
+  const original = state.review;
   working = true;
   try {
     await fn();
   } catch (e) {
-    disarm();
+    if (state.review === original) disarm();
     notify(e.message);
   } finally {
     working = false;
     render();
   }
 }
+function interrupt(command, quick) {
+  if (state.back) return seek(0);
+  if (!current()) return notify("No vessel selected");
+  // A draft, multi-boat selection or mark must never change the recipient.
+  // An earlier in-flight request may still settle. Nothing here confirms it.
+  clearDraft();
+  document.body.classList.remove("mobile-fleet", "large-pose");
+  if (state.view === "sim" && $("#simulation.research")) {
+    state.view = "ops";
+    syncModes();
+  }
+  showInspector();
+  $("#inspect-content").scrollTop = 0;
+  reviewAction(command, {}, [], quick);
+}
 function reviewAction(command, args = {}, refs = [], quick = false) {
-  if (locked() || !current()) return;
-  const stop = ["hold", "abort"].includes(command);
+  const stop = isStop(command);
+  if ((locked() && !stop) || state.back || !current()) return;
   const v = current();
-  const ids = !blocked(v) || stop ? [v.id] : [];
+  const ids = !stop && blocked(v, command) ? [] : [v.id];
   state.review = {
     key: uuid(),
     focus: v.id,
@@ -496,10 +571,12 @@ function reviewAction(command, args = {}, refs = [], quick = false) {
       ? new Map(ids.map((id) => [id, geoPosition(args)]))
       : null,
     placing: null,
-    stop,
+    changed: new Map(),
   };
-  if (quick && ids.length) prepare();
-  else render();
+  if (quick && ids.length && !locked() && !blocked(v, command)) {
+    prepare();
+    if (stop) render();
+  } else render();
 }
 function chooseGoal(o, quick = false, command = null) {
   if (state.back || !o) return;
@@ -525,10 +602,40 @@ function isCurrent(r) {
     state.connected &&
     state.review === r &&
     r.focus === state.focus &&
+    (!isStop(r.command) || (r.ids.length === 1 && r.ids[0] === r.focus)) &&
     r.refs.every((p) => state.objects.some((o) => sameRef(p, o))) &&
     r.ids.every((id) => fleet.some((v) => v.id === id))
   );
 }
+// Never silently re-arm a reviewed command after eligibility or its binding
+// changed. Station confirmation still rechecks all participants atomically.
+function refreshReview(r) {
+  if (!r?.preview) return;
+  for (const row of r.preview.results) {
+    if (row.state !== "ready" || r.changed.has(row.vessel_id)) continue;
+    const v = fleet.find((b) => b.id === row.vessel_id);
+    const e = v?.sample, p = e?.payload, b = row.binding;
+    let detail = reason(v, r.command);
+    const stop = isStop(r.command);
+    if (!detail && (!b || !b.config_id || b.authority_epoch == null ||
+        (e && (b.config_id !== e.config_id || b.authority_epoch !== p.boot_epoch)) ||
+        (!stop && (!e || b.epoch !== e.epoch || b.source_id !== e.source_id ||
+        b.clock_id !== e.clock_id))))
+      detail = "Controller or configuration changed";
+    if (!detail && b.last_seq !== v.sequence)
+      detail = "Newer command issued";
+    if (!detail && !stop && (b.chart_revision !== (p.chart_revision ?? null) ||
+        b.chart_sha256 !== (p.chart_sha256 ?? null) ||
+        b.level_digest !== (p.level_digest ?? null)))
+      detail = "Chart or level changed";
+    if (detail) {
+      r.changed.set(row.vessel_id, detail);
+      r.ok = r.ok.filter((id) => id !== row.vessel_id);
+    }
+  }
+}
+const denied = (r) => r.ids.some((id) =>
+  blocked(fleet.find((v) => v.id === id), r.command));
 function armPoint(r, id) {
   if (r.preview || !r.marks || locked()) return;
   const pick = id || r.ids.find((key) => !r.marks.has(key));
@@ -557,7 +664,8 @@ async function prepare() {
   const r = state.review;
   if (locked() || !r || !r.ids.length || !isCurrent(r)) return;
   const targets = [...r.ids];
-  if (r.preview || (r.marks && targets.some((id) => !r.marks.has(id)))) return;
+  if (r.preview || denied(r) ||
+      (r.marks && targets.some((id) => !r.marks.has(id)))) return;
   const args = { ...r.args, ...targetPoint(r, targets[0]) };
   const destinations =
     r.marks && targets.length > 1
@@ -586,13 +694,16 @@ async function prepare() {
       targets.length === 1 && review.results[0]?.state === "ready"
         ? targets
         : [];
+    refreshReview(r);
   });
 }
 async function dispatch() {
   const r = state.review,
     p = r?.preview;
-  if (locked() || !p || !isCurrent(r) || p.expires_utc <= state.sec) return;
+  if (locked() || !p || !isCurrent(r) || p.expires_utc <= state.sec || r.changed.size) return;
   const ready = p.results.filter((q) => q.state === "ready");
+  if (isStop(r.command) && (p.results.length !== 1 ||
+      ready[0]?.vessel_id !== r.focus || denied(r))) return;
   if (!ready.length || !ready.every((q) => r.ok.includes(q.vessel_id))) return;
   await transition(async () => {
     const answer = await call({ op: "confirm", id: r.key });
@@ -601,9 +712,13 @@ async function dispatch() {
       state.outcome = answer;
     }
     await reload(true);
-    notify(
-      answer.results.map((q) => name(q.vessel_id) + " · " + q.state).join("  "),
-    );
+    // A receipt may already have overtaken the confirmation response.
+    // Leave changing delivery state to the live per-vessel result rows.
+    notify(answer.results.map((q) => {
+      const issued = q.task_id != null && q.state === "queued";
+      const fact = issued ? "#" + q.task_id + " issued" : q.state;
+      return [name(q.vessel_id), fact, refusal(q)].filter(Boolean).join(" · ");
+    }).join("  "));
   });
 }
 function bar(label) {
@@ -623,27 +738,55 @@ function summary(args) {
     .filter(Boolean)
     .join(" · ");
 }
+function stopReview(r, p) {
+  const v = current(), abort = r.command === "abort";
+  const label = title(r.command), target = esc(v.name);
+  const row = p?.results.find(q => q.vessel_id === v.id);
+  const expired = p && p.expires_utc <= state.sec;
+  const issue =
+    reason(v, r.command) || r.changed.get(v.id) ||
+    (expired ? "Review expired" : "") ||
+    (p && (p.results.length !== 1 || row?.state !== "ready" ||
+      !r.ok.includes(v.id) || !isCurrent(r))
+      ? commandDetail(row?.detail) || "Review unavailable" : "");
+  const warning = v.unresolved || (v.stale ? "Stale report" : "");
+  return bar("Interrupt passage") +
+    `<section class="section stop-review" data-stop="${r.command}">
+      <div class="row"><div class="focus-title">${vessel(v)}<h1>${target}</h1></div>
+        <em>${p ? "Until " + clock(p.expires_utc) + " UTC" : esc(v.mode)}</em></div>
+      <div class="reason">${abort ? "Abort latches the stop. New motion stays blocked." : "Cancel the passage. Drift can continue until a new order."}</div>
+      ${warning && !issue ? `<div class="reason amber">${esc(warning)} · delivery unconfirmed</div>` : ""}
+      ${issue ? `<div class="reason amber" role="status" data-reason="${esc(v.id)}">${esc(issue)}</div>` : ""}
+      <button class="wide ${abort ? "stop" : "confirm-hold"}" data-act="${p ? "dispatch" : "review"}" ${muted(!!issue || locked())}>${p ? "" : "Review "}${label} ${target}</button>
+      ${issue && p ? `<button class="outline wide" data-act="retry-stop">Review again</button>` : ""}
+      <button class="outline wide ${abort ? "" : "abort-choice"}" data-act="${abort ? "offer-hold" : "offer-abort"}">${abort ? "Review Hold" : "Review latched Abort"}</button>
+      <button class="wide" data-act="cancel">Dismiss review</button>
+    </section>`;
+}
 function reviewView() {
   const r = state.review,
     p = r.preview;
-  const rows =
-    p?.results ||
-    fleet.map((v) => ({
-      vessel_id: v.id,
-      state: !r.stop && blocked(v) ? "blocked" : "select",
-      detail: v.faults.join(", "),
-    }));
+  if (isStop(r.command)) return stopReview(r, p);
+  const rows = p ? p.results.map((q) => r.changed.has(q.vessel_id)
+    ? { ...q, state: "blocked", detail: r.changed.get(q.vessel_id) }
+    : q) : fleet.map((v) => {
+      const detail = reason(v, r.command);
+      return { vessel_id: v.id, state: detail ? "blocked" : "select", detail };
+    });
   const selected = p ? r.ok : r.ids;
   const ready = rows.filter((q) => q.state === "ready");
   const single = p && r.ids.length === 1;
   const unplaced = !p && r.marks && r.ids.find((id) => !r.marks.has(id));
+  const expired = p && p.expires_utc <= state.sec;
   const ok = !!(p
     ? isCurrent(r) &&
-      p.expires_utc > state.sec &&
+      !expired && !r.changed.size &&
       ready.length &&
       ready.every((q) => selected.includes(q.vessel_id))
-    : selected.length && !unplaced);
-  const title = single
+    : selected.length && !unplaced && !denied(r));
+  const title = expired || r.changed.size || (p && !ready.length)
+    ? "Send blocked"
+    : single
     ? "Send · " + name(r.ids[0])
     : p
       ? "Send · " + ready.length
@@ -668,10 +811,18 @@ function reviewView() {
        r.marks && r.ids.includes(v.id)
          ? `<button class="waypoint ${r.placing === v.id ? "assigned" : ""}" data-place="${esc(v.id)}" ${muted(p || locked())} data-tip="${p ? "Reviewed WGS84 destination" : "Select to place this destination on the chart. Drag the mark to relocate it."}">${icon("Site")}${esc(coords)}</button>`
          : "";
-     return `<button class="list-item ${on ? "assigned" : ""}" data-target="${esc(v.id)}" ${muted(working || single || !["ready", "select"].includes(q.state))} data-tip="${esc(q.detail || v.mode)}">${vessel(v)}<b>${esc(v.name)}</b><em>${esc(q.state === "select" ? age(v) : q.state === "ready" && on ? "Reviewed" : q.state)}</em>${icon(on ? "check" : "right")}</button>${mark}${q.state === "rejected" ? `<div class="reason amber">${esc(q.detail)}</div>` : ""}`;
+     const refused = q.state === "rejected" || q.state === "blocked";
+     const detail = expired && !refused ? "Review expired" : q.state === "blocked" ? q.detail
+       : refused ? commandDetail(q.detail, r.command) : "";
+     const remove = !p && on && refused;
+     return `<button class="list-item ${on ? "assigned" : ""}" data-target="${esc(v.id)}" ${muted(working || single || expired || (refused && !remove))} data-tip="${esc(q.detail || v.mode)}">${vessel(v)}<b>${esc(v.name)}</b><em>${esc(remove ? "Remove" : q.state === "select" ? age(v) : q.state === "ready" && on ? "Reviewed" : q.state)}</em>${icon(remove ? "close" : on ? "check" : "right")}</button>
+      ${detail ? `<div class="reason amber" data-reason="${esc(v.id)}">${esc(detail)}</div>` : ""}${mark}`;
    })
    .join("")}
  ${!p ? '<button class="wide outline" data-act="all">Select eligible</button>' : ""}
+ ${expired || r.changed.size ? `<div id="review-invalid" class="reason amber" role="status">${expired ? "Review expired" : "Eligibility changed"} · review again</div>` : ""}
+ ${!p && denied(r) ? '<div class="reason amber" role="status">Remove blocked recipients to review</div>' : ""}
+ ${p && ready.length && !ok && !expired && !r.changed.size ? '<div class="reason">Confirm each eligible recipient</div>' : ""}
  <button class="wide ${r.command === "abort" ? "stop" : "primary"}" data-act="${p ? "dispatch" : "review"}" ${muted(!ok || locked())}>${esc(title)}</button><button class="wide outline" data-act="back">Back</button></section>`
   );
 }
@@ -684,7 +835,7 @@ function objectView(o) {
   );
   const name = `<section class="section"><div class="row"><small>${quick ? esc(current()?.name || "—") : esc(o.id.slice(0, 10))}</small><em>${o.rev ? "Revision " + o.rev : "Draft"}</em></div>
  ${edit && !quick ? `<input aria-label="Object name" maxlength="48" id="object-name" value="${esc(o.name)}">` : `<h1>${esc(o.name)}</h1>`}
- <div class="row"><em>${o.points.length ? chart.geo(o.points[0]) : "—"}</em></div></section>`;
+ <div class="row"><em>${o.points.length ? chart.geo(o.points[0]) : quick ? "Choose a point on the chart" : "—"}</em></div></section>`;
   if (o.kind === "Mission") {
     return (
       title +
@@ -707,7 +858,7 @@ function objectView(o) {
     ? "Review · " + (current()?.name || "—")
     : "Save " + o.kind.toLowerCase();
   const action = edit
-    ? `<button class="primary wide" data-act="${quick ? "quick" : "save"}" ${muted(!enabled || (quick && blocked(current())))}>${esc(commit)}</button><div class="twocol">
+    ? `${quick ? commandNote(current(), o.kind.toLowerCase()) : ""}<button class="primary wide" data-act="${quick ? "quick" : "save"}" ${muted(!enabled || (quick && blocked(current(), o.kind.toLowerCase())))}>${esc(commit)}</button><div class="twocol">
  ${quick ? `<button class="outline" data-act="assign" ${muted(!enabled)}>Assign fleet</button>` : '<button class="outline" data-act="undo">Undo point</button>'}
  <button class="outline" data-act="cancel">Cancel</button></div>`
     : `${point ? `<div class="twocol"><button class="primary" data-act="site-loiter" ${muted(!enabled)}>Loiter</button><button class="outline" data-act="assign" ${muted(!enabled)}>Go to</button></div>` : ""}
@@ -740,6 +891,7 @@ function commandView() {
   return (
     bar("Commands · " + v.name) +
     `<section class="section">
+ ${commandNote(v)}
  <div class="twocol">${["hold", "return", "survey", "abort"].map((q) => `<button class="${q === "abort" ? "stop" : "outline"}" data-order="${q}" ${muted(locked())}>${title(q)}</button>`).join("")}</div>
  <div class="label">True heading<output id="hdg-value">${hdg(v.heading)}</output></div>
  <input type="range" min="0" max="359" value="${Math.round(v.heading || 0) % 360}" aria-label="Desired heading" id="set-heading">
@@ -770,8 +922,11 @@ function disposition(row) {
     !v.stale && payload?.task_id === row.task_id && task?.state === "applied"
       ? payload.goal_state || payload.mode
       : "";
+  const failed = refusal(status);
+  const detail = failed || pending(status) || (phase === "rejected" && payload.goal_error
+    ? commandDetail(payload.goal_error, task.metadata?.command) : status.detail);
   return `<div class="row" data-receipt="${esc(v.id)}"><button data-vessel="${esc(v.id)}">${esc(v.name)}</button><em>${esc(id + status.state)}</em></div>
-      <div class="reason">${esc(status.detail)}${phase ? " · " + esc(phase) : ""}</div>`;
+      <div class="reason${failed || phase === "rejected" ? " amber" : ""}" data-reason="${esc(v.id)}" data-tip="${esc(status.detail)}">${esc(detail)}${phase ? " · " + esc(phase) : ""}</div>`;
 }
 function inspect() {
   if (state.review) return reviewView();
@@ -779,7 +934,7 @@ function inspect() {
   if (state.editingMission) return missionView();
   if (state.outcome)
     return (
-      bar("Dispatch") +
+      bar(isStop(state.outcome.command) ? title(state.outcome.command) + " · dispatch" : "Dispatch") +
       `<section class="section">${state.outcome.results.map(disposition).join("")}<button class="outline wide" data-act="cancel">Back to vessel</button></section>`
     );
   return getObj() ? objectView(getObj()) : focusView();
@@ -789,7 +944,19 @@ function inspect() {
 function paintInspector(full) {
   const host = $("#inspect-content");
   const editing = state.draft || state.editingMission || state.action;
-  if (!full && editing && !state.review) return;
+  if (!full && editing && !state.review) {
+    // Keep the point, text inputs, sliders and focus intact while a new
+    // report changes availability under the operator's hand.
+    const note = host.querySelector("#command-reason");
+    if (note) {
+      const command = state.draft?.kind.toLowerCase();
+      note.outerHTML = commandNote(current(), command);
+      const quick = host.querySelector("[data-act=quick]");
+      if (quick) quick.disabled = locked() || !valid(state.draft) ||
+        blocked(current(), command);
+    }
+    return;
+  }
   const active = document.activeElement;
   const token =
     host.contains(active) && active?.dataset
@@ -839,7 +1006,7 @@ function ticker() {
       if (v.faults.length || (v.stale && v.sample))
         e.push({
           boat: v.id,
-          title: v.name + " · " + (v.faults[0] || v.mode),
+          title: v.name + " · " + (v.cause || v.mode),
           at: v.sample?.utc_s,
           alarm: true,
         });
@@ -847,10 +1014,10 @@ function ticker() {
       if (last)
         e.push({
           boat: v.id,
-          title: v.name + " · #" + last.id + " " + last.state,
+          title: [v.name, "#" + last.id + " " + taskLabel(last) + " " + last.state, refusal(last) || pending(last)].filter(Boolean).join(" · "),
           detail: last.detail,
           at: last.issued_utc,
-          alarm: last.state === "rejected",
+          alarm: !!refusal(last),
         });
       return e;
     })
@@ -868,6 +1035,12 @@ function ticker() {
 }
 function render(full = true) {
   if (!active) return;
+  const hold = $("#hold-passage");
+  const focus = current();
+  hold.disabled = !state.back && !focus;
+  hold.textContent = state.back ? "Go live" : focus ? "Hold " + focus.name : "Hold";
+  hold.dataset.tip = state.back ? "Leave replay and load current reports"
+    : "Review Hold or latched Abort for this vessel only. Discards an unfinished draft.";
   ledger();
   paintInspector(full);
   const d = state.draft;
@@ -912,6 +1085,7 @@ function disarmLayout() {
 }
 
 function command(b, d) {
+  if (b.id === "hold-passage") return interrupt("hold", true);
   if (d.act) return actions(d.act);
   if (d.tool) return d.tool === "pointer" ? actions("cancel") : draft(d.tool);
   if (d.object) return openObject(d.object);
@@ -928,7 +1102,7 @@ function command(b, d) {
   }
   if (d.target) {
     const r = state.review;
-    if (!r || working) return;
+    if (!r || working || isStop(r.command)) return;
     const k = r.preview ? "ok" : "ids";
     r[k] = r[k].includes(d.target)
       ? r[k].filter((id) => id !== d.target)
@@ -962,6 +1136,7 @@ function command(b, d) {
   }
   if (d.order) {
     const kind = d.order;
+    if (isStop(kind)) return interrupt(kind, false);
     const args =
       kind === "steer"
         ? { rudder_rad: (+$("#set-rudder").value * Math.PI) / 180 }
@@ -1022,6 +1197,12 @@ function observeInspector() {
 function actions(act) {
   const o = getObj();
   switch (act) {
+    case "offer-hold":
+    case "offer-abort":
+    case "retry-stop":
+      if (!isStop(state.review?.command) || state.review.focus !== state.focus) return;
+      return interrupt(act === "retry-stop" ? state.review.command :
+        act === "offer-abort" ? "abort" : "hold", true);
     case "cancel":
       clearDraft();
       document.body.classList.remove("mobile-info");
@@ -1065,12 +1246,14 @@ function actions(act) {
       if (state.review.preview) {
         state.review.preview = null;
         state.review.ok = [];
+        state.review.changed.clear();
         state.review.key = uuid();
       } else state.review = null;
       break;
     case "all":
+      if (!state.review || isStop(state.review.command)) return;
       state.review.ids = fleet
-        .filter((v) => state.review.stop || !blocked(v))
+        .filter((v) => !blocked(v, state.review.command))
         .map((v) => v.id);
       armPoint(state.review);
       break;
@@ -1131,7 +1314,7 @@ function preflight() {
     v = current(),
     e = v?.sample,
     p = e?.payload;
-  if (!v || !p || locked()) return notify("Awaiting status");
+  if (!v || !p || locked()) return notify(v?.unresolved || "Awaiting status");
   const dialog = document.createElement("dialog");
   dialog.className = "projected check-link";
   dialog.setAttribute("aria-label", "Transfer preflight");
@@ -1372,7 +1555,7 @@ function syncModes() {
   if (state.view !== "sim") simDock?.closeExperiments();
   document.body.classList.toggle("plan", state.view === "plan");
   document.body.classList.toggle("sim", state.view === "sim");
-  $("#simulation").hidden = state.view !== "sim";
+  if (state.demo) $("#simulation").hidden = state.view !== "sim";
   $$("[data-view]").forEach(
     (b) =>
       (b.className =
@@ -1395,7 +1578,7 @@ function view(mode) {
   );
   syncModes();
   if (mode === "sim") {
-    simDock.open().catch((e) => notify(e.message));
+    simDock?.open().catch((e) => notify(e.message));
     if (initialFit === false) chart.navigate("reset");
   }
   if (mode === "plan" && state.objects.length)
@@ -1462,6 +1645,7 @@ function reload(force = false) {
           disarm();
           notify("Changed scope · review again");
         }
+        refreshReview(state.review);
         const positioned = fleet.filter(reported);
         if (
           !state.back &&
@@ -1501,7 +1685,7 @@ function reload(force = false) {
 export async function mountFleet(user, config) {
   session = user;
   options = config;
-  state.demo = !!user.demo;
+  state.demo = user.demo === true;
   state.offline = !!user.static;
   key =
     "blue.fleet.v2." +
@@ -1555,10 +1739,7 @@ export async function mountFleet(user, config) {
       : "Authenticated station";
   $("#access span").textContent = state.offline ? "Demo" : user.username;
   $("#access").ariaLabel = "Station menu";
-  if (!state.demo) {
-    $('[data-view="sim"]').hidden = true;
-    $("#environment").classList.add("operational");
-  }
+  if (!state.demo) $("#environment").classList.add("operational");
   $("#drawbar").innerHTML = Object.entries({
     pointer: "Select or pan · Esc",
     Site: "Save a collection site",
@@ -1599,23 +1780,18 @@ export async function mountFleet(user, config) {
   activateChart({ blocked, draft, putPoint, placeMark, openObject });
   observeInspector();
   await reload(true);
-  simDock = clockPanel({
-    $,
-    $$,
-    state,
-    current,
-    fleet,
-    user,
-    notify,
-    icon,
-    clearDraft,
-    render,
-    refresh: () => reload(true),
-  });
-  view(config.openSim ? "sim" : "ops");
-  if (!config.openSim) restorePanels(prefs);
-  if (state.offline && !config.openSim)
-    simDock.open().catch((e) => notify(e.message));
+  if (state.demo) {
+    const { clockPanel } = await import("./simulator.js");
+    simDock = clockPanel({
+      $, $$, state, current, fleet, user, notify, icon, clearDraft, render,
+      refresh: () => reload(true),
+    });
+  }
+  const open = state.demo && config.openSim;
+  view(open ? "sim" : "ops");
+  if (!open) restorePanels(prefs);
+  if (state.offline && !open)
+    simDock?.open().catch((e) => notify(e.message));
   startClock();
   document.addEventListener("visibilitychange", () => {
     if (!document.hidden && active) reload(true);
@@ -1623,9 +1799,11 @@ export async function mountFleet(user, config) {
   return {
     resume(id) {
       active = true;
+      state.connected = false;
       clearDraft();
       if (id) state.focus = id;
-      simDock.focus(id);
+      simDock?.focus(id);
+      render();
       reload(true);
     },
   };

@@ -26,6 +26,9 @@ pub enum Priority {
     /// traffic. Never rank a command by an observation or by clock age.
     ByAge(std::cmp::Reverse<u64>),
     Urgent,
+    /// Live stop orders precede previews, telemetry and background work.
+    Hold,
+    Abort,
 }
 
 /// The normal challenge promotes every new status, including at 7.5 s.

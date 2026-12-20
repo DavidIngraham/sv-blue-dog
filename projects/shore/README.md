@@ -19,9 +19,20 @@ New valid track fixes and newly credited science enter River Watch automatically
 ## Run a fleet exercise
 
 1. Use a current desktop browser with WebGL and WebAssembly. Choose Simulation on the public site or open the exercise link directly. On the local demonstration, sign into `/sim/` and keep one driving tab visible. Use `?boats=3` through `?boats=12` to choose the simulated roster. Six is the default for a standalone exercise. Native enrollment persists after a smaller run.
-2. Select a vessel, enable its **Bench grant** in Simulation and set a nearby, chart-clear objective. Review, then confirm. The vessel can decline a stale or infeasible instruction. Follow the receipt and the next delivered guidance state. For **Loiter**, set a radius and continuous dwell, then assign distinct positions to any other participating vessels. See [chart controls](web/README.md#use-the-chart).
+2. Once the first valid report arrives, select a vessel in Operations and set a nearby, chart-clear objective. Review, then confirm. For **Loiter**, set a radius and continuous dwell, then assign distinct positions to any other participating vessels. Read each recipient’s review, receipt and next delivered guidance state separately. See [chart controls](web/README.md#use-the-chart).
 3. Switch Cat-M off while the automatic selector is active. Compare the last delivered position with the simulation dock. Switch the LoRa gateway off too, record a sample, then restore a link. A new connection cannot make an old measurement fresh. The display warns about age independently of the link choice.
 4. Use the timeline for received history. Replay invalidates pending reviews and prevents dispatch. Return to **Now** and review again. **Preflight** checks transfer eligibility without sending a package. Firmware, chart and level approval retain separate authorization. Even after an installation receipt the simulated planner uses the pinned BD02 chart and level in its cartridge. Check the in-use digest separately.
+
+### What stopped a command?
+
+| Stage | What to check |
+| --- | --- |
+| Blocked before dispatch | Read the reason for that recipient. Check the report age, boot identity, chart, capabilities and any recovery or fault indication. A completed trial requires a fresh run. Leave replay and review again before sending a new command. |
+| Queued without a receipt | Check contact and expiry. A lost reply leaves the outcome uncertain. Reconnecting cannot renew a command. |
+| Rejected by the vessel | Check the returned reason. For a time limit, bring the destination closer or shorten the dwell while leaving time for the return. An abort or steering inhibit survives reboot. |
+| Applied | Check the next delivered guidance and dwell time. The receipt does not establish that the vessel reached the destination. |
+
+The [authority contract](../../models/science/command-boundary.sysml) places control decisions at the station and vessel. A new exercise starts with simulated local observations, Cat-M and LoRa available. The simulation controls change test conditions. They cannot grant a command, approve firmware or clear an existing emergency.
 
 ### Clocks and limits
 

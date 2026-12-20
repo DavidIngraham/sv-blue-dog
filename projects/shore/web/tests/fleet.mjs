@@ -101,6 +101,7 @@ async function login(p, name, pw) {
 // No service observations are synthesized by normal visitor or hosted runs.
 async function service(page,host) {
   await login(page, "reviewer", password);
+  await prepareRoster(page);
   const toggle=page.locator("#service-toggle"),readout=page.locator("#service-report");
   await toggle.waitFor();
   await toggle.click();
@@ -151,7 +152,72 @@ async function service(page,host) {
   await center();
   await shot(page,"service-unknown");
   assert(!/Consumables|USD/.test(await readout.innerText()));
+  const conflict = await page.evaluate(async () => {
+    const {fleet, stationNow} = await import("../station.js");
+    const utc_s = stationNow();
+    const events = ["test-a","test-b"].map(source_id => ({
+      vessel_id:"sc01",source_id,config_id:"SC-01-PV2-960",clock_id:"demo-utc",
+      epoch:101,seq:1,utc_s,kind:"status",schema:"blue.status.v1",
+      payload:{position_valid:true,datum:"WGS84",lat_deg:45.7,lon_deg:-121.4,mode:"Ambiguous fixture"},
+    }));
+    // One authenticated upload and contiguous acknowledgement per source.
+    // A second source in the same local queue takes another exchange.
+    for (const event of events)
+      await fleet({op:"step",vessel_id:"sc01",link:"LTE",events:[event]});
+    return (await fleet({op:"snapshot",limit:3})).vessels.find(v=>v.id==="sc01");
+  });
+  assert.equal(conflict.status,null);
+  assert.deepEqual(conflict.history.slice(-2).map(e=>e.source_id).sort(),["test-a","test-b"]);
+  await page.locator("#command-reason").filter({hasText:/ambiguous control status/i}).waitFor();
+  assert(!/Ambiguous fixture|Awaiting first report/.test(await page.locator("#inspect").innerText()));
+  await page.locator("#inspect [data-act=controls]").click();
+  await page.locator("[data-order=heading]").click();
+  await page.locator("[data-reason=sc01]").filter({hasText:/ambiguous control status/i}).waitFor();
+  assert(await page.locator("[data-target=sc01]").isDisabled());
+  await page.locator("#hold-passage").click();
+  await page.locator("[data-stop=hold] [data-reason=sc01]").filter({hasText:/ambiguous control status/i}).waitFor();
+  assert(await page.locator("[data-stop=hold] [data-act=review]").isDisabled());
+  // The next conflicting reports agree on the full identity for a stop.
+  // They still cannot provide a navigation fix or movement authority.
+  const tied = await page.evaluate(async ({prev,boot}) => {
+    const {fleet, stationNow} = await import("../station.js");
+    while (stationNow() <= prev) await new Promise(resolve => setTimeout(resolve,100));
+    const utc_s = stationNow();
+    const events = ["test-a","test-b"].map((source_id,i) => ({
+      vessel_id:"sc01",source_id,config_id:"SC-01-PV2-960",clock_id:"demo-utc",
+      epoch:101,seq:2,utc_s,kind:"status",schema:"blue.status.v1",
+      payload:{boot_epoch:boot,position_valid:true,datum:"WGS84",lat_deg:45.7+i/100,
+        lon_deg:-121.4,mode:"Ambiguous fixture"},
+    }));
+    for (const event of events)
+      await fleet({op:"step",vessel_id:"sc01",link:"LTE",events:[event]});
+    return (await fleet({op:"snapshot",limit:3})).vessels.find(v=>v.id==="sc01");
+  },{prev:conflict.history.at(-1).utc_s,boot:returned.status.boot_epoch});
+  assert.equal(tied.status,null);
+  assert.equal(tied.blocked.stop,null);
+  assert.equal(tied.blocked.abort,null);
+  assert.match(tied.blocked.motion,/ambiguous control status/i);
+  await page.locator("[data-stop=hold] [data-act=review]:enabled").click();
+  await page.locator("[data-stop=hold] [data-act=dispatch]:enabled").waitFor();
+  await page.locator("[data-act=offer-abort]").click();
+  await page.locator("[data-stop=abort] [data-act=dispatch]:enabled").waitFor();
+  assert(!/Ambiguous fixture/.test(await page.locator("#inspect").innerText()));
+  await page.locator("#access").click();
+  await page.locator("[data-manage=Overview]").click();
+  await page.locator("#view").filter({hasText:/ambiguous control status/i}).waitFor();
+  assert(!/Ambiguous fixture|Last reported location/.test(await page.locator("#view").innerText()));
   console.log("Private service status, scope change, expiry and withdrawal passed");
+}
+// Explicitly enrol empty recipients for the no-device test. Loading
+// Operations alone must leave the disposable station's seed intact.
+async function prepareRoster(page) {
+  await page.locator("#manifest .member").first().waitFor();
+  assert.equal(await page.locator("#manifest .member").count(), 1);
+  await page.evaluate(async () => {
+    const { fleet, members } = await import("../station.js");
+    await fleet({ op: "init", vessels: members() });
+  });
+  await page.locator("#manifest .member").nth(5).waitFor();
 }
 async function test(page, url) {
   const loc = (q) => page.locator(q),
@@ -162,11 +228,13 @@ async function test(page, url) {
     await map.click({ position: { x: size.width * x, y: size.height * y } });
   };
   await login(page, "reviewer", password);
+  await prepareRoster(page);
   await loc("#manifest .member").first().waitFor();
   assert.equal(await loc("#manifest .member").count(), 6);
   await shot(page, "native-overview");
   await click('[data-vessel="sc03"]');
   await loc('[data-focus="sc03"]').waitFor();
+  await loc("#command-reason").filter({hasText:"Awaiting first report"}).waitFor();
   await click('[data-view="plan"]');
   await click('[data-tool="Site"]');
   await point(0.54, 0.52);
@@ -203,6 +271,7 @@ async function test(page, url) {
   await point(0.51, 0.51);
   await click('#inspect [data-act="assign"]');
   assert(await loc("#inspect [data-target]").first().isDisabled());
+  assert.equal(await loc("#inspect [data-reason]").count(), 6);
   await shot(page, "native-missing");
   console.log(
     "Native login, six real empty recipients, chart, revision persistence, mission, forecast and stale lock verified.",
@@ -342,8 +411,8 @@ async function run(page, staticHost = false) {
     assert(await loc("#forecast-read").isHidden());
   }
   const n = Number(new URL(page.url()).searchParams.get("boats") || 6);
-  assert.equal(await loc("#manifest .member").count(), n);
   await loc("#run-trial").waitFor({ timeout: 60000 });
+  assert.equal(await loc("#manifest .member").count(), n);
   if (staticHost) {
     await page.context().setOffline(true);
     page.on("request", (req) => {
@@ -404,11 +473,8 @@ async function run(page, staticHost = false) {
   await loc("#check-result").filter({ hasText: "Eligible" }).waitFor();
   await press("dialog [data-close]");
   await loc('[data-weather="Dry calm"][aria-pressed=true]').waitFor();
-  for (const id of ["sc02", "sc01"]) {
-    await press('#manifest [data-vessel="' + id + '"]');
-    await press('[data-toggle="bench"][aria-pressed=false]');
-    await loc('[data-toggle="bench"][aria-pressed=true]').waitFor();
-  }
+  assert.equal(await loc("[data-toggle=bench]").count(), 0);
+  await press('[data-view="ops"]');
   const drop = async (x, y) => {
     const map = loc("#map"),
       size = await map.boundingBox();
@@ -484,6 +550,7 @@ async function run(page, staticHost = false) {
     if (mode === "dwell") return;
   }
   if (mode === "quick") return;
+  await press('[data-view="sim"]');
   await press("[data-vessel=sc02]");
   await snap("member");
   await press("[data-vessel=sc03]");

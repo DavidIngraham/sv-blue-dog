@@ -140,6 +140,12 @@ I can draw a hazard, mark a collection site or trace a survey area on a shared c
 
 The [ground control station](../projects/shore/API.md#fleet-operations) checks the operator’s session and vessel assignments when I review a command and again when I confirm it. Each boat gets its own result and a separate signed instruction. Two boats can accept different assignments, even if a third has lost contact. When two requested loiter areas overlap, the station refuses both. This check covers the destinations. The approach paths may still cross.
 
+The [command interfaces](../models/science/command-boundary.sysml) separate what the operator requests, what the station signs and what the boat admits. The boat checks who owns control, which restart the instruction belongs to, whether it is still timely and whether the maneuver leaves a viable return. If the boat refuses, I need to see its reason alongside the request. If the link fails before a reply arrives, the outcome is unknown.
+
+I can interrupt a passage even when the position is stale. The station needs a known vessel, configuration and controller restart to direct a signed Hold or Abort. It withdraws older movement orders from that boat’s queue and gives the interruption priority over a pending route check. It cannot recall a packet already on the air. Holding cancels the passage, while aborting also latches the inhibit. Neither makes a drifting boat stationary.
+
+In a fresh exercise the simulated boat supplies its own healthy starting observations. The operator uses the same review and confirmation process as on the field station. I can interrupt the link or inject a steering failure in Simulation. Neither restoring the link nor restarting the boat clears a latched fault. Installing firmware requires a separate signed authorization and local checks that it is safe to interrupt service.
+
 River Watch shows valid positions and credited measurements automatically. An administrator can withdraw an observation. Operator controls, equipment faults and detailed motion stay private. A reporting device has no command authority. The hosted station and the isolated [browser exercise](mission-simulation.md#what-does-the-operator-actually-see) use the same decision code. Only the hosted station has the credentials and network path for enrolled devices.
 
 ## How can the boat update its own communications path?

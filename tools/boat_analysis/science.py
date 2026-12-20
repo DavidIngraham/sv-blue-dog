@@ -92,9 +92,14 @@ def missed_windows(model, credits):
     return worst
 
 
-def report():
-    """Return traceable planning cases. Missing allocations or objectives fail the run."""
-    model = science_model()
+def verification_plan(model):
+    """Attach native command checks to their SC-01 objectives, without adding new IDs.
+
+    Each scoped obligation must subset one registered requirement, retain its
+    definition, and have an owner and a test typed by that same parent's procedure.
+    These are planned checks. The paths locate implementations and exercises,
+    without implying successful execution or acceptance.
+    """
     coverage = {}
     for row in model.run_document_query("BlueDogScienceRequirements::Coverage"):
         identity, checks, owners = row.cells
@@ -106,6 +111,45 @@ def report():
         }
     if not coverage:
         raise ValueError("Empty SC-01 register")
+    checks = {
+        row.element.id: row.cells
+        for row in model.run_document_query("BlueDogCommandBoundary::Procedures")
+    }
+    if not checks:
+        raise ValueError("Empty command verification plan")
+    for row in model.run_document_query("BlueDogCommandBoundary::Coverage"):
+        scope = row.element.id
+        parent, check, procedure, owner = row.cells
+        if any(len(cell) != 1 for cell in row.cells):
+            raise ValueError(f"Incomplete or ambiguous command scope {scope}")
+        authority = parent[0].id
+        plan = coverage.get(authority)
+        if (
+            not plan
+            or procedure[0].id not in plan["procedures"]
+            or model.get(scope).type_facts.resolved_id
+            != model.get(authority).type_facts.resolved_id
+        ):
+            raise ValueError(f"Misbound command scope {scope} under {authority}")
+        exercise = checks.pop(check[0].id, ())
+        if not exercise or not all(exercise):
+            raise ValueError(f"Missing command procedure for {scope}")
+        plan.setdefault("scopes", {})[scope] = {
+            "allocation": owner[0].id,
+            "check": check[0].id,
+            "procedure": procedure[0].id,
+            "implementation": exercise[0][0],
+            "exercise": exercise[1][0],
+        }
+    if checks:
+        raise ValueError(f"Unbound command procedures: {sorted(checks)}")
+    return coverage
+
+
+def report():
+    """Return traceable planning cases. Missing allocations or objectives fail the run."""
+    model = science_model()
+    coverage = verification_plan(model)
     labs = {}
     for row in model.run_document_query("BlueDogWetLabs::Options"):
         identity, product, method, reference = row.cells

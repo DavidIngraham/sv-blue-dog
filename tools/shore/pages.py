@@ -192,7 +192,7 @@ def verify(site, expected):
     ):
         if not (fleet / name).is_file():
             raise ValueError(f"Missing shared GCS input {name}")
-    # Keep the original single-boat proof available only as research source.
+    # The retired single-boat entry point must never return in a release.
     current = site / "fleet/sim/host.js"
     if not current.is_file() or (current.parent / "sim.js").exists():
         raise ValueError("The browser simulation must use only the fleet host")

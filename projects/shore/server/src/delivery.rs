@@ -41,6 +41,26 @@ impl Record {
     fn pending(&self) -> bool {
         matches!(self.state.as_str(), "queued" | "received")
     }
+
+    /// The existing ledger also records decisions made by the station.
+    /// Preserve the original signed task and the last device receipt, even
+    /// when the station has since withdrawn the offer.
+    pub fn disposition(&mut self, r: &Request) -> Result<()> {
+        if self.pending()
+            && self.task.kind == "command"
+            && let Some(detail) =
+                r.db.query_row(
+                    "SELECT detail FROM task_changes WHERE task=? AND state='superseded'",
+                    [self.task.id as i64],
+                    |row| row.get::<_, String>(0),
+                )
+                .optional()?
+        {
+            self.state = "superseded".into();
+            self.detail = detail;
+        }
+        Ok(())
+    }
     pub fn view(&self, now: i64) -> Value {
         let t = &self.task;
         let state = if (self.pending() || self.state == "draft") && t.expires_utc <= now as u64 {
@@ -48,14 +68,65 @@ impl Record {
         } else {
             &self.state
         };
-        json!({"id":t.id,"kind":t.kind,"vessel_id":t.vessel_id,"issued_utc":t.issued_utc,"expires_utc":t.expires_utc,"sha256":t.sha256,"metadata":t.metadata,"state":state,"command":t.metadata["command"],"detail":self.detail,"next_byte":self.offset})
+        let detail = if t.kind == "command" && state == "expired" {
+            if self.state == "received" {
+                "no application receipt"
+            } else {
+                "no receipt"
+            }
+        } else {
+            &self.detail
+        };
+        json!({"id":t.id,"kind":t.kind,"vessel_id":t.vessel_id,"issued_utc":t.issued_utc,"expires_utc":t.expires_utc,"sha256":t.sha256,"metadata":t.metadata,"state":state,"command":t.metadata["command"],"detail":detail,"next_byte":self.offset})
     }
 }
 
 pub fn get(r: &Request, n: i64) -> Result<Record> {
-    r.db.query_row("SELECT * FROM tasks WHERE id=?", [n], decode)
-        .optional()?
-        .ok_or_else(missing)
+    let mut row =
+        r.db.query_row("SELECT * FROM tasks WHERE id=?", [n], decode)
+            .optional()?
+            .ok_or_else(missing)?;
+    row.disposition(r)?;
+    Ok(row)
+}
+
+/// In the same write transaction as issuing the stop, remove older active
+/// offers from every queue. A delayed preview or receipt cannot revive one.
+pub fn interrupt(r: &Request, actor: &str, stop: &Task) -> Result<()> {
+    if !stop.is_stop() {
+        return Ok(());
+    }
+    let mut stmt = r.db.prepare(
+        "SELECT * FROM tasks WHERE vessel=? AND id<? AND kind='command'
+        AND state IN ('queued','received') AND expires>?
+        AND NOT EXISTS(SELECT 1 FROM task_changes WHERE task=tasks.id AND state='superseded')",
+    )?;
+    let rows = stmt
+        .query_map(params![stop.vessel_id, stop.id as i64, r.now], decode)?
+        .collect::<rusqlite::Result<Vec<_>>>()?;
+    for prior in rows {
+        if !stop.supersedes(&prior.task) {
+            continue;
+        }
+        r.db.execute(
+            "INSERT INTO task_changes(task,utc,state,detail,offset)
+                      VALUES(?,?,'superseded',?,?)",
+            params![
+                prior.task.id as i64,
+                r.now,
+                format!("superseded by stop #{}", stop.id),
+                prior.offset as i64
+            ],
+        )?;
+        r.audit(
+            actor,
+            "task_superseded",
+            &json!({"vessel":stop.vessel_id,"task":prior.task.id,
+                                                "stop":stop.id})
+            .to_string(),
+        )?;
+    }
+    Ok(())
 }
 
 fn inspect_map(r: &Request, digest: &str, data: &[u8]) -> Result<Value> {
@@ -152,6 +223,7 @@ fn check(r: &Request, t: &Task) -> Result<()> {
 fn release(r: &Request, h: &auth::Human, n: i64) -> Result<Response> {
     let row = get(r, n)?;
     let mut t = row.task;
+    h.vessel(r, &t.vessel_id)?;
     if t.kind != "command" {
         h.require_admin()?;
     }
@@ -159,8 +231,8 @@ fn release(r: &Request, h: &auth::Human, n: i64) -> Result<Response> {
         return Err(conflict("already released"));
     }
     check(r, &t)?;
-    if t.kind == "command" && t.metadata["command"] == "objective" {
-        fleet::register_point(r, &t)?;
+    if t.kind == "command" {
+        fleet::check_stop(r, h, &t)?;
     }
     let key = match t.kind.as_str() {
         "command" => &r.app.keys.command,
@@ -168,6 +240,10 @@ fn release(r: &Request, h: &auth::Human, n: i64) -> Result<Response> {
         _ => &r.app.keys.release,
     };
     blue_edge::sign(&mut t, key).map_err(bad)?;
+    if t.is_stop() {
+        fleet::interrupt(r, &t)?;
+        interrupt(r, &h.name, &t)?;
+    }
     r.db.execute(
         "UPDATE tasks SET state='queued',signature=? WHERE id=?",
         params![t.signature, n],
@@ -186,11 +262,6 @@ pub fn manage(r: &Request, h: &auth::Human, path: &[&str]) -> Result<Response> {
             fleet::live(r, h)?;
             let q: Draft = parse(r.body)?;
             h.vessel(r, &q.vessel_id)?;
-            if q.kind == "command"
-                && matches!(q.metadata["command"].as_str(), Some("loiter" | "heading"))
-            {
-                return Err(conflict("use a capability-checked fleet review"));
-            }
             if q.kind == "activate" {
                 h.require_admin()?;
             }
@@ -236,7 +307,8 @@ pub fn manage(r: &Request, h: &auth::Human, path: &[&str]) -> Result<Response> {
                 decode,
             )?;
             for row in rows {
-                let row = row?;
+                let mut row = row?;
+                row.disposition(r)?;
                 next = row.task.id as i64;
                 tasks.push(row.view(r.now));
             }
@@ -247,7 +319,20 @@ pub fn manage(r: &Request, h: &auth::Human, path: &[&str]) -> Result<Response> {
 }
 
 pub fn pending(r: &Request, vessel: &str, after: i64, limit: i64) -> Result<Vec<Record>> {
-    Ok(r.db.prepare("SELECT * FROM tasks WHERE vessel=? AND id>? AND expires>? AND issued<=? AND state IN ('queued','received') AND signature<>'' ORDER BY kind='command' DESC,kind='activate' DESC,id LIMIT ?")?.query_map(params![vessel,after,r.now,r.now,limit],decode)?.collect::<rusqlite::Result<_>>()?)
+    // Prioritize before LIMIT, including one-record field radio polls. The
+    // immutable journal, not the age of a preview, decides if an offer lives.
+    Ok(r.db
+        .prepare(
+            "SELECT * FROM tasks WHERE vessel=? AND id>? AND expires>? AND issued<=?
+        AND state IN ('queued','received') AND signature<>''
+        AND NOT EXISTS(SELECT 1 FROM task_changes WHERE task=tasks.id AND state='superseded')
+        ORDER BY kind='command' DESC,
+        COALESCE(json_extract(metadata,'$.command')='abort',0) DESC,
+        COALESCE(json_extract(metadata,'$.args.mode')='hold',0) DESC,
+        kind='activate' DESC,id LIMIT ?",
+        )?
+        .query_map(params![vessel, after, r.now, r.now, limit], decode)?
+        .collect::<rusqlite::Result<_>>()?)
 }
 pub fn chunk(r: &Request, t: &Task, start: u64) -> Result<Vec<u8>> {
     let bytes = t.metadata["bytes"].as_u64().ok_or_else(missing)?;
@@ -269,6 +354,9 @@ pub fn receipt(r: &Request, actor: &str, vessel: &str, n: i64, ack: &Receipt) ->
     let t = &entry.task;
     if t.vessel_id != vessel || t.signature.is_empty() {
         return Err(denied());
+    }
+    if entry.state == "superseded" {
+        return Err(conflict("station superseded the task"));
     }
     if entry.state == ack.state && entry.detail == ack.detail && entry.offset == ack.next_byte {
         return Ok(entry.view(r.now));
@@ -338,6 +426,9 @@ pub fn device(r: &Request, path: &[&str]) -> Result<Response> {
         }
         let batch: data::Batch = parse(r.body)?;
         return ok(data::ingest(r, &batch.events, &vessel, &source)?);
+    }
+    if scope != "control" {
+        return Err(denied());
     }
     let link = header_text(r.headers, "x-transport");
     match (r.method, path) {

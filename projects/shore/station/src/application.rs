@@ -9,6 +9,10 @@ pub mod counts;
 pub struct Vessel {
     pub label: String,
     pub history: Vec<Event>,
+    pub ambiguous: bool,
+    /// All reports tied across producers at the latest second, including
+    /// rows beyond the selected history window, agree on the stop target.
+    pub common_stop: bool,
     pub tasks: Vec<Value>,
     pub sequence: u64,
 }
@@ -131,6 +135,9 @@ impl Reservation {
         {
             return true;
         }
+        if v.ambiguous {
+            return false;
+        }
         let Some(e) = v.history.last() else {
             return false;
         };
@@ -221,58 +228,73 @@ pub struct Station {
     reservations: Vec<Reservation>,
 }
 
-pub(super) fn fresh(e: &Event, now: u64) -> Result<()> {
-    let p = &e.payload;
-    let allowance = match p["low_energy"].as_bool() {
-        Some(true) if p["emergency"] == false && p["recovery"] == false => 600,
-        Some(_) => 120,
-        None => return Err("unknown energy state".into()),
-    };
-    require(
-        e.utc_s <= now && now - e.utc_s <= allowance,
-        "status expired or in future",
-    )
-}
+pub(super) use blue_edge::admission::fresh;
 
-fn bind(ctx: &Context, id: &str, q: &Intent) -> Result<Value> {
-    let vessel = ctx.vessels.get(id).ok_or("not assigned")?;
-    let e = vessel.history.last().ok_or("no status")?;
-    let p = &e.payload;
+fn bind(ctx: &Context, id: &str, action: &str) -> Result<Value> {
+    let v = ctx.vessels.get(id).ok_or("not assigned")?;
+    let stop = matches!(action, "hold" | "abort");
     require(
-        e.vessel_id == id
-            && e.kind == "status"
-            && e.schema == "blue.status.v1"
-            && valid_id(&e.config_id)
-            && p["boot_epoch"].as_u64().is_some_and(|x| x > 0),
-        "missing control identity",
+        !v.ambiguous || stop && v.common_stop,
+        "ambiguous control status",
     )?;
-    if !matches!(q.command.as_str(), "hold" | "abort") {
-        fresh(e, ctx.now)?;
-        require(
-            p["position_valid"] == true && public::fix(p),
-            "no validated position",
-        )?;
-        require(
-            p["emergency"] == false
-                && p["recovery"] == false
-                && p["trial_ended"] == false
-                && p["faults"].as_array().is_some_and(Vec::is_empty),
-            "motion inhibited or fault status unavailable",
-        )?;
-        require(
-            p["chart_revision"].as_u64().is_some_and(|x| x > 0),
-            "active chart unknown",
-        )?;
-        if q.command == "loiter" {
-            require(p["loiter_v1"] == true, "vessel lacks transit and dwell")?;
-        }
-        if q.command == "heading" {
-            require(p["heading_v1"] == true, "vessel lacks heading control")?;
+    let e = v.history.last().ok_or("no status")?;
+    blue_edge::admission::check_status(ctx.now, id, e, action)?;
+    for task in &v.tasks {
+        let m = &task["metadata"];
+        if matches!(task["state"].as_str(), Some("queued" | "received"))
+            && m["authority_epoch"] == e.payload["boot_epoch"]
+            && m["config_id"] == e.config_id
+        {
+            if m["command"] == "abort" {
+                require(action == "abort", "Abort awaiting receipt")?;
+            } else if m["command"] == "mode" && m["args"]["mode"] == "hold" {
+                require(stop, "Hold awaiting receipt")?;
+            }
         }
     }
-    Ok(
-        json!({"config_id":e.config_id,"authority_epoch":p["boot_epoch"],"clock_id":e.clock_id,"epoch":e.epoch,
- "source_id":e.source_id,"chart_revision":p["chart_revision"],"chart_sha256":p["chart_sha256"],"level_digest":p["level_digest"],"last_seq":vessel.sequence}),
+    if stop {
+        return Ok(
+            json!({"config_id":e.config_id, "authority_epoch":e.payload["boot_epoch"],
+            "last_seq":v.sequence}),
+        );
+    }
+    Ok(blue_edge::status_binding(e, v.sequence))
+}
+
+/// A null reason allows a review, never dispatch or execution. The host has
+/// already applied the principal's vessel scope. Endpoint and object checks
+/// belong to the subsequent review of a concrete intent.
+fn blocked(ctx: &Context, id: &str, replay: bool) -> Value {
+    let reason = |action| {
+        if replay {
+            Some("return to live and review again".to_string())
+        } else {
+            bind(ctx, id, action).err()
+        }
+    };
+    json!({"motion":reason("survey"),"heading":reason("heading"),"loiter":reason("loiter"),
+           "return":reason("return"),"stop":reason("hold"),"abort":reason("abort")})
+}
+
+/// Only an explicit stop can use the legacy short-deadline endpoint. As with
+/// fleet review, its boot, vessel and sequence come from station records.
+pub fn check_stop(ctx: &Context, t: &Task) -> Result<()> {
+    require(t.is_stop(), "movement requires a fleet review")?;
+    let action = if t.metadata["command"] == "abort" {
+        "abort"
+    } else {
+        "hold"
+    };
+    let b = bind(ctx, &t.vessel_id, action)?;
+    let seq = b["last_seq"]
+        .as_u64()
+        .and_then(|n| n.checked_add(1))
+        .ok_or("command sequence exhausted")?;
+    require(
+        t.metadata["authority_epoch"] == b["authority_epoch"]
+            && t.metadata["config_id"] == b["config_id"]
+            && t.metadata["seq"] == seq,
+        "wrong stop identity or sequence",
     )
 }
 
@@ -300,7 +322,7 @@ fn command(intent: &Intent, binding: &Value, id: u64, vessel_id: &str, now: u64)
         .unwrap_or_default()
         .checked_add(1)
         .ok_or("command sequence exhausted")?;
-    let t = Task {
+    let mut t = Task {
         id,
         kind: "command".into(),
         vessel_id: vessel_id.into(),
@@ -310,6 +332,9 @@ fn command(intent: &Intent, binding: &Value, id: u64, vessel_id: &str, now: u64)
         signature: String::new(),
         metadata: json!({"config_id":binding["config_id"],"authority_epoch":binding["authority_epoch"],"seq":seq,"command":cmd,"args":args}),
     };
+    if !t.is_stop() {
+        t.metadata["status_binding_sha256"] = json!(blue_edge::binding_digest(binding));
+    }
     t.validate()?;
     Ok(t)
 }
@@ -338,30 +363,28 @@ pub fn window(request: &Value, now: u64) -> Result<(u64, usize)> {
 }
 
 impl Station {
+    /// A stop interrupts only this recipient, including across operator
+    /// sessions. Preserve completed reviews and unaffected fleet members.
+    pub fn interrupt(&mut self, t: &Task) {
+        if !t.is_stop() {
+            return;
+        }
+        for review in self
+            .reviews
+            .values_mut()
+            .filter(|r| r.completed.is_none() && r.intent.command != "abort")
+        {
+            for result in &mut review.results {
+                if result.vessel_id == t.vessel_id && result.state == "ready" {
+                    result.state = "superseded".into();
+                    result.detail = format!("superseded by stop #{}", t.id);
+                }
+            }
+        }
+    }
+
     pub fn replaying(&self, session: &str) -> bool {
         self.replay.contains(session)
-    }
-    /// Preserve the conflict check for the earlier single-vessel API. Older
-    /// point assignments are never silently converted into loiter missions.
-    pub fn register_point(&mut self, t: &Task) -> Result<()> {
-        t.validate()?;
-        require(
-            t.kind == "command" && t.metadata["command"] == "objective",
-            "expected point objective",
-        )?;
-        let disk = Disk {
-            point: read(&t.metadata["args"])?,
-            radius_m: 0.,
-        };
-        self.available(&t.vessel_id, disk)?;
-        self.reservations.push(Reservation {
-            vessel: t.vessel_id.clone(),
-            task: t.id,
-            disk,
-            config: t.metadata["config_id"].as_str().unwrap().into(),
-            boot: t.metadata["authority_epoch"].as_u64().unwrap(),
-        });
-        Ok(())
     }
     fn available(&self, id: &str, d: Disk) -> Result<()> {
         require(
@@ -400,7 +423,7 @@ impl Station {
                 self.replay.remove(&ctx.session);
             }
             let (objects, revisions) = self.library.enumerate(ctx, at);
-            let vessels:Vec<_>=ctx.vessels.iter().map(|(id,v)|json!({"id":id,"label":v.label,"history":v.history,"status":v.history.last(),"tasks":v.tasks})).collect();
+            let vessels:Vec<_>=ctx.vessels.iter().map(|(id,v)|json!({"id":id,"label":v.label,"history":v.history,"status":v.history.last().filter(|_|!v.ambiguous),"sequence":v.sequence,"tasks":v.tasks,"blocked":blocked(ctx,id,replay)})).collect();
             let reviews: Vec<_> = self
                 .reviews
                 .values()
@@ -455,7 +478,7 @@ impl Station {
                 }
                 let mut results = vec![];
                 for id in &q.targets {
-                    let binding = bind(ctx, id, &q).and_then(|b| {
+                    let binding = bind(ctx, id, &q.command).and_then(|b| {
                         self.library
                             .check(ctx, &q.refs, std::slice::from_ref(id), false)?;
                         let destination = q.endpoint(id)?;
@@ -533,7 +556,7 @@ impl Station {
                         continue;
                     }
                     let target = &result.vessel_id;
-                    let ready = bind(ctx, target, &review.intent).and_then(|b| {
+                    let ready = bind(ctx, target, &review.intent.command).and_then(|b| {
                         require(
                             result.binding.as_ref() == Some(&b),
                             "recipient, chart, or command changed",
@@ -577,6 +600,9 @@ impl Station {
                 review.completed = Some(ctx.now);
                 let view = review.view();
                 self.reviews.insert(id.into(), review);
+                for task in &tasks {
+                    self.interrupt(task);
+                }
                 Ok((view, tasks))
             }
             _ => Err("unknown fleet operation".into()),

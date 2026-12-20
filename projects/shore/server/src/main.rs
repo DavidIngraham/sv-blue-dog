@@ -66,7 +66,14 @@ fn internal() -> Failure {
 fn ok(v: Value) -> Result<Response> {
     Ok(Json(v).into_response())
 }
+#[cfg(test)]
+static CHART_START: std::sync::OnceLock<std::time::Instant> = std::sync::OnceLock::new();
+
 fn utc() -> i64 {
+    #[cfg(test)]
+    if let Some(t) = CHART_START.get() {
+        return 1_800_000_000 + t.elapsed().as_secs() as i64;
+    }
     SystemTime::now()
         .duration_since(SystemTime::UNIX_EPOCH)
         .expect("UTC clock")
@@ -186,9 +193,14 @@ fn handle(
     } else {
         rusqlite::TransactionBehavior::Deferred
     })?;
-    let offset: i64 = tx.query_row("SELECT utc_offset FROM station WHERE id=1", [], |row| {
-        row.get(0)
-    })?;
+    let (demo, offset): (bool, i64) = tx.query_row(
+        "SELECT demo,utc_offset FROM station WHERE id=1",
+        [],
+        |row| Ok((row.get(0)?, row.get(1)?)),
+    )?;
+    if demo != app.demo || (!demo && offset != 0) {
+        return Err(internal());
+    }
     let req = Request {
         app,
         db: &tx,
@@ -196,7 +208,11 @@ fn handle(
         query,
         headers,
         body,
-        now: utc() + offset,
+        now: if demo {
+            utc().checked_add(offset).ok_or_else(internal)?
+        } else {
+            utc()
+        },
         delayed: Default::default(),
     };
     let reply = match (method, path) {
@@ -204,12 +220,18 @@ fn handle(
         ("GET", ["public", "tracks"]) => tracks::list(&req),
         ("GET", ["public", "changes"]) => fleet::changes(&req),
         ("POST", ["session"]) => auth::login(&req),
+        (_, ["device", ..]) if app.demo => Err(missing()),
         (_, ["device", rest @ ..]) => delivery::device(&req, rest),
         (_, ["sim", ..]) if !app.demo => Err(missing()),
         (_, _) => {
             let who = auth::user(&req)?;
             match (method, path) {
                 ("POST", ["fleet"]) => fleet::handle(&req, &who),
+                ("GET", ["devices"]) if app.demo => {
+                    who.require_admin()?;
+                    ok(json!({"devices":[]}))
+                }
+                (_, ["devices", ..]) if app.demo => Err(missing()),
                 ("GET", ["events"]) => data::list(&req, Some(&who)),
                 ("PUT", ["events", n, "track"]) => tracks::review(&req, &who, number(n)?),
                 ("PUT", ["events", n, "credit" | "publication"]) => {
@@ -344,13 +366,58 @@ async fn guard(
 
 #[tokio::main]
 async fn main() -> std::result::Result<(), Box<dyn std::error::Error>> {
-    let args = env::args().skip(1).collect::<Vec<_>>();
+    run(env::args().skip(1).collect()).await
+}
+
+/// Only a standalone test process may replay an inhibited VC1 exercise
+/// during the archived chart interval. No offset is persisted. Normal field
+/// authentication, key, mode and route checks run against a disposable home.
+#[cfg(test)]
+#[tokio::test]
+#[ignore = "stdin-controlled disposable VC1 integration rehearsal"]
+async fn chart_station() {
+    #[derive(Deserialize)]
+    #[serde(deny_unknown_fields)]
+    struct Scratch {
+        home: PathBuf,
+        port: u16,
+        web: PathBuf,
+    }
+    let mut line = String::new();
+    std::io::stdin().read_line(&mut line).unwrap();
+    let q: Scratch = serde_json::from_str(&line).unwrap();
+    let home = q.home.canonicalize().unwrap();
+    let temp = env::temp_dir().canonicalize().unwrap();
+    assert!(home.starts_with(&temp) && home != temp && q.port != 0);
+    CHART_START.set(std::time::Instant::now()).unwrap();
+    run(vec![
+        "serve".into(),
+        "--data".into(),
+        home.to_str().unwrap().into(),
+        "--listen".into(),
+        format!("127.0.0.1:{}", q.port),
+        "--http-local".into(),
+        "--web".into(),
+        q.web.to_str().unwrap().into(),
+    ])
+    .await
+    .unwrap();
+}
+
+async fn run(args: Vec<String>) -> std::result::Result<(), Box<dyn std::error::Error>> {
     let flag = |k: &str| args.iter().any(|x| x == k);
     let val = |k: &str| {
         args.windows(2)
             .find_map(|p| (p[0] == k).then_some(p[1].as_str()))
     };
     let demo = flag("--demo");
+    if !demo
+        && ["--demo-utc", "--demo-short-password", "--cartridge"]
+            .iter()
+            .any(|name| flag(name))
+    {
+        return Err("simulation options require --demo".into());
+    }
     // Offline packaging asks the exact target binary for its file list.
     // No station volume or credentials are needed to produce it.
     if args.first().is_some_and(|arg| arg == "web-files") {

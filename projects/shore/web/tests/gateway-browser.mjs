@@ -28,8 +28,7 @@ export async function gateway(page, dest, n, seconds=34) {
   const trial=`gateway-${n}`;
   await actor("#preview[data-clock]").waitFor();
   await actor('#received-vessel[data-frame]:not([data-frame=""])').waitFor();
-  await press('[data-toggle="bench"][aria-pressed=false]');
-  await actor('[data-toggle="bench"][aria-pressed=true]').waitFor();
+  assert.equal(await page.locator("[data-toggle=bench]").count(),0);
   await press('[data-run="challenge"]');
   await actor(`#shared-radio[data-count="${n}"]`).waitFor();
   await actor('#shared-radio:not([data-total=""])').waitFor();

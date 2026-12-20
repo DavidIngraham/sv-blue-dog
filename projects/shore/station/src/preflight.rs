@@ -13,6 +13,7 @@ fn check(c: &Context, q: &Value) -> Result<(&'static str, &'static str)> {
     let link: Link = read(&q["link"])?;
     let kind = q["kind"].as_str().ok_or("kind required")?;
     let vessel = c.vessels.get(id).ok_or("not assigned")?;
+    require(!vessel.ambiguous, "ambiguous control status")?;
     let e = vessel.history.last().ok_or("no delivered status")?;
     application::fresh(e, c.now)?;
     require(q["config_id"] == e.config_id, "configuration mismatch")?;

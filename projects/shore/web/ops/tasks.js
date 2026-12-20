@@ -15,6 +15,7 @@ import {
   options,
   confirmStep,
   sha256,
+  commandDetail,
 } from "../common.js";
 
 const input = (label, name, value = "", attrs = "") =>
@@ -41,10 +42,10 @@ export function taskLog(log, user, actions = false) {
     const terminal = ["applied", "rollback", "rejected", "expired"].includes(
       t.state,
     );
-    const stale = !terminal && now() > t.expires_utc;
+    const stale = !terminal && now() >= t.expires_utc;
     const review = admin && t.state === "draft" && !stale;
     const stage = admin && t.kind === "ota" && t.state === "staged" && !stale;
-    return `<details data-task="${t.id}"><summary>#${t.id} · ${esc(t.metadata.command || t.kind)} · ${esc(t.vessel_id)} ${badge(stale ? "Expired" : t.state, stale || ["rollback", "rejected"].includes(t.state) ? "fault" : terminal ? "" : "caution")} ${bulk && size ? `${fmt(at)} / ${fmt(size)} B` : ""}<br><small>${esc(t.detail || "Waiting for station review or receipt")}</small></summary>
+    return `<details data-task="${t.id}"><summary>#${t.id} · ${esc(t.metadata.command || t.kind)} · ${esc(t.vessel_id)} ${badge(stale ? "Expired" : t.state, stale || ["rollback", "rejected"].includes(t.state) ? "fault" : terminal ? "" : "caution")} ${bulk && size ? `${fmt(at)} / ${fmt(size)} B` : ""}<br><small>${esc(commandDetail(t.detail, t.metadata.command) || "Waiting for station review or receipt")}</small></summary>
     ${bulk && size ? `<progress value="${at}" max="${size}" aria-label="Confirmed package bytes"></progress>` : ""}
     ${dl({ "Issued UTC": utc(t.issued_utc), "Expires UTC": utc(t.expires_utc), Transport: bulk ? "Cat-M or dock required" : "LoRa, Cat-M or dock", "SHA-256": t.sha256 || "No binary" })}
     <pre>${json(t.metadata)}</pre>

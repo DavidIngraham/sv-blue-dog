@@ -2,8 +2,9 @@
 
 Use only a new private station on loopback. Pass two local binary paths. No
 device is opened. Runtime-generated public keys alone reach the controller.
-The production-mode exercise has no chart or position. A separate throwaway
-demo processes one admitted point on the reviewed synthetic clock and map.
+The ordinary service has no chart or position. A second, test-only host uses
+the identical field routes with the reviewed synthetic clock and map. The
+browser simulator and its credentials never participate in either exercise.
 """
 
 from contextlib import contextmanager
@@ -11,12 +12,21 @@ import hashlib
 import json
 from pathlib import Path
 import secrets
+import socket
 import subprocess
 import sys
 import tempfile
 import time
 
-from projects.shore.server.tests.smoke import CFG, VESSEL, Client, provision, running
+from projects.shore.server.tests.smoke import (
+    CFG,
+    SERVER,
+    VESSEL,
+    WEB,
+    Client,
+    provision,
+    running,
+)
 
 
 @contextmanager
@@ -57,13 +67,12 @@ def dry(exe, root, admin, restart=False):
             worker.stdout.close()
 
 
-def provision_clients(port, password, demo=False):
+def provision_clients(port, password):
     """Make one scoped operator and two non-interchangeable device paths."""
     admin, watch = Client(port), Client(port)
     admin.login("owner", password)
-    assert admin.session["demo"] is demo
-    if not demo:
-        admin.post("/vessels", dict(vessel_id=VESSEL, label="Inhibited rehearsal"))
+    assert admin.session["demo"] is False
+    admin.post("/vessels", dict(vessel_id=VESSEL, label="Inhibited rehearsal"))
     secret = secrets.token_urlsafe(32)
     admin.post(
         "/users",
@@ -87,8 +96,7 @@ def provision_clients(port, password, demo=False):
     telemetry.get("/device/tasks", expect=403)
     control.post("/device/events", {"events": []}, expect=403)
     watch.get("/audit", expect=403)
-    if not demo:
-        watch.post("/fleet", {"op": "step", "vessel_id": VESSEL}, expect=404)
+    watch.post("/fleet", {"op": "step", "vessel_id": VESSEL}, expect=404)
     return admin, watch, telemetry, control
 
 
@@ -117,7 +125,7 @@ def release(watch, control, review_id, name, args=None):
     """Review and confirm in the shared fleet app. Pull the signed envelope."""
     q = dict(op="review", id=review_id, targets=[VESSEL], command=name, args=args or {})
     planned = watch.post("/fleet", q)
-    assert planned["results"][0]["state"] == "ready"
+    assert planned["results"][0]["state"] == "ready", planned["results"]
     post = dict(op="confirm", id=review_id)
     result = watch.post("/fleet", post)
     assert result == watch.post("/fleet", post)
@@ -169,13 +177,21 @@ def trial(exe, station, root):
             hold = release(watch, control, "first", "hold")
             deliver(call, dict(hold, signature="00" * 64), False)
             deliver(call, hold, False, owner=False)
-            first = deliver(call, hold, True)
+            first_utc = admin.get("/session")["station_utc"]
+            first = deliver(call, hold, True, utc=first_utc)
             receipt(control, hold, first)
             deliver(call, hold, False)
             interrupted = release(watch, control, "interrupt", "abort")
             assert call("tx")["pending"] == 1
             # Power loss before feedback or delivery of the next command.
     with running(station, home, port=port):
+        # A fresh boot needs a distinguishable acquisition time. Sequence
+        # numbers from two epochs within the same second cannot be compared.
+        until = time.monotonic() + 5
+        while admin.get("/session")["station_utc"] <= first_utc:
+            if time.monotonic() > until:
+                raise TimeoutError("station clock did not advance before restart")
+            time.sleep(0.05)
         with dry(exe, root, admin, restart=True) as call:
             assert call("tx")["pending"] == 2
             refused = deliver(call, interrupted, False)
@@ -185,6 +201,8 @@ def trial(exe, station, root):
             publish_feedback(call, tx, 1, 2, hold["id"])
             snap = watch.post("/fleet", {"op": "snapshot"})
             assert snap["vessels"][0]["history"][-1]["epoch"] == 2
+            assert snap["vessels"][0]["status"]["epoch"] == 2
+            assert snap["vessels"][0]["blocked"]["stop"] is None
             abort = release(watch, control, "again", "abort")
             second = deliver(call, abort, True)
             receipt(control, abort, second)
@@ -289,12 +307,80 @@ def reviewed_chart(root, watch, admin, control):
     return manifest
 
 
-def exercise_chart(exe, station, root):
-    """Use the real operator review, signed objective and stop in a separate demo."""
+def chart_host():
+    """Resolve the Cargo test executable with the synthetic chart clock.
+
+    Build only the server unit-test target. Cargo supplies the exact executable
+    for this checkout, so a stale binary cannot be selected by filename glob.
+    """
+    built = subprocess.run(
+        [
+            "cargo",
+            "test",
+            "--locked",
+            "--manifest-path",
+            SERVER / "Cargo.toml",
+            "--bin",
+            "blue-shore",
+            "--no-run",
+            "--message-format=json",
+        ],
+        check=True,
+        stdout=subprocess.PIPE,
+    )
+    (path,) = (
+        Path(record["executable"])
+        for record in map(json.loads, built.stdout.splitlines())
+        if record["reason"] == "compiler-artifact"
+        and record["target"]["name"] == "blue-shore"
+        and record["profile"]["test"]
+        and record.get("executable")
+    )
+    return path.resolve(strict=True)
+
+
+@contextmanager
+def chart_service(host, home):
+    """Serve a fresh loopback fixture on the BD02 time base, then destroy the process."""
+    with socket.socket() as sock:
+        sock.bind(("127.0.0.1", 0))
+        port = sock.getsockname()[1]
+    with subprocess.Popen(
+        [host, "--exact", "chart_station", "--ignored", "--nocapture"],
+        stdin=subprocess.PIPE,
+        stdout=sys.stderr,
+        text=True,
+    ) as process:
+        try:
+            process.stdin.write(
+                json.dumps(dict(home=str(home), port=port, web=str(WEB))) + "\n"
+            )
+            process.stdin.close()
+            for _ in range(200):
+                if process.poll() is not None:
+                    raise RuntimeError(
+                        "inhibited chart test host exited during startup"
+                    )
+                try:
+                    status = Client(port).get("/public/tracks")
+                    assert not status["demo"] and not status["tracks"]
+                    break
+                except OSError:
+                    time.sleep(0.05)
+            else:
+                raise TimeoutError("inhibited chart test host did not start")
+            yield port
+        finally:
+            if process.poll() is None:
+                process.kill()
+
+
+def exercise_chart(exe, station, root, host):
+    """Use the real operator review, signed objective and stop on a test clock."""
     home = root / "station"
-    password = provision(station, home, True)
-    with running(station, home, demo=True) as port:
-        admin, watch, tx, control = provision_clients(port, password, True)
+    password = provision(station, home, False)
+    with chart_service(host, home) as port:
+        admin, watch, tx, control = provision_clients(port, password)
         sensor = admin.post(
             "/devices", dict(vessel_id=VESSEL, source_id="vc1-check", scope="telemetry")
         )
@@ -330,6 +416,7 @@ def exercise_chart(exe, station, root):
             receipt(control, manifest, {"disposition": first["map"]})
             fix = preflight.post("/device/events", {"events": first["events"]})
             move = release(watch, control, "point", "objective", first["goal"])
+            assert len(bytes.fromhex(move["metadata"]["status_binding_sha256"])) == 32
             proposed = exchange(task=move, ack_seq=fix["ack_seq"])
             assert proposed["receipt"]["state"] == "applied"
             assert proposed["map_digest"] == manifest["sha256"]
@@ -372,13 +459,14 @@ def exercise_chart(exe, station, root):
         assert len(watch.get("/events")["events"]) == 3
         guest = Client(port)
         tracks = guest.get("/public/tracks")
-        assert tracks["demo"] and len(tracks["tracks"]) == 1
+        assert tracks["demo"] is False and len(tracks["tracks"]) == 1
         assert all(
             name not in json.dumps(tracks)
             for name in ("task_id", "bench", "proposal", "pose", "source_id")
         )
         return dict(
-            demo=True,
+            demo=False,
+            test_clock=True,
             reviewed_chart=manifest["sha256"],
             goal=first["goal"],
             command_to_queue_us=proposed["elapsed_us"],
@@ -397,9 +485,10 @@ def main():
     station, exe = (Path(p).resolve(strict=True) for p in sys.argv[1:])
     with tempfile.TemporaryDirectory(prefix="inhibited-vc1-") as folder:
         data = trial(exe, station, Path(folder))
-    with tempfile.TemporaryDirectory(prefix="simulated-vc1-") as folder:
-        data["synthetic"] = exercise_chart(exe, station, Path(folder))
-    for name, path in (("station", station), ("inhibited", exe)):
+    host = chart_host()
+    with tempfile.TemporaryDirectory(prefix="inhibited-chart-") as folder:
+        data["synthetic"] = exercise_chart(exe, station, Path(folder), host)
+    for name, path in (("station", station), ("inhibited", exe), ("chart_host", host)):
         data[name + "_sha256"] = hashlib.sha256(path.read_bytes()).hexdigest()
     print(json.dumps(data, sort_keys=True))
 

@@ -81,6 +81,9 @@ pub enum Fault {
 pub enum Helm {
     #[default]
     Route,
+    /// Internal state after a local stop. Never accept it in a trial schedule.
+    #[serde(skip_deserializing)]
+    Hold,
     Heading {
         yaw: f32,
     },
@@ -318,6 +321,31 @@ impl Controller {
             *state = survey::Survey::default();
         }
     }
+    /// Withdraw the current grant and forget maneuver intent. Keep the
+    /// estimator, energy, watch, first fault and retained safety record live.
+    #[cfg(feature = "host")]
+    pub fn hold(&mut self, now: u64) -> Output {
+        self.helm = Helm::Hold;
+        self.redirect(0.);
+        self.tactics.started = None;
+        self.tactics.target = 0.;
+        self.tactics.side = 0.;
+        self.tactics.jibe = false;
+        self.maneuver = survey::Maneuver::default();
+        self.previous = Output {
+            mode: if self.record.lost || self.record.abort != Fault::None {
+                Mode::Retrieve
+            } else {
+                Mode::Drift
+            },
+            fault: self.record.abort,
+            epoch: self.epoch,
+            issued: now,
+            expires: now,
+            ..Output::default()
+        };
+        self.previous
+    }
     fn route(&mut self, b: &Belief, scan: &Packet, now: u64, goal: &Intent, home: bool) -> bool {
         let may_reuse = !home
             && self.low_power == Some(LowPowerControl::Adaptive)
@@ -439,7 +467,12 @@ impl Controller {
         {
             self.inhibit(Fault::Servo);
         }
-        if self.inputs.all(now) && self.record.abort == Fault::None && !self.record.lost {
+        #[cfg(feature = "host")]
+        let holding = matches!(self.helm, Helm::Hold);
+        #[cfg(not(feature = "host"))]
+        let holding = false;
+        if !holding && self.inputs.all(now) && self.record.abort == Fault::None && !self.record.lost
+        {
             self.armed = true;
             let active = self.previous.enabled(now, self.epoch);
             let error = self.previous.sail - b.sail;
@@ -592,7 +625,8 @@ impl Controller {
                     self.tactics.started = None;
                     out.heading = angle(course - projected.signum() * 0.8);
                     out.mode = Mode::Boundary;
-                } else if hypotf(finish[0] - b.x, finish[1] - b.y) <= 3.0
+                } else if self.helm_target(b.yaw).is_none()
+                    && hypotf(finish[0] - b.x, finish[1] - b.y) <= 3.0
                     && (!home || self.inside_disk(&b, now, [0.; 2], 3.0))
                 {
                     self.record.finished = true;
@@ -699,6 +733,11 @@ impl Controller {
                     let located = self.inputs.fresh(GNSS, now) && self.inputs.attitude_fresh(now);
                     let f = nav.inhibited(map, located.then_some(&b), now);
                     self.inhibit(f);
+                } else if holding && self.record.abort == Fault::None && !self.record.lost {
+                    let fault = nav.drift_check(map, b.nav_valid.then_some(&b), now);
+                    if fault != Fault::None {
+                        self.inhibit(fault);
+                    }
                 }
             }
         }
@@ -820,7 +859,7 @@ impl Controller {
         return match self.helm {
             Helm::Heading { yaw } => Some(yaw),
             Helm::Manual { .. } => Some(_yaw),
-            Helm::Route => None,
+            Helm::Route | Helm::Hold => None,
         };
         #[cfg(not(feature = "host"))]
         None

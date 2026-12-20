@@ -48,12 +48,12 @@ fn make(kind: &str, id: u64, mut meta: Value, content: &[u8]) -> Task {
     t
 }
 fn command(id: u64, seq: u64, action: &str, args: Value) -> Task {
-    make(
-        "command",
-        id,
-        json!({"authority_epoch":1,"seq":seq,"command":action,"args":args}),
-        &[],
-    )
+    let mut meta = json!({"authority_epoch":1,"seq":seq,"command":action,"args":args});
+    if action != "abort" && !(action == "mode" && args["mode"] == "hold") {
+        meta["status_binding_sha256"] =
+            json!(binding_digest(&status_binding(&control_status(), seq - 1)));
+    }
+    make("command", id, meta, &[])
 }
 fn version(data: &[u8]) -> Task {
     make(
@@ -106,6 +106,95 @@ fn motion() -> Event {
         "pose":{"v":1,"ms":6150,"nav":6100,"hms":6000,"h":-41,"p":-22,
                 "w":1020,"r":14,"l":null}});
     e
+}
+
+fn control_status() -> Event {
+    let mut e = motion();
+    e.utc_s = NOW;
+    for flag in ["emergency", "recovery", "trial_ended", "low_energy"] {
+        e.payload[flag] = json!(false);
+    }
+    e.payload["boot_epoch"] = json!(1);
+    e.payload["chart_revision"] = json!(8);
+    e
+}
+
+#[test]
+fn latest_status_orders_by_observation_utc_and_rejects_unrelated_ties() {
+    let mut edge = edge();
+    let mut prior = control_status();
+    prior.utc_s = NOW - 1;
+    prior.epoch = 999;
+    prior.source_id = "other".into();
+    edge.record(&prior).unwrap();
+    let mut fault = control_status();
+    fault.payload["helm_fault"] = json!(true);
+    edge.record(&fault).unwrap();
+    assert_eq!(edge.local_status().unwrap(), Some(fault.clone()));
+    prior.utc_s = NOW;
+    prior.seq = 2;
+    edge.record(&prior).unwrap();
+    assert!(edge.local_status().is_err());
+    fault.utc_s += 1;
+    fault.seq += 1;
+    edge.record(&fault).unwrap();
+    assert_eq!(edge.local_status().unwrap(), Some(fault));
+}
+
+#[test]
+fn movement_requires_local_status_and_signed_identity_even_when_the_link_is_thin() {
+    let t = command(1, 1, "steer", json!({"rudder_rad":0.4}));
+    let mut e = edge();
+    let mut p = Permit::bench(1);
+    p.safe_to_interrupt = false; // no maintenance grant
+    assert!(e.offer(&t, Link::LoRa, NOW, p).is_err());
+    let report = control_status();
+    e.record(&report).unwrap();
+    let mut old = t.clone();
+    old.metadata
+        .as_object_mut()
+        .unwrap()
+        .remove("status_binding_sha256");
+    sign(&mut old, &CMD).unwrap();
+    assert!(e.offer(&old, Link::Dock, NOW, p).is_err());
+    let mut changed = report.clone();
+    changed.payload["chart_revision"] = json!(9);
+    assert!(t.verify_status_binding(&changed, NOW).is_err());
+    changed = report.clone();
+    changed.payload["chart_sha256"] = json!("a".repeat(64));
+    assert!(t.verify_status_binding(&changed, NOW).is_err());
+    changed = report.clone();
+    changed.clock_id = "other".into();
+    assert!(t.verify_status_binding(&changed, NOW).is_err());
+    assert!(t.verify_status_binding(&report, NOW + 120).is_ok());
+    assert!(t.verify_status_binding(&report, NOW + 121).is_err());
+    assert!(t.verify_status_binding(&report, NOW - 1).is_err());
+    assert!(
+        e.offer(
+            &t,
+            Link::Dock,
+            NOW,
+            Permit {
+                motion_ready: false,
+                ..p
+            }
+        )
+        .is_err()
+    );
+    let size = serde_json::to_vec(&t).unwrap().len();
+    assert!(
+        size <= SMALL
+            && Link::LoRa.charge(size) + Link::LoRa.charge(176) <= Link::LoRa.allowance().0
+    );
+    let receipt = e.offer(&t, Link::LoRa, NOW, p).unwrap();
+    changed = report;
+    changed.seq = 2;
+    changed.payload["faults"] = json!(["steering"]);
+    e.record(&changed).unwrap();
+    assert_eq!(e.offer(&t, Link::Dock, NOW, p).unwrap(), receipt);
+    let next = command(2, 2, "steer", json!({"rudder_rad":0.3}));
+    assert!(e.offer(&next, Link::Dock, NOW, p).is_err());
+    assert_eq!(e.status_at(NOW).unwrap()["last_command"]["task_id"], 1);
 }
 
 #[test]
@@ -307,6 +396,7 @@ fn frame_limit_reorder_loss_conflict_and_no_mixed_messages() {
 #[test]
 fn signed_control_requires_role_clock_sequence_and_local_progress() {
     let mut e = edge();
+    e.record(&control_status()).unwrap();
     let p = Permit::bench(1);
     let t = command(1, 1, "steer", json!({"rudder_rad":0.52}));
     let mut bad = t.clone();
@@ -358,12 +448,59 @@ fn signed_control_requires_role_clock_sequence_and_local_progress() {
 }
 
 #[test]
+fn stop_preempts_preview_without_replaying_the_interrupted_passage() {
+    let mut edge = edge();
+    edge.record(&control_status()).unwrap();
+    let pilot = Permit::bench(1);
+    let stop_only = Permit {
+        authority_epoch: 1,
+        sole_owner: true,
+        ..Permit::default()
+    };
+    let leg = command(1, 1, "objective", json!({"lat_deg":45.7,"lon_deg":-121.5}));
+    let queued = command(2, 2, "mode", json!({"mode":"return"}));
+    let hold = command(3, 3, "mode", json!({"mode":"hold"}));
+    let resume = command(4, 4, "mode", json!({"mode":"survey"}));
+    let abort = command(5, 5, "abort", json!({}));
+    let receipt = edge.offer(&leg, Link::Lte, NOW, pilot).unwrap();
+    assert_eq!(edge.status_at(NOW).unwrap()["mode"], "objective");
+    assert!(hold.supersedes(&queued) && abort.supersedes(&hold));
+    assert!(!command(6, 6, "mode", json!({"mode":"hold"})).supersedes(&abort));
+    assert!(edge.offer(&hold, Link::Offline, NOW, stop_only).is_err());
+    assert!(
+        edge.offer(&hold, Link::LoRa, NOW, Permit::default())
+            .is_err()
+    );
+    edge.offer(&hold, Link::LoRa, NOW + 1, stop_only).unwrap();
+    assert!(edge.offer(&queued, Link::Lte, NOW + 2, pilot).is_err());
+    assert_eq!(
+        edge.offer(&leg, Link::Dock, NOW + 2, pilot).unwrap(),
+        receipt
+    );
+    let state = edge.status_at(NOW + 2).unwrap();
+    assert_eq!(state["last_command"]["task_id"], hold.id);
+    assert_eq!(state["mode"], "hold");
+    assert_eq!(state["aborted"], false);
+    edge.offer(&resume, Link::Dock, NOW + 3, pilot).unwrap();
+    edge.offer(&abort, Link::LoRa, NOW + 4, stop_only).unwrap();
+    let late = command(6, 6, "mode", json!({"mode":"hold"}));
+    edge.offer(&late, Link::Lte, NOW + 5, stop_only).unwrap();
+    assert_eq!(edge.status_at(NOW + 5).unwrap()["aborted"], true);
+    let mut g = radio::Gateway::default();
+    g.request(NOW, "old", queued.command_priority());
+    assert!(g.request(NOW, "cancel", hold.command_priority()) > 0);
+    assert!(g.request(NOW, "emergency", abort.command_priority()) > 0);
+    assert_eq!(g.request(NOW, "cancel", hold.command_priority()), 0);
+}
+
+#[test]
 fn shorter_grant_is_exclusive_even_if_first_observed_before_the_deadline() {
     let mut t = command(22, 1, "steer", json!({"rudder_rad":0.19}));
     t.expires_utc = NOW + 25;
     sign(&mut t, &CMD).unwrap();
     for seconds in [24, 25, 26] {
         let mut e = edge();
+        e.record(&control_status()).unwrap();
         let p = Permit::bench(1);
         // Prechecking an envelope early must not extend it while the device
         // waits to evaluate it against its current authority and clock.
@@ -653,6 +790,7 @@ fn radio_budgets_include_each_header_and_withhold_incomplete_records() {
 fn manual_setpoint_expires_on_outage_or_clock_rewind_without_rearming() {
     for lost_at in [NOW + 30, NOW + 31, NOW - 1] {
         let mut e = edge();
+        e.record(&control_status()).unwrap();
         let t = command(1, 1, "steer", json!({"rudder_rad":0.37}));
         let receipt = e.offer(&t, Link::LoRa, NOW, Permit::bench(1)).unwrap();
         let active = e.status_at(NOW + 29).unwrap();

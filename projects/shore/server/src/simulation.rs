@@ -1,6 +1,7 @@
 //! The local demonstration uses the same durable journal, signed offers and receipts.
 use super::*;
 use blue_edge::{Edge, Event, Link, Permit, Receipt};
+use blue_station::demo::{Preview, challenge, local_permit};
 
 #[derive(Deserialize)]
 #[serde(deny_unknown_fields)]
@@ -12,24 +13,45 @@ struct Step {
     #[serde(default)]
     events: Vec<Event>,
     healthy: Option<bool>,
-    bench: Option<bool>,
     epoch: Option<u64>,
     restart: Option<bool>,
+    condition_reset: Option<bool>,
     helm_fault: Option<bool>,
     publish_track: Option<bool>,
     radio: Option<bool>,
     shared_gateway: Option<bool>,
-    require_preview: Option<bool>,
-    preview: Option<Decision>,
+    preview: Option<Preview>,
 }
 
-#[derive(Deserialize)]
-#[serde(deny_unknown_fields)]
-struct Decision {
-    id: u64,
-    ready: bool,
-    #[serde(default)]
-    reason: String,
+/// Explicitly simulate a secured maintenance location. An initial hold
+/// state, expired manual control or a safety stop is not an applied Hold.
+/// The signed activation, staged image and independent trial remain required.
+fn maintenance(status: &Value, link: Link, epoch: u64) -> Permit {
+    let last = &status["last_command"];
+    let secured = link == Link::Dock
+        && status["mode"] == "hold"
+        && last["command"] == "mode"
+        && last["args"]["mode"] == "hold"
+        && last["authority_epoch"] == epoch
+        && last["task_id"].is_u64()
+        && status["aborted"] == false
+        && status["helm_fault"] == false
+        && status["trial"].is_null();
+    if !secured {
+        return Permit::default();
+    }
+    Permit {
+        authority_epoch: epoch,
+        inventory_complete: true,
+        compatible: true,
+        sole_owner: true,
+        safe_to_interrupt: true,
+        power_qualified: true,
+        reserve_protected: true,
+        local_recovery_ready: true,
+        dependencies_available: true,
+        ..Permit::default()
+    }
 }
 pub struct Confirmation {
     edge: Edge,
@@ -49,24 +71,10 @@ impl Confirmation {
 
 pub fn simulate(r: &Request, h: &auth::Human, path: &[&str]) -> Result<Response> {
     match path {
-        ["events"] => {
-            let batch: data::Batch = parse(r.body)?;
-            let e = batch.events.first().ok_or_else(|| bad("empty batch"))?;
-            h.vessel(r, &e.vessel_id)?;
-            ok(data::ingest(r, &batch.events, &e.vessel_id, &e.source_id)?)
+        ["step"] => {
+            h.require_admin()?;
+            step(r, h, parse(r.body)?)
         }
-        ["receipt", n] => {
-            let entry = delivery::get(r, number(n)?)?;
-            h.vessel(r, &entry.task.vessel_id)?;
-            ok(delivery::receipt(
-                r,
-                &h.name,
-                &entry.task.vessel_id,
-                number(n)?,
-                &parse(r.body)?,
-            )?)
-        }
-        ["step"] => step(r, h, parse(r.body)?),
         _ => Err(missing()),
     }
 }
@@ -79,12 +87,14 @@ pub fn fleet_step(r: &Request, h: &auth::Human, mut request: Value) -> Result<Re
     let mut q: Step =
         serde_json::from_value(request).map_err(|_| bad("invalid simulated link step"))?;
     q.radio = Some(true);
-    q.require_preview = Some(true);
     step(r, h, q)
 }
 fn step(r: &Request, h: &auth::Human, q: Step) -> Result<Response> {
     let vessel = &q.vessel_id;
-    if q.publish_track == Some(true) {
+    if !r.app.demo {
+        return Err(missing());
+    }
+    if q.publish_track == Some(true) || q.healthy.is_some() || q.restart == Some(true) {
         h.require_admin()?;
     }
     h.vessel(r, vessel)?;
@@ -103,30 +113,43 @@ fn step(r: &Request, h: &auth::Human, q: Step) -> Result<Response> {
         .join(format!("edge-{}.sqlite3", sha256(vessel.as_bytes())));
     let mut edge = Edge::open(path, vessel, config, r.app.keys.public()).map_err(bad)?;
     let now = r.now as u64;
+    let before = edge.status_at(now).map_err(bad)?;
+    if q.epoch.is_some_and(|n| before["boot_epoch"] != n) {
+        return Err(conflict("wrong local boot"));
+    }
     let mut receipts = vec![];
     let mut deferred = vec![];
     let pending_trial:Option<i64>=r.db.query_row("SELECT id FROM tasks WHERE kind='activate' AND state='received' AND vessel=? ORDER BY id DESC LIMIT 1",[vessel],|row|row.get(0)).optional()?;
+    if q.condition_reset == Some(true)
+        && (q.restart == Some(true) || q.healthy.is_some() || pending_trial.is_some() || before["trial"].is_object()
+            || r.db.prepare("SELECT 1 FROM tasks WHERE kind='activate' AND state='queued' AND expires>? AND vessel=?")?
+                .exists(params![r.now, vessel])?) {
+        return Err(conflict("firmware trial or activation pending"));
+    }
     let shared = q.shared_gateway == Some(true) && q.link == Link::LoRa;
     for e in &q.events {
         edge.record(e).map_err(bad)?;
     }
-    let mut tasks = delivery::pending(r, vessel, 0, 100)?;
+    let tasks = delivery::pending(r, vessel, 0, 100)?;
     let demand = if shared {
         use blue_edge::radio::Priority;
         let mut demand = edge.demand(now).map_err(bad)?;
-        if tasks.iter().any(|x| x.task.kind == "command") {
-            demand = Priority::Urgent;
+        if let Some(command) = tasks.iter().find(|x| x.task.kind == "command") {
+            demand = demand.max(command.task.command_priority());
         } else if pending_trial.is_some() || tasks.iter().any(|x| x.task.kind == "level") {
             demand = demand.max(Priority::History);
         }
-        tasks.sort_by_key(|x| x.task.metadata["command"] != "abort");
         Some(demand)
     } else {
         None
     };
-    let mut channel =
-        airtime::Window::open(r, vessel, q.link, q.radio == Some(true) || shared, demand)?;
-    let before = edge.status_at(now).map_err(bad)?;
+    let mut channel = airtime::Window::open(
+        r,
+        vessel,
+        q.link,
+        q.radio == Some(true) || shared || !tasks.is_empty(),
+        demand,
+    )?;
     let mut trial = before["trial"].is_object();
     if let Some(n) = pending_trial {
         let result = if !trial
@@ -150,20 +173,15 @@ fn step(r: &Request, h: &auth::Human, q: Step) -> Result<Response> {
             }
             trial = false;
         }
-    } else if q.restart == Some(true) {
+    } else if q.restart == Some(true) || q.condition_reset == Some(true) {
         edge.restart(now).map_err(bad)?;
     }
     if q.helm_fault == Some(true) {
         edge.helm_fault().map_err(bad)?;
     }
-    let epoch = q
-        .epoch
-        .unwrap_or_else(|| before["boot_epoch"].as_u64().unwrap_or(1));
-    let permit = if q.bench == Some(true) {
-        Permit::bench(epoch)
-    } else {
-        Permit::default()
-    };
+    let epoch = edge.status_at(now).map_err(bad)?["boot_epoch"]
+        .as_u64()
+        .ok_or_else(internal)?;
     let mut preview = Value::Null;
     // A command crosses the simulated link before checking its target in the
     // local sailing model. Keep the station's pending state until the edge
@@ -174,13 +192,16 @@ fn step(r: &Request, h: &auth::Human, q: Step) -> Result<Response> {
         .take(if shared { 1 } else { usize::MAX })
     {
         let t = &entry.task;
-        let stop = t.metadata["command"] == "abort"
-            || (t.metadata["command"] == "mode" && t.metadata["args"]["mode"] == "hold");
+        let stop = t.is_stop();
+        let offer = challenge(t, epoch, h.session_id());
         let previewed =
             r.db.prepare("SELECT 1 FROM previews WHERE task=? AND epoch=? AND until_utc>?")?
                 .exists(params![t.id as i64, epoch as i64, r.now])?;
-        let must_check = !stop && (q.require_preview == Some(true) || previewed);
-        let reply = q.preview.as_ref().filter(|p| previewed && p.id == t.id);
+        let must_check = !stop && t.metadata["authority_epoch"] == epoch;
+        let reply = q
+            .preview
+            .as_ref()
+            .filter(|p| must_check && previewed && p.matches(&offer));
         if reply.is_none() && !channel.send(airtime::bytes(t)?, if must_check { 0 } else { 176 }) {
             deferred.push(json!({"id":t.id,"reason":"command awaiting link budget"}));
             continue;
@@ -196,7 +217,7 @@ fn step(r: &Request, h: &auth::Human, q: Step) -> Result<Response> {
                         t.expires_utc as i64
                     ],
                 )?;
-                preview = json!({"id":t.id,"metadata":t.metadata,"expires_utc":t.expires_utc});
+                preview = offer;
             }
             deferred.push(json!({"id":t.id,"reason":"awaiting local guidance check"}));
             continue;
@@ -205,20 +226,12 @@ fn step(r: &Request, h: &auth::Human, q: Step) -> Result<Response> {
             deferred.push(json!({"id":t.id,"reason":"awaiting return link"}));
             continue;
         }
-        let veto = reply.filter(|p| !p.ready);
-        let decision = if veto.is_some() {
-            Permit::default()
-        } else {
-            permit
-        };
-        let response = edge
-            .offer(t, q.link, now, decision)
+        let local = if stop { Ok(None) } else { edge.local_status() };
+        let response = local
+            .and_then(|local| local_permit(t, epoch, now, local.as_ref(), reply))
+            .and_then(|permit| edge.offer(t, q.link, now, permit))
             .unwrap_or_else(|detail| {
-                let reason = veto
-                    .map(|p| p.reason.as_str())
-                    .filter(|s| !s.is_empty())
-                    .unwrap_or(&detail);
-                let reason = reason
+                let reason = detail
                     .chars()
                     .filter(|c| c.is_ascii_graphic() || *c == ' ')
                     .take(90)
@@ -292,6 +305,11 @@ fn step(r: &Request, h: &auth::Human, q: Step) -> Result<Response> {
             continue;
         }
         let result = (|| -> std::result::Result<Receipt, String> {
+            let permit = if t.kind == "activate" {
+                maintenance(&edge.status_at(now)?, q.link, epoch)
+            } else {
+                Permit::default()
+            };
             let mut a = edge.offer(t, q.link, now, permit)?;
             if bulk {
                 bulk_used = true;

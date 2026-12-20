@@ -9,7 +9,7 @@ mod library;
 mod preflight;
 pub mod public;
 pub use application::counts::Summary;
-pub use application::{Context, Station, Vessel, window};
+pub use application::{Context, Station, Vessel, check_stop, window};
 pub mod demo;
 #[cfg(target_arch = "wasm32")]
 mod wasm;

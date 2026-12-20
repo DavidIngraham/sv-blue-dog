@@ -109,7 +109,7 @@ class Client:
         """Execute one simulated dual-path exchange on the separate vessel journal."""
         return self.post(
             "/sim/step",
-            dict(vessel_id=VESSEL, config_id=CFG, bench=True, link=link, **kw),
+            dict(vessel_id=VESSEL, config_id=CFG, link=link, **kw),
         )
 
 
@@ -208,6 +208,7 @@ def production(exe, home):
             "@/sim/",
             "@/sim/engine.js",
             "@/sim/cartridge.json",
+            "@/ops/simulator.js",
             "@/tests/readme.html",
             "@/cartridge.py",
             "@/server/src/main.rs",
@@ -225,6 +226,8 @@ def production(exe, home):
         ):
             guest.get(path, expect=401)
         guest.post("/sim/step", {}, expect=404)
+        guest.post("/sim/events", {}, expect=404)
+        guest.post("/sim/receipt/1", {}, expect=404)
         guest.post(
             "/session",
             {"username": "owner", "password": secrets.token_urlsafe()},
@@ -336,10 +339,27 @@ def production(exe, home):
         assert "source_id" not in public["events"][0]
         admin.send("PUT", credit, {"credited": False})
         assert not guest.get("/public/science")["events"]
+        stop = dict(authority_epoch=1, seq=1, command="abort", args={})
+        op.grant("command", stop, expect=409)  # no control identity yet
+        submit(
+            dict(
+                event(3),
+                kind="status",
+                schema="blue.status.v1",
+                utc_s=admin.get("/session")["station_utc"],
+                payload={"boot_epoch": 1},
+            )
+        )
+        op.grant("command", dict(stop, seq=2), expect=409)
+        op.grant("command", dict(stop, authority_epoch=2), expect=409)
+        op.grant(
+            "command", dict(stop, command="mode", args={"mode": "return"}), expect=409
+        )
         command = op.grant(
             "command", dict(authority_epoch=1, seq=1, command="abort", args={})
         )
         assert command["state"] == "queued"
+        op.grant("command", stop, expect=409)
         task_id = command["id"]
         assert not other.get("/device/tasks")["tasks"]
         assert control.get("/device/tasks")["tasks"][0]["signature"]
@@ -360,7 +380,7 @@ def production(exe, home):
         audit = admin.get("/audit")
         assert len(audit["entries"]) > 10 and password not in json.dumps(audit)
     with running(exe, home, port=port):
-        assert len(admin.get("/events")["events"]) == 3
+        assert len(admin.get("/events")["events"]) == 4
         assert admin.get("/tasks")["tasks"][0]["state"] == "applied"
         assert not guest.get("/public/science")["events"]
         admin.send("DELETE", "/session")
@@ -379,6 +399,25 @@ def production(exe, home):
         admin.get("/session", expect=401)
         admin.post("/session", dict(username="owner", password=password), expect=401)
         admin.login("owner", replacement)
+        with sqlite3.connect(home / "station.sqlite3") as db:
+            # Model a damaged historical file in this disposable fixture.
+            # Normal SQLite writes already reject this offset. The running
+            # station uses an independent connection with all checks intact.
+            try:
+                db.execute("UPDATE station SET utc_offset=1")
+            except sqlite3.IntegrityError:
+                pass
+            else:
+                raise AssertionError("field schema accepted a virtual clock")
+            db.execute("PRAGMA ignore_check_constraints=ON")
+            db.execute("UPDATE station SET utc_offset=1")
+        admin.get("/session", expect=500)
+    bad_clock = subprocess.run(
+        [exe, "serve", "--data", home, "--http-local"], capture_output=True, timeout=8
+    )
+    assert bad_clock.returncode != 0
+    with sqlite3.connect(home / "station.sqlite3") as db:
+        db.execute("UPDATE station SET utc_offset=0")
     status = subprocess.run(
         [exe, "serve", "--data", home, "--demo", "--http-local"],
         capture_output=True,
@@ -421,21 +460,25 @@ def test_map(control, other, op, admin):
 
 
 def exercise_live(admin):
-    """Require independent chart acceptance, transport budget and a fresh permit."""
+    """Require a scoped review, fresh local admission and controller preview."""
 
     def submit(n):
-        return admin.grant(
-            "command",
+        target = dict(lat_deg=45.715, lon_deg=-121.49)
+        name = f"point-{n}"
+        review = admin.post(
+            "/fleet",
             dict(
-                authority_epoch=1,
-                seq=n,
-                command="objective",
-                args=dict(lat_deg=45.715, lon_deg=-121.49),
+                op="review", id=name, targets=[VESSEL], command="objective", args=target
             ),
+        )
+        assert review["results"][0]["state"] == "ready", review
+        item = admin.post("/fleet", dict(op="confirm", id=name))["results"][0]
+        return next(
+            t for t in admin.get("/tasks")["tasks"] if t["id"] == item["task_id"]
         )
 
     def tick(link="Dock", **kwargs):
-        return admin.step(link, radio=True, require_preview=True, **kwargs)
+        return admin.step(link, radio=True, **kwargs)
 
     fallback = dict(cat_m=False, gateway=True, recovering=False, disrupted=False)
     restoring = dict(fallback, cat_m=True, recovering=True)
@@ -454,15 +497,24 @@ def exercise_live(admin):
     assert 0 < first["radio"]["sent_bytes"] <= 1536 and first["radio"]["airtime_ms"] > 0
     assert admin.get("/tasks?kind=command")["tasks"][-1]["state"] == "queued"
     rejected = tick(
-        preview=dict(id=task["id"], ready=False, reason="outside reviewed chart")
+        preview=dict(
+            id=task["id"],
+            challenge=first["preview"]["challenge"],
+            ready=False,
+            reason="outside reviewed chart",
+        )
     )
     assert rejected["receipts"][0]["state"] == "rejected"
     assert rejected["receipts"][0]["detail"] == "outside reviewed chart"
     second = submit(3)
     prepared = tick("LTE", automatic=restored)
     assert prepared["preview"]["id"] == second["id"]
-    assert not tick(preview=dict(id=task["id"], ready=True))["receipts"]
-    approval = dict(id=second["id"], ready=True)
+    wrong = dict(id=second["id"], challenge=first["preview"]["challenge"], ready=True)
+    again = tick(preview=wrong)
+    assert not again["receipts"] and again["preview"] == prepared["preview"]
+    approval = dict(
+        id=second["id"], challenge=prepared["preview"]["challenge"], ready=True
+    )
     no_link = tick(
         "Offline", automatic=dict(restored, disrupted=True), preview=approval
     )
@@ -472,9 +524,7 @@ def exercise_live(admin):
     assert accepted["status"]["mode"] == "objective"
     assert accepted["status"]["last_command"]["args"] == second["metadata"]["args"]
     assert accepted["status"]["motion_permitted"] is False
-    retry = admin.step(
-        "LoRa", automatic=restoring, require_preview=True, preview=approval
-    )
+    retry = admin.step("LoRa", automatic=restoring, preview=approval)
     assert (
         not retry["receipts"]
         and retry["status"]["last_command"] == accepted["status"]["last_command"]
@@ -492,6 +542,25 @@ def demo(exe, home):
             and 1800000000 <= admin.session["station_utc"] < 1800000300
         )
         assert admin.get("@/sim/engine.js")
+        assert admin.get("@/ops/simulator.js")
+        admin.post("/sim/events", dict(events=[event(1)]), expect=404)
+        admin.post("/sim/receipt/1", dict(state="applied"), expect=404)
+        admin.post(
+            "/sim/step", dict(vessel_id=VESSEL, link="Dock", bench=True), expect=400
+        )
+        admin.post(
+            "/sim/step",
+            dict(vessel_id=VESSEL, link="Dock", require_preview=False),
+            expect=400,
+        )
+        admin.post(
+            "/devices",
+            dict(vessel_id=VESSEL, scope="control", source_id="vc1"),
+            expect=404,
+        )
+        admin.get("/device/tasks", expect=404)
+        admin.post("/device/events", dict(events=[event(1)]), expect=404)
+        admin.post("/device/tasks/1/receipt", dict(state="applied"), expect=404)
         fallback = dict(cat_m=False, gateway=True, recovering=False, disrupted=False)
         offline = admin.step(
             "Offline", automatic=dict(fallback, gateway=False), events=[event(1)]
@@ -501,6 +570,7 @@ def demo(exe, home):
         assert admin.step("LTE")["status"]["queued"] == 0
         status = dict(
             event(2),
+            utc_s=admin.get("/session")["station_utc"],
             kind="status",
             schema="blue.status.v1",
             payload=dict(
@@ -566,16 +636,39 @@ def demo(exe, home):
         )
         admin.grant("map", a["metadata"], a["sha256"], approve=True)
         assert admin.step("LoRa", automatic=fallback)["deferred"]
-        assert admin.step("Dock")["receipts"][0]["next_byte"] == 262144
+        progress = admin.step("Dock")["receipts"][0]["next_byte"]
+        assert 0 < progress < 262144
+        # Onboard status is the source of both station authority and local checks.
+        ready = dict(
+            status,
+            seq=4,
+            utc_s=admin.get("/session")["station_utc"],
+            payload=dict(
+                status["payload"],
+                faults=[],
+                boot_epoch=1,
+                chart_revision=1,
+                low_energy=False,
+                trial_ended=False,
+                emergency=False,
+                recovery=False,
+            ),
+        )
+        assert admin.step("LTE", events=[ready])["inserted"] == 1
         admin.grant(
             "command",
-            dict(authority_epoch=1, seq=1, command="mode", args={"mode": "return"}),
+            dict(authority_epoch=1, seq=1, command="mode", args={"mode": "hold"}),
         )
-        assert admin.step("LoRa")["status"]["mode"] == "return"
-        for _ in range(10):
-            res = admin.step("LTE")
+        initial = admin.step("LoRa")
+        if not initial["receipts"]:
+            time.sleep(5)
+            initial = admin.step("LoRa")
+        assert initial["status"]["last_command"]["args"]["mode"] == "hold"
+        for _ in range(14):
+            res = admin.step("Dock")
             if res["status"]["map"]:
                 break
+            time.sleep(1)
         active = res["status"]["map"]
         assert active["eligible"] and active["sha256"] == a["sha256"]
         meta = dict(
@@ -591,6 +684,7 @@ def demo(exe, home):
         )
         admin.grant("level", meta, approve=True)
         assert admin.step("LoRa")["status"]["level"]["metadata"]["level_mm"] == 100
+        time.sleep(5)
         exercise_live(admin)
         a = admin.post("/artifacts?kind=ota", secrets.token_bytes(36000))
         factory = sha256(b"SC-01 simulation factory image v1").hexdigest()
@@ -612,19 +706,53 @@ def demo(exe, home):
         stage = admin.step("Dock")
         assert stage["receipts"][0]["state"] == "staged"
         assert stage["status"]["running"]["version"] == 1
+        # A freshly booted vessel reports idle Hold by default, without a
+        # signed Hold in this boot. It cannot interrupt service for an update.
+        idle = admin.step("Dock", restart=True)["status"]
+        assert idle["boot_epoch"] == 2 and idle["mode"] == "hold"
+        assert idle["last_command"] is None
+        rebooted = dict(
+            ready,
+            seq=5,
+            utc_s=admin.get("/session")["station_utc"],
+            payload=dict(ready["payload"], boot_epoch=2),
+        )
+        assert admin.step("Dock", events=[rebooted])["inserted"] == 1
+        activation = dict(
+            authority_epoch=2,
+            seq=1,
+            serial=VESSEL,
+            campaign="bench-1",
+            target_id=task["id"],
+        )
+        first = admin.grant("activate", activation, a["sha256"], approve=True)
+        admin.post(
+            f"/sim/receipt/{first['id']}",
+            dict(state="applied", detail="spoof", next_byte=0),
+            expect=404,
+        )
+        assert admin.step("Dock")["receipts"][0]["state"] == "rejected"
+        # A separate signed Hold secures the simulated vessel. Even a new
+        # signed activation after that cannot interrupt away from Dock.
         admin.grant(
-            "activate",
-            dict(
-                authority_epoch=1,
-                seq=1,
-                serial=VESSEL,
-                campaign="bench-1",
-                target_id=task["id"],
-            ),
-            a["sha256"],
-            approve=True,
+            "command",
+            dict(authority_epoch=2, seq=4, command="mode", args={"mode": "hold"}),
+        )
+        assert admin.step("Dock")["status"]["last_command"]["args"]["mode"] == "hold"
+        admin.grant("activate", dict(activation, seq=2), a["sha256"], approve=True)
+        assert admin.step("LTE")["receipts"][0]["state"] == "rejected"
+        admin.grant("activate", dict(activation, seq=3), a["sha256"], approve=True)
+        admin.post(
+            "/fleet",
+            dict(op="step", vessel_id=VESSEL, link="Dock", condition_reset=True),
+            expect=409,
         )
         assert admin.step("Dock")["status"]["trial"]
+        admin.post(
+            "/fleet",
+            dict(op="step", vessel_id=VESSEL, link="Dock", condition_reset=True),
+            expect=409,
+        )
         failed = admin.step("Dock", healthy=False)
         assert (
             failed["receipts"][0]["state"] == "rollback"

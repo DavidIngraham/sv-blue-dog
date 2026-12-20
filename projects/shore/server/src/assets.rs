@@ -25,7 +25,6 @@ const GCS: &[&str] = &[
     "ops/reach.js",
     "ops/sailing.js",
     "ops/service.js",
-    "ops/simulator.js",
     "ops/tasks.js",
     "ops/telemetry-panel.css",
     "ops/telemetry-panel.js",
@@ -37,6 +36,7 @@ const GCS: &[&str] = &[
     "ops/workspace.js",
 ];
 const DEMO: &[&str] = &[
+    "ops/simulator.js",
     "sim/index.html",
     "sim/clock.js",
     "sim/draft.js",

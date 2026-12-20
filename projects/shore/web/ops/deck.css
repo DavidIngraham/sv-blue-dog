@@ -1556,6 +1556,30 @@ body.large-pose.sim {
 .receipt {
   grid-template-columns: 60px 1fr auto;
 }
+.receipt .refusal {
+  grid-column: 1 / -1;
+  color: var(--amber);
+  white-space: normal;
+}
+.receipt .refusal,
+#command-reason,
+#review-invalid,
+[data-last-refusal],
+[data-reason] {
+  font: 12px/1.45 var(--sans, system-ui);
+  overflow-wrap: anywhere;
+}
+[data-reason] {
+  margin: 2px 0 8px;
+}
+.list-item[data-target] {
+  min-height: 40px;
+}
+@media (pointer: coarse) {
+  .list-item[data-target] {
+    min-height: 46px;
+  }
+}
 .projected {
   background: var(--panel);
   color: var(--ink);
@@ -2081,4 +2105,44 @@ dialog:not(.projected) button[value="yes"] {
 @media(max-width:650px){
   body.sim #workspace #simulation.research {height:65%}
   body.sim #workspace:has(#simulation.research) #chart {height:35%}
+}
+/* Always in the operational header, including a collapsed inspector, draft,
+   simulated link outage or timeline replay. The public shell has no button. */
+#hold-passage, .confirm-hold {
+  background: #ffcb76;
+  border: 1px solid #ffcf82;
+  color: #272010;
+  font-weight: 750;
+}
+#hold-passage { min-height: 38px; padding-inline: 13px; }
+#hold-passage:hover, .confirm-hold:hover { background: #ffe0a3; color: #1f1b12; }
+body.replay #hold-passage { background: #153a40; color: var(--sea); border-color: #33636b; }
+.stop-review .wide { min-height: 43px; margin-top: 8px; }
+.stop-review .abort-choice { color: var(--red); border-color: #6d4642; }
+.stop-review .reason { margin: 8px 0 4px; }
+@media (max-width: 1250px) {
+  #top:has(#hold-passage) { gap: 7px; }
+  #top:has(#hold-passage) #access span { display: none; }
+  #top:has(#hold-passage) #views button { padding-inline: 6px; }
+}
+@media (max-width: 1050px) {
+  #top:has(#hold-passage) .brand b { display: none; }
+  #hold-passage { padding-inline: 9px; }
+}
+@media (max-width: 850px) {
+  #top:has(#hold-passage) { gap: 4px; }
+  #hold-passage { font-size: 12px; padding-inline: 7px; }
+}
+@media (max-width: 790px) {
+  #hold-passage ~ #mode { display: none; }
+}
+@media (min-width: 651px) and (max-width: 730px), (max-width: 374px) {
+  #hold-passage ~ .clock { display: none; }
+}
+@media (max-width: 650px) {
+  #hold-passage { grid-column: 3; grid-row: 1; justify-self: center; min-height: 40px; }
+}
+@media (max-width: 355px) {
+  #top:has(#hold-passage) #views { gap: 2px; }
+  #top:has(#hold-passage) #views button { padding-inline: 4px; font-size: 12px; }
 }

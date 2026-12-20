@@ -75,8 +75,7 @@ async function isolation(page) {
     op: "save",
     object: { ...site, base: 1, name: "Science 2" },
   });
-  await page.locator('[data-toggle="bench"]').click();
-  await page.locator('[data-toggle="bench"][aria-pressed="true"]').waitFor();
+  assert.equal(await page.locator("[data-toggle=bench]").count(), 0);
   const r = await send(page, {
     op: "review",
     id: "halt-first",
@@ -110,6 +109,9 @@ async function isolation(page) {
   assert.notEqual(boat.status.epoch, old.epoch);
   assert.equal(boat.status.payload.boot_epoch, old.payload.boot_epoch + 1);
   assert.ok(!boat.status.payload.task_id);
+  assert.equal(boat.status.payload.mode, "Hold");
+  assert.equal(boat.status.payload.leg_target, undefined);
+  assert.equal(boat.blocked.loiter, null, "restart must allow a new reviewed leg");
   assert.match(await page.locator("#truth-boot").innerText(), /restarted/);
   // A same-origin popup inherits a copy of sessionStorage. It must still
   // have its own station even though the opener keeps the journal active.

@@ -4,8 +4,9 @@ import { Vessel, stressTrial } from "./vessel.js";
 
 let data, module, study, isolated;
 const hulls = new Map();
+const pending = new Map();
 
-async function create(settings, now) {
+async function create(settings, now, target, restarting) {
   const v = await Vessel.create(
     data,
     module,
@@ -13,8 +14,9 @@ async function create(settings, now) {
     settings.slot,
     settings,
     now,
+    restarting,
   );
-  hulls.set(v.id, v);
+  target.set(v.id, v);
   return { ...v.describe(true), job: v.job, world: v.world };
 }
 async function dispatch(q) {
@@ -42,10 +44,14 @@ async function dispatch(q) {
     data = q.data;
     module = q.module;
     const prepared = [];
-    for (const item of q.hulls) prepared.push(await create(item, q.now));
+    for (const item of q.hulls)
+      prepared.push(await create(item, q.now, hulls, q.restarting.includes(item.id)));
     return prepared;
   }
-  if (q.op === "reset") return create(q.settings, q.now);
+  // Construct first, but do not replace the reporting solver until the
+  // station accepts the new trial and supplies its fresh boot epoch.
+  if (q.op === "reset") return create(q.settings, q.now, pending, true);
+  if (q.op === "discard") return pending.delete(q.id);
   if (q.op === "tick") {
     const frames = [];
     for (const [id, v] of hulls) {
@@ -64,6 +70,13 @@ async function dispatch(q) {
     case "preview":
       return v.preview(q.preview);
     case "accept":
+      if (q.reset && pending.has(q.id)) {
+        const next = pending.get(q.id);
+        next.apply(q.status, q.now, true);
+        pending.delete(q.id);
+        hulls.set(q.id, next);
+        return next.describe(false);
+      }
       v.apply(q.status, q.now, q.initial);
       return v.describe(false);
     default:
