@@ -15,7 +15,8 @@ const mode = process.argv[4] || "quick";
 const gatewayMode = mode.startsWith("gateway-");
 const profiling = mode==="render" || mode==="render-3";
 const watchOnly = mode === "watch";
-const isolatedFleet = mode === "fleet" || gatewayMode;
+const weatherMode = mode === "weather";
+const isolatedFleet = mode === "fleet" || gatewayMode || weatherMode;
 const remote = /^https:\/\//.test(source);
 const root = resolve(source);
 const mount = "/sv-blue-dog/";
@@ -304,7 +305,7 @@ try {
           await p.locator("#service-toggle").filter({hasText:"No lab"}).waitFor({state:"attached"});
         } else {
           assert(!seen.some(u=>u.endsWith("/sim/platform.json")||u.endsWith("/pose-platform.js")));
-          if(!remote && !gatewayMode && !profiling && trial==="3") results.private=await privateDelivery(p);
+          if(!remote && !gatewayMode && !profiling && !weatherMode && trial==="3") results.private=await privateDelivery(p);
         }
         await context.setOffline(true);
         if (profiling) {
@@ -318,6 +319,14 @@ try {
           const active=p.locator("#truth-model");
           await active.filter({hasText:"Dry calm · W1G compensated"}).waitFor({state:"attached"});
           assert.match(await active.getAttribute("data-tip"),/raw disagreement/);
+        }
+        if (weatherMode) {
+          const { weatherDock } = await import("./weather-ui.mjs");
+          results[trial] = await weatherDock(p, name => shot(trial+"-"+name));
+          assert.deepEqual(bad, []);
+          assert.equal((await context.cookies()).length, 0);
+          console.log(trial, results[trial]);
+          continue;
         }
         if (gatewayMode) {
           const {gateway}=await import("./gateway-browser.mjs");

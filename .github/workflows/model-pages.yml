@@ -256,6 +256,9 @@ jobs:
           bash tools/shore/fleet.sh build/analysis/shore/browser/cartridge.json
           node projects/shore/web/tests/solvers.mjs
           node projects/shore/web/tests/gateway.mjs
+          node --test projects/sailing/replay/surface.test.mjs
+          node projects/shore/web/tests/weather.mjs build/site/fleet
+          BLUE_BROWSER=chrome node projects/shore/web/tests/pages.mjs build/site build/analysis/browser/weather weather
           BLUE_BROWSER=chrome node projects/shore/web/tests/pages.mjs build/site build/analysis/browser/gateway gateway-12
           python3 -m http.server 8173 --bind 127.0.0.1 --directory build/analysis/shore/preview &
           server=$!

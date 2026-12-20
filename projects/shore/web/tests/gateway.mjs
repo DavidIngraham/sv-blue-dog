@@ -40,7 +40,7 @@ const v = await Vessel.create(
   binary,
   vessel_id,
   0,
-  weatherCases(conditions(trial.jobs[trial.initial]))[weather],
+  weatherCases(conditions(trial.jobs[trial.initial], trial))[weather],
   now,
 );
 const history = (kind) => call({ op: "events", kind, vessel_id }).events;

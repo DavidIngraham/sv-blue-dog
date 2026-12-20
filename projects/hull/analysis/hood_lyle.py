@@ -20,8 +20,9 @@ import shapely as sh
 from shapely.geometry import shape
 
 from tools.boat_analysis.environment import reach, region as charts
+from tools.boat_analysis import science
 from tools.boat_analysis.model.runtime import ROOT
-from . import gorge
+from . import gorge, reach_waves
 
 MANIFEST = ROOT / "evidence/course/hood-lyle/sources.json"
 
@@ -82,6 +83,7 @@ def sources(spec):
         MANIFEST,
         gorge.ENC,
         *[MANIFEST.with_name(spec[key]["file"]) for key in ("imagery", "elevation")],
+        *reach_waves.sources(),
     ]
 
 
@@ -91,7 +93,7 @@ def read_spec(manifest):
         raise ValueError("Unknown regional source package")
     spec = json.loads(MANIFEST.read_bytes())
     for key, p in zip(
-        ("chart", "imagery", "elevation"), sources(spec)[2:], strict=True
+        ("chart", "imagery", "elevation"), sources(spec)[2:5], strict=True
     ):
         if (
             p.name != Path(spec[key]["file"]).name
@@ -264,39 +266,6 @@ def _terrain(spec, frame, water, coast, dry):
     )
 
 
-def _weather(site, shores):
-    """Recalculate the three westward fetches, holding station wind and flow fixed."""
-    origin = sh.Point(site["x"], site["y"])
-    rays = []
-    for angle in np.radians([260, 270, 280]):
-        ray = sh.LineString(
-            [
-                origin.coords[0],
-                (site["x"] + 12000 * np.sin(angle), site["y"] + 12000 * np.cos(angle)),
-            ]
-        )
-        hit = ray.intersection(shores)
-        if hit.is_empty:
-            raise ValueError("Fetch outside chart")
-        rays.append(origin.distance(hit))
-    site["fetch"] = rays
-    weather = {}
-    base = gorge.forcing()["fetch"]
-    for name in ("Gorge breeze", "Gorge blow"):
-        row = deepcopy(gorge.weather(name))
-        for component, ratio in (
-            (row, (rays[0] + rays[2]) / (base[0] + base[2])),
-            (row["jonswap"]["swell"], rays[1] / base[1]),
-        ):
-            component["hs"] *= ratio**0.5
-            component["period"] *= ratio ** (1 / 3)
-            if component["period"] < 1:
-                raise ValueError(f"Fetch shorter than the supported spectrum {site}")
-        row["jonswap"]["depth"] = site["depth"]
-        weather[name] = row
-    return weather
-
-
 def cell_cm(data, meta, x, y):
     """Read a 2 m cell directly from the retained SW-first RLE package."""
     nx, ny = meta["tileShape"]
@@ -328,6 +297,13 @@ def compile_atlas(spec, package=None):
         meta["origin"], [frame.longitude, frame.latitude], rtol=0, atol=1e-8
     ):
         raise ValueError("Different horizontal chart and visual origins")
+    model = science.science_model()
+    forcing = reach_waves.configuration(model)
+    if (ROOT / forcing["manifest"]).resolve() != MANIFEST:
+        raise ValueError("Incorrect chart for wave propagation")
+    channel = reach_waves.Channel(frame, forcing["source"])
+    cases = sorted({row[0] for row in forcing["presets"].values()})
+    histories = {key: reach_waves.history(key, forcing["hours"]) for key in cases}
     sites = []
     for entry in spec["sites"]:
         x, y = frame.project(entry["longitude"], entry["latitude"])
@@ -340,12 +316,13 @@ def compile_atlas(spec, package=None):
         site = entry | dict(
             x=x, y=y, depth=depths[0] / 100, minimum=min(depths) / 100, eastScale=1
         )
-        site["weather"] = _weather(site, layers["land"])
+        site["weather"] = reach_waves.weather(channel, site, forcing, histories)
         sites.append(site)
     x, y = frame.project(gorge.HATCH.longitude, gorge.HATCH.latitude)
     return atlas | dict(
         regional=meta,
         sites=sites,
+        waveSource=reach_waves.provenance(model, forcing, histories),
         imagery="data:image/jpeg;base64,"
         + _binary(MANIFEST.with_name(spec["imagery"]["file"]).read_bytes()),
         mesh=_terrain(spec, frame, water, coast, layers["dry"]),

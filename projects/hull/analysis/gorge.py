@@ -31,26 +31,44 @@ STRESS = {
     "Hatchery classic": (12.9, 0.85, 1.30, 3.2, 3.0, 17, 0.78, 1.45),
     "Hatchery extreme": (17.0, 1.3, 1.65, 3.6, 3.3, 15, 0.80, 1.35),
 }
+REFERENCE = {
+    "url": "https://usedwatersports.com/downwind-sim/hood-river/assets/index-CFMXxsyn.js",
+    "sha256": "3f28e23758db2719e5e1b2da877ddb18e16b2f3055c214fdd32c78c7051346dc",
+}
+SKEW = {"Hatchery marginal": 1.0, "Hatchery classic": 1.3, "Hatchery extreme": 1.5}
+
+
+def incoming(name):
+    """Published peak, directional width and shape, independent of trial height."""
+    _, _, _, tp, gamma, sd, lo, hi = STRESS[name]
+    return dict(
+        period=tp,
+        gamma=gamma,
+        spread_deg=sd,
+        lower=lo,
+        upper=hi,
+        sharp=1.25,
+        skew=SKEW[name],
+    )
 
 
 def stress(name):
     """Single-train simulator benchmark. Positive reference cross-axis points south."""
-    wind, current, hs, tp, gamma, sd, lo, hi = STRESS[name]
+    wind, current, hs = STRESS[name][:3]
+    band = incoming(name)
     return dict(
         wind=[wind, 0, 0],
         current=[-current, 0, 0],
         hs=hs,
-        period=tp,
+        period=band.pop("period"),
         direction=math.radians(-4),
         gust=0.0,
         jonswap=dict(
-            gamma=gamma,
-            stress_spread_deg=sd,
+            stress_spread_deg=band.pop("spread_deg"),
             exponent=0,
-            lower=lo,
-            upper=hi,
             directions=1,
             swell=None,
+            **band,
         ),
     )
 
@@ -155,6 +173,7 @@ def forcing():
         hatcheryFetch=hatch,
         weather=out,
         stress={k: stress(k) for k in STRESS},
+        reference=REFERENCE.copy(),
         sha256={f.name: digest(f) for f in sources()},
     )
 

@@ -63,6 +63,7 @@ def cartridge(
     site, target, refresh=False, overlay=None, wasm=None, *, include_platform=False
 ):
     """Verify the offline engine's embedded chart and retain a minimal test cartridge."""
+    from projects.hull.analysis import gorge
     from projects.hull.analysis.sea_trials import screen_job, service_profile
 
     marker = '<script type="application/json" id="data">'
@@ -79,6 +80,18 @@ def cartridge(
         (HERE / "river.svg").write_text(map_svg(atlas), encoding="utf8", newline="\n")
     jobs = {}
     for loc in atlas["sites"]:
+        # The atlas is the only copy of regional weather. Never append display
+        # metadata to a solver job, which Rust also accepts directly.
+        for name in (
+            "Gorge breeze",
+            "Gorge blow",
+            "Dry calm",
+            "Light",
+            "Gorge",
+            "Swell",
+        ):
+            if name not in loc.get("weather", {}):
+                raise ValueError(f"Missing {name} weather for {loc['name']}")
         job = data["installedScenes"][loc["name"]]
         fit = wiring["fits"]["short"]
         job["sea"] = fit["sea"]
@@ -100,6 +113,7 @@ def cartridge(
         wasm_sha256=hashlib.sha256(binary).hexdigest(),
         batch=data["batch"] | dict(jobs=[]),
         jobs=jobs,
+        stress={name: gorge.stress(name) for name in gorge.STRESS},
         service={name: service_profile(job) for name, job in jobs.items()},
         meta=meta,
         index=wiring["production"]["index"],

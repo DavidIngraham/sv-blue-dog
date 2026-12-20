@@ -5,6 +5,45 @@ import { resolve } from "node:path";
 import { readFileSync } from "node:fs";
 import { pathToFileURL } from "node:url";
 import { engine } from "./engine.mjs";
+import { elevation, meshField } from "./surface.mjs";
+
+// Use the complex sum of linear primaries to check the exported pair
+// expansion independently. The three single-train references are deep water.
+function checkReference(world, job, gravity) {
+  const [system] = world.systems;
+  const { hs, period, jonswap } = job.scenario;
+  assert.equal(world.systems.length, 1);
+  assert.equal(system.start, 0);
+  assert.equal(system.count, 16);
+  assert.equal(jonswap.depth ?? null, null);
+  assert.equal(world.waves.length, 16 + (16 * 17) / 2);
+  assert.ok(world.waves.every((v) => !v.packet));
+  const linear = world.waves.slice(0, system.count);
+  const variance = linear.reduce((total, w) => total + w.a ** 2 / 2, 0);
+  assert.ok(Math.abs(variance - hs ** 2 / 16) < 1e-12);
+  const kp = ((2 * Math.PI) / period) ** 2 / gravity;
+  const mesh = meshField(12);
+  for (const [x, y, ns] of [
+    [0, 0, 0],
+    [12.46, -1.3, 13500000000],
+    [-9.16, 3.8, 60300000000],
+  ]) {
+    let re = 0,
+      im = 0;
+    for (const { a, k, phase, omega } of linear) {
+      const q = k[0] * x + k[1] * y - omega * ns * 1e-9 + phase;
+      re += a * Math.cos(q);
+      im += a * Math.sin(q);
+    }
+    const eta =
+      re +
+      0.5 *
+        kp *
+        (jonswap.sharp * (re ** 2 - im ** 2) + 2 * jonswap.skew * re * im);
+    assert.ok(Math.abs(elevation(world.waves, x, y, ns) - eta) < 1e-10);
+    assert.ok(mesh.update(world.waves, { p: [x, y, 0], ns, eta }) < 1e-6);
+  }
+}
 
 const browser = await chromium.launch({
   channel: process.env.BLUE_BROWSER || "msedge",
@@ -55,15 +94,10 @@ try {
       ]) {
         const stress = installedScenes[name];
         const { world } = sim.start({ ...batch, jobs: [stress] });
-        assert.equal(world.waves.length, 16);
-        assert.ok(
-          Math.abs(
-            Math.sqrt(
-              8 * world.waves.reduce((total, w) => total + w.a * w.a, 0),
-            ) - stress.scenario.hs,
-          ) < 1e-8,
-        );
-        sim.advance(800);
+        checkReference(world, stress, batch.config.gravity);
+        const { frame } = sim.advance(800);
+        const eta = elevation(world.waves, frame.p[0], frame.p[1], frame.ns);
+        assert.ok(Math.abs(eta - frame.eta) < 1e-9);
       }
     }
     const feed = (reach) => sim.start({ ...batch, jobs: [{ ...job, reach }] });

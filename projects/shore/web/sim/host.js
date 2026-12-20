@@ -5,7 +5,7 @@ import { sha256 } from "../common.js";
 import { fleet, stationNow, platform } from "../station.js";
 import { Gateway, LinkSelector } from "./link.js";
 import { FleetClock } from "./clock.js";
-import { cameras, conditions, weatherCases, defaultWeather } from "./vessel.js";
+import { cameras, conditions, weatherCases, trialConditions } from "./vessel.js";
 import { river, installedKit } from "./river.js";
 
 const bytes = (t) => Uint8Array.from(atob(t), (c) => c.charCodeAt(0));
@@ -162,7 +162,6 @@ function settingsFor(id, data) {
   const slot = Number(id.slice(2)) - 1;
   const sites = Object.keys(data.jobs);
   const start = data.jobs[sites[slot % sites.length]];
-  const installed = conditions(start);
   // Initial demo conditions only. Preserve the exact installed trial as a
   // selectable configuration without changing any planner or sensor gates.
   return {
@@ -171,8 +170,7 @@ function settingsFor(id, data) {
     sites,
     config: start.sea.installed.identity,
     cameras,
-    installed,
-    ...weatherCases(installed)[defaultWeather],
+    ...trialConditions(data, { site: start.scenario.name }),
     camera: "Chase",
     run: true,
     link: "Auto",
@@ -249,6 +247,8 @@ export async function mountSimulator(root, user, { focus, vessels }) {
   const group = new Map(),
     pool = [];
   let scene,
+    study,
+    observer,
     disposed = false,
     clock,
     heartbeat,
@@ -258,6 +258,7 @@ export async function mountSimulator(root, user, { focus, vessels }) {
     disposed = true;
     clearTimeout(clock);
     clearInterval(heartbeat);
+    observer?.stop();
     for (const m of group.values()) m.disposed = true;
     for (const w of pool) w.stop();
     scene?.dispose();
@@ -265,6 +266,10 @@ export async function mountSimulator(root, user, { focus, vessels }) {
   }
   try {
     const { data, module } = await cartridge();
+    observer = worker("preview");
+    await observer.send({
+      op: "prepareStudy", module, data: { batch: data.batch, stress: data.stress },
+    });
     const hardware = navigator.hardwareConcurrency || 4;
     const count = Math.max(
       1,
@@ -303,15 +308,31 @@ export async function mountSimulator(root, user, { focus, vessels }) {
     );
     const installed = installedKit(data.renderer.production);
     function draw() {
+      if (!canvas.clientWidth || !canvas.clientHeight) return;
+      if (study) {
+        if (!study.view || study.error) return;
+        // A preview is never a reason to interrupt the active fleet.
+        try {
+          scene.draw(study.view.frame, study.observerNs);
+        } catch (e) {
+          study.error = e.message;
+        }
+        return;
+      }
       const state = group.get(selected)?.local;
-      if (state?.frame && canvas.clientWidth && canvas.clientHeight)
-        scene.draw(state.frame);
+      if (state?.frame) scene.draw(state.frame);
+    }
+    function closeStudy() {
+      if (!study) return;
+      study = null;
+      observer.send({ op: "close" }).catch(() => {});
     }
     function choose(id) {
       const m = group.get(id);
       if (!m) return;
+      if (selected !== id) closeStudy();
       selected = id;
-      const { world, job } = m.local;
+      const { world, job } = study?.view ?? m.local;
       const { mast, keelX, arm, pivot } = job.rig;
       Object.assign(C, {
         section: job.section,
@@ -340,12 +361,50 @@ export async function mountSimulator(root, user, { focus, vessels }) {
     if (!all.every((m) => m.local.job.step_ms === stepMs))
       throw Error("Mixed simulation periods");
     const physics = new FleetClock(stepMs);
+    // A study borrows only the existing canvas. Its own worker/clock never
+    // participates in the fleet barrier, station steps or account grants.
+    async function stress(id, name) {
+      if (id !== selected || disposed) return;
+      closeStudy();
+      if (!name) return choose(id);
+      if (!Object.hasOwn(data.stress, name)) throw Error("Unknown reference");
+      const run = (study = { name, clock: new FleetClock(stepMs) });
+      try {
+        run.view = await observer.send({ op: "stress", name, job: group.get(id).local.job });
+        if (study !== run || disposed) return;
+        run.last = wall();
+        choose(id);
+      } catch (e) {
+        if (study !== run || disposed) return;
+        closeStudy();
+        choose(id);
+        throw e;
+      }
+    }
+    function observe(run, t) {
+      if (!run?.view || run.busy || run.error || t <= run.last) return;
+      const dt = run.clock.advance(t - run.last, ["preview"]).preview;
+      run.last = t;
+      if (!dt) return;
+      if (run.view.terminal) {
+        const stopped = run.view.frame.ns;
+        run.observerNs = Math.min(stopped + 60e9, (run.observerNs ?? stopped) + dt * 1e6);
+        return;
+      }
+      run.busy = true;
+      const ms = Math.round(run.view.frame.ns / 1e6) + dt;
+      observer.send({ op: "observe", ms }).then(
+        (step) => { Object.assign(run.view, step); run.busy = false; },
+        (error) => { run.error = error.message; },
+      );
+    }
     let previousTime = wall();
     async function tick() {
       if (disposed) return;
       const t = wall(),
         delta = Math.max(0, t - previousTime);
       previousTime = t;
+      observe(study, t);
       // One barrier per frame and a bounded real-time catch-up. Every running
       // boat gets identical virtual milliseconds. No changed integration step.
       const steps = physics.advance(
@@ -388,7 +447,14 @@ export async function mountSimulator(root, user, { focus, vessels }) {
       const path = m.probe();
       return {
         ...m.settings,
-        presets:weatherCases(m.settings.installed),
+        study: id === selected && study?.view ? {
+          name: study.name,
+          seconds: study.view.frame.ns / 1e9,
+          terminal: study.error || study.view.terminal,
+          observer: study.observerNs == null ? null : study.observerNs / 1e9,
+          mode: study.view.frame.command.mode,
+          rate: study.clock.rate,
+        } : null,
         ...summary,
         rate: m.settings.run && !summary.terminal ? physics.rate : 0,
         lag_s: physics.lag_s,
@@ -443,14 +509,13 @@ export async function mountSimulator(root, user, { focus, vessels }) {
         if (restart) {
           if (m.events.length)
             throw Error("Retry the pending exchange before restarting");
-          const next = { ...s, ...settings };
+          const next = { ...s, ...settings, ...trialConditions(data, s, settings) };
           if (!(next.duration >= 15 && next.duration <= 900))
             throw Error("Outside the BD02 voyage duration");
           const start = structuredClone(
             data.jobs[next.site]?.reach.region.origin,
           );
           if (!start) throw Error("Unknown starting location");
-          next.installed = conditions(data.jobs[next.site]);
           if (next.slot >= 6) start[1] += next.slot === 11 ? -50 : 50;
           if (
             all.some(
@@ -536,6 +601,13 @@ export async function mountSimulator(root, user, { focus, vessels }) {
     clock = setTimeout(tick, 0);
     return {
       snapshot,
+      stress,
+      references: data.stress,
+      previewConditions(id, change) {
+        const preview = trialConditions(data, group.get(id).settings, change);
+        const presets = weatherCases(conditions(data.jobs[preview.site], data));
+        return { ...preview, presets };
+      },
       // Static research receives a value copy, never a solver or control bus.
       experimentJob: (id) => user.static && !user.platform
         ? structuredClone(group.get(id)?.local?.job) : undefined,

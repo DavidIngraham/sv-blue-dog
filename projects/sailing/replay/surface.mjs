@@ -3,8 +3,16 @@
 export function elevation(waves, x, y, ns) {
   const t = ns * 1e-9;
   let z = 0;
-  for (const { a, k, omega, phase } of waves)
-    z += a * Math.cos(k[0] * x + k[1] * y - omega * t + phase);
+  for (const { a, k, omega, phase, packet } of waves) {
+    let amp = a;
+    if (packet) {
+      const { at, focus, velocity, radius } = packet;
+      const dx = x - focus[0] - velocity[0] * (t - at);
+      const dy = y - focus[1] - velocity[1] * (t - at);
+      amp *= Math.max(0, 1 - (dx * dx + dy * dy) / (radius * radius)) ** 4;
+    }
+    z += amp * Math.cos(k[0] * x + k[1] * y - omega * t + phase);
+  }
   return z;
 }
 export function verify(trace, tolerance) {
@@ -51,12 +59,40 @@ export function meshField(radius = 72) {
         1500 * a ** 31 +
         (regional ? 10000 * a ** 49 : 0);
     }
-    for (const { a, k, omega, phase } of waves) {
+    for (const { a, k, omega, phase, packet } of waves) {
       const base = k[0] * p[0] + k[1] * p[1] - omega * t + phase;
       for (let i = 0; i < n; i++) {
         const x = base + k[0] * offset[i];
         cx[i] = a * Math.cos(x);
         sx[i] = a * Math.sin(x);
+      }
+      if (packet) {
+        // The compact packet is not separable. Retain the carrier tables
+        // and include the envelope gradient in the submitted surface normals.
+        const { at, focus, velocity, radius } = packet;
+        const dx = p[0] - focus[0] - velocity[0] * (t - at);
+        const dy = p[1] - focus[1] - velocity[1] * (t - at);
+        const r2 = radius * radius;
+        for (let j = 0; j < n; j++) {
+          const ry = dy + offset[j];
+          if (Math.abs(ry) >= radius) continue;
+          const y = k[1] * offset[j],
+            c = Math.cos(y),
+            s = Math.sin(y);
+          for (let i = 0, h = j * n; i < n; i++, h++) {
+            const rx = dx + offset[i];
+            const b = 1 - (rx * rx + ry * ry) / r2;
+            if (b <= 0) continue;
+            const u = cx[i] * c - sx[i] * s;
+            const v = sx[i] * c + cx[i] * s;
+            const w = b ** 4,
+              grad = (-8 * b ** 3 * u) / r2;
+            z[h] += w * u;
+            east[h] += grad * rx - k[0] * w * v;
+            north[h] += grad * ry - k[1] * w * v;
+          }
+        }
+        continue;
       }
       for (let j = 0; j < n; j++) {
         const y = k[1] * offset[j],

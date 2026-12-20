@@ -45,7 +45,7 @@ assert.deepEqual(call({op:"public"}), {demo:true,now,tracks:[],science:[]});
 const boats = [];
 for (const [id, site] of samples) {
   assert(data.jobs[site], "Missing start " + site);
-  const cases=weatherCases(conditions(data.jobs[site]));
+  const cases=weatherCases(conditions(data.jobs[site], data));
   assert(Object.hasOwn(cases,profile),"Unknown weather case");
   const setting=cases[profile];
   const boat = await Vessel.create(data, binary, id, boats.length, setting, now);

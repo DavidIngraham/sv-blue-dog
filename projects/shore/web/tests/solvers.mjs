@@ -19,7 +19,7 @@ noLab.config = "SC-01-PV2-960-BLANK";
 assert.throws(() => noLab.measurement({}), /no laboratory/);
 const now = 1800000000;
 const path = { active: "LTE", mode: "Auto", reason: "Cat-M ready" };
-const settings = conditions(data.jobs[data.initial]);
+const settings = conditions(data.jobs[data.initial], data);
 const v = await Vessel.create(data, binary, "sc01", 0, settings, now);
 const companion = await Vessel.create(data, binary, "sc07", 6, settings, now);
 const prior = companion.status(path, null);
@@ -112,35 +112,50 @@ companion.advance(1000, now + 1);
 assert.equal(companion.phase, "hold");
 assert.notDeepEqual(companion.frame.p, before, "a hold cannot freeze drift");
 assert.equal(companion.status(path, null).payload.task_id, 1);
+function eastGoal(boat, metres) {
+  const [lat_deg, lon_deg] = boat.point([metres, 0]);
+  return { ...command, args: { ...args, lat_deg, lon_deg } };
+}
+function assertStaleRetrieval(boat) {
+  assert.equal(boat.frame.command.mode, "Retrieve");
+  assert.equal(boat.frame.command.fault, "Stale");
+  assert.equal(boat.frame.geography.reason, 14);
+  assert.equal(boat.status(path, null).payload.recovery, true);
+  assert.equal(boat.measurement().payload.task_id, undefined);
+}
+// SC-026, no admitted drift leg. At Koberg the installed sea already
+// requires retrieval before the first command can be offered.
+const koberg = weatherCases(conditions(data.jobs["Koberg Beach"], data));
+const blocked = await Vessel.create(data, binary, "sc02", 1, koberg.Installed, now);
+const control = eastGoal(blocked, 90);
+assertStaleRetrieval(blocked);
+assert.deepEqual(blocked.preview({ id: 1, metadata: control }), {
+  id: 1, ready: false, reason: "Trial stopped or protected",
+});
+assert.equal(blocked.phase, undefined);
+assert.equal(blocked.status(path, null).payload.task_id, undefined);
+// Same command relative to Eighteenmile Island. A fresh admission becomes
+// interrupted on the first update and cannot accrue any loiter dwell.
 const wetTarget = await Vessel.create(
   data,
   binary,
-  "sc02",
-  1,
-  conditions(Object.values(data.jobs)[1]),
+  "sc03",
+  2,
+  weatherCases(conditions(data.jobs["Eighteenmile Island"], data)).Installed,
   now,
 );
-const route = wetTarget.point([90, 0]);
-const control = {
-  ...command,
-  args: { ...args, lat_deg: route[0], lon_deg: route[1] },
-};
-// This specific installed Koberg start used to continue under stale wind.
-// Without an admitted drift leg SC-026 now requests retrieval immediately.
-assert.equal(wetTarget.preview({id:1,metadata:control}).ready,true);
-wetTarget.apply({ ...edge, last_command: control }, now);
+const wetGoal = eastGoal(wetTarget, 90);
+assert.equal(wetTarget.preview({ id: 1, metadata: wetGoal }).ready, true);
+wetTarget.apply({ ...edge, last_command: wetGoal }, now);
+assert.equal(wetTarget.phase, "accepted");
 wetTarget.advance(100, now + 1);
 assert.equal(wetTarget.phase, "interrupted");
-assert.equal(wetTarget.frame.command.mode,"Retrieve");
-assert.equal(wetTarget.frame.command.fault,"Stale");
-assert.equal(wetTarget.frame.geography.reason,14);
-assert(wetTarget.status(path,null).payload.recovery);
-assert.equal(wetTarget.measurement().payload.task_id,undefined);
+assertStaleRetrieval(wetTarget);
 wetTarget.advance(1700, now + 2);
-assert.equal(wetTarget.phase,"interrupted");
-assert.equal(wetTarget.dwell,5000);
-const target=await Vessel.create(data,binary,"sc02",1,
-  weatherCases(conditions(Object.values(data.jobs)[1]))["Dry calm"],now);
+assert.equal(wetTarget.phase, "interrupted");
+assert.equal(wetTarget.dwell, 5000);
+const target = await Vessel.create(data, binary, "sc02", 1, koberg["Dry calm"], now);
+assert.equal(target.preview({ id: 1, metadata: control }).ready, true);
 target.apply({ ...edge, last_command: control }, now);
 target.advance(100, now + 1);
 assert.equal(target.phase, "transit");
@@ -168,11 +183,7 @@ assert.equal(target.hold, true);
 const routeBoat = await Vessel.create(data, binary, "sc01", 0, weatherCases(settings)["Dry calm"], now);
 routeBoat.advance(1000, now + 1);
 const center = 40;
-const mark = routeBoat.point([center, 0]);
-const goal = {
-  ...command,
-  args: { ...args, lat_deg: mark[0], lon_deg: mark[1] },
-};
+const goal = eastGoal(routeBoat, center);
 const range = () =>
   Math.hypot(routeBoat.frame.estimate.x - center, routeBoat.frame.estimate.y);
 const history = [];
@@ -226,11 +237,11 @@ assert.equal(rain.preview({id:1,metadata:goal}).ready,true);
 rain.apply({...edge,last_command:goal},now+1);
 rain.advance(100,now+1);
 assert.equal(rain.phase,"transit");
-rain.advance(400,now+2);
-assert.equal(rain.phase,"interrupted");
-assert.equal(rain.frame.command.mode,"Retrieve");
-assert.equal(rain.frame.geography.reason,14);
-assert.equal(rain.status(path,null).payload.recovery,true);
+rain.advance(2900, now + 4);
+assert.equal(rain.phase, "transit");
+rain.advance(100, now + 4);
+assert.equal(rain.phase, "interrupted");
+assertStaleRetrieval(rain);
 console.log(
   "Actual solver checks passed for LoRa, lights, independent clocks, guarded loiter, transit, return, receipt retries, expiry and drifting hold.",
 );

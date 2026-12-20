@@ -5,6 +5,10 @@ import { meshField, elevation } from "./surface.mjs";
 import { vessel, contact } from "./vessel.mjs";
 import { landscape, at } from "./landscape.mjs";
 
+// Allow the released mesh sampler and point query to be exercised directly
+// against the paired WASM solver without a separate test implementation.
+export { meshField, elevation };
+
 const sun = new T.Vector3(0.83, -0.55, 0.23).normalize();
 const common = `
 uniform vec3 sun;
@@ -39,7 +43,7 @@ const waterFragment =
 uniform sampler2D reflection;
 uniform mat4 mirror;
 uniform vec2 boat, heading, wind;
-uniform float elapsed, speed, bank;
+uniform float elapsed, speed, bank, hull;
 varying vec2 tilt;
 void main(){
  vec3 eye=cameraPosition-wp;
@@ -70,7 +74,7 @@ void main(){
  col+=vec3(1.,.93,.73)*(.14*pow(sparkle,35.)+.7*pow(sparkle,280.)+2.2*pow(sparkle,1400.));
  vec2 local=p-boat;
  float aft=-dot(local,heading),side=abs(dot(local,vec2(-heading.y,heading.x)));
- col*=1.-.63*exp(-2.6*aft*aft-15.*side*side);
+  col*=1.-hull*.63*exp(-2.6*aft*aft-15.*side*side);
  float trail=max(.0,aft+.47);
  float wake=(1.-smoothstep(.0,.06+.09*trail,abs(side-.06-.29*trail)))*smoothstep(-.53,-.18,aft);
  wake+=.38*(1.-smoothstep(.03,.3+.14*trail,side))*smoothstep(.26,.61,aft);
@@ -338,6 +342,7 @@ export function river(canvas, c, array, windHead, atlas, { docked = false } = {}
     heading: { value: new T.Vector2() },
     wind: { value: new T.Vector2() },
     speed: { value: 0 },
+    hull: { value: 1 },
     bank: { value: 0 },
   };
   const water = new T.Mesh(
@@ -479,8 +484,15 @@ export function river(canvas, c, array, windHead, atlas, { docked = false } = {}
     );
     dirty = true;
   };
-  function draw(f) {
-    if (!dirty && last === f) return;
+  function draw(f, observerNs) {
+    // After an isolated stress trial has stopped, only its exported wave
+    // realization may be sampled further. Keep the actual final frame intact.
+    const observer = observerNs != null;
+    if (!dirty && observer && last?.ns === observerNs && last !== f) return;
+    const sample = observer
+      ? { p: [0, 0, 0], ns: observerNs, eta: elevation(world.waves, 0, 0, observerNs) }
+      : f;
+    if (!dirty && last === sample) return;
     const width = canvas.clientWidth,
       height = canvas.clientHeight;
     if (!width || !height) return;
@@ -512,11 +524,14 @@ export function river(canvas, c, array, windHead, atlas, { docked = false } = {}
         Math.min(320, 32 * Math.ceil(canvas.height / 48)),
       );
     }
-    const [x, y, z] = f.p;
-    boat.pose(f);
+    const [x, y, z] = sample.p;
+    boat.root.visible = !observer;
+    if (!observer) boat.pose(f);
     const angle =
       turn +
-      (view === "Reach" && site
+      (observer
+        ? world.scenario.direction + 1.04
+        : view === "Reach" && site
         ? site.id === 10
           ? -0.92
           : site.id === 15
@@ -526,11 +541,13 @@ export function river(canvas, c, array, windHead, atlas, { docked = false } = {}
           (view === "Beam" ? -1.57 : view === "Chase" ? 2.34 : -Math.PI));
     const a = Math.min(
       1.54,
-      (view === "Aerial" ? 1.31 : view === "Bow" ? 0.02 : 0.107) + pitch,
+      (observer ? 0.35 : view === "Aerial" ? 1.31 : view === "Bow" ? 0.02 : 0.107) + pitch,
     );
     const d =
       distance *
-      (view === "Aerial"
+      (observer
+        ? 14
+        : view === "Aerial"
         ? 15
         : view === "Bow"
           ? 0.41
@@ -547,13 +564,13 @@ export function river(canvas, c, array, windHead, atlas, { docked = false } = {}
     const aim = new T.Vector3(
       x,
       y,
-      z + (view === "Aerial" ? 0.02 : view === "Bow" ? 0.35 : 0.501),
+      z + (observer ? 0 : view === "Aerial" ? 0.02 : view === "Bow" ? 0.35 : 0.501),
     );
-    if (view === "W1G") {
+    if (!observer && view === "W1G") {
       boat.head.localToWorld(
         aim.set(0, 0, windHead.dimensions.acousticPathM / 2000),
       );
-    } else if (view === "Bow") {
+    } else if (!observer && view === "Bow") {
       aim.x += 0.64 * Math.cos(f.yaw);
       aim.y += 0.64 * Math.sin(f.yaw);
     }
@@ -567,28 +584,33 @@ export function river(canvas, c, array, windHead, atlas, { docked = false } = {}
         ),
         d,
       );
-    camera.position.z = Math.max(
-      camera.position.z,
-      0.18 + elevation(world.waves, camera.position.x, camera.position.y, f.ns),
-    );
+    camera.position.z = observer
+      ? Math.max(2.5, camera.position.z)
+      : Math.max(
+          camera.position.z,
+          0.18 + elevation(world.waves, camera.position.x, camera.position.y, f.ns),
+        );
     camera.lookAt(aim);
-    const err = field.update(world.waves, f, Math.max(1, d / 8), !!site);
+    const err = field.update(world.waves, sample, Math.max(1, d / 8), !!site);
     if (!(err <= c.parity)) throw Error("Hull / surface time mismatch");
     grid.attributes.position.needsUpdate =
       grid.attributes.slope.needsUpdate = true;
     water.position.set(x, y, 0);
-    u.elapsed.value = f.ns * 1e-9;
+    u.elapsed.value = sample.ns * 1e-9;
+    u.hull.value = observer ? 0 : 1;
     u.boat.value.set(x, y);
     u.heading.value.set(Math.cos(f.yaw), Math.sin(f.yaw));
-    u.wind.value.fromArray(f.wind);
-    u.speed.value = Math.hypot(...f.water_relative_flu.slice(0, 2));
+    u.wind.value.fromArray(observer ? world.scenario.wind : f.wind);
+    u.speed.value = observer ? 0 : Math.hypot(...f.water_relative_flu.slice(0, 2));
     light.position.copy(sun).multiplyScalar(3).add(boat.root.position);
     light.target.position.copy(boat.root.position);
-    if (actor) {
+    if (actor) actor.visible = !observer;
+    if (actor && !observer) {
       actor.position.fromArray(f.actor);
       actor.position.z = elevation(world.waves, ...f.actor.slice(0, 2), f.ns);
     }
-    if (second) {
+    if (second) second.visible = !observer;
+    if (second && !observer) {
       second.position.fromArray(f.second_actor);
       second.position.z = elevation(
         world.waves,
@@ -618,8 +640,10 @@ export function river(canvas, c, array, windHead, atlas, { docked = false } = {}
     if (docked && gl.fenceSync)
       pending = gl.fenceSync(gl.SYNC_GPU_COMMANDS_COMPLETE, 0);
     canvas.dataset.ns = f.ns;
+    if (observer) canvas.dataset.waveNs = observerNs;
+    else delete canvas.dataset.waveNs;
     canvas.dataset.error = err;
-    last = f;
+    last = sample;
     dirty = false;
   }
   return {

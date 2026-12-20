@@ -360,6 +360,15 @@ export function instruments(data, { river, installedKit }) {
       [error, warn] = useState("");
     const s = d.scenario,
       j = s.jonswap;
+    // Fleet hulls 7–12 start 50 m off their named site. Use the site's
+    // published spectra for these positions too, never the first scene.
+    const mapped = at(atlas, d.reach);
+    const site = d.reach?.region
+      ? mapped?.weather
+        ? mapped
+        : atlas?.sites.find((x) => x.name === s.name)
+      : null;
+    const incoming = site?.weather?.Swell?.jonswap.swell ?? swell;
     function update(obj, key, value) {
       obj[key] = value;
       if (obj === s && key === "end" && d.reach?.region)
@@ -704,7 +713,7 @@ export function instruments(data, { river, installedKit }) {
                       </label>
                     ))}
                     {[
-                      ["forcing", "Gusts, shear, steep crests and wakes"],
+                      ["forcing", "Gusts, shear and steep crests"],
                       ["foul", "Spray, weeds and surface film"],
                       ["adaptive", "Adaptive wind cadence"],
                       ["depower", "Gust relief"],
@@ -735,7 +744,26 @@ export function instruments(data, { river, installedKit }) {
                     {num("Spray rate", d.sea, "sprayPerS", 0, 3, 0.05, "/s")}
                     {num("Wind turbulence", d.sea, "turbulence", 0, 0.35, 0.01)}
                     {num("Gust threshold", d.sea, "gustMps", 2, 25, 0.5, "m/s")}
-                    {num("Wake amplitude", d.sea, "wakeM", 0, 0.15, 0.005, "m")}
+                    <label>
+                      <input
+                        type="checkbox"
+                        checked={!!s.wake_passage}
+                        onChange={(e) =>
+                          update(s, "wake_passage", e.target.checked)
+                        }
+                      />
+                      Passing wake
+                    </label>
+                    {s.wake_passage &&
+                      num(
+                        "Wake amplitude",
+                        d.sea,
+                        "wakeM",
+                        0,
+                        0.15,
+                        0.005,
+                        "m",
+                      )}
                     {num("Shear", d.sea, "shearPerS", 0, 0.8, 0.01, "1/s")}
                     {num("Gust ramp", d.sea, "rampS", 0, 30, 1, "s")}
                     {num("Drain time", d.sea, "dryS", 0.1, 60, 0.1, "s")}
@@ -1139,8 +1167,10 @@ export function instruments(data, { river, installedKit }) {
                             scenario: {
                               ...s,
                               ...structuredClone(
-                                at(atlas, d.reach)?.weather?.[name] ?? fields,
+                                site?.weather?.[name] ?? fields,
                               ),
+                              wake_passage: false,
+                              gust: presets[s.name].gust,
                               end:
                                 d.reach?.region && !name.startsWith("Hatchery")
                                   ? s.end
@@ -1164,16 +1194,11 @@ export function instruments(data, { river, installedKit }) {
                   )}
                 </div>
                 <StudyTip label="Source">
-                  Gorge presets use the selected site. Hatchery selects the
-                  separate 50 m chart trial. KDLS hourly winds drive estimated
-                  chop and longer waves over{" "}
-                  {(
-                    (at(atlas, d.reach)?.fetch ?? gorge.fetch)[1] / 1000
-                  ).toFixed(2)}{" "}
-                  km of open water. Hatchery sets uses{" "}
-                  {(gorge.hatcheryFetch[1] / 1000).toFixed(2)} km and opposing
-                  flow. Uniform depth {j.depth ?? "∞"} m. No local wave
-                  measurements.
+                  {site
+                    ? `Gorge presets at ${site.name} combine a local wind sea with an independent incoming train. The swell periods and spreading are simulation assumptions.`
+                    : "Gorge presets use the reference reach and KDLS station winds."}{" "}
+                  Hatchery sets selects the separate 50 m chart trial. These are
+                  numerical scenarios without local wave measurements.
                 </StudyTip>
                 <h3>Hatchery · stress tests only</h3>
                 <div className="tabs">
@@ -1188,6 +1213,7 @@ export function instruments(data, { river, installedKit }) {
                           scenario: {
                             ...s,
                             ...structuredClone(fields),
+                            wake_passage: false,
                             end: 50,
                           },
                           reach: structuredClone(reaches["Hatchery ENC"]),
@@ -1223,17 +1249,18 @@ export function instruments(data, { river, installedKit }) {
                           wind: [...wind],
                           current: [...current],
                           gust,
+                          wake_passage: false,
                           hs: [0, 0.16, 0, 0.14][i],
                           jonswap: {
                             ...j,
                             swell:
                               i >= 2
                                 ? {
-                                    ...swell,
+                                    ...incoming,
                                     direction:
                                       i === 3
                                         ? direction - Math.PI / 2
-                                        : swell.direction,
+                                        : incoming.direction,
                                   }
                                 : null,
                           },
@@ -1295,7 +1322,11 @@ export function instruments(data, { river, installedKit }) {
                   type="checkbox"
                   checked={!!j.swell}
                   onChange={(e) =>
-                    update(j, "swell", e.target.checked ? { ...swell } : null)
+                    update(
+                      j,
+                      "swell",
+                      e.target.checked ? { ...incoming } : null,
+                    )
                   }
                 />
               </label>
@@ -1315,7 +1346,17 @@ export function instruments(data, { river, installedKit }) {
                   180 / Math.PI,
                 )}
                 {num("Swell γ", j.swell, "gamma", 1, 7, 0.1)}
-                {num("Swell spreading", j.swell, "exponent", 0, 32, 1)}
+                {j.swell.spread_deg == null
+                  ? num("Swell spreading", j.swell, "exponent", 0, 32, 1)
+                  : num(
+                      "Swell spread at peak",
+                      j.swell,
+                      "spread_deg",
+                      1,
+                      40,
+                      1,
+                      "°",
+                    )}
               </>
             )}
             <h3>Flow · east / north</h3>

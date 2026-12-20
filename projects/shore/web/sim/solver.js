@@ -1,8 +1,8 @@
 // Bounded worker pool. Only the focused frame crosses the worker boundary.
 // The status builder has a separate estimate-only input projection.
-import { Vessel } from "./vessel.js";
+import { Vessel, stressTrial } from "./vessel.js";
 
-let data, module;
+let data, module, study, isolated;
 const hulls = new Map();
 
 async function create(settings, now) {
@@ -18,6 +18,26 @@ async function create(settings, now) {
   return { ...v.describe(true), job: v.job, world: v.world };
 }
 async function dispatch(q) {
+  // A study worker never receives an enrolled hull or link. Load its code
+  // with the rest of the exercise so a later preview also works offline.
+  if (q.op === "prepareStudy" && !module) {
+    isolated = true;
+    module = q.module;
+    data = q.data;
+    return;
+  }
+  if (isolated) {
+    if (q.op === "stress") {
+      study = await stressTrial(module, data.batch, q.job, data.stress[q.name]);
+      return { job: study.job, world: study.world, ...study.advance(0) };
+    }
+    if (q.op === "close") {
+      study = null;
+      return;
+    }
+    if (q.op === "observe" && study) return study.advance(q.ms);
+    throw Error("Read-only study");
+  }
   if (q.op === "init") {
     data = q.data;
     module = q.module;

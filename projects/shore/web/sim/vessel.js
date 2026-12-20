@@ -15,40 +15,121 @@ const milli = (x, max, sign = 1) =>
     ? Math.round(sign * x * 1000)
     : null;
 export const cameras = ["Reach", "Chase", "Beam", "Aerial", "Bow", "W1G"];
-export function conditions(job) {
-  const s = job.scenario;
+function seaValues(s) {
   return {
-    site: s.name,
-    rain: job.sea.rain,
     wind: s.wind[0],
     cross: s.wind[1],
     flow: s.current[0],
     drift: s.current[1],
     wave: s.hs,
     period: s.period,
-    swell: s.jonswap.swell.hs,
-    swellPeriod: s.jonswap.swell.period,
+    swell: s.jonswap.swell?.hs ?? 0,
+    swellPeriod: s.jonswap.swell?.period ?? null,
+  };
+}
+// The single-argument form describes a particular solve (e.g. Watch audit).
+// Only a packaged site catalogue can supply alternative weather. Keep that
+// separate from the Rust job and never fall back to another launch's sea.
+export function conditions(job, data) {
+  const s = job.scenario;
+  const result = {
+    site: s.name,
+    ...seaValues(s),
+    rain: job.sea.rain,
+    wake: !!s.wake_passage,
     duration: job.reach.policy.duration,
   };
+  if (data) {
+    const site = data.renderer.atlas.sites.find((row) => row.name === s.name);
+    if (!site?.weather) throw Error("Missing weather for " + s.name);
+    result.weather = site.weather;
+  }
+  return result;
 }
-// Environmental inputs only. All cases retain the installed weather forcing,
-// gust, spray, wet-head rejection, wake, navigation and retrieval models.
 export const defaultWeather = "Dry calm";
-export function weatherCases(installed){
-  const light={...installed, wind:3,wave:0.08,swell:0.05};
+export function weatherCases({ site, weather, rain, duration }) {
+  function row(name, dry = false) {
+    const source = weather?.[name];
+    if (!source?.jonswap || !Object.hasOwn(source.jonswap, "swell") ||
+        source.jonswap.stress_spread_deg != null)
+      throw Error("Missing regional weather · " + site + " · " + name);
+    return {
+      site,
+      source,
+      ...seaValues(source),
+      rain: dry ? 0 : rain,
+      duration,
+      wake: false,
+    };
+  }
   return {
-    [defaultWeather]:{...light,rain:0,wave:0.03,swell:0.02},
-    Light:light,
-    "Light dry":{...light,rain:0},
-    Installed:installed,
-    Gorge:{...installed,wind:6.7,wave:0.21,swell:0.12},
-    Swell:{...installed,wind:10,wave:0.5,swell:0.35},
+    [defaultWeather]: row(defaultWeather, true),
+    Light: row("Light"),
+    "Light dry": row("Light", true),
+    Installed: row("Gorge breeze"),
+    "Gorge blow": row("Gorge blow"),
+    Gorge: row("Gorge"),
+    Swell: row("Swell"),
   };
 }
+// A site change replaces every derived value, except fields the operator
+// actually edited. Choosing a named sea again clears those weather edits.
+// Neither a DOM range thumb nor a rounded output supplies untouched inputs.
+export function trialConditions(data, active, change = {}) {
+  const site = change.site ?? active.site;
+  if (!Object.hasOwn(data.jobs, site)) throw Error("Unknown starting location");
+  const installed = conditions(data.jobs[site], data);
+  const presets = weatherCases(installed);
+  const preset = change.preset ?? active.preset ?? defaultWeather;
+  if (!Object.hasOwn(presets, preset)) throw Error("Unknown weather preset");
+  const edits = change.preset ? {} : { ...active.edits };
+  for (const k of Object.keys(presets[preset])) {
+    if (k === "site" || k === "source" || k === "duration") continue;
+    if (change[k] !== undefined) edits[k] = change[k];
+  }
+  return {
+    ...presets[preset],
+    preset,
+    edits,
+    ...edits,
+    duration: change.duration ?? active.duration ?? installed.duration,
+  };
+}
+
+// An isolated numerical study, like the experimental dock. This instance
+// has no station, identity, message serializer, command input or release.
+export async function stressTrial(binary, batch, activeJob, reference) {
+  const j = reference?.jonswap;
+  if (!j?.stress_spread_deg || j.directions !== 1 || j.swell != null)
+    throw Error("Missing single-train Hatchery reference");
+  const job = structuredClone(activeJob);
+  job.bins = 16;
+  Object.assign(job.scenario, structuredClone(reference), { wake_passage: false });
+  job.reach.policy.flow = job.scenario.current.slice(0, 2);
+  const engineInput = { ...batch, jobs: [job] };
+  const sim = await engine(binary);
+  const gate = sim.preview(engineInput);
+  if (gate.permitted !== false || gate.reason !== "stress only")
+    throw Error("Expected an unreleased stress case");
+  const { world } = sim.start(engineInput);
+  return {
+    job,
+    world,
+    advance(ms) {
+      const { frame, metrics } = sim.advance(ms);
+      return { frame, terminal: metrics?.terminal };
+    },
+  };
+}
+
 function admitted(data, sim, settings, slot) {
   const job = structuredClone(data.jobs[settings.site]);
   if (!job) throw Error("Unknown starting location");
   const s = job.scenario;
+  if (settings.source) Object.assign(s, structuredClone(settings.source));
+  if (s.jonswap.stress_spread_deg != null)
+    throw Error("Stress trials cannot join the fleet");
+  s.wake_passage = !!settings.wake;
   if (slot >= 6) job.reach.region.origin[1] += slot === 11 ? -50 : 50;
   job.seed += 101 * slot;
   if (settings.rain!==undefined) {
@@ -63,8 +144,12 @@ function admitted(data, sim, settings, slot) {
   job.reach.policy.flow = s.current.slice(0, 2);
   s.hs = settings.wave;
   s.period = settings.period;
-  s.jonswap.swell.hs = settings.swell;
-  s.jonswap.swell.period = settings.swellPeriod;
+  if (s.jonswap.swell) {
+    s.jonswap.swell.hs = settings.swell;
+    s.jonswap.swell.period = settings.swellPeriod;
+  } else if (settings.swell > 0) {
+    throw Error("No incoming train · Choose a sea with swell");
+  }
   s.seconds = settings.duration;
   const batch = { ...data.batch, jobs: [job] };
   let cause;
@@ -73,7 +158,7 @@ function admitted(data, sim, settings, slot) {
     job.reach.region.target = [distance, 0];
     const verdict = sim.preview(batch);
     if (verdict.permitted) return { job, world: sim.start(batch).world };
-    cause = verdict.regional?.rejection || verdict.decision?.reason;
+    cause = verdict.regional?.rejection || verdict.decision?.reason || verdict.reason;
   }
   throw Error("BD02 inhibits departure · " + cause);
 }

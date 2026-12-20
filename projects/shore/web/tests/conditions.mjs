@@ -19,7 +19,7 @@ const { Vessel, conditions, weatherCases } = await import(
 const rows = [];
 for (const name of ["Installed","Light","Light dry","Dry calm"]) {
   for (let slot = 0; slot < 3; slot++) {
-    const config = weatherCases(conditions(Object.values(data.jobs)[slot]))[name];
+    const config = weatherCases(conditions(Object.values(data.jobs)[slot], data))[name];
     const v = await Vessel.create(
       data,
       binary,

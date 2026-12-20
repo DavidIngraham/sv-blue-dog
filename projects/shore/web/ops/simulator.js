@@ -22,6 +22,11 @@ export function clockPanel({
   const status = $("#sim-status"),
     body = $("#sim-body"),
     root = $("#preview");
+  const drafts = new Map();
+  const seaName = (s) => Object.keys(s.edits).length ? "Custom · " + s.preset : s.preset;
+  const activeSea = (s) =>
+    `${s.site} · ${s.wave ? fmt(s.period, 2) : "—"} / ${s.swell ? fmt(s.swellPeriod, 2) : "—"} s` +
+    (s.wake ? " · Wake" : "");
   const options = (rows, value) =>
     rows
       .map(
@@ -49,6 +54,20 @@ export function clockPanel({
     if (!host || !focused || $("#simulation").hidden) return;
     const s = host.snapshot(focused);
     if (!s) return;
+    if (s.study) {
+      const v = s.study, wavesOnly = v.observer != null;
+      root.dataset.study = v.name;
+      root.dataset.clock = v.seconds;
+      status.innerHTML = `<b>${esc(v.name)}</b><span class="flex"></span><em>${wavesOnly ? "Waves only" : esc(v.terminal || v.mode)}</em><time>T+${fmt(v.observer ?? v.seconds, 1)} s</time>`;
+      const clock = $("#study-rate");
+      const stop = $("#study-stop");
+      if (stop) stop.textContent = v.terminal ? `Hull stopped · ${fmt(v.seconds, 2)} s · ${v.terminal}` : "";
+      if (clock)
+        clock.textContent = v.terminal && (!wavesOnly || v.observer >= v.seconds + 60)
+          ? "Ended" : fmt(v.rate, 2) + "×";
+      return;
+    }
+    delete root.dataset.study;
     root.dataset.clock = s.trial_s ?? "";
     status.innerHTML = `<b>${esc(current()?.name)}</b><span class="flex"></span><em>${esc(s.terminal || s.fault || (s.run ? "Running" : "Paused"))}</em><time>T+${fmt(s.trial_s, 1)} s</time>`;
     const values = $("#truth-data");
@@ -120,9 +139,36 @@ export function clockPanel({
     if ($("#run-trial")) $("#run-trial").textContent = s.run ? "Pause" : "Run";
     if ($("#advance")) $("#advance").disabled = !!s.run || !!s.terminal;
   }
-  const presets = (s) => s.presets;
   const windModel =
     "Active weather, independent of pending edits. Simulation checks acoustic paths after motion compensation. W1G firmware checks raw disagreement first and can reject more reports. Missing wind can force retrieval. A return command does not confirm recovery.";
+  const weatherHint = (name, p) =>
+    (name === "Installed" ? "Gorge breeze" : name) +
+    ` · ${p.site}. Wind sea ${fmt(p.wave, 3)} m at ${fmt(p.period, 3)} s. ` +
+    (p.swell ? `Swell ${fmt(p.swell, 3)} m at ${fmt(p.swellPeriod, 3)} s. ` : "No incoming train. ") +
+    (p.rain ? "" : "No imposed rain. Spray remains active. ") +
+    "Preview until Restart with conditions.";
+  const stressHint =
+    "Synthetic single train at the active start, using the Hatchery reference. Separate solver, no release or fleet telemetry. The fleet continues on its own clock.";
+  function stressControls(s) {
+    const r = host.references[s.study.name], spec = r.jonswap;
+    body.innerHTML = `<section class="section">
+      <button class="wide" id="leave-stress" data-run="leave" data-tip="Close the isolated preview. The fleet keeps its active weather and clock.">← Return to fleet simulator</button>
+      <div class="row reason amber" tabindex="0" data-tip="${stressHint}"><b>Virtual · No release</b><output id="study-rate"></output></div>
+      <div class="reason amber" id="study-stop" tabindex="0" data-tip="After termination, the fixed camera shows only the exported wave field for 60 more seconds. No hull state is estimated after this point."></div>
+      <div class="reason">${esc(s.site)} · 16 bins</div>
+      <div class="truth-grid">${[
+        ["Hs", r.hs + " m"], ["Tp", r.period + " s"], ["Spread", spec.stress_spread_deg + "°"],
+        ["Wind E", r.wind[0] + " m/s"], ["Flow E", r.current[0] + " m/s"], ["Peak γ", spec.gamma],
+      ].map(([k, v]) => `<span><small>${k}</small>${v}</span>`).join("")}</div>
+      ${referenceButtons(s.study.name)}
+      </section>`;
+    body.scrollTop = 0;
+  }
+  function referenceButtons(selected) {
+    return `<div class="segment">${Object.entries(host.references).map(([name, r]) =>
+      `<button class="${name === selected ? "on" : ""}" data-stress="${esc(name)}" aria-label="${esc(name)}" data-tip="${esc(name)} · ${r.hs} m at ${r.period} s. ${stressHint}">${esc(name.replace("Hatchery ", ""))}</button>`,
+    ).join("")}</div>`;
+  }
   function controls() {
     if (!host || !focused) return;
     const s = host.snapshot(focused);
@@ -130,18 +176,25 @@ export function clockPanel({
       body.innerHTML = '<div class="section">No simulation</div>';
       return;
     }
+    if ($("#open-experiments")) $("#open-experiments").hidden = !!s.study;
+    if (s.study) {
+      $("#simulation .sim-label").textContent = "STRESS";
+      stressControls(s);
+      read();
+      return;
+    }
+    studyLabel();
     const y = body.scrollTop;
-    const preset = Object.entries(presets(s)).find(
-      ([, values]) =>
-        values && Object.keys(values).every((k) => s[k] === values[k]),
-    )?.[0];
+    const draft = drafts.get(focused);
+    const pending = host.previewConditions(focused, draft);
+    const preset = Object.keys(pending.edits).length ? null : pending.preset;
     body.innerHTML = `<section class="section">
     <div class="truth-grid" id="truth-data"></div>
-    <div id="truth-model" tabindex="0" data-tip="${esc(windModel)}">${esc(preset ?? "Custom")} · W1G compensated</div>
+    <div id="truth-model" tabindex="0" data-tip="${esc(windModel)}">${esc(seaName(s))} · W1G compensated</div>
+    <div id="truth-sea" class="muted" tabindex="0" data-tip="Active start and intrinsic peak periods for wind sea / swell. The moving boat can encounter crests at different intervals.">${esc(activeSea(s))}</div>
     <div id="truth-boot" class="muted" tabindex="0" data-tip="Trial seconds start with seven seconds of estimator warm-up. The station UTC clock keeps running during a pause or a slow physics step."></div><div id="truth-spacing" data-tip="Paired simulator positions only. The minimum resets with a restart."></div>
-    <div class="segment"><button id="run-trial" data-toggle="run">Run</button><button id="advance" data-run="advance">+5 s</button><button id="restart" data-run="reset">Restart</button></div>
+    <div class="segment"><button id="run-trial" data-toggle="run">Run</button><button id="advance" data-run="advance">+5 s</button><button id="restart" data-run="reset" data-tip="Restart the active trial and discard pending conditions.">Restart</button></div>
     ${menu("camera", "Camera", s.cameras || ["Reach", "Chase", "Beam", "Aerial", "Bow", "W1G"], s.camera)}
-    ${menu("site", "Start", s.sites || [], s.site)}
     </section><section class="section">
     <div class="row"><small>Communications</small></div>
     ${menu("link", "Path", ["Auto", "LTE", "LoRa", "Dock", "Offline"], s.link)}
@@ -154,28 +207,33 @@ export function clockPanel({
     <div class="twocol">${toggle("bench", "Bench grant", s.bench)}<button data-run="step" class="outline">Exchange</button></div>
     ${menu("nav", "Sim lights", ["Unknown", "On", "Off"], s.nav == null ? "Unknown" : s.nav ? "On" : "Off")}
     <button data-run="helm_fault" class="wide stop" data-tip="Latch steering overload on this simulated device. Survives a controller restart.">Latch helm fault</button></section>
-    <details open class="section"><summary>Conditions</summary>
-    <div class="twocol">${Object.keys(presets(s))
+    <details open class="section"><summary>Conditions <small id="env-state">${draft ? "· Preview" : ""}</small></summary>
+    ${menu("site", "Start", s.sites, pending.site)}
+    <div class="twocol">${Object.entries(pending.presets)
       .map(
-        (k) =>
-          `<button class="outline ${preset === k ? "on" : ""}" data-weather="${k}" data-tip="${k === "Dry calm" ? "Dry calm · no imposed rain, 0.03 m waves and 0.02 m swell. Spray remains active." : k === "Light dry" ? "Same as Light, with only the imposed rain removed." : "Preview " + k + " settings. Restart to apply."}" aria-pressed="${preset === k}">${k}</button>`,
+        ([k, p]) =>
+          `<button class="outline ${preset === k ? "on" : ""}" data-weather="${k}" data-tip="${esc(weatherHint(k, p))}" aria-pressed="${preset === k}">${k}</button>`,
       )
-      .join("")}</div>
+      .join("")}<button class="outline ${pending.wake ? "on" : ""}" data-run="wake" aria-pressed="${pending.wake}" data-tip="Add one finite crossing wake to the trial. Off in all named weather cases.">Passing wake</button></div>
     ${[
-      ["wind", "Wind E", -20, 20, 0.1, "m/s"],
-      ["cross", "Wind N", -20, 20, 0.1, "m/s"],
-      ["flow", "Current E", -3, 3, 0.01, "m/s"],
-      ["drift", "Current N", -3, 3, 0.01, "m/s"],
+      ["wind", "Wind E", -16, 16, 0.1, "m/s"],
+      ["cross", "Wind N", -16, 16, 0.1, "m/s"],
+      ["flow", "Current E", -2, 2, 0.01, "m/s"],
+      ["drift", "Current N", -2, 2, 0.01, "m/s"],
       ["rain", "Rain forcing", 0, 1, 0.01, "×"],
-      ["wave", "Wave Hs", 0, 1.5, 0.01, "m"],
-      ["period", "Period", 1, 8, 0.1, "s"],
-      ["swell", "Swell Hs", 0, 1.5, 0.01, "m"],
-      ["swellPeriod", "Swell period", 1, 10, 0.1, "s"],
+      ["wave", "Wind sea Hs", 0, 0.6, 0.01, "m"],
+      ["period", "Wind sea Tp", 1, 15, 0.01, "s"],
+      ["swell", "Swell Hs", 0, 0.6, 0.01, "m"],
+      ["swellPeriod", "Swell Tp", 1, 15, 0.01, "s"],
       ["duration", "Trial", 30, 900, 30, "s"],
     ]
-      .map((row) => limit(...row, s[row[0]], true))
+      .filter(([key]) => !key.startsWith("swell") || pending.source.jonswap.swell !== null)
+      .map((row) => limit(...row, pending[row[0]], true))
       .join("")}
-    <button class="outline wide" data-run="conditions">Restart with conditions</button></details>
+    ${pending.source.jonswap.swell === null ? '<div class="reason" tabindex="0" data-tip="The current weather history has no incoming train here. Select Swell for the imposed comparison.">Swell · Absent</div>' : ""}
+    <button class="outline wide" data-run="conditions" data-tip="Start a new trial with these values. Hs is significant height, Tp the intrinsic peak period. The combined height limit is 0.60 m.">Restart with conditions</button>
+    </details>
+    <section class="section"><small tabindex="0" data-tip="${stressHint}">Hatchery · Virtual stress only</small>${referenceButtons()}</section>
     ${
       user.platform
         ? ""
@@ -215,6 +273,7 @@ export function clockPanel({
     body.inert = true;
     try {
       await host.configure(id, next);
+      if (next.reset) drafts.delete(id);
       if (next.package) notify("Draft ready · Transfers");
       if (id === focused) {
         controls();
@@ -228,14 +287,53 @@ export function clockPanel({
       body.inert = !!state.back;
     }
   }
+  async function viewStress(name) {
+    const id = focused;
+    if (!state.demo || (name && state.back)) return;
+    setting = true;
+    if ($("#open-experiments")) $("#open-experiments").hidden = true;
+    body.inert = true;
+    clearDraft();
+    render();
+    try {
+      await host.stress(id, name);
+      if (id === focused) {
+        controls();
+        const target = name ? $("#leave-stress") : $("[data-stress]");
+        body.inert = false;
+        target?.focus();
+      }
+    } catch (e) {
+      if (id === focused) controls();
+      notify(e.message);
+    } finally {
+      setting = false;
+      body.inert = !!state.back && !host.snapshot(focused)?.study;
+    }
+  }
+  function preview(change, selector) {
+    const draft = drafts.get(focused) || {};
+    if (change.preset) {
+      // Reset only weather overrides. A pending start/time remains explicit.
+      drafts.set(focused, { site: draft.site, duration: draft.duration, ...change });
+    } else drafts.set(focused, { ...draft, ...change });
+    if (!selector) return;
+    const open = $$("#sim-body details").map((d) => d.open);
+    controls();
+    $$("#sim-body details").forEach((d, i) => (d.open = open[i]));
+    $(selector)?.focus({ preventScroll: true });
+  }
   body.oninput = (e) => {
     const field = e.target;
     if (field.dataset.environment) {
-      field.dataset.changed = field.value;
-      for (const b of $$("[data-weather]")) {
-        b.classList.remove("on");
-        b.setAttribute("aria-pressed", "false");
-      }
+      const key = field.dataset.environment;
+      preview({ [key]: Number(field.value) });
+      $("#env-state").textContent = "· Preview";
+      if (key !== "duration")
+        for (const b of $$("[data-weather]")) {
+          b.classList.remove("on");
+          b.setAttribute("aria-pressed", "false");
+        }
     }
     if (field.type === "range")
       field.previousElementSibling.querySelector("output").textContent =
@@ -246,6 +344,7 @@ export function clockPanel({
       key = input.dataset.setting;
     if (!key) return;
     const v = input.value;
+    if (key === "site") return preview({ site: v }, "#site");
     send({
       [key]:
         key === "nav"
@@ -261,6 +360,7 @@ export function clockPanel({
     const b = e.target.closest("button");
     if (!b || !active()) return;
     const d = b.dataset;
+    if (d.stress || d.run === "leave") return viewStress(d.stress);
     if (d.run === "challenge") {
       if (state.back || !state.demo) return;
       clearDraft();
@@ -270,32 +370,12 @@ export function clockPanel({
       return;
     }
     if (d.weather) {
-      const choice = presets(host.snapshot(focused))[d.weather];
-      if (!choice) return;
-      for (const [key, value] of Object.entries(choice)) {
-        const input = $("#env-" + key);
-        if (!input) continue;
-        input.value = value;
-        input.dataset.changed = String(value);
-        input.previousElementSibling.querySelector("output").textContent =
-          fmt(value, 2) + " " + input.dataset.unit;
-      }
-      for (const btn of $$("[data-weather]")) {
-        btn.classList.toggle("on", btn === b);
-        btn.setAttribute("aria-pressed", String(btn === b));
-      }
-      return;
+      return preview({ preset: d.weather }, `[data-weather="${d.weather}"]`);
     }
+    if (d.run === "wake")
+      return preview({ wake: b.getAttribute("aria-pressed") !== "true" }, '[data-run="wake"]');
     if (d.run === "conditions")
-      return send({
-        reset: true,
-        ...Object.fromEntries(
-          $$("#sim-body [data-environment][data-changed]").map((e) => [
-            e.dataset.environment,
-            Number(e.dataset.changed),
-          ]),
-        ),
-      });
+      return send({ reset: true, ...drafts.get(focused) });
     if (d.run === "sample" && !user.platform) {
       const [name, unit, value, uncertainty] = $$("#lab input").map((el) =>
         el.value.trim(),

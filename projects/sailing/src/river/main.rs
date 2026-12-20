@@ -486,7 +486,9 @@ impl Simulation {
         }
         let mut world = World::new(j.scenario.clone(), &c, j.seed, j.bins)?;
         if j.sea.is_some() {
-            world.install(sea::Sea::install(&j, &mut c)?, c.gravity);
+            world.install(sea::Sea::install(&j, &mut c)?, c.gravity)?;
+        } else if j.scenario.wake_passage {
+            return Err("A crossing passage requires the SC-01 sea trial profile");
         }
         let s = &world.scenario;
         if (j.estimation_trial || j.estimators.is_some()) && j.sensor.is_none()

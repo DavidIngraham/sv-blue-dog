@@ -1667,6 +1667,7 @@ body.large-pose.sim {
 }
 #truth-boot,
 #truth-model,
+#truth-sea,
 #truth-spacing {
   font: 11px var(--mono);
   color: #bda7ed;
