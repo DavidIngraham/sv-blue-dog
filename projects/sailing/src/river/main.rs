@@ -318,6 +318,9 @@ struct Simulation {
     stats: Stats,
     elapsed: u64,
     terminal: Option<&'static str>,
+    interactive: bool,
+    arrived: bool,
+    loiter_mission_deadline_s: f32,
 }
 impl Simulation {
     fn new(mut c: Config, j: Job) -> Result<Self, &'static str> {
@@ -550,6 +553,9 @@ impl Simulation {
             }
             r.validate(&c)?;
         }
+        let loiter_mission_deadline_s = j.reach.as_ref().map_or(s.seconds as f32, |r| {
+            r.policy.duration.min(s.seconds as f32)
+        });
         let mut sim = Self {
             trip: j.reach.as_deref().and_then(reach::Trial::prepare),
             navigator: geography::Navigator::default(),
@@ -581,6 +587,9 @@ impl Simulation {
             stats,
             elapsed: 0,
             terminal: None,
+            interactive: false,
+            arrived: false,
+            loiter_mission_deadline_s,
         };
         sim.grant();
         Ok(sim)
@@ -914,6 +923,9 @@ impl Simulation {
                     self.io.record,
                 )
                 .expect("validated trial");
+                if self.interactive {
+                    self.ctrl.keep_commanding_after_arrival();
+                }
                 if holding {
                     self.io.output = self.ctrl.hold(self.elapsed);
                 }
@@ -1009,6 +1021,13 @@ impl Simulation {
                 &mut self.io,
                 chart.as_ref().map(|map| (&mut self.navigator, map)),
             );
+            if self.interactive && out.mode == Mode::Finish {
+                self.arrived = true;
+                self.io.output = self.ctrl.hold(self.elapsed);
+                if let Some(trip) = &mut self.trip {
+                    trip.cancel();
+                }
+            }
             if let (Some(p), Some(x)) = (&j.ingress, &mut self.damage) {
                 let mut contact = **p;
                 contact.link_lost |= self.io.equipment.as_ref().is_some_and(|e| !e.link);
@@ -1216,7 +1235,7 @@ impl Simulation {
         } else if self.b.wh <= 0. {
             Some("empty")
         } else if j.sea.is_some() && self.stats.domain.knockdown_ms.is_some() {
-            (self.elapsed >= s.seconds * 1000).then_some("knockdown")
+            (self.interactive || self.elapsed >= s.seconds * 1000).then_some("knockdown")
         } else if self.io.output.mode == Mode::Finish {
             Some(reach::score_finish(
                 self.trip.as_ref().is_some_and(|t| t.home()),
@@ -1232,7 +1251,7 @@ impl Simulation {
             && j.sea.as_ref().is_none_or(|s| s.storm.is_none())
         {
             Some("await_team")
-        } else if self.elapsed >= s.seconds * 1000 {
+        } else if !self.interactive && self.elapsed >= s.seconds * 1000 {
             Some(if j.ingress.as_ref().is_some_and(|p| p.unpowered) {
                 "unpowered_trial"
             } else if self.stats.abort.is_some() {
@@ -1420,7 +1439,15 @@ impl Simulation {
         let s = &world.scenario;
         let plant = make_plant(c, world, j);
         let mode = self.terminal;
-        let longest = self.stats.longest.max(s.seconds * 1000 - self.stats.last);
+        let horizon = if self.interactive {
+            self.elapsed
+        } else {
+            s.seconds * 1000
+        };
+        let longest = self
+            .stats
+            .longest
+            .max(horizon.saturating_sub(self.stats.last));
         let mut metrics = json!({"terminal":mode,"time_ms":self.elapsed,"position":self.b.p,"yaw":self.b.angles().0,
  "end_error_m":(s.end-self.b.p.x).hypot(self.b.p.y),"closest_goal_m":self.stats.min_dist,"rms_cross_m":(self.stats.error/self.elapsed.max(1)as f64).sqrt(),
  "max_cross_m":self.stats.max_y,"peak_tilt_rad":self.stats.max_tilt,"deck_contact":self.stats.deck,"min_clearance_m":self.stats.close.is_finite().then_some(self.stats.close),

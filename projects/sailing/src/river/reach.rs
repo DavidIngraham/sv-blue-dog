@@ -110,7 +110,6 @@ fn home_scoring_does_not_borrow_the_mark_tolerance() {
 impl Trip {
     /// Release every waypoint while keeping the installed chart available
     /// to evaluate physical clearance as the unpowered boat drifts.
-    #[cfg(target_arch = "wasm32")]
     pub(super) fn cancel(&mut self) {
         let v = self.track.get_mut();
         *v = Passage::new(v.header(), v.mission);
@@ -252,7 +251,12 @@ impl Trial {
     }
 }
 /// Screen the requested leg using only the current observations, before release.
+#[cfg(not(target_arch = "wasm32"))]
 pub fn release(j: &Job, c: &Config) -> Value {
+    release_with_deadline(j, c, true)
+}
+
+pub(super) fn release_with_deadline(j: &Job, c: &Config, deadline: bool) -> Value {
     if !j.matching_tail() {
         return json!({"permitted":false,"reason":"Inconsistent sealed tail or payload"});
     }
@@ -268,6 +272,9 @@ pub fn release(j: &Job, c: &Config) -> Value {
     };
     let trip = r.prepare();
     let mut n = Navigator::default();
+    if !deadline {
+        n.without_mission_deadline();
+    }
     r.receive(&mut n, 0);
     let w = j.scenario.wind;
     let b = Belief {
@@ -366,8 +373,8 @@ impl Simulation {
         let distance = (target[0] - b.x).hypot(target[1] - b.y);
         let track = RefCell::new(v);
         let mut policy = r.policy;
-        if dwell_s > 0. {
-            policy.duration = policy.duration.min(self.world.scenario.seconds as f32) - dwell_s;
+        if !self.interactive && dwell_s > 0. {
+            policy.duration = self.loiter_mission_deadline_s - dwell_s;
             if policy.duration <= now as f32 / 1000. {
                 return Ok(json!({"permitted":false,"reason":"Dwell exceeds remaining horizon"}));
             }

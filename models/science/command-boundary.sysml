@@ -303,14 +303,22 @@ package BlueDogCommandBoundary {
          * shall not refresh the acquisition clock. Neither simulation controls nor
          * telemetry confer authority. Reject attempts to supply a permit. The browser
          * visitor acts as an operator within this session alone. Isolate
-         * virtual identity, keys, journal, time and truth from the field station. */
+         * virtual identity, keys, journal, time and truth from the field station.
+         * Free sailing shall use the same command and sensor interfaces without
+         * a trial deadline. The trial clock and run controls stay in the simulator.
+         * Only an explicitly timed exercise provisions a mission deadline and
+         * automatic return after dwell. A free-sailing loiter remains active until
+         * superseded, stopped or withdrawn by onboard protection. */
     }
     satisfy virtualReadiness by SimulatedPath::craft;
     verification isolateDemo : VerifyShoreAccess {
         objective synthetic { verify BlueDogCommandBoundary::virtualReadiness; }
         doc /* Exercise successful nominal motion and missing, stale, wrong-epoch and
          * inhibited state. Try client permission injection in both demonstration
-         * adapters. Refuse simulator entry and synthetic credentials in production. */
+         * adapters. Refuse simulator entry and synthetic credentials in production.
+         * Compare free sailing and a timed exercise on the same vessel and chart.
+         * Verify command delivery, containment, interruption and renewed objective.
+         * Challenge an expired chart and an insufficient return energy budget. */
         attribute implementation : String = "projects/shore/station/src/demo.rs";
         attribute exercise : String = "projects/shore/server/tests/fleet.py";
     }

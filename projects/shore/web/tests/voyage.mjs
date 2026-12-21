@@ -22,6 +22,7 @@ const { Vessel, conditions } = await import(
   pathToFileURL(resolve(sim, "vessel.js"))
 );
 const settings = conditions(data.jobs[data.initial]);
+settings.timed = true;
 if (mode !== "installed") Object.assign(settings, { wave: 0, swell: 0 });
 if (mode === "light-flat") settings.wind = 3;
 const base = 1800000000;

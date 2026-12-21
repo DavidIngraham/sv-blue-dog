@@ -34,6 +34,7 @@ export async function weatherDock(p, shot) {
     await loc("#sim-body").evaluate((el) => (el.scrollTop = 0));
   };
   const original = await sea.innerText();
+  await loc("#session-type").selectOption("Timed trial");
   await loc('[data-weather="Swell"]').click();
   await loc("#env-duration").press("Home");
   assert.equal(await loc("#env-duration").inputValue(), "30");

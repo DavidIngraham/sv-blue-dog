@@ -31,7 +31,7 @@ fn write(result: Result<Value, &'static str>) -> *const u8 {
     })
 }
 
-fn load(score_only: bool, preview: bool) -> Result<Value, &'static str> {
+fn load(score_only: bool, preview: bool, interactive: bool) -> Result<Value, &'static str> {
     let mut batch: Batch = BYTES
         .with_borrow(|data| serde_json::from_slice(data))
         .map_err(|_| "Invalid sailing batch")?;
@@ -41,7 +41,11 @@ fn load(score_only: bool, preview: bool) -> Result<Value, &'static str> {
     batch.mount()?;
     let mut job = batch.jobs.remove(0);
     if preview {
-        return Ok(reach::release(&job, &batch.config));
+        return Ok(reach::release_with_deadline(
+            &job,
+            &batch.config,
+            !interactive,
+        ));
     }
     if score_only {
         job.trace = false;
@@ -49,6 +53,11 @@ fn load(score_only: bool, preview: bool) -> Result<Value, &'static str> {
         job.bench_trace = false;
     }
     let mut sim = Simulation::new(batch.config, job)?;
+    if interactive {
+        sim.interactive = true;
+        sim.navigator.without_mission_deadline();
+        sim.ctrl.keep_commanding_after_arrival();
+    }
     if score_only {
         sim.advance_to(u64::MAX);
         return Ok(sim.metrics());
@@ -61,18 +70,30 @@ fn load(score_only: bool, preview: bool) -> Result<Value, &'static str> {
 
 #[no_mangle]
 pub extern "C" fn start() -> *const u8 {
-    write(load(false, false))
+    write(load(false, false, false))
+}
+
+/// An operator session continues until reset, a physical limit or a fault.
+/// It uses the same estimate, radio command and actuator contracts as a trial.
+#[no_mangle]
+pub extern "C" fn start_interactive() -> *const u8 {
+    write(load(false, false, true))
 }
 
 #[no_mangle]
 pub extern "C" fn score() -> *const u8 {
-    write(load(true, false))
+    write(load(true, false, false))
 }
 
 /// Evaluate the route without replacing or advancing the running boat.
 #[no_mangle]
 pub extern "C" fn preview() -> *const u8 {
-    write(load(false, true))
+    write(load(false, true, false))
+}
+
+#[no_mangle]
+pub extern "C" fn preview_interactive() -> *const u8 {
+    write(load(false, true, true))
 }
 
 /// A local-ENU objective is previewed and explicitly committed by the
@@ -204,7 +225,7 @@ pub extern "C" fn advance(target_ms: u32, inhibit: u32) -> *const u8 {
             .filter(|_| matches!(sim.ctrl.helm, Helm::Route))
             .and_then(|t| t.active_leg());
         let goal = GOAL.with_borrow(|slot| slot.as_ref().map(|g| g.report(sim.elapsed)));
-        let value = json!({"frame":sim.snapshot(),"received":sim.io.log,"leg":leg,"goal":goal,
+        let value = json!({"frame":sim.snapshot(),"received":sim.io.log,"leg":leg,"goal":goal,"arrived":sim.arrived,
             "eligible":sim.stats.samples.len(),"metrics":sim.terminal.map(|_|sim.metrics())});
         sim.io.log.clear();
         Ok(value)

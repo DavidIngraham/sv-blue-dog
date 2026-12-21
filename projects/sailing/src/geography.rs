@@ -85,6 +85,7 @@ pub struct Navigator {
     next: usize,
     wind: f32,
     goal: f32,
+    no_mission_deadline: bool,
 }
 impl Policy {
     pub fn valid(self) -> bool {
@@ -312,11 +313,31 @@ impl<'a> Chart<'a> {
     }
 }
 impl Navigator {
+    /// Operate without a scheduled mission end. Chart validity and the
+    /// configured water-level forecast window still apply.
+    pub fn without_mission_deadline(&mut self) {
+        self.no_mission_deadline = true;
+    }
+
+    fn remaining(&self, p: Policy, now: u64) -> f32 {
+        let elapsed = now as f32 / 1000.;
+        let chart = p.valid_to.saturating_sub(p.start) as f32 - elapsed;
+        if self.no_mission_deadline {
+            chart
+        } else if p.start.saturating_add(ceilf(p.duration) as u64) > p.valid_to {
+            0.
+        } else {
+            p.duration - elapsed
+        }
+    }
+
     /// Keep the evidence for an already latched decision. Before re-arming a
     /// new commissioning requires a new navigator and fresh package review.
     pub fn restart(&mut self, latched: bool) {
         let retained = self.log;
+        let no_mission_deadline = self.no_mission_deadline;
         *self = Self::default();
+        self.no_mission_deadline = no_mission_deadline;
         if latched {
             self.log = retained;
         }
@@ -344,6 +365,7 @@ impl Navigator {
         let p = map.p;
         let utc = p.start.saturating_add(now / 1000);
         let floor = self.floor(p, now);
+        let remaining = self.remaining(p, now);
         let log = &mut self.log;
         log.online = self.level.is_some_and(|l| utc < l.expires);
         log.level_age_s = self.level.map(|l| utc.saturating_sub(l.observed));
@@ -356,9 +378,7 @@ impl Navigator {
         if let Some(stage) = floor {
             log.stage_m = stage;
         }
-        if now as f32 / 1000. >= p.duration
-            || p.start.saturating_add(ceilf(p.duration) as u64) > p.valid_to
-        {
+        if remaining <= 0. {
             log.reason = 6;
             return Fault::Domain;
         }
@@ -421,6 +441,11 @@ impl Navigator {
                 - l.error
                 - p.fall
                     * (p.duration
+                        + if self.no_mission_deadline {
+                            now as f32 / 1000.
+                        } else {
+                            0.
+                        }
                         + if p.start >= l.observed {
                             (p.start - l.observed) as f32
                         } else {
@@ -447,6 +472,7 @@ impl Navigator {
         let pos = [b.x, b.y];
         let goal = [end, 0.];
         let predicted = self.floor(p, now);
+        let remaining = self.remaining(p, now);
         let log = &mut self.log;
         let was_online = log.online;
         let live = self.level.filter(|x| utc < x.expires);
@@ -454,8 +480,7 @@ impl Navigator {
         log.level_age_s = self.level.map(|l| utc.saturating_sub(l.observed));
         log.observed_stage_m = self.level.map(|l| l.stage);
         log.level_error_m = self.level.map(|l| l.error);
-        let remaining = p.duration - now as f32 / 1000.;
-        if remaining <= 0. || p.start.saturating_add(ceilf(p.duration) as u64) > p.valid_to {
+        if remaining <= 0. {
             log.reason = 6;
             return Err(Fault::Domain);
         }
@@ -772,6 +797,39 @@ mod tests {
             Err(Fault::Domain)
         );
         assert_eq!(n.log.reason, 7);
+    }
+    #[test]
+    fn unscheduled_navigation_keeps_chart_expiry_and_return_reserve() {
+        let (p, d, s) = fixture();
+        let map = Chart::open(&d, s, p).unwrap();
+        let mut belief = Belief {
+            wh: 10.,
+            wind_from: 1.57,
+            ..Default::default()
+        };
+        let now = 901_000;
+        let mut out = Output::default();
+        let mut nav = Navigator::default();
+        assert_eq!(
+            nav.guard(&map, &belief, now, 55., 1., false, &mut out),
+            Err(Fault::Domain)
+        );
+        assert_eq!(nav.log.reason, 6);
+        nav.without_mission_deadline();
+        nav.restart(false);
+        nav.guard(&map, &belief, now, 55., 1., false, &mut out)
+            .unwrap();
+        belief.wh = 1.;
+        assert_eq!(
+            nav.guard(&map, &belief, now + 100, 55., 1., false, &mut out),
+            Err(Fault::Reserve)
+        );
+        belief.wh = 10.;
+        assert_eq!(
+            nav.guard(&map, &belief, 2_000_000, 55., 1., false, &mut out),
+            Err(Fault::Domain)
+        );
+        assert_eq!(nav.log.reason, 6);
     }
     #[test]
     fn reserve_and_manual_veto() {

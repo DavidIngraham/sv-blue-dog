@@ -24,6 +24,7 @@ assert.throws(() => noLab.measurement({}), /no laboratory/);
 const now = 1800000000;
 const path = { active: "LTE", mode: "Auto", reason: "Cat-M ready" };
 const settings = conditions(data.jobs[data.initial], data);
+settings.timed = true;
 const v = await Vessel.create(data, binary, "sc01", 0, settings, now);
 const companion = await Vessel.create(data, binary, "sc07", 6, settings, now);
 const prior = companion.status(path, null);
@@ -210,7 +211,7 @@ function assertStaleRetrieval(boat) {
 }
 // SC-026, no admitted drift leg. At Koberg the installed sea already
 // requires retrieval before the first command can be offered.
-const koberg = weatherCases(conditions(data.jobs["Koberg Beach"], data));
+const koberg = weatherCases({ ...conditions(data.jobs["Koberg Beach"], data), timed: true });
 const blocked = await Vessel.create(data, binary, "sc02", 1, koberg.Installed, now);
 const control = eastGoal(blocked, 90);
 assertStaleRetrieval(blocked);
@@ -226,7 +227,7 @@ const wetTarget = await Vessel.create(
   binary,
   "sc03",
   2,
-  weatherCases(conditions(data.jobs["Eighteenmile Island"], data)).Installed,
+  weatherCases({ ...conditions(data.jobs["Eighteenmile Island"], data), timed: true }).Installed,
   now,
 );
 const wetGoal = eastGoal(wetTarget, 90);
@@ -271,6 +272,20 @@ const routeBoat = await Vessel.create(data, binary, "sc01", 0, weatherCases(sett
 routeBoat.advance(1000, now + 1);
 const center = 40;
 const goal = eastGoal(routeBoat, center);
+const shortExercise = { ...weatherCases(settings)["Dry calm"], duration: 30 };
+const free = await Vessel.create(data, binary, "sc01", 0, { ...shortExercise, timed: false }, now);
+const timed = await Vessel.create(data, binary, "sc01", 0, shortExercise, now);
+const freeGoal = eastGoal(free, center);
+const timedGoal = eastGoal(timed, center);
+assert.equal(free.preview({ id: 1, metadata: freeGoal }).ready, true);
+assert.throws(() => timed.screen(timedGoal), /BD02 veto 9/);
+free.apply({ ...edge, last_command: freeGoal }, now);
+for (let i = 1; i <= 28; i++) {
+  free.advance(1000, now + i);
+  assert(!free.terminal);
+}
+assert(free.ms > shortExercise.duration * 1000);
+assert(["transit", "loiter", "reacquire"].includes(free.phase));
 const range = () =>
   Math.hypot(routeBoat.frame.estimate.x - center, routeBoat.frame.estimate.y);
 const history = [];

@@ -47,7 +47,7 @@ export function conditions(job, data) {
   return result;
 }
 export const defaultWeather = "Dry calm";
-export function weatherCases({ site, weather, rain, duration }) {
+export function weatherCases({ site, weather, rain, duration, timed }) {
   function row(name, dry = false) {
     const source = weather?.[name];
     if (!source?.jonswap || !Object.hasOwn(source.jonswap, "swell") ||
@@ -59,6 +59,7 @@ export function weatherCases({ site, weather, rain, duration }) {
       ...seaValues(source),
       rain: dry ? 0 : rain,
       duration,
+      timed,
       wake: false,
     };
   }
@@ -93,6 +94,7 @@ export function trialConditions(data, active, change = {}) {
     edits,
     ...edits,
     duration: change.duration ?? active.duration ?? installed.duration,
+    timed: change.timed ?? active.timed ?? false,
   };
 }
 
@@ -156,8 +158,14 @@ function admitted(data, sim, settings, slot) {
   for (const distance of [120, 80, 50]) {
     s.end = distance;
     job.reach.region.target = [distance, 0];
-    const verdict = sim.preview(batch);
-    if (verdict.permitted) return { job, world: sim.start(batch).world };
+    const verdict = settings.timed ? sim.preview(batch) : sim.previewInteractive(batch);
+    if (verdict.permitted) {
+      if (settings.timed) {
+        job.reach.policy.duration = Math.min(job.reach.policy.duration, settings.duration);
+      }
+      const { world } = settings.timed ? sim.start(batch) : sim.startInteractive(batch);
+      return { job, world };
+    }
     cause = verdict.regional?.rejection || verdict.decision?.reason || verdict.reason;
   }
   throw Error("BD02 inhibits departure · " + cause);
@@ -198,7 +206,7 @@ export class Vessel {
     v.edge = { boot_epoch: 1 };
     // Keep startup sensing and drift active. A new controller in an
     // existing exercise must wait for an order before any movement grant.
-    v.hold = restarting;
+    v.hold = restarting || !settings.timed;
     const { job, world } = admitted(data, solver, settings, slot);
     v.job = job;
     v.world = world;
@@ -229,6 +237,7 @@ export class Vessel {
     this.dwell = this.hold ? undefined : response.goal?.remaining_ms;
     if (this.task && !this.hold) {
       if (this.ms < this.grant) this.phase = "accepted";
+      else if (response.arrived && !response.goal) this.phase = "complete";
       else if (this.terminal) {
         // A protected home leg may finish after an interrupted dwell. The
         // solver owns the loiter outcome, even when it reaches the dock.

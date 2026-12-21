@@ -211,6 +211,7 @@ export function clockPanel({
     <button data-run="helm_fault" class="wide stop" data-tip="Latch steering overload on this simulated device. Survives a controller restart.">Latch helm fault</button></section>
     <details open class="section"><summary>Conditions <small id="env-state">${draft ? "· Preview" : ""}</small></summary>
     ${menu("site", "Start", s.sites, pending.site)}
+    ${menu("session-type", "Session", ["Free sailing", "Timed trial"], pending.timed ? "Timed trial" : "Free sailing")}
     <div class="twocol">${Object.entries(pending.presets)
       .map(
         ([k, p]) =>
@@ -229,11 +230,12 @@ export function clockPanel({
       ["swellPeriod", "Swell Tp", 1, 15, 0.01, "s"],
       ["duration", "Trial", 30, 900, 30, "s"],
     ]
-      .filter(([key]) => !key.startsWith("swell") || pending.source.jonswap.swell !== null)
+      .filter(([key]) => (key !== "duration" || pending.timed) &&
+        (!key.startsWith("swell") || pending.source.jonswap.swell !== null))
       .map((row) => limit(...row, pending[row[0]], true))
       .join("")}
     ${pending.source.jonswap.swell === null ? '<div class="reason" tabindex="0" data-tip="The current weather history has no incoming train here. Select Swell for the imposed comparison.">Swell · Absent</div>' : ""}
-    <button class="outline wide" data-run="conditions" data-tip="Start a new trial with these values. Hs is significant height, Tp the intrinsic peak period. The combined height limit is 0.60 m.">Restart with conditions</button>
+    <button class="outline wide" data-run="conditions" data-tip="Restart this boat with the selected conditions. Timed trials reserve enough time to return after dwell.">Restart with conditions</button>
     </details>
     <section class="section"><small tabindex="0" data-tip="${stressHint}">Hatchery · Virtual stress only</small>${referenceButtons()}</section>
     ${
@@ -315,7 +317,7 @@ export function clockPanel({
     const draft = drafts.get(focused) || {};
     if (change.preset) {
       // Reset only weather overrides. A pending start/time remains explicit.
-      drafts.set(focused, { site: draft.site, duration: draft.duration, ...change });
+      drafts.set(focused, { site: draft.site, duration: draft.duration, timed: draft.timed, ...change });
     } else drafts.set(focused, { ...draft, ...change });
     if (!selector) return;
     const open = $$("#sim-body details").map((d) => d.open);
@@ -345,6 +347,7 @@ export function clockPanel({
     if (!key) return;
     const v = input.value;
     if (key === "site") return preview({ site: v }, "#site");
+    if (key === "session-type") return preview({ timed: v === "Timed trial" }, "#session-type");
     send({
       [key]:
         key === "nav"

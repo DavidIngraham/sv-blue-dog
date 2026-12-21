@@ -219,6 +219,7 @@ jobs:
           BLUE_BROWSER=chrome BLUE_REVISION="$GITHUB_SHA" node projects/shore/web/tests/pages.mjs build/site build/analysis/browser/pages quick
           if [[ "${{ steps.plan.outputs.shore }}" == true ]]; then
             BLUE_BROWSER=chrome node projects/shore/web/tests/pages.mjs build/site build/analysis/browser/pages/commands commands
+            BLUE_BROWSER=chrome BLUE_REVISION="$GITHUB_SHA" node projects/shore/web/tests/pages.mjs build/site build/analysis/browser/pages/passage passage
           fi
           BLUE_BROWSER=chrome node projects/shore/web/tests/experiments.mjs build/site build/analysis/browser/pages
           node projects/sailing/replay/twin-check.mjs build/analysis/shore/research chrome build/analysis/browser

@@ -456,7 +456,7 @@ function focusView() {
  <div class="row"><em>${reported(v) ? chart.geo(reported(v)) : "No position"}</em><em class="${v.stale ? "amber" : ""}">${age(v)}</em></div>
  ${p.trial_ended || v.heartbeat !== null ? `<div id="contact-age" class="row amber" data-tip="The last sensor capture is held. Device contact reports link and fault state only."><small>${p.trial_ended ? "Trial ended" : "Held fix"}</small><em>${number(v.heartbeat) ? "Contact · " + (v.heartbeat === 0 ? "&lt;1" : v.heartbeat) + "s" : "No fresh contact"}</em></div>` : ""}
  <div id="telemetry-anchor"></div>
- <div class="row action-label"><small data-tip="${esc(p.guidance || "No delivered guidance")}">${esc(p.control || "Guidance —")}</small><em>${v.task ? "#" + esc(v.task.id) + " · " : ""}${esc(p.goal_state || "")}${number(p.dwell_left_s) && p.goal_state === "loiter" ? " · " + Math.ceil(p.dwell_left_s) + " s → return" : ""}</em></div>
+ <div class="row action-label"><small data-tip="${esc(p.guidance || "No delivered guidance")}">${esc(p.control || "Guidance —")}</small><em>${v.task ? "#" + esc(v.task.id) + " · " : ""}${esc(p.goal_state || "")}${number(p.dwell_left_s) && p.goal_state === "loiter" ? " · " + Math.ceil(p.dwell_left_s) + " s dwell left" : ""}</em></div>
  ${commandNote(v)}
  ${pending(last) ? `<div class="reason amber" data-pending="${esc(v.id)}">#${esc(last.id)} ${esc(taskLabel(last))} queued · awaiting receipt</div>` : ""}
  ${localError ? `<div class="reason amber">Onboard refusal · ${esc(localError)}</div>` : ""}
@@ -730,7 +730,7 @@ function summary(args) {
       ? `${args.lat_deg.toFixed(5)}° / ${args.lon_deg.toFixed(5)}°`
       : "",
     number(args.radius_m)
-      ? `${args.radius_m} m · ${args.dwell_s} s → return`
+      ? `${args.radius_m} m · ${args.dwell_s} s dwell`
       : "",
     number(args.heading_deg) ? hdg(args.heading_deg) : "",
     number(args.rudder_rad) ? args.rudder_rad.toFixed(2) + " rad" : "",
@@ -872,7 +872,7 @@ function objectView(o) {
     name +
     `<section class="section">
  ${state.pin ? `<div class="row"><small>Mission</small><b>${esc(state.pin.name)} · r${state.pin.rev}</b></div>` : ""}
- ${o.kind === "Loiter" ? `<div class="label" data-tip="Requested containment radius. The chart and controller may refuse a goal.">Radius</div>${choose("radius", o.radius, [20, 45, 90, 180], "m")}<div class="label" data-tip="Stay inside the selected radius continuously, then begin a protected return. Leaving the ring resets the timer. The onboard time and energy checks can refuse the goal.">Dwell · continuous → return</div>${choose("dwell", o.dwell, [5, 30, 120, 300], "s")}` : ""}
+ ${o.kind === "Loiter" ? `<div class="label" data-tip="Requested containment radius. The chart and controller may refuse a goal.">Radius</div>${choose("radius", o.radius, [20, 45, 90, 180], "m")}<div class="label" data-tip="Stay inside the selected radius continuously. Leaving the circle resets the timer.">Dwell · continuous</div>${choose("dwell", o.dwell, [5, 30, 120, 300], "s")}` : ""}
  ${point || quick ? "" : `<div class="stats">${cap("Vertices", geometry.n)}${o.kind === "Transect" ? cap("Length", fmt(geometry.len, 0) + " m") : cap("Area", fmt(geometry.area / 1e4, 2) + " ha")}</div>`}
  ${action}</section>
  ${geometry.n ? `<section class="section"><small>Coordinates · WGS84</small>${o.points.map((pt, i) => `<div class="coord"><em>${pad(i + 1)}</em><time>${chart.geo(pt)}</time>${!edit && o.kind === "Transect" ? `<button class="mini" data-vertex="${i}" data-tip="Review navigation to this vertex">${icon("Site")}</button>` : ""}</div>`).join("")}</section>` : ""}

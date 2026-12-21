@@ -143,6 +143,7 @@ pub struct Controller {
     wing_lag: Option<(u64, f32)>,
     armed: bool,
     previous: Output,
+    arrival_ends_mission: bool,
     servo_since: Option<u64>,
     avoiding: Option<(u64, f32)>,
     prediction: Option<predictive::Passing>,
@@ -185,6 +186,7 @@ impl Controller {
             wing_lag: None,
             armed: false,
             previous: Output::default(),
+            arrival_ends_mission: true,
             servo_since: None,
             avoiding: None,
             prediction: None,
@@ -309,6 +311,13 @@ impl Controller {
     #[cfg(feature = "host")]
     pub fn activity(&self) -> Activity {
         self.activity
+    }
+
+    /// Permit follow-on orders after reaching an operator's point objective.
+    /// Safety latches and the arrival report still use the normal controller path.
+    #[cfg(feature = "host")]
+    pub fn keep_commanding_after_arrival(&mut self) {
+        self.arrival_ends_mission = false;
     }
 
     /// Invalidate only route-local guidance after an admitted objective
@@ -629,7 +638,8 @@ impl Controller {
                     && hypotf(finish[0] - b.x, finish[1] - b.y) <= 3.0
                     && (!home || self.inside_disk(&b, now, [0.; 2], 3.0))
                 {
-                    self.record.finished = true;
+                    self.record.finished = self.arrival_ends_mission;
+                    out.mode = Mode::Finish;
                 } else if let Some(target) = self.helm_target(b.yaw) {
                     self.tactics.started = None;
                     self.tactics.side = 0.;

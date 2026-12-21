@@ -55,7 +55,7 @@ impl Simulation {
             || self.job.leg.is_some()
             || self.job.bench_trace
             || !change.valid()
-            || change.at_ms >= self.world.scenario.seconds * 1000
+            || (!self.interactive && change.at_ms >= self.world.scenario.seconds * 1000)
         {
             return Err("Cannot steer this trial at the next grant");
         }
@@ -66,6 +66,7 @@ impl Simulation {
         let change = self.check_change(helm)?;
         self.job.changes.truncate(self.next_change);
         self.job.changes.push(change);
+        self.arrived = false;
         Ok(change)
     }
     pub(super) fn apply_changes(&mut self) {

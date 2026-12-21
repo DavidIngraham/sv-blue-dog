@@ -33,22 +33,21 @@ export async function commandReview(page, shot, { passageMode = false } = {}) {
     } });
     await inspect("quick");
   };
-  const send = async (offset, expected) => {
+  const send = async (offset, expected, radius = 45, dwell = 120) => {
     await inspect("center");
     await inspect("loiter");
-    for (const setting of ["radius=45", "dwell=120"]) {
-      const [key,value] = setting.split("=");
-      assert.equal(await loc(`#inspect [data-${key}="${value}"].on`).count(), 1);
+    for (const [key, value] of [["radius", radius], ["dwell", dwell]]) {
+      await press(`#inspect [data-${key}="${value}"]`);
     }
     await mark(offset);
-    await wait("#inspect-content", /45 m · 120 s → return/);
+    await wait("#inspect-content", `${radius} m · ${dwell} s dwell`);
     await inspect("dispatch");
     await wait("#inspect [data-receipt=sc01]", expected);
     const boat = await snapshot();
     const issued = boat.tasks.find(t => t.kind === "command");
     assert.equal(issued.metadata.command, "loiter");
-    assert.equal(issued.metadata.args.radius_m, 45);
-    assert.equal(issued.metadata.args.dwell_s, 120);
+    assert.equal(issued.metadata.args.radius_m, radius);
+    assert.equal(issued.metadata.args.dwell_s, dwell);
     assert.equal(issued.state, expected);
     return issued;
   };
@@ -83,10 +82,20 @@ export async function commandReview(page, shot, { passageMode = false } = {}) {
       await shot("passage-" + state);
       return { task, payload };
     };
-    const loiter = await send(0.006, "applied");
+    const loiter = await send(0.008, "applied", 20, 5);
+    await wait("[data-reason=sc01]", /· transit\b/);
+    await shot("passage-transit");
+    await loc("[data-reason=sc01]").filter({hasText: /· loiter\b/})
+      .waitFor({timeout: 120000});
     const first = await report("loiter");
     assert.equal(first.task.id, loiter.id);
     assert(first.payload.dwell_left_s > 0);
+    await page.waitForFunction(async id => {
+      const { fleet } = await import("./station.js");
+      const { vessels } = await fleet({op:"snapshot", limit:2});
+      const report = vessels.find(v => v.id === "sc01").status.payload;
+      return report.task_id === id && report.goal_state === "loiter" && report.dwell_left_s === 0;
+    }, loiter.id, {timeout: 30000});
     await press("#hold-passage");
     await wait("#inspect [data-act=dispatch]:enabled", "Hold SC-01");
     await inspect("dispatch");
@@ -110,6 +119,13 @@ export async function commandReview(page, shot, { passageMode = false } = {}) {
     assert.notEqual(next.payload.goal.lon_deg, loiter.metadata.args.lon_deg);
     return { url: page.url(), vessel: "sc01", reports };
   }
+
+  await press("[data-view=sim]");
+  await loc("#session-type").selectOption("Timed trial");
+  await press('[data-run="conditions"]');
+  await loc("#sim-body:not([inert])").waitFor();
+  await wait("#truth-boot", /restarted/);
+  await press("[data-view=ops]");
 
   // Focus sets 4.3 km across the chart. The first mark is about 300 m
   // east of the latest report, with too little time for the round trip.

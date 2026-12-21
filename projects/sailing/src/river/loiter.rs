@@ -155,7 +155,7 @@ impl Loiter {
             self.since = None;
             self.phase = "reacquire";
         }
-        if inside && self.remaining(now) == 0 {
+        if inside && self.remaining(now) == 0 && !sim.interactive {
             self.home(sim, true);
             return;
         }

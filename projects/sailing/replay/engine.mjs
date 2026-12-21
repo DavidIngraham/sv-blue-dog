@@ -19,7 +19,9 @@ export async function engine(binary) {
   }
   return {
     start: (batch) => send(e.start, batch),
+    startInteractive: (batch) => send(e.start_interactive, batch),
     preview: (batch) => send(e.preview, batch),
+    previewInteractive: (batch) => send(e.preview_interactive, batch),
     score: (batch) => send(e.score, batch),
     steer: (helm, commit = true) => send(commit ? e.steer : e.preview_steer, helm),
     objective: (target, commit = false) => send(e.objective, [target, commit]),
@@ -28,7 +30,7 @@ export async function engine(binary) {
     supportsLoiter: typeof e.loiter === "function",
     memoryBytes: () => e.memory.buffer.byteLength,
     advance(ms, inhibit = false) {
-      if (!Number.isSafeInteger(ms) || ms < 0 || ms > 3600000)
+      if (!Number.isSafeInteger(ms) || ms < 0 || ms > 0xffffffff)
         throw Error("Invalid virtual time");
       return read(e.advance(ms, Number(inhibit)));
     },
