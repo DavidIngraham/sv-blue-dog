@@ -14,15 +14,19 @@ def test_native_subjects_and_mismatched_units():
     model = science.science_model()
     registry = json.loads(loop.invoke(loop.build(), "bindings"))
     catalog = twin.inventory(model, registry)
-    assert {row["code"] for row in catalog["requirements"]} == {
-        f"SC-{number:03d}" for number in range(1, 38)
-    }
-    service = [row for row in catalog["requirements"] if row["code"] >= "SC-033"]
-    for row in service:
+    requirements = catalog["requirements"]
+    assert sorted(row["code"] for row in requirements) == [
+        f"SC-{number:03d}" for number in range(1, 39)
+    ]
+    # H1 probes cannot verify service outcomes or the installed rudder sweep.
+    for row in requirements:
+        if row["code"] < "SC-033":
+            continue
         assert row["owners"]
         assert "V-" + row["code"] in {c["code"] for c in row["checks"]}
-        # These work definitions do not commission the lab or run an H1 probe.
         assert not row["probes"]
+    length = next(row for row in requirements if row["code"] == "SC-038")
+    assert length["owners"] == ["BlueDogScience::vessel"]
     parts = {p["path"]: p for p in catalog["parts"]}
     assert parts["chassis.pumpSpace"]["key"] is None
     for role in ("cellular", "localRadio"):

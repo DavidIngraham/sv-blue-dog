@@ -219,7 +219,7 @@ try {
       ],
     }),
   );
-  assert.equal(c.requirements.length, 37);
+  assert.equal(c.requirements.length, 38);
   assert(c.parts.every((p) => !Object.values(p.dimensions).includes("?")));
   assert(c.results.Leak.observations["Gap retained"]);
   assert.equal(c.results.StuckDry.ingress.requested_ms, null);
@@ -240,7 +240,7 @@ try {
     .first()
     .waitFor();
   await click("Requirements");
-  for (let i = 33; i <= 37; i++) {
+  for (let i = 33; i <= c.requirements.length; i++) {
     const code = "SC-0" + i;
     const row = c.requirements.find((r) => r.code === code);
     assert(row && row.owners.length > 0);
