@@ -9,7 +9,7 @@ cc = "1"
 
 [dev-dependencies]
 critical-section = {version="1",features=["std"]}
-blue-s1 = {path = "../../projects/servo/firmware"}
-blue-n1 = {path = "../../projects/ais/firmware"}
-blue-wind = {path = "../../projects/wind/firmware"}
+blue-s1 = {path = "../../projects/vessel/actuation/servo/firmware"}
+blue-n1 = {path = "../../projects/vessel/sensors/ais/firmware"}
+blue-wind = {path = "../../projects/vessel/sensors/wind/firmware"}
 blue-boot = {path = "../../libraries/boot"}

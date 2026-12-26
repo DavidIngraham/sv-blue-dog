@@ -31,8 +31,8 @@ Use River blue `#145B90` for the primary mark, Navy `#163B5A` for headings and w
 
 ## Hardware references
 
-The [original W1 Rev F artwork](reference/board.svg) shows the silkscreen geometry on a dark field. The [shared KiCad footprint](../libraries/kicad/BlueDog.pretty/BlueDog_18mm.kicad_mod) and [W1G footprint](../projects/wind/cad/W1G/Wind.pretty/BlueDog_W1G.kicad_mod) remain the sources for fabrication.
+The [original W1 Rev F artwork](reference/board.svg) shows the silkscreen geometry on a dark field. The [shared KiCad footprint](../libraries/kicad/BlueDog.pretty/BlueDog_18mm.kicad_mod) and [W1G footprint](../projects/vessel/sensors/wind/cad/up/Wind.pretty/BlueDog_W1G.kicad_mod) remain the sources for fabrication.
 
-The [PD1 rear silkscreen](../projects/power_distribution/cad/bottom.png) adds a solar bearing scale with 61 ticks and four mirrored river lines. The extended drawing follows the [board layout](../projects/power_distribution/analysis/board.py) and preserves its long tick every 15 degrees. The lettering uses paths so the printer needs no font. Part numbers, revision and service text belong on the hardware.
+The [PD1 rear silkscreen](../projects/vessel/power/distribution/cad/bottom.png) adds a solar bearing scale with 61 ticks and four mirrored river lines. The extended drawing follows the [board layout](../projects/vessel/power/distribution/analysis/board.py) and preserves its long tick every 15 degrees. The lettering uses paths so the printer needs no font. Part numbers, revision and service text belong on the hardware.
 
 The site build copies the primary paper SVG for the masthead and the small blue panel for the browser icon. When editing, keep the white and paper drawings paired, update their extended versions, and check the PDF and sticker proofs at actual size.

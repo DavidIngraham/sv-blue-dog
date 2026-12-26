@@ -29,23 +29,19 @@ def test_shared_internal_face_is_removed():
     assert np.linalg.det(TO_GLTF) == pytest.approx(1)
 
 
-def test_candidate_glb_matches_analysis_volumes_and_dimensions(tmp_path):
-    from tools.publishing.concepts import render
-    from tools.boat_analysis.mission.integrated_sizing import named_configuration
+def test_glb_preserves_hull_volume_and_dimensions(tmp_path):
+    """Check coordinate convention and float32 round-trip on a synthetic tapered hull."""
+    from tools.boat_analysis.geometry.hull import tapered_hull_geometry
 
-    entries = render(tmp_path)
-    _, design = named_configuration()
-    assert [r["design"] for r in entries] == [design]
-    for entry in entries:
-        scene = trimesh.load(tmp_path / entry["file"], force="scene")
-        for name, values in entry["components"].items():
-            mesh = scene.geometry[name]
-            assert mesh.is_watertight
-            assert mesh.volume == pytest.approx(values["volumeM3"], rel=1e-5)
-            # GLB stores float32 coordinates; undo its up-axis mapping.
-            assert np.allclose(
-                (mesh.vertices @ TO_GLTF).min(axis=0), values["boundsM"][0], atol=1e-6
-            )
-            assert np.allclose(
-                (mesh.vertices @ TO_GLTF).max(axis=0), values["boundsM"][1], atol=1e-6
-            )
+    cells = tapered_hull_geometry(1.1, 0.45, 0.16, 0.12, 1.5)
+    original = exterior(cells)
+    shown = original.copy()
+    shown.vertices = shown.vertices @ TO_GLTF.T
+    path = tmp_path / "hull.glb"
+    trimesh.Scene({"hull": shown}).export(path)
+    mesh = trimesh.load(path, force="scene").geometry["hull"]
+    assert mesh.is_watertight
+    assert mesh.volume == pytest.approx(original.volume, rel=1e-5)
+    recovered = mesh.vertices @ TO_GLTF
+    assert np.allclose(recovered.min(axis=0), original.bounds[0], atol=1e-6)
+    assert np.allclose(recovered.max(axis=0), original.bounds[1], atol=1e-6)

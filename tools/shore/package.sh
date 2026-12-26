@@ -20,7 +20,7 @@ for asset in "$cesium/Build/Cesium/index.js" "$geo"/{engine.js,imagery.jpg,relie
 done
 if [ -f "$HOME/.cargo/env" ]; then source "$HOME/.cargo/env"; fi
 export CARGO_TARGET_DIR=${CARGO_TARGET_DIR:-"$HOME/.cache/bluedog/shore-target"}
-cargo build --locked --release --manifest-path projects/shore/server/Cargo.toml
+cargo build --locked --release --manifest-path projects/shore/backend/Cargo.toml
 mkdir -p "$out/web/ops"
 if [ "${2:-}" = --demo ]; then mkdir "$out/web/sim"; fi
 install -m755 "$CARGO_TARGET_DIR/release/blue-shore" "$out/blue-shore"
@@ -44,9 +44,9 @@ install -m644 projects/shore/{API.md,README.md} "$out/"
 install -m644 "$web/README.md" "$out/web/"
 install -m644 projects/shore/deploy/blue-shore.service "$out/"
 mkdir "$out/licenses"
-python3 tools/shore/notices.py projects/shore/server/Cargo.toml > "$out/licenses/rust-notices.txt"
+python3 tools/shore/notices.py projects/shore/backend/Cargo.toml > "$out/licenses/rust-notices.txt"
 if [ "${2:-}" = --demo ]; then
-  install -m644 projects/sailing/replay/node_modules/three/LICENSE "$out/licenses/three-license.txt"
-  python3 tools/shore/notices.py --target wasm32-unknown-unknown projects/sailing/Cargo.toml > "$out/licenses/solver-notices.txt"
+  install -m644 projects/simulation/replay/node_modules/three/LICENSE "$out/licenses/three-license.txt"
+  python3 tools/shore/notices.py --target wasm32-unknown-unknown projects/simulation/Cargo.toml > "$out/licenses/solver-notices.txt"
 fi
 (cd "$out" && find API.md README.md blue-shore.service blue-shore web brand geography cesium licenses -type f -print0 | sort -z | xargs -0 sha256sum > SHA256SUMS && sha256sum --quiet --check SHA256SUMS)

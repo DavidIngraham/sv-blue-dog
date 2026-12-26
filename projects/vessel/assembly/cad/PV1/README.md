@@ -1,0 +1,7 @@
+# PV1 removable solar deck
+
+[SC-01 deckSolar](../../../../../models/science/solar.sysml) locates the [native assembly](PV1.sc) and [STEP overlay](PV1.step) in the H1 hull frame. Import at the shared origin in mm, forward, port and up. Leave the closed hull displacement surface unchanged. The eight 150 × 90 × 2 mm solids reserve laminate envelopes on the 125 mm deck. They span x = −400 to +200 mm and |y| = 55 to 145 mm. Port and starboard each have four sections numbered aft to forward. The CAD represents gross sections, including the seal allowance.
+
+Each section has one proposed series string of twelve narrow cells. Route independent pairs to [PD1](../../../power/distribution/cad/README.md) J10 and J11 for eight protected parallel paths and one tracker. The port strip covers the reserved pump service opening. Plan on isolation and removal before access. Prove disconnect access, cable routing, water sealing, fastening, edge clearance and removal with a mock-up. The model reserves 216 g for laminate and 200 g for supports and associated equipment. There is no fastener, harness or detailed cell geometry in these solids.
+
+Run `uv run python -m projects.vessel.assembly.analysis.pv1` with SolidCraft installed to regenerate both artifacts and [their checks](comparison.json). The generator checks deck containment, body count, closure and volume on reopening both files. The [mission study](../../analysis/integrated.md#solar-candidate) checks model values and saved geometry hashes before re-trimming.

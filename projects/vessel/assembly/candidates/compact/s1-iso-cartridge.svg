@@ -1,0 +1,1218 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1800" height="1360" viewBox="0 0 1800 1360" stroke-linecap="round" stroke-linejoin="round" font-family="Arial, sans-serif"><title>S1   /   Printed shells and service covers</title><desc>Illustrated service separation, compact hull trial. Three wing prints and two helm prints. Each lid is PA12. The upper bearing has its own support.</desc><metadata>Blue Dog / S1 Rev D.3 / SC-01 comparison. Working concept. Vessel mm. SHA-256 Assembly-index.json fbb81ec1e72801f04949060f799686e0fb3c37a44c5fc92120d5e199fa5fe313. See cartridges.md for proposed changes. Section views use multiple cutting planes.</metadata><defs>
+<linearGradient id="skin"><stop offset="0" stop-color="#23877c"/><stop offset="0.25" stop-color="#72cabb"/><stop offset="0.5" stop-color="#c0e9de"/><stop offset="0.75" stop-color="#77c8b5"/><stop offset="1" stop-color="#16796f"/></linearGradient>
+<linearGradient id="steel"><stop offset="0" stop-color="#778b9c"/><stop offset="0.25" stop-color="#e1eaf0"/><stop offset="0.5" stop-color="#fcfcf9"/><stop offset="0.75" stop-color="#b5c7d1"/><stop offset="1" stop-color="#8194a5"/></linearGradient>
+<linearGradient id="deep"><stop offset="0" stop-color="#203846"/><stop offset="0.25" stop-color="#486173"/><stop offset="0.5" stop-color="#7992a3"/><stop offset="0.75" stop-color="#4e697c"/><stop offset="1" stop-color="#273e4d"/></linearGradient>
+<linearGradient id="brass"><stop offset="0" stop-color="#ab632a"/><stop offset="0.25" stop-color="#e7ad58"/><stop offset="0.5" stop-color="#ffe1a7"/><stop offset="0.75" stop-color="#edb870"/><stop offset="1" stop-color="#b06c2f"/></linearGradient>
+<linearGradient id="rib"><stop offset="0" stop-color="#cf823c"/><stop offset="0.5" stop-color="#f3c988"/><stop offset="1" stop-color="#eeb661"/></linearGradient>
+<linearGradient id="face"><stop offset="0" stop-color="#c6e9df"/><stop offset="0.5" stop-color="#e2f1eb"/><stop offset="1" stop-color="#d2eee5"/></linearGradient>
+<pattern patternUnits="userSpaceOnUse" id="cut" width="1.8" height="1.8"><rect width="1.8" height="1.8" fill="#92d3bd"/><path d="M0 1.8L1.8 0" stroke="#368976" stroke-width=".22"/></pattern>
+<pattern patternUnits="userSpaceOnUse" id="glass" width="1.8" height="1.8"><rect width="1.8" height="1.8" fill="#ffe2af"/><path d="M0 1.8L1.8 0" stroke="#c38c45" stroke-width=".22"/></pattern>
+<pattern patternUnits="userSpaceOnUse" id="alloy" width="1.8" height="1.8"><rect width="1.8" height="1.8" fill="#e0e9ee"/><path d="M0 1.8L1.8 0" stroke="#8e9eab" stroke-width=".22"/></pattern>
+<marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10L2 5Z" fill="#05796f"/></marker>
+<marker id="m" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10L2 5Z" fill="#e58335"/></marker>
+<marker id="d" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10L2 5Z" fill="#193646"/></marker>
+</defs>
+<rect x="0" y="0" width="1800" height="1360" rx="0" fill="#fcfbf6" stroke="none" stroke-width="0.36" />
+<rect x="0" y="0" width="1800" height="9" rx="0" fill="#05796f" stroke="none" stroke-width="0.36" />
+<text x="52" y="48" font-size="17" font-weight="700" fill="#05796f" text-anchor="start" letter-spacing="2">BLUE DOG     /     S1     +     MECHANICAL DESIGN</text>
+<text x="48" y="111" font-size="53" font-weight="700" fill="#193646" text-anchor="start" >Printed shells and service covers</text>
+<text x="1748" y="62" font-size="18" font-weight="700" fill="#05796f" text-anchor="end" >SERVICE SKETCH     /     AXONOMETRIC</text>
+<text x="1748" y="101" font-size="21" font-weight="400" fill="#526c79" text-anchor="end" >Proposed housings   •   Not to scale</text>
+<path d="M46 139L1754 139" fill="none" stroke="#bfcdcf" stroke-width="2" />
+<path d="M900 170L900 1226" fill="none" stroke="#bfcdcf" stroke-width="1.5" />
+<path d="M46 1242L1754 1242" fill="none" stroke="#bfcdcf" stroke-width="2" />
+<text x="48" y="183" font-size="17" font-weight="700" fill="#05796f" text-anchor="start" letter-spacing="2">01    /    WING</text>
+<text x="48" y="223" font-size="30" font-weight="700" fill="#193646" text-anchor="start" >Service from below</text>
+<text x="944" y="183" font-size="17" font-weight="700" fill="#05796f" text-anchor="start" letter-spacing="2">02    /    RUDDER</text>
+<text x="944" y="223" font-size="30" font-weight="700" fill="#193646" text-anchor="start" >Open the top</text>
+<defs>
+<linearGradient id="shellW" x1="0%" y1="50%" x2="90%" y2="0%"><stop offset="0" stop-color="#114b53"/><stop offset="0.1111111111111111" stop-color="#146668"/><stop offset="0.2222222222222222" stop-color="#259289"/><stop offset="0.3333333333333333" stop-color="#64b8a6"/><stop offset="0.4444444444444444" stop-color="#52ae9c"/><stop offset="0.5555555555555556" stop-color="#2b9388"/><stop offset="0.6666666666666666" stop-color="#175b61"/><stop offset="0.7777777777777778" stop-color="#2a837e"/><stop offset="0.8888888888888888" stop-color="#105859"/><stop offset="1" stop-color="#133d4c"/></linearGradient>
+<linearGradient id="shellH" x1="0%" y1="50%" x2="90%" y2="0%"><stop offset="0" stop-color="#123e49"/><stop offset="0.1111111111111111" stop-color="#236366"/><stop offset="0.2222222222222222" stop-color="#319184"/><stop offset="0.3333333333333333" stop-color="#4caa9e"/><stop offset="0.4444444444444444" stop-color="#1e786e"/><stop offset="0.5555555555555556" stop-color="#135459"/><stop offset="0.6666666666666666" stop-color="#1e746c"/><stop offset="0.7777777777777778" stop-color="#459f92"/><stop offset="0.8888888888888888" stop-color="#257770"/><stop offset="1" stop-color="#0d4650"/></linearGradient>
+<linearGradient id="darkH" x1="0%" y1="50%" x2="90%" y2="0%"><stop offset="0" stop-color="#125552"/><stop offset="0.3333333333333333" stop-color="#1a3642"/><stop offset="0.6666666666666666" stop-color="#103642"/><stop offset="1" stop-color="#3e6464"/></linearGradient>
+<linearGradient id="goldSide" x1="0%" y1="50%" x2="90%" y2="0%"><stop offset="0" stop-color="#7e4b21"/><stop offset="0.3333333333333333" stop-color="#f3ba72"/><stop offset="0.6666666666666666" stop-color="#945629"/><stop offset="1" stop-color="#cd8b45"/></linearGradient>
+<linearGradient id="shaftSide" x1="0%" y1="50%" x2="90%" y2="0%"><stop offset="0" stop-color="#364f61"/><stop offset="0.16666666666666666" stop-color="#b9c9cf"/><stop offset="0.3333333333333333" stop-color="#ffffff"/><stop offset="0.5" stop-color="#829bab"/><stop offset="0.6666666666666666" stop-color="#516775"/><stop offset="0.8333333333333334" stop-color="#dae3e8"/><stop offset="1" stop-color="#7c939b"/></linearGradient>
+<path id="w" d="M-45 0 Q-45 18 -43 26 Q-42 31 -38 32 Q-33 33 -33 37 V42 Q-33 45 -30 45 H58 C65 45 66 42 67 38 Q68 33 74 33 H75 Q77 33 79 31 Q86 24 86 14 V-14 Q86 -24 79 -31 Q77 -33 75 -33 H74 Q68 -33 67 -38 C66 -42 65 -45 58 -45 H-30 Q-33 -45 -33 -42 V-37 Q-33 -33 -38 -32 Q-42 -31 -43 -26 Q-45 -18 -45 0Z"/><path id="h" d="M-39 0Q-39 21 -31 27Q-28 30 -25 33 C-20 37 -13 34 -10 39Q-9 42 -6 42H6Q9 42 10 39C14 33 22 36 29 33 C43 28 49 25 61 25H73Q82 25 82 16V-16Q82 -25 73 -25H61 C49 -25 43 -28 29 -33C22 -36 14 -33 10 -39Q9 -42 6 -42H-6Q-9 -42 -10 -39C-13 -34 -20 -37 -25 -33Q-28 -30 -31 -27Q-39 -21 -39 0Z"/><rect id="cup" x="-16" y="-23" width="66" height="46" rx="6"/><rect id="board" x="-8" y="-15" width="50" height="30" rx=".8"/><rect id="foot" x="-7" y="-7" width="17" height="17" rx="3.8"/><radialGradient id="shade"><stop stop-color="#173743" stop-opacity=".22"/><stop offset="1" stop-color="#173743" stop-opacity="0"/></radialGradient></defs>
+<ellipse cx="430.9416" cy="1154.1304" rx="235" ry="72" fill="url(#shade)"/>
+<ellipse cx="430.9416" cy="972.8704" rx="306" ry="92" fill="url(#shade)"/>
+<g transform="matrix(2.9412 1.1628 -2.0178 1.6416 378 921.16)" >
+<rect x="-45" y="-45" width="131" height="90" rx="6" fill="url(#shellW)" stroke="none" stroke-width="0.43" />
+</g>
+<g transform="matrix(2.9412 1.1628 -2.0178 1.6416 378 917.74)" >
+<rect x="-45" y="-45" width="131" height="90" rx="6" fill="url(#shellW)" stroke="none" stroke-width="0.43" />
+</g>
+<g transform="matrix(2.9412 1.1628 -2.0178 1.6416 378 914.3199999999999)" >
+<rect x="-45" y="-45" width="131" height="90" rx="6" fill="url(#shellW)" stroke="none" stroke-width="0.43" />
+</g>
+<g transform="matrix(2.9412 1.1628 -2.0178 1.6416 378 910.9)" >
+<rect x="-45" y="-45" width="131" height="90" rx="6" fill="url(#shellW)" stroke="none" stroke-width="0.43" />
+</g>
+<g transform="matrix(2.9412 1.1628 -2.0178 1.6416 378 907.48)" >
+<rect x="-45" y="-45" width="131" height="90" rx="6" fill="url(#shellW)" stroke="none" stroke-width="0.43" />
+</g>
+<g transform="matrix(2.9412 1.1628 -2.0178 1.6416 378 904.06)" >
+<rect x="-45" y="-45" width="131" height="90" rx="6" fill="url(#shellW)" stroke="none" stroke-width="0.43" />
+</g>
+<g transform="matrix(2.9412 1.1628 -2.0178 1.6416 378 900.64)" >
+<rect x="-45" y="-45" width="131" height="90" rx="6" fill="url(#shellW)" stroke="none" stroke-width="0.43" />
+</g>
+<g transform="matrix(2.9412 1.1628 -2.0178 1.6416 378 897.22)" >
+<rect x="-45" y="-45" width="131" height="90" rx="6" fill="url(#shellW)" stroke="none" stroke-width="0.43" />
+</g>
+<g transform="matrix(2.9412 1.1628 -2.0178 1.6416 378 893.8)" >
+<rect x="-45" y="-45" width="131" height="90" rx="6" fill="url(#face)" stroke="#05796f" stroke-width="0.43" />
+</g>
+<g transform="matrix(2.9412 1.1628 -2.0178 1.6416 378 893.8)" >
+<circle cx="-39" cy="39" r="5" fill="url(#steel)" stroke="#193646" stroke-width="0.48" />
+<circle cx="-39" cy="39" r="2.25" fill="url(#deep)" stroke="#193646" stroke-width="0.28" />
+<circle cx="-39" cy="39" r="1.44" fill="#0f2c35" stroke="none" stroke-width="0.38" />
+<path d="M-40.755 39a1.7550000000000001 1.7550000000000001 0 0 1 3.5100000000000002 0" fill="none" stroke="#c6dbe1" stroke-width="0.23" />
+<circle cx="-39" cy="-39" r="5" fill="url(#steel)" stroke="#193646" stroke-width="0.48" />
+<circle cx="-39" cy="-39" r="2.25" fill="url(#deep)" stroke="#193646" stroke-width="0.28" />
+<circle cx="-39" cy="-39" r="1.44" fill="#0f2c35" stroke="none" stroke-width="0.38" />
+<path d="M-40.755 -39a1.7550000000000001 1.7550000000000001 0 0 1 3.5100000000000002 0" fill="none" stroke="#c6dbe1" stroke-width="0.23" />
+<circle cx="80" cy="39" r="5" fill="url(#steel)" stroke="#193646" stroke-width="0.48" />
+<circle cx="80" cy="39" r="2.25" fill="url(#deep)" stroke="#193646" stroke-width="0.28" />
+<circle cx="80" cy="39" r="1.44" fill="#0f2c35" stroke="none" stroke-width="0.38" />
+<path d="M78.245 39a1.7550000000000001 1.7550000000000001 0 0 1 3.5100000000000002 0" fill="none" stroke="#c6dbe1" stroke-width="0.23" />
+<circle cx="80" cy="-39" r="5" fill="url(#steel)" stroke="#193646" stroke-width="0.48" />
+<circle cx="80" cy="-39" r="2.25" fill="url(#deep)" stroke="#193646" stroke-width="0.28" />
+<circle cx="80" cy="-39" r="1.44" fill="#0f2c35" stroke="none" stroke-width="0.38" />
+<path d="M78.245 -39a1.7550000000000001 1.7550000000000001 0 0 1 3.5100000000000002 0" fill="none" stroke="#c6dbe1" stroke-width="0.23" />
+</g>
+<g transform="matrix(2.9412 1.1628 -2.0178 1.6416 378 893.8)" >
+<use href="#w" fill="url(#shellW)" stroke="#193646" stroke-width="0.55" />
+</g>
+<g transform="matrix(2.9412 1.1628 -2.0178 1.6416 378 888.8817142857142)" >
+<use href="#w" fill="url(#shellW)" stroke="none" stroke-width="0.4" />
+</g>
+<g transform="matrix(2.9412 1.1628 -2.0178 1.6416 378 883.9634285714286)" >
+<use href="#w" fill="url(#shellW)" stroke="none" stroke-width="0.4" />
+</g>
+<g transform="matrix(2.9412 1.1628 -2.0178 1.6416 378 879.0451428571429)" >
+<use href="#w" fill="url(#shellW)" stroke="none" stroke-width="0.4" />
+</g>
+<g transform="matrix(2.9412 1.1628 -2.0178 1.6416 378 874.1268571428571)" >
+<use href="#w" fill="url(#shellW)" stroke="none" stroke-width="0.4" />
+</g>
+<g transform="matrix(2.9412 1.1628 -2.0178 1.6416 378 869.2085714285714)" >
+<use href="#w" fill="url(#shellW)" stroke="none" stroke-width="0.4" />
+</g>
+<g transform="matrix(2.9412 1.1628 -2.0178 1.6416 378 864.2902857142857)" >
+<use href="#w" fill="url(#shellW)" stroke="none" stroke-width="0.4" />
+</g>
+<g transform="matrix(2.9412 1.1628 -2.0178 1.6416 378 859.372)" >
+<use href="#w" fill="url(#shellW)" stroke="none" stroke-width="0.4" />
+</g>
+<g transform="matrix(2.9412 1.1628 -2.0178 1.6416 378 854.4537142857143)" >
+<use href="#w" fill="url(#shellW)" stroke="none" stroke-width="0.4" />
+</g>
+<g transform="matrix(2.9412 1.1628 -2.0178 1.6416 378 849.5354285714286)" >
+<use href="#w" fill="url(#shellW)" stroke="none" stroke-width="0.4" />
+</g>
+<g transform="matrix(2.9412 1.1628 -2.0178 1.6416 378 844.6171428571429)" >
+<use href="#w" fill="url(#shellW)" stroke="none" stroke-width="0.4" />
+</g>
+<g transform="matrix(2.9412 1.1628 -2.0178 1.6416 378 839.6988571428572)" >
+<use href="#w" fill="url(#shellW)" stroke="none" stroke-width="0.4" />
+</g>
+<g transform="matrix(2.9412 1.1628 -2.0178 1.6416 378 834.7805714285714)" >
+<use href="#w" fill="url(#shellW)" stroke="none" stroke-width="0.4" />
+</g>
+<g transform="matrix(2.9412 1.1628 -2.0178 1.6416 378 829.8622857142857)" >
+<use href="#w" fill="url(#shellW)" stroke="none" stroke-width="0.4" />
+</g>
+<g transform="matrix(2.9412 1.1628 -2.0178 1.6416 378 824.944)" >
+<use href="#w" fill="url(#shellW)" stroke="none" stroke-width="0.4" />
+</g>
+<g transform="matrix(2.9412 1.1628 -2.0178 1.6416 378 820.0257142857142)" >
+<use href="#w" fill="url(#shellW)" stroke="none" stroke-width="0.4" />
+</g>
+<g transform="matrix(2.9412 1.1628 -2.0178 1.6416 378 815.1074285714286)" >
+<use href="#w" fill="url(#shellW)" stroke="none" stroke-width="0.4" />
+</g>
+<g transform="matrix(2.9412 1.1628 -2.0178 1.6416 378 810.1891428571429)" >
+<use href="#w" fill="url(#shellW)" stroke="none" stroke-width="0.4" />
+</g>
+<g transform="matrix(2.9412 1.1628 -2.0178 1.6416 378 805.2708571428572)" >
+<use href="#w" fill="url(#shellW)" stroke="none" stroke-width="0.4" />
+</g>
+<g transform="matrix(2.9412 1.1628 -2.0178 1.6416 378 800.3525714285714)" >
+<use href="#w" fill="url(#shellW)" stroke="none" stroke-width="0.4" />
+</g>
+<g transform="matrix(2.9412 1.1628 -2.0178 1.6416 378 795.4342857142857)" >
+<use href="#w" fill="url(#shellW)" stroke="none" stroke-width="0.4" />
+</g>
+<g transform="matrix(2.9412 1.1628 -2.0178 1.6416 378 790.516)" >
+<use href="#w" fill="url(#shellW)" stroke="none" stroke-width="0.4" />
+</g>
+<g transform="matrix(2.9412 1.1628 -2.0178 1.6416 378 785.5977142857142)" >
+<use href="#w" fill="url(#shellW)" stroke="none" stroke-width="0.4" />
+</g>
+<g transform="matrix(2.9412 1.1628 -2.0178 1.6416 378 780.6794285714286)" >
+<use href="#w" fill="url(#shellW)" stroke="none" stroke-width="0.4" />
+</g>
+<g transform="matrix(2.9412 1.1628 -2.0178 1.6416 378 775.7611428571429)" >
+<use href="#w" fill="url(#shellW)" stroke="none" stroke-width="0.4" />
+</g>
+<g transform="matrix(2.9412 1.1628 -2.0178 1.6416 378 770.8428571428572)" >
+<use href="#w" fill="url(#shellW)" stroke="none" stroke-width="0.4" />
+</g>
+<g transform="matrix(2.9412 1.1628 -2.0178 1.6416 378 765.9245714285714)" >
+<use href="#w" fill="url(#shellW)" stroke="none" stroke-width="0.4" />
+</g>
+<g transform="matrix(2.9412 1.1628 -2.0178 1.6416 378 761.0062857142857)" >
+<use href="#w" fill="url(#shellW)" stroke="none" stroke-width="0.4" />
+</g>
+<g transform="matrix(2.9412 1.1628 -2.0178 1.6416 378 756.088)" >
+<use href="#w" fill="url(#shellW)" stroke="none" stroke-width="0.4" />
+</g>
+<g transform="matrix(2.9412 1.1628 -2.0178 1.6416 378 751.1697142857143)" >
+<use href="#w" fill="url(#shellW)" stroke="none" stroke-width="0.4" />
+</g>
+<g transform="matrix(2.9412 1.1628 -2.0178 1.6416 378 746.2514285714285)" >
+<use href="#w" fill="url(#shellW)" stroke="none" stroke-width="0.4" />
+</g>
+<g transform="matrix(2.9412 1.1628 -2.0178 1.6416 378 741.3331428571429)" >
+<use href="#w" fill="url(#shellW)" stroke="none" stroke-width="0.4" />
+</g>
+<g transform="matrix(2.9412 1.1628 -2.0178 1.6416 378 736.4148571428572)" >
+<use href="#w" fill="url(#shellW)" stroke="none" stroke-width="0.4" />
+</g>
+<g transform="matrix(2.9412 1.1628 -2.0178 1.6416 378 731.4965714285714)" >
+<use href="#w" fill="url(#shellW)" stroke="none" stroke-width="0.4" />
+</g>
+<g transform="matrix(2.9412 1.1628 -2.0178 1.6416 378 726.5782857142857)" >
+<use href="#w" fill="url(#shellW)" stroke="none" stroke-width="0.4" />
+</g>
+<g transform="matrix(2.9412 1.1628 -2.0178 1.6416 378 721.66)" >
+<use href="#w" fill="url(#shellW)" stroke="none" stroke-width="0.4" />
+</g>
+<g transform="matrix(2.9412 1.1628 -2.0178 1.6416 378 716.7417142857142)" >
+<use href="#w" fill="url(#shellW)" stroke="none" stroke-width="0.4" />
+</g>
+<g transform="matrix(2.9412 1.1628 -2.0178 1.6416 378 711.8234285714286)" >
+<use href="#w" fill="url(#shellW)" stroke="none" stroke-width="0.4" />
+</g>
+<g transform="matrix(2.9412 1.1628 -2.0178 1.6416 378 706.9051428571429)" >
+<use href="#w" fill="url(#shellW)" stroke="none" stroke-width="0.4" />
+</g>
+<g transform="matrix(2.9412 1.1628 -2.0178 1.6416 378 701.9868571428572)" >
+<use href="#w" fill="url(#shellW)" stroke="none" stroke-width="0.4" />
+</g>
+<g transform="matrix(2.9412 1.1628 -2.0178 1.6416 378 697.0685714285714)" >
+<use href="#w" fill="url(#shellW)" stroke="none" stroke-width="0.4" />
+</g>
+<g transform="matrix(2.9412 1.1628 -2.0178 1.6416 378 692.1502857142857)" >
+<use href="#w" fill="url(#shellW)" stroke="none" stroke-width="0.4" />
+</g>
+<g transform="matrix(2.9412 1.1628 -2.0178 1.6416 378 687.232)" >
+<use href="#w" fill="url(#shellW)" stroke="none" stroke-width="0.4" />
+</g>
+<g transform="matrix(2.9412 1.1628 -2.0178 1.6416 378 682.3137142857142)" >
+<use href="#w" fill="url(#shellW)" stroke="none" stroke-width="0.4" />
+</g>
+<g transform="matrix(2.9412 1.1628 -2.0178 1.6416 378 677.3954285714285)" >
+<use href="#w" fill="url(#shellW)" stroke="none" stroke-width="0.4" />
+</g>
+<g transform="matrix(2.9412 1.1628 -2.0178 1.6416 378 672.4771428571429)" >
+<use href="#w" fill="url(#shellW)" stroke="none" stroke-width="0.4" />
+</g>
+<g transform="matrix(2.9412 1.1628 -2.0178 1.6416 378 667.5588571428572)" >
+<use href="#w" fill="url(#shellW)" stroke="none" stroke-width="0.4" />
+</g>
+<g transform="matrix(2.9412 1.1628 -2.0178 1.6416 378 662.6405714285714)" >
+<use href="#w" fill="url(#shellW)" stroke="none" stroke-width="0.4" />
+</g>
+<g transform="matrix(2.9412 1.1628 -2.0178 1.6416 378 657.7222857142857)" >
+<use href="#w" fill="url(#shellW)" stroke="none" stroke-width="0.4" />
+</g>
+<g transform="matrix(2.9412 1.1628 -2.0178 1.6416 378 652.804)" >
+<use href="#w" fill="url(#shellW)" stroke="none" stroke-width="0.4" />
+</g>
+<g transform="matrix(2.9412 1.1628 -2.0178 1.6416 378 647.8857142857144)" >
+<use href="#w" fill="url(#shellW)" stroke="none" stroke-width="0.4" />
+</g>
+<g transform="matrix(2.9412 1.1628 -2.0178 1.6416 378 642.9674285714286)" >
+<use href="#w" fill="url(#shellW)" stroke="none" stroke-width="0.4" />
+</g>
+<g transform="matrix(2.9412 1.1628 -2.0178 1.6416 378 638.0491428571429)" >
+<use href="#w" fill="url(#shellW)" stroke="none" stroke-width="0.4" />
+</g>
+<g transform="matrix(2.9412 1.1628 -2.0178 1.6416 378 633.1308571428572)" >
+<use href="#w" fill="url(#shellW)" stroke="none" stroke-width="0.4" />
+</g>
+<g transform="matrix(2.9412 1.1628 -2.0178 1.6416 378 628.2125714285714)" >
+<use href="#w" fill="url(#shellW)" stroke="none" stroke-width="0.4" />
+</g>
+<g transform="matrix(2.9412 1.1628 -2.0178 1.6416 378 623.2942857142857)" >
+<use href="#w" fill="url(#shellW)" stroke="none" stroke-width="0.4" />
+</g>
+<g transform="matrix(2.9412 1.1628 -2.0178 1.6416 378 618.376)" >
+<use href="#w" fill="url(#shellW)" stroke="none" stroke-width="0.4" />
+</g>
+<g transform="matrix(2.9412 1.1628 -2.0178 1.6416 378 613.4577142857142)" >
+<use href="#w" fill="url(#shellW)" stroke="none" stroke-width="0.4" />
+</g>
+<g transform="matrix(2.9412 1.1628 -2.0178 1.6416 378 608.5394285714286)" >
+<use href="#w" fill="url(#shellW)" stroke="none" stroke-width="0.4" />
+</g>
+<g transform="matrix(2.9412 1.1628 -2.0178 1.6416 378 603.6211428571429)" >
+<use href="#w" fill="url(#shellW)" stroke="none" stroke-width="0.4" />
+</g>
+<g transform="matrix(2.9412 1.1628 -2.0178 1.6416 378 598.702857142857)" >
+<use href="#w" fill="url(#shellW)" stroke="none" stroke-width="0.4" />
+</g>
+<g transform="matrix(2.9412 1.1628 -2.0178 1.6416 378 593.7845714285714)" >
+<use href="#w" fill="url(#shellW)" stroke="none" stroke-width="0.4" />
+</g>
+<g transform="matrix(2.9412 1.1628 -2.0178 1.6416 378 588.8662857142857)" >
+<use href="#w" fill="url(#shellW)" stroke="none" stroke-width="0.4" />
+</g>
+<g transform="matrix(2.9412 1.1628 -2.0178 1.6416 378 583.9480000000001)" >
+<use href="#w" fill="url(#shellW)" stroke="none" stroke-width="0.4" />
+</g>
+<g transform="matrix(2.9412 1.1628 -2.0178 1.6416 378 579.0297142857142)" >
+<use href="#w" fill="url(#shellW)" stroke="none" stroke-width="0.4" />
+</g>
+<g transform="matrix(2.9412 1.1628 -2.0178 1.6416 378 574.1114285714285)" >
+<use href="#w" fill="url(#shellW)" stroke="none" stroke-width="0.4" />
+</g>
+<g transform="matrix(2.9412 1.1628 -2.0178 1.6416 378 569.1931428571429)" >
+<use href="#w" fill="url(#shellW)" stroke="none" stroke-width="0.4" />
+</g>
+<g transform="matrix(2.9412 1.1628 -2.0178 1.6416 378 564.2748571428572)" >
+<use href="#w" fill="url(#shellW)" stroke="none" stroke-width="0.4" />
+</g>
+<g transform="matrix(2.9412 1.1628 -2.0178 1.6416 378 559.3565714285714)" >
+<use href="#w" fill="url(#shellW)" stroke="none" stroke-width="0.4" />
+</g>
+<g transform="matrix(2.9412 1.1628 -2.0178 1.6416 378 554.4382857142857)" >
+<use href="#w" fill="url(#shellW)" stroke="none" stroke-width="0.4" />
+</g>
+<g transform="matrix(2.9412 1.1628 -2.0178 1.6416 378 549.52)" >
+<use href="#w" fill="url(#shellW)" stroke="none" stroke-width="0.4" />
+</g>
+<g transform="matrix(2.9412 1.1628 -2.0178 1.6416 378 544.6017142857143)" >
+<use href="#w" fill="url(#shellW)" stroke="none" stroke-width="0.4" />
+</g>
+<g transform="matrix(2.9412 1.1628 -2.0178 1.6416 378 539.6834285714285)" >
+<use href="#w" fill="url(#shellW)" stroke="none" stroke-width="0.4" />
+</g>
+<g transform="matrix(2.9412 1.1628 -2.0178 1.6416 378 534.7651428571429)" >
+<use href="#w" fill="url(#shellW)" stroke="none" stroke-width="0.4" />
+</g>
+<g transform="matrix(2.9412 1.1628 -2.0178 1.6416 378 529.8468571428572)" >
+<use href="#w" fill="url(#shellW)" stroke="none" stroke-width="0.4" />
+</g>
+<g transform="matrix(2.9412 1.1628 -2.0178 1.6416 378 524.9285714285714)" >
+<use href="#w" fill="url(#shellW)" stroke="none" stroke-width="0.4" />
+</g>
+<g transform="matrix(2.9412 1.1628 -2.0178 1.6416 378 520.0102857142857)" >
+<use href="#w" fill="url(#shellW)" stroke="none" stroke-width="0.4" />
+</g>
+<g transform="matrix(2.9412 1.1628 -2.0178 1.6416 378 515.092)" >
+<use href="#w" fill="url(#shellW)" stroke="none" stroke-width="0.4" />
+</g>
+<g transform="matrix(2.9412 1.1628 -2.0178 1.6416 378 510.17371428571425)" >
+<use href="#w" fill="url(#shellW)" stroke="none" stroke-width="0.4" />
+</g>
+<g transform="matrix(2.9412 1.1628 -2.0178 1.6416 378 505.2554285714286)" >
+<use href="#w" fill="url(#shellW)" stroke="none" stroke-width="0.4" />
+</g>
+<g transform="matrix(2.9412 1.1628 -2.0178 1.6416 378 500.33714285714285)" >
+<use href="#w" fill="url(#shellW)" stroke="none" stroke-width="0.4" />
+</g>
+<g transform="matrix(2.9412 1.1628 -2.0178 1.6416 378 495.4188571428572)" >
+<use href="#w" fill="url(#shellW)" stroke="none" stroke-width="0.4" />
+</g>
+<g transform="matrix(2.9412 1.1628 -2.0178 1.6416 378 490.50057142857145)" >
+<use href="#w" fill="url(#shellW)" stroke="none" stroke-width="0.4" />
+</g>
+<g transform="matrix(2.9412 1.1628 -2.0178 1.6416 378 485.5822857142857)" >
+<use href="#w" fill="url(#shellW)" stroke="none" stroke-width="0.4" />
+</g>
+<g transform="matrix(2.9412 1.1628 -2.0178 1.6416 378 480.664)" >
+<use href="#w" fill="url(#shellW)" stroke="none" stroke-width="0.4" />
+</g>
+<g transform="matrix(2.9412 1.1628 -2.0178 1.6416 378 475.74571428571426)" >
+<use href="#w" fill="url(#shellW)" stroke="none" stroke-width="0.4" />
+</g>
+<g transform="matrix(2.9412 1.1628 -2.0178 1.6416 378 470.8274285714286)" >
+<use href="#w" fill="url(#shellW)" stroke="none" stroke-width="0.4" />
+</g>
+<g transform="matrix(2.9412 1.1628 -2.0178 1.6416 378 465.90914285714285)" >
+<use href="#w" fill="url(#shellW)" stroke="none" stroke-width="0.4" />
+</g>
+<g transform="matrix(2.9412 1.1628 -2.0178 1.6416 378 460.9908571428571)" >
+<use href="#w" fill="url(#shellW)" stroke="none" stroke-width="0.4" />
+</g>
+<g transform="matrix(2.9412 1.1628 -2.0178 1.6416 378 456.07257142857145)" >
+<use href="#w" fill="url(#shellW)" stroke="none" stroke-width="0.4" />
+</g>
+<g transform="matrix(2.9412 1.1628 -2.0178 1.6416 378 451.1542857142858)" >
+<use href="#w" fill="url(#shellW)" stroke="none" stroke-width="0.4" />
+</g>
+<g transform="matrix(2.9412 1.1628 -2.0178 1.6416 378 446.236)" >
+<use href="#w" fill="url(#shellW)" stroke="none" stroke-width="0.4" />
+</g>
+<g transform="matrix(2.9412 1.1628 -2.0178 1.6416 378 441.3177142857143)" >
+<use href="#w" fill="url(#shellW)" stroke="none" stroke-width="0.4" />
+</g>
+<g transform="matrix(2.9412 1.1628 -2.0178 1.6416 378 436.3994285714286)" >
+<use href="#w" fill="url(#shellW)" stroke="none" stroke-width="0.4" />
+</g>
+<g transform="matrix(2.9412 1.1628 -2.0178 1.6416 378 431.48114285714286)" >
+<use href="#w" fill="url(#shellW)" stroke="none" stroke-width="0.4" />
+</g>
+<g transform="matrix(2.9412 1.1628 -2.0178 1.6416 378 426.5628571428571)" >
+<use href="#w" fill="url(#shellW)" stroke="none" stroke-width="0.4" />
+</g>
+<g transform="matrix(2.9412 1.1628 -2.0178 1.6416 378 421.64457142857145)" >
+<use href="#w" fill="url(#shellW)" stroke="none" stroke-width="0.4" />
+</g>
+<g transform="matrix(2.9412 1.1628 -2.0178 1.6416 378 416.72628571428567)" >
+<use href="#w" fill="url(#shellW)" stroke="none" stroke-width="0.4" />
+</g>
+<g transform="matrix(2.9412 1.1628 -2.0178 1.6416 378 411.808)" >
+<use href="#w" fill="url(#shellW)" stroke="none" stroke-width="0.4" />
+</g>
+<g transform="matrix(2.9412 1.1628 -2.0178 1.6416 378 406.8897142857143)" >
+<use href="#w" fill="url(#shellW)" stroke="none" stroke-width="0.4" />
+</g>
+<g transform="matrix(2.9412 1.1628 -2.0178 1.6416 378 401.97142857142865)" >
+<use href="#w" fill="url(#shellW)" stroke="none" stroke-width="0.4" />
+</g>
+<g transform="matrix(2.9412 1.1628 -2.0178 1.6416 378 397.05314285714286)" >
+<use href="#w" fill="url(#shellW)" stroke="none" stroke-width="0.4" />
+</g>
+<g transform="matrix(2.9412 1.1628 -2.0178 1.6416 378 392.1348571428572)" >
+<use href="#w" fill="url(#shellW)" stroke="none" stroke-width="0.4" />
+</g>
+<g transform="matrix(2.9412 1.1628 -2.0178 1.6416 378 387.21657142857146)" >
+<use href="#w" fill="url(#shellW)" stroke="none" stroke-width="0.4" />
+</g>
+<g transform="matrix(2.9412 1.1628 -2.0178 1.6416 378 382.29828571428567)" >
+<use href="#w" fill="url(#shellW)" stroke="none" stroke-width="0.4" />
+</g>
+<g transform="matrix(2.9412 1.1628 -2.0178 1.6416 378 377.38)" >
+<use href="#w" fill="url(#shellW)" stroke="none" stroke-width="0.4" />
+</g>
+<g transform="matrix(2.9412 1.1628 -2.0178 1.6416 378 377.38)" >
+<use href="#w" fill="url(#face)" stroke="#193646" stroke-width="0.5" />
+</g>
+<g transform="matrix(2.9412 1.1628 -2.0178 1.6416 378 387.64)" >
+<use href="#w" fill="none" stroke="#9bcfc2" stroke-width="0.32" />
+</g>
+<path d="M514.9368,1045.5112 Q482.5836,1032.7204 482.5836,889.0804 L494.6904,879.2308 Q494.6904,1028.7204 517.9368,1042.5112Z" fill="url(#shellH)" stroke="#115451" stroke-width="1.2" />
+<path d="M198.21060000000003,922.7332 Q215.85780000000003,929.71 215.85780000000003,799.75 L225.94680000000002,791.542 Q225.94680000000002,925.71 200.71060000000003,920.2332Z" fill="url(#shellH)" stroke="#115451" stroke-width="1.2" />
+<g transform="matrix(2.9412,1.1628,0,3.42,287.199,803.512)" >
+<rect x="-13" y="-8" width="26" height="16" rx="2" fill="url(#deep)" stroke="#193646" stroke-width="0.4" />
+<rect x="-12" y="-7" width="24" height="14" rx="1.3" fill="url(#steel)" stroke="#193646" stroke-width="0.32" />
+</g>
+<g transform="matrix(2.9412,1.1628,0,3.42,287.199,509.392)" >
+<rect x="-13" y="-8" width="26" height="16" rx="2" fill="url(#deep)" stroke="#193646" stroke-width="0.4" />
+<rect x="-12" y="-7" width="24" height="14" rx="1.3" fill="url(#steel)" stroke="#193646" stroke-width="0.32" />
+</g>
+<g transform="matrix(2.9412,1.1628,0,3.42,416.6118,724.7152)" >
+<rect x="-22" y="-21" width="44" height="42" rx="4" fill="url(#skin)" stroke="#193646" stroke-width="0.54" />
+<rect x="-20" y="-19" width="40" height="38" rx="3" fill="#15505a" stroke="#193646" stroke-width="0.35" />
+<rect x="-18.4" y="-15" width="36.8" height="30" rx="2.7" fill="url(#brass)" stroke="#193646" stroke-width="0.38" />
+<rect x="-16.35" y="-9" width="9.7" height="18" rx="1" fill="url(#deep)" stroke="#193646" stroke-width="0.27" />
+<circle cx="-13.6" cy="-3.4" r="1" fill="url(#brass)" stroke="#ac521b" stroke-width="0.15" />
+<circle cx="-13.6" cy="3.4" r="1" fill="url(#brass)" stroke="#ac521b" stroke-width="0.15" />
+<circle cx="-9.4" cy="-3.4" r="1" fill="url(#brass)" stroke="#ac521b" stroke-width="0.15" />
+<circle cx="-9.4" cy="3.4" r="1" fill="url(#brass)" stroke="#ac521b" stroke-width="0.15" />
+<rect x="-13.5" y="-9" width="2" height="1.7" rx="0.2" fill="#b7e8da" stroke="none" stroke-width="0.36" />
+<rect x="-4.85" y="-9" width="9.7" height="18" rx="1" fill="url(#deep)" stroke="#193646" stroke-width="0.27" />
+<circle cx="-2.1" cy="-3.4" r="1" fill="url(#brass)" stroke="#ac521b" stroke-width="0.15" />
+<circle cx="-2.1" cy="3.4" r="1" fill="url(#brass)" stroke="#ac521b" stroke-width="0.15" />
+<circle cx="2.1" cy="-3.4" r="1" fill="url(#brass)" stroke="#ac521b" stroke-width="0.15" />
+<circle cx="2.1" cy="3.4" r="1" fill="url(#brass)" stroke="#ac521b" stroke-width="0.15" />
+<rect x="-1.2" y="-9" width="2" height="1.7" rx="0.2" fill="#b7e8da" stroke="none" stroke-width="0.36" />
+<rect x="6.65" y="-9" width="9.7" height="18" rx="1" fill="url(#deep)" stroke="#193646" stroke-width="0.27" />
+<circle cx="9.4" cy="-3.4" r="1" fill="url(#brass)" stroke="#ac521b" stroke-width="0.15" />
+<circle cx="9.4" cy="3.4" r="1" fill="url(#brass)" stroke="#ac521b" stroke-width="0.15" />
+<circle cx="13.6" cy="-3.4" r="1" fill="url(#brass)" stroke="#ac521b" stroke-width="0.15" />
+<circle cx="13.6" cy="3.4" r="1" fill="url(#brass)" stroke="#ac521b" stroke-width="0.15" />
+<rect x="11.1" y="-9" width="2" height="1.7" rx="0.2" fill="#b7e8da" stroke="none" stroke-width="0.36" />
+</g>
+<g transform="matrix(2.9412 1.1628 0 3.42 278.3754 663.2236)" >
+<text x="0" y="0" font-size="6.8" font-weight="700" fill="#c4efe0" text-anchor="middle" letter-spacing="1.2">S1  W</text>
+<path d="M-12 3L12 3" fill="none" stroke="#c4efe0" stroke-width="0.35" />
+</g>
+<g transform="matrix(3.0059063999999998 1.1883816 -2.0621916 1.6777152 378 377.38)" >
+<use href="#w" fill="url(#shellW)" stroke="#193646" stroke-width="0.55" />
+</g>
+<g transform="matrix(3.0059063999999998 1.1883816 -2.0621916 1.6777152 378 372.934)" >
+<use href="#w" fill="url(#shellW)" stroke="none" stroke-width="0.4" />
+</g>
+<g transform="matrix(3.0059063999999998 1.1883816 -2.0621916 1.6777152 378 368.488)" >
+<use href="#w" fill="url(#shellW)" stroke="none" stroke-width="0.4" />
+</g>
+<g transform="matrix(3.0059063999999998 1.1883816 -2.0621916 1.6777152 378 368.488)" >
+<use href="#w" fill="#92d5c2" stroke="#193646" stroke-width="0.5" />
+</g>
+<g transform="matrix(2.9412 1.1628 -2.0178 1.6416 378 368.488)" >
+<use href="#w" fill="none" stroke="#05796f" stroke-width="0.35" />
+<circle cx="-25" cy="-33" r="4" fill="url(#steel)" stroke="#193646" stroke-width="0.28" />
+<circle cx="-25" cy="-33" r="1.4" fill="url(#deep)" stroke="#193646" stroke-width="0.28" />
+<circle cx="-25" cy="-33" r="0.8959999999999999" fill="#0f2c35" stroke="none" stroke-width="0.38" />
+<path d="M-26.092 -33a1.0919999999999999 1.0919999999999999 0 0 1 2.1839999999999997 0" fill="none" stroke="#c6dbe1" stroke-width="0.23" />
+<circle cx="-25" cy="33" r="4" fill="url(#steel)" stroke="#193646" stroke-width="0.28" />
+<circle cx="-25" cy="33" r="1.4" fill="url(#deep)" stroke="#193646" stroke-width="0.28" />
+<circle cx="-25" cy="33" r="0.8959999999999999" fill="#0f2c35" stroke="none" stroke-width="0.38" />
+<path d="M-26.092 33a1.0919999999999999 1.0919999999999999 0 0 1 2.1839999999999997 0" fill="none" stroke="#c6dbe1" stroke-width="0.23" />
+<circle cx="25" cy="-33" r="4" fill="url(#steel)" stroke="#193646" stroke-width="0.28" />
+<circle cx="25" cy="-33" r="1.4" fill="url(#deep)" stroke="#193646" stroke-width="0.28" />
+<circle cx="25" cy="-33" r="0.8959999999999999" fill="#0f2c35" stroke="none" stroke-width="0.38" />
+<path d="M23.908 -33a1.0919999999999999 1.0919999999999999 0 0 1 2.1839999999999997 0" fill="none" stroke="#c6dbe1" stroke-width="0.23" />
+<circle cx="25" cy="33" r="4" fill="url(#steel)" stroke="#193646" stroke-width="0.28" />
+<circle cx="25" cy="33" r="1.4" fill="url(#deep)" stroke="#193646" stroke-width="0.28" />
+<circle cx="25" cy="33" r="0.8959999999999999" fill="#0f2c35" stroke="none" stroke-width="0.38" />
+<path d="M23.908 33a1.0919999999999999 1.0919999999999999 0 0 1 2.1839999999999997 0" fill="none" stroke="#c6dbe1" stroke-width="0.23" />
+<circle cx="52" cy="23" r="4" fill="url(#steel)" stroke="#193646" stroke-width="0.28" />
+<circle cx="52" cy="23" r="1.4" fill="url(#deep)" stroke="#193646" stroke-width="0.28" />
+<circle cx="52" cy="23" r="0.8959999999999999" fill="#0f2c35" stroke="none" stroke-width="0.38" />
+<path d="M50.908 23a1.0919999999999999 1.0919999999999999 0 0 1 2.1839999999999997 0" fill="none" stroke="#c6dbe1" stroke-width="0.23" />
+<circle cx="52" cy="-23" r="4" fill="url(#steel)" stroke="#193646" stroke-width="0.28" />
+<circle cx="52" cy="-23" r="1.4" fill="url(#deep)" stroke="#193646" stroke-width="0.28" />
+<circle cx="52" cy="-23" r="0.8959999999999999" fill="#0f2c35" stroke="none" stroke-width="0.38" />
+<path d="M50.908 -23a1.0919999999999999 1.0919999999999999 0 0 1 2.1839999999999997 0" fill="none" stroke="#c6dbe1" stroke-width="0.23" />
+<text x="55" y="1" font-size="4.5" font-weight="700" fill="#05796f" text-anchor="middle" >S1    /    W</text>
+</g>
+<g transform="matrix(2.9412 1.1628 -2.0178 1.6416 378 368.488)" >
+<circle cx="0" cy="0" r="32" fill="url(#shaftSide)" stroke="#193646" stroke-width="0.45" />
+</g>
+<g transform="matrix(2.9412 1.1628 -2.0178 1.6416 378 363.6145)" >
+<circle cx="0" cy="0" r="32" fill="url(#shaftSide)" stroke="none" stroke-width="0.38" />
+</g>
+<g transform="matrix(2.9412 1.1628 -2.0178 1.6416 378 358.74100000000004)" >
+<circle cx="0" cy="0" r="32" fill="url(#shaftSide)" stroke="none" stroke-width="0.38" />
+</g>
+<g transform="matrix(2.9412 1.1628 -2.0178 1.6416 378 353.8675)" >
+<circle cx="0" cy="0" r="32" fill="url(#shaftSide)" stroke="none" stroke-width="0.38" />
+</g>
+<g transform="matrix(2.9412 1.1628 -2.0178 1.6416 378 348.994)" >
+<circle cx="0" cy="0" r="32" fill="url(#shaftSide)" stroke="none" stroke-width="0.38" />
+</g>
+<g transform="matrix(2.9412 1.1628 -2.0178 1.6416 378 344.12050000000005)" >
+<circle cx="0" cy="0" r="32" fill="url(#shaftSide)" stroke="none" stroke-width="0.38" />
+</g>
+<g transform="matrix(2.9412 1.1628 -2.0178 1.6416 378 339.247)" >
+<circle cx="0" cy="0" r="32" fill="url(#shaftSide)" stroke="none" stroke-width="0.38" />
+</g>
+<g transform="matrix(2.9412 1.1628 -2.0178 1.6416 378 334.37350000000004)" >
+<circle cx="0" cy="0" r="32" fill="url(#shaftSide)" stroke="none" stroke-width="0.38" />
+</g>
+<g transform="matrix(2.9412 1.1628 -2.0178 1.6416 378 329.5)" >
+<circle cx="0" cy="0" r="32" fill="url(#shaftSide)" stroke="none" stroke-width="0.38" />
+</g>
+<g transform="matrix(2.9412 1.1628 -2.0178 1.6416 378 329.5)" >
+<circle cx="0" cy="0" r="32" fill="#c1d4d9" stroke="#193646" stroke-width="0.4" />
+</g>
+<g transform="matrix(2.9412 1.1628 -2.0178 1.6416 378 329.5)" >
+<circle cx="0" cy="0" r="27.5" fill="url(#deep)" stroke="#193646" stroke-width="0.38" />
+<circle cx="0" cy="0" r="22" fill="#193646" stroke="#193646" stroke-width="0.38" />
+</g>
+<g transform="matrix(2.9412 1.1628 -2.0178 1.6416 378 329.5)" >
+<circle cx="0" cy="0" r="20" fill="url(#shaftSide)" stroke="#193646" stroke-width="0.45" />
+</g>
+<g transform="matrix(2.9412 1.1628 -2.0178 1.6416 378 325.225)" >
+<circle cx="0" cy="0" r="20" fill="url(#shaftSide)" stroke="none" stroke-width="0.38" />
+</g>
+<g transform="matrix(2.9412 1.1628 -2.0178 1.6416 378 320.95)" >
+<circle cx="0" cy="0" r="20" fill="url(#shaftSide)" stroke="none" stroke-width="0.38" />
+</g>
+<g transform="matrix(2.9412 1.1628 -2.0178 1.6416 378 316.675)" >
+<circle cx="0" cy="0" r="20" fill="url(#shaftSide)" stroke="none" stroke-width="0.38" />
+</g>
+<g transform="matrix(2.9412 1.1628 -2.0178 1.6416 378 312.40000000000003)" >
+<circle cx="0" cy="0" r="20" fill="url(#shaftSide)" stroke="none" stroke-width="0.38" />
+</g>
+<g transform="matrix(2.9412 1.1628 -2.0178 1.6416 378 312.40000000000003)" >
+<circle cx="0" cy="0" r="20" fill="url(#steel)" stroke="#193646" stroke-width="0.4" />
+</g>
+<g transform="matrix(2.9412 1.1628 -2.0178 1.6416 378 312.40000000000003)" >
+<circle cx="0" cy="0" r="11.3" fill="url(#deep)" stroke="#193646" stroke-width="0.28" />
+<circle cx="0" cy="0" r="7.232" fill="#0f2c35" stroke="none" stroke-width="0.38" />
+<path d="M-8.814 0a8.814 8.814 0 0 1 17.628 0" fill="none" stroke="#c6dbe1" stroke-width="0.23" />
+<circle cx="0" cy="15.8" r="3.2" fill="url(#deep)" stroke="#193646" stroke-width="0.28" />
+<circle cx="0" cy="15.8" r="2.048" fill="#0f2c35" stroke="none" stroke-width="0.38" />
+<path d="M-2.4960000000000004 15.8a2.4960000000000004 2.4960000000000004 0 0 1 4.992000000000001 0" fill="none" stroke="#c6dbe1" stroke-width="0.23" />
+<circle cx="13.596598839415686" cy="7.850000000000001" r="3" fill="url(#deep)" stroke="#193646" stroke-width="0.28" />
+<circle cx="13.596598839415686" cy="7.850000000000001" r="1.92" fill="#0f2c35" stroke="none" stroke-width="0.38" />
+<path d="M11.256598839415686 7.850000000000001a2.34 2.34 0 0 1 4.68 0" fill="none" stroke="#c6dbe1" stroke-width="0.23" />
+<circle cx="13.596598839415687" cy="-7.849999999999996" r="3" fill="url(#deep)" stroke="#193646" stroke-width="0.28" />
+<circle cx="13.596598839415687" cy="-7.849999999999996" r="1.92" fill="#0f2c35" stroke="none" stroke-width="0.38" />
+<path d="M11.256598839415688 -7.849999999999996a2.34 2.34 0 0 1 4.68 0" fill="none" stroke="#c6dbe1" stroke-width="0.23" />
+<circle cx="1.9226954746613443e-15" cy="-15.7" r="3" fill="url(#deep)" stroke="#193646" stroke-width="0.28" />
+<circle cx="1.9226954746613443e-15" cy="-15.7" r="1.92" fill="#0f2c35" stroke="none" stroke-width="0.38" />
+<path d="M-2.339999999999998 -15.7a2.34 2.34 0 0 1 4.68 0" fill="none" stroke="#c6dbe1" stroke-width="0.23" />
+<circle cx="-13.596598839415682" cy="-7.850000000000007" r="3" fill="url(#deep)" stroke="#193646" stroke-width="0.28" />
+<circle cx="-13.596598839415682" cy="-7.850000000000007" r="1.92" fill="#0f2c35" stroke="none" stroke-width="0.38" />
+<path d="M-15.936598839415682 -7.850000000000007a2.34 2.34 0 0 1 4.68 0" fill="none" stroke="#c6dbe1" stroke-width="0.23" />
+<circle cx="-13.596598839415686" cy="7.850000000000001" r="3" fill="url(#deep)" stroke="#193646" stroke-width="0.28" />
+<circle cx="-13.596598839415686" cy="7.850000000000001" r="1.92" fill="#0f2c35" stroke="none" stroke-width="0.38" />
+<path d="M-15.936598839415685 7.850000000000001a2.34 2.34 0 0 1 4.68 0" fill="none" stroke="#c6dbe1" stroke-width="0.23" />
+</g>
+<g transform="matrix(2.9412 1.1628 -2.0178 1.6416 378 1112.68)" >
+<use href="#cup" fill="url(#shellH)" stroke="#193646" stroke-width="0.55" />
+</g>
+<g transform="matrix(2.9412 1.1628 -2.0178 1.6416 378 1108.0163636363636)" >
+<use href="#cup" fill="url(#shellH)" stroke="none" stroke-width="0.4" />
+</g>
+<g transform="matrix(2.9412 1.1628 -2.0178 1.6416 378 1103.3527272727272)" >
+<use href="#cup" fill="url(#shellH)" stroke="none" stroke-width="0.4" />
+</g>
+<g transform="matrix(2.9412 1.1628 -2.0178 1.6416 378 1098.689090909091)" >
+<use href="#cup" fill="url(#shellH)" stroke="none" stroke-width="0.4" />
+</g>
+<g transform="matrix(2.9412 1.1628 -2.0178 1.6416 378 1094.0254545454545)" >
+<use href="#cup" fill="url(#shellH)" stroke="none" stroke-width="0.4" />
+</g>
+<g transform="matrix(2.9412 1.1628 -2.0178 1.6416 378 1089.3618181818183)" >
+<use href="#cup" fill="url(#shellH)" stroke="none" stroke-width="0.4" />
+</g>
+<g transform="matrix(2.9412 1.1628 -2.0178 1.6416 378 1084.6981818181819)" >
+<use href="#cup" fill="url(#shellH)" stroke="none" stroke-width="0.4" />
+</g>
+<g transform="matrix(2.9412 1.1628 -2.0178 1.6416 378 1080.0345454545454)" >
+<use href="#cup" fill="url(#shellH)" stroke="none" stroke-width="0.4" />
+</g>
+<g transform="matrix(2.9412 1.1628 -2.0178 1.6416 378 1075.3709090909092)" >
+<use href="#cup" fill="url(#shellH)" stroke="none" stroke-width="0.4" />
+</g>
+<g transform="matrix(2.9412 1.1628 -2.0178 1.6416 378 1070.7072727272728)" >
+<use href="#cup" fill="url(#shellH)" stroke="none" stroke-width="0.4" />
+</g>
+<g transform="matrix(2.9412 1.1628 -2.0178 1.6416 378 1066.0436363636363)" >
+<use href="#cup" fill="url(#shellH)" stroke="none" stroke-width="0.4" />
+</g>
+<g transform="matrix(2.9412 1.1628 -2.0178 1.6416 378 1061.38)" >
+<use href="#cup" fill="url(#shellH)" stroke="none" stroke-width="0.4" />
+</g>
+<g transform="matrix(2.9412 1.1628 -2.0178 1.6416 378 1061.38)" >
+<use href="#cup" fill="#89cfbd" stroke="#193646" stroke-width="0.5" />
+</g>
+<g transform="matrix(2.9412 1.1628 -2.0178 1.6416 378 1061.38)" >
+<rect x="-21" y="-28" width="76" height="56" rx="8" fill="url(#face)" stroke="#193646" stroke-width="0.42" />
+<rect x="-13" y="-20" width="60" height="40" rx="4" fill="url(#darkH)" stroke="#193646" stroke-width="0.35" />
+<rect x="-16" y="-23" width="66" height="46" rx="4" fill="none" stroke="#29464c" stroke-width="0.45" />
+</g>
+<g transform="matrix(2.9412 1.1628 -2.0178 1.6416 378 1068.22)" >
+<use href="#board" fill="#1b5746" stroke="#193646" stroke-width="0.55" />
+</g>
+<g transform="matrix(2.9412 1.1628 -2.0178 1.6416 378 1065.484)" >
+<use href="#board" fill="#1b5746" stroke="none" stroke-width="0.4" />
+</g>
+<g transform="matrix(2.9412 1.1628 -2.0178 1.6416 378 1062.748)" >
+<use href="#board" fill="#1b5746" stroke="none" stroke-width="0.4" />
+</g>
+<g transform="matrix(2.9412 1.1628 -2.0178 1.6416 378 1062.748)" >
+<use href="#board" fill="#4e8768" stroke="#193646" stroke-width="0.5" />
+</g>
+<g transform="matrix(2.9412 1.1628 -2.0178 1.6416 378 1062.748)" >
+<circle cx="39.85" cy="-1.7" r="1.8" fill="url(#brass)" stroke="#193646" stroke-width="0.25" />
+<circle cx="39.85" cy="-1.7" r="1.25" fill="url(#deep)" stroke="#193646" stroke-width="0.28" />
+<circle cx="39.85" cy="-1.7" r="0.8" fill="#0f2c35" stroke="none" stroke-width="0.38" />
+<path d="M38.875 -1.7a0.9750000000000001 0.9750000000000001 0 0 1 1.9500000000000002 0" fill="none" stroke="#c6dbe1" stroke-width="0.23" />
+<circle cx="-5.3" cy="-10.6" r="1.8" fill="url(#brass)" stroke="#193646" stroke-width="0.25" />
+<circle cx="-5.3" cy="-10.6" r="1.25" fill="url(#deep)" stroke="#193646" stroke-width="0.28" />
+<circle cx="-5.3" cy="-10.6" r="0.8" fill="#0f2c35" stroke="none" stroke-width="0.38" />
+<path d="M-6.275 -10.6a0.9750000000000001 0.9750000000000001 0 0 1 1.9500000000000002 0" fill="none" stroke="#c6dbe1" stroke-width="0.23" />
+<circle cx="0.2" cy="8.2" r="1.8" fill="url(#brass)" stroke="#193646" stroke-width="0.25" />
+<circle cx="0.2" cy="8.2" r="1.25" fill="url(#deep)" stroke="#193646" stroke-width="0.28" />
+<circle cx="0.2" cy="8.2" r="0.8" fill="#0f2c35" stroke="none" stroke-width="0.38" />
+<path d="M-0.7750000000000001 8.2a0.9750000000000001 0.9750000000000001 0 0 1 1.9500000000000002 0" fill="none" stroke="#c6dbe1" stroke-width="0.23" />
+<rect x="-2.5" y="-2.5" width="5" height="5" rx="0.32" fill="#193646" stroke="#052733" stroke-width="0.23" />
+<rect x="-3.1" y="-2" width="1.2" height="0.58" rx="0.08" fill="url(#steel)" stroke="none" stroke-width="0.36" />
+<rect x="-3.1" y="-0.7" width="1.2" height="0.58" rx="0.08" fill="url(#steel)" stroke="none" stroke-width="0.36" />
+<rect x="-3.1" y="0.6000000000000001" width="1.2" height="0.58" rx="0.08" fill="url(#steel)" stroke="none" stroke-width="0.36" />
+<rect x="-3.1" y="1.9000000000000001" width="1.2" height="0.58" rx="0.08" fill="url(#steel)" stroke="none" stroke-width="0.36" />
+<rect x="1.9" y="-2" width="1.2" height="0.58" rx="0.08" fill="url(#steel)" stroke="none" stroke-width="0.36" />
+<rect x="1.9" y="-0.7" width="1.2" height="0.58" rx="0.08" fill="url(#steel)" stroke="none" stroke-width="0.36" />
+<rect x="1.9" y="0.6000000000000001" width="1.2" height="0.58" rx="0.08" fill="url(#steel)" stroke="none" stroke-width="0.36" />
+<rect x="1.9" y="1.9000000000000001" width="1.2" height="0.58" rx="0.08" fill="url(#steel)" stroke="none" stroke-width="0.36" />
+<rect x="9.7" y="-4.3" width="8.6" height="8.6" rx="0.32" fill="#193646" stroke="#052733" stroke-width="0.23" />
+<rect x="9.1" y="-2" width="1.2" height="0.58" rx="0.08" fill="url(#steel)" stroke="none" stroke-width="0.36" />
+<rect x="9.1" y="-0.7" width="1.2" height="0.58" rx="0.08" fill="url(#steel)" stroke="none" stroke-width="0.36" />
+<rect x="9.1" y="0.6000000000000001" width="1.2" height="0.58" rx="0.08" fill="url(#steel)" stroke="none" stroke-width="0.36" />
+<rect x="9.1" y="1.9000000000000001" width="1.2" height="0.58" rx="0.08" fill="url(#steel)" stroke="none" stroke-width="0.36" />
+<rect x="17.7" y="-2" width="1.2" height="0.58" rx="0.08" fill="url(#steel)" stroke="none" stroke-width="0.36" />
+<rect x="17.7" y="-0.7" width="1.2" height="0.58" rx="0.08" fill="url(#steel)" stroke="none" stroke-width="0.36" />
+<rect x="17.7" y="0.6000000000000001" width="1.2" height="0.58" rx="0.08" fill="url(#steel)" stroke="none" stroke-width="0.36" />
+<rect x="17.7" y="1.9000000000000001" width="1.2" height="0.58" rx="0.08" fill="url(#steel)" stroke="none" stroke-width="0.36" />
+<rect x="25.5" y="-3.5" width="7" height="7" rx="0.32" fill="#193646" stroke="#052733" stroke-width="0.23" />
+<rect x="24.9" y="-2" width="1.2" height="0.58" rx="0.08" fill="url(#steel)" stroke="none" stroke-width="0.36" />
+<rect x="24.9" y="-0.7" width="1.2" height="0.58" rx="0.08" fill="url(#steel)" stroke="none" stroke-width="0.36" />
+<rect x="24.9" y="0.6000000000000001" width="1.2" height="0.58" rx="0.08" fill="url(#steel)" stroke="none" stroke-width="0.36" />
+<rect x="24.9" y="1.9000000000000001" width="1.2" height="0.58" rx="0.08" fill="url(#steel)" stroke="none" stroke-width="0.36" />
+<rect x="31.9" y="-2" width="1.2" height="0.58" rx="0.08" fill="url(#steel)" stroke="none" stroke-width="0.36" />
+<rect x="31.9" y="-0.7" width="1.2" height="0.58" rx="0.08" fill="url(#steel)" stroke="none" stroke-width="0.36" />
+<rect x="31.9" y="0.6000000000000001" width="1.2" height="0.58" rx="0.08" fill="url(#steel)" stroke="none" stroke-width="0.36" />
+<rect x="31.9" y="1.9000000000000001" width="1.2" height="0.58" rx="0.08" fill="url(#steel)" stroke="none" stroke-width="0.36" />
+<circle cx="13" cy="-12.8" r="0.65" fill="#e9b152" stroke="none" stroke-width="0.38" />
+<circle cx="15" cy="-12.8" r="0.65" fill="#e9b152" stroke="none" stroke-width="0.38" />
+<circle cx="17" cy="-12.8" r="0.65" fill="#e9b152" stroke="none" stroke-width="0.38" />
+<circle cx="19" cy="-12.8" r="0.65" fill="#e9b152" stroke="none" stroke-width="0.38" />
+</g>
+<path d="M261.9252 950.914L261.9252 1063.774" fill="none" stroke="#e58335" stroke-width="3.9" marker-end="url(#m)"/>
+<path d="M193 318 H298.9408 L330.9408 293.7952" fill="none" stroke="#526c79" stroke-width="1.65" />
+<circle cx="330.9408" cy="293.7952" r="4" fill="#05796f" stroke="#fcfbf6" stroke-width="1.4" />
+<text x="181" y="324" font-size="20" font-weight="700" fill="#05796f" text-anchor="end" paint-order="stroke" stroke="#fcfbf6" stroke-width="5">Hollow shaft</text>
+<text x="181" y="348" font-size="17.5" font-weight="400" fill="#526c79" text-anchor="end" paint-order="stroke" stroke="#fcfbf6" stroke-width="5">Fixed-area rig</text>
+<path d="M654 298 H626.0756 L594.0756 417.9412" fill="none" stroke="#526c79" stroke-width="1.65" />
+<circle cx="594.0756" cy="417.9412" r="4" fill="#05796f" stroke="#fcfbf6" stroke-width="1.4" />
+<text x="666" y="304" font-size="20" font-weight="700" fill="#05796f" text-anchor="start" paint-order="stroke" stroke="#fcfbf6" stroke-width="5">PA12 lid</text>
+<text x="666" y="328" font-size="17.5" font-weight="400" fill="#526c79" text-anchor="start" paint-order="stroke" stroke="#fcfbf6" stroke-width="5">Separate from</text>
+<text x="666" y="352" font-size="17.5" font-weight="400" fill="#526c79" text-anchor="start" paint-order="stroke" stroke="#fcfbf6" stroke-width="5">bearing support</text>
+<path d="M169 663 H231.6694 L263.6694 794.2096" fill="none" stroke="#526c79" stroke-width="1.65" />
+<circle cx="263.6694" cy="794.2096" r="4" fill="#05796f" stroke="#fcfbf6" stroke-width="1.4" />
+<text x="157" y="669" font-size="20" font-weight="700" fill="#05796f" text-anchor="end" paint-order="stroke" stroke="#fcfbf6" stroke-width="5">Main shell</text>
+<text x="157" y="693" font-size="17.5" font-weight="400" fill="#526c79" text-anchor="end" paint-order="stroke" stroke="#fcfbf6" stroke-width="5">Bearing lands</text>
+<path d="M703 856 H495.671 L463.671 746.74" fill="none" stroke="#526c79" stroke-width="1.65" />
+<circle cx="463.671" cy="746.74" r="4" fill="#05796f" stroke="#fcfbf6" stroke-width="1.4" />
+<text x="715" y="862" font-size="20" font-weight="700" fill="#05796f" text-anchor="start" paint-order="stroke" stroke="#fcfbf6" stroke-width="5">Potted pins</text>
+<text x="715" y="886" font-size="17.5" font-weight="400" fill="#526c79" text-anchor="start" paint-order="stroke" stroke="#fcfbf6" stroke-width="5">Three groups</text>
+<text x="715" y="910" font-size="17.5" font-weight="400" fill="#526c79" text-anchor="start" paint-order="stroke" stroke="#fcfbf6" stroke-width="5">Unplug first</text>
+<path d="M223 1084 H276.23199999999997 L308.23199999999997 1123.624" fill="none" stroke="#526c79" stroke-width="1.65" />
+<circle cx="308.23199999999997" cy="1123.624" r="4" fill="#05796f" stroke="#fcfbf6" stroke-width="1.4" />
+<text x="211" y="1090" font-size="20" font-weight="700" fill="#05796f" text-anchor="end" paint-order="stroke" stroke="#fcfbf6" stroke-width="5">Board cup</text>
+<text x="211" y="1114" font-size="17.5" font-weight="400" fill="#526c79" text-anchor="end" paint-order="stroke" stroke="#fcfbf6" stroke-width="5">Lower to service</text>
+<ellipse cx="1310.276" cy="1087.744" rx="200" ry="54" fill="url(#shade)"/>
+<ellipse cx="1310.276" cy="987.844" rx="317" ry="99" fill="url(#shade)"/>
+<g transform="matrix(3.182 1.2580000000000002 -2.183 1.776 1253 1105.8)" >
+<circle cx="0" cy="0" r="5" fill="url(#shaftSide)" stroke="#193646" stroke-width="0.45" />
+</g>
+<g transform="matrix(3.182 1.2580000000000002 -2.183 1.776 1253 1100.365625)" >
+<circle cx="0" cy="0" r="5" fill="url(#shaftSide)" stroke="none" stroke-width="0.38" />
+</g>
+<g transform="matrix(3.182 1.2580000000000002 -2.183 1.776 1253 1094.93125)" >
+<circle cx="0" cy="0" r="5" fill="url(#shaftSide)" stroke="none" stroke-width="0.38" />
+</g>
+<g transform="matrix(3.182 1.2580000000000002 -2.183 1.776 1253 1089.496875)" >
+<circle cx="0" cy="0" r="5" fill="url(#shaftSide)" stroke="none" stroke-width="0.38" />
+</g>
+<g transform="matrix(3.182 1.2580000000000002 -2.183 1.776 1253 1084.0625)" >
+<circle cx="0" cy="0" r="5" fill="url(#shaftSide)" stroke="none" stroke-width="0.38" />
+</g>
+<g transform="matrix(3.182 1.2580000000000002 -2.183 1.776 1253 1078.628125)" >
+<circle cx="0" cy="0" r="5" fill="url(#shaftSide)" stroke="none" stroke-width="0.38" />
+</g>
+<g transform="matrix(3.182 1.2580000000000002 -2.183 1.776 1253 1073.19375)" >
+<circle cx="0" cy="0" r="5" fill="url(#shaftSide)" stroke="none" stroke-width="0.38" />
+</g>
+<g transform="matrix(3.182 1.2580000000000002 -2.183 1.776 1253 1067.759375)" >
+<circle cx="0" cy="0" r="5" fill="url(#shaftSide)" stroke="none" stroke-width="0.38" />
+</g>
+<g transform="matrix(3.182 1.2580000000000002 -2.183 1.776 1253 1062.325)" >
+<circle cx="0" cy="0" r="5" fill="url(#shaftSide)" stroke="none" stroke-width="0.38" />
+</g>
+<g transform="matrix(3.182 1.2580000000000002 -2.183 1.776 1253 1056.890625)" >
+<circle cx="0" cy="0" r="5" fill="url(#shaftSide)" stroke="none" stroke-width="0.38" />
+</g>
+<g transform="matrix(3.182 1.2580000000000002 -2.183 1.776 1253 1051.45625)" >
+<circle cx="0" cy="0" r="5" fill="url(#shaftSide)" stroke="none" stroke-width="0.38" />
+</g>
+<g transform="matrix(3.182 1.2580000000000002 -2.183 1.776 1253 1046.021875)" >
+<circle cx="0" cy="0" r="5" fill="url(#shaftSide)" stroke="none" stroke-width="0.38" />
+</g>
+<g transform="matrix(3.182 1.2580000000000002 -2.183 1.776 1253 1040.5875)" >
+<circle cx="0" cy="0" r="5" fill="url(#shaftSide)" stroke="none" stroke-width="0.38" />
+</g>
+<g transform="matrix(3.182 1.2580000000000002 -2.183 1.776 1253 1035.153125)" >
+<circle cx="0" cy="0" r="5" fill="url(#shaftSide)" stroke="none" stroke-width="0.38" />
+</g>
+<g transform="matrix(3.182 1.2580000000000002 -2.183 1.776 1253 1029.71875)" >
+<circle cx="0" cy="0" r="5" fill="url(#shaftSide)" stroke="none" stroke-width="0.38" />
+</g>
+<g transform="matrix(3.182 1.2580000000000002 -2.183 1.776 1253 1024.284375)" >
+<circle cx="0" cy="0" r="5" fill="url(#shaftSide)" stroke="none" stroke-width="0.38" />
+</g>
+<g transform="matrix(3.182 1.2580000000000002 -2.183 1.776 1253 1018.85)" >
+<circle cx="0" cy="0" r="5" fill="url(#shaftSide)" stroke="none" stroke-width="0.38" />
+</g>
+<g transform="matrix(3.182 1.2580000000000002 -2.183 1.776 1253 1013.415625)" >
+<circle cx="0" cy="0" r="5" fill="url(#shaftSide)" stroke="none" stroke-width="0.38" />
+</g>
+<g transform="matrix(3.182 1.2580000000000002 -2.183 1.776 1253 1007.98125)" >
+<circle cx="0" cy="0" r="5" fill="url(#shaftSide)" stroke="none" stroke-width="0.38" />
+</g>
+<g transform="matrix(3.182 1.2580000000000002 -2.183 1.776 1253 1002.546875)" >
+<circle cx="0" cy="0" r="5" fill="url(#shaftSide)" stroke="none" stroke-width="0.38" />
+</g>
+<g transform="matrix(3.182 1.2580000000000002 -2.183 1.776 1253 997.1125)" >
+<circle cx="0" cy="0" r="5" fill="url(#shaftSide)" stroke="none" stroke-width="0.38" />
+</g>
+<g transform="matrix(3.182 1.2580000000000002 -2.183 1.776 1253 991.678125)" >
+<circle cx="0" cy="0" r="5" fill="url(#shaftSide)" stroke="none" stroke-width="0.38" />
+</g>
+<g transform="matrix(3.182 1.2580000000000002 -2.183 1.776 1253 986.24375)" >
+<circle cx="0" cy="0" r="5" fill="url(#shaftSide)" stroke="none" stroke-width="0.38" />
+</g>
+<g transform="matrix(3.182 1.2580000000000002 -2.183 1.776 1253 980.809375)" >
+<circle cx="0" cy="0" r="5" fill="url(#shaftSide)" stroke="none" stroke-width="0.38" />
+</g>
+<g transform="matrix(3.182 1.2580000000000002 -2.183 1.776 1253 975.375)" >
+<circle cx="0" cy="0" r="5" fill="url(#shaftSide)" stroke="none" stroke-width="0.38" />
+</g>
+<g transform="matrix(3.182 1.2580000000000002 -2.183 1.776 1253 969.940625)" >
+<circle cx="0" cy="0" r="5" fill="url(#shaftSide)" stroke="none" stroke-width="0.38" />
+</g>
+<g transform="matrix(3.182 1.2580000000000002 -2.183 1.776 1253 964.50625)" >
+<circle cx="0" cy="0" r="5" fill="url(#shaftSide)" stroke="none" stroke-width="0.38" />
+</g>
+<g transform="matrix(3.182 1.2580000000000002 -2.183 1.776 1253 959.071875)" >
+<circle cx="0" cy="0" r="5" fill="url(#shaftSide)" stroke="none" stroke-width="0.38" />
+</g>
+<g transform="matrix(3.182 1.2580000000000002 -2.183 1.776 1253 953.6375)" >
+<circle cx="0" cy="0" r="5" fill="url(#shaftSide)" stroke="none" stroke-width="0.38" />
+</g>
+<g transform="matrix(3.182 1.2580000000000002 -2.183 1.776 1253 948.203125)" >
+<circle cx="0" cy="0" r="5" fill="url(#shaftSide)" stroke="none" stroke-width="0.38" />
+</g>
+<g transform="matrix(3.182 1.2580000000000002 -2.183 1.776 1253 942.76875)" >
+<circle cx="0" cy="0" r="5" fill="url(#shaftSide)" stroke="none" stroke-width="0.38" />
+</g>
+<g transform="matrix(3.182 1.2580000000000002 -2.183 1.776 1253 937.334375)" >
+<circle cx="0" cy="0" r="5" fill="url(#shaftSide)" stroke="none" stroke-width="0.38" />
+</g>
+<g transform="matrix(3.182 1.2580000000000002 -2.183 1.776 1253 931.9)" >
+<circle cx="0" cy="0" r="5" fill="url(#shaftSide)" stroke="none" stroke-width="0.38" />
+</g>
+<g transform="matrix(3.182 1.2580000000000002 -2.183 1.776 1253 931.9)" >
+<circle cx="0" cy="0" r="5" fill="url(#steel)" stroke="#193646" stroke-width="0.4" />
+</g>
+<g transform="matrix(3.182 1.2580000000000002 -2.183 1.776 1253 931.9)" >
+<rect x="-42" y="-42" width="124" height="84" rx="6" fill="url(#shellW)" stroke="none" stroke-width="0.43" />
+</g>
+<g transform="matrix(3.182 1.2580000000000002 -2.183 1.776 1253 928.2)" >
+<rect x="-42" y="-42" width="124" height="84" rx="6" fill="url(#shellW)" stroke="none" stroke-width="0.43" />
+</g>
+<g transform="matrix(3.182 1.2580000000000002 -2.183 1.776 1253 924.5)" >
+<rect x="-42" y="-42" width="124" height="84" rx="6" fill="url(#shellW)" stroke="none" stroke-width="0.43" />
+</g>
+<g transform="matrix(3.182 1.2580000000000002 -2.183 1.776 1253 920.8)" >
+<rect x="-42" y="-42" width="124" height="84" rx="6" fill="url(#shellW)" stroke="none" stroke-width="0.43" />
+</g>
+<g transform="matrix(3.182 1.2580000000000002 -2.183 1.776 1253 917.1)" >
+<rect x="-42" y="-42" width="124" height="84" rx="6" fill="url(#shellW)" stroke="none" stroke-width="0.43" />
+</g>
+<g transform="matrix(3.182 1.2580000000000002 -2.183 1.776 1253 913.4)" >
+<rect x="-42" y="-42" width="124" height="84" rx="6" fill="url(#shellW)" stroke="none" stroke-width="0.43" />
+</g>
+<g transform="matrix(3.182 1.2580000000000002 -2.183 1.776 1253 909.7)" >
+<rect x="-42" y="-42" width="124" height="84" rx="6" fill="url(#shellW)" stroke="none" stroke-width="0.43" />
+</g>
+<g transform="matrix(3.182 1.2580000000000002 -2.183 1.776 1253 906)" >
+<rect x="-42" y="-42" width="124" height="84" rx="6" fill="url(#shellW)" stroke="none" stroke-width="0.43" />
+</g>
+<g transform="matrix(3.182 1.2580000000000002 -2.183 1.776 1253 902.3)" >
+<rect x="-42" y="-42" width="124" height="84" rx="6" fill="url(#face)" stroke="#05796f" stroke-width="0.43" />
+</g>
+<g transform="matrix(3.182 1.2580000000000002 -2.183 1.776 1253 902.3)" >
+<circle cx="-36" cy="36" r="5" fill="url(#steel)" stroke="#193646" stroke-width="0.48" />
+<circle cx="-36" cy="36" r="2.25" fill="url(#deep)" stroke="#193646" stroke-width="0.28" />
+<circle cx="-36" cy="36" r="1.44" fill="#0f2c35" stroke="none" stroke-width="0.38" />
+<path d="M-37.755 36a1.7550000000000001 1.7550000000000001 0 0 1 3.5100000000000002 0" fill="none" stroke="#c6dbe1" stroke-width="0.23" />
+<circle cx="-36" cy="-36" r="5" fill="url(#steel)" stroke="#193646" stroke-width="0.48" />
+<circle cx="-36" cy="-36" r="2.25" fill="url(#deep)" stroke="#193646" stroke-width="0.28" />
+<circle cx="-36" cy="-36" r="1.44" fill="#0f2c35" stroke="none" stroke-width="0.38" />
+<path d="M-37.755 -36a1.7550000000000001 1.7550000000000001 0 0 1 3.5100000000000002 0" fill="none" stroke="#c6dbe1" stroke-width="0.23" />
+<circle cx="76" cy="36" r="5" fill="url(#steel)" stroke="#193646" stroke-width="0.48" />
+<circle cx="76" cy="36" r="2.25" fill="url(#deep)" stroke="#193646" stroke-width="0.28" />
+<circle cx="76" cy="36" r="1.44" fill="#0f2c35" stroke="none" stroke-width="0.38" />
+<path d="M74.245 36a1.7550000000000001 1.7550000000000001 0 0 1 3.5100000000000002 0" fill="none" stroke="#c6dbe1" stroke-width="0.23" />
+<circle cx="76" cy="-36" r="5" fill="url(#steel)" stroke="#193646" stroke-width="0.48" />
+<circle cx="76" cy="-36" r="2.25" fill="url(#deep)" stroke="#193646" stroke-width="0.28" />
+<circle cx="76" cy="-36" r="1.44" fill="#0f2c35" stroke="none" stroke-width="0.38" />
+<path d="M74.245 -36a1.7550000000000001 1.7550000000000001 0 0 1 3.5100000000000002 0" fill="none" stroke="#c6dbe1" stroke-width="0.23" />
+</g>
+<g transform="matrix(3.182 1.2580000000000002 -2.183 1.776 1253 902.3)" >
+<use href="#h" fill="url(#shellH)" stroke="#193646" stroke-width="0.55" />
+</g>
+<g transform="matrix(3.182 1.2580000000000002 -2.183 1.776 1253 896.9829629629629)" >
+<use href="#h" fill="url(#shellH)" stroke="none" stroke-width="0.4" />
+</g>
+<g transform="matrix(3.182 1.2580000000000002 -2.183 1.776 1253 891.6659259259259)" >
+<use href="#h" fill="url(#shellH)" stroke="none" stroke-width="0.4" />
+</g>
+<g transform="matrix(3.182 1.2580000000000002 -2.183 1.776 1253 886.3488888888888)" >
+<use href="#h" fill="url(#shellH)" stroke="none" stroke-width="0.4" />
+</g>
+<g transform="matrix(3.182 1.2580000000000002 -2.183 1.776 1253 881.0318518518518)" >
+<use href="#h" fill="url(#shellH)" stroke="none" stroke-width="0.4" />
+</g>
+<g transform="matrix(3.182 1.2580000000000002 -2.183 1.776 1253 875.7148148148149)" >
+<use href="#h" fill="url(#shellH)" stroke="none" stroke-width="0.4" />
+</g>
+<g transform="matrix(3.182 1.2580000000000002 -2.183 1.776 1253 870.3977777777777)" >
+<use href="#h" fill="url(#shellH)" stroke="none" stroke-width="0.4" />
+</g>
+<g transform="matrix(3.182 1.2580000000000002 -2.183 1.776 1253 865.0807407407408)" >
+<use href="#h" fill="url(#shellH)" stroke="none" stroke-width="0.4" />
+</g>
+<g transform="matrix(3.182 1.2580000000000002 -2.183 1.776 1253 859.7637037037036)" >
+<use href="#h" fill="url(#shellH)" stroke="none" stroke-width="0.4" />
+</g>
+<g transform="matrix(3.182 1.2580000000000002 -2.183 1.776 1253 854.4466666666667)" >
+<use href="#h" fill="url(#shellH)" stroke="none" stroke-width="0.4" />
+</g>
+<g transform="matrix(3.182 1.2580000000000002 -2.183 1.776 1253 849.1296296296297)" >
+<use href="#h" fill="url(#shellH)" stroke="none" stroke-width="0.4" />
+</g>
+<g transform="matrix(3.182 1.2580000000000002 -2.183 1.776 1253 843.8125925925926)" >
+<use href="#h" fill="url(#shellH)" stroke="none" stroke-width="0.4" />
+</g>
+<g transform="matrix(3.182 1.2580000000000002 -2.183 1.776 1253 838.4955555555555)" >
+<use href="#h" fill="url(#shellH)" stroke="none" stroke-width="0.4" />
+</g>
+<g transform="matrix(3.182 1.2580000000000002 -2.183 1.776 1253 833.1785185185186)" >
+<use href="#h" fill="url(#shellH)" stroke="none" stroke-width="0.4" />
+</g>
+<g transform="matrix(3.182 1.2580000000000002 -2.183 1.776 1253 827.8614814814815)" >
+<use href="#h" fill="url(#shellH)" stroke="none" stroke-width="0.4" />
+</g>
+<g transform="matrix(3.182 1.2580000000000002 -2.183 1.776 1253 822.5444444444445)" >
+<use href="#h" fill="url(#shellH)" stroke="none" stroke-width="0.4" />
+</g>
+<g transform="matrix(3.182 1.2580000000000002 -2.183 1.776 1253 817.2274074074074)" >
+<use href="#h" fill="url(#shellH)" stroke="none" stroke-width="0.4" />
+</g>
+<g transform="matrix(3.182 1.2580000000000002 -2.183 1.776 1253 811.9103703703704)" >
+<use href="#h" fill="url(#shellH)" stroke="none" stroke-width="0.4" />
+</g>
+<g transform="matrix(3.182 1.2580000000000002 -2.183 1.776 1253 806.5933333333334)" >
+<use href="#h" fill="url(#shellH)" stroke="none" stroke-width="0.4" />
+</g>
+<g transform="matrix(3.182 1.2580000000000002 -2.183 1.776 1253 801.2762962962963)" >
+<use href="#h" fill="url(#shellH)" stroke="none" stroke-width="0.4" />
+</g>
+<g transform="matrix(3.182 1.2580000000000002 -2.183 1.776 1253 795.9592592592593)" >
+<use href="#h" fill="url(#shellH)" stroke="none" stroke-width="0.4" />
+</g>
+<g transform="matrix(3.182 1.2580000000000002 -2.183 1.776 1253 790.6422222222222)" >
+<use href="#h" fill="url(#shellH)" stroke="none" stroke-width="0.4" />
+</g>
+<g transform="matrix(3.182 1.2580000000000002 -2.183 1.776 1253 785.3251851851852)" >
+<use href="#h" fill="url(#shellH)" stroke="none" stroke-width="0.4" />
+</g>
+<g transform="matrix(3.182 1.2580000000000002 -2.183 1.776 1253 780.0081481481482)" >
+<use href="#h" fill="url(#shellH)" stroke="none" stroke-width="0.4" />
+</g>
+<g transform="matrix(3.182 1.2580000000000002 -2.183 1.776 1253 774.6911111111111)" >
+<use href="#h" fill="url(#shellH)" stroke="none" stroke-width="0.4" />
+</g>
+<g transform="matrix(3.182 1.2580000000000002 -2.183 1.776 1253 769.3740740740741)" >
+<use href="#h" fill="url(#shellH)" stroke="none" stroke-width="0.4" />
+</g>
+<g transform="matrix(3.182 1.2580000000000002 -2.183 1.776 1253 764.057037037037)" >
+<use href="#h" fill="url(#shellH)" stroke="none" stroke-width="0.4" />
+</g>
+<g transform="matrix(3.182 1.2580000000000002 -2.183 1.776 1253 758.74)" >
+<use href="#h" fill="url(#shellH)" stroke="none" stroke-width="0.4" />
+</g>
+<g transform="matrix(3.182 1.2580000000000002 -2.183 1.776 1253 753.422962962963)" >
+<use href="#h" fill="url(#shellH)" stroke="none" stroke-width="0.4" />
+</g>
+<g transform="matrix(3.182 1.2580000000000002 -2.183 1.776 1253 748.1059259259259)" >
+<use href="#h" fill="url(#shellH)" stroke="none" stroke-width="0.4" />
+</g>
+<g transform="matrix(3.182 1.2580000000000002 -2.183 1.776 1253 742.7888888888889)" >
+<use href="#h" fill="url(#shellH)" stroke="none" stroke-width="0.4" />
+</g>
+<g transform="matrix(3.182 1.2580000000000002 -2.183 1.776 1253 737.4718518518519)" >
+<use href="#h" fill="url(#shellH)" stroke="none" stroke-width="0.4" />
+</g>
+<g transform="matrix(3.182 1.2580000000000002 -2.183 1.776 1253 732.1548148148148)" >
+<use href="#h" fill="url(#shellH)" stroke="none" stroke-width="0.4" />
+</g>
+<g transform="matrix(3.182 1.2580000000000002 -2.183 1.776 1253 726.8377777777778)" >
+<use href="#h" fill="url(#shellH)" stroke="none" stroke-width="0.4" />
+</g>
+<g transform="matrix(3.182 1.2580000000000002 -2.183 1.776 1253 721.5207407407407)" >
+<use href="#h" fill="url(#shellH)" stroke="none" stroke-width="0.4" />
+</g>
+<g transform="matrix(3.182 1.2580000000000002 -2.183 1.776 1253 716.2037037037037)" >
+<use href="#h" fill="url(#shellH)" stroke="none" stroke-width="0.4" />
+</g>
+<g transform="matrix(3.182 1.2580000000000002 -2.183 1.776 1253 710.8866666666667)" >
+<use href="#h" fill="url(#shellH)" stroke="none" stroke-width="0.4" />
+</g>
+<g transform="matrix(3.182 1.2580000000000002 -2.183 1.776 1253 705.5696296296296)" >
+<use href="#h" fill="url(#shellH)" stroke="none" stroke-width="0.4" />
+</g>
+<g transform="matrix(3.182 1.2580000000000002 -2.183 1.776 1253 700.2525925925926)" >
+<use href="#h" fill="url(#shellH)" stroke="none" stroke-width="0.4" />
+</g>
+<g transform="matrix(3.182 1.2580000000000002 -2.183 1.776 1253 694.9355555555555)" >
+<use href="#h" fill="url(#shellH)" stroke="none" stroke-width="0.4" />
+</g>
+<g transform="matrix(3.182 1.2580000000000002 -2.183 1.776 1253 689.6185185185185)" >
+<use href="#h" fill="url(#shellH)" stroke="none" stroke-width="0.4" />
+</g>
+<g transform="matrix(3.182 1.2580000000000002 -2.183 1.776 1253 684.3014814814815)" >
+<use href="#h" fill="url(#shellH)" stroke="none" stroke-width="0.4" />
+</g>
+<g transform="matrix(3.182 1.2580000000000002 -2.183 1.776 1253 678.9844444444444)" >
+<use href="#h" fill="url(#shellH)" stroke="none" stroke-width="0.4" />
+</g>
+<g transform="matrix(3.182 1.2580000000000002 -2.183 1.776 1253 673.6674074074074)" >
+<use href="#h" fill="url(#shellH)" stroke="none" stroke-width="0.4" />
+</g>
+<g transform="matrix(3.182 1.2580000000000002 -2.183 1.776 1253 668.3503703703703)" >
+<use href="#h" fill="url(#shellH)" stroke="none" stroke-width="0.4" />
+</g>
+<g transform="matrix(3.182 1.2580000000000002 -2.183 1.776 1253 663.0333333333333)" >
+<use href="#h" fill="url(#shellH)" stroke="none" stroke-width="0.4" />
+</g>
+<g transform="matrix(3.182 1.2580000000000002 -2.183 1.776 1253 657.7162962962963)" >
+<use href="#h" fill="url(#shellH)" stroke="none" stroke-width="0.4" />
+</g>
+<g transform="matrix(3.182 1.2580000000000002 -2.183 1.776 1253 652.3992592592592)" >
+<use href="#h" fill="url(#shellH)" stroke="none" stroke-width="0.4" />
+</g>
+<g transform="matrix(3.182 1.2580000000000002 -2.183 1.776 1253 647.0822222222222)" >
+<use href="#h" fill="url(#shellH)" stroke="none" stroke-width="0.4" />
+</g>
+<g transform="matrix(3.182 1.2580000000000002 -2.183 1.776 1253 641.7651851851851)" >
+<use href="#h" fill="url(#shellH)" stroke="none" stroke-width="0.4" />
+</g>
+<g transform="matrix(3.182 1.2580000000000002 -2.183 1.776 1253 636.4481481481482)" >
+<use href="#h" fill="url(#shellH)" stroke="none" stroke-width="0.4" />
+</g>
+<g transform="matrix(3.182 1.2580000000000002 -2.183 1.776 1253 631.1311111111111)" >
+<use href="#h" fill="url(#shellH)" stroke="none" stroke-width="0.4" />
+</g>
+<g transform="matrix(3.182 1.2580000000000002 -2.183 1.776 1253 625.814074074074)" >
+<use href="#h" fill="url(#shellH)" stroke="none" stroke-width="0.4" />
+</g>
+<g transform="matrix(3.182 1.2580000000000002 -2.183 1.776 1253 620.497037037037)" >
+<use href="#h" fill="url(#shellH)" stroke="none" stroke-width="0.4" />
+</g>
+<g transform="matrix(3.182 1.2580000000000002 -2.183 1.776 1253 615.18)" >
+<use href="#h" fill="url(#shellH)" stroke="none" stroke-width="0.4" />
+</g>
+<g transform="matrix(3.182 1.2580000000000002 -2.183 1.776 1253 609.8629629629629)" >
+<use href="#h" fill="url(#shellH)" stroke="none" stroke-width="0.4" />
+</g>
+<g transform="matrix(3.182 1.2580000000000002 -2.183 1.776 1253 604.5459259259259)" >
+<use href="#h" fill="url(#shellH)" stroke="none" stroke-width="0.4" />
+</g>
+<g transform="matrix(3.182 1.2580000000000002 -2.183 1.776 1253 599.2288888888888)" >
+<use href="#h" fill="url(#shellH)" stroke="none" stroke-width="0.4" />
+</g>
+<g transform="matrix(3.182 1.2580000000000002 -2.183 1.776 1253 593.9118518518518)" >
+<use href="#h" fill="url(#shellH)" stroke="none" stroke-width="0.4" />
+</g>
+<g transform="matrix(3.182 1.2580000000000002 -2.183 1.776 1253 588.5948148148148)" >
+<use href="#h" fill="url(#shellH)" stroke="none" stroke-width="0.4" />
+</g>
+<g transform="matrix(3.182 1.2580000000000002 -2.183 1.776 1253 583.2777777777777)" >
+<use href="#h" fill="url(#shellH)" stroke="none" stroke-width="0.4" />
+</g>
+<g transform="matrix(3.182 1.2580000000000002 -2.183 1.776 1253 577.9607407407407)" >
+<use href="#h" fill="url(#shellH)" stroke="none" stroke-width="0.4" />
+</g>
+<g transform="matrix(3.182 1.2580000000000002 -2.183 1.776 1253 572.6437037037037)" >
+<use href="#h" fill="url(#shellH)" stroke="none" stroke-width="0.4" />
+</g>
+<g transform="matrix(3.182 1.2580000000000002 -2.183 1.776 1253 567.3266666666666)" >
+<use href="#h" fill="url(#shellH)" stroke="none" stroke-width="0.4" />
+</g>
+<g transform="matrix(3.182 1.2580000000000002 -2.183 1.776 1253 562.0096296296297)" >
+<use href="#h" fill="url(#shellH)" stroke="none" stroke-width="0.4" />
+</g>
+<g transform="matrix(3.182 1.2580000000000002 -2.183 1.776 1253 556.6925925925925)" >
+<use href="#h" fill="url(#shellH)" stroke="none" stroke-width="0.4" />
+</g>
+<g transform="matrix(3.182 1.2580000000000002 -2.183 1.776 1253 551.3755555555556)" >
+<use href="#h" fill="url(#shellH)" stroke="none" stroke-width="0.4" />
+</g>
+<g transform="matrix(3.182 1.2580000000000002 -2.183 1.776 1253 546.0585185185184)" >
+<use href="#h" fill="url(#shellH)" stroke="none" stroke-width="0.4" />
+</g>
+<g transform="matrix(3.182 1.2580000000000002 -2.183 1.776 1253 540.7414814814815)" >
+<use href="#h" fill="url(#shellH)" stroke="none" stroke-width="0.4" />
+</g>
+<g transform="matrix(3.182 1.2580000000000002 -2.183 1.776 1253 535.4244444444444)" >
+<use href="#h" fill="url(#shellH)" stroke="none" stroke-width="0.4" />
+</g>
+<g transform="matrix(3.182 1.2580000000000002 -2.183 1.776 1253 530.1074074074074)" >
+<use href="#h" fill="url(#shellH)" stroke="none" stroke-width="0.4" />
+</g>
+<g transform="matrix(3.182 1.2580000000000002 -2.183 1.776 1253 524.7903703703704)" >
+<use href="#h" fill="url(#shellH)" stroke="none" stroke-width="0.4" />
+</g>
+<g transform="matrix(3.182 1.2580000000000002 -2.183 1.776 1253 519.4733333333332)" >
+<use href="#h" fill="url(#shellH)" stroke="none" stroke-width="0.4" />
+</g>
+<g transform="matrix(3.182 1.2580000000000002 -2.183 1.776 1253 514.1562962962962)" >
+<use href="#h" fill="url(#shellH)" stroke="none" stroke-width="0.4" />
+</g>
+<g transform="matrix(3.182 1.2580000000000002 -2.183 1.776 1253 508.8392592592592)" >
+<use href="#h" fill="url(#shellH)" stroke="none" stroke-width="0.4" />
+</g>
+<g transform="matrix(3.182 1.2580000000000002 -2.183 1.776 1253 503.52222222222224)" >
+<use href="#h" fill="url(#shellH)" stroke="none" stroke-width="0.4" />
+</g>
+<g transform="matrix(3.182 1.2580000000000002 -2.183 1.776 1253 498.20518518518514)" >
+<use href="#h" fill="url(#shellH)" stroke="none" stroke-width="0.4" />
+</g>
+<g transform="matrix(3.182 1.2580000000000002 -2.183 1.776 1253 492.8881481481481)" >
+<use href="#h" fill="url(#shellH)" stroke="none" stroke-width="0.4" />
+</g>
+<g transform="matrix(3.182 1.2580000000000002 -2.183 1.776 1253 487.57111111111107)" >
+<use href="#h" fill="url(#shellH)" stroke="none" stroke-width="0.4" />
+</g>
+<g transform="matrix(3.182 1.2580000000000002 -2.183 1.776 1253 482.254074074074)" >
+<use href="#h" fill="url(#shellH)" stroke="none" stroke-width="0.4" />
+</g>
+<g transform="matrix(3.182 1.2580000000000002 -2.183 1.776 1253 476.93703703703704)" >
+<use href="#h" fill="url(#shellH)" stroke="none" stroke-width="0.4" />
+</g>
+<g transform="matrix(3.182 1.2580000000000002 -2.183 1.776 1253 471.62)" >
+<use href="#h" fill="url(#shellH)" stroke="none" stroke-width="0.4" />
+</g>
+<g transform="matrix(3.182 1.2580000000000002 -2.183 1.776 1253 471.61999999999995)" >
+<use href="#h" fill="url(#face)" stroke="#193646" stroke-width="0.5" />
+</g>
+<path d="M1394.969,1056.0720000000001 Q1347.239,1037.202 1347.239,859.602 L1369.069,841.842 Q1369.069,1033.202 1399.969,1051.0720000000001Z" fill="url(#shellH)" stroke="#115451" stroke-width="1.2" />
+<path d="M1083.318,924.944 Q1111.956,936.266 1111.956,817.866 L1127.237,805.434 Q1127.237,932.266 1086.818,921.444Z" fill="url(#shellH)" stroke="#115451" stroke-width="1.2" />
+<g transform="matrix(3.182 1.2580000000000002 -2.183 1.776 1253 491.59999999999997)" >
+<use href="#h" fill="none" stroke="#9bcfc2" stroke-width="0.32" />
+</g>
+<g transform="matrix(3.182,1.2580000000000002,0,3.7,1161.314,954.692)" >
+<rect x="-13" y="-8" width="26" height="16" rx="2" fill="url(#deep)" stroke="#193646" stroke-width="0.4" />
+<rect x="-12" y="-7" width="24" height="14" rx="1.3" fill="url(#steel)" stroke="#193646" stroke-width="0.32" />
+</g>
+<g transform="matrix(3.182,1.2580000000000002,0,3.7,1161.314,614.2919999999999)" >
+<rect x="-13" y="-8" width="26" height="16" rx="2" fill="url(#deep)" stroke="#193646" stroke-width="0.4" />
+<rect x="-12" y="-7" width="24" height="14" rx="1.3" fill="url(#steel)" stroke="#193646" stroke-width="0.32" />
+</g>
+<g transform="matrix(3.182 1.2580000000000002 -2.183 1.776 1253 473.09999999999997)" >
+<use href="#h" fill="none" stroke="#b4e4d7" stroke-width="0.4" />
+</g>
+<g transform="matrix(2.917894 1.1535860000000002 -2.001811 1.628592 1256.182 474.358)" >
+<use href="#h" fill="url(#darkH)" stroke="#193646" stroke-width="0.48" />
+</g>
+<g transform="matrix(3.0547199999999997 1.20768 -2.0956799999999998 1.70496 1253 473.09999999999997)" >
+<use href="#h" fill="none" stroke="#05796f" stroke-width="0.6" />
+</g>
+<g transform="matrix(3.182 1.2580000000000002 -2.183 1.776 1253 473.09999999999997)" >
+<path d="M-18 -30H18V30H-18Z" fill="url(#steel)" stroke="#193646" stroke-width="0.35" />
+<circle cx="0" cy="0" r="16" fill="#286450" stroke="#193646" stroke-width="0.38" />
+<circle cx="0" cy="0" r="12" fill="none" stroke="#6baf82" stroke-width="0.2" />
+<rect x="-4" y="-13.1" width="8" height="4.2" rx="0.45" fill="url(#steel)" stroke="#193646" stroke-width="0.24" />
+<circle cx="-2" cy="-11" r="0.55" fill="url(#brass)" stroke="#193646" stroke-width="0.12" />
+<circle cx="0" cy="-11" r="0.55" fill="url(#brass)" stroke="#193646" stroke-width="0.12" />
+<circle cx="2" cy="-11" r="0.55" fill="url(#brass)" stroke="#193646" stroke-width="0.12" />
+<rect x="-4" y="8.9" width="8" height="4.2" rx="0.45" fill="url(#steel)" stroke="#193646" stroke-width="0.24" />
+<circle cx="-2" cy="11" r="0.55" fill="url(#brass)" stroke="#193646" stroke-width="0.12" />
+<circle cx="0" cy="11" r="0.55" fill="url(#brass)" stroke="#193646" stroke-width="0.12" />
+<circle cx="2" cy="11" r="0.55" fill="url(#brass)" stroke="#193646" stroke-width="0.12" />
+<rect x="-9" y="-4" width="4.3" height="7" rx="0.3" fill="#193646" stroke="#193646" stroke-width="0.25" />
+<rect x="-3" y="-4" width="4.3" height="7" rx="0.3" fill="#193646" stroke="#193646" stroke-width="0.25" />
+<rect x="7" y="-4" width="4.3" height="7" rx="0.3" fill="#193646" stroke="#193646" stroke-width="0.25" />
+<circle cx="-26" cy="-23" r="2" fill="url(#deep)" stroke="#193646" stroke-width="0.28" />
+<circle cx="-26" cy="-23" r="1.28" fill="#0f2c35" stroke="none" stroke-width="0.38" />
+<path d="M-27.56 -23a1.56 1.56 0 0 1 3.12 0" fill="none" stroke="#c6dbe1" stroke-width="0.23" />
+<circle cx="-27" cy="23" r="2" fill="url(#deep)" stroke="#193646" stroke-width="0.28" />
+<circle cx="-27" cy="23" r="1.28" fill="#0f2c35" stroke="none" stroke-width="0.38" />
+<path d="M-28.56 23a1.56 1.56 0 0 1 3.12 0" fill="none" stroke="#c6dbe1" stroke-width="0.23" />
+<circle cx="10" cy="30" r="2" fill="url(#deep)" stroke="#193646" stroke-width="0.28" />
+<circle cx="10" cy="30" r="1.28" fill="#0f2c35" stroke="none" stroke-width="0.38" />
+<path d="M8.44 30a1.56 1.56 0 0 1 3.12 0" fill="none" stroke="#c6dbe1" stroke-width="0.23" />
+<circle cx="10" cy="-30" r="2" fill="url(#deep)" stroke="#193646" stroke-width="0.28" />
+<circle cx="10" cy="-30" r="1.28" fill="#0f2c35" stroke="none" stroke-width="0.38" />
+<path d="M8.44 -30a1.56 1.56 0 0 1 3.12 0" fill="none" stroke="#c6dbe1" stroke-width="0.23" />
+<circle cx="74" cy="15" r="2" fill="url(#deep)" stroke="#193646" stroke-width="0.28" />
+<circle cx="74" cy="15" r="1.28" fill="#0f2c35" stroke="none" stroke-width="0.38" />
+<path d="M72.44 15a1.56 1.56 0 0 1 3.12 0" fill="none" stroke="#c6dbe1" stroke-width="0.23" />
+<circle cx="74" cy="-15" r="2" fill="url(#deep)" stroke="#193646" stroke-width="0.28" />
+<circle cx="74" cy="-15" r="1.28" fill="#0f2c35" stroke="none" stroke-width="0.38" />
+<path d="M72.44 -15a1.56 1.56 0 0 1 3.12 0" fill="none" stroke="#c6dbe1" stroke-width="0.23" />
+<path d="M26 0H66" fill="none" stroke="#9eccbf" stroke-width="0.32" stroke-dasharray="2 1.6"/>
+<path d="M50 -8h12M50 8h12" fill="none" stroke="#ebc282" stroke-width="0.8" />
+</g>
+<g transform="matrix(3.182,1.2580000000000002,0,3.7,1267.504,847.096)" >
+<rect x="-16" y="-21" width="32" height="42" rx="4" fill="url(#skin)" stroke="#193646" stroke-width="0.54" />
+<rect x="-14" y="-19" width="28" height="38" rx="3" fill="#15505a" stroke="#193646" stroke-width="0.35" />
+<rect x="-12.4" y="-15" width="24.8" height="30" rx="2.7" fill="url(#brass)" stroke="#193646" stroke-width="0.38" />
+<rect x="-10.6" y="-9" width="9.7" height="18" rx="1" fill="url(#deep)" stroke="#193646" stroke-width="0.27" />
+<circle cx="-7.85" cy="-3.4" r="1" fill="url(#brass)" stroke="#ac521b" stroke-width="0.15" />
+<circle cx="-7.85" cy="3.4" r="1" fill="url(#brass)" stroke="#ac521b" stroke-width="0.15" />
+<circle cx="-3.65" cy="-3.4" r="1" fill="url(#brass)" stroke="#ac521b" stroke-width="0.15" />
+<circle cx="-3.65" cy="3.4" r="1" fill="url(#brass)" stroke="#ac521b" stroke-width="0.15" />
+<rect x="-7.75" y="-9" width="2" height="1.7" rx="0.2" fill="#b7e8da" stroke="none" stroke-width="0.36" />
+<rect x="0.9000000000000004" y="-9" width="9.7" height="18" rx="1" fill="url(#deep)" stroke="#193646" stroke-width="0.27" />
+<circle cx="3.65" cy="-3.4" r="1" fill="url(#brass)" stroke="#ac521b" stroke-width="0.15" />
+<circle cx="3.65" cy="3.4" r="1" fill="url(#brass)" stroke="#ac521b" stroke-width="0.15" />
+<circle cx="7.85" cy="-3.4" r="1" fill="url(#brass)" stroke="#ac521b" stroke-width="0.15" />
+<circle cx="7.85" cy="3.4" r="1" fill="url(#brass)" stroke="#ac521b" stroke-width="0.15" />
+<rect x="4.55" y="-9" width="2" height="1.7" rx="0.2" fill="#b7e8da" stroke="none" stroke-width="0.36" />
+</g>
+<g transform="matrix(3.182 1.2580000000000002 0 3.7 1150.769 788.784)" >
+<text x="0" y="0" font-size="6.8" font-weight="700" fill="#c4efe0" text-anchor="middle" letter-spacing="1.2">S1  R</text>
+<path d="M-12 3L12 3" fill="none" stroke="#c4efe0" stroke-width="0.35" />
+</g>
+<path d="M1121.4279999999999 468.58599999999996L1121.4279999999999 327.986" fill="none" stroke="#526c79" stroke-width="1.5" stroke-dasharray="7 5"/>
+<path d="M1450.358 593.3499999999999L1450.358 452.75" fill="none" stroke="#526c79" stroke-width="1.5" stroke-dasharray="7 5"/>
+<path d="M1516.033 532.226L1516.033 391.626" fill="none" stroke="#526c79" stroke-width="1.5" stroke-dasharray="7 5"/>
+<g transform="matrix(3.182 1.2580000000000002 -2.183 1.776 1253 332.5)" >
+<use href="#h" fill="url(#shellW)" stroke="#193646" stroke-width="0.55" />
+</g>
+<g transform="matrix(3.182 1.2580000000000002 -2.183 1.776 1253 327.68999999999994)" >
+<use href="#h" fill="url(#shellW)" stroke="none" stroke-width="0.4" />
+</g>
+<g transform="matrix(3.182 1.2580000000000002 -2.183 1.776 1253 322.88)" >
+<use href="#h" fill="url(#shellW)" stroke="none" stroke-width="0.4" />
+</g>
+<g transform="matrix(3.182 1.2580000000000002 -2.183 1.776 1253 322.88)" >
+<use href="#h" fill="#75c4b5" stroke="#193646" stroke-width="0.5" />
+</g>
+<g transform="matrix(2.9910799999999997 1.1825200000000002 -2.0520199999999997 1.66944 1253 322.88)" >
+<use href="#h" fill="none" stroke="#488f81" stroke-width="0.36" />
+</g>
+<g transform="matrix(3.182 1.2580000000000002 -2.183 1.776 1253 322.88)" >
+<circle cx="-26" cy="-23" r="2" fill="url(#deep)" stroke="#193646" stroke-width="0.28" />
+<circle cx="-26" cy="-23" r="1.28" fill="#0f2c35" stroke="none" stroke-width="0.38" />
+<path d="M-27.56 -23a1.56 1.56 0 0 1 3.12 0" fill="none" stroke="#c6dbe1" stroke-width="0.23" />
+<circle cx="-27" cy="23" r="2" fill="url(#deep)" stroke="#193646" stroke-width="0.28" />
+<circle cx="-27" cy="23" r="1.28" fill="#0f2c35" stroke="none" stroke-width="0.38" />
+<path d="M-28.56 23a1.56 1.56 0 0 1 3.12 0" fill="none" stroke="#c6dbe1" stroke-width="0.23" />
+<circle cx="10" cy="30" r="2" fill="url(#deep)" stroke="#193646" stroke-width="0.28" />
+<circle cx="10" cy="30" r="1.28" fill="#0f2c35" stroke="none" stroke-width="0.38" />
+<path d="M8.44 30a1.56 1.56 0 0 1 3.12 0" fill="none" stroke="#c6dbe1" stroke-width="0.23" />
+<circle cx="10" cy="-30" r="2" fill="url(#deep)" stroke="#193646" stroke-width="0.28" />
+<circle cx="10" cy="-30" r="1.28" fill="#0f2c35" stroke="none" stroke-width="0.38" />
+<path d="M8.44 -30a1.56 1.56 0 0 1 3.12 0" fill="none" stroke="#c6dbe1" stroke-width="0.23" />
+<circle cx="74" cy="15" r="2" fill="url(#deep)" stroke="#193646" stroke-width="0.28" />
+<circle cx="74" cy="15" r="1.28" fill="#0f2c35" stroke="none" stroke-width="0.38" />
+<path d="M72.44 15a1.56 1.56 0 0 1 3.12 0" fill="none" stroke="#c6dbe1" stroke-width="0.23" />
+<circle cx="74" cy="-15" r="2" fill="url(#deep)" stroke="#193646" stroke-width="0.28" />
+<circle cx="74" cy="-15" r="1.28" fill="#0f2c35" stroke="none" stroke-width="0.38" />
+<path d="M72.44 -15a1.56 1.56 0 0 1 3.12 0" fill="none" stroke="#c6dbe1" stroke-width="0.23" />
+<text x="8" y="2" font-size="5" font-weight="700" fill="#05796f" text-anchor="middle" letter-spacing=".8">S1    /    R</text>
+</g>
+<path d="M1356.156 585.654L1356.156 470.954" fill="none" stroke="#e58335" stroke-width="4" marker-end="url(#m)"/>
+<path d="M1540 237 H1530 L1508.4850000000001 386.52" fill="none" stroke="#526c79" stroke-width="1.65" />
+<circle cx="1508.4850000000001" cy="386.52" r="4" fill="#05796f" stroke="#fcfbf6" stroke-width="1.4" />
+<text x="1552" y="243" font-size="20" font-weight="700" fill="#05796f" text-anchor="start" paint-order="stroke" stroke="#fcfbf6" stroke-width="5">Lift-off lid</text>
+<text x="1552" y="267" font-size="17.5" font-weight="400" fill="#526c79" text-anchor="start" paint-order="stroke" stroke="#fcfbf6" stroke-width="5">Dry service side</text>
+<path d="M1030 417 H1191.1779999999999 L1223.1779999999999 466.58799999999997" fill="none" stroke="#526c79" stroke-width="1.65" />
+<circle cx="1223.1779999999999" cy="466.58799999999997" r="4" fill="#05796f" stroke="#fcfbf6" stroke-width="1.4" />
+<text x="1018" y="423" font-size="20" font-weight="700" fill="#05796f" text-anchor="end" paint-order="stroke" stroke="#fcfbf6" stroke-width="5">Encoder</text>
+<text x="1018" y="447" font-size="17.5" font-weight="400" fill="#526c79" text-anchor="end" paint-order="stroke" stroke="#fcfbf6" stroke-width="5"></text>
+<path d="M1065 700 H1194.138 L1226.138 797.442" fill="none" stroke="#526c79" stroke-width="1.65" />
+<circle cx="1226.138" cy="797.442" r="4" fill="#05796f" stroke="#fcfbf6" stroke-width="1.4" />
+<text x="1053" y="706" font-size="20" font-weight="700" fill="#05796f" text-anchor="end" paint-order="stroke" stroke="#fcfbf6" stroke-width="5">Dry socket</text>
+<text x="1053" y="730" font-size="17.5" font-weight="400" fill="#526c79" text-anchor="end" paint-order="stroke" stroke="#fcfbf6" stroke-width="5">Two groups</text>
+<path d="M1477 1139 H1448.2440000000001 L1416.2440000000001 1061.844" fill="none" stroke="#526c79" stroke-width="1.65" />
+<circle cx="1416.2440000000001" cy="1061.844" r="4" fill="#05796f" stroke="#fcfbf6" stroke-width="1.4" />
+<text x="1489" y="1145" font-size="20" font-weight="700" fill="#05796f" text-anchor="start" paint-order="stroke" stroke="#fcfbf6" stroke-width="5">Sill and sleeve</text>
+<text x="1489" y="1169" font-size="17.5" font-weight="400" fill="#526c79" text-anchor="start" paint-order="stroke" stroke="#fcfbf6" stroke-width="5">Stock drops with disk</text>
+<text x="50" y="1283" font-size="23" font-weight="700" fill="#193646" text-anchor="start" >15 → 3 prints    /    Shell, lid and removable board cup</text>
+<text x="943" y="1283" font-size="23" font-weight="700" fill="#193646" text-anchor="start" >16 → 2 prints    /    Tapered shell and lift-off lid</text>
+<text x="50" y="1327" font-size="19" font-weight="400" fill="#526c79" text-anchor="start" >Removed from the hull. The saddle, hull pocket, rudder disk, deck and spar are omitted. Fastener locations are provisional.</text>
+</svg>

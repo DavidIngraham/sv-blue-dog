@@ -9,7 +9,7 @@ import argparse
 import json
 from pathlib import Path
 
-from projects.ais.analysis.arm_probe import WORK, measure
+from projects.vessel.sensors.ais.analysis.arm_probe import WORK, measure
 
 ACQUISITION = [
     "control",

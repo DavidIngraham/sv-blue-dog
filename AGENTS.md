@@ -132,9 +132,11 @@ evaluations; prefer native OpenSysML APIs for ordinary model operations.
 ## Source and generated outputs
 
 Keep maintained scripts in `tools/`, tests in `tests/` or their package, and
-reproducible review-specific checks in `reviews/<topic>/`. Do not author scripts
+reproducible study-specific checks in `studies/<topic>/`. Do not author scripts
 under ignored `build/` or `.tools/` directories. Generated browser assets may
 appear in build output when their maintained sources live elsewhere.
+Keep hardware-specific analysis, CAD, firmware and tests with their owning project.
+Use stable candidate directories for genuine alternatives. Preserve pre-build iterations in Git and identify manufactured hardware by a release tag and its exact configuration.
 Keep temporary analysis outputs in `build/analysis`; preserve accepted evidence
 with its provenance under `evidence/runs/`. Before cleanup, distinguish regenerated
 outputs from authored files and retained evidence; remove only inspected targets.

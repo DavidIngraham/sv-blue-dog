@@ -91,7 +91,7 @@ package BlueDogConfigurationUltrasonicWindW1C {
     dependency need from candidate to BlueDogRequirementsWind::windObservation;
     dependency cadence from candidate to BlueDogRequirementsWind::windSampleCadence;
     dependency endurance from candidate to BlueDogRequirementsWind::windSensingEndurance;
-    dependency responsibility from candidate to BlueDogArchitecture::WindSensing;
-    dependency integrationBoundary from candidate to BlueDogArchitecturePhysical::WindSensor;
-    dependency qualificationPlan from candidate to BlueDogVerificationRequirements::WindObservationVerification;
+    dependency responsibility from candidate to BlueDogRequirementsWind::windObservation;
+    dependency integrationBoundary from candidate to BlueDogScience::vessel::rotatingMast::wind;
+    dependency qualificationPlan from candidate to BlueDogRequirementsWind::WindObservationVerification;
 }

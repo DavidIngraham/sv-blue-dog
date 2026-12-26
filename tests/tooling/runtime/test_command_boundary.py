@@ -4,21 +4,21 @@ from pathlib import Path
 
 import pytest
 
-from tests.native_edits import replace_unique, set_values
+from tests.native_edits import replace_unique
 from tools.boat_analysis.model.runtime import (
     ROOT,
     model_snapshot,
     parse_model,
     scalar_calculation,
 )
-from tools.boat_analysis.science import science_model, verification_plan
+from tools.boat_analysis.science import implementation_map, science_model, verification_plan
 
 BOUNDARY = "BlueDogCommandBoundary::"
 SCIENCE = "BlueDogScience::"
 STATION = SCIENCE + "operations::shoreReview::station"
 VC1 = SCIENCE + "Core::vc1"
 
-# The acceptance fixture is intentionally independent of the model's path
+# The acceptance fixture is intentionally independent of the repository's path
 # metadata. An existing adapter can be just as wrong as a missing test.
 # Clause -> parent short ID, scoped check, owner, implementation and exercise.
 EXPECTED = {
@@ -27,14 +27,14 @@ EXPECTED = {
         "reviewDispatch",
         STATION + "::accessService",
         "shore/station/src/application.rs",
-        "shore/server/tests/fleet.py",
+        "shore/backend/tests/fleet.py",
     ),
     "localAcceptance": (
         "SC-030",
         "rejectReplay",
         VC1,
-        "shore/edge/src/lib.rs",
-        "shore/edge/tests/edge.rs",
+        "shore/gateway/src/lib.rs",
+        "shore/gateway/tests/edge.rs",
     ),
     "operatorFeedback": (
         "SC-030",
@@ -48,27 +48,27 @@ EXPECTED = {
         "isolateDemo",
         BOUNDARY + "SimulatedPath::craft",
         "shore/station/src/demo.rs",
-        "shore/server/tests/fleet.py",
+        "shore/backend/tests/fleet.py",
     ),
     "retainInhibit": (
         "SC-026",
         "restartInhibited",
         VC1,
-        "hull/firmware/src/bridge.rs",
-        "hull/firmware/tests/signed.rs",
+        "vessel/avionics/controller/firmware/src/bridge.rs",
+        "vessel/avionics/controller/firmware/tests/signed.rs",
     ),
     "activationSeparation": (
         "SC-011",
         "challengeActivation",
         SCIENCE + "vessel::core",
-        "shore/edge/src/journal.rs",
+        "shore/gateway/src/journal.rs",
         "shore/web/tests/station.mjs",
     ),
     "chartSeparation": (
         "SC-031",
         "challengeChart",
         STATION + "::chartPreparation",
-        "shore/edge/src/journal.rs",
+        "shore/gateway/src/journal.rs",
         "shore/web/tests/station.mjs",
     ),
     "projectionOnly": (
@@ -76,7 +76,7 @@ EXPECTED = {
         "challengeProjection",
         STATION + "::publication",
         "shore/station/src/public.rs",
-        "shore/server/tests/smoke.py",
+        "shore/backend/tests/smoke.py",
     ),
 }
 
@@ -115,23 +115,24 @@ def test_scoped_coverage(model):
 @pytest.mark.parametrize(
     "field,wrong,reason",
     [
-        ("exercise", "projects/shore/server/tests/station.mjs", "Wrong exercise"),
-        ("implementation", "projects/shore/edge/src/lib.rs", "Wrong implementation"),
+        ("exercise", "projects/shore/backend/tests/station.mjs", "Wrong exercise"),
+        ("implementation", "projects/shore/gateway/src/lib.rs", "Wrong implementation"),
         ("exercise", "projects/shore/web/tests/absent.mjs", "Missing exercise"),
     ],
 )
 def test_reject_misbound_activation_evidence(model, field, wrong, reason):
     """The identically named WASM framing helper is no activation procedure."""
-    sources = set_values(
-        model_snapshot(model),
-        {BOUNDARY + "challengeActivation::" + field: f'"{wrong}"'},
-    )
-    changed = parse_model(sources, strict=True)
+    bindings = implementation_map()["commands"]
+    bindings[BOUNDARY + "challengeActivation"][field] = wrong
     parent = "BlueDogScienceRequirements::firmwareService"
     scope = BOUNDARY + "activationSeparation"
-    row = verification_plan(changed)[parent]["scopes"][scope]
+    if reason.startswith("Missing"):
+        with pytest.raises(ValueError, match=reason):
+            verification_plan(model, bindings)
+        return
+    row = verification_plan(model, bindings)[parent]["scopes"][scope]
     with pytest.raises(AssertionError, match=reason):
-        assert_scope(changed, parent, scope, row)
+        assert_scope(model, parent, scope, row)
 
 
 def test_different_existing_procedure_is_not_coverage(model):
@@ -209,7 +210,27 @@ def test_deployment_and_channel_isolation(model):
         "Station::dispatch": ("CommandService", "Endpoint::commands"),
         "Endpoint::observations": ("Producer", "Station::telemetry"),
         "Station::publicFeed": ("Publication", "ControlPath::reader::feed"),
-        "SimulatedPath::simulator::controls": ("Experiment", "VirtualEndpoint::model"),
+        "SimulatedPath::plugin::experiment": (
+            "Experiment",
+            "SimulatedPath::simulator::controls",
+        ),
+        "SimulationStation::radio": (
+            "RadioEndpoint",
+            "SimulatedPath::simulator::shoreRadio",
+        ),
+        "VirtualEndpoint::radio": (
+            "RadioEndpoint",
+            "SimulatedPath::simulator::vesselRadio",
+        ),
+        "VirtualEndpoint::vesselHal": (
+            "DeviceHal",
+            "SimulatedPath::simulator::vesselIo",
+        ),
+        "SimulatedPath::windHead::hal": (
+            "DeviceHal",
+            "SimulatedPath::simulator::windIo",
+        ),
+        "VirtualEndpoint::windBus": ("WindClient", "SimulatedPath::windHead::uart"),
         "Maintenance::manager::release": (
             "BlueDogScienceUpdates::UpdateClient",
             "Maintenance::installedDevice::intake",
@@ -229,6 +250,15 @@ def test_information_direction_and_payloads(model):
         "CommandService": {
             "task": ("out", "SignedTask"),
             "receipt": ("in", "Disposition"),
+        },
+        "RadioEndpoint": {
+            "tx": ("out", "DatalinkFrame"),
+            "rx": ("in", "DatalinkFrame"),
+        },
+        "WindClient": {"request": ("out", "HeadRequest"), "reply": ("in", "HeadReply")},
+        "DeviceHal": {
+            "inputs": ("in", "DeviceInputs"),
+            "outputs": ("out", "DeviceOutputs"),
         },
         "Experiment": {
             "conditions": ("out", "Disturbance"),

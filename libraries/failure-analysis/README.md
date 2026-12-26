@@ -2,7 +2,7 @@
 
 An explicit SysML library project, independent of compiler registration:
 
-- `FailureAnalysis.sysml`: qualitative events, executable AND/OR gates and failure reviews.
+- `FailureAnalysis.sysml`: qualitative events, executable AND/OR gates and failure studies.
 - `ReviewRows.sysml`: the independent `FailureAnalysisViews::ReviewRows` document query.
 - `FailureViews.sysml`: view vocabulary whose scope is rendered by the companion.
 

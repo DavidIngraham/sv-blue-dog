@@ -11,7 +11,7 @@ from tools import ci, testing
 
 
 @pytest.mark.parametrize(
-    "path", ["docs/architecture.md", "projects/sailing/replay/live.jsx"]
+    "path", ["docs/architecture.md", "projects/simulation/replay/live.jsx"]
 )
 def test_public_changes_build_the_site(path):
     """Require a tested site artifact for article or browser edits."""
@@ -28,7 +28,7 @@ def test_public_changes_build_the_site(path):
 
 def test_hardware_checks_do_not_publish():
     """Keep prototype checks independent while honoring a mixed documentation edit."""
-    assert ci.plan(["projects/flow_stand/firmware/src/main.cpp"]) == {
+    assert ci.plan(["projects/test_equipment/flow_stand/firmware/src/main.cpp"]) == {
         "suite": "fast",
         "site": False,
         "hardware": True,
@@ -37,7 +37,7 @@ def test_hardware_checks_do_not_publish():
         "native": False,
         "focused": "",
     }
-    assert ci.plan(["projects/servo/cad/S1/foo", "docs/energy.md"]) == {
+    assert ci.plan(["projects/vessel/actuation/servo/cad/S1/foo", "docs/energy.md"]) == {
         "suite": "fast",
         "site": True,
         "hardware": True,
@@ -94,24 +94,24 @@ def test_scheduled_runs_cover_all_domains(mode):
 @pytest.mark.parametrize(
     "path,hardware,native,focused",
     [
-        ("projects/wind/cad/W1F/W1F-Tip.step", True, False, {ci.WIND, ci.TWIN}),
-        ("projects/servo/analysis/steering.py", True, False, {ci.TWIN}),
-        ("projects/servo/cad/Inertia.json", True, False, {ci.TWIN}),
+        ("projects/vessel/sensors/wind/cad/down/W1F-Tip.step", True, False, {ci.WIND, ci.TWIN}),
+        ("projects/vessel/actuation/servo/analysis/steering.py", True, False, {ci.TWIN}),
+        ("projects/vessel/actuation/servo/cad/Inertia.json", True, False, {ci.TWIN}),
         (
-            "projects/hull/analysis/production_load.py",
+            "projects/vessel/assembly/analysis/production_load.py",
             True,
             False,
             {ci.TWIN},
         ),
         (
-            "projects/hull/analysis/pv1.py",
+            "projects/vessel/assembly/analysis/pv1.py",
             False,
             False,
             {ci.SCIENCE, ci.TWIN, ci.SOLAR},
         ),
-        ("projects/sailing/src/lib.rs", False, True, {ci.TWIN, ci.COMMAND_BOUNDARY}),
+        ("libraries/autonomy/src/lib.rs", False, True, {ci.TWIN, ci.COMMAND_BOUNDARY}),
         (
-            "projects/sailing/src/river/integrated.rs",
+            "projects/simulation/src/river/integrated.rs",
             False,
             True,
             {ci.TWIN, ci.WIND, ci.SOLAR, ci.BEAT},
@@ -139,10 +139,10 @@ def test_affected_release_checks(path, hardware, native, focused):
         "Cargo.toml",
         "Cargo.lock",
         "libraries/boot/src/lib.rs",
-        "projects/wind/firmware/src/lib.rs",
-        "projects/ais/firmware/Cargo.toml",
-        "projects/servo/firmware/src/lib.rs",
-        "projects/hull/firmware/src/lib.rs",
+        "projects/vessel/sensors/wind/firmware/src/board.rs",
+        "projects/vessel/sensors/ais/firmware/Cargo.toml",
+        "projects/vessel/actuation/servo/firmware/src/lib.rs",
+        "projects/vessel/avionics/controller/firmware/src/lib.rs",
         "tools/peripherals/check.sh",
     ],
 )
@@ -156,6 +156,23 @@ def test_peripheral_firmware_is_independent_of_web(path):
     assert selected["focused"] == ""
 
 
+@pytest.mark.parametrize(
+    "path",
+    [
+        "projects/vessel/sensors/wind/firmware/Cargo.toml",
+        "projects/vessel/sensors/wind/firmware/src/lib.rs",
+        "projects/vessel/sensors/wind/firmware/src/dsp.rs",
+        "projects/vessel/sensors/wind/firmware/src/wire.rs",
+        "projects/simulation/src/river/wind_head.rs",
+    ],
+)
+def test_wind_library_reaches_simulated_head(path):
+    """Both sailing hosts and the packaged station exercise the shared estimator."""
+    plan = ci.plan([path])
+    assert plan["native"] and plan["peripherals"] and plan["site"] and plan["shore"]
+    assert {ci.WIND, ci.TWIN, ci.COMMAND_BOUNDARY} <= set(plan["focused"].split())
+
+
 def test_reach_and_firmware_overlap():
     """Rebuild for installed inputs and run only the affected target checks."""
     reach = ci.plan(["evidence/course/hood-lyle/sources.json"])
@@ -166,13 +183,13 @@ def test_reach_and_firmware_overlap():
     }
     for target in [
         "tools/boat_analysis/environment/region.py",
-        "projects/sailing/src/columbia.rs",
+        "libraries/autonomy/src/columbia.rs",
     ]:
         selected = ci.plan([target])
         assert {ci.REACH, ci.REGION} <= set(selected["focused"].split())
         assert selected["native"] == target.endswith(".rs")
     assert not reach["peripherals"]
-    replay = ci.plan(["projects/wind/firmware/wind.c"])
+    replay = ci.plan(["projects/vessel/sensors/wind/firmware/wind.c"])
     assert replay["peripherals"] and replay["site"]
     assert ci.WIND in replay["focused"].split()
 
@@ -180,12 +197,12 @@ def test_reach_and_firmware_overlap():
 @pytest.mark.parametrize(
     "path",
     [
-        "projects/hull/analysis/sea_trials.py",
-        "projects/hull/analysis/service_record.py",
+        "projects/vessel/assembly/analysis/sea_trials.py",
+        "projects/vessel/assembly/analysis/service_record.py",
         "models/science/mission.sysml",
         "models/science/endurance.sysml",
         "models/analyses/installed-head-trial.sysml",
-        "reviews/sea_trials/blank-fit.json",
+        "studies/steering/blank-fit.json",
     ],
 )
 def test_endurance_inputs_reach_both_checks(path):
@@ -202,7 +219,7 @@ def test_affected_hull_inputs():
         for path in (module, *inputs):
             assert module in ci.plan([path])["focused"].split(), path
     for report in ("rig.json", "rig-rf.json"):
-        data = json.loads((ci.ROOT / "projects/hull/cad/SC01" / report).read_bytes())
+        data = json.loads((ci.ROOT / "projects/vessel/assembly/candidates/reference/cad" / report).read_bytes())
         for source in data["sources"]:
             assert ci.RIG in ci.plan([source])["focused"].split(), source
     assert ci.plan(["models/science/budget.sysml"])["hardware"]
@@ -214,10 +231,10 @@ def test_mixed_release_does_not_trigger_overnight_work():
     paths = [
         "models/science/hull.sysml",
         "models/science/solar.sysml",
-        "projects/sailing/src/river/integrated.rs",
-        "projects/hull/cad/SC01/Rudder/R1.sc",
-        "projects/wind/cad/W1F/W1F-Tip.sc",
-        "projects/sailing/replay/live.jsx",
+        "projects/simulation/src/river/integrated.rs",
+        "projects/vessel/assembly/candidates/reference/cad/Rudder/R1.sc",
+        "projects/vessel/sensors/wind/cad/down/W1F-Tip.sc",
+        "projects/simulation/replay/live.jsx",
         "evidence/course/hood-lyle/sources.json",
         "Cargo.lock",
     ]
@@ -291,8 +308,8 @@ def test_pages_workflow_keeps_full_checks_off_pushes(workflow):
     steps = workflow["jobs"]["build"]["steps"]
     plan = next(step["run"] for step in steps if step.get("id") == "plan")
     assert "schedule|workflow_dispatch) python3 -m tools.ci --complete ;;" in plan
+    assert any("cli numerics" in s.get("run", "") for s in steps)
     for command in (
-        "prepare --scope combined",
         "cli evidence-check",
         "uv build ",
         "uv run pytest libraries/",
@@ -323,16 +340,16 @@ def test_pages_workflow_keeps_full_checks_off_pushes(workflow):
     )
     assert "hood-lyle-check.mjs" in public["run"]
     station = next(
-        s for s in steps if "projects.shore.edge.prepare" in s.get("run", "")
+        s for s in steps if "projects.shore.gateway.prepare" in s.get("run", "")
     )
     assert station["if"] == "steps.plan.outputs.shore == 'true'"
     assert "cargo test --locked" in station["run"]
-    assert "projects/shore/server/tests/smoke.py" in station["run"]
-    assert "projects/shore/server/tests/fleet.py" in station["run"]
+    assert "projects/shore/backend/tests/smoke.py" in station["run"]
+    assert "projects/shore/backend/tests/fleet.py" in station["run"]
     assert "web/tests/clock.mjs" in station["run"]
     assert "web/tests/service.mjs" in station["run"]
     assert "--target wasm32-unknown-unknown" in station["run"]
-    assert "edge station server" in station["run"]
+    assert "gateway station backend" in station["run"]
     assert "rustup target add wasm32-unknown-unknown" in station["run"]
     quick = next(s for s in steps if "web/tests/fleet.mjs" in s.get("run", ""))
     assert "steps.plan.outputs.suite == 'fast'" in quick["if"]
@@ -340,7 +357,7 @@ def test_pages_workflow_keeps_full_checks_off_pushes(workflow):
     assert "steps.plan.outputs.shore == 'true'" in quick["if"]
     nightly = next(s for s in steps if "tools/shore/fleet.sh" in s.get("run", ""))
     assert "projects/shore/web/tests/static.mjs" in nightly["run"]
-    assert "projects/shore/server/tests/hosted.mjs" in nightly["run"]
+    assert "projects/shore/backend/tests/hosted.mjs" in nightly["run"]
     assert "projects/shore/web/tests/gateway.mjs" in nightly["run"]
     assert nightly["if"] == (
         "github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'"
@@ -352,9 +369,9 @@ def test_pages_workflow_keeps_full_checks_off_pushes(workflow):
     assert "tools/peripherals/mailbox.sh" in thumb["run"]
     assert "tools/peripherals/queue.sh" in thumb["run"]
     assert "tools.peripherals.queue_probe" in thumb["run"]
-    assert "uv run --locked python -m reviews.sea_trials.duty" in thumb["run"]
+    assert "uv run --locked python -m studies.steering.duty" in thumb["run"]
     assert "steps.plan.outputs.suite == 'acceptance'" in thumb["if"]
-    assert "reviews.sea_trials.rehearsal" in nightly["run"]
+    assert "studies.steering.rehearsal" in nightly["run"]
     assert "--test capacity -- --ignored" in nightly["run"]
 
     for target in (
@@ -405,7 +422,7 @@ def test_no_module_dropped():
         testing.partition(inventory, ["renamed.py"], "regression")
     project_tests = {
         f.relative_to(testing.ROOT).as_posix()
-        for f in (testing.ROOT / "projects").glob("*/tests/**/test_*.py")
+        for f in (testing.ROOT / "projects").glob("**/tests/**/test_*.py")
     }
     assert project_tests and project_tests <= regular
 
@@ -414,7 +431,7 @@ def test_local_kicad_tables_resolve():
     """Shared and board-local symbols and footprints must survive directory changes."""
     root = testing.ROOT / "projects"
     checked = []
-    for table in root.glob("*/cad/**/*-lib-table"):
+    for table in root.glob("**/cad/**/*-lib-table"):
         for path in re.findall(
             r'\$\{KIPRJMOD\}/([^"]+)', table.read_text(encoding="utf8")
         ):
@@ -430,7 +447,7 @@ def test_local_kicad_tables_resolve():
 @pytest.mark.parametrize(
     "path",
     [
-        "projects/shore/edge/src/lib.rs",
+        "projects/shore/gateway/src/lib.rs",
         "projects/shore/station/src/application.rs",
         "models/science/command-boundary.sysml",
         "models/vehicle/architecture/interfaces.sysml",
@@ -445,15 +462,15 @@ def test_shared_station_inputs_build_both_demos(path):
     assert plan["shore"] and plan["site"] and not plan["peripherals"]
     assert ci.COMMAND_BOUNDARY in plan["focused"].split()
     assert ci.COMMAND_BOUNDARY in testing.inventory()
-    private = ci.plan(["projects/shore/server/Cargo.toml"])
+    private = ci.plan(["projects/shore/backend/Cargo.toml"])
     assert private["shore"] and not private["site"]
     assert ci.COMMAND_BOUNDARY in private["focused"].split()
     assert ci.plan([path, "docs/architecture.md"])["site"]
-    assert ci.plan(["projects/sailing/src/region.rs"])["shore"]
-    assert ci.plan(["projects/sailing/src/river/loiter.rs"])["shore"]
+    assert ci.plan(["libraries/autonomy/src/region.rs"])["shore"]
+    assert ci.plan(["projects/simulation/src/river/loiter.rs"])["shore"]
     assert ci.plan(["models/science/updates.sysml"])["shore"]
     assert (
-        ci.RUDDER in ci.plan(["projects/hull/cad/SC01/Rudder/R1.sc"])["focused"].split()
+        ci.RUDDER in ci.plan(["projects/vessel/assembly/candidates/reference/cad/Rudder/R1.sc"])["focused"].split()
     )
     assert ci.RUDDER in testing.inventory()
 
@@ -461,9 +478,9 @@ def test_shared_station_inputs_build_both_demos(path):
 @pytest.mark.parametrize(
     "path",
     [
-        "projects/sailing/src/lib.rs",
-        "projects/sailing/Cargo.toml",
-        "projects/sailing/build.rs",
+        "libraries/autonomy/src/lib.rs",
+        "projects/simulation/Cargo.toml",
+        "projects/simulation/build.rs",
     ],
 )
 def test_vessel_firmware_tracks_sailing_inputs(path):
@@ -476,7 +493,7 @@ def test_drive_release_scope(workflow):
     """Exercise the drive checks exactly once on a focused hardware change."""
     assert ci.SHAFTS in testing.inventory()
     steps = [s for job in workflow["jobs"].values() for s in job.get("steps", [])]
-    matching = [s for s in steps if "projects/servo/tests" in s.get("run", "")]
+    matching = [s for s in steps if "projects/vessel/actuation/servo/tests" in s.get("run", "")]
     assert len(matching) == 1 and "hardware" in matching[0]["if"]
     plan = ci.plan([ci.SHAFTS])
     assert plan["site"] and plan["hardware"]

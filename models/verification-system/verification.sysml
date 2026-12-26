@@ -29,6 +29,42 @@ package BlueDogSimulationVerification {
         }
         return verdict : VerificationCases::VerdictKind = VerificationCases::VerdictKind::inconclusive;
     }
+    verification def PortablePeripheralReplay {
+        metadata plannedTest : VerificationCases::VerificationMethod { kind = VerificationCases::VerificationMethodKind::test; }
+        subject simulator = BlueDogSimulationArchitecture::simulator;
+        doc /* Layer one. Drive native or WASM firmware through per-device simulated
+         * HAL inputs. Compare the behavioral and firmware paths on identical
+         * stimuli and retain UART bytes, timestamps, validity, actuator requests
+         * and backend/build identity. W1G replay starts with paired ADC captures.
+         * Simulated delays exercise missed-deadline behavior. */
+        objective evidence {
+            verify BlueDogSimulationRequirements::productionFirmware;
+            verify BlueDogSimulationRequirements::interfaceIsolation;
+        }
+        return verdict : VerificationCases::VerdictKind = VerificationCases::VerdictKind::inconclusive;
+    }
+    verification def ArmPeripheralReplay {
+        metadata plannedAnalyze : VerificationCases::VerificationMethod { kind = VerificationCases::VerificationMethodKind::analyze; }
+        subject simulator = BlueDogSimulationArchitecture::simulator;
+        doc /* Layer two. Run the linked ARM image. Verify supported register
+         * transactions, interrupt ordering, reset, stack and instruction-count
+         * regression budgets. Replay N1 on both byte orders, aligned and odd
+         * buffers. Compare channels, indices and bytes to C. Charge producer
+         * and queue drain separately from the kernel comparison. Record
+         * unmodeled hardware behavior. */
+        objective evidence { verify BlueDogSimulationRequirements::productionFirmware; }
+        return verdict : VerificationCases::VerdictKind = VerificationCases::VerdictKind::inconclusive;
+    }
+    verification def BoardTiming {
+        metadata plannedTest : VerificationCases::VerificationMethod { kind = VerificationCases::VerificationMethodKind::test; }
+        subject simulator = BlueDogSimulationArchitecture::simulator;
+        doc /* Layer three. Measure release-to-output timing and missed-deadline
+         * behavior on the intended board under concurrent interrupt, DMA, radio
+         * and storage load. Record build, clocks, stimulus, observed maxima and
+         * remaining margin. Release deadline evidence requires this layer. */
+        objective evidence { verify BlueDogSimulationRequirements::executionTime; }
+        return verdict : VerificationCases::VerdictKind = VerificationCases::VerdictKind::inconclusive;
+    }
     verification def SceneAndPlantVerification {
         metadata plannedTest : VerificationCases::VerificationMethod { kind = VerificationCases::VerificationMethodKind::test; }
         metadata plannedAnalyze : VerificationCases::VerificationMethod { kind = VerificationCases::VerificationMethodKind::analyze; }
@@ -67,8 +103,7 @@ package BlueDogSimulationVerification {
          * distinct outcomes with retained denominators. Exercise configuration-specific
          * power-mode admission, radio receive windows, wake/reset, sensor
          * reacquisition, estimator convergence and startup energy. A sleeping
-         * companion must never supply stale tracks as fresh observations; Gorge
-         * runs receive no optional-perception exemption. Deep standby while
+         * companion must never supply stale tracks as fresh observations. Test the required traffic watch for the chosen reach. Deep standby while
          * underway is not authorized by the future architecture hypothesis. */
         objective acceptance {
             verify BlueDogSimulationRequirements::completeMission;

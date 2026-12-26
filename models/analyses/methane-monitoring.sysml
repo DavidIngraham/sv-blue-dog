@@ -2,7 +2,7 @@ package BlueDogMethaneMonitoring {
     private import ScalarValues::*;
     private import BlueDogHABGaps::Gap;
     private import BlueDogHABGaps::Recommendation;
-    doc /* Qualitative concept comparison under review20261211. Judgments are proposed engineering directions, not measured performance, hardware selection or new challenge rules. */
+    doc /* Qualitative concept comparison under review20261211. Judgments are proposed engineering directions, not measured performance, hardware selection or new campaign obligations. */
     part spatialCoverage : Gap {
         attribute :>> identifier = "CH4-G01";
         attribute :>> missingData = "Paired spatial concentration and flux observations across selected depth/depositional zones.";
@@ -96,7 +96,7 @@ package BlueDogMethaneMonitoring {
     part scienceDemonstration : Recommendation {
         attribute :>> proposal = "Compare optional concentration and flux products independently against appropriate references.";
         attribute :>> priority = "Optional science direction, following paired pilot evidence.";
-        attribute :>> rationale = "Reward independently validated records, repeat spatial/event coverage, uncertainty and cost per accepted product; passage speed cannot substitute for science quality. Compare cost only within equivalent products and support.";
+        attribute :>> rationale = "Reward independently validated records, repeat spatial/event coverage, uncertainty and cost per accepted product. Compare cost only within equivalent products and support.";
         attribute :>> nextEvidence = "Set product-specific quality criteria with data users, then publish shared protocol; measure failed/missing records, full staff/campaign costs and achieved coverage before choosing scores or mandatory rules.";
     }
     part instrumentQualification : Recommendation {
@@ -114,5 +114,5 @@ package BlueDogMethaneMonitoring {
     dependency qualificationAction from instrumentQualification to BlueDogMethaneScience::validateReferences;
     dependency configured from pairedPilot to BlueDogMethaneStudy::review20261211;
     dependency goalContribution from pairedPilot to BlueDogGoals::environmentalSampling;
-    dependency challengeContext from scienceDemonstration to BlueDogScience::mission;
+    dependency campaignContext from scienceDemonstration to BlueDogScience::mission;
 }

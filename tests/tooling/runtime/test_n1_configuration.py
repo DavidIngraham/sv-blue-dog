@@ -5,7 +5,7 @@ import runpy
 
 import pytest
 
-from projects.ais.analysis import prepare, simulate
+from projects.vessel.sensors.ais.analysis import prepare, simulate
 
 pytestmark = pytest.mark.integration
 
@@ -33,7 +33,7 @@ def export(configuration, monkeypatch, tmp_path):
 def test_digital_without_analog(export):
     """Execute the decoder module fresh even if already imported elsewhere."""
     assert {p.name for p in export.parent.iterdir()} == {"configuration.json"}
-    module = runpy.run_module("projects.ais.analysis.single")
+    module = runpy.run_module("projects.vessel.sensors.ais.analysis.single")
     assert module["CFG"] == json.loads(export.read_text())["values"]
     assert module["OFF"].tolist() == [-25000, 25000]
     assert (module["RATE"], module["FS"]) == (9600, 125000)

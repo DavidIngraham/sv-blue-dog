@@ -56,14 +56,15 @@ package BlueDogMonitoringConfiguration {
         doc /* Provisional numerical sensitivity settings, not accepted scientific requirements. The second weather offset samples a later phase instead of repeatedly launching in the generator's favorable initial regime. */
     }
     part equipment {
-        attribute capacityWh : Real = BlueDogAnalysisMissionSimulation::conceptualVessel.batteryWh;
-        attribute initialWh : Real = BlueDogAnalysisMissionSimulation::conceptualVessel.initialEnergyWh;
-        attribute reserveWh : Real = BlueDogAnalysisMissionSimulation::conceptualVessel.protectedReserveWh;
-        attribute baseLoadW : Real = BlueDogAnalysisMissionSimulation::conceptualVessel.baseLoadW;
+        doc /* Independent 500 Wh monitoring sensitivity, no SC-01 installation credit. */
+        attribute capacityWh : Real = 500;
+        attribute initialWh : Real = capacityWh;
+        attribute reserveWh : Real = 60;
+        attribute baseLoadW : Real = 5 + BlueDogConfigurationWindEquipment::comparison.busPowerW;
         attribute payloadW : Real = 10;
         attribute solarPeakW : Real = 100;
         attribute chargeEfficiency : Real = 0.9;
-        attribute dischargeEfficiency : Real = BlueDogAnalysisMissionSimulation::conceptualVessel.dischargeEfficiency;
+        attribute dischargeEfficiency : Real = 0.9;
         attribute chargeLimitW : Real = 100;
         attribute selfLossW : Real = 0.1;
         attribute motorMaxSpeedMps : Real = 1.5;
@@ -118,4 +119,16 @@ package BlueDogMonitoringConfiguration {
     dependency hybridResponsibility from hybrid to BlueDogPersistentMonitoring::traverseAndLoiter;
     dependency motorResponsibility from solarElectric to BlueDogPersistentMonitoring::traverseAndLoiter;
     dependency fixedResponsibility from moored to BlueDogPersistentMonitoring::retainStation;
+
+    analysis ReferenceConditions {
+        metadata intendedUse : BlueDogAnalysisAnalysisCredibility::Inputs;
+        doc /* Synthetic sensitivity for monitoring comparisons only. Wind
+         * generator inputs in WeatherHistory order. Dimensions in metres
+         * with the through-water speed cap last (m/s). The conceptual polar
+         * maps degrees from wind to a fraction of wind speed. */
+        out attribute weather : Real [14] ordered nonunique = (270, 7, 0.4, 36, 0.2, 0.85, 0.8, 0.15, 0.8, 0.08, 0.03, 6, 18, 8);
+        out attribute dimensions : Real [3] ordered nonunique = (1.2, 0.5, 3);
+        out attribute angles : Real [7] ordered nonunique = (0, 35, 45, 60, 90, 135, 180);
+        out attribute speedRatios : Real [7] ordered nonunique = (0, 0, 0.28, 0.36, 0.45, 0.38, 0.3);
+    }
 }

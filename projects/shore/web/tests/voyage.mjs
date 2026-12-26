@@ -22,7 +22,6 @@ const { Vessel, conditions } = await import(
   pathToFileURL(resolve(sim, "vessel.js"))
 );
 const settings = conditions(data.jobs[data.initial]);
-settings.timed = true;
 if (mode !== "installed") Object.assign(settings, { wave: 0, swell: 0 });
 if (mode === "light-flat") settings.wind = 3;
 const base = 1800000000;
@@ -43,7 +42,7 @@ const center = [40, 0];
 const [lat_deg, lon_deg] = v.point(center);
 const goal = {
   command: "loiter",
-  args: { lat_deg, lon_deg, radius_m: 20, dwell_s: 5 },
+  args: { lat_deg, lon_deg, radius_m: 20, dwell_s: 5, mission_deadline_utc: base + settings.duration },
   task_id: 1,
   authority_epoch: 1,
   seq: 1,

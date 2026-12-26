@@ -10,7 +10,7 @@ publish = false
 crate-type = ["rlib", "cdylib"]
 
 [dependencies]
-blue-edge = { path = "../edge", default-features = false }
+blue-edge = { path = "../gateway", default-features = false }
 serde = { version = "1", features = ["derive"] }
 serde_json = { version = "1", features = ["float_roundtrip"] }
 

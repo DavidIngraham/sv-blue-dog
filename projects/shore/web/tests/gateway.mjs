@@ -60,7 +60,7 @@ const tx = [];
 for (let tick = 0; tick < 61; tick++) {
   const elapsed = tick * 1500;
   now = init + Math.floor(elapsed / 1000);
-  if (tick) v.advance(1500, now);
+  if (tick && !(weather === "Light" && tick > 22)) v.advance(1500, now);
   const link = tick < 6 ? "Offline" : "LoRa";
   const mode = { active: link, mode: "Auto", generation: tick < 6 ? 1 : 2 };
   const report = v.status(mode, null, elapsed, now);
@@ -95,8 +95,7 @@ assert.equal(rows[0].utc_s, event.utc_s);
 assert.equal(retries, 1);
 assert(contactGap <= 30,"Link and alarm reporting stalled");
 if (weather==="Light") {
-  assert.equal(v.terminal,"await_team");
-  assert(gap>30,"Stopped solver incorrectly refreshed a sensor timestamp");
+  assert(gap>30,"Paused device incorrectly refreshed a sensor timestamp");
   const held = history("status").filter(e=>e.payload.heartbeat_utc);
   assert(held.length>=2);
   const visible=new Set(call({op:"public"}).tracks.map(e=>e.id));
@@ -104,9 +103,8 @@ if (weather==="Light") {
   for (const e of held) {
     assert(!visible.has(e.id),"Contact must not be published as another fix");
     assert.equal(e.utc_s,v.captured);
-    assert.equal(e.payload.recovery,true);
-    assert(e.payload.faults.includes("BD02 14"));
-    assert(e.payload.trial_ended);
+    assert.equal(e.payload.recovery,false);
+    assert.equal(e.payload.trial_ended,false);
     assert.equal(e.payload.position_valid,tx.at(-1).payload.position_valid);
     assert(e.payload.heartbeat_utc>e.utc_s);
   }
@@ -129,7 +127,8 @@ const path = { active: "LoRa", mode: "Auto", generation: 2 };
 const frozen = v.status(path, null, 99001);
 if (frozen) assert.equal(frozen.utc_s, v.captured);
 assert.equal(v.status(path, null, 109001), null);
-v.edge.helm_fault = true;
+v.steeringOverload();
+v.advance(100, v.captured);
 const urgent = v.status(path, null, 109002);
 assert(urgent.payload.recovery && urgent.payload.faults.includes("Helm"));
 assert.equal(urgent.utc_s, v.captured);

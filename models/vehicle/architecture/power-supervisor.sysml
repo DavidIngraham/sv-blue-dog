@@ -115,19 +115,6 @@ package BlueDogPowerSupervisor {
          * and remains latched until deliberate local reset. No UART message
          * or watchdog recovery closes it. A brownout discards previous enable. */
     }
-    calc def GrantSharedFeed {
-        in eligibleBank : Boolean;
-        in soleSelection : Boolean;
-        in previousFeedOpen : Boolean;
-        in reverseBlocked : Boolean;
-        in breakProved : Boolean;
-        in selectorHealthy : Boolean;
-        return grant : Boolean = eligibleBank and soleSelection and previousFeedOpen
-            and reverseBlocked and breakProved and selectorHealthy;
-        doc /* Transition guard at the one IC-01 selector only. Require positive
-         * off feedback and dead time before closing the new path. Ambiguous
-         * selection opens both. Never parallel sources or switch on timeout. */
-    }
     dependency readiness from DriveEligible to BlueDogConfigurationInstalledStorage::OperationPermitted;
     dependency hysteresis from BankSupervisor to BlueDogConfigurationInstalledStorage::SupplyQualified;
     dependency isolation from BankSupervisor to BlueDogConfigurationInstalledStorage::ExchangePermitted;

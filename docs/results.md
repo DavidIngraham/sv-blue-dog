@@ -2,6 +2,8 @@
 
 [Series guide](index.md) · Previous · [From a survey plan to a water sample](architecture.md)
 
+I use two installations to answer different questions. The [compact boat](../projects/vessel/assembly/candidates/compact/README.md) is the design study for a new vessel. The [longer reference](../projects/vessel/assembly/candidates/reference/cad/README.md) supplies part envelopes, mass properties and interchangeable rig studies. The reference exceeds SC-038. I need to repeat the fit and loading checks on the compact boat.
+
 ## What fits in SC-01?
 
 For a first survey I want to be able to change the battery at the landing without opening the main electronics enclosure. Back in the workshop I want to take out the entire instrument package without disturbing the ballast or breaking the keel seal.
@@ -32,7 +34,7 @@ I want one boat to support several research questions. For each deployment I wou
 
 ![H1 keel in profile with a side window, a deeper trial position and a downward-looking probe behind the keel.](figures/hab-positions.png)
 
-The [installation trade](../projects/hull/cad/F1/README.md#which-installation-deserves-a-prototype) compares six ways to get the measurement. The [two keel assemblies](structures-and-recovery.md#would-i-take-the-entire-keel-off) reserve space for a **downward-looking probe on the centreline behind the keel**. I would compare it alongside an independent reference. Its [immersion changes equally on both tacks](simulation-studies.md#will-the-optics-stay-underwater). The trial cylinder would need a smooth tail around it. If bubbles in the wake spoil the measurements, I would try a lower side fairing with custom optics. The smaller existing panel is still useful for testing workshop exchange and seals with a dummy head and a water-filled sampler.
+The [installation trade](../projects/vessel/assembly/cad/F1/README.md#which-installation-deserves-a-prototype) compares six ways to get the measurement. The [two keel assemblies](structures-and-recovery.md#would-i-take-the-entire-keel-off) reserve space for a **downward-looking probe on the centreline behind the keel**. I would compare it alongside an independent reference. Its [immersion changes equally on both tacks](simulation-studies.md#will-the-optics-stay-underwater). The trial cylinder would need a smooth tail around it. If bubbles in the wake spoil the measurements, I would try a lower side fairing with custom optics. The smaller existing panel is still useful for testing workshop exchange and seals with a dummy head and a water-filled sampler.
 
 If the investigator needs a tighter depth range than a fixed probe can hold, I would compare stopping to sample with lowering a probe at each station. Pumping water to a shaded cell on the dry tray could simplify packaging. I would have to show that the water arriving there still represents the intake location and time, and agree on the change from direct measurement.
 

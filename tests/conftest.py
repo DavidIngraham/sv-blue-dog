@@ -27,19 +27,6 @@ def model_sources():
     return tuple((str(path), path.read_text(encoding="utf-8")) for path in MODELS)
 
 
-@pytest.fixture(scope="session")
-def native_documents():
-    """Expose the existing native publication and audit queries without rendering."""
-    from tools.boat_analysis.model.runtime import ROOT, load_model
-
-    return load_model(
-        (
-            *MODELS,
-            ROOT / "tools/publishing/reference.sysml",
-        )
-    )
-
-
 @pytest.fixture
 def native_analysis(model_sources):
     """Run a test-only subject specialization, preserving native values and verdicts."""
@@ -93,5 +80,5 @@ def rendered_site(tmp_path_factory):
     from tools.boat_analysis.model.runtime import ROOT
 
     output = tmp_path_factory.mktemp("published-site")
-    build(ROOT / "docs", output, include_archive=True)
+    build(ROOT / "docs", output)
     return output

@@ -2,13 +2,13 @@
 resolver = "3"
 members = [
     "libraries/boot",
-    "projects/ais/firmware",
-    "projects/hull/firmware",
-    "projects/servo/firmware",
-    "projects/wind/firmware",
+    "projects/vessel/sensors/ais/firmware",
+    "projects/vessel/avionics/controller/firmware",
+    "projects/vessel/actuation/servo/firmware",
+    "projects/vessel/sensors/wind/firmware",
     "tools/peripherals",
 ]
-exclude = ["projects/sailing", "projects/shore/edge", "projects/shore/station", "projects/shore/server"]
+exclude = ["projects/simulation", "projects/shore/gateway", "projects/shore/station", "projects/shore/backend"]
 
 [workspace.package]
 edition = "2024"

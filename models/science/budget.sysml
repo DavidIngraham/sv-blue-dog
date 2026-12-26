@@ -45,7 +45,7 @@ package BlueDogScienceBudget {
     part servoHardware {
         doc /* PD1 Rev D and S1 D.3, both fitted axes. Resistance in kOhm
          * except shunt and winding. Positive conducting shunt only.
-         * Screening points from projects/sailing/analysis/servo_controller.md.
+         * Screening points from projects/simulation/analysis/servo_controller.md.
          * No V2 constants, motion permission or measured sleep credit. */
         attribute gate50Up : Real = 100;
         attribute gate50Down : Real = 47;
@@ -105,8 +105,8 @@ package BlueDogScienceBudget {
          * coaxial arc yoke around the independent load sensor. Preserve
          * original I1 planetary and worm trials as matching controls only.
          * The 40 Nm catalogue failure test is not an allowable rating. */
-        attribute wingSource : String = "projects/servo/cad/S1-Wing.sc";
-        attribute helmSource : String = "projects/servo/cad/S1-Rudder.sc";
+        attribute wingSource : String = "projects/vessel/actuation/servo/cad/S1-Wing.sc";
+        attribute helmSource : String = "projects/vessel/actuation/servo/cad/S1-Rudder.sc";
         attribute cartridgeFive : Real = 68 / 13;
         attribute cartridgeFour : Real = 76 / 21;
         attribute cartridgeThree : Real = 84 / 29;

@@ -11,7 +11,7 @@ from tools.boat_analysis.model.runtime import ROOT, load_model, source_files
 def native_run_provenance(record_testsuite_property):
     """Attach source and runtime identity to the individually named JUnit cases."""
     drivers = {
-        ROOT / "tests/model/test_execution.py",
+        ROOT / "tests/model/test_contracts.py",
         ROOT / "tests/tooling/analysis/test_native_benchmarks.py",
         ROOT / "tests/native_provenance.py",
         ROOT / "tests/native_regressions.py",

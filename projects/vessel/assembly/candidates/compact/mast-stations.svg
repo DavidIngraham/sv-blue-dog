@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="297mm" height="210mm" viewBox="0 0 297 210">
+<title>Blue Dog • Mast packaging board • A4 landscape at actual size</title>
+<desc>Plan looking down. Put the separate S1 template over one of the three mast crosses. The lab, hatch edges and K1 forward root stay at the reference boat stations. The dotted envelope marks the earlier fore-shell sketch.</desc>
+<style>
+text{font:3.6px Arial,sans-serif;fill:#183746} .head{font-size:7.4px;font-weight:bold}
+.tag{font-size:3.2px;font-weight:bold;letter-spacing:.5px;fill:#006c62}
+.small{font-size:3.2px}.mark{font-size:4px;font-weight:bold;text-anchor:middle}
+.guide{fill:none;stroke:#7794a0;stroke-width:.32;stroke-dasharray:2 1}
+</style>
+<rect width="297" height="210" fill="white"/>
+<text x="10" y="11" class="tag">BLUE DOG    /    01    MAST STATIONS     •     PLAN    /    mm</text>
+<text x="10" y="21" class="head">Where can the drive and hatch move together?</text>
+<text x="10" y="29">Print both sheets at 100%. Place the cutout on each cross, then rotate it half a turn around the same cross.</text>
+<text x="287" y="29" text-anchor="end" class="tag">BOW  →</text>
+<g fill="#e2edf4" stroke="#517b96" stroke-width=".45">
+<path d="M10 35H196V49H10 M10 187H196V173H10"/>
+<path d="M10 65H80.5V157H10" fill="#fcead9" stroke="#aa5a2a"/>
+</g>
+<text x="14" y="43">Port battery hatch rim   •   inner edge y +62</text>
+<text x="14" y="182">Starboard battery hatch rim   •   inner edge y −62</text>
+<text x="207" y="43" class="small">Navigation rim starts at x +287 →</text>
+<path d="M10 75H70.5V147H10" fill="#fff7ed" stroke="#aa5a2a" stroke-width=".38" stroke-dasharray="2 1"/>
+<path d="M24 51V171M254 51V171" stroke="#007c70" stroke-dasharray="3 1" stroke-width=".55"/>
+<path d="M10 111H287M44 55V167" class="guide"/>
+<text x="14" y="86" font-weight="bold">Dry lab</text>
+<text x="14" y="93">Trunk to +26.5</text>
+<text x="14" y="100">Rim to +36.5</text>
+<text x="44" y="163" class="small" text-anchor="middle">Midships</text>
+<text x="27" y="57" class="tag">−20   SPLIT</text>
+<text x="251" y="57" text-anchor="end" class="tag">+210   CELL END</text>
+<text x="257" y="67" class="small">Cell limits</text>
+<text x="257" y="72" class="small">from sketch</text>
+<text x="257" y="77" class="small">only</text>
+<path d="M89 118V139" class="guide"/>
+<text x="89" y="145" class="small" text-anchor="middle">K1 forward key</text>
+<text x="89" y="150" class="small" text-anchor="middle">below</text>
+<g stroke="#006c62" stroke-width=".52" fill="white">
+<circle cx="89" cy="111" r="4"/><circle cx="149" cy="111" r="4"/><circle cx="209" cy="111" r="4"/>
+<path d="M83 111h12M89 105v12M143 111h12M149 105v12M203 111h12M209 105v12"/>
+</g>
+<text x="89" y="102" class="mark">+45</text><text x="149" y="102" class="mark">+105</text><text x="209" y="102" class="mark">+165</text>
+<text x="149" y="124" class="small" text-anchor="middle">Reference</text><text x="209" y="124" class="small" text-anchor="middle">Compact trial</text>
+<path d="M149 130v5m0 -2.5h60m0 -2.5v5" fill="none" stroke="#183746" stroke-width=".38"/>
+<text x="179" y="139" text-anchor="middle">60 mm</text>
+<text x="14" y="195" class="small">Reference SC-01 hatch rims shown in part. Check clearances above and below this plane separately.</text>
+<text x="14" y="202" class="tag">PACKAGING ONLY   /   NO DRILLING</text>
+<path d="M186 197v5m0 -2.5h100m0 -2.5v5" fill="none" stroke="#183746" stroke-width=".42"/>
+<text x="236" y="196" class="small" text-anchor="middle">Verify 100 mm</text>
+</svg>

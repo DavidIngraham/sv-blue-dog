@@ -44,7 +44,6 @@ def native(*arguments, models=None, commands=None):
     optionally supplies REPL input; a failed process raises RuntimeError. Local
     source paths are relative to the fixed working directory to keep whole-site
     model/view batches within Windows command-line length limits."""
-    from .external_tools import tool_environment
 
     files = source_files(models)
     paths = [
@@ -57,7 +56,6 @@ def native(*arguments, models=None, commands=None):
         encoding="utf-8",
         cwd=ROOT,
         input=commands,
-        env={**os.environ, **tool_environment()},
     )
     if result.returncode:
         raise RuntimeError(
@@ -85,7 +83,6 @@ def native_value(text):
 def connection():
     """Let the upstream client own its private service and typed wire protocol."""
     import opensysml
-    from .external_tools import tool_environment
 
     executable = binary_path("sysml-grpc")
     identity = subprocess.check_output([str(executable), "-version"], text=True)
@@ -98,7 +95,7 @@ def connection():
             f"OpenSysML client/service differs from pin {RELEASE} {REVISION}: "
             f"client {opensysml.__version__}; {identity}"
         )
-    environment = {**tool_environment(), "OPENSYSML_BINARY": str(executable)}
+    environment = {"OPENSYSML_BINARY": str(executable)}
     previous = {key: os.environ.get(key) for key in environment}
     os.environ.update(environment)
     try:

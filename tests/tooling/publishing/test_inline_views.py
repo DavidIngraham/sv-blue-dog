@@ -45,12 +45,12 @@ def test_bad_view_options_fail():
         ViewBlock.parse("sysml-view Page::view direction=sideways", "")
 
 
-def test_inline_view_resolves_actual_refinement_and_statements(tmp_path):
-    """Use the archived course example to exercise native refinement rendering."""
-    source = (ROOT / "docs/archive/methods/modeling.md").read_text(encoding="utf-8")
+def test_inline_view_resolves_science_passage_and_requirements(tmp_path):
+    """Exercise native coverage rendering with the active science requirements."""
+    source = (ROOT / "docs/methods/modeling.md").read_text(encoding="utf-8")
     result = render_page(source, tmp_path)
     assert 'class="mermaid"' in result
-    assert "refine" in result
+    assert "protectedReturn" in result and "reachAdmission" in result
     assert "flowchart BT" in result
     assert "sysml-view" not in result
 

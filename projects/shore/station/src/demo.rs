@@ -87,6 +87,33 @@ pub fn local_permit(
     })
 }
 
+/// A signed command remains an opaque string through JavaScript. In particular
+/// a JSON number round trip must never change signed floating point metadata.
+#[derive(Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct Inbound {
+    pub signed: String,
+    pub preview: Option<Preview>,
+}
+
+pub fn downlink(task: &Task, epoch: u64, session: &str) -> Value {
+    let token = challenge(task, epoch, session);
+    json!({"signed":serde_json::to_string(task).unwrap(), "challenge":token["challenge"]})
+}
+
+impl Inbound {
+    pub fn matches(&self, task: &Task, epoch: u64, session: &str) -> bool {
+        self.signed == serde_json::to_string(task).unwrap()
+            && if task.is_stop() {
+                self.preview.is_none()
+            } else {
+                self.preview
+                    .as_ref()
+                    .is_some_and(|p| p.matches(&challenge(task, epoch, session)))
+            }
+    }
+}
+
 struct Origin<'a> {
     session: &'a str,
     signer: &'a [u8; 32],
@@ -108,6 +135,9 @@ struct Delivered {
 struct Assigned {
     task: Task,
     previewed: bool,
+    // Device journal. Never expose this as a station receipt until returned.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    device_ack: Option<(u64, u64, blue_edge::Receipt)>,
     receipt: Option<(u64, String, String)>,
     /// Station decision (UTC, replacing task). Never a simulated receipt.
     #[serde(default, skip_serializing_if = "Option::is_none")]
@@ -179,14 +209,20 @@ impl Boat {
             && (!matches!(t.metadata["command"].as_str(), Some("steer" | "heading"))
                 || now < t.expires_utc)
             && self.assignments.iter().any(|a| {
-                a.task == *t
-                    && a.superseded.is_none()
-                    && a.receipt.as_ref().is_some_and(|(at, state, _)| {
-                        state == "applied"
-                            && *at >= t.issued_utc
-                            && *at < t.expires_utc
-                            && *at <= now
-                    })
+                a.task == *t && a.superseded.is_none() && {
+                    // The device may have committed while its return link
+                    // was down. The station's later receipt time is separate.
+                    let applied = |at: u64, state: &str| {
+                        state == "applied" && at >= t.issued_utc && at < t.expires_utc && at <= now
+                    };
+                    if let Some((epoch, at, ack)) = &a.device_ack {
+                        *epoch == self.epoch && applied(*at, &ack.state)
+                    } else {
+                        a.receipt
+                            .as_ref()
+                            .is_some_and(|(at, state, _)| applied(*at, state))
+                    }
+                }
             });
         if !valid {
             self.current = None;
@@ -259,9 +295,11 @@ impl Boat {
                             | "config_id"
                             | "epoch"
                             | "condition_reset"
-                            | "helm_fault"
                             | "shared_gateway"
                             | "preview"
+                            | "uplink_lost"
+                            | "inbound"
+                            | "ack"
                     )
                 })
             }),
@@ -271,8 +309,25 @@ impl Boat {
             req["epoch"].is_null() || req["epoch"] == self.epoch,
             "wrong local boot",
         )?;
+        let station = req["op"] == "radio";
+        let device = req["op"] == "device";
+        let lost = req["uplink_lost"] == true;
+        require(
+            req["uplink_lost"].is_null() || (station && req["uplink_lost"].is_boolean()),
+            "invalid radio loss indication",
+        )?;
+        let inbound: Option<Inbound> = read(&req["inbound"])?;
+        require(
+            device == inbound.is_some()
+                && (station || req["ack"].is_null())
+                && (!device || (req["events"].is_null() && req["condition_reset"].is_null()))
+                && (!(station || device) || req["preview"].is_null()),
+            "wrong endpoint payload",
+        )?;
         let reply: Option<Preview> = read(&req["preview"])?;
-        let link: Link = read(&req["link"])?;
+        let route: Link = read(&req["link"])?;
+        require(!device || route != Link::Offline, "offline command")?;
+        let link = if device { Link::Offline } else { route };
         if !req["automatic"].is_null() {
             require(
                 read::<blue_edge::LinkHealth>(&req["automatic"])?.resolve()? == link,
@@ -320,6 +375,14 @@ impl Boat {
         self.config = config.to_owned();
         let duplicates = req["events"].as_array().map_or(0, Vec::len) - fresh.len();
         for (k, (digest, e)) in fresh {
+            if e.kind == "status"
+                && e.schema == "blue.status.v1"
+                && e.payload["boot_epoch"].as_u64() == Some(self.epoch)
+                && e.payload["helm_fault"] == true
+            {
+                self.helm_fault = true;
+                self.current = None;
+            }
             self.seen.insert(k, digest);
             self.pending.push(e);
         }
@@ -327,10 +390,6 @@ impl Boat {
             self.epoch = self.epoch.checked_add(1).ok_or("boot exhausted")?;
             self.current = None;
             self.previous = 0;
-        }
-        if req["helm_fault"] == true {
-            self.helm_fault = true;
-            self.current = None;
         }
         let (budget, seconds) = link.allowance();
         let window = self.channels.entry(format!("{link:?}")).or_default();
@@ -389,6 +448,7 @@ impl Boat {
             airtime += link.airtime_ms(size);
             true
         };
+        let mut frame = Value::Null;
         let mut preview = Value::Null;
         let mut receipts = vec![];
         let mut deferred = vec![];
@@ -411,11 +471,44 @@ impl Boat {
             let t = &a.task;
             let stop = t.is_stop();
             let offer = challenge(t, self.epoch, origin.session);
-            let matched = reply
+            if station {
+                if let Some((_, _, ack)) = a
+                    .device_ack
+                    .as_ref()
+                    .filter(|(epoch, _, _)| *epoch == self.epoch)
+                {
+                    let expected = json!({"id":t.id,"receipt":ack});
+                    if !lost && req["ack"] == expected && send(bytes(&expected), 0, &mut remaining)
+                    {
+                        a.receipt = Some((now, ack.state.clone(), ack.detail.clone()));
+                        receipts.push(a.view(now));
+                        continue;
+                    }
+                }
+                if send(bytes(t), 0, &mut remaining) {
+                    a.previewed = true;
+                    frame = downlink(t, self.epoch, origin.session);
+                }
+                break;
+            }
+            if let Some(rx) = &inbound {
+                if !a.previewed || !rx.matches(t, self.epoch, origin.session) {
+                    break;
+                }
+                if let Some((_, _, ack)) = a
+                    .device_ack
+                    .as_ref()
+                    .filter(|(epoch, _, _)| *epoch == self.epoch)
+                {
+                    frame = json!({"id":t.id,"receipt":ack});
+                    break;
+                }
+            }
+            let matched = inbound.as_ref().and_then(|i| i.preview.as_ref()).or(reply
                 .as_ref()
-                .filter(|p| !stop && a.previewed && p.matches(&offer));
+                .filter(|p| !stop && a.previewed && p.matches(&offer)));
             let cached = matched.is_some();
-            if !cached && !send(bytes(t), if stop { 176 } else { 0 }, &mut remaining) {
+            if !device && !cached && !send(bytes(t), if stop { 176 } else { 0 }, &mut remaining) {
                 deferred.push(json!({"id":t.id,"reason":"command awaiting link budget"}));
                 continue;
             }
@@ -457,7 +550,7 @@ impl Boat {
                 detail: detail.into(),
                 next_byte: 0,
             };
-            if !send(bytes(&ack), 0, &mut remaining) {
+            if !device && !send(bytes(&ack), 0, &mut remaining) {
                 deferred.push(json!({"id":t.id,"reason":"awaiting return link"}));
                 continue;
             }
@@ -465,6 +558,11 @@ impl Boat {
                 self.previous = t.metadata["seq"].as_u64().unwrap();
                 self.aborted |= t.metadata["command"] == "abort";
                 self.current = Some(t.clone());
+            }
+            if device {
+                frame = json!({"id":t.id,"receipt":ack});
+                a.device_ack = Some((self.epoch, now, ack));
+                break;
             }
             a.receipt = Some((now, state.into(), detail.into()));
             receipts.push(a.view(now));
@@ -474,7 +572,13 @@ impl Boat {
         let room_now = radio::payload_budget(link, remaining.saturating_sub(link.charge(32)));
         // Pick history versus newest status using the *original* envelope.
         // A small remainder cannot leapfrog a larger pending observation.
-        let max_bytes = if shared { SMALL } else { room_now };
+        let max_bytes = if lost {
+            0
+        } else if shared {
+            SMALL
+        } else {
+            room_now
+        };
         let mut batch = Vec::new();
         let mut ack = 0;
         let ready = self
@@ -606,7 +710,7 @@ impl Boat {
    "last_command_utc":self.current.as_ref().map(|t|t.issued_utc),"command_expires_utc":self.current.as_ref().map(|t|t.expires_utc),
    "motion_permitted":false,"gauge_qualified":false});
         Ok(
-            json!({"station_utc":now,"receipts":receipts,"deferred":deferred,"preview":preview,"link":link,
+            json!({"station_utc":now,"frame":frame,"receipts":receipts,"deferred":deferred,"preview":preview,"link":link,
    "radio":radio,"inserted":inserted,"duplicates":duplicates,"ack_seq":ack,"status":status}),
         )
     }
@@ -728,7 +832,7 @@ impl Demo {
         require(now >= self.data.last_time, "clock rollback")?;
         let signer = &signer(&self.session);
         self.data.last_time = now;
-        if op == "step" {
+        if matches!(op, "step" | "radio" | "device") {
             let id = req["vessel_id"].as_str().ok_or("vessel id required")?;
             let boat = self.data.boats.get_mut(id).ok_or("not assigned")?;
             return boat.exchange(
@@ -891,6 +995,7 @@ impl Demo {
             assignments.push(Assigned {
                 task,
                 previewed: false,
+                device_ack: None,
                 receipt: None,
                 superseded: None,
             });

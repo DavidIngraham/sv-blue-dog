@@ -5,7 +5,7 @@ The [fleet desk](web/README.md) uses the same [Rust application](station/src/app
 | Profile | Start here | Storage and authority |
 | --- | --- | --- |
 | Static exercise | [Open six boats](http://127.0.0.1:8173/fleet/?boats=6) or [start twelve fresh](http://127.0.0.1:8173/fleet/?boats=12&fresh=1) | A dedicated browser worker runs the Rust station compiled to WebAssembly. Its IndexedDB journal, synthetic identities and River Watch projection stay local. No account, control path to hardware or hosted API. |
-| Local demonstration | [Simulation](http://127.0.0.1:8170/sim/?boats=6), [Operations](http://127.0.0.1:8170/ops/), [River Watch](http://127.0.0.1:8170/) | Authenticated native service with persistent SQLite, the [edge journal](edge/README.md) and isolated test credentials. The browser drives simulated boats. Only this profile can exercise signed demonstration chart and firmware transfers. |
+| Local demonstration | [Simulation](http://127.0.0.1:8170/sim/?boats=6), [Operations](http://127.0.0.1:8170/ops/), [River Watch](http://127.0.0.1:8170/) | Authenticated native service with persistent SQLite, the [edge journal](gateway/README.md) and isolated test credentials. The browser drives simulated boats. Only this profile can exercise signed demonstration chart and firmware transfers. |
 | Local field computer or cloud VM | Public `/`, authenticated `/ops/` and [v1 data API](API.md) | One native service with persistent SQLite, user roles, per-device authorization and privately held signing keys. No simulation route or test credentials. |
 
 River Watch is the read-only view of the fleet application. On a hosted station, `/` and `/index.html` use the same GCS document as `/ops/`. The public view requests only the station’s published observations, even in a browser with an operator session. Use `/ops/` directly to sign in. Changing the query or fragment at the public root never grants access. The server checks each protected operation independently.
@@ -50,9 +50,9 @@ Use HTTPS or loopback HTTP, with JavaScript modules and workers enabled. Each ta
 
 The operational view reads private, delivered [status reports](API.md), including the latest available heave estimate and wing and rudder feedback. An older report can lack this information. Stale or absent observations must remain apparent. During an outage, compare the independent simulator view with what the station actually received. Public positions omit the pose, faults and light state.
 
-Drag to orbit, scroll to zoom and double-click to reset. The camera stays fixed as the heading changes. The horizontal grid represents the loaded reference level, with one vertical graduation per 5 cm. Positive heave moves the vessel up. The underside view isolates steering. A fault diamond identifies an affected subsystem, including the detector for a water alarm. It cannot locate a hull breach. Navigation-light symbols indicate a reported group state. Unknown stays distinct from off. [SC-01](../hull/cad/SC01/README.md) has no verified navigation light installation.
+Drag to orbit, scroll to zoom and double-click to reset. The camera stays fixed as the heading changes. The horizontal grid represents the loaded reference level, with one vertical graduation per 5 cm. Positive heave moves the vessel up. The underside view isolates steering. A fault diamond identifies an affected subsystem, including the detector for a water alarm. It cannot locate a hull breach. Navigation-light symbols indicate a reported group state. Unknown stays distinct from off. [SC-01](../vessel/assembly/candidates/reference/cad/README.md) has no verified navigation light installation.
 
-The [renderer](web/pose.js) uses the 960 mm SC-01 kit. Its [geometry](web/pose-geometry.js) retains moving parts and fault anchors from the checked CAD display, including the W1G sensor, radio carrier, steering and 144 solar cuts. Run `uv run python -m reviews.fleet_gcs.pose` to check the geometry and the offline [concept](../../reviews/fleet_gcs/README.md) against the station. After an approved geometry or renderer change, use `--write` to regenerate the derivatives. Geometry tests run with `node --test reviews/fleet_gcs/pose.test.mjs`. With Chrome and replay dependencies installed, `node reviews/fleet_gcs/pose-browser.mjs` checks real WebGL rendering offline.
+The [renderer](web/pose.js) uses the 960 mm SC-01 kit. Its [geometry](web/pose-geometry.js) retains moving parts and fault anchors from the checked CAD display, including the W1G sensor, radio carrier, steering and 144 solar cuts. Run `uv run python -m studies.fleet.pose` to check the geometry and the offline [concept](../../studies/fleet/README.md) against the station. After an approved geometry or renderer change, use `--write` to regenerate the derivatives. Geometry tests run with `node --test studies/fleet/pose.test.mjs`. With Chrome and replay dependencies installed, `node studies/fleet/pose-browser.mjs` checks real WebGL rendering offline.
 
 ### Manage the local demonstration
 
@@ -66,7 +66,7 @@ wsl.exe -d Ubuntu-24.04 -- bash tools/shore/demo.sh restart
 
 These commands manage a transient user service, with no automatic boot start. A WSL shutdown can end it. Start it again with the same command. Data and the application snapshot remain in `~/.local/share/blue-dog/shore-demo` inside Linux. The built station data is private to the local OS account. The demonstration clock starts at UTC second 1800000000 and advances continuously. Its test chart expires one day later. An expired chart is ineligible for navigation.
 
-For a **new local demo**, start from the prepared assets below. Generate an optional closure with the [reviewed-map procedure](edge/README.md), then add `--overlay build/analysis/shore/maps/<digest>.json` to the cartridge command. On Windows use Ubuntu 24.04 under WSL with a working user systemd instance.
+For a **new local demo**, start from the prepared assets below. Generate an optional closure with the [reviewed-map procedure](gateway/README.md), then add `--overlay build/analysis/shore/maps/<digest>.json` to the cartridge command. On Windows use Ubuntu 24.04 under WSL with a working user systemd instance.
 
 ```powershell
 node projects/shore/web/tests/traffic.mjs build/analysis/shore/browser/cartridge.json build/analysis/shore/geography/traffic.json
@@ -82,7 +82,7 @@ From the checkout root, install the repository's pinned tools as described in th
 
 ```sh
 rustup target add wasm32-unknown-unknown
-npm ci --prefix projects/sailing/replay
+npm ci --prefix projects/simulation/replay
 uv run --locked python -m tools.boat_analysis.cli prepare
 uv run --locked python -m tools.publishing.build
 uv run --locked python -m projects.shore.web.cartridge build/analysis/shore/research/solar.html build/analysis/shore/browser/cartridge.json
@@ -123,12 +123,12 @@ uv run --locked python -m projects.shore.web.geography build/analysis/shore/geog
 bash tools/shore/release.sh
 mkdir build/analysis/shore/field-package
 tar -xzf "build/analysis/shore/blue-shore-linux-$(uname -m).tar.gz" -C build/analysis/shore/field-package
-node projects/shore/server/tests/hosted.mjs build/analysis/shore/field-package/blue-shore/blue-shore
+node projects/shore/backend/tests/hosted.mjs build/analysis/shore/field-package/blue-shore/blue-shore
 cd build/analysis/shore/field-package/blue-shore
 sha256sum --check SHA256SUMS
 ```
 
-The [release rehearsal](../../tools/shore/rehearse.py) starts the packaged executable with a new disposable volume, tests guest and administrator access, restarts it with a proxy origin, and checks that the simulator is absent. The [browser check](server/tests/hosted.mjs) uses Chrome and the replay package's Playwright installation. It provisions another disposable local station and checks empty and published views, user isolation, pagination, export and withdrawal.
+The [release rehearsal](../../tools/shore/rehearse.py) starts the packaged executable with a new disposable volume, tests guest and administrator access, restarts it with a proxy origin, and checks that the simulator is absent. The [browser check](backend/tests/hosted.mjs) uses Chrome and the replay package's Playwright installation. It provisions another disposable local station and checks empty and published views, user isolation, pagination, export and withdrawal.
 
 The archive contains a native release binary with bundled SQLite, selected static files, third-party notices, instructions, checksums and a service example. The service's `web-files` command prints the exact application file list used for both packaging and serving. Transfer the archive by a trusted channel. A checksum detects accidental damage. Authenticate the release through the deployment system separately. Keep signing keys and the database outside the web directory, repository, image and release bundle.
 
@@ -145,7 +145,7 @@ station="$HOME/.local/share/blue-dog/field"
 Use `http://127.0.0.1:8171/ops/` on that computer. Stop with Ctrl+C and repeat just the serve command to restart. Local administrator recovery runs `./blue-shore password --data "$station" --admin captain` at the trusted terminal and revokes prior sessions. An automation may pass a secret through a protected pipe to `--password-stdin` instead of the interactive prompt. Keep credentials out of command lines, logs and source.
 
 1. Enroll the vessel and assign operator access. Issue a telemetry credential per source and a separate control credential for the vessel. Provision these secrets out of band, together with the verified station public keys. Revoke lost credentials. The operator should never need a station private key.
-2. Connect the local gateway adapter to `/api/v1/device/events` and `/api/v1/device/tasks`. Send status and observations over the available link, track each contiguous acknowledgement and replay gaps. Apply the [link and fragment bounds](edge/README.md). LoRa carries routine messages and small signed deltas. Full packages use a wired dock or Cat-M. The station runs offline indefinitely within available disk capacity. A physical modem and gateway driver still require selection and commissioning.
+2. Connect the local gateway adapter to `/api/v1/device/events` and `/api/v1/device/tasks`. Send status and observations over the available link, track each contiguous acknowledgement and replay gaps. Apply the [link and fragment bounds](gateway/README.md). LoRa carries routine messages and small signed deltas. Full packages use a wired dock or Cat-M. The station runs offline indefinitely within available disk capacity. A physical modem and gateway driver still require selection and commissioning.
 3. When a remote station becomes available, export authorized records as NDJSON, strip station-local fields `id`, `credited`, `published`, and replay immutable acquisition records by source and epoch with that destination's telemetry credential. The destination rejects identity conflicts and reviews its own science credit and publication. Never combine control queues or grant two commanders authority over one boat.
 4. Prepare reviewed chart updates offline. Provision a trusted candidate pin as `map-pins/<sha256>.json` inside the station volume independently of the HTTP upload. Check the draft digest, configuration, station datum, validity, software compatibility and recovery plan before release. A staged image still requires a fresh activation and independent local readiness. Retain the prior baseline through the health trial.
 
@@ -163,4 +163,4 @@ Stop the service and copy the **entire** private station directory using an encr
 
 Restore into a fresh private directory on an isolated host. Verify key fingerprints and clock, compare vessel inventory and last sequence acknowledgements, invalidate old sessions and reconcile pending grants before enabling a gateway. Start with the matching release and mode. Startup checks the schema version, applies supported transactional migrations and refuses mismatched demonstration state or unknown versions. Rehearse recovery with a test installation first.
 
-The [HTTP test](server/tests/smoke.py) kills and reopens both local station modes. It covers approval boundaries, receipt ordering, replay, simulated link loss, chart transfer, firmware staging and rollback. These are software tests. A cloud account, modem, operational OTA target, live water-level transfer and field radio link have not been exercised by this procedure.
+The [HTTP test](backend/tests/smoke.py) kills and reopens both local station modes. It covers approval boundaries, receipt ordering, replay, simulated link loss, chart transfer, firmware staging and rollback. These are software tests. A cloud account, modem, operational OTA target, live water-level transfer and field radio link have not been exercised by this procedure.

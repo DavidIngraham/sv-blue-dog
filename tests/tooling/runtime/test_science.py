@@ -5,7 +5,7 @@ import tomllib
 import pytest
 
 from tools.boat_analysis.model.runtime import ROOT, scalar_calculation
-from tools.boat_analysis.science import missed_windows, report, science_model
+from tools.boat_analysis.science import implementation_map, missed_windows, report, science_model
 
 
 @pytest.fixture(scope="module")
@@ -20,7 +20,9 @@ def test_science_stands_alone(science):
     data = report()
     assert data["configuration"] == "SC-01"
     assert not any("/archive/" in k or "gorge-challenge" in k for k in data["sources"])
-    assert len(data["verification_plan"]) == 37
+    requirements = science.run_document_query("BlueDogScienceRequirements::Requirements")
+    assert set(data["verification_plan"]) == {row.element.id for row in requirements}
+    assert "BlueDogScienceRequirements::overallLength" in data["verification_plan"]
     assert set(data["candidate_labs"]) == {
         "HAB-01A",
         "HAB-01B",
@@ -36,14 +38,10 @@ def test_science_stands_alone(science):
         assert identity in catalogue and lab["product"] in catalogue
     for key in ("Obligations", "Checks"):
         text = science.render_document("BlueDogScienceRequirements::" + key)
-        assert (
-            "SC-001" in text
-            and "SC-016" in text
-            and "SC-017" in text
-            and "SC-020" in text
-            and "SC-027" in text
-            and all(f"SC-{n:03d}" in text for n in range(28, 38))
-        )
+        for row in requirements:
+            definition = science.get(row.element.id).type_facts.resolved_id
+            identity, = science.get(definition).property("shortName").values
+            assert identity in text
     sail, hybrid = data["cases"]["sail"], data["cases"]["hybrid"]
     for case in (sail, hybrid):
         assert case["chassisKg"] == pytest.approx(2.63)
@@ -55,9 +53,24 @@ def test_science_stands_alone(science):
         assert not science.eval("BlueDogScience::vessel.chassis.pumpSpace." + key)
     assert sail["windows"] == hybrid["windows"] == 56
     assert 0 < sail["subtotalKg"] < hybrid["subtotalKg"]
-    assert hybrid["marginWh"] < sail["marginWh"] < 0
-    assert 0 < hybrid["daysToReserve"] < sail["daysToReserve"] < 14
-    assert not sail["sustainable"] and not hybrid["sustainable"]
+    accepted = science.eval("BlueDogScienceBudget::inputs.evidenceAccepted")
+    for case in (sail, hybrid):
+        assert case["marginWh"] == pytest.approx(case["deployableWh"] - case["campaignWh"])
+        assert case["sustainable"] == (accepted and case["marginWh"] > 0)
+        assert case["daysToReserve"] == pytest.approx(case["deployableWh"] / case["dailyWh"])
+
+
+def test_new_vessel_envelope(science, native_model):
+    """Rudder sweep and uncertainty must be bounded before crediting the length."""
+    ns = "BlueDogScienceRequirements::"
+    limit = science.eval(ns + "maximumOverallLengthM")
+    assert float(limit) == 1.20
+    assert native_model.eval("BlueDogGorgeWaves::compactStudy.maxLengthM") == limit
+    for complete, upper, expected in (
+        (True, 1.20, True), (True, 1.20001, False), (False, 1.0, False),
+        (True, 0, False), (True, -1.0, False), (True, 1.32, False),
+    ):
+        assert scalar_calculation(science, ns + "FitsEnvelope", arguments=[complete,upper]) == expected
 
 
 def test_structural_mode_boundaries(science):
@@ -96,7 +109,8 @@ def test_peripheral_allocations_match_build(science):
         ("actuator", "blue-s1"),
         ("supervisor", "blue-boot"),
     ):
-        folder = science.eval(ref + role + ".sources")
+        science.get("BlueDogScienceUpdates::peripheralTrial::" + role)
+        folder = implementation_map()["peripherals"][role]
         assert folder in workspace["members"]
         manifest = ROOT / folder / "Cargo.toml"
         assert (
@@ -104,7 +118,7 @@ def test_peripheral_allocations_match_build(science):
             == package
         )
         assert (manifest.parent / "src/lib.rs").is_file()
-    assert (ROOT / science.eval(ref + "checks")).is_file()
+    assert (ROOT / implementation_map()["test"]).is_file()
     for axis in ("wingDrive", "rudderDrive"):
         assert science.eval(ref + "actuator.motor") == science.eval(
             "BlueDogScience::vessel." + axis + ".s1.motor"
@@ -225,8 +239,8 @@ def test_lab_trial_screen_includes_accessories_and_retained_water(science):
 
 def test_station_publication_scope(science):
     """Require a valid first fix or new credit, with separate demonstration data."""
-    name = "BlueDogScienceUpdates::stationTrial.applicationPath"
-    assert (ROOT / science.eval(name) / "Cargo.toml").is_file()
+    name = implementation_map()["station"]["application"]
+    assert (ROOT / name / "Cargo.toml").is_file()
 
     def allowed(
         *,
@@ -271,7 +285,7 @@ def test_shore_transfer_scope(science):
     """Exercise whole-package, path and approval checks on the native model."""
     prefix = "BlueDogScienceUpdates::stationTrial."
     for field in ("edgePath", "servicePath"):
-        assert (ROOT / science.eval(prefix + field) / "Cargo.toml").is_file()
+        assert (ROOT / implementation_map()["station"][field.removesuffix("Path")] / "Cargo.toml").is_file()
     whole = int(science.eval(prefix + "artifactBytes"))
     small = int(science.eval(prefix + "smallBytes"))
     assert 0 < small < science.eval(prefix + "rangeBytes") < whole

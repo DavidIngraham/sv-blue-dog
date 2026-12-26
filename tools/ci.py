@@ -6,61 +6,60 @@ import subprocess
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-HARDWARE = (
-    "ais",
-    "flow_stand",
-    "power_distribution",
-    "power_supervisor",
-    "servo",
-    "swd",
-    "wind",
-)
-HARDWARE_PATHS = tuple(f"projects/{name}/" for name in HARDWARE) + (
+HARDWARE_PATHS = (
+    "projects/vessel/sensors/ais/",
+    "projects/test_equipment/flow_stand/",
+    "projects/vessel/power/distribution/",
+    "projects/vessel/power/supervisor/",
+    "projects/vessel/actuation/servo/",
+    "projects/test_equipment/swd_jig/",
+    "projects/vessel/sensors/wind/",
+    "projects/ethernet_ais/",
+    "projects/vessel/rig/",
     "libraries/boot/",
     "libraries/kicad/",
-    "projects/boat_assembly/cad/",
 )
 
 
 PERIPHERALS = (
-    "projects/hull/firmware/",
+    "projects/vessel/avionics/controller/firmware/",
     "libraries/boot/",
-    "projects/ais/firmware/",
-    "projects/servo/firmware/",
-    "projects/wind/firmware/",
+    "projects/vessel/sensors/ais/firmware/",
+    "projects/vessel/actuation/servo/firmware/",
+    "projects/vessel/sensors/wind/firmware/",
     "tools/peripherals/",
 )
 WORKSPACE = ("Cargo.toml", "Cargo.lock")
-REACH = "projects/hull/tests/test_hood_lyle.py"
-REGION = "projects/hull/tests/test_region_package.py"
+REACH = "projects/vessel/assembly/tests/test_hood_lyle.py"
+REGION = "projects/vessel/assembly/tests/test_region_package.py"
 ENDURANCE = (
-    "projects/hull/tests/test_endurance.py",
+    "projects/vessel/assembly/tests/test_endurance.py",
     "tests/tooling/runtime/test_endurance.py",
 )
 
 # These prototype files also feed the installed simulator or its provenance.
 INSTALLED = (
-    "projects/wind/cad/W1G/",
-    "projects/wind/analysis/rev_g/",
-    "projects/wind/cad/W1F/W1F-Tip.",
-    "projects/wind/cad/W1F/Envelope.json",
-    "projects/wind/analysis/rev_f/",
-    "projects/wind/firmware/",
-    "projects/ais/firmware/",
-    "projects/ais/analysis/baseband.py",
-    "projects/servo/firmware/profile.h",
-    "projects/power_distribution/cad/README.md",
+    "projects/vessel/sensors/wind/cad/up/",
+    "projects/vessel/sensors/wind/analysis/up/",
+    "projects/vessel/sensors/wind/cad/down/W1F-Tip.",
+    "projects/vessel/sensors/wind/cad/down/Envelope.json",
+    "projects/vessel/sensors/wind/analysis/down/",
+    "projects/vessel/sensors/wind/firmware/",
+    "projects/vessel/sensors/ais/firmware/",
+    "projects/vessel/sensors/ais/analysis/baseband.py",
+    "projects/vessel/actuation/servo/firmware/profile.h",
+    "projects/vessel/power/distribution/cad/README.md",
 )
 SCIENCE = "tests/tooling/runtime/test_science.py"
 COMMAND_BOUNDARY = "tests/tooling/runtime/test_command_boundary.py"
-RUDDER = "projects/hull/tests/test_rudder.py"
-SHAFTS = "projects/servo/tests/test_cartridges.py"
-TWIN = "projects/hull/tests/test_sailing_twin.py"
-WIND = "projects/hull/tests/test_wind_tip.py"
-SOLAR = "projects/hull/tests/test_pv1.py"
-DECK = "projects/hull/tests/test_deck_cells.py"
-BEAT = "projects/hull/tests/test_beat.py"
-RIG = "projects/hull/tests/test_rig.py"
+RUDDER = "projects/vessel/assembly/tests/test_rudder.py"
+SHAFTS = "projects/vessel/actuation/servo/tests/test_cartridges.py"
+TWIN = "projects/vessel/assembly/tests/test_sailing_twin.py"
+WIND = "projects/vessel/assembly/tests/test_wind_tip.py"
+SOLAR = "projects/vessel/assembly/tests/test_pv1.py"
+DECK = "projects/vessel/assembly/tests/test_deck_cells.py"
+BEAT = "projects/vessel/assembly/tests/test_beat.py"
+RIG = "projects/vessel/assembly/tests/test_rig.py"
 
 # Keep the same checks on the recorded comparator and its active inputs.
 # Matching a file never copies a path from the diff into a workflow command.
@@ -68,23 +67,23 @@ TRIAL_INPUTS = {
     DECK: (
         "models/science/solar.sysml",
         "models/science/mission.sysml",
-        "projects/hull/analysis/deck_cells.py",
-        "projects/hull/analysis/solar.py",
-        "projects/hull/cad/PV1/comparison.json",
-        "projects/hull/cad/PV2/comparison.json",
+        "projects/vessel/assembly/analysis/deck_cells.py",
+        "projects/vessel/assembly/analysis/solar.py",
+        "projects/vessel/assembly/cad/PV1/comparison.json",
+        "projects/vessel/assembly/cad/PV2/comparison.json",
     ),
     BEAT: (
         "models/science/hull.sysml",
         "models/science/budget.sysml",
-        "projects/hull/analysis/beat.py",
-        "projects/hull/analysis/integrated.py",
-        "projects/hull/analysis/transmission.py",
-        "projects/hull/analysis/feather.py",
-        "projects/sailing/src/river/integrated.rs",
-        "projects/sailing/src/river/feather.rs",
-        "projects/sailing/src/river/worm.rs",
-        "projects/sailing/src/river/head_schedule.rs",
-        "projects/sailing/src/river/sensors.rs",
+        "projects/vessel/assembly/analysis/beat.py",
+        "projects/vessel/assembly/analysis/integrated.py",
+        "projects/vessel/assembly/analysis/transmission.py",
+        "projects/vessel/assembly/analysis/feather.py",
+        "projects/simulation/src/river/integrated.rs",
+        "projects/simulation/src/river/feather.rs",
+        "projects/simulation/src/river/worm.rs",
+        "projects/simulation/src/river/head_schedule.rs",
+        "projects/simulation/src/river/sensors.rs",
     ),
     RIG: (
         "models/science/budget.sysml",
@@ -92,29 +91,29 @@ TRIAL_INPUTS = {
         "models/science/keels.sysml",
         "models/science/requirements.sysml",
         "models/configurations/ais.sysml",
-        "projects/hull/analysis/rig.py",
-        "projects/hull/analysis/rig_fea.py",
-        "projects/hull/analysis/rig_lattice.py",
-        "projects/hull/analysis/rig_radio.py",
-        "projects/hull/analysis/rig_rf.py",
-        "projects/hull/analysis/rig_sections.py",
-        "projects/hull/analysis/integrated.py",
-        "projects/hull/cad/SC01/Rig720.sc",
-        "projects/hull/cad/SC01/Rig720.step",
-        "projects/hull/cad/SC01/Rig960.sc",
-        "projects/hull/cad/SC01/Rig960.step",
-        "projects/hull/cad/SC01/RigBOM.csv",
-        "projects/hull/cad/SC01/rig-rf.json",
-        "projects/hull/cad/SC01/rig.json",
-        "projects/hull/cad/SC01/structural.json",
-        "projects/hull/cad/SC01/Radio.sc",
-        "projects/ais/analysis/mast.py",
-        "projects/ais/cad/node/Node_AIS.kicad_pcb",
-        "projects/ais/cad/mast/light/design.json",
-        "projects/servo/cad/S1-Wing.sc",
-        "projects/wind/cad/W1G/DFM/Stock.sc",
+        "projects/vessel/assembly/analysis/rig.py",
+        "projects/vessel/assembly/analysis/rig_fea.py",
+        "projects/vessel/assembly/analysis/rig_lattice.py",
+        "projects/vessel/assembly/analysis/rig_radio.py",
+        "projects/vessel/assembly/analysis/rig_rf.py",
+        "projects/vessel/assembly/analysis/rig_sections.py",
+        "projects/vessel/assembly/analysis/integrated.py",
+        "projects/vessel/assembly/candidates/reference/cad/Rig720.sc",
+        "projects/vessel/assembly/candidates/reference/cad/Rig720.step",
+        "projects/vessel/assembly/candidates/reference/cad/Rig960.sc",
+        "projects/vessel/assembly/candidates/reference/cad/Rig960.step",
+        "projects/vessel/assembly/candidates/reference/cad/RigBOM.csv",
+        "projects/vessel/assembly/candidates/reference/cad/rig-rf.json",
+        "projects/vessel/assembly/candidates/reference/cad/rig.json",
+        "projects/vessel/assembly/candidates/reference/cad/structural.json",
+        "projects/vessel/assembly/candidates/reference/cad/Radio.sc",
+        "projects/vessel/sensors/ais/analysis/mast.py",
+        "projects/vessel/sensors/ais/cad/n1/Node_AIS.kicad_pcb",
+        "projects/vessel/rig/mast/cad/light/design.json",
+        "projects/vessel/actuation/servo/cad/S1-Wing.sc",
+        "projects/vessel/sensors/wind/cad/up/DFM/Stock.sc",
         "tools/boat_analysis/geometry/keel.py",
-        "reviews/sailing_loop/storm.json",
+        "studies/sailing/storm.json",
     ),
 }
 
@@ -145,12 +144,12 @@ def plan(paths, *, complete=False, nightly=False):
             (
                 "models/science/",
                 "models/analyses/installed-head-trial.sysml",
-                "projects/hull/analysis/sea_trials.py",
-                "projects/hull/analysis/service_",
-                "projects/hull/analysis/endurance.py",
-                "projects/hull/analysis/head_schedule.py",
-                "reviews/sea_trials/service",
-                "reviews/sea_trials/blank-fit.json",
+                "projects/vessel/assembly/analysis/sea_trials.py",
+                "projects/vessel/assembly/analysis/service_",
+                "projects/vessel/assembly/analysis/endurance.py",
+                "projects/vessel/assembly/analysis/head_schedule.py",
+                "studies/steering/service",
+                "studies/steering/blank-fit.json",
             )
         ):
             public = True
@@ -165,7 +164,7 @@ def plan(paths, *, complete=False, nightly=False):
             # in the anonymous, browser-local Pages demo.
             if name.startswith(
                 (
-                    "projects/shore/edge/",
+                    "projects/shore/gateway/",
                     "projects/shore/station/",
                     "projects/shore/web/",
                     "tools/shore/",
@@ -173,10 +172,12 @@ def plan(paths, *, complete=False, nightly=False):
             ):
                 public = True
             continue
-        if name.startswith("projects/sailing/src/") or name in (
-            "projects/sailing/Cargo.toml",
-            "projects/sailing/build.rs",
-            "projects/sailing/Cargo.lock",
+        if name.startswith(
+            ("projects/simulation/src/", "libraries/autonomy/src/")
+        ) or name in (
+            "projects/simulation/Cargo.toml",
+            "projects/simulation/build.rs",
+            "projects/simulation/Cargo.lock",
         ):
             peripherals = True
         if name.startswith("evidence/course/hood-lyle/") or name.endswith(
@@ -191,44 +192,56 @@ def plan(paths, *, complete=False, nightly=False):
                 "models/science/command-boundary.sysml",
                 "models/science/sources.json",
                 "models/vehicle/architecture/interfaces.sysml",
-                "projects/sailing/Cargo.toml",
-                "projects/sailing/src/river/browser.rs",
-                "projects/sailing/src/river/loiter.rs",
-                "projects/sailing/src/river/reach.rs",
-                "projects/sailing/replay/engine.mjs",
-                "projects/sailing/src/lib.rs",
+                "projects/simulation/Cargo.toml",
+                "projects/simulation/src/river/browser.rs",
+                "projects/simulation/src/river/loiter.rs",
+                "projects/simulation/src/river/reach.rs",
+                "projects/simulation/replay/engine.mjs",
+                "libraries/autonomy/src/lib.rs",
             )
         ):
             shore = True
+        if name == "projects/simulation/src/river/wind_head.rs":
+            shore = True
+            focused.add(WIND)
         if name in WORKSPACE or name.startswith(PERIPHERALS):
             hardware = peripherals = True
-            # The existing waveform replay still consumes the reference C
-            # sources. Rust firmware changes alone do not alter the web lab.
+            # The sailing host and browser link the W1G library directly.
+            # The board driver and native replay binary remain target-specific.
+            if name in (
+                "projects/vessel/sensors/wind/firmware/Cargo.toml",
+                "projects/vessel/sensors/wind/firmware/src/lib.rs",
+                "projects/vessel/sensors/wind/firmware/src/wire.rs",
+                "projects/vessel/sensors/wind/firmware/src/dsp.rs",
+            ):
+                public = native = shore = True
+                focused.update((TWIN, WIND))
+                continue
             if not name.endswith((".c", ".h", ".py")) or not name.startswith(
                 HARDWARE_PATHS
             ):
                 continue
         if name == SHAFTS or name.startswith(
             (
-                "projects/servo/cad/S1-Wing.",
-                "projects/servo/cad/S1-Rudder.",
-                "projects/servo/cad/Inertia.json",
-                "projects/servo/cad/Mechanical-Checks.json",
-                "projects/servo/cad/Drive-Checks.json",
-                "projects/servo/cad/Installed-Checks.json",
-                "projects/servo/cad/Steering-Checks.json",
-                "projects/servo/cad/BOM.csv",
-                "projects/servo/analysis/cartridges.py",
-                "projects/servo/analysis/rotating.py",
-                "projects/servo/analysis/drive_margin.py",
-                "projects/servo/analysis/installed.py",
-                "projects/servo/analysis/steering.py",
-                "projects/hull/analysis/drives.py",
-                "projects/hull/analysis/production_load.py",
+                "projects/vessel/actuation/servo/cad/S1-Wing.",
+                "projects/vessel/actuation/servo/cad/S1-Rudder.",
+                "projects/vessel/actuation/servo/cad/Inertia.json",
+                "projects/vessel/actuation/servo/cad/Mechanical-Checks.json",
+                "projects/vessel/actuation/servo/cad/Drive-Checks.json",
+                "projects/vessel/actuation/servo/cad/Installed-Checks.json",
+                "projects/vessel/actuation/servo/cad/Steering-Checks.json",
+                "projects/vessel/actuation/servo/cad/BOM.csv",
+                "projects/vessel/actuation/servo/analysis/cartridges.py",
+                "projects/vessel/actuation/servo/analysis/rotating.py",
+                "projects/vessel/actuation/servo/analysis/drive_margin.py",
+                "projects/vessel/actuation/servo/analysis/installed.py",
+                "projects/vessel/actuation/servo/analysis/steering.py",
+                "projects/vessel/assembly/analysis/drives.py",
+                "projects/vessel/assembly/analysis/production_load.py",
             )
         ):
             hardware = public = True
-            # The hardware job already exercises all projects/servo/tests.
+            # The hardware job already exercises all projects/vessel/actuation/servo/tests.
             focused.add(TWIN)
             continue
         if name.startswith(HARDWARE_PATHS):
@@ -236,7 +249,7 @@ def plan(paths, *, complete=False, nightly=False):
             if name.startswith(INSTALLED):
                 public = True
                 focused.add(TWIN)
-                if name.startswith("projects/wind/"):
+                if name.startswith("projects/vessel/sensors/wind/"):
                     focused.add(WIND)
             continue
         if name.startswith("evidence/course/hood-lyle/") or name.endswith(
@@ -250,10 +263,16 @@ def plan(paths, *, complete=False, nightly=False):
             public = True
             focused.update((REACH, REGION))
         elif name.startswith(
-            ("docs/", "projects/sailing/replay/", "tools/publishing/")
+            ("docs/", "projects/simulation/replay/", "tools/publishing/")
         ):
             public = True
-        elif name.startswith(("projects/sailing/", "tools/boat_analysis/sailing_")):
+        elif name.startswith(
+            (
+                "projects/simulation/",
+                "libraries/autonomy/",
+                "tools/boat_analysis/sailing_",
+            )
+        ):
             public = native = True
             focused.add(TWIN)
             if name.endswith(
@@ -269,13 +288,16 @@ def plan(paths, *, complete=False, nightly=False):
             if name.endswith("/integrated.rs"):
                 focused.update((WIND, SOLAR))
         elif name.startswith(
-            ("models/", "projects/hull/", "tools/boat_analysis/geometry/")
+            ("models/", "projects/vessel/assembly/", "tools/boat_analysis/geometry/")
         ):
             public = True
             focused.update((SCIENCE, TWIN))
             if (
                 name.startswith(
-                    ("projects/hull/analysis/rudder", "projects/hull/cad/SC01/Rudder/")
+                    (
+                        "projects/vessel/assembly/analysis/rudder",
+                        "projects/vessel/assembly/candidates/reference/cad/Rudder/",
+                    )
                 )
                 or name == RUDDER
             ):

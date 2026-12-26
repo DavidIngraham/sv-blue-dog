@@ -1,6 +1,6 @@
 // Exercise the compiled station and the downloaded static application through
 // real browser inputs. Only disposable station and IndexedDB directories are used.
-import { chromium } from "../../../sailing/replay/node_modules/playwright-core/index.mjs";
+import { chromium } from "../../../simulation/replay/node_modules/playwright-core/index.mjs";
 import assert from "node:assert/strict";
 import { spawn } from "node:child_process";
 import { randomBytes } from "node:crypto";

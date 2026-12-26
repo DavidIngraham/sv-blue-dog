@@ -29,7 +29,7 @@ from ..generated import (
 )
 from ..model.install import REVISION
 from ..model.runtime import ROOT, analysis_values, load_model, source_files
-from ..studies.runner import _native_report
+from ..model.reports import native_report
 from .dock_monitoring import simulate_docked
 from .dock_study import concepts
 from .engine import mission_inputs
@@ -77,9 +77,9 @@ SOURCES = (
     "tools/boat_analysis/mission/wave_monitoring_plot.py",
     "tools/boat_analysis/environment/motion.py",
     "tools/boat_analysis/environment/surface.py",
-    "reviews/dock_monitoring/run_campaign.py",
-    "reviews/wave_monitoring/run_campaign.py",
-    "tools/boat_analysis/studies/runner.py",
+    "studies/dock_monitoring/run_campaign.py",
+    "studies/wave_monitoring/run_campaign.py",
+    "tools/boat_analysis/model/reports.py",
 )
 
 
@@ -214,7 +214,7 @@ def run(directory, *, mode="map", limit=None):
         result = model.run_analysis(assessment, named_arguments=bindings)
         if result.diagnostics or not result.verdicts or not result.satisfied:
             raise RuntimeError("Native assessment did not pass: " + str(result))
-        report = _native_report(result)
+        report = native_report(result)
         report.pop("instances")
         (directory / (name + ".json")).write_text(
             json.dumps(

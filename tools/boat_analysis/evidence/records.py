@@ -156,7 +156,8 @@ def source_hashes(sources):
         ROOT / "tools/boat_analysis/evidence/records.py",
         ROOT / "tools/boat_analysis/model/runtime.py",
         ROOT / "tools/boat_analysis/model/install.py",
-        ROOT / "tools/boat_analysis/model/preparation.py",
+        ROOT / "tools/boat_analysis/cli.py",
+        ROOT / "tools/boat_analysis/implementations.json",
         ROOT / "tools/boat_analysis/model/hydrostatic_mesh.py",
     ]
     for name in sources:

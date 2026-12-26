@@ -1,8 +1,3 @@
-// Only the archive edition ships the historical widgets and their datasets.
-if (document.querySelector('.language-design-explorer, .language-risk-explorer')) {
-  await import('./design-explorers.js');
-}
-
 const illustrations = document.querySelectorAll('code.language-science-explorer');
 if (illustrations.length) {
   const style = document.createElement('link');

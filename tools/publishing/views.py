@@ -5,7 +5,6 @@ import re
 
 from tools.boat_analysis.model.runtime import (
     ROOT,
-    load_model,
     model_files,
     native,
     validate,
@@ -127,20 +126,9 @@ def render_blocks(blocks, directory, *, science_only=False):
         path = directory / f"view-{index}.sysml"
         path.write_text(block.document(index), encoding="utf-8")
         paths.append(path)
-    from tools.failure_analysis.library import files as failure_libraries
-    from tools.failure_analysis.runtime import native as stock_native, render_images
+    from tools.boat_analysis.science import science_files
 
-    if science_only:
-        from tools.boat_analysis.science import science_files
-
-        models = (*science_files(), *paths)
-    else:
-        models = (
-            *model_files(),
-            *failure_libraries(),
-            ROOT / "tools/publishing/reference.sysml",
-            *paths,
-        )
+    models = (*(science_files() if science_only else model_files()), *paths)
     validate(models)
     output = directory / "rendered"
     # Keep identities for compact requirement labels and queried dependency links.
@@ -154,7 +142,6 @@ def render_blocks(blocks, directory, *, science_only=False):
         models=models,
     )
     # These documents and tables must execute on the unmodified release.
-    from .relationships import basis_links, include_basis
 
     documents = [
         (
@@ -170,67 +157,4 @@ def render_blocks(blocks, directory, *, science_only=False):
         ).read_text(encoding="utf-8")
         for i, block in enumerate(blocks)
     ]
-    # The SC-01 documents carry their own requirement identities and
-    # allocation tables. Never join archived passage derivations to them.
-    if science_only:
-        return documents
-    native_model = load_model(models)
-    basis = basis_links(native_model)
-    failure_models = (*model_files(), ROOT / "tools/publishing/reference.sysml")
-    documents = [
-        render_images(
-            stock_native("-render-document", block.target, models=failure_models),
-            failure_models,
-        )
-        if block.report
-        and block.target.startswith(
-            (
-                "BlueDogFailureViews::",
-                "BlueDogAvoidanceDocuments::",
-                "BlueDogReliabilityDocuments::DFMEA",
-            )
-        )
-        else text
-        for block, text in zip(blocks, documents)
-    ]
-    # Labels still come from native requirement definitions even when a page
-    # has already printed an ancestor's statement in an earlier section.
-    labels = {
-        name: rid
-        for text in documents
-        for rid, name in re.findall(r"^\*\*([A-Z]-\d+) (\w+)\*\*", text, re.M)
-    }
-    # Native usage identities disambiguate equally named definitions in
-    # different packages (for example the two OutageAutonomy requirements).
-    label_rows = native_model.run_document_query("BlueDogDocuments::RequirementLabels")
-    labels.update(
-        {
-            row.element.id: row.cells[0][0]
-            for row in label_rows
-            if len(row.cells[0]) == 1 and isinstance(row.cells[0][0], str)
-        }
-    )
-    identities = {
-        row.id
-        for row in native_model.query(
-            select=[],
-            where={
-                "@type": "PrimitiveConstraint",
-                "operator": "=",
-                "property": "@type",
-                "value": ["Package", "RequirementDefinition", "RequirementUsage"],
-            },
-        )
-    }
-    rendered = []
-    for block, text in zip(blocks, documents):
-        nodes = None
-        if not block.report:
-            view = native_model.render_view(
-                block.target, show=("qualifiers", "typings"), direction=block.direction
-            )
-            nodes = {node.id: node.name for node in view.nodes}
-        rendered.append(
-            include_basis(text, basis, labels, identities, native_nodes=nodes)
-        )
-    return rendered
+    return documents

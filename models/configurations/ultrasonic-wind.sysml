@@ -2,12 +2,12 @@ package BlueDogConfigurationUltrasonicWind {
     private import ScalarValues::*;
 
     part study {
+        ref part reference = BlueDogConfigurationWindEquipment::comparison;
         doc /* Initial straight-path and energy sanity fixture, 15 December 2026.
          * The W1 reflected prototype is configured separately in
          * BlueDogConfigurationUltrasonicWindW1::candidate. These hypothetical
          * bench inputs are not its geometry or performance prediction.
          * All numerical attributes use the SI units in their names. */
-        ref part reference = BlueDogConfigurationWindEquipment::challenge;
         attribute pathM : Real = 0.1;
         attribute soundSpeedMps : Real = 343;
         attribute exampleWindMps : Real = 1;
@@ -46,7 +46,7 @@ package BlueDogConfigurationUltrasonicWind {
     dependency observationBasis from study to BlueDogRequirementsWind::windObservation;
     dependency cadenceBasis from study to BlueDogRequirementsWind::windSampleCadence;
     dependency enduranceBasis from study to BlueDogRequirementsWind::windSensingEndurance;
-    dependency responsibility from study to BlueDogArchitecture::WindSensing;
-    dependency installedBoundary from study to BlueDogArchitecturePhysical::WindSensor;
-    dependency qualificationPlan from study to BlueDogVerificationRequirements::WindObservationVerification;
+    dependency responsibility from study to BlueDogRequirementsWind::windObservation;
+    dependency installedBoundary from study to BlueDogScience::vessel::rotatingMast::wind;
+    dependency qualificationPlan from study to BlueDogRequirementsWind::WindObservationVerification;
 }

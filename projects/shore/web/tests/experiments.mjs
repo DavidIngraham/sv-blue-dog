@@ -4,7 +4,7 @@ import assert from "node:assert/strict";
 import { createServer } from "node:http";
 import { readFile, stat, mkdir } from "node:fs/promises";
 import { resolve, sep, extname } from "node:path";
-import { chromium } from "../../../sailing/replay/node_modules/playwright-core/index.mjs";
+import { chromium } from "../../../simulation/replay/node_modules/playwright-core/index.mjs";
 
 const root = resolve(process.argv[2] || "build/site");
 const out = resolve(process.argv[3] || "build/analysis/shore/experiment-check");

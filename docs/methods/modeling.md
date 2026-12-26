@@ -27,7 +27,7 @@ package ScienceMethods {
 
 A [paired calculation](../simulation-studies.md#can-the-boat-get-to-the-reach-and-back) can show that one direction is blocked, or that a feasible round trip misses the first slot. It cannot tell me whether the assumed progress is achievable in the chosen reach. That calls for [measurements in both directions](../validation-plan.md#can-the-boat-deploy-itself).
 
-The [source list](../../models/science/sources.json) identifies the active design and its dependencies. The [study guide](../../reviews/README.md) separates design calculations, synthetic campaigns and field observations.
+The [source list](../../models/science/sources.json) identifies the active design and its dependencies. The [study guide](../../studies/README.md) separates design calculations, synthetic campaigns and field observations.
 
 ---
 

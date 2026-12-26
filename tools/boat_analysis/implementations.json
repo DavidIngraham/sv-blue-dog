@@ -1,0 +1,48 @@
+{
+ "commands": {
+  "BlueDogCommandBoundary::reviewDispatch": {
+   "implementation": "projects/shore/station/src/application.rs",
+   "exercise": "projects/shore/backend/tests/fleet.py"
+  },
+  "BlueDogCommandBoundary::rejectReplay": {
+   "implementation": "projects/shore/gateway/src/lib.rs",
+   "exercise": "projects/shore/gateway/tests/edge.rs"
+  },
+  "BlueDogCommandBoundary::explainDecision": {
+   "implementation": "projects/shore/web/ops/fleet.js",
+   "exercise": "projects/shore/web/tests/pages.mjs"
+  },
+  "BlueDogCommandBoundary::isolateDemo": {
+   "implementation": "projects/shore/station/src/demo.rs",
+   "exercise": "projects/shore/backend/tests/fleet.py"
+  },
+  "BlueDogCommandBoundary::restartInhibited": {
+   "implementation": "projects/vessel/avionics/controller/firmware/src/bridge.rs",
+   "exercise": "projects/vessel/avionics/controller/firmware/tests/signed.rs"
+  },
+  "BlueDogCommandBoundary::challengeActivation": {
+   "implementation": "projects/shore/gateway/src/journal.rs",
+   "exercise": "projects/shore/web/tests/station.mjs"
+  },
+  "BlueDogCommandBoundary::challengeChart": {
+   "implementation": "projects/shore/gateway/src/journal.rs",
+   "exercise": "projects/shore/web/tests/station.mjs"
+  },
+  "BlueDogCommandBoundary::challengeProjection": {
+   "implementation": "projects/shore/station/src/public.rs",
+   "exercise": "projects/shore/backend/tests/smoke.py"
+  }
+ },
+ "peripherals": {
+  "receiver": "projects/vessel/sensors/ais/firmware",
+  "anemometer": "projects/vessel/sensors/wind/firmware",
+  "actuator": "projects/vessel/actuation/servo/firmware",
+  "supervisor": "libraries/boot"
+ },
+ "test": "tools/peripherals/check.sh",
+ "station": {
+  "edge": "projects/shore/gateway",
+  "service": "projects/shore/backend",
+  "application": "projects/shore/station"
+ }
+}

@@ -3,9 +3,9 @@
 // Each selection owns a separate WASM heap, virtual clock and trace.
 import React from "react";
 import { createRoot } from "react-dom/client";
-import { instruments } from "../../../sailing/replay/study.jsx";
-import { Docked } from "../../../sailing/replay/StudyTip.jsx";
-import { engine } from "../../../sailing/replay/engine.mjs";
+import { instruments } from "../../../simulation/replay/study.jsx";
+import { Docked } from "../../../simulation/replay/StudyTip.jsx";
+import { engine } from "../../../simulation/replay/engine.mjs";
 
 const asset = (name) => new URL(name, import.meta.url);
 async function read(name, signal) {

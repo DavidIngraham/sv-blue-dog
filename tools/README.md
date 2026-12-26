@@ -1,42 +1,15 @@
-# Working with Blue Dog tools
+# Engineering tools
 
-Start with `python -m tools.boat_analysis.cli --help`. The command dispatches
-preparation, solving, replay, declarative studies and evidence operations without
-loading every numerical dependency up front. See the repository README for the
-pinned compiler/client bootstrap and [TESTING.md](../TESTING.md) for bounded checks.
+Run repository commands from the root. Use [the pinned runtime](boat_analysis/model/opensysml.json) for model loading, validation, queries and rendering.
 
-| Area | Responsibility |
+| Task | Command or owner |
 | --- | --- |
-| `boat_analysis/model` | Native loading, generated-calculation adapters, preparation and semantic audits |
-| `boat_analysis/geometry` | Meshes, section properties and numerical geometric integration |
-| `boat_analysis/aerodynamics`, `hydrodynamics` | Bounded response tables, external solver studies and numerical diagnostics |
-| `boat_analysis/environment` | Observations, chart geometry and explicit synthetic histories |
-| `boat_analysis/optimization` | SciPy search and refined replay using model-owned equations and criteria |
-| `boat_analysis/mission` | Time integration, observation delivery, navigation and recovery orchestration |
-| `boat_analysis/studies` | Validated declarative intent resolved through native model identities |
-| `boat_analysis/evidence` | Provenance checks, immutable run archives and generated evidence projections |
-| `publishing` | Markdown, native views/reports, figures and browser exports |
-| `failure_analysis` | Versioned library loading and companion fault-tree extraction/rendering |
-| `testing.py`, `test_artifacts.py`, `test_collection.py` | Bounded test runs, verified shared publication output and collection categories |
+| Validate the campaign and study scopes, then report planned coverage | `uv run python -m tools.boat_analysis.cli prepare` |
+| Generate numerical adapters for the retained marine and monitoring calculations | `uv run python -m tools.boat_analysis.cli numerics` |
+| Inspect the campaign or the return comparison | `uv run python -m tools.boat_analysis.cli science` or `uv run python -m tools.boat_analysis.cli passage` |
+| Reproduce the installed wind timing and scheduling inputs | `uv run python -m projects.vessel.assembly.analysis.head_schedule`, then `uv run python -m studies.steering.duty` |
+| Check the compact steering pocket | `uv run python -m projects.vessel.assembly.candidates.compact.disk_fit` |
+| Check the shared firmware bench | [Peripheral harness](peripherals/README.md) |
+| Prepare a publication | [Shore tooling](shore), [publishing sources](publishing) and [authoring guide](../docs/reference/authoring.md) |
 
-SysML owns engineering equations, constraints and semantic relationships. Python
-owns numerical search, geometry, integration and external-tool coordination. A
-successful solver or test run does not establish physical qualification.
-
-For the coupled solver, read `optimization/search.py:Problem` together with
-`model/vessel.py:CoupledModel`. Generated record fields establish physical input
-order. The search scales design/state variables into normalized coordinates;
-equality residuals approach zero and inequality margins remain nonnegative.
-Geometry and finite-difference caches belong to a particular solver instance.
-Refined replay is distinct from coarse feasibility.
-
-Prepared outputs and working analysis data carry source fingerprints. A Python
-edit, including formatting, can invalidate them. Re-run preparation before model
-use; do not edit generated modules or relax provenance checks. Archived evidence
-remains tied to the original revision and its recorded scope.
-
-Maintained scripts belong here; review-specific reproducible checks belong under
-`reviews/<topic>/`. `build/` contains output, not hidden source. Public docstrings
-should explain meaningful contracts, including units and side effects, while
-inline comments explain non-obvious implementation decisions. Use the pinned Ruff
-commands in TESTING.md for consistent formatting.
+The [project map](../projects/README.md) locates component drivers. Cross-project comparisons belong in [studies](../studies/README.md). Software locations for command verification are in [implementations.json](boat_analysis/implementations.json). Update the relevant negative controls when a target moves.

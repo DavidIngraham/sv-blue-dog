@@ -1,0 +1,59 @@
+[package]
+name = "blue-sailing"
+version = "0.1.0"
+edition = "2021"
+publish = false
+
+[lib]
+path = "../../libraries/autonomy/src/lib.rs"
+
+[features]
+default = ["host"]
+host = ["dep:blue-wind", "dep:serde", "dep:serde_json", "dep:glam", "dep:base64"]
+crescent = []
+upwind = ["crescent"]
+predictive = ["upwind"]
+economy = ["predictive"]
+drive-health = ["economy"]
+damped = ["economy"]
+adaptive = ["economy"]
+w1g-bench = ["board", "adaptive", "drive-health"]
+bench-timing = ["board"]
+region-bench = ["w1g-bench", "bench-timing"]
+encounter-trial = []
+estimation-view = []
+estimation-trial = ["estimation-view"]
+trial-wave = ["estimation-view"]
+monitor-wave = ["estimation-view"]
+trial-tracking = ["estimation-view", "predictive"]
+guarded-tracking = ["estimation-view", "predictive"]
+trial-current = ["estimation-view"]
+board = ["dep:cortex-m-rt", "dep:cortex-m"]
+
+[dependencies]
+blue-wind = { path = "../vessel/sensors/wind/firmware", optional = true }
+sha2 = { version = "0.10.9", default-features = false }
+crc32fast = { version = "1.5", default-features = false }
+base64 = { version = "0.22.1", optional = true }
+libm = "0.2"
+serde = { version = "1", optional = true, features = ["derive"] }
+serde_json = { version = "1", optional = true, features = ["float_roundtrip"] }
+glam = { version = "0.30", optional = true, features = ["serde"] }
+cortex-m-rt = { version = "0.7", optional = true }
+cortex-m = { version = "0.7", optional = true }
+
+[[bin]]
+name = "river"
+path = "src/river/main.rs"
+required-features = ["host"]
+
+[[bin]]
+name = "u575"
+path = "../vessel/avionics/controller/bench/u575.rs"
+required-features = ["board"]
+test = false
+
+[profile.release]
+panic = "abort"
+lto = true
+codegen-units = 1

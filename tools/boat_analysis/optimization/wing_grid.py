@@ -18,7 +18,7 @@ from ..model.runtime import analysis_values
 from ..model.install import REVISION
 from .section import TRIAL
 
-SEARCH = "BlueDogWingSearch::Inputs"
+SEARCH = "BlueDogScienceSimulation::PanelGrid"
 VSP = Path(__file__).resolve().parents[1] / "aerodynamics/vsp"
 
 
@@ -26,7 +26,9 @@ def plan():
     """Freeze the physical ordinates in VSP X/Z and the native study parameters."""
     w = analysis_values(SEARCH)
     s = analysis_values(TRIAL)
-    c = loop.configuration()
+    from ..geometry.science_hull import baseline
+
+    c = baseline()[0] | analysis_values(loop.CONFIG)
     panels = []
     if w["pivot"] != 0.5 or not np.isclose(
         w["neutralRad"], np.pi / 2, rtol=0, atol=1e-12

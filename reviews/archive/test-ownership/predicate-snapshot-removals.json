@@ -1,7 +1,0 @@
-{
-  "BlueDogRegressionExecutableRequirements": null,
-  "BlueDogRegressionReferenceBenchmarks": ["appendageWorksheet", "energyWorksheet"],
-  "BlueDogRegressionAppendages": null,
-  "BlueDogRegressionChallengeBaseline": ["metreBoundary", "millimetreBoundary", "aboveBoundary", "zeroLength", "negativeLength", "missingMeasurement"],
-  "BlueDogRegressionSailTrade": ["buoyancyWorksheet"]
-}

@@ -1,6 +1,6 @@
 // Produce authorized, synthetic positions from the actual offline sailing engine.
 // Pass the isolated cartridge and an output path outside the served web tree.
-import { engine } from "../../../sailing/replay/engine.mjs";
+import { engine } from "../../../simulation/replay/engine.mjs";
 import { readFileSync, writeFileSync } from "node:fs";
 import { origin, north, east } from "../common.js";
 const [, , source, output] = process.argv;

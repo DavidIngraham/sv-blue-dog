@@ -1,7 +1,7 @@
 package BlueDogMethaneStudy {
     private import ScalarValues::*;
     part review20261211 {
-        attribute question : String = "Which observation concept best closes local methane gaps, and what useful role could Blue Dog and the Gorge Challenge have?";
+        attribute question : String = "Which observation concept best closes local methane gaps, and what useful role could a mobile SC-01 sampler have?";
         attribute studyDate : String = "2026-12-11";
         attribute scope : String = "Targeted qualitative extension of the HAB study; three peer-reviewed sources. Columbia reservoir application, not a basin-wide absence inventory or emissions estimate.";
         attribute evidence : String = "Source access recorded in BlueDogMethaneEvidence; no methane data tables downloaded or reanalyzed. Published archive DOI 10.5281/zenodo.17179085 remains to audit with local holdings.";

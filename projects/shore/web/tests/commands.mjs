@@ -33,12 +33,13 @@ export async function commandReview(page, shot, { passageMode = false } = {}) {
     } });
     await inspect("quick");
   };
-  const send = async (offset, expected, radius = 45, dwell = 120) => {
+  const send = async (offset, expected, radius = 45, dwell = 120, deadline) => {
     await inspect("center");
     await inspect("loiter");
     for (const [key, value] of [["radius", radius], ["dwell", dwell]]) {
       await press(`#inspect [data-${key}="${value}"]`);
     }
+    if (deadline) await loc("#mission-deadline").fill(String(deadline));
     await mark(offset);
     await wait("#inspect-content", `${radius} m · ${dwell} s dwell`);
     await inspect("dispatch");
@@ -48,6 +49,7 @@ export async function commandReview(page, shot, { passageMode = false } = {}) {
     assert.equal(issued.metadata.command, "loiter");
     assert.equal(issued.metadata.args.radius_m, radius);
     assert.equal(issued.metadata.args.dwell_s, dwell);
+    assert.equal(Boolean(issued.metadata.args.mission_deadline_utc), Boolean(deadline));
     assert.equal(issued.state, expected);
     return issued;
   };
@@ -120,16 +122,9 @@ export async function commandReview(page, shot, { passageMode = false } = {}) {
     return { url: page.url(), vessel: "sc01", reports };
   }
 
-  await press("[data-view=sim]");
-  await loc("#session-type").selectOption("Timed trial");
-  await press('[data-run="conditions"]');
-  await loc("#sim-body:not([inert])").waitFor();
-  await wait("#truth-boot", /restarted/);
-  await press("[data-view=ops]");
-
   // Focus sets 4.3 km across the chart. The first mark is about 300 m
   // east of the latest report, with too little time for the round trip.
-  const refused = await send(0.07, "rejected");
+  const refused = await send(0.07, "rejected", 45, 120, 500);
   const detail = /BD02 9 · Too little time for passage, dwell and return/;
   assert.match(refused.detail, /BD02 (?:veto )?9\b/);
   await wait("#inspect [data-reason=sc01]", detail);

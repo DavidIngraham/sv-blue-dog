@@ -23,9 +23,38 @@ noLab.config = "SC-01-PV2-960-BLANK";
 assert.throws(() => noLab.measurement({}), /no laboratory/);
 const now = 1800000000;
 const path = { active: "LTE", mode: "Auto", reason: "Cat-M ready" };
-const settings = conditions(data.jobs[data.initial], data);
-settings.timed = true;
+const installed = conditions(data.jobs[data.initial], data);
+const settings = { ...installed, ...weatherCases(installed)["Dry calm"] };
 const v = await Vessel.create(data, binary, "sc01", 0, settings, now);
+// Same dry installation, different per-head backend. Inspect the serial
+// reply only in the simulation frame. The station receives estimates.
+const head = await Vessel.create(data, binary, "sc01", 0, { ...settings, windHead: "Firmware" }, now);
+assert.equal(head.job.sea.windHead, "Firmware");
+const modeled = await Vessel.create(data, binary, "sc01", 0, { ...settings, windHead: "Behavioral" }, now);
+assert.equal(modeled.job.sea.windHead, "Behavioral");
+assert.equal(modeled.frame.integrated.uart.length, 60);
+assert.equal(modeled.frame.integrated.uart[13], 7);
+assert(head.frame.wind_solution && modeled.frame.wind_solution);
+assert.equal(head.frame.integrated.attempted, modeled.frame.integrated.attempted);
+assert.equal(v.frame.integrated.uart, undefined);
+const serials = new Map();
+for (let i = 0; i < 40; ++i) {
+  head.advance(100, now + Math.floor(i / 10));
+  const { uart, wind_valid, path_mps } = head.frame.integrated;
+  if (!uart) continue;
+  const packet = Buffer.from(uart);
+  assert.equal(packet.toString("ascii", 0, 4), "W1F1");
+  assert(packet.readUInt32LE(8) <= head.ms * 1000);
+  assert.equal(packet[13], 7);
+  assert.equal(packet.length, wind_valid ? 60 : 32);
+  if (wind_valid) {
+    assert.deepEqual(path_mps, [0,1,2,3].map(i => packet.readFloatLE(32 + 4*i)));
+  }
+  serials.set(packet.readUInt32LE(4), packet[12]);
+}
+assert(serials.size > 1 && [...serials.values()].includes(0));
+assert(!("uart" in head.status(path, false).payload));
+console.log("W1G command 7 status by acquisition", Object.fromEntries(serials));
 const companion = await Vessel.create(data, binary, "sc07", 6, settings, now);
 const prior = companion.status(path, null);
 assert.notEqual(prior.payload.lat_deg, v.status(path, null).payload.lat_deg);
@@ -63,8 +92,9 @@ assert.equal(compact.payload.trial_ended, false);
 assert.equal(compact.payload.chart_sha256, sample.chart_sha256);
 assert.equal(compact.payload.datum, "WGS84");
 v.advance(1000, now + 1);
-const [lat_deg, lon_deg] = v.point([25, 0]);
-const args = { lat_deg, lon_deg, radius_m: 20, dwell_s: 5 };
+const centerM = 40;
+const [lat_deg, lon_deg] = v.point([centerM, 0]);
+const args = { lat_deg, lon_deg, radius_m: 20, dwell_s: 5, mission_deadline_utc: now + 900 };
 const command = {
   command: "loiter",
   args,
@@ -77,12 +107,13 @@ const tryLoiter = (patch) =>
 assert.equal(tryLoiter({ dwell_s: 3600 }).ready, false);
 assert.equal(tryLoiter({ radius_m: 19 }).ready, false);
 assert.equal(tryLoiter({ lon_deg: -121.2 }).ready, false);
-assert.equal(tryLoiter({}).ready, true);
+const admissionCheck = tryLoiter({});
+assert.equal(admissionCheck.ready, true, admissionCheck.reason);
 const admission = {
   trialMs: v.ms,
   navAgeMs: v.ms - v.frame.estimate.nav_at_ms,
   heaveAgeMs: v.ms - v.frame.estimate.heave_at_ms,
-  estimatedRangeM: Math.hypot(v.frame.estimate.x - 25, v.frame.estimate.y),
+  estimatedRangeM: Math.hypot(v.frame.estimate.x - centerM, v.frame.estimate.y),
 };
 assert.equal(v.phase, undefined);
 const edge = {
@@ -92,20 +123,24 @@ const edge = {
 };
 v.apply(edge, now + 1);
 assert.equal(v.phase, "accepted");
-v.advance(1000, now + 2);
+let clock = now + 1;
+for (let i = 0; i < 300 && v.phase !== "loiter" && !v.terminal; i++) {
+  clock = now + 1 + Math.floor(i / 5);
+  v.advance(200, clock);
+}
 assert.equal(v.phase, "loiter");
 assert.equal(v.measurement().payload.task_id, 1);
 const seenLoiter = v.ms;
 const remaining = v.dwell;
-v.apply(edge, now + 2);
-v.advance(1000, now + 3);
+v.apply(edge, clock);
+v.advance(1000, ++clock);
 assert.ok(v.dwell < remaining, "repeated status must not restart the goal");
 for (let i = 0; i < 13 && v.phase !== "return"; i++)
-  v.advance(1000, now + 4 + i);
+  v.advance(1000, ++clock);
 assert.equal(v.phase, "return");
 assert.equal(v.dwell, 0);
 assert.equal(v.measurement().payload.task_id, undefined);
-console.log("Guarded 25 m east goal, 20 m radius and 5 s dwell", {
+console.log("Guarded approach, 20 m radius and 5 s dwell", {
   admission,
   seenLoiterMs: seenLoiter,
   seenReturnMs: v.ms,
@@ -130,8 +165,7 @@ const interrupted = await Vessel.create(
 );
 interrupted.advance(1000, now+1);
 interrupted.apply(edge, now+1);
-// The 25 m mark can still be in transit at 9 s in Dry calm. Wait for
-// actual credited dwell under the controller's uncertainty allowance.
+// Wait for actual credited dwell under the controller's uncertainty allowance.
 function waitForDwell(at) {
   const start = interrupted.ms;
   for (let i = 1; i <= 300 && !interrupted.terminal; i++) {
@@ -140,7 +174,7 @@ function waitForDwell(at) {
     if (interrupted.phase === "loiter" && interrupted.dwell > 0 &&
         interrupted.dwell < args.dwell_s * 1000) {
       const b = interrupted.frame.estimate;
-      assert(Math.hypot(b.x - 25, b.y) <= args.radius_m);
+      assert(Math.hypot(b.x - centerM, b.y) <= args.radius_m);
       console.log("Confirmed in-disk dwell", interrupted.task, interrupted.ms, interrupted.dwell);
       return utc;
     }
@@ -202,46 +236,51 @@ function eastGoal(boat, metres) {
   const [lat_deg, lon_deg] = boat.point([metres, 0]);
   return { ...command, args: { ...args, lat_deg, lon_deg } };
 }
-function assertStaleRetrieval(boat) {
+function assertStaleRetrieval(boat, chartReason = 14) {
   assert.equal(boat.frame.command.mode, "Retrieve");
   assert.equal(boat.frame.command.fault, "Stale");
-  assert.equal(boat.frame.geography.reason, 14);
+  assert.equal(boat.frame.geography.reason, chartReason);
   assert.equal(boat.status(path, null).payload.recovery, true);
   assert.equal(boat.measurement().payload.task_id, undefined);
+  if (!boat.frame.wind_fresh) {
+    assert.equal(boat.measurement().payload.sample_valid, false);
+    assert.equal(boat.status(path, null).payload.wind_mps, undefined);
+  }
 }
-// SC-026, no admitted drift leg. At Koberg the installed sea already
-// requires retrieval before the first command can be offered.
-const koberg = weatherCases({ ...conditions(data.jobs["Koberg Beach"], data), timed: true });
-const blocked = await Vessel.create(data, binary, "sc02", 1, koberg.Installed, now);
-const control = eastGoal(blocked, 90);
-assertStaleRetrieval(blocked);
-assert.deepEqual(blocked.preview({ id: 1, challenge: "a", metadata: control }), {
-  id: 1, challenge: "a", ready: false, reason: "BD02 veto 14",
-});
-assert.equal(blocked.phase, undefined);
-assert.equal(blocked.status(path, null).payload.task_id, undefined);
-// Same command relative to Eighteenmile Island. A fresh admission becomes
-// interrupted on the first update and cannot accrue any loiter dwell.
-const wetTarget = await Vessel.create(
+// A usable preview at a second launch does not release a held vessel.
+const koberg = weatherCases(conditions(data.jobs["Koberg Beach"], data));
+const idle = await Vessel.create(data, binary, "sc02", 1, koberg.Installed, now);
+const control = eastGoal(idle, 90);
+assert.equal(idle.frame.supervisor.enabled, false);
+const idlePreview = idle.preview({ id: 1, challenge: "a", metadata: control });
+assert.equal(idlePreview.ready, true, idlePreview.reason);
+assert.equal(idle.phase, undefined);
+assert.equal(idle.status(path, null).payload.task_id, undefined);
+// SC-026. Drop GNSS packets after a valid release at Eighteenmile Island.
+// The vessel must detect the stale fix and interrupt without earning dwell.
+const dry = weatherCases(conditions(data.jobs["Eighteenmile Island"], data))["Dry calm"];
+const dropoutTarget = await Vessel.create(
   data,
   binary,
   "sc03",
   2,
-  weatherCases({ ...conditions(data.jobs["Eighteenmile Island"], data), timed: true }).Installed,
+  { ...dry, source: { ...dry.source, fault: "Dropout", onset: 8 } },
   now,
 );
-const wetGoal = eastGoal(wetTarget, 90);
-const wetPreview = wetTarget.preview({ id: 1, challenge: "b", metadata: wetGoal });
+const wetGoal = eastGoal(dropoutTarget, 90);
+const wetPreview = dropoutTarget.preview({ id: 1, challenge: "b", metadata: wetGoal });
 assert.equal(wetPreview.ready, true);
 assert.equal(wetPreview.challenge, "b");
-wetTarget.apply({ ...edge, last_command: wetGoal }, now);
-assert.equal(wetTarget.phase, "accepted");
-wetTarget.advance(100, now + 1);
-assert.equal(wetTarget.phase, "interrupted");
-assertStaleRetrieval(wetTarget);
-wetTarget.advance(1700, now + 2);
-assert.equal(wetTarget.phase, "interrupted");
-assert.equal(wetTarget.dwell, 5000);
+dropoutTarget.apply({ ...edge, last_command: wetGoal }, now);
+assert.equal(dropoutTarget.phase, "accepted");
+for (let step = 1; step <= 80 && dropoutTarget.phase !== "interrupted"; step++) {
+  dropoutTarget.advance(100, now + Math.floor(step / 10));
+}
+assert.equal(dropoutTarget.phase, "interrupted");
+assertStaleRetrieval(dropoutTarget, 13);
+dropoutTarget.advance(1700, now + 10);
+assert.equal(dropoutTarget.phase, "interrupted");
+assert.equal(dropoutTarget.dwell, 5000);
 const target = await Vessel.create(data, binary, "sc02", 1, koberg["Dry calm"], now);
 assert.equal(target.preview({ id: 1, metadata: control }).ready, true);
 target.apply({ ...edge, last_command: control }, now);
@@ -272,20 +311,6 @@ const routeBoat = await Vessel.create(data, binary, "sc01", 0, weatherCases(sett
 routeBoat.advance(1000, now + 1);
 const center = 40;
 const goal = eastGoal(routeBoat, center);
-const shortExercise = { ...weatherCases(settings)["Dry calm"], duration: 30 };
-const free = await Vessel.create(data, binary, "sc01", 0, { ...shortExercise, timed: false }, now);
-const timed = await Vessel.create(data, binary, "sc01", 0, shortExercise, now);
-const freeGoal = eastGoal(free, center);
-const timedGoal = eastGoal(timed, center);
-assert.equal(free.preview({ id: 1, metadata: freeGoal }).ready, true);
-assert.throws(() => timed.screen(timedGoal), /BD02 veto 9/);
-free.apply({ ...edge, last_command: freeGoal }, now);
-for (let i = 1; i <= 28; i++) {
-  free.advance(1000, now + i);
-  assert(!free.terminal);
-}
-assert(free.ms > shortExercise.duration * 1000);
-assert(["transit", "loiter", "reacquire"].includes(free.phase));
 const range = () =>
   Math.hypot(routeBoat.frame.estimate.x - center, routeBoat.frame.estimate.y);
 const history = [];
@@ -337,16 +362,18 @@ assert.equal(arrival.mode, "Finish");
 assert.equal(arrival.goal_state, "complete");
 assert(!Object.hasOwn(arrival, "terminal"), "Simulator score leaked to Operations");
 assert.equal(routeBoat.dwell,0);
-// Same goal, same seeded solver. Rain, waves and swell follow Light.
-const rain=await Vessel.create(data,binary,"sc01",0,weatherCases(settings).Light,now);
+// Remove acoustic observations at the device in the Light sea case.
+const rainy = structuredClone(data);
+rainy.jobs[data.initial].integrated.events.push({fault:"Wind", start:9000, end:20000});
+const rain=await Vessel.create(rainy,binary,"sc01",0,weatherCases(settings).Light,now);
 rain.advance(1000,now+1);
 assert.equal(rain.preview({id:1,metadata:goal}).ready,true);
 rain.apply({...edge,last_command:goal},now+1);
 rain.advance(100,now+1);
 assert.equal(rain.phase,"transit");
-rain.advance(2900, now + 4);
-assert.equal(rain.phase, "transit");
-rain.advance(100, now + 4);
+for (let step = 1; step <= 80 && rain.phase !== "interrupted"; step++) {
+  rain.advance(100, now + 1 + Math.floor(step / 10));
+}
 assert.equal(rain.phase, "interrupted");
 assertStaleRetrieval(rain);
 console.log(

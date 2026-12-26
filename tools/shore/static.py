@@ -16,7 +16,7 @@ from check_pose import check
 
 ROOT = Path(__file__).resolve().parents[2]
 WEB = ROOT / "projects/shore/web"
-REPLAY = ROOT / "projects/sailing/replay"
+REPLAY = ROOT / "projects/simulation/replay"
 OUT = ROOT / "build/analysis/shore"
 FILES = (
     "base.css common.js display.js science.js station.js station-worker.js pose.js pose-geometry.js "

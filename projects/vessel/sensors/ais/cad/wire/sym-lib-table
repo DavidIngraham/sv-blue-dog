@@ -1,0 +1,1 @@
+(sym_lib_table (version 7)(lib (name "BlueDog")(type "KiCad")(uri "${KIPRJMOD}/../dual/BlueDog.kicad_sym")(options "")(descr "Blue Dog receiver symbols"))(lib (name "Wire")(type "KiCad")(uri "${KIPRJMOD}/Wire.kicad_sym")(options "")(descr "Wire input")))

@@ -1,5 +1,5 @@
 // Canonical source in projects/shore/web/pose.js. Stage the offline copy
-// with uv run python -m reviews.fleet_gcs.pose --write.
+// with uv run python -m studies.fleet.pose --write.
 // Operational receipt display. FLU body +X bow, +Y port, +Z up. Heading
 // is clockwise true degrees. All other angles are radians. Distances in m.
 // The independent simulation viewport and environment never enter this path.

@@ -15,7 +15,7 @@ import sys
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
-REPLAY = HERE.parents[1] / "sailing/replay"
+REPLAY = HERE.parents[1] / "simulation/replay"
 
 
 def map_svg(atlas):
@@ -63,8 +63,8 @@ def cartridge(
     site, target, refresh=False, overlay=None, wasm=None, *, include_platform=False
 ):
     """Verify the offline engine's embedded chart and retain a minimal test cartridge."""
-    from projects.hull.analysis import gorge
-    from projects.hull.analysis.sea_trials import screen_job, service_profile
+    from projects.vessel.assembly.analysis import gorge
+    from projects.vessel.assembly.analysis.sea_trials import screen_job, service_profile
 
     marker = '<script type="application/json" id="data">'
     data = json.loads(
@@ -94,7 +94,9 @@ def cartridge(
                 raise ValueError(f"Missing {name} weather for {loc['name']}")
         job = data["installedScenes"][loc["name"]]
         fit = wiring["fits"]["short"]
-        job["sea"] = fit["sea"]
+        job["sea"] = fit["sea"] | dict(
+            windIntegrity=wiring["windIntegrity"], rollObserver=wiring["rollObserver"]
+        )
         job["integrated"]["probe"] = fit["probe"]
         for key in ("worm", "helm_drive"):
             if job[key]["ratio"] != fit[key]["ratio"] or "sealNm" not in job[key]:
@@ -113,6 +115,7 @@ def cartridge(
         wasm_sha256=hashlib.sha256(binary).hexdigest(),
         batch=data["batch"] | dict(jobs=[]),
         jobs=jobs,
+        stability=wiring["stabilityTrial"],
         stress={name: gorge.stress(name) for name in gorge.STRESS},
         service={name: service_profile(job) for name, job in jobs.items()},
         meta=meta,

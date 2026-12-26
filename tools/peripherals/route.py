@@ -2,11 +2,14 @@
 
 from pathlib import Path
 
-from projects.hull.analysis import sea_trials
+from projects.vessel.assembly.analysis import sea_trials
 from tools.boat_analysis.environment import region
 from tools.boat_analysis.model.runtime import load_model
 
-PROFILE = Path(__file__).resolve().parents[2] / "projects/hull/firmware/src/trial.rs"
+PROFILE = (
+    Path(__file__).resolve().parents[2]
+    / "projects/vessel/avionics/controller/firmware/src/trial.rs"
+)
 
 
 def render(model):

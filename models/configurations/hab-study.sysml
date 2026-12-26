@@ -12,7 +12,7 @@ package BlueDogHABStudy {
         attribute missingnessPolicy : String = "No matching row means missing from the inspected release, not no observation anywhere. Preserve censoring, detection limits, absent assays and zero separately; do not convert missing markers to zero.";
         attribute sourceProvenance : String = "models/evidence/hab-literature.sysml; evidence/research/hab/2026-12-10/P1WVUCGF/manifest.json; native model hash and runtime revision in review validation receipt.";
         attribute intendedUse : String = "Prioritize data-user consultation and a pilot sampling task; expose evidence and transfer limits.";
-        attribute excludedUses : String = "No bloom forecast, hazard threshold, causal ecological finding, exhaustive absence claim, physical capability acceptance or new mandatory challenge rule.";
+        attribute excludedUses : String = "No bloom forecast, hazard threshold, causal ecological finding, exhaustive absence claim, physical capability acceptance or new campaign requirement.";
         attribute nextEvidence : String = "Choose data user and question; reconcile station identity; audit paired variables, matrices, time/depth and quality across local holdings; agree pilot protocol and cost comparator.";
     }
     dependency researchPurpose from review20261210 to BlueDogGoals::environmentalSampling;

@@ -33,4 +33,4 @@ My plan is to sail a short survey line several times a day and compare those rea
 
 The [science model](../models/science/mission.sysml), [requirements](../models/science/requirements.sysml) and [budget](../models/science/budget.sysml) define the active configuration. See [model organization](../models/README.md), [engineering methods](methods/modeling.md) and the [authoring guide](reference/authoring.md).
 
-The [study and evidence guide](../reviews/README.md) lists the experiments behind each decision. The [Gorge archive](archive.md) preserves the original sailing challenge and its engineering studies.
+The [study and evidence guide](../studies/README.md) lists the experiments behind each decision. The [Gorge archive](archive.md) preserves the original sailing challenge and its engineering studies.

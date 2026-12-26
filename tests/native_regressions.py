@@ -44,10 +44,7 @@ def execute_case(model, case):
     assert type(evaluated) is bool and type(holds) is bool and purpose, case
     assert type(needs_context) is bool, case
     arguments = {}
-    if needs_context:
-        from tools.boat_analysis.model.external_tools import execution_arguments
-
-        arguments = {"named_arguments": execution_arguments(model)}
+    assert not needs_context, f"Missing external context for {case.element.id}"
     if case.element.type == "CalculationDefinition":
         # The upstream API requires a Query specialization. It owns relationship
         # traversal, expression evaluation and typed cells; no Python policy.

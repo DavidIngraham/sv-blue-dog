@@ -1,0 +1,205 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1800" height="1360" viewBox="0 0 1800 1360" stroke-linecap="round" stroke-linejoin="round" font-family="Arial, sans-serif"><title>Bring the rudder straight out of the hull</title><desc>Flush disk and rudder principle for the compact installation</desc><metadata>Blue Dog / S1 Rev D.3 / SC-01 comparison. Working concept. Vessel mm. SHA-256 Assembly-index.json fbb81ec1e72801f04949060f799686e0fb3c37a44c5fc92120d5e199fa5fe313. See cartridges.md for proposed changes. Section views use multiple cutting planes.</metadata><defs>
+<linearGradient id="skin"><stop offset="0" stop-color="#23877c"/><stop offset="0.25" stop-color="#72cabb"/><stop offset="0.5" stop-color="#c0e9de"/><stop offset="0.75" stop-color="#77c8b5"/><stop offset="1" stop-color="#16796f"/></linearGradient>
+<linearGradient id="steel"><stop offset="0" stop-color="#778b9c"/><stop offset="0.25" stop-color="#e1eaf0"/><stop offset="0.5" stop-color="#fcfcf9"/><stop offset="0.75" stop-color="#b5c7d1"/><stop offset="1" stop-color="#8194a5"/></linearGradient>
+<linearGradient id="deep"><stop offset="0" stop-color="#203846"/><stop offset="0.25" stop-color="#486173"/><stop offset="0.5" stop-color="#7992a3"/><stop offset="0.75" stop-color="#4e697c"/><stop offset="1" stop-color="#273e4d"/></linearGradient>
+<linearGradient id="brass"><stop offset="0" stop-color="#ab632a"/><stop offset="0.25" stop-color="#e7ad58"/><stop offset="0.5" stop-color="#ffe1a7"/><stop offset="0.75" stop-color="#edb870"/><stop offset="1" stop-color="#b06c2f"/></linearGradient>
+<linearGradient id="rib"><stop offset="0" stop-color="#cf823c"/><stop offset="0.5" stop-color="#f3c988"/><stop offset="1" stop-color="#eeb661"/></linearGradient>
+<linearGradient id="face"><stop offset="0" stop-color="#c6e9df"/><stop offset="0.5" stop-color="#e2f1eb"/><stop offset="1" stop-color="#d2eee5"/></linearGradient>
+<pattern patternUnits="userSpaceOnUse" id="cut" width="1.8" height="1.8"><rect width="1.8" height="1.8" fill="#92d3bd"/><path d="M0 1.8L1.8 0" stroke="#368976" stroke-width=".22"/></pattern>
+<pattern patternUnits="userSpaceOnUse" id="glass" width="1.8" height="1.8"><rect width="1.8" height="1.8" fill="#ffe2af"/><path d="M0 1.8L1.8 0" stroke="#c38c45" stroke-width=".22"/></pattern>
+<pattern patternUnits="userSpaceOnUse" id="alloy" width="1.8" height="1.8"><rect width="1.8" height="1.8" fill="#e0e9ee"/><path d="M0 1.8L1.8 0" stroke="#8e9eab" stroke-width=".22"/></pattern>
+<marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10L2 5Z" fill="#05796f"/></marker>
+<marker id="m" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10L2 5Z" fill="#e58335"/></marker>
+<marker id="d" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10L2 5Z" fill="#193646"/></marker>
+</defs>
+<rect x="0" y="0" width="1800" height="1360" rx="0" fill="#fcfbf6" stroke="none" stroke-width="0.36" />
+<rect x="0" y="0" width="1800" height="9" rx="0" fill="#05796f" stroke="none" stroke-width="0.36" />
+<text x="49" y="49" font-size="17" font-weight="700" fill="#05796f" text-anchor="start" letter-spacing="2">BLUE DOG     /     S1     +     COMPACT HULL                                        02    /    03</text>
+<text x="46" y="110" font-size="47" font-weight="700" fill="#193646" text-anchor="start" >Bring the rudder straight out of the hull</text>
+<text x="1751" y="59" font-size="19" font-weight="700" fill="#05796f" text-anchor="end" >STERN     /    DIRECT EXIT</text>
+<text x="1751" y="99" font-size="20" font-weight="400" fill="#526c79" text-anchor="end" >Offset sections     /     Trial dimensions in mm</text>
+<path d="M46 140L1754 140" fill="none" stroke="#bfcdcf" stroke-width="2" />
+<defs>
+<linearGradient id="hull" x1="0" y1="0" x2=".2" y2="1"><stop offset="0" stop-color="#345367"/><stop offset="0.14285714285714285" stop-color="#8197a4"/><stop offset="0.2857142857142857" stop-color="#cad6d8"/><stop offset="0.42857142857142855" stop-color="#f1f2ec"/><stop offset="0.5714285714285714" stop-color="#e5e9e6"/><stop offset="0.7142857142857143" stop-color="#bacbd0"/><stop offset="0.8571428571428571" stop-color="#758c98"/><stop offset="1" stop-color="#536776"/></linearGradient>
+<linearGradient id="blade" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#123e48"/><stop offset="0.16666666666666666" stop-color="#58ae9f"/><stop offset="0.3333333333333333" stop-color="#87cfb8"/><stop offset="0.5" stop-color="#5bb6a2"/><stop offset="0.6666666666666666" stop-color="#2d9085"/><stop offset="0.8333333333333334" stop-color="#1b726c"/><stop offset="1" stop-color="#074f57"/></linearGradient>
+<linearGradient id="disk" x1="0" y1="0" x2=".8" y2=".9"><stop offset="0" stop-color="#176f70"/><stop offset="0.25" stop-color="#42a99a"/><stop offset="0.5" stop-color="#6bc1ae"/><stop offset="0.75" stop-color="#409a8d"/><stop offset="1" stop-color="#11736e"/></linearGradient>
+<linearGradient id="shine" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#d6ece4"/><stop offset="0.5" stop-color="#50a49a"/><stop offset="1" stop-color="#266358"/></linearGradient>
+<clipPath id="bodyClip"><rect x="48" y="244" width="865" height="549" rx="6"/></clipPath></defs>
+<text x="48" y="182" font-size="17" font-weight="700" fill="#05796f" text-anchor="start" letter-spacing="2">A    /    UNDER THE STERN</text>
+<text x="48" y="220" font-size="28" font-weight="700" fill="#193646" text-anchor="start" >Center the blade root on the stock</text>
+<text x="961" y="182" font-size="17" font-weight="700" fill="#05796f" text-anchor="start" letter-spacing="2">B    /    LOOKING UP</text>
+<text x="961" y="220" font-size="28" font-weight="700" fill="#193646" text-anchor="start" >Equal overhang through ±29.8° of travel</text>
+<path d="M933 165L933 806" fill="none" stroke="#bfcdcf" stroke-width="1.6" />
+<path d="M46 822L1754 822" fill="none" stroke="#bfcdcf" stroke-width="1.6" />
+<g clip-path="url(#bodyClip)">
+<path d="M-80 21Q472 9 850 188Q904 214 887 322Q868 440 672 540Q542 606 272 612Q61 615 -90 558Z" fill="url(#hull)" stroke="#193646" stroke-width="2" />
+<path d="M-45 207Q351 128 764 209Q877 229 887 283Q882 154 759 140L-100 31Z" fill="#1e394c" stroke="#193646" stroke-width="1.6" opacity=".6"/>
+<path d="M-20 280C400 183 809 193 883 292M-19 550C211 607 579 575 767 476M-44 520C211 570 573 554 759 459M-10 492C226 522 520 538 734 437M-11 380C154 368 219 337 296 314" fill="none" stroke="#637c86" stroke-width="1.4" opacity=".35"/>
+<path d="M886 277 C815 230 617 241 526 269 Q716 237 838 319 Q847 343 823 413 Q887 344 886 277Z" fill="#627c8a" stroke="#193646" stroke-width="1.2" opacity=".45"/>
+<path d="M119 344Q293 228 517 249Q675 257 763 339Q665 281 510 283Q264 284 119 344Z" fill="#f4faf8" stroke="none" stroke-width="0" opacity=".42"/>
+<g transform="matrix(2.07475 -0.31174999999999997 -1.1395 -1.2254999999999998 458 405)" >
+<circle cx="0" cy="0" r="61.3" fill="#193646" stroke="#526a76" stroke-width="0.55" />
+<circle cx="0" cy="0" r="60" fill="url(#disk)" stroke="#193646" stroke-width="0.36" />
+<circle cx="0" cy="0" r="59.5" fill="none" stroke="#c2f0e0" stroke-width="0.52" />
+<path d="M-56 0Q-56 7 -46 7T9 7L56 2V-2L9 -7H-46Q-56 -7 -56 0Z" fill="#18555a" stroke="none" stroke-width="0" opacity=".78"/>
+</g>
+<path d="M343.88875 422.14625L349.6099 425.7561L356.0384 427.5836L363.17425000000003 427.62874999999997L481.435 409.859L508.2025 403.0435L573.5926 389.4469L570.6299 386.2606L611.7099499999999 596.48545L682.6664000000001 762.8761L685.6291 766.0624L620.239 779.659L593.4715 786.4745L475.21075 804.24425L468.0749 804.1991L461.6464 802.3716L455.92525 798.76175L384.9688 632.3711000000001Z" fill="url(#blade)" stroke="#12555b" stroke-width="1" />
+<path d="M343.88875 422.14625L349.6099 425.7561L356.0384 427.5836L363.17425000000003 427.62874999999997L404.2543 637.8536L475.21075 804.24425L468.0749 804.1991L461.6464 802.3716L455.92525 798.76175L384.9688 632.3711000000001Z" fill="url(#shine)" stroke="#12555b" stroke-width="1" />
+<path d="M573.5926 389.4469L570.6299 386.2606L611.7099499999999 596.48545L682.6664000000001 762.8761L685.6291 766.0624L614.67265 599.67175Z" fill="#134754" stroke="#12555b" stroke-width="1" />
+<path d="M455.92525 798.76175L454.3536 794.5283999999999L456.2241 791.4539L461.53675 789.53825L579.7975 771.7685L611.123 769.855L682.6664000000001 762.8761L685.6291 766.0624L620.239 779.659L593.4715 786.4745L475.21075 804.24425L468.0749 804.1991L461.6464 802.3716L455.92525 798.76175Z" fill="#1d6964" stroke="#193646" stroke-width="1.3" />
+<path d="M376.558,426.18825L417.63805,634.4458500000001L488.5945,798.86925" fill="none" stroke="#e4fff9" stroke-width="1" opacity=".15"/>
+<path d="M382.78225,425.253L423.8623,633.5106000000001L494.81875,797.934" fill="none" stroke="#e4fff9" stroke-width="1" opacity=".15"/>
+<path d="M401.455,422.44725L442.53505,630.70485L513.4915,795.12825" fill="none" stroke="#e4fff9" stroke-width="1" opacity=".15"/>
+<path d="M430.5015,418.08275L471.58155,626.3403500000001L542.538,790.7637500000001" fill="none" stroke="#e4fff9" stroke-width="1" opacity=".15"/>
+<path d="M478.22075,410.9125L519.3008,619.1701L590.25725,783.5935" fill="none" stroke="#e4fff9" stroke-width="1" opacity=".15"/>
+<path d="M488.5945,409.35375L529.67455,617.61135L600.631,782.03475" fill="none" stroke="#e4fff9" stroke-width="1" opacity=".15"/>
+<path d="M517.641,404.98925L558.72105,613.24685L629.6775,777.67025" fill="none" stroke="#e4fff9" stroke-width="1" opacity=".15"/>
+<path d="M546.6875,400.62475L587.76755,608.88235L658.7239999999999,773.30575" fill="none" stroke="#e4fff9" stroke-width="1" opacity=".15"/>
+<path d="M343.88875 422.14625L349.6099 425.7561L356.0384 427.5836L363.17425000000003 427.62874999999997L481.435 409.859L508.2025 403.0435L573.5926 389.4469" fill="none" stroke="#125654" stroke-width="4" />
+</g>
+<path d="M241 643 H326 L358 438" fill="none" stroke="#526c79" stroke-width="1.65" />
+<circle cx="358" cy="438" r="4" fill="#193646" stroke="#fcfbf6" stroke-width="1.4" />
+<text x="229" y="649" font-size="20" font-weight="700" fill="#193646" text-anchor="end" paint-order="stroke" stroke="#fcfbf6" stroke-width="5">Clean leading edge</text>
+<text x="229" y="673" font-size="17.5" font-weight="400" fill="#526c79" text-anchor="end" paint-order="stroke" stroke="#fcfbf6" stroke-width="5">Blend the root fillet</text>
+<text x="229" y="697" font-size="17.5" font-weight="400" fill="#526c79" text-anchor="end" paint-order="stroke" stroke="#fcfbf6" stroke-width="5">into the disk only.</text>
+<path d="M719 526 H624 L592 397" fill="none" stroke="#526c79" stroke-width="1.65" />
+<circle cx="592" cy="397" r="4" fill="#193646" stroke="#fcfbf6" stroke-width="1.4" />
+<text x="731" y="532" font-size="20" font-weight="700" fill="#193646" text-anchor="start" paint-order="stroke" stroke="#fcfbf6" stroke-width="5">Flush seam</text>
+<text x="731" y="556" font-size="17.5" font-weight="400" fill="#526c79" text-anchor="start" paint-order="stroke" stroke="#fcfbf6" stroke-width="5">No exposed stock</text>
+<text x="731" y="580" font-size="17.5" font-weight="400" fill="#526c79" text-anchor="start" paint-order="stroke" stroke="#fcfbf6" stroke-width="5">or fixed guide.</text>
+<path d="M726 711 H641 L609 725" fill="none" stroke="#526c79" stroke-width="1.65" />
+<circle cx="609" cy="725" r="4" fill="#193646" stroke="#fcfbf6" stroke-width="1.4" />
+<text x="738" y="717" font-size="20" font-weight="700" fill="#193646" text-anchor="start" paint-order="stroke" stroke="#fcfbf6" stroke-width="5">Rigid rotor</text>
+<text x="738" y="741" font-size="17.5" font-weight="400" fill="#526c79" text-anchor="start" paint-order="stroke" stroke="#fcfbf6" stroke-width="5">Disk, stock and</text>
+<text x="738" y="765" font-size="17.5" font-weight="400" fill="#526c79" text-anchor="start" paint-order="stroke" stroke="#fcfbf6" stroke-width="5">blade drop as one.</text>
+<path d="M107 720L267 720" fill="none" stroke="#05796f" stroke-width="3.5" marker-end="url(#a)"/>
+<text x="187" y="751" font-size="18" font-weight="700" fill="#05796f" text-anchor="middle" paint-order="stroke" stroke="#fcfbf6" stroke-width="6">Flow aft</text>
+<g transform="translate(1255 491) scale(3.78 -3.78)" >
+<rect x="-77" y="-67" width="147" height="134" rx="29" fill="#ecf0ed" stroke="none" stroke-width="0.36" />
+<circle cx="0" cy="0" r="61" fill="#193646" stroke="#193646" stroke-width="0.36" />
+<circle cx="0" cy="0" r="60" fill="url(#face)" stroke="#05796f" stroke-width="0.32" />
+<g transform="rotate(-29.794)" >
+<path d="M-55 0L-54 3.2L-52 5.2L-49 6L8 6L22 4L55 1.3L55 -1.3L22 -4L8 -6L-49 -6L-52 -5.2L-54 -3.2L-55 0Z" fill="#a2cbbd" stroke="#05796f" stroke-width="0.48" stroke-dasharray="2 1.6"/>
+</g>
+<g transform="rotate(29.794)" >
+<path d="M-55 0L-54 3.2L-52 5.2L-49 6L8 6L22 4L55 1.3L55 -1.3L22 -4L8 -6L-49 -6L-52 -5.2L-54 -3.2L-55 0Z" fill="#a2cbbd" stroke="#05796f" stroke-width="0.48" stroke-dasharray="2 1.6"/>
+</g>
+<path d="M-55 0L-54 3.2L-52 5.2L-49 6L8 6L22 4L55 1.3L55 -1.3L22 -4L8 -6L-49 -6L-52 -5.2L-54 -3.2L-55 0Z" fill="url(#skin)" stroke="#05796f" stroke-width="0.5" />
+<circle cx="0" cy="0" r="5" fill="url(#steel)" stroke="#193646" stroke-width="0.38" />
+<circle cx="0" cy="0" r="2" fill="url(#deep)" stroke="#193646" stroke-width="0.38" />
+<path d="M-67 0L67 0" fill="none" stroke="#193646" stroke-width="0.26" stroke-dasharray="2 1.6"/>
+<path d="M0 -65L0 65" fill="none" stroke="#193646" stroke-width="0.26" stroke-dasharray="2 1.6"/>
+<path d="M-55 -5L-55 -19" fill="none" stroke="#526c79" stroke-width="0.28" />
+<path d="M0 -16L-55 -16" fill="none" stroke="#193646" stroke-width="0.3" marker-start="url(#d)" marker-end="url(#d)"/>
+<path d="M55 -5L55 -19" fill="none" stroke="#526c79" stroke-width="0.28" />
+<path d="M0 -16L55 -16" fill="none" stroke="#193646" stroke-width="0.3" marker-start="url(#d)" marker-end="url(#d)"/>
+<path d="M-60 4L-60 64" fill="none" stroke="#526c79" stroke-width="0.32" />
+<path d="M60 4L60 64" fill="none" stroke="#526c79" stroke-width="0.32" />
+<path d="M-60 63L60 63" fill="none" stroke="#193646" stroke-width="0.32" marker-start="url(#d)" marker-end="url(#d)"/>
+</g>
+<text x="1255" y="259" font-size="18" font-weight="700" fill="#193646" text-anchor="middle" paint-order="stroke" stroke="#fcfbf6" stroke-width="6">Ø120 disk</text>
+<text x="1152" y="555" font-size="18" font-weight="700" fill="#193646" text-anchor="middle" paint-order="stroke" stroke="#fcfbf6" stroke-width="6">55</text>
+<text x="1359" y="555" font-size="18" font-weight="700" fill="#193646" text-anchor="middle" paint-order="stroke" stroke="#fcfbf6" stroke-width="6">55</text>
+<text x="1255" y="674" font-size="17" font-weight="700" fill="#526c79" text-anchor="middle" paint-order="stroke" stroke="#fcfbf6" stroke-width="6">Ø10 stock</text>
+<path d="M1533 317 H1487 L1455 374" fill="none" stroke="#526c79" stroke-width="1.65" />
+<circle cx="1455" cy="374" r="4" fill="#193646" stroke="#fcfbf6" stroke-width="1.4" />
+<text x="1545" y="323" font-size="20" font-weight="700" fill="#193646" text-anchor="start" paint-order="stroke" stroke="#fcfbf6" stroke-width="5">Ø122 pocket</text>
+<text x="1545" y="347" font-size="17.5" font-weight="400" fill="#526c79" text-anchor="start" paint-order="stroke" stroke="#fcfbf6" stroke-width="5">Keep the full circle</text>
+<text x="1545" y="371" font-size="17.5" font-weight="400" fill="#526c79" text-anchor="start" paint-order="stroke" stroke="#fcfbf6" stroke-width="5">on a flat hull land.</text>
+<path d="M1533 464 H1495 L1463 495" fill="none" stroke="#526c79" stroke-width="1.65" />
+<circle cx="1463" cy="495" r="4" fill="#193646" stroke="#fcfbf6" stroke-width="1.4" />
+<text x="1545" y="470" font-size="20" font-weight="700" fill="#193646" text-anchor="start" paint-order="stroke" stroke="#fcfbf6" stroke-width="5">4.67 reserve</text>
+<text x="1545" y="494" font-size="17.5" font-weight="400" fill="#526c79" text-anchor="start" paint-order="stroke" stroke="#fcfbf6" stroke-width="5">At the worst root</text>
+<text x="1545" y="518" font-size="17.5" font-weight="400" fill="#526c79" text-anchor="start" paint-order="stroke" stroke="#fcfbf6" stroke-width="5">corner, before fillet</text>
+<text x="1545" y="542" font-size="17.5" font-weight="400" fill="#526c79" text-anchor="start" paint-order="stroke" stroke="#fcfbf6" stroke-width="5">and tolerances.</text>
+<path d="M1533 639 H1444 L1412 659" fill="none" stroke="#526c79" stroke-width="1.65" />
+<circle cx="1412" cy="659" r="4" fill="#193646" stroke="#fcfbf6" stroke-width="1.4" />
+<text x="1545" y="645" font-size="20" font-weight="700" fill="#193646" text-anchor="start" paint-order="stroke" stroke="#fcfbf6" stroke-width="5">One moving seam</text>
+<text x="1545" y="669" font-size="17.5" font-weight="400" fill="#526c79" text-anchor="start" paint-order="stroke" stroke="#fcfbf6" stroke-width="5">Radial trial gap 1.0.</text>
+<text x="1545" y="693" font-size="17.5" font-weight="400" fill="#526c79" text-anchor="start" paint-order="stroke" stroke="#fcfbf6" stroke-width="5">Inspect for line and</text>
+<text x="1545" y="717" font-size="17.5" font-weight="400" fill="#526c79" text-anchor="start" paint-order="stroke" stroke="#fcfbf6" stroke-width="5">grit after testing.</text>
+<text x="1238" y="791" font-size="18" font-weight="700" fill="#05796f" text-anchor="middle" paint-order="stroke" stroke="#fcfbf6" stroke-width="6">Bow   ←                         →   Stern</text>
+<text x="47" y="864" font-size="17" font-weight="700" fill="#05796f" text-anchor="start" letter-spacing="2">C    /    CENTRELINE    •    1,200 × 530 HULL</text>
+<text x="47" y="902" font-size="28" font-weight="700" fill="#193646" text-anchor="start" >Redraw the aft body around the disk</text>
+<text x="995" y="864" font-size="17" font-weight="700" fill="#05796f" text-anchor="start" letter-spacing="2">D    /    RIM AND HUB     •     OFFSET SECTION</text>
+<text x="995" y="902" font-size="28" font-weight="700" fill="#193646" text-anchor="start" >Keep the hull sealed above the wet recess</text>
+<path d="M965 846L965 1263" fill="none" stroke="#bfcdcf" stroke-width="1.4" />
+<g transform="translate(490 958) scale(2.65 -2.65)" >
+<path d="M-169 -83Q-115 -71 -40 -83Q5 -91 67 -83Q129 -74 140 -11V-94Q137 -105 119 -105H61V-99.5H-61V-105H-169Z" fill="#f4e0bf" stroke="#ac521b" stroke-width="0.72" />
+<path d="M-169 3H140V-11Q129 -74 67 -83Q5 -91 -40 -83Q-116 -71 -169 -98Z" fill="#fdfbf5" stroke="none" stroke-width="0.4" />
+<path d="M-169 -105H-61V-99.5H61V-105H118Q137 -105 140 -94V4" fill="none" stroke="#193646" stroke-width="1.18" />
+<path d="M-169 -82C-132 -75 -65 -61 0 -47.05C30 -38 60 -25 86 -9.57L100 0" fill="none" stroke="#526c79" stroke-width="1.06" stroke-dasharray="3 2"/>
+<rect x="-15" y="-102" width="30" height="95" rx="0.1" fill="url(#glass)" stroke="#ac521b" stroke-width="0.36" />
+<rect x="-5" y="-129" width="10" height="143" rx="0.7" fill="url(#steel)" stroke="#193646" stroke-width="0.36" />
+<rect x="-60" y="-105" width="120" height="4" rx="0.18" fill="url(#skin)" stroke="#05796f" stroke-width="0.48" />
+<path d="M-55 -105H55L59.5 -130H-50.5Z" fill="url(#face)" stroke="#05796f" stroke-width="0.53" />
+<path d="M0 -130L0 9" fill="none" stroke="#5d8394" stroke-width="0.32" stroke-dasharray="4 1 1 1"/>
+<path d="M61 -55L140 -55" fill="none" stroke="#193646" stroke-width="0.5" marker-start="url(#d)" marker-end="url(#d)"/>
+<path d="M61 -51L61 -99" fill="none" stroke="#526c79" stroke-width="0.35" stroke-dasharray="2 1.6"/>
+</g>
+<text x="755" y="1094" font-size="18" font-weight="700" fill="#193646" text-anchor="middle" paint-order="stroke" stroke="#fcfbf6" stroke-width="6">79</text>
+<text x="183" y="977" font-size="18" font-weight="700" fill="#193646" text-anchor="middle" paint-order="stroke" stroke="#fcfbf6" stroke-width="6">Forward</text>
+<text x="834" y="942" font-size="18" font-weight="700" fill="#193646" text-anchor="middle" paint-order="stroke" stroke="#fcfbf6" stroke-width="6">Stern</text>
+<path d="M259 1035 H390 L422 1101" fill="none" stroke="#526c79" stroke-width="1.65" />
+<circle cx="422" cy="1101" r="4" fill="#193646" stroke="#fcfbf6" stroke-width="1.4" />
+<text x="247" y="1041" font-size="20" font-weight="700" fill="#193646" text-anchor="end" paint-order="stroke" stroke="#fcfbf6" stroke-width="5">Old hull</text>
+<text x="247" y="1065" font-size="17.5" font-weight="400" fill="#526c79" text-anchor="end" paint-order="stroke" stroke="#fcfbf6" stroke-width="5">z −47 at axis</text>
+<path d="M564 955 H554 L649 1024" fill="none" stroke="#526c79" stroke-width="1.65" />
+<circle cx="649" cy="1024" r="4" fill="#193646" stroke="#fcfbf6" stroke-width="1.4" />
+<text x="576" y="961" font-size="20" font-weight="700" fill="#193646" text-anchor="start" paint-order="stroke" stroke="#fcfbf6" stroke-width="5">Aft edge</text>
+<text x="576" y="985" font-size="17.5" font-weight="400" fill="#526c79" text-anchor="start" paint-order="stroke" stroke="#fcfbf6" stroke-width="5">Old skin at −25</text>
+<text x="290" y="1211" font-size="18" font-weight="700" fill="#05796f" text-anchor="middle" paint-order="stroke" stroke="#fcfbf6" stroke-width="6">z −105</text>
+<text x="495" y="1275" font-size="18" font-weight="700" fill="#05796f" text-anchor="middle" paint-order="stroke" stroke="#fcfbf6" stroke-width="6">Blade root</text>
+<text x="48" y="1325" font-size="18" font-weight="400" fill="#526c79" text-anchor="start" >Run the hull out to the transom. Recheck trim, steering immersion and drag.</text>
+<g transform="translate(1369 1182) scale(7.1 -7.1)" >
+<path d="M-49 16H-23V5.5H-31V0H-49Z" fill="url(#glass)" stroke="#ac521b" stroke-width="0.53" />
+<path d="M-23 16H4V5.5H-23Z" fill="url(#glass)" stroke="#ac521b" stroke-width="0.53" />
+<path d="M-49 0H-31V5.5H2" fill="none" stroke="#193646" stroke-width="0.55" />
+<path d="M-30 0H5V4H-30Z" fill="url(#cut)" stroke="#05796f" stroke-width="0.45" />
+<path d="M-49 0H-30" fill="none" stroke="#193646" stroke-width="0.24" />
+<path d="M-12 0Q-8 0 -8 -4V-12H1V0Z" fill="url(#face)" stroke="#05796f" stroke-width="0.28" />
+<path d="M-21 17l-3 -5l3 -5l-3 -5l3 -5" fill="none" stroke="#fcfbf6" stroke-width="0.65" />
+<path d="M-19 17l-3 -5l3 -5l-3 -5l3 -5" fill="none" stroke="#fcfbf6" stroke-width="0.65" />
+<g transform="translate(25 0)" >
+<path d="M-21 5.5H-15V3H-10V18H-6V28H-10V34H-15V16H-21Z M21 5.5H15V3H10V18H6V28H10V34H15V16H21Z" fill="url(#glass)" stroke="#ac521b" stroke-width="0.53" />
+<rect x="-5" y="-12" width="10" height="48" rx="0.17" fill="url(#steel)" stroke="#193646" stroke-width="0.38" />
+<g transform="scale(1 1)" >
+<rect x="5" y="4" width="5" height="7" rx="0.7" fill="url(#deep)" stroke="#193646" stroke-width="0.36" />
+<rect x="5" y="11" width="5" height="7" rx="0.7" fill="url(#deep)" stroke="#193646" stroke-width="0.36" />
+<rect x="5" y="18" width="1" height="10" rx="0.7" fill="url(#brass)" stroke="#193646" stroke-width="0.36" />
+<path d="M15 6L15 16" fill="none" stroke="#05796f" stroke-width="0.78" />
+</g>
+<g transform="scale(-1 1)" >
+<rect x="5" y="4" width="5" height="7" rx="0.7" fill="url(#deep)" stroke="#193646" stroke-width="0.36" />
+<rect x="5" y="11" width="5" height="7" rx="0.7" fill="url(#deep)" stroke="#193646" stroke-width="0.36" />
+<rect x="5" y="18" width="1" height="10" rx="0.7" fill="url(#brass)" stroke="#193646" stroke-width="0.36" />
+<path d="M15 6L15 16" fill="none" stroke="#05796f" stroke-width="0.78" />
+</g>
+<path d="M-20 4H-17V1.5H-5V-10H-6V-2Q-6 0 -10 0H-20Z M20 4H17V1.5H5V-10H6V-2Q6 0 10 0H20Z" fill="url(#skin)" stroke="#05796f" stroke-width="0.32" />
+</g>
+</g>
+<path d="M1137 957 H1178 L1210 1102" fill="none" stroke="#526c79" stroke-width="1.65" />
+<circle cx="1210" cy="1102" r="4" fill="#193646" stroke="#fcfbf6" stroke-width="1.4" />
+<text x="1125" y="963" font-size="20" font-weight="700" fill="#193646" text-anchor="end" paint-order="stroke" stroke="#fcfbf6" stroke-width="5">Blind recess</text>
+<text x="1125" y="987" font-size="17.5" font-weight="400" fill="#526c79" text-anchor="end" paint-order="stroke" stroke="#fcfbf6" stroke-width="5">Continuous roof</text>
+<text x="1125" y="1011" font-size="17.5" font-weight="400" fill="#526c79" text-anchor="end" paint-order="stroke" stroke="#fcfbf6" stroke-width="5">behind the disk</text>
+<path d="M1193 1242 H1203 L1152 1167" fill="none" stroke="#526c79" stroke-width="1.65" />
+<circle cx="1152" cy="1167" r="4" fill="#193646" stroke="#fcfbf6" stroke-width="1.4" />
+<text x="1181" y="1248" font-size="20" font-weight="700" fill="#193646" text-anchor="end" paint-order="stroke" stroke="#fcfbf6" stroke-width="5">1.0 radial</text>
+<text x="1181" y="1272" font-size="17.5" font-weight="400" fill="#526c79" text-anchor="end" paint-order="stroke" stroke="#fcfbf6" stroke-width="5">1.5 behind disk</text>
+<path d="M1384 974 H1427 L1459 1091" fill="none" stroke="#526c79" stroke-width="1.65" />
+<circle cx="1459" cy="1091" r="4" fill="#193646" stroke="#fcfbf6" stroke-width="1.4" />
+<text x="1372" y="980" font-size="20" font-weight="700" fill="#193646" text-anchor="end" paint-order="stroke" stroke="#fcfbf6" stroke-width="5">Ø30 gland</text>
+<text x="1372" y="1004" font-size="17.5" font-weight="400" fill="#526c79" text-anchor="end" paint-order="stroke" stroke="#fcfbf6" stroke-width="5">Two lips</text>
+<text x="1372" y="1028" font-size="17.5" font-weight="400" fill="#526c79" text-anchor="end" paint-order="stroke" stroke="#fcfbf6" stroke-width="5">inside hull</text>
+<path d="M1654 1000 H1620 L1588 1021" fill="none" stroke="#526c79" stroke-width="1.65" />
+<circle cx="1588" cy="1021" r="4" fill="#193646" stroke="#fcfbf6" stroke-width="1.4" />
+<text x="1666" y="1006" font-size="20" font-weight="700" fill="#193646" text-anchor="start" paint-order="stroke" stroke="#fcfbf6" stroke-width="5">Bush</text>
+<text x="1666" y="1030" font-size="17.5" font-weight="400" fill="#526c79" text-anchor="start" paint-order="stroke" stroke="#fcfbf6" stroke-width="5">z −82</text>
+<path d="M1638 1216 H1628 L1665 1168" fill="none" stroke="#526c79" stroke-width="1.65" />
+<circle cx="1665" cy="1168" r="4" fill="#193646" stroke="#fcfbf6" stroke-width="1.4" />
+<text x="1650" y="1222" font-size="20" font-weight="700" fill="#193646" text-anchor="start" paint-order="stroke" stroke="#fcfbf6" stroke-width="5">Hub</text>
+<text x="1650" y="1246" font-size="17.5" font-weight="400" fill="#526c79" text-anchor="start" paint-order="stroke" stroke="#fcfbf6" stroke-width="5">Relieve</text>
+<text x="1650" y="1270" font-size="17.5" font-weight="400" fill="#526c79" text-anchor="start" paint-order="stroke" stroke="#fcfbf6" stroke-width="5">to Ø34</text>
+<text x="997" y="1325" font-size="18" font-weight="400" fill="#526c79" text-anchor="start" >Seal at the tube and shaft. The disk only shields the opening from weeds.</text>
+</svg>

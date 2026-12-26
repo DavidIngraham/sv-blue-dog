@@ -14,7 +14,7 @@ package BlueDogAnalysisAis {
         attribute basebandW : Real = inputCase.studyLogicV * inputCase.cmxTypicalMA / 1000;
         attribute pairW : Real = inputCase.benchmark.radioCount * inputCase.studyLogicV * inputCase.siReceiveMA / 1000;
         attribute pairUsd : Real = inputCase.benchmark.radioCount * inputCase.si4362Usd;
-        attribute selectedRailW : Real = BlueDogConfigurationSharedInstallation::primary.aisRailW;
+        attribute selectedRailW : Real = inputCase.selected.allocatedRailW;
         attribute hostRoomAtNodeBudgetW : Real = selectedRailW - inputCase.selected.nodeBudgetW;
         attribute nodeTargetMA : Real = 1000 * inputCase.selected.nodeTargetW / inputCase.usbV;
         attribute selectedBusW : Real = selectedRailW / inputCase.efficiency;

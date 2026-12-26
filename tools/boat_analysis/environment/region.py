@@ -27,7 +27,7 @@ from ..model.runtime import ROOT, REVISION
 
 FOLDER = ROOT / "evidence/course/hood-lyle"
 SOURCE = FOLDER / "sources.json"
-RUST = ROOT / "projects/sailing/src/columbia.rs"
+RUST = ROOT / "libraries/autonomy/src/columbia.rs"
 HEADER = struct.Struct("<4sHHIIQQiiiiHHHHII")
 ENTRY = struct.Struct("<IHHI")
 SIDE, CELL = 32, 2

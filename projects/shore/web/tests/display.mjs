@@ -8,7 +8,7 @@ import assert from "node:assert/strict";
 export async function exteriorCheck(sim) {
   const { readFile } = await import("node:fs/promises");
   const { join } = await import("node:path");
-  const { exterior } = await import("../../../sailing/replay/vessel.mjs");
+  const { exterior } = await import("../../../simulation/replay/vessel.mjs");
   const { replaceTail } = await import("../sim/platform.js");
   const data = JSON.parse(await readFile(join(sim, "cartridge.json")));
   const kit = JSON.parse(await readFile(join(sim, "platform.json")));

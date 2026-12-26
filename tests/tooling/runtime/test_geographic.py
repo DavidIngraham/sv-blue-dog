@@ -6,7 +6,7 @@ import struct
 import pytest
 from shapely.geometry import box, mapping
 from tools.boat_analysis.environment import levels, reach, deployment
-from projects.hull.analysis.headway import reciprocal
+from projects.vessel.assembly.analysis.headway import reciprocal
 
 
 def transfer():
@@ -185,7 +185,7 @@ def test_return_transforms_and_forecast():
 
 def test_release_needs_chart_and_energy():
     """A positive geographic decision still needs reserve beyond both allowances."""
-    from projects.hull.analysis import passage
+    from projects.vessel.assembly.analysis import passage
 
     job = dict(
         scenario=dict(name="fixture", seconds=60, fault="None"), reach={}, seed=2
@@ -207,7 +207,7 @@ def test_release_needs_chart_and_energy():
 
 def test_gorge_survey_and_reference_cases():
     """The same chart survives truth perturbation and stress inputs stay separate."""
-    from projects.hull.analysis import gorge
+    from projects.vessel.assembly.analysis import gorge
     from math import hypot
 
     cases = gorge.maps(dict(policy=dict(valid_to=1800003600), levels=[[0, {}]]))
@@ -234,7 +234,7 @@ def test_prototype_deck_clearance():
     """Check all reopened PV2 roots against actual coplanar K1 triangles in mm."""
     import numpy as np
     import shapely
-    from projects.hull.analysis import prototype
+    from projects.vessel.assembly.analysis import prototype
 
     index = json.loads(prototype.INDEX.read_text())
     prototype.check(index["geometry"], index["pv"])

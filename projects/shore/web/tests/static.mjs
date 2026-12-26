@@ -1,6 +1,6 @@
 // Serve the static archive with any ordinary file server. No station sockets,
 // production identities or test globals are injected into the application.
-import { chromium } from "../../../sailing/replay/node_modules/playwright-core/index.mjs";
+import { chromium } from "../../../simulation/replay/node_modules/playwright-core/index.mjs";
 import assert from "node:assert/strict";
 import { mkdirSync } from "node:fs";
 import { join } from "node:path";
@@ -55,10 +55,10 @@ async function isolation(page) {
       targets: ["sc01"],
       args: {},
     });
-    const before = (await ask({ op: "snapshot" })).reviews.length;
+    const before = (await ask({ op: "snapshot" })).studies.length;
     const replay = (await ask({ op: "snapshot", at: here.now })).replay;
     worker.terminate();
-    const after = (await load()).reviews.length;
+    const after = (await load()).studies.length;
     worker.terminate();
     return [before, replay, after];
   });

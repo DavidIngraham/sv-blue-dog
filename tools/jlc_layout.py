@@ -302,8 +302,8 @@ if __name__ == "__main__":
         extract(sys.argv[2])
     else:
         for file in sys.argv[2:] or [
-            "projects/ais/cad/node/Node_AIS.kicad_pcb",
-            "projects/wind/cad/W1F/W1F_Wind.kicad_pcb",
+            "projects/vessel/sensors/ais/cad/n1/Node_AIS.kicad_pcb",
+            "projects/vessel/sensors/wind/cad/down/W1F_Wind.kicad_pcb",
         ]:
             result = check(Path(file), sys.argv[1])
             result["ruleHashes"] = {

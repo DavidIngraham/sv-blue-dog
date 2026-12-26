@@ -1,0 +1,1 @@
+(sym_lib_table (version 7)(lib (name "BlueDog")(type "KiCad")(uri "${KIPRJMOD}/../dual/BlueDog.kicad_sym")(options "")(descr "Blue Dog receiver symbols"))(lib (name "Fold")(type "KiCad")(uri "${KIPRJMOD}/../folded/Fold.kicad_sym")(options "")(descr "Paired spring assembly")))

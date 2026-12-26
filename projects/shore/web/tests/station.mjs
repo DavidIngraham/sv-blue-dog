@@ -1,6 +1,6 @@
 // Real, separate demo + ordinary loopback station instances. Test credentials
 // live in memory and are passed via stdin, never in the frontend or CLI flags.
-import { chromium } from "../../../sailing/replay/node_modules/playwright-core/index.mjs";
+import { chromium } from "../../../simulation/replay/node_modules/playwright-core/index.mjs";
 import assert from "node:assert/strict";
 import { helm } from "./helm.mjs";
 import { verifyGuidance } from "./guidance.mjs";

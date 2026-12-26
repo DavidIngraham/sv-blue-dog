@@ -13,7 +13,7 @@ import shutil
 import subprocess
 
 ROOT = Path(__file__).resolve().parents[2]
-REPLAY = ROOT / "projects/sailing/replay"
+REPLAY = ROOT / "projects/simulation/replay"
 PANEL = ROOT / "projects/shore/web/sim"
 FIELDS = frozenset(
     "batch coverage gorge reaches baselineRig stations sections wingStudy pivot presets "
@@ -55,7 +55,7 @@ def shared(data, fleet, tool):
 
 def fixtures(directory):
     """Generate self-contained regression inputs, kept outside the public tree."""
-    from projects.hull.analysis import studio, solar_studio
+    from projects.vessel.assembly.analysis import studio, solar_studio
 
     for module, name in ((studio, "sail"), (solar_studio, "solar")):
         folder = directory / name

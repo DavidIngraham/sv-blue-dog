@@ -5,7 +5,10 @@ from pathlib import Path
 
 from tools.boat_analysis.model.runtime import load_model
 
-PROFILE = Path(__file__).resolve().parents[2] / "projects/hull/firmware/src/ps1.rs"
+PROFILE = (
+    Path(__file__).resolve().parents[2]
+    / "projects/vessel/avionics/controller/firmware/src/ps1.rs"
+)
 
 
 def render(model):

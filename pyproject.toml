@@ -28,8 +28,8 @@ dev = [
 [tool.pytest.ini_options]
 testpaths = [
     "tests/model", "tests/tooling",
-    "projects/hull/tests", "projects/power_supervisor/tests", "projects/servo/tests", "projects/sailing/tests",
-    "experiments/inland-navigation/test_navigation.py",
+    "projects/vessel/assembly/tests", "projects/vessel/power/supervisor/tests", "projects/vessel/actuation/servo/tests", "projects/simulation/tests",
+    "studies/inland_navigation/test_navigation.py",
 ]
 pythonpath = ["."]
 addopts = "--strict-config --strict-markers"
@@ -53,10 +53,6 @@ m = "materials"
 design = "MarineDesign::Design"
 parameters = "MarineDesign::Parameters"
 
-[tool.sysml_python.exports.mass.defaults]
-parameters = "BlueDogAnalysisSizing::Inputs.parameterValues"
-materials = "BlueDogAnalysisSizing::Inputs.materialValues"
-
 [tool.uv.sources]
 opensysml = { path = ".tools/stock-v0.13.0-df402e904/source/client/python" }
 opensysml-python-extensions = { path = "libraries/opensysml-python-extensions", editable = true }
@@ -75,9 +71,6 @@ design = "MarineDesign::Design"
 parameters = "MarineDesign::Parameters"
 mass = "MarineDesign::MassProperties"
 loads = "MarineDesign::AppendageLoads"
-[tool.sysml_python.exports.structure.defaults]
-structure = "BlueDogAnalysisOperating::Inputs.structureValues"
-
 [tool.sysml_python.exports.concept]
 definition = "MarineConceptCalculations::Evaluate"
 [tool.sysml_python.exports.concept.aliases]
@@ -90,35 +83,6 @@ voyage = "passage"
 design = "MarineDesign::Design"
 mass = "MarineDesign::MassProperties"
 passage = "MarineDesign::Passage"
-[tool.sysml_python.exports.concept.defaults]
-environment = "BlueDogConfigurationOperatingEnvironment::Inputs.parameterValues"
-policy = "BlueDogAnalysisSizing::Credibility::Inputs.values"
-
-[tool.sysml_python.exports.operation]
-definition = "MarineSailingCalculations::Evaluate"
-output_definition = "MarineSailingCalculations::Core"
-checks = "MarineSailingCalculations::InputChecks"
-[tool.sysml_python.exports.operation.aliases]
-d = "design"
-p = "parameters"
-q = "environment"
-s = "state"
-massData = "mass"
-[tool.sysml_python.exports.operation.records]
-design = "MarineDesign::Design"
-parameters = "MarineDesign::Parameters"
-state = "MarineDesign::OperatingState"
-aero = "MarineDesign::AeroCoefficients"
-mass = "MarineDesign::MassProperties"
-hydro = "MarineDesign::HydroState"
-[tool.sysml_python.exports.operation.defaults]
-environment = "BlueDogConfigurationOperatingEnvironment::Inputs.parameterValues"
-
-[tool.sysml_python.exports.route]
-definition = "MarineCourseCalculations::Route"
-[tool.sysml_python.exports.route.defaults]
-policy = "BlueDogAnalysisOperating::Inputs.routeParameters"
-
 [tool.sysml_python.exports.wind_sample]
 definition = "MarineSurfaceCalculations::WindSample"
 
@@ -152,12 +116,6 @@ definition = "MarineWavePerformanceCalculations::ImpedanceTerm"
 [tool.sysml_python.exports.balance_correction]
 definition = "MarineWavePerformanceCalculations::BalanceCorrection"
 
-[tool.sysml_python.exports.wave_actuation]
-definition = "MarineWavePerformanceCalculations::Actuation"
-
-[tool.sysml_python.exports.recovery_segment]
-definition = "MarineRecoveryCalculations::Segment"
-
 [tool.sysml_python.exports.monitoring_power]
 definition = "BlueDogMonitoringAnalysis::PowerStep"
 
@@ -190,22 +148,6 @@ definition = "BlueDogWaveMonitoringAnalysis::Balance"
 
 [tool.sysml_python.exports.monitoring_propeller_retention]
 definition = "BlueDogWaveMonitoringAnalysis::PropellerRetention"
-
-[tool.sysml_python.exports.wave_actuation.defaults]
-q = "BlueDogConfigurationOperatingEnvironment::Inputs.parameterValues"
-
-[tool.sysml_python.exports.sailing_core]
-definition = "MarineSailingCalculations::Core"
-checks = "MarineSailingCalculations::InputChecks"
-[tool.sysml_python.exports.sailing_core.defaults]
-q = "BlueDogConfigurationOperatingEnvironment::Inputs.parameterValues"
-[tool.sysml_python.exports.sailing_core.records]
-d = "MarineDesign::Design"
-p = "MarineDesign::Parameters"
-s = "MarineDesign::OperatingState"
-aero = "MarineDesign::AeroCoefficients"
-massData = "MarineDesign::MassProperties"
-hydro = "MarineDesign::HydroState"
 
 [tool.sysml_python.exports.hull_resistance]
 definition = "MarineResistanceCalculations::Evaluate"

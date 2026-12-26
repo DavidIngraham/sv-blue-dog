@@ -4,7 +4,7 @@
 import { createServer } from "node:http";
 import { statSync, createReadStream, mkdirSync, writeFileSync } from "node:fs";
 import { join, extname, resolve, sep } from "node:path";
-import { chromium } from "../../../sailing/replay/node_modules/playwright-core/index.mjs";
+import { chromium } from "../../../simulation/replay/node_modules/playwright-core/index.mjs";
 import { createHash } from "node:crypto";
 import { strict as assert } from "node:assert";
 import { publicFile, readOnly, showPanel, download, terrainVisible } from "./watch-public.mjs";

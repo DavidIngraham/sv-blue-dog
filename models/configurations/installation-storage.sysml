@@ -112,23 +112,4 @@ package BlueDogConfigurationInstalledStorage {
          * Re-evaluate the existing command and reserve policy per load.
          * The result alone never commands motion or authorizes an update. */
     }
-
-    part main : Pack {
-        attribute :>> parallelCount = 32;
-        attribute :>> supportKg = 1.20;
-        attribute :>> currentLimitA = 20;
-        doc /* Shared NR-01/IC-01 main-pack selection: 4S32P. Support estimate:
-         * protection/disconnect/fuses 0.15 kg; holders/busbars/insulation 0.35 kg;
-         * sealed box, restraint and cable 0.70 kg. No recovery equipment included.
-         * Discrete complete pack replaces both 1450 Wh and fractional NR seed. */
-    }
-    part recovery : Pack {
-        attribute :>> parallelCount = 4;
-        attribute :>> supportKg = 0.30;
-        attribute :>> currentLimitA = 25;
-        doc /* Independent 4S4P pack. Support estimate: protection/fuses 0.08 kg,
-         * holders/busbars 0.07 kg, separate sealed box/restraint/cable 0.15 kg.
-         * Recovery propulsion and shared emergency services draw from this bank;
-         * no main-bank charging or transfer is credited. */
-    }
 }

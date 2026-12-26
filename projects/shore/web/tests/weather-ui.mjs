@@ -34,7 +34,9 @@ export async function weatherDock(p, shot) {
     await loc("#sim-body").evaluate((el) => (el.scrollTop = 0));
   };
   const original = await sea.innerText();
-  await loc("#session-type").selectOption("Timed trial");
+  await loc("#wind-head").selectOption("Firmware");
+  assert.match(await active.innerText(), /compensated/i);
+  await loc("#session-type").selectOption("Timed recording");
   await loc('[data-weather="Swell"]').click();
   await loc("#env-duration").press("Home");
   assert.equal(await loc("#env-duration").inputValue(), "30");
@@ -42,7 +44,8 @@ export async function weatherDock(p, shot) {
   assert.match(await active.innerText(), /^Dry calm/);
   assert.equal(await loc("#env-state").innerText(), "· PREVIEW");
   await restart();
-  assert.match(await active.innerText(), /^Swell/);
+  assert.match(await active.innerText(), /^Swell.*W1G firmware/i);
+  await loc("#wind-head").selectOption("Compensated");
   assert.notEqual(await sea.innerText(), original);
   await reveal();
   await shot("swell");
@@ -53,6 +56,7 @@ export async function weatherDock(p, shot) {
   const pending = await loc("#env-period").getAttribute("value");
   await restart();
   assert.match(await sea.innerText(), /^Mosier/);
+  assert.match(await active.innerText(), /compensated/i);
   assert.equal(await loc("#env-period").getAttribute("value"), pending);
   assert.match(await active.innerText(), /^Swell/);
   assert.equal(await loc("#env-duration").inputValue(), "30");
@@ -65,11 +69,13 @@ export async function weatherDock(p, shot) {
       !document.querySelector("#sim-body").inert,
   );
   assert.equal(await sea.innerText(), committed);
-  const epoch = await preview.getAttribute("data-cycle");
-  await p.waitForFunction(
-    (n) => Number(document.querySelector("#preview").dataset.cycle) >= n + 2,
-    Number(epoch),
-  );
+  // A condition restart clears the old station status. A radio exchange
+  // can carry an acknowledgement before the new boot's first report.
+  await p.waitForFunction(async () => {
+    const { fleet } = await import("./station.js");
+    const { vessels } = await fleet({ op: "snapshot", limit: 3 });
+    return vessels.length === 3 && vessels.every(v => Number.isInteger(v.status?.epoch));
+  }, undefined, { timeout: 30000, polling: 250 });
   const before = await info();
   assert.equal(before.tasks, 0);
   assert(before.epochs.every(Number.isInteger));
@@ -108,6 +114,35 @@ export async function weatherDock(p, shot) {
   assert.equal(await canvas.getAttribute("data-wave-ns"), null);
   assert.equal(await sea.innerText(), committed);
   assert.deepEqual(await info(), before);
+  assert.match(await loc("#truth-wing").innerText(), /Wing.*Wind age/);
+  await loc('[data-run="trim"]').click();
+  await loc("#study-trim").waitFor();
+  assert.equal(await preview.getAttribute("data-study"), "Swell trim");
+  assert.match(await loc("#study-trim").innerText(), /Wing.*Heel.*Wind age/);
+  await loc("#study-stop").filter({ hasText: "Hull stopped" }).waitFor({ timeout: 120000 });
+  assert.equal(await canvas.getAttribute("data-wave-ns"), null);
+  assert.match(await loc("#study-trim").innerText(), /drive off.*last target/);
+  await shot("trim");
+  await loc("#leave-stress").click();
+  await active.waitFor();
+  assert.equal(await sea.innerText(), committed);
+  assert.deepEqual(await info(), before);
+  await loc("#stability").selectOption("Reference + control");
+  await loc('[data-run="trim"]').click();
+  await loc("#study-trim").filter({ hasText: /Ideal reference.*Predicted peak/ }).waitFor();
+  assert.match(await loc("#sim-body").innerText(), /Reference \+ control/);
+  await shot("predictive");
+  await loc("#leave-stress").click();
+  await active.waitFor();
+  assert.deepEqual(await info(), before);
+  await loc('[data-weather="Dry calm"]').click();
+  await loc("#wind-head").selectOption("Disconnected");
+  await restart();
+  assert.match(await active.innerText(), /Dry calm.*W1G disconnected/i);
+  await loc("#truth-wing").filter({ hasText: /drive off.*No fresh wind.*Roll moment/ }).waitFor();
+  await reveal();
+  await shot("disconnected");
+  assert.equal((await info()).tasks, 0);
   return {
     committed,
     hullStopNs: finalNs,

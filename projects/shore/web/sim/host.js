@@ -3,13 +3,12 @@
 // other hulls or couple the physical clock to a network retry.
 import { sha256 } from "../common.js";
 import { fleet, stationNow, platform } from "../station.js";
-import { Gateway, LinkSelector } from "./link.js";
+import { Gateway, LinkSelector, radioSession } from "./link.js";
 import { FleetClock } from "./clock.js";
-import { cameras, conditions, weatherCases, trialConditions } from "./vessel.js";
+import { cameras, conditions, weatherCases, trialConditions, trimReadout, stabilityTrial } from "./vessel.js";
 import { river, installedKit } from "./river.js";
 
 const bytes = (t) => Uint8Array.from(atob(t), (c) => c.charCodeAt(0));
-const wait = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 const wall = () => performance.now();
 function worker(index) {
   const w = new Worker(new URL("./solver.js", import.meta.url), {
@@ -74,6 +73,7 @@ function modem(id, w, settings, gateway) {
     w,
     settings,
     selector,
+    radio: radioSession(fleet, w, stationNow),
     gateway,
     queue: Promise.resolve(),
     events: [],
@@ -101,60 +101,24 @@ async function transport(m, extra = {}, initial = false) {
 }
 async function deliver(m, channel, extra, initial) {
   if (m.disposed) return 0;
-  const { id, w, settings: s } = m;
-  const { active } = channel;
-  if (m.events.length < 100 && !initial) {
-    const report = await w.send({
-      op: "report",
-      id,
-      path: channel,
-      lights: s.nav,
-      at: wall(),
-      now: stationNow(),
-    });
-    if (report) m.events.push(report);
-  }
-  if (m.disposed) return;
-  const drop =
-    (Math.imul(m.cycle + 1 + s.slot * 17, 2654435761) >>> 0) % 10000 <
+  const { settings: s } = m;
+  const lost = (direction) =>
+    (Math.imul(m.cycle + 1 + s.slot * 17 + direction * 31, 2654435761) >>> 0) % 10000 <
     s.loss * 100;
-  if (s.delay && active !== "Offline" && !initial) await wait(s.delay);
-  if (m.disposed) return;
-  m.probe();
-  const delivery = m.selector.exchange(channel, drop);
-  if (drop) m.dropped++;
-  const preview =
-    !initial && !extra.restart && m.preview && delivery.link !== "Offline"
-      ? await w.send({ op: "preview", id, preview: m.preview })
-      : undefined;
-  const result = await fleet({
-    op: "step",
-    vessel_id: id,
-    config_id: s.config,
-    shared_gateway: delivery.link === "LoRa",
-    ...delivery,
-    preview,
-    events: m.events,
-    epoch: m.edge?.boot_epoch,
-    ...extra,
+  const { delivery, result, dropped } = await m.radio.poll({
+    id: m.id, settings: s, channel, extra, initial, events: m.events,
+    route: (loss) => {
+      m.probe();
+      return m.selector.exchange(channel, loss || m.disposed);
+    },
+    lost,
   });
-  m.events = [];
+  if (dropped) m.dropped++;
   m.edge = result.status;
   m.cycle++;
-  m.preview =
-    result.preview ?? (delivery.link === "Offline" && !initial && !extra.restart ? m.preview : null);
   m.last = result;
-  if(result.radio?.gateway)m.gateway.latest=result.radio.gateway;
+  if (result.radio?.gateway) m.gateway.latest = result.radio.gateway;
   m.fault = null;
-  if (m.disposed) return;
-  await w.send({
-    id,
-    op: "accept",
-    status: m.edge,
-    initial,
-    reset: extra.condition_reset === true,
-    now: stationNow(),
-  });
   return delivery.link === "LoRa" ? result.radio?.airtime_ms : 0;
 }
 
@@ -367,14 +331,25 @@ export async function mountSimulator(root, user, { focus, vessels }) {
     const physics = new FleetClock(stepMs);
     // A study borrows only the existing canvas. Its own worker/clock never
     // participates in the fleet barrier, station steps or account grants.
-    async function stress(id, name) {
+    async function stress(id, name, comparison = "Standard") {
       if (id !== selected || disposed) return;
       closeStudy();
       if (!name) return choose(id);
-      if (!Object.hasOwn(data.stress, name)) throw Error("Unknown reference");
-      const run = (study = { name, clock: new FleetClock(stepMs) });
+      const trim = name === "Swell trim";
+      if (!trim && !Object.hasOwn(data.stress, name)) throw Error("Unknown reference");
+      // Stop requesting study ticks at the selected recording limit. The
+      // independent wave observer can continue after the last hull frame.
+      const { timed, duration } = group.get(id).settings;
+      const run = (study = {
+        name, trim, comparison, speed: trim ? 0.25 : 1, clock: new FleetClock(stepMs),
+        cutoff: Math.min(trim ? 60000 : Infinity, timed ? duration * 1000 : Infinity),
+      });
       try {
-        run.view = await observer.send({ op: "stress", name, job: group.get(id).local.job });
+        const { local, settings } = group.get(id);
+        run.view = await observer.send(trim
+          ? { op: "trim", job: local.job, settings: { ...trialConditions(data, settings, { preset: "Swell" }),
+              stability: stabilityTrial(data.stability, comparison) } }
+          : { op: "stress", name, job: local.job });
         if (study !== run || disposed) return;
         run.last = wall();
         choose(id);
@@ -387,18 +362,23 @@ export async function mountSimulator(root, user, { focus, vessels }) {
     }
     function observe(run, t) {
       if (!run?.view || run.busy || run.error || t <= run.last) return;
-      const dt = run.clock.advance(t - run.last, ["preview"]).preview;
+      const dt = run.clock.advance((t - run.last) * run.speed, ["preview"]).preview;
       run.last = t;
       if (!dt) return;
       if (run.view.terminal) {
+        if (run.trim) return;
         const stopped = run.view.frame.ns;
         run.observerNs = Math.min(stopped + 60e9, (run.observerNs ?? stopped) + dt * 1e6);
         return;
       }
       run.busy = true;
-      const ms = Math.round(run.view.frame.ns / 1e6) + dt;
+      const ms = Math.min(run.cutoff, Math.round(run.view.frame.ns / 1e6) + dt);
       observer.send({ op: "observe", ms }).then(
-        (step) => { Object.assign(run.view, step); run.busy = false; },
+        (step) => {
+          Object.assign(run.view, step);
+          if (ms >= run.cutoff) run.view.terminal ??= "Recording complete";
+          run.busy = false;
+        },
         (error) => { run.error = error.message; },
       );
     }
@@ -452,12 +432,14 @@ export async function mountSimulator(root, user, { focus, vessels }) {
       return {
         ...m.settings,
         study: id === selected && study?.view ? {
-          name: study.name,
+          name: study.name, comparison: study.comparison,
+          wing: study.trim ? trimReadout(study.view.frame, study.view.lastTarget) : null,
+          swell: study.view.job.scenario.jonswap.swell,
           seconds: study.view.frame.ns / 1e9,
           terminal: study.error || study.view.terminal,
           observer: study.observerNs == null ? null : study.observerNs / 1e9,
           mode: study.view.frame.command.mode,
-          rate: study.clock.rate,
+          rate: study.speed * study.clock.rate,
         } : null,
         ...summary,
         rate: m.settings.run && !summary.terminal ? physics.rate : 0,
@@ -474,7 +456,7 @@ export async function mountSimulator(root, user, { focus, vessels }) {
         dropped: m.dropped,
         queued: m.edge?.queued,
         fault:
-          m.fault ||
+          m.fault || summary.fault ||
           (m.edge?.aborted ? "Abort" : m.edge?.helm_fault ? "Helm" : null),
         radio: m.last?.radio,
         gateway:{
@@ -589,7 +571,9 @@ export async function mountSimulator(root, user, { focus, vessels }) {
         }
         if (boot === "healthy" || boot === "failed")
           extra.healthy = boot === "healthy";
-        if (helm_fault) extra.helm_fault = true;
+        if (helm_fault) {
+          Object.assign(m.local, await m.w.send({ op: "steering_overload", id }));
+        }
         await transport(m, extra);
         return snapshot(id);
       });

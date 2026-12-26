@@ -1,4 +1,4 @@
-"""Preserve historical source identity, projections and unaccepted evidence status."""
+"""Preserve historical source identity and unaccepted evidence status."""
 
 from tools.boat_analysis.evidence.records import (
     baseline_record,
@@ -12,26 +12,13 @@ def test_recorded_sources_match_original_revision():
 
 
 def test_archived_candidate_is_not_relabelled_as_verified():
-    """Compare archived design/status transport; native objectives own acceptance."""
-    from tools.boat_analysis.model.runtime import load_model
+    """Read the original, unqualified design without loading it as an SC-01 design."""
+    from tools.boat_analysis.model.runtime import ROOT
 
     result = baseline_record("coupled-sizing-search.json")
-    model = load_model()
-    assert result["qualified"] is model.eval(
-        "BlueDogEvidenceBaselineSearchObservations::record.qualified"
-    )
-    assert result["design"] == {
-        name: model.eval("BlueDogEvidenceRecordedSizing::candidate::" + name)
-        for name in result["design"]
-    }
-
-
-def test_model_projection_matches_immutable_evidence():
-    """Require the retained projection to reproduce its immutable source record."""
-    from tools.boat_analysis.evidence.model import model_source
-    from tools.boat_analysis.evidence.projection import read_projection
-
-    assert read_projection("coupled-2026-10-10") == model_source()
+    assert result["qualified"] is False
+    assert result["design"]
+    assert not (ROOT / "models/evidence/recorded-sizing.sysml").exists()
 
 
 def test_archive_preserves_dependencies_and_rejects_changed_sources(

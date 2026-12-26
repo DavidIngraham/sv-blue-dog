@@ -2,7 +2,7 @@ import pytest
 from tools.boat_analysis.environment.trajectories import WeatherHistory
 
 
-PARAMETERS = "BlueDogRegressionMissionObservations::Inputs"
+PARAMETERS = "BlueDogMonitoringConfiguration::ReferenceConditions"
 
 
 @pytest.fixture(scope="module")

@@ -1,6 +1,6 @@
 # Blue Dog peripheral boot selector
 
-This is a **host-tested prototype** for the [firmware service](../../models/vehicle/architecture/firmware-service.sysml) and [trial and rollback scenarios](../../models/science/updates.sysml). It exercises an application or a replaceable second stage behind an independent supervisor. It has no authority to activate a vessel update.
+This is a **host-tested prototype** for the [firmware service](../../models/science/updates.sysml) and [trial and rollback scenarios](../../models/science/updates.sysml). It exercises an application or a replaceable second stage behind an independent supervisor. It has no authority to activate a vessel update.
 
 ## Rust entry
 
@@ -24,7 +24,7 @@ The [host adapter](host.py) uses ephemeral Ed25519 test keys with distinct relea
 
 With GCC on PATH or CC set, run `uv run python -m pytest -q -s libraries/boot`. The [tests](test_boot.py) drive the C API through a shared library and use Python cryptography for signing and verification. Faults cover every byte prefix of each erase and program operation during an upgrade that reuses a page, including successful writes with lost acknowledgments. Across 512-byte slots, 64-byte selectors and 4-, 8- and 16-byte write units, 1,018, 974 and 952 interruptions respectively selected the expected image on two successive resets. These cuts assume isolated regions, prefix failures and readable flash. They exclude arbitrary bit damage, ECC faults and simultaneous loss of both copies.
 
-Arm GCC 13.2.1 at -Os produced 984 bytes of selector object text for Cortex-M0+ and 992 for M33. The context occupies 96 bytes on M0+. These figures exclude runtime helpers, cryptography, drivers, application and recovery code. Run [arm.sh](../../projects/ais/analysis/arm.sh) from the checkout root.
+Arm GCC 13.2.1 at -Os produced 984 bytes of selector object text for Cortex-M0+ and 992 for M33. The context occupies 96 bytes on M0+. These figures exclude runtime helpers, cryptography, drivers, application and recovery code. Run [arm.sh](../../projects/vessel/sensors/ais/analysis/arm.sh) from the checkout root.
 
 ## STM32 reference integration
 

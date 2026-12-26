@@ -5,6 +5,7 @@
 | [sysml-python](sysml-python) | Native numerical export, compilation and runtime adapters |
 | [OpenSysML Python extensions](opensysml-python-extensions) | Python integrations with the pinned OpenSysML client |
 | [Failure analysis](failure-analysis) | Versioned SysML sources and checksums |
+| [Autonomy](autonomy/README.md) | Platform-neutral sailing control and estimation |
 | [Boot](boot/README.md) | Common boot selection, update service, transport and host checks |
 | [KiCad](kicad/README.md) | Shared PCB artwork, footprints and programming contacts |
 

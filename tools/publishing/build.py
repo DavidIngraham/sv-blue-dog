@@ -287,12 +287,12 @@ catch (error) {{ document.documentElement.dataset.diagrams='failed'; console.err
 </script></body></html>'''
 
 
-def _build(source_dir, output_dir, *, include_archive=False):
+def _build(source_dir, output_dir):
     source_dir = source_dir.resolve()
     output_dir = output_dir.resolve()
     if output_dir == source_dir or output_dir.is_relative_to(source_dir):
         raise ValueError("Build output must be outside authored documentation")
-    science_only = source_dir == (ROOT / "docs").resolve() and not include_archive
+    science_only = source_dir == (ROOT / "docs").resolve()
     pages = sorted(
         p
         for p in source_dir.rglob("*.md")
@@ -328,19 +328,6 @@ def _build(source_dir, output_dir, *, include_archive=False):
         if source_dir == (ROOT / "docs").resolve()
         else {}
     )
-    if include_archive and source_dir == (ROOT / "docs").resolve():
-        from tools.boat_analysis.evidence.aerodynamics import render
-
-        render(output_dir / "assets/vsp")
-        from .concepts import render as render_concepts
-
-        render_concepts(output_dir / "assets/concepts")
-        from .design_explorer import render as render_explorer
-
-        render_explorer(output_dir / "assets/design-explorer")
-        from .risk_cube import render_all as render_risk_cube
-
-        render_risk_cube(output_dir / "assets/risk")
     rev = revision()
     rendered = {}
     for path, source in zip(pages, sources):
@@ -417,7 +404,7 @@ def _build(source_dir, output_dir, *, include_archive=False):
                 "revision": rev,
                 "pages": sorted(rendered),
                 "viewCount": len(selected),
-                "modelScope": "SC-01" if science_only else "combined",
+                "modelScope": "SC-01" if science_only else "custom",
                 "demonstrations": demonstrations,
             },
             indent=2,
@@ -428,7 +415,7 @@ def _build(source_dir, output_dir, *, include_archive=False):
     return pages
 
 
-def build(source_dir, output_dir, *, include_archive=False):
+def build(source_dir, output_dir):
     """Publish a complete build atomically enough to avoid stale partial page sets."""
     source_dir, output_dir = source_dir.resolve(), output_dir.resolve()
     if (
@@ -452,7 +439,7 @@ def build(source_dir, output_dir, *, include_archive=False):
         prefix="site-stage-", dir=output_dir.parent
     ) as scratch:
         staged = Path(scratch) / "site"
-        pages = _build(source_dir, staged, include_archive=include_archive)
+        pages = _build(source_dir, staged)
         if output_dir.exists():
 
             def writable_retry(function, path, error):
@@ -485,15 +472,8 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--source", type=Path, default=ROOT / "docs")
     parser.add_argument("--output", type=Path, default=ROOT / "build/site")
-    parser.add_argument(
-        "--include-archive",
-        action="store_true",
-        help="Include historical articles, model views and replay assets",
-    )
     args = parser.parse_args()
-    print(
-        f"Built {len(build(args.source, args.output, include_archive=args.include_archive))} pages in {args.output}"
-    )
+    print(f"Built {len(build(args.source, args.output))} pages in {args.output}")
 
 
 if __name__ == "__main__":

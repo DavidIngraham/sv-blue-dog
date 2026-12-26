@@ -497,6 +497,33 @@ package BlueDogScienceRequirements {
         objective acceptance { verify BlueDogScienceRequirements::conventionalComparison; }
     }
 
+    attribute maximumOverallLengthM : ScalarValues::Real = 1.20;
+    requirement def <'SC-038'> OverallLength {
+        doc /* Every new SC-01 vessel shall fit within 1.20 m overall, including
+         * all installed projections and the full rudder sweep. Existing longer
+         * study configurations are comparison articles only. */
+    }
+    requirement overallLength : OverallLength;
+    dependency lengthNeed from overallLength to mission;
+    dependency lengthLimit from overallLength to maximumOverallLengthM;
+    dependency compactEnvelope from BlueDogGorgeWaves::compactStudy to overallLength;
+    satisfy overallLength by vessel;
+    verification def <'V-SC-038'> VerifyOverallLength {
+        metadata plannedTest : VerificationCases::VerificationMethod { kind = VerificationCases::VerificationMethodKind::test; }
+        doc /* Bound the extreme fore and aft projections over the commanded
+         * and mechanically accessible sweep, including installation tolerances.
+         * Inspect the assembled vessel against the same envelope. Missing sweep,
+         * appendages or tolerance data preclude a pass. Record configuration,
+         * method, uncertainty and the upper bound in metres. */
+        objective acceptance { verify BlueDogScienceRequirements::overallLength; }
+    }
+    calc def FitsEnvelope {
+        in complete : ScalarValues::Boolean;
+        in upperBoundM : ScalarValues::Real;
+        return fits : ScalarValues::Boolean = complete and upperBoundM > 0 and upperBoundM <= maximumOverallLengthM;
+    }
+    dependency screening from FitsEnvelope to overallLength;
+
     dependency intervalBasis from serviceEndurance to scienceContinuity;
     dependency intervalReserve from serviceEndurance to protectedReturn;
     dependency intervalResponse from serviceEndurance to retrieval;

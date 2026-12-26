@@ -16,10 +16,9 @@ package BlueDogConfigurationUltrasonicWindW1 {
 
     part candidate {
         doc /* W1 masthead prototype candidate requested by the owner. Four
-         * reciprocal transducers and one flat reflector. Not a replacement
-         * allocated into IC-01/NR-01; no installed performance or power credit.
+         * reciprocal transducers and one flat reflector. Bench reference only. No installed performance or power credit.
          * Distances, currents and durations use SI scalar conventions. */
-        attribute status : String = "W1 Wind revision A bench design in projects/wind/cad/W1. Fabrication review, calibration and physical qualification remain open";
+        attribute status : String = "W1 Wind revision A bench design in projects/vessel/sensors/wind/cad/W1. Fabrication review, calibration and physical qualification remain open";
         attribute benchAccess : String = "Separate total 5 V, bridge VM and analog input links. Lift both series arms to disconnect a driver or a receive tap. Compare the two mux drains, first and second gain outputs and ADC against the burst marker and local ground.";
         attribute transducer : String = "Same Sky CUSA-TR65-065-2200-TH68";
         attribute controller : String = "STM32L432KCU6";
@@ -101,7 +100,7 @@ package BlueDogConfigurationUltrasonicWindW1 {
     dependency need from candidate to BlueDogRequirementsWind::windObservation;
     dependency cadence from candidate to BlueDogRequirementsWind::windSampleCadence;
     dependency endurance from candidate to BlueDogRequirementsWind::windSensingEndurance;
-    dependency responsibility from candidate to BlueDogArchitecture::WindSensing;
-    dependency integrationBoundary from candidate to BlueDogArchitecturePhysical::WindSensor;
-    dependency qualificationPlan from candidate to BlueDogVerificationRequirements::WindObservationVerification;
+    dependency responsibility from candidate to BlueDogRequirementsWind::windObservation;
+    dependency integrationBoundary from candidate to BlueDogScience::vessel::rotatingMast::wind;
+    dependency qualificationPlan from candidate to BlueDogRequirementsWind::WindObservationVerification;
 }

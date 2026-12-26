@@ -35,7 +35,7 @@ package BlueDogConfigurationUltrasonicWindW1E {
         attribute distributorImportScenario : Real = 0.20;
         attribute freightScenarioUsd : Real = 40;
         metadata rationale : ModelingMetadata::Rationale {
-            text = "Screen two 40 kHz IP67 combinations. Evaluate 5 and 10 heads, charge the minimum order in full. Element import and combined freight are stress assumptions. Require physical checks of tube strength, lead fit, scattering, wet response and 1 Hz energy. Supplier and duty basis in projects/wind/analysis/rev_e.";
+            text = "Screen two 40 kHz IP67 combinations. Evaluate 5 and 10 heads, charge the minimum order in full. Element import and combined freight are stress assumptions. Require physical checks of tube strength, lead fit, scattering, wet response and 1 Hz energy. Supplier and duty basis in projects/vessel/sensors/wind/analysis/layout.";
         }
     }
 }

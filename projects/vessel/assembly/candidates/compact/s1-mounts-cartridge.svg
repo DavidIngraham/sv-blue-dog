@@ -1,0 +1,347 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1800" height="1360" viewBox="0 0 1800 1360" stroke-linecap="round" stroke-linejoin="round" font-family="Arial, sans-serif"><title>Carry the loads into the hull</title><desc>Wing and rudder bearing paths and removable seats</desc><metadata>Blue Dog / S1 Rev D.3 / SC-01 comparison. Working concept. Vessel mm. SHA-256 Assembly-index.json fbb81ec1e72801f04949060f799686e0fb3c37a44c5fc92120d5e199fa5fe313. See cartridges.md for proposed changes. Section views use multiple cutting planes.</metadata><defs>
+<linearGradient id="skin"><stop offset="0" stop-color="#23877c"/><stop offset="0.25" stop-color="#72cabb"/><stop offset="0.5" stop-color="#c0e9de"/><stop offset="0.75" stop-color="#77c8b5"/><stop offset="1" stop-color="#16796f"/></linearGradient>
+<linearGradient id="steel"><stop offset="0" stop-color="#778b9c"/><stop offset="0.25" stop-color="#e1eaf0"/><stop offset="0.5" stop-color="#fcfcf9"/><stop offset="0.75" stop-color="#b5c7d1"/><stop offset="1" stop-color="#8194a5"/></linearGradient>
+<linearGradient id="deep"><stop offset="0" stop-color="#203846"/><stop offset="0.25" stop-color="#486173"/><stop offset="0.5" stop-color="#7992a3"/><stop offset="0.75" stop-color="#4e697c"/><stop offset="1" stop-color="#273e4d"/></linearGradient>
+<linearGradient id="brass"><stop offset="0" stop-color="#ab632a"/><stop offset="0.25" stop-color="#e7ad58"/><stop offset="0.5" stop-color="#ffe1a7"/><stop offset="0.75" stop-color="#edb870"/><stop offset="1" stop-color="#b06c2f"/></linearGradient>
+<linearGradient id="rib"><stop offset="0" stop-color="#cf823c"/><stop offset="0.5" stop-color="#f3c988"/><stop offset="1" stop-color="#eeb661"/></linearGradient>
+<linearGradient id="face"><stop offset="0" stop-color="#c6e9df"/><stop offset="0.5" stop-color="#e2f1eb"/><stop offset="1" stop-color="#d2eee5"/></linearGradient>
+<pattern patternUnits="userSpaceOnUse" id="cut" width="1.8" height="1.8"><rect width="1.8" height="1.8" fill="#92d3bd"/><path d="M0 1.8L1.8 0" stroke="#368976" stroke-width=".22"/></pattern>
+<pattern patternUnits="userSpaceOnUse" id="glass" width="1.8" height="1.8"><rect width="1.8" height="1.8" fill="#ffe2af"/><path d="M0 1.8L1.8 0" stroke="#c38c45" stroke-width=".22"/></pattern>
+<pattern patternUnits="userSpaceOnUse" id="alloy" width="1.8" height="1.8"><rect width="1.8" height="1.8" fill="#e0e9ee"/><path d="M0 1.8L1.8 0" stroke="#8e9eab" stroke-width=".22"/></pattern>
+<marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10L2 5Z" fill="#05796f"/></marker>
+<marker id="m" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10L2 5Z" fill="#e58335"/></marker>
+<marker id="d" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10L2 5Z" fill="#193646"/></marker>
+</defs>
+<rect x="0" y="0" width="1800" height="1360" rx="0" fill="#fcfbf6" stroke="none" stroke-width="0.36" />
+<rect x="0" y="0" width="1800" height="9" rx="0" fill="#05796f" stroke="none" stroke-width="0.36" />
+<text x="49" y="49" font-size="17" font-weight="700" fill="#05796f" text-anchor="start" letter-spacing="2">BLUE DOG     /     S1     +     COMPACT HULL                                        01    /    03</text>
+<text x="46" y="110" font-size="47" font-weight="700" fill="#193646" text-anchor="start" >Carry the loads into the hull</text>
+<text x="1751" y="59" font-size="19" font-weight="700" fill="#05796f" text-anchor="end" >STRUCTURE    /    INSTALLED</text>
+<text x="1751" y="99" font-size="20" font-weight="400" fill="#526c79" text-anchor="end" >Offset sections     /     Trial dimensions in mm</text>
+<path d="M46 140L1754 140" fill="none" stroke="#bfcdcf" stroke-width="2" />
+<path d="M896 168L896 892" fill="none" stroke="#bfcdcf" stroke-width="1.6" />
+<text x="47" y="182" font-size="17" font-weight="700" fill="#05796f" text-anchor="start" letter-spacing="2">A    /    WING      +165 TRIAL</text>
+<text x="47" y="220" font-size="28" font-weight="700" fill="#193646" text-anchor="start" >Two bearing planes close into the saddle</text>
+<text x="938" y="182" font-size="17" font-weight="700" fill="#05796f" text-anchor="start" letter-spacing="2">B    /    RUDDER      −460 TRIAL</text>
+<text x="938" y="220" font-size="28" font-weight="700" fill="#193646" text-anchor="start" >One datum for the dry and wet bearings</text>
+<g transform="translate(453 640) scale(2.96 -2.96)" >
+<g transform="scale(1 1)" >
+<path d="M0 -97Q105 -95 138 -30Q158 9 158 80" fill="none" stroke="#8eacb9" stroke-width="2.5" />
+<path d="M0 -96Q98 -95 134 -37Q122 -49 108 -50Q84 -50 80 -29L77 -11V85Q77 100 88 105L94 108H47V84H66V18H46V-2H66Q66 -30 56 -38Q52 -43 33 -48L32 -57Q64 -59 69 -78Q67 -87 0 -90Z" fill="url(#glass)" stroke="#ac521b" stroke-width="0.53" />
+<path d="M68 89V-4Q69 -66 106 -67 M51 98H67Q74 98 74 83V-5Q74 -47 103 -61" fill="none" stroke="#ac521b" stroke-width="1.15" />
+<path d="M87 -37Q92 -50 124 -51 Q99 -75 71 -80Q83 -64 87 -37Z" fill="#f9eacb" stroke="#ac521b" stroke-width="0.44" />
+<rect x="30" y="-61" width="21" height="13" rx="1.5" fill="url(#glass)" stroke="#ac521b" stroke-width="0.36" />
+<rect x="45.2" y="84" width="10" height="20" rx="0.25" fill="url(#brass)" stroke="#ac521b" stroke-width="0.36" />
+<rect x="45.2" y="-1" width="10" height="18" rx="0.25" fill="url(#brass)" stroke="#ac521b" stroke-width="0.36" />
+<path d="M42 111H45V84Q43 62 43 28L45 17V-5Q42 -24 45 -40H30Q39 -38 39 -24V84H42Z" fill="url(#cut)" stroke="#05796f" stroke-width="0.45" />
+<rect x="42" y="85" width="3" height="18" rx="0.3" fill="url(#alloy)" stroke="#193646" stroke-width="0.36" />
+<rect x="42" y="0" width="3" height="16" rx="0.3" fill="url(#alloy)" stroke="#193646" stroke-width="0.36" />
+</g>
+<g transform="scale(-1 1)" >
+<path d="M0 -97Q105 -95 138 -30Q158 9 158 80" fill="none" stroke="#8eacb9" stroke-width="2.5" />
+<path d="M0 -96Q98 -95 134 -37Q122 -49 108 -50Q84 -50 80 -29L77 -11V85Q77 100 88 105L94 108H47V84H66V18H46V-2H66Q66 -30 56 -38Q52 -43 33 -48L32 -57Q64 -59 69 -78Q67 -87 0 -90Z" fill="url(#glass)" stroke="#ac521b" stroke-width="0.53" />
+<path d="M68 89V-4Q69 -66 106 -67 M51 98H67Q74 98 74 83V-5Q74 -47 103 -61" fill="none" stroke="#ac521b" stroke-width="1.15" />
+<path d="M87 -37Q92 -50 124 -51 Q99 -75 71 -80Q83 -64 87 -37Z" fill="#f9eacb" stroke="#ac521b" stroke-width="0.44" />
+<rect x="30" y="-61" width="21" height="13" rx="1.5" fill="url(#glass)" stroke="#ac521b" stroke-width="0.36" />
+<rect x="45.2" y="84" width="10" height="20" rx="0.25" fill="url(#brass)" stroke="#ac521b" stroke-width="0.36" />
+<rect x="45.2" y="-1" width="10" height="18" rx="0.25" fill="url(#brass)" stroke="#ac521b" stroke-width="0.36" />
+<path d="M42 111H45V84Q43 62 43 28L45 17V-5Q42 -24 45 -40H30Q39 -38 39 -24V84H42Z" fill="url(#cut)" stroke="#05796f" stroke-width="0.45" />
+<rect x="42" y="85" width="3" height="18" rx="0.3" fill="url(#alloy)" stroke="#193646" stroke-width="0.36" />
+<rect x="42" y="0" width="3" height="16" rx="0.3" fill="url(#alloy)" stroke="#193646" stroke-width="0.36" />
+</g>
+<rect x="-42" y="86" width="84" height="16" rx="0.7" fill="url(#alloy)" stroke="#193646" stroke-width="0.36" />
+<rect x="-42" y="2.5" width="84" height="11" rx="0.7" fill="url(#alloy)" stroke="#193646" stroke-width="0.36" />
+<rect x="-32" y="102" width="64" height="23" rx="0.5" fill="url(#glass)" stroke="#ac521b" stroke-width="0.36" />
+<rect x="-47" y="111" width="15" height="2.6" rx="0.4" fill="url(#skin)" stroke="#05796f" stroke-width="0.36" />
+<rect x="32" y="111" width="15" height="2.6" rx="0.4" fill="url(#skin)" stroke="#05796f" stroke-width="0.36" />
+<rect x="-94" y="120" width="61.7" height="2" rx="0.3" fill="url(#steel)" stroke="#526c79" stroke-width="0.36" />
+<rect x="32.3" y="120" width="61.7" height="2" rx="0.3" fill="url(#steel)" stroke="#526c79" stroke-width="0.36" />
+<rect x="-20" y="0" width="40" height="137" rx="0.4" fill="url(#steel)" stroke="#193646" stroke-width="0.5" />
+<rect x="-11" y="0" width="22" height="137" rx="0.7" fill="url(#deep)" stroke="#193646" stroke-width="0.36" />
+<rect x="-31" y="88" width="11" height="12" rx="0.25" fill="url(#deep)" stroke="#193646" stroke-width="0.36" />
+<rect x="-31" y="88" width="2.42" height="12" rx="0.2" fill="url(#steel)" stroke="#193646" stroke-width="0.22" />
+<rect x="-22.42" y="88" width="2.42" height="12" rx="0.2" fill="url(#steel)" stroke="#193646" stroke-width="0.22" />
+<circle cx="-25.5" cy="94" r="4.07" fill="url(#steel)" stroke="#193646" stroke-width="0.26" />
+<rect x="20" y="88" width="11" height="12" rx="0.25" fill="url(#deep)" stroke="#193646" stroke-width="0.36" />
+<rect x="20" y="88" width="2.42" height="12" rx="0.2" fill="url(#steel)" stroke="#193646" stroke-width="0.22" />
+<rect x="28.58" y="88" width="2.42" height="12" rx="0.2" fill="url(#steel)" stroke="#193646" stroke-width="0.22" />
+<circle cx="25.5" cy="94" r="4.07" fill="url(#steel)" stroke="#193646" stroke-width="0.26" />
+<rect x="-26" y="4.5" width="6" height="7" rx="0.25" fill="url(#deep)" stroke="#193646" stroke-width="0.36" />
+<rect x="-26" y="4.5" width="1.32" height="7" rx="0.2" fill="url(#steel)" stroke="#193646" stroke-width="0.22" />
+<rect x="-21.32" y="4.5" width="1.32" height="7" rx="0.2" fill="url(#steel)" stroke="#193646" stroke-width="0.22" />
+<circle cx="-23" cy="8" r="2.2199999999999998" fill="url(#steel)" stroke="#193646" stroke-width="0.26" />
+<rect x="20" y="4.5" width="6" height="7" rx="0.25" fill="url(#deep)" stroke="#193646" stroke-width="0.36" />
+<rect x="20" y="4.5" width="1.32" height="7" rx="0.2" fill="url(#steel)" stroke="#193646" stroke-width="0.22" />
+<rect x="24.68" y="4.5" width="1.32" height="7" rx="0.2" fill="url(#steel)" stroke="#193646" stroke-width="0.22" />
+<circle cx="23" cy="8" r="2.2199999999999998" fill="url(#steel)" stroke="#193646" stroke-width="0.26" />
+<rect x="-41" y="72" width="82" height="8" rx="0.7" fill="url(#steel)" stroke="#193646" stroke-width="0.36" />
+<rect x="-20" y="72" width="40" height="8" rx="0.7" fill="url(#deep)" stroke="#193646" stroke-width="0.36" />
+<rect x="-21" y="-40" width="42" height="29" rx="0.7" fill="url(#deep)" stroke="#193646" stroke-width="0.36" />
+<rect x="-45" y="-48" width="90" height="8" rx="1" fill="url(#cut)" stroke="#05796f" stroke-width="0.36" />
+<g transform="scale(1 1)" >
+<rect x="35" y="-48" width="8" height="8" rx="0.7" fill="url(#steel)" stroke="#193646" stroke-width="0.36" />
+<rect x="37" y="-58" width="4" height="21" rx="0.7" fill="#193646" stroke="#193646" stroke-width="0.36" />
+<rect x="35" y="-40" width="8" height="3" rx="0.7" fill="url(#deep)" stroke="#193646" stroke-width="0.36" />
+<rect x="34" y="-57" width="10" height="8" rx="0.7" fill="url(#brass)" stroke="#ac521b" stroke-width="0.36" />
+<rect x="37" y="-54" width="4" height="7" rx="0.7" fill="#193646" stroke="#193646" stroke-width="0.36" />
+</g>
+<g transform="scale(-1 1)" >
+<rect x="35" y="-48" width="8" height="8" rx="0.7" fill="url(#steel)" stroke="#193646" stroke-width="0.36" />
+<rect x="37" y="-58" width="4" height="21" rx="0.7" fill="#193646" stroke="#193646" stroke-width="0.36" />
+<rect x="35" y="-40" width="8" height="3" rx="0.7" fill="url(#deep)" stroke="#193646" stroke-width="0.36" />
+<rect x="34" y="-57" width="10" height="8" rx="0.7" fill="url(#brass)" stroke="#ac521b" stroke-width="0.36" />
+<rect x="37" y="-54" width="4" height="7" rx="0.7" fill="#193646" stroke="#193646" stroke-width="0.36" />
+</g>
+<rect x="-23" y="-58" width="46" height="15" rx="3" fill="url(#skin)" stroke="#05796f" stroke-width="0.36" />
+<rect x="-21" y="-48" width="42" height="8" rx="0.3" fill="url(#cut)" stroke="#05796f" stroke-width="0.36" />
+<rect x="-20" y="-55" width="40" height="11" rx="0.7" fill="#e9f1ed" stroke="#193646" stroke-width="0.36" />
+<rect x="-15" y="-51" width="30" height="1.6" rx="0.7" fill="#477451" stroke="#193646" stroke-width="0.36" />
+<path d="M0 -68L0 139" fill="none" stroke="#5d8394" stroke-width="0.32" stroke-dasharray="4 1 1 1"/>
+<path d="M-16 94L60 94" fill="none" stroke="#fcfbf6" stroke-width="2.5" />
+<path d="M-16 94L60 94" fill="none" stroke="#e58335" stroke-width="1.45" marker-end="url(#m)"/>
+<path d="M17 8L-60 8" fill="none" stroke="#fcfbf6" stroke-width="2.5" />
+<path d="M17 8L-60 8" fill="none" stroke="#e58335" stroke-width="1.45" marker-end="url(#m)"/>
+<path d="M-71 1L-72 -46" fill="none" stroke="#fcfbf6" stroke-width="2.5" />
+<path d="M-71 1L-72 -46" fill="none" stroke="#e58335" stroke-width="1.45" marker-end="url(#m)"/>
+<path d="M-15 -80L-15 -67" fill="none" stroke="#05796f" stroke-width="1.2" marker-end="url(#a)"/>
+<path d="M13 -80L13 -67" fill="none" stroke="#05796f" stroke-width="1.2" marker-end="url(#a)"/>
+</g>
+<path d="M189 269 H317 L349 282" fill="none" stroke="#526c79" stroke-width="1.65" />
+<circle cx="349" cy="282" r="4" fill="#193646" stroke="#fcfbf6" stroke-width="1.4" />
+<text x="177" y="275" font-size="20" font-weight="700" fill="#193646" text-anchor="end" paint-order="stroke" stroke="#fcfbf6" stroke-width="5">Lift as one</text>
+<text x="177" y="299" font-size="17.5" font-weight="400" fill="#526c79" text-anchor="end" paint-order="stroke" stroke="#fcfbf6" stroke-width="5">Deck cover, drive</text>
+<text x="177" y="323" font-size="17.5" font-weight="400" fill="#526c79" text-anchor="end" paint-order="stroke" stroke="#fcfbf6" stroke-width="5">and supported rig</text>
+<path d="M218 365 H295 L327 362" fill="none" stroke="#526c79" stroke-width="1.65" />
+<circle cx="327" cy="362" r="4" fill="#193646" stroke="#fcfbf6" stroke-width="1.4" />
+<text x="206" y="371" font-size="20" font-weight="700" fill="#193646" text-anchor="end" paint-order="stroke" stroke="#fcfbf6" stroke-width="5">Upper  +94</text>
+<text x="206" y="395" font-size="17.5" font-weight="400" fill="#526c79" text-anchor="end" paint-order="stroke" stroke="#fcfbf6" stroke-width="5">Bridge to seat</text>
+<text x="206" y="419" font-size="17.5" font-weight="400" fill="#526c79" text-anchor="end" paint-order="stroke" stroke="#fcfbf6" stroke-width="5">across the wall</text>
+<path d="M221 501 H233 L265 481" fill="none" stroke="#526c79" stroke-width="1.65" />
+<circle cx="265" cy="481" r="4" fill="#193646" stroke="#fcfbf6" stroke-width="1.4" />
+<text x="209" y="507" font-size="20" font-weight="700" fill="#193646" text-anchor="end" paint-order="stroke" stroke="#fcfbf6" stroke-width="5">Open cheek</text>
+<text x="209" y="531" font-size="17.5" font-weight="400" fill="#526c79" text-anchor="end" paint-order="stroke" stroke="#fcfbf6" stroke-width="5">Keep the loom</text>
+<text x="209" y="555" font-size="17.5" font-weight="400" fill="#526c79" text-anchor="end" paint-order="stroke" stroke="#fcfbf6" stroke-width="5">between levels</text>
+<path d="M230 609 H275 L307 617" fill="none" stroke="#526c79" stroke-width="1.65" />
+<circle cx="307" cy="617" r="4" fill="#193646" stroke="#fcfbf6" stroke-width="1.4" />
+<text x="218" y="615" font-size="20" font-weight="700" fill="#193646" text-anchor="end" paint-order="stroke" stroke="#fcfbf6" stroke-width="5">Lower  +8</text>
+<text x="218" y="639" font-size="17.5" font-weight="400" fill="#526c79" text-anchor="end" paint-order="stroke" stroke="#fcfbf6" stroke-width="5">Reverse the load</text>
+<text x="218" y="663" font-size="17.5" font-weight="400" fill="#526c79" text-anchor="end" paint-order="stroke" stroke="#fcfbf6" stroke-width="5">on opposite tack</text>
+<path d="M727 309 H700 L668 377" fill="none" stroke="#526c79" stroke-width="1.65" />
+<circle cx="668" cy="377" r="4" fill="#193646" stroke="#fcfbf6" stroke-width="1.4" />
+<text x="739" y="315" font-size="20" font-weight="700" fill="#193646" text-anchor="start" paint-order="stroke" stroke="#fcfbf6" stroke-width="5">Wrapped return</text>
+<text x="739" y="339" font-size="17.5" font-weight="400" fill="#526c79" text-anchor="start" paint-order="stroke" stroke="#fcfbf6" stroke-width="5">Continuous glass</text>
+<text x="739" y="363" font-size="17.5" font-weight="400" fill="#526c79" text-anchor="start" paint-order="stroke" stroke="#fcfbf6" stroke-width="5">around both seats</text>
+<path d="M678 548 H643 L611 624" fill="none" stroke="#526c79" stroke-width="1.65" />
+<circle cx="611" cy="624" r="4" fill="#193646" stroke="#fcfbf6" stroke-width="1.4" />
+<text x="690" y="554" font-size="20" font-weight="700" fill="#193646" text-anchor="start" paint-order="stroke" stroke="#fcfbf6" stroke-width="5">Solid face</text>
+<text x="690" y="578" font-size="17.5" font-weight="400" fill="#526c79" text-anchor="start" paint-order="stroke" stroke="#fcfbf6" stroke-width="5">Back the wear strip</text>
+<text x="690" y="602" font-size="17.5" font-weight="400" fill="#526c79" text-anchor="start" paint-order="stroke" stroke="#fcfbf6" stroke-width="5">with a hard land</text>
+<path d="M670 693 H600 L568 796" fill="none" stroke="#526c79" stroke-width="1.65" />
+<circle cx="568" cy="796" r="4" fill="#193646" stroke="#fcfbf6" stroke-width="1.4" />
+<text x="682" y="699" font-size="20" font-weight="700" fill="#193646" text-anchor="start" paint-order="stroke" stroke="#fcfbf6" stroke-width="5">Dry seat</text>
+<text x="682" y="723" font-size="17.5" font-weight="400" fill="#526c79" text-anchor="start" paint-order="stroke" stroke="#fcfbf6" stroke-width="5">Blind M4 inserts</text>
+<text x="682" y="747" font-size="17.5" font-weight="400" fill="#526c79" text-anchor="start" paint-order="stroke" stroke="#fcfbf6" stroke-width="5">outside each cell</text>
+<path d="M199 737 H225 L257 865" fill="none" stroke="#526c79" stroke-width="1.65" />
+<circle cx="257" cy="865" r="4" fill="#193646" stroke="#fcfbf6" stroke-width="1.4" />
+<text x="187" y="743" font-size="20" font-weight="700" fill="#193646" text-anchor="end" paint-order="stroke" stroke="#fcfbf6" stroke-width="5">Wide skin tab</text>
+<text x="187" y="767" font-size="17.5" font-weight="400" fill="#526c79" text-anchor="end" paint-order="stroke" stroke="#fcfbf6" stroke-width="5">Taper the layup</text>
+<text x="187" y="791" font-size="17.5" font-weight="400" fill="#526c79" text-anchor="end" paint-order="stroke" stroke="#fcfbf6" stroke-width="5">at the hull</text>
+<text x="452" y="857" font-size="16" font-weight="700" fill="#05796f" text-anchor="middle" paint-order="stroke" stroke="#fcfbf6" stroke-width="6">Drain below cup</text>
+<g transform="translate(1343 602) scale(2.39 -2.39)" >
+<g transform="scale(1 1)" >
+<path d="M61 -105H99Q148 -105 167 10" fill="none" stroke="#8eacb9" stroke-width="3.3" />
+<path d="M16 -99.5H61V-105H99Q136 -102 151 -50Q125 -89 91 -86Q51 -83 52 -9L56 87Q58 99 73 105H42V89H47V15H42V-7H28Q24 -10 24 -20L27 -67Q27 -81 64 -90H23V-7H16Z" fill="url(#glass)" stroke="#ac521b" stroke-width="0.53" />
+<path d="M52 99V20Q38 -68 90 -91L106 -92M17 -95H94Q123 -93 137 -78" fill="none" stroke="#ac521b" stroke-width="1.16" />
+<rect x="16" y="-96" width="7" height="87" rx="0.2" fill="url(#glass)" stroke="#ac521b" stroke-width="0.23" />
+<path d="M5 -103.5H17V-101H60V-105H10Q6 -105 6 -109V-124H5Z" fill="url(#cut)" stroke="#05796f" stroke-width="0.45" />
+<path d="M42 117V95Q35 81 35 57V25Q35 7 42 1H26Q32 6 32 25V91Q32 100 39 102V117Z" fill="url(#cut)" stroke="#05796f" stroke-width="0.45" />
+<rect x="41" y="90" width="5" height="17" rx="0.2" fill="url(#brass)" stroke="#ac521b" stroke-width="0.36" />
+<rect x="42" y="0" width="7" height="13" rx="0.4" fill="url(#brass)" stroke="#ac521b" stroke-width="0.36" />
+<rect x="15" y="-99.5" width="1" height="92.5" rx="0.1" fill="#05796f" stroke="#05796f" stroke-width="0.36" />
+<path d="M10 -7V-70H6V-87H10V-102H15V-7Z" fill="url(#glass)" stroke="#ac521b" stroke-width="0.53" />
+<rect x="5" y="-87" width="1" height="10" rx="0.25" fill="url(#brass)" stroke="#ac521b" stroke-width="0.36" />
+<rect x="5" y="-101" width="5" height="7" rx="0.35" fill="url(#deep)" stroke="#193646" stroke-width="0.36" />
+<rect x="5" y="-94" width="5" height="7" rx="0.35" fill="url(#deep)" stroke="#193646" stroke-width="0.36" />
+</g>
+<g transform="scale(-1 1)" >
+<path d="M61 -105H99Q148 -105 167 10" fill="none" stroke="#8eacb9" stroke-width="3.3" />
+<path d="M16 -99.5H61V-105H99Q136 -102 151 -50Q125 -89 91 -86Q51 -83 52 -9L56 87Q58 99 73 105H42V89H47V15H42V-7H28Q24 -10 24 -20L27 -67Q27 -81 64 -90H23V-7H16Z" fill="url(#glass)" stroke="#ac521b" stroke-width="0.53" />
+<path d="M52 99V20Q38 -68 90 -91L106 -92M17 -95H94Q123 -93 137 -78" fill="none" stroke="#ac521b" stroke-width="1.16" />
+<rect x="16" y="-96" width="7" height="87" rx="0.2" fill="url(#glass)" stroke="#ac521b" stroke-width="0.23" />
+<path d="M5 -103.5H17V-101H60V-105H10Q6 -105 6 -109V-124H5Z" fill="url(#cut)" stroke="#05796f" stroke-width="0.45" />
+<path d="M42 117V95Q35 81 35 57V25Q35 7 42 1H26Q32 6 32 25V91Q32 100 39 102V117Z" fill="url(#cut)" stroke="#05796f" stroke-width="0.45" />
+<rect x="41" y="90" width="5" height="17" rx="0.2" fill="url(#brass)" stroke="#ac521b" stroke-width="0.36" />
+<rect x="42" y="0" width="7" height="13" rx="0.4" fill="url(#brass)" stroke="#ac521b" stroke-width="0.36" />
+<rect x="15" y="-99.5" width="1" height="92.5" rx="0.1" fill="#05796f" stroke="#05796f" stroke-width="0.36" />
+<path d="M10 -7V-70H6V-87H10V-102H15V-7Z" fill="url(#glass)" stroke="#ac521b" stroke-width="0.53" />
+<rect x="5" y="-87" width="1" height="10" rx="0.25" fill="url(#brass)" stroke="#ac521b" stroke-width="0.36" />
+<rect x="5" y="-101" width="5" height="7" rx="0.35" fill="url(#deep)" stroke="#193646" stroke-width="0.36" />
+<rect x="5" y="-94" width="5" height="7" rx="0.35" fill="url(#deep)" stroke="#193646" stroke-width="0.36" />
+</g>
+<rect x="-44" y="117.4" width="88" height="2.6" rx="0.4" fill="url(#skin)" stroke="#05796f" stroke-width="0.36" />
+<rect x="-39" y="103" width="78" height="5" rx="0.7" fill="url(#alloy)" stroke="#193646" stroke-width="0.36" />
+<rect x="-22" y="31" width="44" height="72" rx="2" fill="url(#deep)" stroke="#193646" stroke-width="0.36" />
+<rect x="-21" y="35" width="42" height="2" rx="0.7" fill="url(#steel)" stroke="#193646" stroke-width="0.36" />
+<rect x="-21" y="48" width="42" height="2" rx="0.7" fill="url(#steel)" stroke="#193646" stroke-width="0.36" />
+<rect x="-21" y="61" width="42" height="2" rx="0.7" fill="url(#steel)" stroke="#193646" stroke-width="0.36" />
+<rect x="-21" y="82" width="42" height="2" rx="0.7" fill="url(#steel)" stroke="#193646" stroke-width="0.36" />
+<rect x="-21" y="98" width="42" height="2" rx="0.7" fill="url(#steel)" stroke="#193646" stroke-width="0.36" />
+<rect x="-14" y="108" width="28" height="3" rx="0.7" fill="#477451" stroke="#193646" stroke-width="0.36" />
+<rect x="-12" y="16" width="24" height="16" rx="0.7" fill="url(#steel)" stroke="#193646" stroke-width="0.36" />
+<rect x="-21" y="6" width="34" height="10" rx="0.7" fill="url(#alloy)" stroke="#193646" stroke-width="0.36" />
+<rect x="-42" y="-7" width="84" height="8" rx="1" fill="url(#cut)" stroke="#05796f" stroke-width="0.36" />
+<g transform="scale(1 1)" >
+<rect x="32" y="-7" width="8" height="8" rx="0.7" fill="url(#steel)" stroke="#193646" stroke-width="0.36" />
+<rect x="34" y="-17" width="4" height="21" rx="0.7" fill="#193646" stroke="#193646" stroke-width="0.36" />
+<rect x="32" y="1" width="8" height="3" rx="0.7" fill="url(#deep)" stroke="#193646" stroke-width="0.36" />
+<rect x="31" y="-16" width="10" height="8" rx="0.7" fill="url(#brass)" stroke="#ac521b" stroke-width="0.36" />
+<rect x="34" y="-13" width="4" height="7" rx="0.7" fill="#193646" stroke="#193646" stroke-width="0.36" />
+</g>
+<g transform="scale(-1 1)" >
+<rect x="32" y="-7" width="8" height="8" rx="0.7" fill="url(#steel)" stroke="#193646" stroke-width="0.36" />
+<rect x="34" y="-17" width="4" height="21" rx="0.7" fill="#193646" stroke="#193646" stroke-width="0.36" />
+<rect x="32" y="1" width="8" height="3" rx="0.7" fill="url(#deep)" stroke="#193646" stroke-width="0.36" />
+<rect x="31" y="-16" width="10" height="8" rx="0.7" fill="url(#brass)" stroke="#ac521b" stroke-width="0.36" />
+<rect x="34" y="-13" width="4" height="7" rx="0.7" fill="#193646" stroke="#193646" stroke-width="0.36" />
+</g>
+<rect x="-15" y="-7" width="30" height="5" rx="0.7" fill="url(#steel)" stroke="#193646" stroke-width="0.36" />
+<rect x="-6" y="-5" width="12" height="10" rx="0.7" fill="url(#brass)" stroke="#193646" stroke-width="0.36" />
+<rect x="-13.8" y="-7" width="2.6" height="1.35" rx="0.6" fill="#193646" stroke="#193646" stroke-width="0.17" />
+<rect x="11.2" y="-7" width="2.6" height="1.35" rx="0.6" fill="#193646" stroke="#193646" stroke-width="0.17" />
+<rect x="-5" y="-124" width="10" height="141" rx="0.4" fill="url(#steel)" stroke="#193646" stroke-width="0.5" />
+<path d="M0 -124L0 131" fill="none" stroke="#5d8394" stroke-width="0.32" stroke-dasharray="4 1 1 1"/>
+<path d="M0 -1L-50 -1" fill="none" stroke="#fcfbf6" stroke-width="2.5" />
+<path d="M0 -1L-50 -1" fill="none" stroke="#e58335" stroke-width="1.45" marker-end="url(#m)"/>
+<path d="M-4 -82L19 -82" fill="none" stroke="#fcfbf6" stroke-width="2.5" />
+<path d="M-4 -82L19 -82" fill="none" stroke="#e58335" stroke-width="1.45" marker-end="url(#m)"/>
+<path d="M22 -83L72 -93" fill="none" stroke="#fcfbf6" stroke-width="2.5" />
+<path d="M22 -83L72 -93" fill="none" stroke="#e58335" stroke-width="1.45" marker-end="url(#m)"/>
+<path d="M10 105L50 105" fill="none" stroke="#fcfbf6" stroke-width="2.5" />
+<path d="M10 105L50 105" fill="none" stroke="#e58335" stroke-width="1.45" marker-end="url(#m)"/>
+</g>
+<path d="M1152 301 H1227 L1259 317" fill="none" stroke="#526c79" stroke-width="1.65" />
+<circle cx="1259" cy="317" r="4" fill="#193646" stroke="#fcfbf6" stroke-width="1.4" />
+<text x="1140" y="307" font-size="20" font-weight="700" fill="#193646" text-anchor="end" paint-order="stroke" stroke="#fcfbf6" stroke-width="5">Free lid</text>
+<text x="1140" y="331" font-size="17.5" font-weight="400" fill="#526c79" text-anchor="end" paint-order="stroke" stroke="#fcfbf6" stroke-width="5">Stator plate has</text>
+<text x="1140" y="355" font-size="17.5" font-weight="400" fill="#526c79" text-anchor="end" paint-order="stroke" stroke="#fcfbf6" stroke-width="5">its own support</text>
+<path d="M1131 396 H1205 L1237 367" fill="none" stroke="#526c79" stroke-width="1.65" />
+<circle cx="1237" cy="367" r="4" fill="#193646" stroke="#fcfbf6" stroke-width="1.4" />
+<text x="1119" y="402" font-size="20" font-weight="700" fill="#193646" text-anchor="end" paint-order="stroke" stroke="#fcfbf6" stroke-width="5">Torque keys</text>
+<text x="1119" y="426" font-size="17.5" font-weight="400" fill="#526c79" text-anchor="end" paint-order="stroke" stroke="#fcfbf6" stroke-width="5">React at the sides</text>
+<text x="1119" y="450" font-size="17.5" font-weight="400" fill="#526c79" text-anchor="end" paint-order="stroke" stroke="#fcfbf6" stroke-width="5">of the fixed plate</text>
+<path d="M1097 521 H1281 L1313 608" fill="none" stroke="#526c79" stroke-width="1.65" />
+<circle cx="1313" cy="608" r="4" fill="#193646" stroke="#fcfbf6" stroke-width="1.4" />
+<text x="1085" y="527" font-size="20" font-weight="700" fill="#193646" text-anchor="end" paint-order="stroke" stroke="#fcfbf6" stroke-width="5">Upper  0</text>
+<text x="1085" y="551" font-size="17.5" font-weight="400" fill="#526c79" text-anchor="end" paint-order="stroke" stroke="#fcfbf6" stroke-width="5">Seat the carrier</text>
+<text x="1085" y="575" font-size="17.5" font-weight="400" fill="#526c79" text-anchor="end" paint-order="stroke" stroke="#fcfbf6" stroke-width="5">in a rigid socket</text>
+<path d="M1053 695 H1099 L1131 825" fill="none" stroke="#526c79" stroke-width="1.65" />
+<circle cx="1131" cy="825" r="4" fill="#193646" stroke="#fcfbf6" stroke-width="1.4" />
+<text x="1041" y="701" font-size="20" font-weight="700" fill="#193646" text-anchor="end" paint-order="stroke" stroke="#fcfbf6" stroke-width="5">Skin tab</text>
+<text x="1041" y="725" font-size="17.5" font-weight="400" fill="#526c79" text-anchor="end" paint-order="stroke" stroke="#fcfbf6" stroke-width="5">Continuous floor</text>
+<text x="1041" y="749" font-size="17.5" font-weight="400" fill="#526c79" text-anchor="end" paint-order="stroke" stroke="#fcfbf6" stroke-width="5">above the disk</text>
+<path d="M1209 762 H1297 L1329 798" fill="none" stroke="#526c79" stroke-width="1.65" />
+<circle cx="1329" cy="798" r="4" fill="#193646" stroke="#fcfbf6" stroke-width="1.4" />
+<text x="1197" y="768" font-size="20" font-weight="700" fill="#193646" text-anchor="end" paint-order="stroke" stroke="#fcfbf6" stroke-width="5">Lower  −82</text>
+<text x="1197" y="792" font-size="17.5" font-weight="400" fill="#526c79" text-anchor="end" paint-order="stroke" stroke="#fcfbf6" stroke-width="5">Wet bearing</text>
+<text x="1197" y="816" font-size="17.5" font-weight="400" fill="#526c79" text-anchor="end" paint-order="stroke" stroke="#fcfbf6" stroke-width="5">and two lips</text>
+<path d="M1490 409 H1480 L1470 453" fill="none" stroke="#526c79" stroke-width="1.65" />
+<circle cx="1470" cy="453" r="4" fill="#193646" stroke="#fcfbf6" stroke-width="1.4" />
+<text x="1502" y="415" font-size="20" font-weight="700" fill="#193646" text-anchor="start" paint-order="stroke" stroke="#fcfbf6" stroke-width="5">Glassed knees</text>
+<text x="1502" y="439" font-size="17.5" font-weight="400" fill="#526c79" text-anchor="start" paint-order="stroke" stroke="#fcfbf6" stroke-width="5">Tie the socket</text>
+<text x="1502" y="463" font-size="17.5" font-weight="400" fill="#526c79" text-anchor="start" paint-order="stroke" stroke="#fcfbf6" stroke-width="5">to the bulkhead</text>
+<path d="M1552 539 H1469 L1437 608" fill="none" stroke="#526c79" stroke-width="1.65" />
+<circle cx="1437" cy="608" r="4" fill="#193646" stroke="#fcfbf6" stroke-width="1.4" />
+<text x="1564" y="545" font-size="20" font-weight="700" fill="#193646" text-anchor="start" paint-order="stroke" stroke="#fcfbf6" stroke-width="5">Hard stop</text>
+<text x="1564" y="569" font-size="17.5" font-weight="400" fill="#526c79" text-anchor="start" paint-order="stroke" stroke="#fcfbf6" stroke-width="5">One seating plane</text>
+<text x="1564" y="593" font-size="17.5" font-weight="400" fill="#526c79" text-anchor="start" paint-order="stroke" stroke="#fcfbf6" stroke-width="5">for ring and feet</text>
+<path d="M1510 716 H1414 L1382 700" fill="none" stroke="#526c79" stroke-width="1.65" />
+<circle cx="1382" cy="700" r="4" fill="#193646" stroke="#fcfbf6" stroke-width="1.4" />
+<text x="1522" y="722" font-size="20" font-weight="700" fill="#193646" text-anchor="start" paint-order="stroke" stroke="#fcfbf6" stroke-width="5">Bonded tube</text>
+<text x="1522" y="746" font-size="17.5" font-weight="400" fill="#526c79" text-anchor="start" paint-order="stroke" stroke="#fcfbf6" stroke-width="5">Ø30 in Ø32 bore</text>
+<text x="1522" y="770" font-size="17.5" font-weight="400" fill="#526c79" text-anchor="start" paint-order="stroke" stroke="#fcfbf6" stroke-width="5">Inside the hull</text>
+<path d="M1488 867 H1443 L1411 849" fill="none" stroke="#526c79" stroke-width="1.65" />
+<circle cx="1411" cy="849" r="4" fill="#193646" stroke="#fcfbf6" stroke-width="1.4" />
+<text x="1500" y="873" font-size="20" font-weight="700" fill="#193646" text-anchor="start" paint-order="stroke" stroke="#fcfbf6" stroke-width="5">Flush disk</text>
+<text x="1500" y="897" font-size="17.5" font-weight="400" fill="#526c79" text-anchor="start" paint-order="stroke" stroke="#fcfbf6" stroke-width="5">Drops with the blade</text>
+<path d="M46 909L1754 909" fill="none" stroke="#bfcdcf" stroke-width="1.7" />
+<path d="M896 928L896 1249" fill="none" stroke="#bfcdcf" stroke-width="1.5" />
+<text x="48" y="953" font-size="17" font-weight="700" fill="#05796f" text-anchor="start" letter-spacing="2">C    /    WING     •     PLAN</text>
+<text x="48" y="991" font-size="28" font-weight="700" fill="#193646" text-anchor="start" >Take the moment past the lab to both roots</text>
+<g transform="translate(371 1126) scale(1.37 -1.37)" >
+<rect x="-206" y="-76" width="474" height="152" rx="69" fill="#f8eacb" stroke="#ac521b" stroke-width="0.8" />
+<rect x="-132" y="-34" width="159" height="68" rx="8" fill="#fcfbf6" stroke="#193646" stroke-width="1.2" />
+<rect x="79" y="-45" width="131" height="90" rx="11" fill="url(#face)" stroke="#05796f" stroke-width="1.5" />
+<circle cx="165" cy="0" r="31" fill="url(#deep)" stroke="#193646" stroke-width="0.8" />
+<circle cx="165" cy="0" r="18" fill="url(#steel)" stroke="#193646" stroke-width="0.38" />
+<circle cx="113" cy="0" r="21" fill="url(#steel)" stroke="#193646" stroke-width="0.38" />
+<rect x="-163" y="-61" width="16" height="122" rx="4" fill="url(#brass)" stroke="#ac521b" stroke-width="1" />
+<rect x="37" y="-61" width="16" height="122" rx="4" fill="url(#brass)" stroke="#ac521b" stroke-width="1" />
+<g transform="scale(1 1)" >
+<path d="M190 48Q155 62 64 57H-126Q-149 55 -155 33" fill="none" stroke="#ac521b" stroke-width="10" />
+<path d="M117 46Q83 42 65 32T45 9" fill="none" stroke="#ac521b" stroke-width="10" />
+<path d="M172 49Q128 59 57 57H-132Q-155 53 -155 29" fill="none" stroke="#e58335" stroke-width="2.5" marker-end="url(#m)"/>
+<path d="M102 44Q59 38 45 11" fill="none" stroke="#e58335" stroke-width="2.5" marker-end="url(#m)"/>
+</g>
+<g transform="scale(1 -1)" >
+<path d="M190 48Q155 62 64 57H-126Q-149 55 -155 33" fill="none" stroke="#ac521b" stroke-width="10" />
+<path d="M117 46Q83 42 65 32T45 9" fill="none" stroke="#ac521b" stroke-width="10" />
+<path d="M172 49Q128 59 57 57H-132Q-155 53 -155 29" fill="none" stroke="#e58335" stroke-width="2.5" marker-end="url(#m)"/>
+<path d="M102 44Q59 38 45 11" fill="none" stroke="#e58335" stroke-width="2.5" marker-end="url(#m)"/>
+</g>
+</g>
+<text x="298" y="1133" font-size="18" font-weight="700" fill="#193646" text-anchor="middle" paint-order="stroke" stroke="#fcfbf6" stroke-width="6">Isolated lab</text>
+<text x="156" y="1009" font-size="17" font-weight="700" fill="#193646" text-anchor="middle" paint-order="stroke" stroke="#fcfbf6" stroke-width="6">−155</text>
+<text x="433" y="1009" font-size="17" font-weight="700" fill="#193646" text-anchor="middle" paint-order="stroke" stroke="#fcfbf6" stroke-width="6">+45</text>
+<text x="595" y="1009" font-size="17" font-weight="700" fill="#193646" text-anchor="middle" paint-order="stroke" stroke="#fcfbf6" stroke-width="6">+165</text>
+<text x="516" y="1132" font-size="15" font-weight="700" fill="#193646" text-anchor="middle" paint-order="stroke" stroke="#fcfbf6" stroke-width="6">Motor</text>
+<text x="597" y="1132" font-size="15" font-weight="700" fill="#193646" text-anchor="middle" paint-order="stroke" stroke="#fcfbf6" stroke-width="6">Mast</text>
+<text x="758" y="1060" font-size="21" font-weight="700" fill="#193646" text-anchor="start" >Bow  →</text>
+<text x="758" y="1088" font-size="18" font-weight="400" fill="#526c79" text-anchor="start" >Twin wraps</text>
+<text x="758" y="1112" font-size="18" font-weight="400" fill="#526c79" text-anchor="start" >pass around</text>
+<text x="758" y="1136" font-size="18" font-weight="400" fill="#526c79" text-anchor="start" >the opening.</text>
+<text x="48" y="1262" font-size="18" font-weight="400" fill="#526c79" text-anchor="start" >Keel keys 200 apart. Fit the new station with a continuous laminate path to each.</text>
+<text x="939" y="953" font-size="17" font-weight="700" fill="#05796f" text-anchor="start" letter-spacing="2">D    /    BOTH     •     OFFSET CORNER SECTION</text>
+<text x="939" y="991" font-size="28" font-weight="700" fill="#193646" text-anchor="start" >Clamp across metal and spread the reaction</text>
+<g transform="translate(1134 1151) scale(4.48 -4.48)" >
+<path d="M-32 -17H26V13H17Q17 0 6 0H-32Z" fill="url(#glass)" stroke="#ac521b" stroke-width="0.53" />
+<path d="M-32 0H6V8H-4Q-14 8 -15 25V30H-19V21Q-19 8 -30 8H-32Z" fill="url(#cut)" stroke="#05796f" stroke-width="0.45" />
+<rect x="-5.7" y="-13" width="11.4" height="13" rx="0.35" fill="url(#deep)" stroke="#193646" stroke-width="0.36" />
+<rect x="-8" y="-13" width="16" height="3" rx="0.45" fill="url(#steel)" stroke="#193646" stroke-width="0.36" />
+<rect x="-4" y="0" width="8" height="8" rx="0.7" fill="url(#steel)" stroke="#193646" stroke-width="0.36" />
+<rect x="-2.25" y="0" width="4.5" height="8" rx="0" fill="#fcfbf6" stroke="#193646" stroke-width="0.1" />
+<rect x="-2" y="-9" width="4" height="18" rx="0.2" fill="url(#steel)" stroke="#193646" stroke-width="0.36" />
+<rect x="-5" y="8" width="10" height="1" rx="0.7" fill="url(#steel)" stroke="#193646" stroke-width="0.36" />
+<rect x="-3.5" y="9" width="7" height="4" rx="0.7" fill="url(#deep)" stroke="#193646" stroke-width="0.36" />
+<rect x="-1.55" y="11" width="3.1" height="2" rx="0.7" fill="url(#steel)" stroke="#193646" stroke-width="0.36" />
+<path d="M-2.25 -9L2.25 -8.6" fill="none" stroke="#193646" stroke-width="0.2" />
+<path d="M-2.25 -8L2.25 -7.6" fill="none" stroke="#193646" stroke-width="0.2" />
+<path d="M-2.25 -7L2.25 -6.6" fill="none" stroke="#193646" stroke-width="0.2" />
+<path d="M-2.25 -6L2.25 -5.6" fill="none" stroke="#193646" stroke-width="0.2" />
+<path d="M-2.25 -5L2.25 -4.6" fill="none" stroke="#193646" stroke-width="0.2" />
+<path d="M-2.25 -4L2.25 -3.6" fill="none" stroke="#193646" stroke-width="0.2" />
+<path d="M-2.25 -3L2.25 -2.6" fill="none" stroke="#193646" stroke-width="0.2" />
+<path d="M-2.25 -2L2.25 -1.6" fill="none" stroke="#193646" stroke-width="0.2" />
+<path d="M-2.25 -1L2.25 -0.6" fill="none" stroke="#193646" stroke-width="0.2" />
+<rect x="-5" y="14" width="10" height="15" rx="0" fill="none" stroke="#526c79" stroke-width="0.3" stroke-dasharray="2 1.6"/>
+<path d="M0 29L0 15" fill="none" stroke="#05796f" stroke-width="0.55" marker-end="url(#a)"/>
+</g>
+<text x="1333" y="1030" font-size="21" font-weight="700" fill="#193646" text-anchor="start" >Ø10 tool lane</text>
+<text x="1333" y="1058" font-size="18" font-weight="400" fill="#526c79" text-anchor="start" >M4 head and captive washer bear on</text>
+<text x="1333" y="1082" font-size="18" font-weight="400" fill="#526c79" text-anchor="start" >a flanged sleeve through the 8 mm return.</text>
+<text x="1333" y="1118" font-size="21" font-weight="700" fill="#193646" text-anchor="start" >Two curved webs per corner</text>
+<text x="1333" y="1146" font-size="18" font-weight="400" fill="#526c79" text-anchor="start" >Tie the wall to the continuous sill.</text>
+<text x="1333" y="1170" font-size="18" font-weight="400" fill="#526c79" text-anchor="start" >Seat the sleeve on the hardpoint.</text>
+<text x="1333" y="1206" font-size="21" font-weight="700" fill="#193646" text-anchor="start" >Blind, captive thread</text>
+<text x="1333" y="1234" font-size="18" font-weight="400" fill="#526c79" text-anchor="start" >Back the flanged insert from below.</text>
+<text x="1333" y="1258" font-size="18" font-weight="400" fill="#526c79" text-anchor="start" >No bolt enters the skin or a flotation cell.</text>
+<path d="M46 1284L1754 1284" fill="none" stroke="#bfcdcf" stroke-width="1.7" />
+<rect x="49" y="1305" width="23" height="17" rx="4" fill="#79c7b4" stroke="none" stroke-width="0.36" />
+<text x="83" y="1320" font-size="18" font-weight="600" fill="#193646" text-anchor="start" >Removable PA12</text>
+<rect x="281" y="1305" width="23" height="17" rx="4" fill="#f1c27b" stroke="none" stroke-width="0.36" />
+<text x="315" y="1320" font-size="18" font-weight="600" fill="#193646" text-anchor="start" >Fixed structure / hard lands</text>
+<rect x="611" y="1305" width="23" height="17" rx="4" fill="#9eafc0" stroke="none" stroke-width="0.36" />
+<text x="645" y="1320" font-size="18" font-weight="600" fill="#193646" text-anchor="start" >Drive hardware</text>
+<rect x="838" y="1305" width="23" height="17" rx="4" fill="#e58335" stroke="none" stroke-width="0.36" />
+<text x="872" y="1320" font-size="18" font-weight="600" fill="#193646" text-anchor="start" >Example force direction</text>
+<text x="1750" y="1320" font-size="18" font-weight="600" fill="#526c79" text-anchor="end" >Schematic sections    •    Load capacity unverified</text>
+</svg>

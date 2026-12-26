@@ -8,6 +8,14 @@ Start with the scheduled product, instrument mass and mounting position. Include
 
 In the [SC-01 mass budget](results.md) the lab weighs just 1 kg. Keeping that kilogram immersed, accessible and clear of the ballast puts tight limits on the shape of the keel. A dock or battery exchange changes unsupported duration. Each can change hull size even with the same two-week science schedule.
 
+## Would a wider boat handle swell better?
+
+SC-038 limits all new SC-01 vessels to 1.20 m overall through the complete rudder sweep. In the [compact study](../studies/steering/compact.md) I compared beams from 380 to 530 mm. The 1.32 m installation provides a comparison only. Moving the stock 60 mm forward keeps the swept rudder inside the shorter hull and reduces steering leverage. The wider beam increases the restoring lever at 20 degrees of heel from 11.6 to 33.4 mm. It also adds about 0.57 kg under the shell mass assumption. A 380 mm beam cannot fit the full panel layout with the required study clearance.
+
+The 505 mm beam with a 200 mm rudder span and the 530 mm beam with a 280 mm span gave different results. The former finished at two sites. The latter made the most eastward progress but finished only once in twelve departures. The [power comparison](energy.md#how-much-extra-power-can-the-lab-use) still leaves a winter deficit. Neither result warrants cutting a new hull.
+
+I then [varied the rig](../studies/steering/reach.md) on the 430, 505 and 530 mm beams. Shortening a constant-chord wing reduces both its area and its heeling lever. Moving the shaft changes the turning moment from the same side force. I tested 0.24, 0.28 and 0.32 square metres at 45, 105 and 165 mm forward of midships. These positions move the reference point for aerodynamic loads. The actual center of pressure also depends on wing angle and flow.
+
 ## How much keel can I remove?
 
 The [H1 screen](simulation-studies.md#what-does-the-hull-change) holds the science load and ballast constant. I vary beam, span below the shoulder and sweep together. More sweep shortens the sole and reduces ballast space. For each shape I solve the waterline from weight and volume, then ask where the remaining equipment must sit to balance the longitudinal moment. A solution outside the available travel rules out the layout.
@@ -32,11 +40,11 @@ The [sail subtotal](results.md) includes the battery support, core enclosure, ha
 
 ### Can I afford a removable panel?
 
-**The fixed [F1 receiver](../projects/hull/cad/F1/README.md) would exceed that allowance by about 106 g if printed solid.** Even excluding its entire shaped rim leaves about 100 g for the pocket, flange, insert supports and ties. I want to use the rim as a pattern for a lightweight glass return and weigh a section before changing the hull budget. I need the net change after subtracting the skin it replaces. The removable panel, instrument, cable and retained water draw on the lab allowance.
+**The fixed [F1 receiver](../projects/vessel/assembly/cad/F1/README.md) would exceed that allowance by about 106 g if printed solid.** Even excluding its entire shaped rim leaves about 100 g for the pocket, flange, insert supports and ties. I want to use the rim as a pattern for a lightweight glass return and weigh a section before changing the hull budget. I need the net change after subtracting the skin it replaces. The removable panel, instrument, cable and retained water draw on the lab allowance.
 
 ## How heavy are two keel joints?
 
-The [K1 estimate](../projects/hull/cad/K1/README.md#what-does-the-separation-cost) adds **589 g** to the 19.99 kg integral reference, keeping 8 kg of ballast. The assembled boat would weigh about **20.58 kg**. This alternative replaces the C1 keel lid and uses an aft lab instead of F1. I subtract the 147 g lid and straps once.
+The [K1 estimate](../projects/vessel/assembly/cad/K1/README.md#what-does-the-separation-cost) adds **589 g** to the 19.99 kg integral reference, keeping 8 kg of ballast. The assembled boat would weigh about **20.58 kg**. This alternative replaces the C1 keel lid and uses an aft lab instead of F1. I subtract the 147 g lid and straps once.
 
 Four new closing faces account for 334 g. Keys, sockets, pins and floor ties add another 322 g. I allowed 80 g for the remaining fittings and bonds. That leaves a 189 g gap to the provisional 400 g target. I would weigh a cored panel with reinforced bearing lands before reducing the thickness of a loaded joint.
 

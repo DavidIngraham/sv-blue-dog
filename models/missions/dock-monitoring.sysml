@@ -42,8 +42,8 @@ package BlueDogDockMission {
     part operatingConcept {
         attribute sequence : String = "Docked waiting/charging -> launch when schedule, weather and release energy permit -> survey -> return at completion, deadline, adverse conditions or return allowance -> motor-only approach -> confirmed capture -> recharge. Failed capture resets dwell, consumes retry time and energy; exhausted attempts require recovery. Charger outage preserves latch and state, with no energy reset.";
         attribute fixedReference : String = "A co-located fixed station could preserve a temporal reference; its scientific coverage is not simulated or credited to the mobile sampler.";
-        attribute challengeProposal : String = "Dock-assisted 14/28-day studies compare service cycles and motor-sailing. Report spatial coverage, gaps, captures, grid and onboard energy and labour. Thresholds remain open.";
+        attribute serviceProposal : String = "Dock-assisted 14/28-day studies compare service cycles and motor-sailing. Report spatial coverage, gaps, captures, grid and onboard energy and labour. Thresholds remain open.";
     }
     dependency mission from operatingConcept to BlueDogPersistentMonitoring::mission;
-    dependency challenge from operatingConcept to BlueDogScience::mission;
+    dependency campaign from operatingConcept to BlueDogScience::mission;
 }

@@ -1,11 +1,6 @@
 package BlueDogRequirementsWind {
-    private import BlueDogRequirements::*;
-    private import RequirementDerivation::*;
-    private import ScalarValues::*;
-    private import ISQ::*;
-    private import SI::*;
-    private import GorgeChallenge::*;
-    private import BlueDogGoals::*;
+    doc /* Installed wind service targets for sail-control studies. An input
+     * to SC-01 energy and control qualification, independent of head design. */
     private import ModelingMetadata::refinement;
     requirement def <'E-009'> WindObservation {
         metadata workStatus : ModelingMetadata::StatusInfo { status = ModelingMetadata::StatusKind::open; }
@@ -15,15 +10,8 @@ package BlueDogRequirementsWind {
         metadata issue : ModelingMetadata::Issue { text = "Validate sensor exposure, mast/wing interference, heel transformation and degraded trim behavior. Local apparent wind is distinct from the 10 m true-wind environmental reference; envelope detection needs a separate estimation model. Extend accuracy qualification beyond 20 m/s if survival control depends on precise wind measurements."; }
     }
     requirement windObservation : WindObservation;
-    dependency windForAutonomousControl from windObservation to navigationAndControl {
-        metadata rationale : ModelingMetadata::Rationale { text = "Apparent-wind feedback is the selected implementation for autonomous sail trim. This is a design-basis dependency, not an assertion that every autonomous sailing architecture must use this sensor."; }
-    }
-    dependency windForSailOnlyMission from windObservation to sailingPropulsion {
-        metadata rationale : ModelingMetadata::Rationale { text = "Changes to the sail-only operating concept require review of the selected wind-feedback strategy; sailing propulsion alone does not prescribe a sensor technology."; }
-    }
-    dependency windEnduranceBasis from windSensingEndurance to multiDayEndurance {
-        metadata rationale : ModelingMetadata::Rationale { text = "A change to the finite mission exposure changes installed sensing endurance and energy evidence; the mission does not imply a fixed campaign duration."; }
-    }
+    dependency windForControl from windObservation to BlueDogScienceRequirements::propulsion;
+    dependency windEnduranceBasis from windSensingEndurance to BlueDogScienceRequirements::serviceEndurance;
     requirement def <'E-146'> WindSampleCadence {
         metadata workStatus : ModelingMetadata::StatusInfo { status = ModelingMetadata::StatusKind::open; }
         doc /* The vessel shall deliver apparent-wind observations to sail control at intervals no greater than 1 second. */
@@ -86,23 +74,22 @@ package BlueDogRequirementsWind {
     }
     requirement def <'E-152'> WindSensingEndurance {
         metadata workStatus : ModelingMetadata::StatusInfo { status = ModelingMetadata::StatusKind::open; }
-        doc /* The wind-sensing installation shall operate throughout the complete M-002 mission without servicing or external charging. */
-        comment conditions /* Use the installed configuration through the complete M-002 energy campaign, including its holds and maneuvers. E-009 separately qualifies installed measurement and fault response. */
+        doc /* The wind-sensing installation shall operate throughout the selected SC-01 service interval. */
+        comment conditions /* Use the installed configuration through the declared science campaign between planned visits, including its holds and maneuvers. E-009 separately qualifies installed measurement and fault response. */
     }
     requirement windSensingEndurance : WindSensingEndurance;
     #refinement dependency decomposeWindSensingEndurance from BlueDogRequirementsWind::windSensingEndurance to BlueDogRequirementsWind::windObservation {
         metadata workStatus : ModelingMetadata::StatusInfo { status = ModelingMetadata::StatusKind::open; }
         metadata rationale : ModelingMetadata::Rationale { text = "E-152 specifies a detailed acceptance condition for E-009 within their stated applicability."; }
     }
-    requirement def <'N-004'> VegetationResilience {
-        doc /* The vessel shall preserve or autonomously recover the sailing and recovery functions specified for the declared submerged-vegetation encounters. */
-        comment conditions /* N-053 through N-056 define distinct passage, snag, blockage and powered-recovery cases under the declared Gorge exposure. Submerged-weed qualification excludes dense floating mats and fishing-line entanglement. No disturbance waives required safety capability or motor inhibition. */
-        metadata workStatus : ModelingMetadata::StatusInfo { status = ModelingMetadata::StatusKind::open; }
+    verification def WindObservationVerification {
+        metadata plannedTest : VerificationCases::VerificationMethod { kind = VerificationCases::VerificationMethodKind::test; }
+        doc /* Compare the complete mast installation against the calibrated reference.
+         * Include timing, dropout, recovery and measured consumption across the interval. */
+        objective acceptance {
+            verify BlueDogRequirementsWind::windObservation;
+            verify BlueDogRequirementsWind::windSampleCadence;
+            verify BlueDogRequirementsWind::windSensingEndurance;
+        }
     }
-    requirement vegetationResilience : VegetationResilience;
-    dependency vegetationEnvironmentBasis from vegetationResilience to environmentalEnvelope;
-
-    dependency navigationDutyBasis from trafficSafety to navigationRules;
-    dependency recoverySignalBasis from navigationConspicuity to recoveryConspicuity;
-    dependency signalMatrixBasis from navigationConspicuity to regulatoryClassification;
 }

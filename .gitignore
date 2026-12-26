@@ -7,9 +7,8 @@
 *.kicad_prl
 
 # Local execution logs. Retain original tracked evidence and run manifests.
-/reviews/**/focused-tests/*.log
-/reviews/**/*-prepare.log
-!/reviews/archive/**/*.log
+/studies/**/focused-tests/*.log
+/studies/**/*-prepare.log
 Thumbs.db
 Desktop.ini
 .DS_Store
@@ -22,9 +21,12 @@ __pycache__/
 .pytest_cache/
 build/
 /target/
+node_modules/
+*-backups/
+~*.lck
 
 # Generated independent example exports
-examples/**/generated/
+/libraries/sysml-python/examples/**/generated/
 libraries/**/build/
 libraries/**/*.egg-info/
 

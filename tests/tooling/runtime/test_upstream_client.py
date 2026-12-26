@@ -16,12 +16,11 @@ from tools.boat_analysis.model.runtime import (
 def test_cli_shortens_local_sources_without_changing_input_identity(monkeypatch):
     """Keep checkout batches short while preserving external inputs and CLI options."""
     from types import SimpleNamespace
-    from tools.boat_analysis.model import runtime, external_tools
+    from tools.boat_analysis.model import runtime
 
     local = runtime.ROOT / "models" / "science" / "mission.sysml"
     external = runtime.ROOT.parent / "external model.sysml"
     monkeypatch.setattr(runtime, "source_files", lambda models: (local, external))
-    monkeypatch.setattr(external_tools, "tool_environment", lambda: {})
     calls = []
 
     def run(command, **options):
@@ -62,52 +61,17 @@ def test_private_service_rejects_an_identity_outside_the_pin(monkeypatch, mismat
         runtime.connection.__wrapped__()
 
 
-@pytest.mark.parametrize(
-    "case,subject,field",
-    [
-        (
-            "BlueDogAnalysisEnergy::SustainedOperation",
-            "BlueDogConfigurationExamples::Energy::campaign",
-            "modeledEnergyFeasible",
-        ),
-        (
-            "BlueDogAnalysisReliability::CruiseReliability",
-            "BlueDogConfigurationExamples::Reliability::gorgeIllustration",
-            "modeledFeasible",
-        ),
-        (
-            "BlueDogAnalysisSailing::PolarDemandAndHullScreen",
-            "BlueDogConfigurationExamples::Sailing::upstreamHeadwind",
-            "modeledFeasible",
-        ),
-        (
-            "BlueDogAnalysisRecoveryPropulsionTrade::RecoverySizing",
-            "BlueDogAnalysisRecoveryPropulsionTrade::waterExample",
-            "energyFits",
-        ),
-    ],
-)
-def test_typed_analysis_and_cli_agree_on_example_objective(
-    native_model, run_model, case, subject, field
-):
-    """Preserve native output values and success status through the CLI boundary."""
-    # Keep a small CLI contract sample after the boundary suites migrate to RPCs.
-    from tools.boat_analysis.model.runtime import scalar_outputs
-    from tests.native_cases import scalar_display
+@pytest.mark.parametrize("case,field", [("Spectrum", "gamma"), ("Sensors", "imuDelayMs"), ("Drive", "ratio")])
+def test_native_analysis_matches_cli(native_model, case, field):
+    """Check RPC and CLI parity for a study scalar without copying the value."""
+    from tools.boat_analysis.model.runtime import native, native_value, scalar_outputs
 
-    result = native_model.run_analysis(case, subject=subject)
-    assert result.verdicts and all(verdict.evaluated for verdict in result.verdicts)
-    expected = scalar_outputs(native_model, case, result.outputs)[field]
-    code, report = run_model(
-        "package ParityProbe {}",
-        "-instantiate",
-        subject,
-        "-analysis",
-        f"{case} {subject}",
-    )
-    assert (code == 0) == result.satisfied
-    values = {entry["name"]: entry["value"] for entry in report["checks"][0]["values"]}
-    assert scalar_display(values[field]) == str(expected).lower()
+    name = "BlueDogScienceSimulation::" + case
+    result = native_model.run_analysis(name)
+    assert result
+    expected = scalar_outputs(native_model, name, result.outputs)[field]
+    text = native("-e", name + "::" + field)
+    assert native_value(text.rsplit("  = ", 1)[1]) == pytest.approx(float(expected))
 
 
 def test_typed_inconclusive_verification_matches_nonpassing_cli(run_model):
@@ -169,17 +133,6 @@ def test_numerical_boundary_converts_rationals_without_rewriting_text():
     }
     with pytest.raises(TypeError):
         numerical_value(object())
-
-
-def test_mission_classifier_accepts_numpy_booleans_and_rejects_truthy_strings():
-    """Accept numerical Boolean scalars without coercing non-Boolean strings."""
-    import numpy as np
-    from tools.boat_analysis.mission.engine import evaluate_outcome
-
-    facts = [False] * 8
-    assert evaluate_outcome(*map(np.bool_, facts)) == evaluate_outcome(*facts)
-    with pytest.raises(TypeError, match="Boolean"):
-        evaluate_outcome("false", *facts[1:])
 
 
 def test_native_analysis_records_reload_with_case_and_output(tmp_path):

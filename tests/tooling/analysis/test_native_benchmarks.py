@@ -1,28 +1,16 @@
-"""Execute model-authored benchmarks of external analysis implementations.
+"""Compare native service and compiled monitoring equations at the trip boundary."""
 
-These are tooling checks, not evidence that the current vessel meets requirements.
-The native case supplies the fixture and objective; Python only invokes OpenSysML.
-"""
-
+import numpy as np
 import pytest
-from tests.native_regressions import discover_cases, execute_case
-from tests.native_provenance import native_run_provenance  # noqa: F401
-from tools.boat_analysis.model.runtime import load_model
-
-pytestmark = pytest.mark.integration
+from tools.boat_analysis.model.runtime import numerical_value
 
 
-def pytest_generate_tests(metafunc):
-    """Discover only external implementation benchmarks for this suite."""
-    if "case" not in metafunc.fixturenames:
-        return
-    if "not integration" in metafunc.config.option.markexpr:
-        metafunc.parametrize("case", [None], ids=["native-execution-excluded"])
-        return
-    cases = discover_cases(load_model(), suite="tooling")
-    metafunc.parametrize("case", cases, ids=[row.element.id for row in cases])
+@pytest.mark.integration
+@pytest.mark.parametrize("index", [0, 1, 2])
+def test_monitoring_boundary(native_model, index):
+    """Use the native reserve fixture and perturb initial energy by one Wh."""
+    from tools.boat_analysis.generated import monitoring_power
 
-
-def test_native_tool_benchmark(case):
-    """Retain native verdicts and reject incomplete execution."""
-    execute_case(load_model(), case)
+    state = [59 + index, 500, 60, 36, 0, 0, 0, 1, 1, 100, 0, 0, 40, 200]
+    expected = native_model.calc("BlueDogMonitoringAnalysis::PowerStep", arguments=[state]).value
+    np.testing.assert_allclose(monitoring_power(x=state).as_array(), numerical_value(expected), rtol=1e-12)

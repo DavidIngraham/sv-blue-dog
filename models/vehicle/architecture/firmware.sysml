@@ -61,43 +61,27 @@ package BlueDogFirmwareArchitecture {
          * semantics; availability and command latency remain mission-specific. */
     }
     part def VesselControlRust {
-        part aisProcessing : BlueDogArchitectureLogical::TrafficObservationService {
+        part aisProcessing {
             doc /* Validate N1 serial reports, map node time to vessel monotonic
              * time and associate with optical tracks. Bound queue work and
              * invalidate continuity on node reset, link loss or overflow. */
         }
-        part navigation : BlueDogArchitectureLogical::NavigationEstimation;
-        part wind : BlueDogArchitectureLogical::WindEstimation;
-        part collision : BlueDogArchitectureLogical::CollisionAssessment;
-        part boundary : BlueDogArchitectureLogical::BoundaryManagement;
-        part safety : BlueDogArchitectureLogical::SafetyAssessment;
-        part energy : BlueDogArchitectureLogical::EnergyManagement;
-        part supervision : BlueDogArchitectureLogical::MissionSupervision;
-        part guidance : BlueDogArchitectureLogical::Guidance;
-        part actuation : BlueDogArchitectureLogical::SailingActuation;
-        part recording : BlueDogArchitectureLogical::Recording;
-        part communications : BlueDogArchitectureLogical::Communications;
+        part navigation;
+        part wind;
+        part collision;
+        part boundary;
+        part safety;
+        part energy;
+        part supervision;
+        part guidance;
+        part actuation;
+        part recording;
+        part communications;
         part equipment : EquipmentServicesRust;
         doc /* MCU-resident Rust owns navigation including heave, collision assessment subject to memory/deadline fit, and final output authority. An absent optional companion never removes navigation/control code; loss of required traffic observations invokes existing mission policy. Guidance decomposes into shared Rust situation, reach-planning, tactical and feedback-control responsibilities. One primary MCU is the baseline; INS and planner timing/memory must be measured together. No dual-core processor or RTOS is selected. These are modules, not one task per box.*/
     }
-    part def RecoveryControlRust {
-        part navigation : BlueDogArchitectureLogical::NavigationEstimation;
-        part collision : BlueDogArchitectureLogical::CollisionAssessment;
-        part boundary : BlueDogArchitectureLogical::BoundaryManagement;
-        part safety : BlueDogArchitectureLogical::SafetyAssessment;
-        part energy : BlueDogArchitectureLogical::EnergyManagement;
-        part supervision : BlueDogArchitectureLogical::MissionSupervision;
-        part recovery : BlueDogArchitectureLogical::RecoveryManagement;
-        part actuation : BlueDogArchitectureLogical::RecoveryActuation;
-        part recording : BlueDogArchitectureLogical::Recording;
-        part communications : BlueDogArchitectureLogical::Communications;
-        part equipment : EquipmentServicesRust;
-        doc /* Independent recovery MCU deployment of shared Rust estimator,
-         * assessment and service crates with recovery guidance/actuation.
-         * No dependency on primary compute or primary sensor validity. */
-    }
     part def PerceptionRust {
-        part observation : BlueDogArchitectureLogical::TrafficObservationService;
+        part observation;
         doc /* Companion-resident Rust acquisition integration, visual detection,
          * tracking and selective classification. Supplies
          * timestamped tracks and health; no direct actuator or permission output. */
@@ -150,16 +134,14 @@ package BlueDogFirmwareArchitecture {
         part platform : HardwarePlatformRust;
         interface services : FirmwarePlatformContract connect platform.services to application.platform;
     }
-    dependency commonPolicy from FirmwareApplicationRust to BlueDogBehavior::MissionLogic::SupervisoryCycle;
-    dependency recoveryPolicy from RecoveryControlRust to BlueDogBehavior::MissionLogic::SupervisoryCycle;
-    dependency operatingPolicy from FirmwareApplicationRust to BlueDogBehaviorOperations::OperatingCycle;
-    dependency authorityPolicy from FirmwareApplicationRust to BlueDogBehaviorOperations::AssessCommandAuthority;
+    dependency outputAuthority from FirmwareApplicationRust to BlueDogScienceRequirements::reachAdmission;
+    dependency reserveProtection from FirmwareApplicationRust to BlueDogScienceRequirements::protectedReturn;
     dependency parityObligation from SimulationTargetRust to BlueDogSimulationRequirements::productionFirmware;
     dependency targetParityObligation from HardwareTargetRust to BlueDogSimulationRequirements::productionFirmware;
     comment buildSelection /* Simulation and hardware build targets select platform
      * adapters through explicit Rust build configuration. They share application
      * source and model-derived policy. Hardware builds deploy vessel control,
-     * perception and recovery to their allocated devices, not one full binary
+     * and optional perception to their allocated devices, not one full binary
      * to every processor. Simulation reproduces those interfaces and failures.
      * Artifacts/build flags remain distinct and
      * fingerprinted. Simulation does not establish RTOS timing or electrical I/O. */

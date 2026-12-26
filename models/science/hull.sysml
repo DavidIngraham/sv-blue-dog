@@ -1,7 +1,8 @@
 package BlueDogScienceHull {
     private import ScalarValues::*;
     part def Parent {
-        doc /* H1 is an SC-01 sail study, in metres, kilograms and seconds.
+        doc /* H1 is the existing 1.32 m reference in metres, kilograms and seconds.
+         * Comparison only. It exceeds SC-038 for new vessels.
          * Origin at mid-length on construction plane, x forward, y port, z up.
          * Depth to keel shoulder. Span below shoulder. Sweep from vertical
          * between shoulder and toe, with a straight aft edge. Surface is
@@ -431,8 +432,8 @@ package BlueDogScienceHull {
          * W1G aerodynamic comparison. Choose one wing, with the matching
          * stock-tube W1G kit and continuous unspliced spar. The join in
          * the CAD file divides drawing ownership only. SI units. */
-        attribute source : String = "projects/hull/cad/SC01";
-        attribute head : String = "projects/wind/cad/W1G/DFM/Stock.sc";
+        attribute source : String = "projects/vessel/assembly/candidates/reference/cad";
+        attribute head : String = "projects/vessel/sensors/wind/cad/up/DFM/Stock.sc";
         attribute tube : String = "RBJ cross-ply 7/8 inch";
         attribute outerM : Real = 0.0222;
         attribute innerM : Real = 0.0166;
@@ -441,7 +442,7 @@ package BlueDogScienceHull {
         attribute rootGapM : Real = 0.006;
         attribute overlapM : Real = 0.024;
         attribute projectionM : Real = 0.04175;
-        attribute latticeSource : String = "projects/ais/cad/mast/light/design.json" {
+        attribute latticeSource : String = "projects/vessel/rig/mast/cad/light/design.json" {
             doc /* M1-L solid X sheets and board clearances adapted to SC-01.
              * Thickness across a horizontal cut. The closed PETG substrate
              * and the overwrap have separate material accounts. */
@@ -487,8 +488,8 @@ package BlueDogScienceHull {
         attribute loraXM : Real = 0.155;
         attribute loraYM : Real = 0.010;
         attribute loraZM : Real = 0.095;
-        attribute n1Board : String = "projects/ais/cad/node/Node_AIS.kicad_pcb";
-        attribute radioSource : String = "projects/hull/cad/SC01/Radio.sc";
+        attribute n1Board : String = "projects/vessel/sensors/ais/cad/n1/Node_AIS.kicad_pcb";
+        attribute radioSource : String = "projects/vessel/assembly/candidates/reference/cad/Radio.sc";
         attribute mastRadio : String = BlueDogScience::vessel.rotatingMast.radio;
     }
     dependency proofPolicy from StructuralMode to structuralScreen;
@@ -546,8 +547,8 @@ package BlueDogScienceHull {
          attribute serviceSpanM : Real = BlueDogScienceHull::gorgeCandidate.spanM;
          attribute reserveSpanM : Real = BlueDogScienceHull::stormCandidate.spanM;
          attribute loading : String = "withProvision";
-         attribute ledger : String = "projects/hull/cad/SC01/Checks.json";
-         attribute geometry : String = "projects/hull/cad/SC01/Assembly-index.json";
+         attribute ledger : String = "projects/vessel/assembly/candidates/reference/cad/Checks.json";
+         attribute geometry : String = "projects/vessel/assembly/candidates/reference/cad/Assembly-index.json";
      }
      dependency shipsetProperties from installedLoad to productionFit;
      dependency floodGeometry from installedLoad to BlueDogChassis::serviceHull;
@@ -559,7 +560,7 @@ package BlueDogScienceHull {
          * Dimensions in mm except helm travel in radians. Use study.parent
          * area, span, pivot arm, depth and water density. Torque remains a
          * screen. No credit for shedding, life or restored control. */
-        attribute source : String = "projects/hull/cad/SC01/Rudder/R1.sc";
+        attribute source : String = "projects/vessel/assembly/candidates/reference/cad/Rudder/R1.sc";
         attribute stockDiameterMm : Real = BlueDogScienceHull::buildRig.stockM * 1000;
         attribute stockTopMm : Real = BlueDogScienceHull::buildRig.stockTopM * 1000;
         attribute embedMm : Real = BlueDogScienceHull::buildRig.stockEmbedM * 1000;
@@ -587,7 +588,7 @@ package BlueDogScienceHull {
     dependency retainedWeed from rudderTrial to BlueDogScienceRequirements::weedShedding;
     dependency bladeProof from rudderTrial to BlueDogScienceRequirements::structuralMargins;
     part beatTrade {
-        doc /* SC-006 virtual transmission comparison only. FIT1034 stays installed. Compare one-start worms by diameter quotient, same overall ratio, retention and loss sensitivity. Maxon terminal data are surrogate electrical alternatives on the same limited bus and mass allowance, no installation or rating credit. See projects/hull/analysis/integrated.md for sources and limits.*/
+        doc /* SC-006 virtual transmission comparison only. FIT1034 stays installed. Compare one-start worms by diameter quotient, same overall ratio, retention and loss sensitivity. Maxon terminal data are surrogate electrical alternatives on the same limited bus and mass allowance, no installation or rating credit. See projects/vessel/assembly/analysis/integrated.md for sources and limits.*/
         attribute wheelTeeth : Real = 60;
         attribute moduleMm : Real = 0.4;
         attribute compactQuotient : Real = 21;
@@ -650,28 +651,28 @@ package BlueDogScienceHull {
             doc /* Virtual S1 planetary only. Maximum back EMF divided by path resistance as a fraction of available current before selecting the three low sides. FOC resumes at the outer drift band. Shorting requires permission and an awake bridge. No retention credit on disable.*/
         }
         attribute tightWakeRad : Real = 0.008 {
-            doc /* S1 virtual hold tuning and drive loss study. Keep the inner hold band and stall timer fixed. Alignment is a diagnostic for both chord directions, not an acceptance rule. See projects/hull/analysis/integrated.md.*/
+            doc /* S1 virtual hold tuning and drive loss study. Keep the inner hold band and stall timer fixed. Alignment is a diagnostic for both chord directions, not an acceptance rule. See projects/vessel/assembly/analysis/integrated.md.*/
         }
         attribute wideWakeRad : Real = 0.018 {
-            doc /* S1 virtual hold tuning and drive loss study. Keep the inner hold band and stall timer fixed. Alignment is a diagnostic for both chord directions, not an acceptance rule. See projects/hull/analysis/integrated.md.*/
+            doc /* S1 virtual hold tuning and drive loss study. Keep the inner hold band and stall timer fixed. Alignment is a diagnostic for both chord directions, not an acceptance rule. See projects/vessel/assembly/analysis/integrated.md.*/
         }
         attribute correctionTauS : Real = 0.09 {
-            doc /* S1 virtual hold tuning and drive loss study. Keep the inner hold band and stall timer fixed. Alignment is a diagnostic for both chord directions, not an acceptance rule. See projects/hull/analysis/integrated.md.*/
+            doc /* S1 virtual hold tuning and drive loss study. Keep the inner hold band and stall timer fixed. Alignment is a diagnostic for both chord directions, not an acceptance rule. See projects/vessel/assembly/analysis/integrated.md.*/
         }
         attribute cutEarlyMs : Real = 10000 {
-            doc /* S1 virtual hold tuning and drive loss study. Keep the inner hold band and stall timer fixed. Alignment is a diagnostic for both chord directions, not an acceptance rule. See projects/hull/analysis/integrated.md.*/
+            doc /* S1 virtual hold tuning and drive loss study. Keep the inner hold band and stall timer fixed. Alignment is a diagnostic for both chord directions, not an acceptance rule. See projects/vessel/assembly/analysis/integrated.md.*/
         }
         attribute cutLateMs : Real = 40000 {
-            doc /* S1 virtual hold tuning and drive loss study. Keep the inner hold band and stall timer fixed. Alignment is a diagnostic for both chord directions, not an acceptance rule. See projects/hull/analysis/integrated.md.*/
+            doc /* S1 virtual hold tuning and drive loss study. Keep the inner hold band and stall timer fixed. Alignment is a diagnostic for both chord directions, not an acceptance rule. See projects/vessel/assembly/analysis/integrated.md.*/
         }
         attribute coastMs : Real = 10000 {
-            doc /* S1 virtual hold tuning and drive loss study. Keep the inner hold band and stall timer fixed. Alignment is a diagnostic for both chord directions, not an acceptance rule. See projects/hull/analysis/integrated.md.*/
+            doc /* S1 virtual hold tuning and drive loss study. Keep the inner hold band and stall timer fixed. Alignment is a diagnostic for both chord directions, not an acceptance rule. See projects/vessel/assembly/analysis/integrated.md.*/
         }
         attribute coastTailMs : Real = 2000 {
-            doc /* S1 virtual hold tuning and drive loss study. Keep the inner hold band and stall timer fixed. Alignment is a diagnostic for both chord directions, not an acceptance rule. See projects/hull/analysis/integrated.md.*/
+            doc /* S1 virtual hold tuning and drive loss study. Keep the inner hold band and stall timer fixed. Alignment is a diagnostic for both chord directions, not an acceptance rule. See projects/vessel/assembly/analysis/integrated.md.*/
         }
         attribute alignmentDeg : Real = 10 {
-            doc /* S1 virtual hold tuning and drive loss study. Keep the inner hold band and stall timer fixed. Alignment is a diagnostic for both chord directions, not an acceptance rule. See projects/hull/analysis/integrated.md.*/
+            doc /* S1 virtual hold tuning and drive loss study. Keep the inner hold band and stall timer fixed. Alignment is a diagnostic for both chord directions, not an acceptance rule. See projects/vessel/assembly/analysis/integrated.md.*/
         }
     }
 }

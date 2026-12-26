@@ -5,7 +5,7 @@ cd "$(dirname "$0")/../.."
 export CARGO_TARGET_DIR="${CARGO_TARGET_DIR:-$PWD/target}"
 out=${BLUE_PERIPHERAL_OUT:-build/analysis/peripheral}
 mkdir -p "$out"
-manifest=projects/sailing/Cargo.toml
+manifest=projects/simulation/Cargo.toml
 target=thumbv8m.main-none-eabihf
 cargo test --manifest-path "$manifest" --locked --no-default-features --test board_clock
 for spec in board/u575 region-bench/u575-region; do
@@ -13,7 +13,7 @@ for spec in board/u575 region-bench/u575-region; do
     name=${spec#*/}
     cargo rustc --manifest-path "$manifest" --locked --release --no-default-features \
         --features "$kind" --bin u575 --target "$target" \
-        -- -Lprojects/sailing -Ctarget-cpu=cortex-m33 -Clink-arg=-Tlink.x
+        -- -Lprojects/simulation -Ctarget-cpu=cortex-m33 -Clink-arg=-Tlink.x
     elf="$CARGO_TARGET_DIR/$target/release/u575"
     arm-none-eabi-size "$elf"
     arm-none-eabi-objcopy -O binary "$elf" "$out/$name.bin"

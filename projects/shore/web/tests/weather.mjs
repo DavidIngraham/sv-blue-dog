@@ -16,7 +16,7 @@ assert.equal(sha(wasm), data.wasm_sha256);
 assert.equal(sha(await load("river.js")), data.renderer.sha256);
 const code = await WebAssembly.compile(wasm);
 const { meshField, elevation } = await use("river.js");
-const { conditions, weatherCases, trialConditions, stressTrial, Vessel } =
+const { conditions, weatherCases, trialConditions, stressTrial, trimTrial, trimReadout, stabilityTrial, Vessel } =
   await use("vessel.js");
 const mesh = meshField(),
   tolerance = data.batch.config.parity;
@@ -64,6 +64,108 @@ assert.throws(
   () => weatherCases({ ...conditions(first), weather: {} }),
   /Missing/,
 );
+// Withhold every reply, including calibration. Motion in Hold must produce
+// the same estimate with the head present and absent. Check loss of both.
+{
+  const settings = trialConditions(data, { site: data.initial }, {
+    preset: "Dry calm", windHead: "Disconnected",
+  });
+  const v = await Vessel.create(data, code, "sc01", 0, settings, now);
+  assert.equal(v.frame.wind_solution, null);
+  assert(!v.frame.wind_fresh && !v.frame.supervisor.enabled);
+  assert.match(trimReadout(v.frame), /No fresh wind.*Roll moment/);
+  const { engine } = await use("engine.js");
+  const sim = await engine(code);
+  const job = structuredClone(v.job);
+  const start = () => sim.startInteractive({ ...data.batch, jobs: [job] });
+  start();
+  assert.equal(sim.advance(200).frame.roll_observer, null);
+  const missing = sim.advance(1100).frame;
+  assert(missing.roll_observer && !missing.wind_solution);
+  assert.equal(missing.roll_observer.capture_ms, missing.estimate.nav_at_ms);
+  assert.equal(missing.roll_observer.resolved,
+    !missing.roll_observer.wave_limited && Math.abs(missing.roll_observer.moment_nm) > job.sea.rollObserver.deadbandNm);
+  job.sensor.imuGapStartMs = 1200;
+  job.sensor.imuGapDurationMs = 500;
+  start();
+  assert.equal(sim.advance(0).frame.roll_observer, null);
+  assert(sim.advance(1100).frame.roll_observer);
+  assert.equal(sim.advance(1500).frame.roll_observer, null);
+  assert.equal(sim.advance(1800).frame.roll_observer, null);
+  job.integrated.events = [];
+  start();
+  const direct = sim.advance(1100).frame;
+  assert(direct.wind_solution);
+  assert.deepEqual(direct.roll_observer, missing.roll_observer);
+  job.sea.rollObserver.windowMs = 250;
+  assert.throws(start, /Invalid roll observer fit/);
+}
+// The ideal and auxiliary sensors must never enter an enrolled vessel.
+{
+  const { engine } = await use("engine.js");
+  const sim = await engine(code);
+  const job = structuredClone(first);
+  const input = { ...data.batch, jobs: [job] };
+  const cases = weatherCases(conditions(first, data));
+  assert.throws(() => stabilityTrial(data.stability, "Unknown"), /profile/);
+  for (const mode of ["Reference", "Reference + launch", "Reference + control",
+    "Reference + balance", "W1G + control", "W1G + backup", "Combined"]) {
+    const stability = stabilityTrial(data.stability, mode);
+    job.sea.stability = stability;
+    assert.throws(() => sim.startInteractive(input), /isolated/);
+    assert.throws(() => sim.previewInteractive(input), /isolated/);
+    const trial = await trimTrial(code, data.batch, first, { ...cases.Swell, stability });
+    const initial = trial.advance(0).frame;
+    assert.equal(initial.stability.restrained, stability.staged);
+    assert(!initial.supervisor.enabled);
+    const active = trial.advance(700).frame;
+    assert.equal(active.stability.source, stability.source);
+    assert.equal(active.stability.balance !== null, stability.balance);
+    if (stability.source === "Reference") {
+      assert.equal(active.stability.alternate_ms, active.wind_solution.ms);
+      assert.match(trimReadout(active), /Ideal reference/);
+    }
+    if (stability.predictive) {
+      assert(active.stability.forecast?.applied && active.wind_fresh && active.supervisor.enabled);
+      assert.match(trimReadout(active), /Predicted peak/);
+    }
+    assert(!first.sea.stability);
+  }
+  // Wind expires during a simulated jibe. Check withdrawal and reset
+  // while the previous rudder and wing targets are still changing.
+  {
+    const site = sites[0];
+    const copy = structuredClone(data.jobs[site.name]);
+    const stability = stabilityTrial(data.stability, "Combined");
+    const settings = { source: site.weather.Swell, rain: copy.sea.rain, stability };
+    copy.integrated.events.push({ fault: "Wind", start: 3200, end: 7000 });
+    const trial = await trimTrial(code, data.batch, copy, settings);
+    let turns = 0, stopped = false;
+    for (let t = 0; t <= 7000; t += 100) {
+      const { frame: f, terminal } = trial.advance(t);
+      const prediction = f.stability.forecast;
+      if (f.command.mode === "Jibe" && f.supervisor.enabled) {
+        assert(prediction?.applied && f.wind_fresh);
+        assert(prediction.blade_fraction >= 0 && prediction.blade_fraction <= 1);
+        assert(Number.isFinite(prediction.held_peak_rad));
+        assert.match(trimReadout(f), /Jibe.*Rudder submerged/);
+        turns++;
+      }
+      if (!f.wind_fresh) assert(!prediction?.applied && !f.supervisor.enabled);
+      if (terminal) {
+        assert.equal(terminal, "Stale");
+        assert(!f.supervisor.enabled && !prediction?.applied);
+        stopped = true;
+        break;
+      }
+    }
+    assert(turns > 0 && stopped);
+    const replay = await trimTrial(code, data.batch, copy, settings);
+    assert.equal(replay.advance(0).frame.stability.forecast, null);
+  }
+  job.sea.stability.profile = { ...data.stability, stepMs: 0 };
+  assert.throws(() => sim.start(input), /Invalid stability/);
+}
 const names = {
   "Dry calm": "Dry calm",
   Light: "Light",
@@ -73,7 +175,7 @@ const names = {
   Gorge: "Gorge",
   Swell: "Swell",
 };
-let launches = 0;
+let launches = 0, coasts = 0, recovered = 0;
 for (const [slot, site] of sites.entries()) {
   const job = data.jobs[site.name];
   const cases = weatherCases(conditions(job, data));
@@ -119,6 +221,74 @@ for (const [slot, site] of sites.entries()) {
     assert.equal(local.count, 16 * source.jonswap.directions);
     assert.equal(world.scenario.jonswap.stress_spread_deg, undefined);
     check(world, v.frame);
+    if (preset === "Dry calm") {
+      const original = structuredClone(v.job);
+      const trial = await trimTrial(code, data.batch, v.job, cases.Swell);
+      assert.deepEqual(trial.job.scenario.jonswap, site.weather.Swell.jonswap);
+      assert.deepEqual(trial.job.reach.region.target, [80, 0]);
+      assert.equal(trial.job.seed, original.seed);
+      const start = trial.advance(0);
+      const active = trial.advance(500);
+      assert.equal(start.frame.ns, 0);
+      assert.equal(active.frame.ns, 500000000);
+      assert.match(trimReadout(active.frame), /target.*Wind age/);
+      assert(v.job.sea.windIntegrity);
+      assert.match(trimReadout(active.frame), /Rig estimate.*Head elevation/);
+      // Pair an actual departure through an acoustic outage with the
+      // diagnostic removed. It cannot change actuation or renew a reading.
+      const baseline = structuredClone(v.job);
+      delete baseline.sea.rollObserver;
+      const paired = slot === 0 ? await trimTrial(code, data.batch, baseline, cases.Swell) : null;
+      let waiting = false, stop = active;
+      for (let ms = 600; ms <= 60000 && !stop.terminal; ms += 100) {
+        stop = trial.advance(ms);
+        const f = stop.frame;
+        if (paired) {
+          const other = paired.advance(ms).frame;
+          assert.deepEqual(f.wind_solution, other.wind_solution);
+          assert.deepEqual(f.command, other.command);
+          assert.deepEqual(f.supervisor, other.supervisor);
+          assert.equal(other.roll_observer, undefined);
+        }
+        if (f.wind_load?.coasting) {
+          assert(f.roll_observer && f.roll_observer.capture_ms > f.wind_solution.ms);
+          if (!waiting) coasts++;
+          waiting = true;
+          assert(!f.supervisor.enabled && !f.wind_fresh && f.wind_load.tilt_clear);
+          assert.equal(f.command.mode, "Drift");
+          assert.equal(f.wind_load.capture_ms, f.wind_solution.ms);
+          assert(ms - f.wind_solution.ms <= v.job.sea.windIntegrity.windExpiryMs);
+          assert.match(trimReadout(f), /Coasting/);
+          // Serialize this frame on a separate local copy. A useful
+          // projection must never become a measured wind observation.
+          const probe = Object.assign(new Vessel(), v, { frame: f, ms });
+          const status = probe.status({ active: "LTE", mode: "Auto" }, null);
+          assert.equal(status.payload.wind_mps, undefined);
+          assert.equal(status.payload.wind_utc, undefined);
+          assert.equal(probe.measurement().payload.sample_valid, false);
+        }
+        if (f.supervisor.enabled) {
+          assert(f.wind_fresh);
+          if (waiting) recovered++;
+          waiting = false;
+        }
+      }
+      assert(stop.terminal);
+      if (slot === 0) {
+        const strict = structuredClone(v.job);
+        delete strict.sea.windIntegrity;
+        const control = await trimTrial(code, data.batch, strict, cases.Swell);
+        const failure = control.advance(60000);
+        assert.equal(failure.terminal, "Stale");
+        assert(failure.frame.ns < stop.frame.ns);
+        const invalid = structuredClone(v.job);
+        invalid.sea.windIntegrity.windExpiryMs = 2001;
+        await assert.rejects(trimTrial(code, data.batch, invalid, cases.Swell), /wind integrity|inhibits trim trial/i);
+      }
+      assert.equal(trial.advance(61000).frame.ns, stop.frame.ns);
+      assert.deepEqual(v.job, original);
+    }
+    if (v.terminal) assert.throws(() => v.screen({}), /Trial ended/);
     v.advance(120, now + 1);
     check(world, v.frame);
     launches++;
@@ -126,6 +296,7 @@ for (const [slot, site] of sites.entries()) {
   console.log(site.name, "ordinary starts", Object.keys(cases).length);
 }
 
+assert(coasts > 0 && recovered > 0, "Exercise a real W1G gap and fresh reacquisition");
 // Unchanged inputs are never rounded via slider values. Preserve deliberate
 // overrides when moving, clear weather edits when choosing a named case.
 const a = trialConditions(data, { site: data.initial });
@@ -215,6 +386,8 @@ console.log(
   JSON.stringify({
     solver: data.wasm_sha256,
     launches,
+    coasts,
+    recovered,
     checks,
     worst,
     tolerance,

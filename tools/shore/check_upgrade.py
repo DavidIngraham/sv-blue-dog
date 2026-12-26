@@ -9,7 +9,7 @@ from pathlib import Path
 import sqlite3
 import sys
 
-MIGRATIONS = Path(__file__).resolve().parents[2] / "projects/shore/server/migrations"
+MIGRATIONS = Path(__file__).resolve().parents[2] / "projects/shore/backend/migrations"
 
 
 def inventory(db):

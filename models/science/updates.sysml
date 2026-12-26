@@ -277,9 +277,6 @@ package BlueDogScienceUpdates {
          * or powered recovery uses the longer age. Preserve the original
          * clock on retransmission. The simulated byte limits do not qualify
          * airtime or assert a radio packet size. */
-        attribute edgePath : String = "projects/shore/edge";
-        attribute servicePath : String = "projects/shore/server";
-        attribute applicationPath : String = "projects/shore/station";
         attribute statusS : Integer = 30;
         attribute normalAgeS : Integer = 120;
         attribute lowEnergyAgeS : Integer = 600;
@@ -388,26 +385,21 @@ package BlueDogScienceUpdates {
          * hardware identity, image, service test and local recovery decision.
          * An Embassy executor or a successfully linked library supplies none
          * of the evidence required to grant motion or activate an update. */
-        attribute checks : String = "tools/peripherals/check.sh";
         part receiver {
-            attribute sources : String = "projects/ais/firmware";
             doc /* Receive only. A decoded frame cannot establish coverage
              * during a gap in input samples or a receiver restart. */
         }
         part anemometer {
-            attribute sources : String = "projects/wind/firmware";
             doc /* Keep sensor frame, capture time, reciprocal path quality
              * and validity distinct from VC1 motion and flow corrections.
              * A legacy vector alone cannot stand in for four path speeds. */
         }
         part actuator {
-            attribute sources : String = "projects/servo/firmware";
             attribute motor : String = BlueDogScienceBudget::servoHardware.motorSku;
             doc /* Both axes need their own settings and fresh local authority.
              * A simulated alternate motor does not authorize its use here. */
         }
         part supervisor {
-            attribute sources : String = "libraries/boot";
             doc /* Independent boot selection and transfer service. Preserve
              * prior image and inhibits through interrupted staging and trial.
              * Local recovery must work with the network absent. */

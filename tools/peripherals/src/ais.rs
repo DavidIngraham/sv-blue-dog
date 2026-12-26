@@ -159,8 +159,12 @@ fn samples(cut: u8) -> Vec<u8> {
 }
 fn check<R: Decode>(reset: Reset, read: Read) {
     for cut in [1, 2] {
-        let stream = samples(cut);
-        for block in [1, 127, 512] {
+        let raw = samples(cut);
+        let mut storage = vec![0; raw.len() + 3];
+        // Exercise all word alignments and partial five-IQ groups against C.
+        for (offset, block) in [(0, 1), (0, 127), (0, 512), (1, 508), (2, 509), (3, 511)] {
+            let stream = &mut storage[offset..offset + raw.len()];
+            stream.copy_from_slice(&raw);
             let mut state = Opaque([0; 8192]);
             let ptr = std::ptr::addr_of_mut!(state).cast::<c_void>();
             let mut expected = Reports::new();
@@ -190,7 +194,7 @@ fn check<R: Decode>(reset: Reset, read: Read) {
                 "inactive test vector, got {}",
                 expected.len()
             );
-            assert_eq!(actual, expected, "cut {cut} block {block}");
+            assert_eq!(actual, expected, "cut {cut} block {block} offset {offset}");
             assert_eq!(
                 receiver.feed(cut, &stream[..3], &mut |_, _, _| unreachable!()),
                 Err(Gap::Incomplete)

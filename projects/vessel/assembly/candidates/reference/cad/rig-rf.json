@@ -1,0 +1,154 @@
+{
+  "runtime": "df402e904b2d227aef4718b908adcf3630241706",
+  "solverSha256": "16d9dc32d8c2428f44122a69c34db9112eb9e5a84a3aac658515916220caa907",
+  "sources": {
+    "projects/vessel/assembly/analysis/rig_rf.py": "10700f0d137d014be4fe5bbf94d90495bb27e986ca8222c2ad1343a45a2caa73",
+    "projects/vessel/sensors/ais/analysis/mast.py": "ace821a7a95c09fb2eeb1e1e22b51e54d8fc31105102fc96a7001a422b58498a",
+    "projects/vessel/assembly/analysis/rig_radio.py": "ae39712df0c52532ecc8fd062b855bba6b5b83ca4e24a84ce4d689fc531b0626",
+    "projects/vessel/assembly/analysis/rig_lattice.py": "8073b18f9e008d89e4b979073c265072242aef04b3ce970f1f603eeddb02c86d",
+    "projects/vessel/assembly/candidates/reference/cad/rig.json": "f43daec83d2f1dd78e6ff6bdcce0a578f565c56487f7ae4aa033cba72861c4c1",
+    "models/configurations/ais.sysml": "4c28394609f40cc79285bc453123314e69b277c36beebc634979a0fe29421214"
+  },
+  "hardwareAccepted": false,
+  "conductivitySm": 8700000.0,
+  "medium": "free space",
+  "source": "balanced J1, no PCB, reference 50 ohm",
+  "kits": {
+    "Rig960": [
+      {
+        "segmentMm": 8,
+        "deckSha256": "0c9f5da54636a579f4582b1b8e5f855f20fe7c5f396ee0f89ce5dd0e439c2855",
+        "rows": [
+          {
+            "channelMHz": 161.975,
+            "realOhm": 96.256,
+            "imagOhm": 49.82,
+            "minVerticalDbi": 1.34,
+            "efficiencyPct": 98.53,
+            "lossTo50dB": 0.9344646218565743
+          },
+          {
+            "channelMHz": 162.025,
+            "realOhm": 96.361,
+            "imagOhm": 50.26,
+            "minVerticalDbi": 1.34,
+            "efficiencyPct": 98.53,
+            "lossTo50dB": 0.943308814075533
+          }
+        ]
+      },
+      {
+        "segmentMm": 6,
+        "deckSha256": "a762be6c28ba6f3ba5f2e46263c0864e49968f53e7d7cb370a1f944a09b764ed",
+        "rows": [
+          {
+            "channelMHz": 161.975,
+            "realOhm": 96.349,
+            "imagOhm": 49.994,
+            "minVerticalDbi": 1.34,
+            "efficiencyPct": 98.53,
+            "lossTo50dB": 0.938373014468368
+          },
+          {
+            "channelMHz": 162.025,
+            "realOhm": 96.455,
+            "imagOhm": 50.434,
+            "minVerticalDbi": 1.34,
+            "efficiencyPct": 98.53,
+            "lossTo50dB": 0.9472357502821821
+          }
+        ]
+      },
+      {
+        "segmentMm": 4,
+        "deckSha256": "d01438ce2edf3096478e2cf9a9f8c355265f44ffed4c8d4977080831d6de8b1d",
+        "rows": [
+          {
+            "channelMHz": 161.975,
+            "realOhm": 96.664,
+            "imagOhm": 50.499,
+            "minVerticalDbi": 1.32,
+            "efficiencyPct": 98.53,
+            "lossTo50dB": 0.9500949104647713
+          },
+          {
+            "channelMHz": 162.025,
+            "realOhm": 96.77,
+            "imagOhm": 50.941,
+            "minVerticalDbi": 1.32,
+            "efficiencyPct": 98.53,
+            "lossTo50dB": 0.9590208858449796
+          }
+        ]
+      }
+    ],
+    "Rig720": [
+      {
+        "segmentMm": 8,
+        "deckSha256": "99829e1df44db874d3bb6bd25e695444b850ac7b9ec05976cb8afa3bf778dc84",
+        "rows": [
+          {
+            "channelMHz": 161.975,
+            "realOhm": 65.479,
+            "imagOhm": -43.982,
+            "minVerticalDbi": 1.17,
+            "efficiencyPct": 98.11,
+            "lossTo50dB": 0.6670176331425577
+          },
+          {
+            "channelMHz": 162.025,
+            "realOhm": 65.545,
+            "imagOhm": -43.58,
+            "minVerticalDbi": 1.17,
+            "efficiencyPct": 98.12,
+            "lossTo50dB": 0.6569639077409418
+          }
+        ]
+      },
+      {
+        "segmentMm": 6,
+        "deckSha256": "52d36b83ad3ffd433238bd578f58de3e650ca0fd9050e1d18f1694d317b81a51",
+        "rows": [
+          {
+            "channelMHz": 161.975,
+            "realOhm": 65.631,
+            "imagOhm": -43.202,
+            "minVerticalDbi": 1.17,
+            "efficiencyPct": 98.12,
+            "lossTo50dB": 0.6475876770560135
+          },
+          {
+            "channelMHz": 162.025,
+            "realOhm": 65.697,
+            "imagOhm": -42.8,
+            "minVerticalDbi": 1.17,
+            "efficiencyPct": 98.12,
+            "lossTo50dB": 0.6377165230814699
+          }
+        ]
+      },
+      {
+        "segmentMm": 4,
+        "deckSha256": "dc8f16d8eec1035b0b38ece807d2397174468c82a1985b4e66871701d72a0a35",
+        "rows": [
+          {
+            "channelMHz": 161.975,
+            "realOhm": 65.908,
+            "imagOhm": -42.327,
+            "minVerticalDbi": 1.16,
+            "efficiencyPct": 98.12,
+            "lossTo50dB": 0.6262452496698433
+          },
+          {
+            "channelMHz": 162.025,
+            "realOhm": 65.975,
+            "imagOhm": -41.923,
+            "minVerticalDbi": 1.16,
+            "efficiencyPct": 98.12,
+            "lossTo50dB": 0.6165524313015057
+          }
+        ]
+      }
+    ]
+  }
+}

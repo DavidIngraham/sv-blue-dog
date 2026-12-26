@@ -92,7 +92,12 @@ def missed_windows(model, credits):
     return worst
 
 
-def verification_plan(model):
+def implementation_map():
+    """Load repository bindings keyed by the owning native check or trial role."""
+    return json.loads(Path(__file__).with_name("implementations.json").read_bytes())
+
+
+def verification_plan(model, bindings=None):
     """Attach native command checks to their SC-01 objectives, without adding new IDs.
 
     Each scoped obligation must subset one registered requirement, retain its
@@ -100,6 +105,7 @@ def verification_plan(model):
     These are planned checks. The paths locate implementations and exercises,
     without implying successful execution or acceptance.
     """
+    bindings = dict(implementation_map()["commands"] if bindings is None else bindings)
     coverage = {}
     for row in model.run_document_query("BlueDogScienceRequirements::Coverage"):
         identity, checks, owners = row.cells
@@ -134,13 +140,20 @@ def verification_plan(model):
         exercise = checks.pop(check[0].id, ())
         if not exercise or not all(exercise):
             raise ValueError(f"Missing command procedure for {scope}")
+        paths = bindings.pop(check[0].id, {})
+        for key in ("implementation", "exercise"):
+            path = (ROOT / paths.get(key, "")).resolve()
+            if not path.is_relative_to(ROOT) or not path.is_file():
+                raise ValueError(f"Missing {key} for {scope}")
         plan.setdefault("scopes", {})[scope] = {
             "allocation": owner[0].id,
             "check": check[0].id,
             "procedure": procedure[0].id,
-            "implementation": exercise[0][0],
-            "exercise": exercise[1][0],
+            "implementation": paths["implementation"],
+            "exercise": paths["exercise"],
         }
+    if bindings:
+        raise ValueError(f"Unknown command bindings: {sorted(bindings)}")
     if checks:
         raise ValueError(f"Unbound command procedures: {sorted(checks)}")
     return coverage
@@ -185,6 +198,9 @@ def report():
         }
     return {
         "configuration": model.eval("BlueDogScience::mission.identifier"),
+        "maximumOverallLengthM": float(
+            model.eval("BlueDogScienceRequirements::maximumOverallLengthM")
+        ),
         "mission": model.eval("BlueDogScience::mission.outcome"),
         "status": "Planning assumptions only. No field acceptance or departure authority.",
         "runtime": REVISION,

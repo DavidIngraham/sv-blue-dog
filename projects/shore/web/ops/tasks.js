@@ -113,7 +113,7 @@ export function transfers(root, user, vessel_id, status, log, refresh) {
     <label>Reviewed JSON manifest<input type="file" name="manifest" required accept=".json,application/json"></label>
     <button>Check package</button></form>
     <div id="candidate"></div>
-    <details><summary>Prepare a chart change</summary><p>Compile a closure with <code>uv run python -m projects.shore.edge.prepare</code> using the reviewed BD02 source and a new revision. Check the polygon and validity period in its provenance record. An independent reviewer must install the digest pin on this station before signing. The simulation uses its own time and datum.</p></details></section>
+    <details><summary>Prepare a chart change</summary><p>Compile a closure with <code>uv run python -m projects.shore.gateway.prepare</code> using the reviewed BD02 source and a new revision. Check the polygon and validity period in its provenance record. An independent reviewer must install the digest pin on this station before signing. The simulation uses its own time and datum.</p></details></section>
     <section class="card"><div class="eyebrow">LoRa · Up to 1 KiB signed</div><h2>Level observation</h2><p class="muted">Use only a reviewed gauge conversion tied to the installed chart. Signed observations cannot authorize a different datum.</p>
     <form id="level">${input("Configuration", "config_id", config)}
     ${input("Installed chart SHA-256", "base_sha256", status?.payload?.chart_sha256, 'pattern="[0-9a-f]{64}"')}

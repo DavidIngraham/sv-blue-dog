@@ -1,0 +1,115 @@
+{
+ "scope": "SC-01 reference installation. LF-normalized SHA-256 for text. Only paths, study interfaces and cross-file bindings changed. No new CAD, measurements or trial outcomes. Retained trial records use their original hashes.",
+ "inputs": {
+  "projects/vessel/assembly/analysis/drives.py": {
+   "source": "projects/hull/analysis/drives.py",
+   "original": "3b750149f7938a7d14a06849c5f5b22b5376e0167d13be5b690c26934a26b9bd",
+   "relocated": "b1cf0caf4a4c8425219ca27cce5d5ab7f05a93606ba9d014d3919ff5b752bfef"
+  },
+  "projects/vessel/actuation/servo/cad/Mechanical-Checks.json": {
+   "source": "projects/servo/cad/Mechanical-Checks.json",
+   "original": "707d55c3a1b9443423e784e40a176521ba42301f44d850708b9d4e934d1653f9",
+   "relocated": "94ba51d1efed216814b89def8ae762fb2b3373468e099e96e9a1d7edb983dc43"
+  },
+  "projects/vessel/actuation/servo/analysis/rotating.py": {
+   "source": "projects/servo/analysis/rotating.py",
+   "original": "4b5872ee7b61a5248c58b80aafacae261ae2e6b199af3aef8613514c7beed234",
+   "relocated": "f4b4ad3a36a27d8b99a331cebb48189ddc982794ff67267946e81393ca760513"
+  },
+  "projects/vessel/actuation/servo/cad/Inertia.json": {
+   "source": "projects/servo/cad/Inertia.json",
+   "original": "e58c16d833979ac7a0aa5da39406ff40eeece1e4debf5d89eb611411053d8b21",
+   "relocated": "0332d87f3d827d0812020e0e39702806bcd9fa558aba00d0d42a0c512bd63413"
+  },
+  "projects/vessel/assembly/candidates/reference/cad/Assembly-index.json": {
+   "source": "projects/hull/cad/SC01/Assembly-index.json",
+   "original": "79fcc0d460c5eb5457fc1fc41abd7981d3781ac5c328ae4f494f7114327ee879",
+   "relocated": "72e0038ef7157a7ab357c2e6cf7255e0b4283a362e19da458be4d72580033211"
+  },
+  "projects/vessel/assembly/analysis/rig.py": {
+   "source": "projects/hull/analysis/rig.py",
+   "original": "23c414d8fa0859ba60edb1f0ef8f32b67a3cfcc22ed6f05ed532d431701aef77",
+   "relocated": "a6f0b12c44590dd3105031625ec3d84d10f62b5bfa714e8ab3ac494d6757e82f"
+  },
+  "models/science/budget.sysml": {
+   "source": "models/science/budget.sysml",
+   "original": "b2ebe4247545679f8dd0072be4aab5ccd827c630fbf12562333a9f4534797b62",
+   "relocated": "8eb719ba7d9049d6de9ecd4347b7163ad29a8b6c18fc65d96e7c90a2d1460e34"
+  },
+  "projects/vessel/assembly/analysis/integrated.py": {
+   "source": "projects/hull/analysis/integrated.py",
+   "original": "2e84fb8e4b6ce35d71be6c43c43f8c38f85a9bb688df94a25329cda6684f8839",
+   "relocated": "cb0cf4cc1235c26e61adaea640bab166fe4b4816f5825f5ba266667e4f1dea83"
+  },
+  "models/science/hull.sysml": {
+   "source": "models/science/hull.sysml",
+   "original": "d95afa98d90f527c8a9d6a93b49b68c5ffad54625791fe96509ce06909c3ef09",
+   "relocated": "47253b676dce52c715d0505016e5d0418c02db90d83a51c7a08cdcdf91a7f69f"
+  },
+  "models/science/requirements.sysml": {
+   "source": "models/science/requirements.sysml",
+   "original": "4baff7f952e14ef41d992cf270599b2f9d70bb053bcf1c0a5e765356c9617495",
+   "relocated": "80e18d7681d45a6da2cf7d7894be5a109b815e7496cd9be7b618597f1b3a4fbd"
+  },
+  "projects/vessel/assembly/candidates/reference/cad/RigBOM.csv": {
+   "source": "projects/hull/cad/SC01/RigBOM.csv",
+   "original": "a6f0c139937a97bde497b1b3dd25e49eb74a26e204ec138f183cf41b5146e285",
+   "relocated": "4cfc3d5883566c0f8eaff7a43e7cfe37e991978fc096d04a194ee5647e3f751a"
+  },
+  "projects/vessel/assembly/candidates/reference/cad/rig.json": {
+   "source": "projects/hull/cad/SC01/rig.json",
+   "original": "08ab633e0b80a1c1c020324c016d52d28823d921834607729bf07e217114006d",
+   "relocated": "f43daec83d2f1dd78e6ff6bdcce0a578f565c56487f7ae4aa033cba72861c4c1"
+  },
+  "projects/vessel/assembly/analysis/rig_rf.py": {
+   "source": "projects/hull/analysis/rig_rf.py",
+   "original": "5872285bb0a18c4ed6e3d04a022cd27bc40aaed7def5717b6d2ce60a7f1e895d",
+   "relocated": "10700f0d137d014be4fe5bbf94d90495bb27e986ca8222c2ad1343a45a2caa73"
+  },
+  "models/configurations/ais.sysml": {
+   "source": "models/configurations/ais.sysml",
+   "original": "ba81944eda321c5206d809e26414cb129028b8d6d6e87ff0dfbf77492812ccdd",
+   "relocated": "4c28394609f40cc79285bc453123314e69b277c36beebc634979a0fe29421214"
+  },
+  "projects/vessel/assembly/candidates/reference/cad/rig-rf.json": {
+   "source": "projects/hull/cad/SC01/rig-rf.json",
+   "original": "4512fbd20467cd0c4b504e63719edd74c938355c545bccb7d60eedf97f77255e",
+   "relocated": "7cf0a542e077a0c5427f651f647ed03c3fbb2bb9325626f0c660c6ef543eddda"
+  },
+  "projects/vessel/assembly/candidates/reference/cad/structural.json": {
+   "source": "projects/hull/cad/SC01/structural.json",
+   "original": "acf3399a4a8f973003d5935b7535d8671c7181bfa63c04c0614f3cbb865a0f91",
+   "relocated": "030973dad993f91762fcb19dee72b9c0061091ba5218defc418d8220aab38944"
+  },
+  "projects/vessel/assembly/analysis/production.py": {
+   "source": "projects/hull/analysis/production.py",
+   "original": "36bdf8ce5d9c50c1cda808b8e1c5a6ac323a4a35b59dcefb171cf383ca449eb6",
+   "relocated": "56b18ec48118e684de05cf08bd48c8f6a3142f122b0dda481012c8f39a636ed0"
+  },
+  "projects/vessel/assembly/candidates/reference/cad/Checks.json": {
+   "source": "projects/hull/cad/SC01/Checks.json",
+   "original": "28c90a1872a1f3d237d5cbd1a38d23d6b9b3672bae57c9031c9f131e7f631413",
+   "relocated": "23d6a80068459ce7db5c4337f94c6543828d3a6327127ada604cc69213dd5a83"
+  },
+  "projects/vessel/assembly/candidates/reference/cad/Service-checks.json": {
+   "source": "projects/hull/cad/SC01/Service-checks.json",
+   "original": "26b93bcd17e178b7a1b78dc80bc4854673fe1dceec435380b421ee422463995d",
+   "relocated": "ce01e5efc4ef04c274e4f87fea3a28973e4098e158a5775d28081da11857521b"
+  },
+  "studies/steering/blank-fit.json": {
+   "source": "reviews/sea_trials/blank-fit.json",
+   "original": "7c0ed9492af8420bea08be032d2c4259e339c66257a72621a5846434cd2481d4",
+   "relocated": "dd5f263966f778197692e900e5159b613430da9833ee4f8635b81cdd2c688495"
+  },
+  "projects/vessel/actuation/servo/analysis/drive_margin.py": {
+   "source": "projects/servo/analysis/drive_margin.py",
+   "original": "22f1a682e1df65d07a9d5777d212e7c9b364d0dbaf2dd0ada09f62bb7a212bef",
+   "relocated": "33198b3332b70783b329718434e0a65c7e826bca9472ef2516f949d4d973f784"
+  }
+ },
+ "display": {
+  "originalIndex": "5052a5548f406d73f1c383ae28edc9a467e7b9a0b5172a69350798ed4f4a7cec",
+  "relocatedIndex": "ac7cad19f2d3a3708ac3fc34d8f3a333f5aa778023e7a6451d3dc342b6784a98",
+  "meshUnchanged": true
+ }
+}

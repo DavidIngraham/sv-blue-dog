@@ -27,9 +27,9 @@ if [[ "${LINT_TARGETS:-0}" = 1 ]]; then
     cargo clippy "${vc1[@]}" -- -D warnings
 fi
 # Same 192 KiB SRAM1 and 48 KiB stack reservation as the U575ZI mailbox.
-cargo rustc "${vc1[@]}" -- -Lprojects/sailing -Ctarget-cpu=cortex-m33 -Clink-arg=-Tlink.x
+cargo rustc "${vc1[@]}" -- -Lprojects/simulation -Ctarget-cpu=cortex-m33 -Clink-arg=-Tlink.x
 cargo rustc --locked --release -p blue-n1 --features probe --target "$m0" --bin n1-kernel \
-    -- -C link-arg=-Tprojects/ais/firmware/kernel.x
+    -- -C link-arg=-Tprojects/vessel/sensors/ais/firmware/kernel.x
 for spec in "$m0/n1-kernel" "$m4/w1" "$m33/vc1-dry"; do
     name="${spec#*/}"
     elf="$CARGO_TARGET_DIR/${spec%/*}/release/$name"

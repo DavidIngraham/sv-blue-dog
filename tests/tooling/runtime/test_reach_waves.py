@@ -10,7 +10,7 @@ import numpy as np
 import pytest
 import shapely as sh
 
-from projects.hull.analysis import gorge, hood_lyle, reach_waves as waves
+from projects.vessel.assembly.analysis import gorge, hood_lyle, reach_waves as waves
 from tools.boat_analysis import science
 from tools.boat_analysis.environment.course import LocalFrame
 
@@ -112,7 +112,13 @@ def test_ordinary_cases(region):
             j = row["jonswap"]
             assert "stress_spread_deg" not in j and j["depth"] == site["depth"]
             remote = j["swell"]
-            assert 1 <= row["period"] < remote["period"] <= 15
+            assert 1 <= row["period"] <= 15 and 1 <= remote["period"] <= 15
+            if name in ("Dry calm", "Light", "Swell"):
+                assert meta["periodModel"] == "fetch"
+                assert meta["sourcePeakS"] == meta["generation"]["periodS"]
+            else:
+                assert meta["periodModel"] == "reference"
+                assert row["period"] < remote["period"]
             assert 0 < math.hypot(row["hs"], remote["hs"]) <= 0.6
             assert meta["periodFloor"] == (meta["local"]["periodS"] < 1)
             shape = gorge.incoming(meta["reference"])
@@ -125,9 +131,15 @@ def test_ordinary_cases(region):
                 h,
                 s,
             )
-        large = table["Swell"]
-        assert large["jonswap"]["swell"]["hs"] > large["hs"]
-        assert site["development"]["trials"]["Swell"]["imposedSourceS"] == 3.2
+        assert (
+            table["Dry calm"]["jonswap"]["swell"]["period"]
+            == table["Light"]["jonswap"]["swell"]["period"]
+        )
+        arrival = site["development"]["trials"]["Swell"]
+        assert table["Swell"]["jonswap"]["swell"]["hs"] == arrival["hsM"]
+    assert [
+        s["weather"]["Swell"]["jonswap"]["swell"]["period"] for s in region.sites
+    ] == pytest.approx([1.885, 1.659, 1.634, 1.353, 1.382, 1.344], abs=0.003)
     assert [
         s["weather"]["Gorge breeze"]["jonswap"]["swell"]["period"] for s in region.sites
     ] == pytest.approx([2.198, 2.120, 2.022, 2.017, 1.880, 2.249], abs=0.003)
@@ -162,7 +174,22 @@ def test_older_wind_and_duration_change_arrivals(region):
     )["Dry calm"]
     a, b = [q["jonswap"]["swell"] for q in (old, new)]
     assert old["wind"] == new["wind"] and a["hs"] == b["hs"]
-    assert b["period"] < a["period"] - 0.1
+    # The dominant Hood River group was released in the modified hour.
+    lag = region.sites[0]["development"]["trials"]["Dry calm"]["transport"]["travelS"]
+    assert 3600 < lag < 7200
+    assert (a["period"], b["period"]) == pytest.approx((1.444, 1.391), abs=0.003)
+    # The same perturbation is too recent for the dominant group at Lyle.
+    far = region.sites[-1]
+    later = waves.weather(
+        region.channel,
+        far.copy(),
+        region.config,
+        region.records | {case: (end, reduced)},
+    )
+    assert (
+        later["Dry calm"]["jonswap"]["swell"]
+        == far["weather"]["Dry calm"]["jonswap"]["swell"]
+    )
     short = waves.growth([7.0, -7.0, 7.0], 8000)
     long = waves.growth([7.0] * 6, 8000)
     assert short["durationS"] == 3600
@@ -237,6 +264,19 @@ def test_group_speed_and_current(region):
 
 def test_sampling_sensitivity(region):
     """Record local numerical variation, without implying physical accuracy."""
+    for original in region.sites:
+        fine = waves.weather(
+            region.channel,
+            original.copy(),
+            region.config,
+            region.records,
+            intervals=640,
+        )
+        for name in ("Swell", "Dry calm"):
+            base = original["weather"][name]["jonswap"]["swell"]
+            observed = fine[name]["jonswap"]["swell"]
+            assert abs(observed["period"] - base["period"]) < 0.04
+            assert abs(observed["hs"] - base["hs"]) < 0.002
     site = region.sites[-1].copy()
     ref = site["weather"]["Gorge breeze"]["jonswap"]["swell"]
     for grid, options in [

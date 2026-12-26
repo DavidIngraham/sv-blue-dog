@@ -24,6 +24,7 @@ from OCP.TopExp import TopExp_Explorer
 from tools.boat_analysis.aerodynamics.vsp.inspect_geometry import (
     ROOT,
     load_shape,
+    reference_step,
     properties,
 )
 
@@ -97,7 +98,7 @@ def outer_profile(section, count=161):
 
 
 if __name__ == "__main__":
-    source = ROOT / "projects/boat_assembly/cad/SweptCrescentWing.STEP"
+    source = reference_step()
     shape = load_shape(source)
     profiles = [outer_profile(s) for s in sections(shape, [1, 50, 150, 250, 299])]
     result = {
@@ -136,7 +137,7 @@ if __name__ == "__main__":
     ax.grid()
     ax.legend(ncol=3)
     fig.tight_layout()
-    fig.savefig(ROOT / "docs/figures/wing-sections.png", dpi=180)
+    fig.savefig(source.with_name("wing-sections.png"), dpi=180)
     print(
         [
             (p["span_station_mm"], p["chord_mm"], p["enclosed_area_mm2"])

@@ -13,6 +13,8 @@ def test_repository_markdown_links_resolve():
     pages = [
         ROOT / "README.md",
         ROOT / "TESTING.md",
+        ROOT / "evidence/README.md",
+        ROOT / "evidence/course/hood-lyle/README.md",
         *ROOT.joinpath("brand").rglob("README.md"),
         ROOT / "libraries/README.md",
         ROOT / "libraries/boot/README.md",
@@ -20,12 +22,12 @@ def test_repository_markdown_links_resolve():
         ROOT / "projects/shore/README.md",
         ROOT / "projects/shore/API.md",
         ROOT / "projects/shore/web/README.md",
-        ROOT / "projects/shore/edge/README.md",
-        *ROOT.joinpath("reviews", "fleet_gcs").glob("*.md"),
-        *ROOT.joinpath("reviews", "sea_trials").glob("*.md"),
-        *ROOT.joinpath("projects").glob("*/cad/**/*.md"),
-        *ROOT.joinpath("projects").glob("*/analysis/**/*.md"),
-        *ROOT.joinpath("projects").glob("*/firmware/**/*.md"),
+        ROOT / "projects/shore/gateway/README.md",
+        *ROOT.joinpath("studies", "fleet").glob("*.md"),
+        *ROOT.joinpath("studies", "steering").glob("*.md"),
+        *ROOT.joinpath("projects").glob("**/cad/**/*.md"),
+        *ROOT.joinpath("projects").glob("**/analysis/**/*.md"),
+        *ROOT.joinpath("projects").glob("**/firmware/**/*.md"),
         ROOT / "projects/README.md",
         *ROOT.joinpath("docs").rglob("*.md"),
         *ROOT.joinpath("models").rglob("*.md"),
@@ -42,29 +44,6 @@ def test_repository_markdown_links_resolve():
             if not path.exists():
                 missing.append(f"{page.relative_to(ROOT)} -> {target}")
     assert not missing, "\n".join(missing)
-
-
-def test_generated_index_links_every_focused_requirement_page():
-    """Require the index to cover the available requirement articles."""
-    index = (ROOT / "docs/archive/requirements.md").read_text(encoding="utf-8")
-    links = set(re.findall(r"requirements/(requirements-[a-z]+\.md)", index))
-    pages = {
-        p.name for p in (ROOT / "docs/archive/requirements").glob("requirements-*.md")
-    }
-    assert links == pages
-
-
-def test_firmware_sequences_reach_both_publication_formats(rendered_site):
-    """Preserve native sequence views in both the blog import and the HTML page."""
-    for name in ("imports/docs/architecture.md", "architecture.html"):
-        page = (rendered_site / name).read_text(encoding="utf-8")
-        assert page.count("sequenceDiagram") == 6
-        assert "restoreKnownGoodLocally" in page
-        assert "sysml-view BlueDogScienceUpdates" not in page
-        assert "isolatePreviousOwner" not in page
-    assert "isolatePreviousOwner" in (
-        rendered_site / "archive/architecture.html"
-    ).read_text(encoding="utf-8")
 
 
 def test_rendered_internal_links_and_fragments_resolve(rendered_site):
@@ -112,10 +91,11 @@ def test_science_is_the_published_design(rendered_site):
     for page, prefix in [("requirements", "SC-"), ("validation-plan", "V-SC-")]:
         source = (pages / f"{page}.md").read_text(encoding="utf-8")
         assert "## Archived passage" not in source
-        archived = (pages / "archive" / f"{page}.md").read_text(encoding="utf-8")
         assert "sysml-report" not in source
-        assert "Gorge baseline" in archived
-        for number in range(1, 38):
+        from tools.boat_analysis.science import science_model
+        register = science_model().run_document_query("BlueDogScienceRequirements::Register")
+        for row in register:
+            number = int(row.cells[0][0].split("-")[1])
             assert f"{prefix}{number:03d}" in source
     architecture = (pages / "architecture.md").read_text(encoding="utf-8")
     assert "rotatingMast" in architecture and "labCarrier" in architecture
@@ -126,7 +106,7 @@ def test_science_is_the_published_design(rendered_site):
 
 
 def test_public_site_uses_only_the_science_manifest(tmp_path):
-    """Exercise the deployment build independently of the combined regression site."""
+    """Exercise the deployment build independently of the shared regression site."""
     from tools.publishing.build import build
 
     site = tmp_path / "science"
@@ -221,7 +201,8 @@ def check_public_site(site):
         ), page
         if page.name != "archive.md":
             assert "Gorge Challenge" not in article, page
-    assert (site / "assets/masthead.css").is_file()
+    for asset in ("masthead.css", "explorers.js", "science.js", "science.css"):
+        assert (site / "assets" / asset).is_file()
     for asset in ("blue-dog.svg", "blue-dog-small-on-blue.svg"):
         expected = (ROOT / "brand" / asset).read_bytes()
         assert (site / "assets" / asset).read_bytes() == expected

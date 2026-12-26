@@ -1,7 +1,7 @@
 // Delivered vessel state and reviewed intent share one station boundary on both hosts.
 // The simulator adapter receives a focus identifier but no navigation writes or
 // operational stores. All chart and inspector inputs arrive through snapshots.
-import { fleet as call } from "../station.js";
+import { fleet as call, stationNow } from "../station.js";
 import { posePanel } from "./telemetry-panel.js";
 import { mountPlotter } from "./plotter.js";
 import { science } from "../science.js";
@@ -585,12 +585,18 @@ function chooseGoal(o, quick = false, command = null) {
   const [lon_deg, lat_deg] = degrees(target);
   const refs = state.pin ? [pin(state.pin), pin(o)] : o.rev ? [pin(o)] : [];
   const loiter = command === "loiter" || o.kind === "Loiter";
+  const seconds = Number(o.deadlineSeconds || 0);
+  if (!Number.isSafeInteger(seconds) || seconds < 0) {
+    return notify("Enter a mission deadline in whole seconds");
+  }
+  const deadline = seconds ? stationNow() + seconds : undefined;
   reviewAction(
     loiter ? "loiter" : "objective",
     {
       lat_deg,
       lon_deg,
       ...(loiter ? { radius_m: o.radius, dwell_s: o.dwell } : {}),
+      ...(deadline === undefined ? {} : { mission_deadline_utc: deadline }),
     },
     refs,
     quick,
@@ -734,6 +740,7 @@ function summary(args) {
       : "",
     number(args.heading_deg) ? hdg(args.heading_deg) : "",
     number(args.rudder_rad) ? args.rudder_rad.toFixed(2) + " rad" : "",
+    number(args.mission_deadline_utc) ? "Mission deadline " + clock(args.mission_deadline_utc) + " UTC" : "",
   ]
     .filter(Boolean)
     .join(" · ");
@@ -874,6 +881,7 @@ function objectView(o) {
  ${state.pin ? `<div class="row"><small>Mission</small><b>${esc(state.pin.name)} · r${state.pin.rev}</b></div>` : ""}
  ${o.kind === "Loiter" ? `<div class="label" data-tip="Requested containment radius. The chart and controller may refuse a goal.">Radius</div>${choose("radius", o.radius, [20, 45, 90, 180], "m")}<div class="label" data-tip="Stay inside the selected radius continuously. Leaving the circle resets the timer.">Dwell · continuous</div>${choose("dwell", o.dwell, [5, 30, 120, 300], "s")}` : ""}
  ${point || quick ? "" : `<div class="stats">${cap("Vertices", geometry.n)}${o.kind === "Transect" ? cap("Length", fmt(geometry.len, 0) + " m") : cap("Area", fmt(geometry.area / 1e4, 2) + " ha")}</div>`}
+ ${edit && quick ? `<label class="label" data-tip="Optional mission deadline measured from review. A timed loiter returns after dwell.">Mission deadline (seconds)<input id="mission-deadline" type="number" min="1" step="1" placeholder="None" value="${esc(o.deadlineSeconds ?? "")}"></label>` : ""}
  ${action}</section>
  ${geometry.n ? `<section class="section"><small>Coordinates · WGS84</small>${o.points.map((pt, i) => `<div class="coord"><em>${pad(i + 1)}</em><time>${chart.geo(pt)}</time>${!edit && o.kind === "Transect" ? `<button class="mini" data-vertex="${i}" data-tip="Review navigation to this vertex">${icon("Site")}</button>` : ""}</div>`).join("")}</section>` : ""}
  ${
@@ -1190,6 +1198,8 @@ function observeInspector() {
     }
     if (e.target.id === "set-heading")
       $("#hdg-value").textContent = hdg(+e.target.value);
+    if (e.target.id === "mission-deadline" && o)
+      o.deadlineSeconds = e.target.value;
     if (e.target.id === "set-rudder")
       $("#rud-value").textContent = e.target.value + "°";
   };

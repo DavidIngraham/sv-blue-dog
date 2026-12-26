@@ -142,7 +142,7 @@ def run(args):
             [
                 Path(loop.__file__),
                 Path(navigation.__file__),
-                *sorted((loop.CRATE / "src").rglob("*.rs")),
+                *loop.solver_sources(),
                 *(
                     loop.CRATE / f
                     for f in ("Cargo.lock", "Cargo.toml", ".cargo/config.toml")

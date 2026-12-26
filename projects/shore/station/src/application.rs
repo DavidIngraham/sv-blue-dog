@@ -261,6 +261,13 @@ fn bind(ctx: &Context, id: &str, action: &str) -> Result<Value> {
     Ok(blue_edge::status_binding(e, v.sequence))
 }
 
+fn bind_intent(ctx: &Context, id: &str, intent: &Intent) -> Result<Value> {
+    let binding = bind(ctx, id, &intent.command)?;
+    let status = ctx.vessels[id].history.last().ok_or("no status")?;
+    blue_edge::admission::check_mission_deadline(ctx.now, status, &intent.args)?;
+    Ok(binding)
+}
+
 /// A null reason allows a review, never dispatch or execution. The host has
 /// already applied the principal's vessel scope. Endpoint and object checks
 /// belong to the subsequent review of a concrete intent.
@@ -466,7 +473,7 @@ impl Station {
                             || matches!(q.command.as_str(), "loiter" | "objective")),
                     "unexpected destinations",
                 )?;
-                if let Some(prev) = self.reviews.get(&q.id) {
+                if let Some(prev) = self.studies.get(&q.id) {
                     require(
                         prev.session == ctx.session
                             && prev.authority == ctx.binding()
@@ -478,7 +485,7 @@ impl Station {
                 }
                 let mut results = vec![];
                 for id in &q.targets {
-                    let binding = bind(ctx, id, &q.command).and_then(|b| {
+                    let binding = bind_intent(ctx, id, &q).and_then(|b| {
                         self.library
                             .check(ctx, &q.refs, std::slice::from_ref(id), false)?;
                         let destination = q.endpoint(id)?;
@@ -526,7 +533,7 @@ impl Station {
                     invalidated: false,
                 };
                 let value = review.view();
-                self.reviews.insert(review.intent.id.clone(), review);
+                self.studies.insert(review.intent.id.clone(), review);
                 Ok((value, vec![]))
             }
             "confirm" => {
@@ -535,7 +542,7 @@ impl Station {
                     "confirm binds the exact reviewed request",
                 )?;
                 let id = req["id"].as_str().ok_or("missing review identity")?;
-                let previous = self.reviews.get(id).ok_or("review required")?;
+                let previous = self.studies.get(id).ok_or("review required")?;
                 require(
                     previous.session == ctx.session
                         && previous.authority == ctx.binding()
@@ -556,7 +563,7 @@ impl Station {
                         continue;
                     }
                     let target = &result.vessel_id;
-                    let ready = bind(ctx, target, &review.intent.command).and_then(|b| {
+                    let ready = bind_intent(ctx, target, &review.intent).and_then(|b| {
                         require(
                             result.binding.as_ref() == Some(&b),
                             "recipient, chart, or command changed",
@@ -599,7 +606,7 @@ impl Station {
                 }
                 review.completed = Some(ctx.now);
                 let view = review.view();
-                self.reviews.insert(id.into(), review);
+                self.studies.insert(id.into(), review);
                 for task in &tasks {
                     self.interrupt(task);
                 }

@@ -5,28 +5,28 @@
 *.3mf binary
 *.pdf binary
 *.STEP -text
-/projects/hull/cad/PV2/*.step -text
-/projects/hull/cad/PV2/*.sc -text
-/projects/hull/cad/SC01/*.step -text
-/projects/hull/cad/SC01/**/*.sc -text
-/projects/hull/cad/SC01/Rudder/*.step -text
-/projects/hull/cad/SC01/*.csv text eol=lf
-/projects/hull/cad/K1/*.sc -text
-/projects/servo/cad/S1-*.sc -text
-/projects/wind/cad/W1G/DFM/*.sc -text
-/projects/wind/cad/W1G/*.step -text
-/projects/wind/cad/W1G/*.sc -text
-/projects/wind/cad/W1G/*.csv -text
-/projects/wind/cad/W1G/*.kicad_pcb -text
-/projects/hull/cad/PV1/*.step -text
-/projects/hull/cad/PV1/*.sc -text
-/projects/wind/cad/W1F/W1F-Tip.sc -text
-/projects/wind/cad/W1F/W1F-Tip.step -text
+/projects/vessel/assembly/cad/PV2/*.step -text
+/projects/vessel/assembly/cad/PV2/*.sc -text
+/projects/vessel/assembly/candidates/reference/cad/*.step -text
+/projects/vessel/assembly/candidates/reference/cad/**/*.sc -text
+/projects/vessel/assembly/candidates/reference/cad/Rudder/*.step -text
+/projects/vessel/assembly/candidates/reference/cad/*.csv text eol=lf
+/projects/vessel/assembly/cad/K1/*.sc -text
+/projects/vessel/actuation/servo/cad/S1-*.sc -text
+/projects/vessel/sensors/wind/cad/up/DFM/*.sc -text
+/projects/vessel/sensors/wind/cad/up/*.step -text
+/projects/vessel/sensors/wind/cad/up/*.sc -text
+/projects/vessel/sensors/wind/cad/up/*.csv -text
+/projects/vessel/sensors/wind/cad/up/*.kicad_pcb -text
+/projects/vessel/assembly/cad/PV1/*.step -text
+/projects/vessel/assembly/cad/PV1/*.sc -text
+/projects/vessel/sensors/wind/cad/down/W1F-Tip.sc -text
+/projects/vessel/sensors/wind/cad/down/W1F-Tip.step -text
 *.igs -text
 
 *.sysml text eol=lf
 *.py text eol=lf
-/projects/hull/analysis/head_flow.cpp text eol=lf
+/projects/vessel/assembly/analysis/head_flow.cpp text eol=lf
 *.json text eol=lf
 *.lock text eol=lf
 
@@ -40,15 +40,15 @@ evidence/vsp-geometry/*.vsp3 -text
 /libraries/failure-analysis/** -text
 
 # These two released layouts have JLC-layout.json hashes over CRLF bytes.
-/projects/ais/cad/node/Node_AIS.kicad_pcb text eol=crlf
-/projects/wind/cad/W1F/W1F_Wind.kicad_pcb text eol=crlf
+/projects/vessel/sensors/ais/cad/n1/Node_AIS.kicad_pcb text eol=crlf
+/projects/vessel/sensors/wind/cad/down/W1F_Wind.kicad_pcb text eol=crlf
 # W1F Fabrication.json also authenticates these exact checkout bytes.
-/projects/wind/cad/W1F/W1F_Wind.kicad_sch text eol=crlf
-/projects/wind/cad/W1F/Checks.json text eol=crlf
-/projects/wind/cad/W1F/JLC-BOM.csv text eol=crlf
-/projects/wind/cad/W1F/JLC-CPL.csv text eol=crlf
-/projects/wind/cad/W1F/Pin-one.csv text eol=crlf
-/projects/wind/cad/W1F/Assembly-options.csv text eol=crlf
+/projects/vessel/sensors/wind/cad/down/W1F_Wind.kicad_sch text eol=crlf
+/projects/vessel/sensors/wind/cad/down/Checks.json text eol=crlf
+/projects/vessel/sensors/wind/cad/down/JLC-BOM.csv text eol=crlf
+/projects/vessel/sensors/wind/cad/down/JLC-CPL.csv text eol=crlf
+/projects/vessel/sensors/wind/cad/down/Pin-one.csv text eol=crlf
+/projects/vessel/sensors/wind/cad/down/Assembly-options.csv text eol=crlf
 
 # Run the firmware cross-builds under Linux from this checkout.
 /libraries/boot/*.sh text eol=lf
@@ -56,8 +56,8 @@ evidence/vsp-geometry/*.vsp3 -text
 /tools/shore/*.sh text eol=lf
 *.bd02 binary
 *.npz binary
-/projects/sailing/src/columbia.rs text eol=lf
+/libraries/autonomy/src/columbia.rs text eol=lf
 /Cargo.lock text eol=lf
-/projects/wind/firmware/arm.sh text eol=lf
-/projects/ais/analysis/arm.sh text eol=lf
-/projects/servo/firmware/arm.sh text eol=lf
+/projects/vessel/sensors/wind/firmware/arm.sh text eol=lf
+/projects/vessel/sensors/ais/analysis/arm.sh text eol=lf
+/projects/vessel/actuation/servo/firmware/arm.sh text eol=lf

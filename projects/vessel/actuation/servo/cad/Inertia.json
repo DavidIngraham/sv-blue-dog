@@ -1,0 +1,420 @@
+{
+  "runtime": "df402e904b2d227aef4718b908adcf3630241706",
+  "tool": "solidcraft-cli 0.58.0",
+  "unit": "kg m^2",
+  "ratios": [
+    182.7763041556145,
+    99.02056917441533
+  ],
+  "inputs": {
+    "projects/vessel/actuation/servo/analysis/rotating.py": "f4b4ad3a36a27d8b99a331cebb48189ddc982794ff67267946e81393ca760513",
+    "projects/vessel/actuation/servo/cad/Mechanical-Checks.json": "94ba51d1efed216814b89def8ae762fb2b3373468e099e96e9a1d7edb983dc43",
+    "projects/vessel/assembly/candidates/reference/cad/Rudder/R1.sc": "1d83a2ecc507c8a5c57c7d0e02151b8e865612ecdb98ea75f1b7d97d5bc65a86",
+    "projects/vessel/actuation/servo/cad/S1-Rudder.sc": "0a4e4b09127cdb01e2181b8b1e104e775cd0d7d90e6f5f150ffcf19f2e49ef6a",
+    "projects/vessel/actuation/servo/cad/S1-Wing.sc": "7a31973472044014dc47ef0345d96a125315bbeaada9303cf6b7471dd36b13dd",
+    "projects/vessel/assembly/candidates/reference/cad/Radio.sc": "35e21d62ea6b20d3579915aa63b8327eaaf01a49b94ef04c617e5db5a38d22dc",
+    "projects/vessel/sensors/wind/cad/up/DFM/Stock.sc": "dcae1d784e20af5ef86fa50c35449a06caab7ce76d2a5b80ccd3cc743fb30606",
+    "projects/vessel/assembly/candidates/reference/cad/Rig960.sc": "82242d55da5161590a3b31bd6dd4fa08bc9743f9dc99d1734a686e7424ab5fdc",
+    "projects/vessel/assembly/candidates/reference/cad/Rig720.sc": "1cef3ffb4b5dc5ab77f51db8b1be2dfe2f68d926d0510a5c6a50806df82ee31e"
+  },
+  "components": {
+    "R1": {
+      "J": 0.0003683960777969315,
+      "grams": 291.7111534913811,
+      "meshes": [
+        {
+          "chordMm": 0.12,
+          "J": 0.0003681917748974491,
+          "maxBodyVolumeError": 0.016614456795291832,
+          "unresolvedLowerEstimateUpper": {}
+        },
+        {
+          "chordMm": 0.035,
+          "J": 0.0003683960777969315,
+          "maxBodyVolumeError": 0.004249347808221171,
+          "unresolvedLowerEstimateUpper": {}
+        }
+      ],
+      "bodies": 7
+    },
+    "Drive-Rudder": {
+      "J": 5.9049918217730515e-06,
+      "grams": 35.10504279493776,
+      "meshes": [
+        {
+          "chordMm": 0.12,
+          "J": 5.876849421852557e-06,
+          "maxBodyVolumeError": 0.038960698909344504,
+          "unresolvedLowerEstimateUpper": {
+            "S1-21 Output M3 0": [
+              4.28933158303371e-08,
+              4.6522492474419616e-08,
+              5.378084576258464e-08
+            ],
+            "S1-21 Output M3 1": [
+              4.289331583033744e-08,
+              4.6522492474419954e-08,
+              5.378084576258495e-08
+            ],
+            "S1-21 Output M3 2": [
+              4.2893315830337316e-08,
+              4.652249247441988e-08,
+              5.3780845762585024e-08
+            ],
+            "S1-21 Output M3 4": [
+              4.289331583033733e-08,
+              4.652249247441983e-08,
+              5.3780845762584825e-08
+            ],
+            "S1-21 Output M3 5": [
+              4.289331583033754e-08,
+              4.652249247442006e-08,
+              5.378084576258509e-08
+            ],
+            "SR-05 Clamp M4 0": [
+              4.4390143530525507e-07,
+              6.112845101408158e-07,
+              9.460506598119372e-07
+            ],
+            "SR-05 Clamp M4 1": [
+              4.4390143530525507e-07,
+              6.112845101408166e-07,
+              9.460506598119394e-07
+            ]
+          }
+        },
+        {
+          "chordMm": 0.035,
+          "J": 5.9049918217730515e-06,
+          "maxBodyVolumeError": 0.013455019256704448,
+          "unresolvedLowerEstimateUpper": {}
+        }
+      ],
+      "bodies": 10
+    },
+    "Drive-Wing": {
+      "J": 0.00016585826488648385,
+      "grams": 398.36542209135,
+      "meshes": [
+        {
+          "chordMm": 0.12,
+          "J": 0.00016551211018961807,
+          "maxBodyVolumeError": 0.04931924620240902,
+          "unresolvedLowerEstimateUpper": {
+            "S1-21 Output M3 0": [
+              6.441800072825986e-08,
+              6.986836750862748e-08,
+              8.07691010693627e-08
+            ],
+            "S1-21 Output M3 1": [
+              6.441800072825984e-08,
+              6.986836750862744e-08,
+              8.076910106936261e-08
+            ],
+            "S1-21 Output M3 2": [
+              6.441800072825992e-08,
+              6.986836750862754e-08,
+              8.07691010693628e-08
+            ],
+            "S1-21 Output M3 4": [
+              6.441800072825983e-08,
+              6.986836750862745e-08,
+              8.076910106936268e-08
+            ],
+            "S1-21 Output M3 5": [
+              6.441800072825987e-08,
+              6.986836750862749e-08,
+              8.076910106936273e-08
+            ]
+          }
+        },
+        {
+          "chordMm": 0.035,
+          "J": 0.00016585826488648385,
+          "maxBodyVolumeError": 0.016755689288544207,
+          "unresolvedLowerEstimateUpper": {}
+        }
+      ],
+      "bodies": 14
+    },
+    "Radio": {
+      "J": 0.0002484734042925427,
+      "grams": 49.2523118954612,
+      "meshes": [
+        {
+          "chordMm": 0.12,
+          "J": 0.00024848461239685067,
+          "maxBodyVolumeError": 0.20643082876442242,
+          "unresolvedLowerEstimateUpper": {
+            "FXP14 microcoax": [
+              1.2223039462096295e-06,
+              1.2223509004788507e-06,
+              1.2224448090172934e-06
+            ],
+            "FXP290 microcoax": [
+              1.22230394620963e-06,
+              1.2223509004788511e-06,
+              1.2224448090172938e-06
+            ],
+            "GH branch overmold": [
+              3.66316354667739e-08,
+              3.7614289897857986e-08,
+              3.957959876002614e-08
+            ],
+            "GH service bend": [
+              8.932940824701686e-07,
+              8.945400316748552e-07,
+              8.970319300842286e-07
+            ],
+            "LTE branch overmold": [
+              3.66316354667739e-08,
+              3.7614289897857986e-08,
+              3.957959876002614e-08
+            ],
+            "LTE data": [
+              1.8904934456486543e-07,
+              2.1822715836100714e-07,
+              2.765827859532905e-07
+            ],
+            "LoRa branch overmold": [
+              3.66316354667739e-08,
+              3.7614289897857986e-08,
+              3.957959876002614e-08
+            ],
+            "LoRa data": [
+              2.6261586707220924e-07,
+              3.0862122921822293e-07,
+              4.006319535102502e-07
+            ],
+            "Lower J1 arm": [
+              2.4360853142031285e-05,
+              2.4361197565305874e-05,
+              2.4361886411855052e-05
+            ],
+            "Lower J1 bend": [
+              7.60681852765846e-07,
+              7.609166259805368e-07,
+              7.613861724099187e-07
+            ],
+            "Lower J1 solder": [
+              3.7864847724650326e-07,
+              3.787149382674085e-07,
+              3.7884786030921896e-07
+            ],
+            "Mast jacket": [
+              2.5763177192884844e-06,
+              2.6193182687344947e-06,
+              2.705319367626516e-06
+            ],
+            "N1 data": [
+              1.1272379034524373e-06,
+              1.410945674404632e-06,
+              1.9783612163090217e-06
+            ],
+            "N1 lead": [
+              1.1686653494645475e-06,
+              1.168807191554734e-06,
+              1.169090875735107e-06
+            ],
+            "Upper J1 arm": [
+              2.091597288038938e-05,
+              2.091631730366397e-05,
+              2.0917006150213148e-05
+            ],
+            "Upper J1 bend": [
+              6.621203820926925e-07,
+              6.623551553073834e-07,
+              6.628247017367653e-07
+            ],
+            "Upper J1 solder": [
+              2.711540508866397e-07,
+              2.7118784353273776e-07,
+              2.7125542882493396e-07
+            ]
+          }
+        },
+        {
+          "chordMm": 0.035,
+          "J": 0.0002484734042925427,
+          "maxBodyVolumeError": 0.07892812638065949,
+          "unresolvedLowerEstimateUpper": {
+            "FXP14 microcoax": [
+              1.2223039462096295e-06,
+              1.2223509004788507e-06,
+              1.2224448090172934e-06
+            ],
+            "FXP290 microcoax": [
+              1.22230394620963e-06,
+              1.2223509004788511e-06,
+              1.2224448090172938e-06
+            ],
+            "Lower J1 arm": [
+              2.4360853142031285e-05,
+              2.4361197565305874e-05,
+              2.4361886411855052e-05
+            ],
+            "Lower J1 bend": [
+              7.60681852765846e-07,
+              7.609166259805368e-07,
+              7.613861724099187e-07
+            ],
+            "Lower J1 solder": [
+              3.7864847724650326e-07,
+              3.787149382674085e-07,
+              3.7884786030921896e-07
+            ],
+            "N1 lead": [
+              1.1686653494645475e-06,
+              1.168807191554734e-06,
+              1.169090875735107e-06
+            ],
+            "Upper J1 arm": [
+              2.091597288038938e-05,
+              2.091631730366397e-05,
+              2.0917006150213148e-05
+            ],
+            "Upper J1 bend": [
+              6.621203820926925e-07,
+              6.623551553073834e-07,
+              6.628247017367653e-07
+            ],
+            "Upper J1 solder": [
+              2.711540508866397e-07,
+              2.7118784353273776e-07,
+              2.7125542882493396e-07
+            ]
+          }
+        }
+      ],
+      "bodies": 37
+    },
+    "W1G-Stock": {
+      "J": 0.00039048941142080665,
+      "grams": 150.06034907855056,
+      "meshes": [
+        {
+          "chordMm": 0.12,
+          "J": 0.0003901994776727257,
+          "maxBodyVolumeError": 0.035210207726563914,
+          "unresolvedLowerEstimateUpper": {
+            "Headed reflector post": [
+              4.8431179739635223e-39,
+              9.061499802118134e-08,
+              2.718449940635441e-07
+            ]
+          }
+        },
+        {
+          "chordMm": 0.035,
+          "J": 0.00039048941142080665,
+          "maxBodyVolumeError": 0.009186785560179489,
+          "unresolvedLowerEstimateUpper": {}
+        }
+      ],
+      "bodies": 17
+    },
+    "Rig960": {
+      "J": 0.009695409558698444,
+      "grams": 1404.831829509756,
+      "meshes": [
+        {
+          "chordMm": 0.045,
+          "J": 0.009695302162538276,
+          "maxBodyVolumeError": 0.07866294080023395,
+          "unresolvedLowerEstimateUpper": {
+            "Lower continuation": [
+              1.2365798978919356e-05,
+              1.2365973811424291e-05,
+              1.2366323476434166e-05
+            ],
+            "Upper continuation": [
+              1.068709833099671e-05,
+              1.0687274315418953e-05,
+              1.0687626284263439e-05
+            ]
+          }
+        },
+        {
+          "chordMm": 0.012,
+          "J": 0.009695409558698444,
+          "maxBodyVolumeError": 0.00920728922672076,
+          "unresolvedLowerEstimateUpper": {}
+        }
+      ],
+      "bodies": 13
+    },
+    "Rig720": {
+      "J": 0.007273614176313212,
+      "grams": 1061.1269388603232,
+      "meshes": [
+        {
+          "chordMm": 0.045,
+          "J": 0.0072735078156873825,
+          "maxBodyVolumeError": 0.07807898640418098,
+          "unresolvedLowerEstimateUpper": {
+            "Lower continuation": [
+              2.036860630604622e-06,
+              2.0368894285372795e-06,
+              2.0369470244025954e-06
+            ],
+            "Lower hairpin": [
+              3.2524595007030355e-06,
+              3.29707998220036e-06,
+              3.3863209451950096e-06
+            ],
+            "Lower return": [
+              2.671169029856732e-06,
+              2.671249925039964e-06,
+              2.6714117154064278e-06
+            ],
+            "Upper continuation": [
+              1.7488271639121537e-06,
+              1.7488559618448115e-06,
+              1.7489135577101275e-06
+            ],
+            "Upper hairpin": [
+              2.6724192969934533e-06,
+              2.717039778490778e-06,
+              2.8062807414854287e-06
+            ],
+            "Upper return": [
+              2.0686375138662466e-06,
+              2.0687195609667848e-06,
+              2.068883655167861e-06
+            ]
+          }
+        },
+        {
+          "chordMm": 0.012,
+          "J": 0.007273614176313212,
+          "maxBodyVolumeError": 0.00973220122036722,
+          "unresolvedLowerEstimateUpper": {}
+        }
+      ],
+      "bodies": 17
+    }
+  },
+  "output": {
+    "Rig960": {
+      "wing": 0.010500230639298277,
+      "helm": 0.0003743010696187045
+    },
+    "Rig720": {
+      "wing": 0.008078435256913045,
+      "helm": 0.0003743010696187045
+    }
+  },
+  "accepted": false,
+  "assumptions": [
+    "Rigid design solids from Rig960 or Rig720, including their X members, no water uptake",
+    "Radio.sc and W1G-Stock weighted solid envelopes, positional offsets from the production assembly",
+    "Volume discrepancy over 2% uses exact centroid and uniform block with point and range bounds",
+    "Reflected pinion and flange bolts at the square of the wheel to pinion ratio"
+  ],
+  "exclusions": [
+    "Stationary cases and PCBs",
+    "Rotor and REV internals remain in the motor surrogate",
+    "Bearing inner rings and slip-ring rotor absent from output J",
+    "Unassigned wire, resin, paint and other provisions"
+  ]
+}

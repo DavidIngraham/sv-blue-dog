@@ -3,16 +3,16 @@
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { createHash } from "node:crypto";
-import { engine } from "../../../sailing/replay/engine.mjs";
+import { engine } from "../../../simulation/replay/engine.mjs";
 
 export async function verifyGuidance(cartridge) {
   const data = JSON.parse(readFileSync(cartridge));
   const sim = await engine(Buffer.from(data.wasm, "base64"));
-  const load = "projects/hull/cad/SC01/Checks.json";
+  const load = "projects/vessel/assembly/candidates/reference/cad/Checks.json";
   const ledger = readFileSync(load, "utf8").replaceAll("\r\n", "\n");
   const expected = JSON.parse(ledger);
   const hash = createHash("sha256").update(ledger).digest("hex");
-  const inertia = JSON.parse(readFileSync("projects/servo/cad/Inertia.json"))
+  const inertia = JSON.parse(readFileSync("projects/vessel/actuation/servo/cad/Inertia.json"))
     .output.Rig960;
   assert.equal(
     data.renderer.production.normal.bodies,
@@ -49,7 +49,7 @@ export async function verifyGuidance(cartridge) {
   const end = Object.values(data.jobs)
     .at(-1)
     .reach.region.origin.map((coord, i) => coord - job.reach.region.origin[i]);
-  const far = sim.objective(end, true);
+  const far = sim.objective(end, true, 900_000);
   assert.equal(far.permitted, false);
   assert.equal(
     far.reason,
@@ -67,7 +67,7 @@ export async function verifyGuidance(cartridge) {
   assert.equal(sailing.ns, at.ns + 10e9);
   assert.deepEqual(sailing.geography.route[1], target);
   assert(sailing.p[0] > at.p[0] && remaining(sailing) < remaining(at));
-  const home = sim.objective([0, 0], true);
+  const home = sim.objective([0, 0], true, null, true);
   assert(home.permitted);
   assert.deepEqual(home.home, []);
   assert.deepEqual(home.route.at(-1), [0, 0]);

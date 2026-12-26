@@ -8,7 +8,7 @@ mkdir -p "$out"
 target=thumbv6m-none-eabi
 args=(--locked --release -p blue-n1 --features probe --target "$target" --bin n1-queued)
 cargo clippy "${args[@]}" -- -D warnings
-cargo rustc "${args[@]}" -- -C link-arg=-Tprojects/ais/firmware/queued.x
+cargo rustc "${args[@]}" -- -C link-arg=-Tprojects/vessel/sensors/ais/firmware/queued.x
 elf="$CARGO_TARGET_DIR/$target/release/n1-queued"
 arm-none-eabi-size "$elf"
 arm-none-eabi-objcopy -O binary "$elf" "$out/n1-queued.bin"

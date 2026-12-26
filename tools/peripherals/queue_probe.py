@@ -17,7 +17,14 @@ import struct
 import unicorn as u
 from unicorn import arm_const as arm
 
-from projects.ais.analysis.arm_probe import DATA, RAM, ROM, SP, STOP, WORK
+from projects.vessel.sensors.ais.analysis.arm_probe import (
+    DATA,
+    RAM,
+    ROM,
+    SP,
+    STOP,
+    WORK,
+)
 from tools.peripherals.probe import ACQUISITION
 
 QUEUE = RAM + 4096
@@ -25,18 +32,18 @@ OUTPUT = RAM + 12288
 CEILING = 150_000
 SOURCES = (
     "Cargo.lock",
-    "projects/ais/firmware/Cargo.toml",
-    "projects/ais/firmware/src/bin/queued.rs",
-    "projects/ais/firmware/queued.x",
-    "projects/ais/firmware/src/lib.rs",
-    "projects/ais/firmware/src/service.rs",
-    "projects/ais/firmware/src/link.rs",
-    "projects/ais/firmware/receiver.c",
-    "projects/ais/firmware/receiver.h",
+    "projects/vessel/sensors/ais/firmware/Cargo.toml",
+    "projects/vessel/sensors/ais/firmware/src/bin/queued.rs",
+    "projects/vessel/sensors/ais/firmware/queued.x",
+    "projects/vessel/sensors/ais/firmware/src/lib.rs",
+    "projects/vessel/sensors/ais/firmware/src/service.rs",
+    "projects/vessel/sensors/ais/firmware/src/link.rs",
+    "projects/vessel/sensors/ais/firmware/receiver.c",
+    "projects/vessel/sensors/ais/firmware/receiver.h",
     "tools/peripherals/queue.sh",
     "tools/peripherals/probe.py",
     "tools/peripherals/queue_probe.py",
-    "projects/ais/analysis/arm_probe.py",
+    "projects/vessel/sensors/ais/analysis/arm_probe.py",
 )
 
 

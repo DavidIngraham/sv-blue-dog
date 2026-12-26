@@ -1,0 +1,38 @@
+[package]
+name = "blue-vc1-bench"
+version.workspace = true
+edition.workspace = true
+publish.workspace = true
+
+[features]
+default = []
+host = ["dep:blue-edge","dep:serde_json"]
+u575 = ["dep:cortex-m", "dep:cortex-m-rt"]
+
+[dependencies]
+blue-sailing = { path = "../../../../simulation", default-features = false, features = ["drive-health"] }
+blue-n1 = { path = "../../../sensors/ais/firmware" }
+blue-wind = { path = "../../../sensors/wind/firmware" }
+blue-s1 = { path = "../../../actuation/servo/firmware" }
+cortex-m = { workspace = true, optional = true }
+cortex-m-rt = { workspace = true, optional = true }
+blue-edge = { path = "../../../../shore/gateway", optional = true }
+serde_json = { version = "1", optional = true }
+
+[[bin]]
+name = "vc1-dry"
+path = "src/bin/dry.rs"
+required-features = ["u575"]
+test = false
+
+[[bin]]
+name = "vc1-trace"
+path = "src/bin/trace.rs"
+required-features = ["host"]
+test = false
+
+[[bin]]
+name = "vc1-station"
+path = "src/bin/station.rs"
+required-features = ["host"]
+test = false

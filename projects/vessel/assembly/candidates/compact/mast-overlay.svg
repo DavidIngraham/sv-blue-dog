@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="297mm" height="210mm" viewBox="0 0 297 210">
+<title>Blue Dog • S1 wing cartridge and hatch outline • A4 actual size</title>
+<desc>Cut the outer mast hatch rectangle and the small window at the shaft centre. Rotate the whole cutout flat on the station sheet. The tub, bolt centres, pinion and three cable exits move together.</desc>
+<style>
+text{font:3.6px Arial,sans-serif;fill:#183746}.head{font-size:7.4px;font-weight:bold}
+.tag{font-size:3.2px;font-weight:bold;letter-spacing:.5px;fill:#006c62}.small{font-size:3.2px}
+.bold{font-weight:bold}.guide{fill:none;stroke:#7794a0;stroke-width:.35;stroke-dasharray:2 1}
+</style>
+<rect width="297" height="210" fill="white"/>
+<text x="10" y="11" class="tag">BLUE DOG    /    02    S1 CUTOUT     •     PLAN    /    mm</text>
+<text x="10" y="21" class="head">Turn the whole cartridge about the mast axis</text>
+<text x="10" y="29">Cut around the black outline and open the small white centre circle. Keep the printed face up. A transparent sheet makes overlaps easier to see.</text>
+<rect x="68" y="44" width="161" height="120" fill="#f6faf9" stroke="#122d3b" stroke-width=".45"/>
+<text x="148.5" y="52" class="tag" text-anchor="middle">S1    /    HATCH RIM    161 × 120    /    MOTOR SIDE   →</text>
+<rect x="80" y="56" width="137" height="96" class="guide"/>
+<rect x="83" y="59" width="131" height="90" fill="#d9efe9" stroke="#007568" stroke-width=".55"/>
+<path d="M68 104H229M128 44V164" class="guide"/>
+<g stroke="#123c4b" stroke-width=".5" fill="white">
+<circle cx="89" cy="65" r="2.25"/><circle cx="208" cy="65" r="2.25"/>
+<circle cx="89" cy="143" r="2.25"/><circle cx="208" cy="143" r="2.25"/>
+</g>
+<text x="96" y="66" class="small">Check tool access at all four mounts</text>
+<circle cx="128" cy="104" r="31" fill="#fff" stroke="#006c62" stroke-width=".55"/>
+<circle cx="128" cy="104" r="20" fill="#b3ddd5" stroke="#006c62" stroke-width=".4"/>
+<path d="M128 73V135M97 104H159" class="guide"/>
+<circle cx="128" cy="104" r="4.5" fill="white" stroke="#143947" stroke-width=".55"/>
+<text x="128" y="94" text-anchor="middle" class="tag">MAST</text>
+<text x="128" y="115" text-anchor="middle" class="small">Align cross</text>
+<text x="128" y="130" text-anchor="middle" class="small">Ø62 upper bearing</text>
+<circle cx="180" cy="104" r="5" fill="#fff" stroke="#006c62" stroke-width=".5"/>
+<path d="M173 104h14M180 97v14" stroke="#006c62" stroke-width=".4"/>
+<text x="180" y="94" class="tag" text-anchor="middle">PINION</text>
+<text x="180" y="116" text-anchor="middle">52 from shaft</text>
+<g stroke="#b45728" stroke-width="1.2"><path d="M211 89h6M211 104h6M211 119h6"/></g>
+<text x="197" y="104" transform="rotate(-90 197 104)" text-anchor="middle" style="fill:#91441a">Three cable exits</text>
+<text x="148.5" y="144" class="bold" text-anchor="middle">Tub   131 × 90</text>
+<text x="148.5" y="159" class="small" text-anchor="middle">Dashed opening   137 × 96     •     Packaging only</text>
+<text x="10" y="81" class="tag">01    FORWARD</text>
+<text x="10" y="89">At +105, point the motor</text><text x="10" y="95">toward the bow.</text>
+<text x="10" y="114" class="tag">02    AFT</text>
+<text x="10" y="122">At +165, rotate 180°.</text><text x="10" y="128">Trace the new rim.</text>
+<text x="235" y="81" class="tag">03    CHECK</text>
+<text x="235" y="89">Can the cable tails turn?</text><text x="235" y="95">Can a driver reach?</text>
+<text x="235" y="101">Can the tub lift free?</text>
+<text x="235" y="114" class="tag">04    LIMIT</text>
+<text x="235" y="122">Try +45. Inspect the</text><text x="235" y="128">overlap at the lab.</text>
+<text x="10" y="178">Reference S1 and SC-01 dimensions. The two final mounting patterns belong on separate candidate saddles. Keep the finished installation fixed.</text>
+<text x="10" y="186">This projection omits the rotating wing, harness bends, laminate thickness, gasket compression and load deflection.</text>
+<text x="10" y="201" class="tag">A4   /   PRINT AT 100%   /   NO DRILLING</text>
+<path d="M186 197v5m0 -2.5h100m0 -2.5v5" fill="none" stroke="#183746" stroke-width=".42"/>
+<text x="236" y="196" class="small" text-anchor="middle">Verify 100 mm</text>
+</svg>

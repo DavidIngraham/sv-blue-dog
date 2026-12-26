@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>W1F • Desktop flow stand</title>
+<style>
+body{margin:auto;max-width:960px;padding:25px;background:#f4f6f2;color:#163842;font:16px/1.5 system-ui}h1,h2{letter-spacing:-.04em;line-height:1.12}h1{font-size:34px}small,b{color:#006862}section{background:white;border:1px solid #ccdbd7;border-radius:14px;margin:18px 0;padding:18px}svg{width:100%;font:15px system-ui}text{fill:#163842}label{display:inline-block;margin:8px 30px 8px 0}input{display:block;accent-color:#007672;width:175px}article{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:10px}article div{background:#e7f2ef;padding:12px;border-radius:8px}strong{display:block;font-size:24px}p{max-width:82ch}a{color:#006862} @media print{input{display:none}}
+</style>
+<small>BLUE DOG &nbsp; / &nbsp; W1F • CONCEPT STUDY</small>
+<h1>A desktop wind comparator</h1><p><a href="../cad/Workshop.pdf">Open the hand-indexed workshop drawings</a></p>
+<p>Pull air through a straight test section. Exchange the two heads at one location and rotate each around the centre of its acoustic gap. Dimensions below are starting points for a mock-up.</p>
+<section>
+<svg viewBox="0 0 940 360" role="img" aria-label="Side section of a suction tunnel with screens, contraction, exchangeable sensor, and downstream fan">
+<defs><pattern id="grid" width="6" height="6" patternUnits="userSpaceOnUse"><path d="M0 0H6V6" stroke="#599a90" fill="none"/></pattern></defs>
+<path d="M35 37H210 C320 37 340 103 460 103 H880 V237 H460 C340 237 320 303 210 303 H35" stroke="#184754" fill="#eef7f5" stroke-width="3"/>
+<path d="M52 38H90V302H52Z M121 38H126V302H121Z M161 38H166V302H161Z" fill="url(#grid)" stroke="#438f87"/>
+<g fill="none" stroke="#57a9a2" stroke-width="2"><path d="M8 88 H210 C330 88 340 130 460 130H786 M8 170H521 M8 252 H210 C330 252 340 210 460 210H786"/><path d="M505 164l16 6-16 6M770 124l16 6-16 6M770 204l16 6-16 6"/></g>
+<g fill="#d07631"><rect x="580" y="151" width="30" height="10" rx="2"/><path d="M594 161h2v19h-2zM580 180h30v4h-30zM592 184h6v70h-6zM561 254h68v9h-68z"/></g>
+<path d="M847 107v126m-17-121l34 116m-34 0l34-116" stroke="#184754" stroke-width="7"/>
+<text x="32" y="24">Honeycomb + screens</text><text x="280" y="36">Smooth contraction</text>
+<text x="469" y="65">Removable clear roof</text><text x="742" y="65">Isolated fan</text>
+<text x="639" y="163">Flow →</text><text x="462" y="291">Indexed rotation below floor</text>
+<text x="34" y="335">260 mm</text><text x="274" y="335">380 mm</text><text x="472" y="335">400 mm test section</text><text x="753" y="335">200 mm + fan</text>
+</svg>
+<small>Side view • indicative proportions at 200 mm • add a transition to match the fan inlet if needed</small>
+<h2>Size the passage</h2>
+<label>Square side <b id="widthLabel"></b><input type="range" id="side" min="150" max="300" step="10" value="200"></label>
+<label>Wind speed <b id="speedLabel"></b><input type="range" id="speed" min="1" max="20" step="1" value="5"></label>
+<label>Stem diameter <b id="stemLabel"></b><input type="range" id="stem" min="5" max="20" step="1" value="16"></label>
+<article id="stats"></article>
+<p id="note"></p>
+<small>Volume flow = square area × mean speed. Dynamic pressure = ½ρV² at an assumed density of 1.2 kg/m³. This is a pressure scale, not the fan static pressure specification. Check the fan curve against actual duct losses.</small>
+</section>
+<section><h2>Build in stages</h2>
+<ol><li>Use a guarded variable fan downstream. Try straight rails, a removable clear roof and a sealed rotary insert first. Add honeycomb with cells about 6 mm across and 45 mm long, then two separated removable mesh screens. Keep inlet and exhaust apart.</li>
+<li>Mark a 3 × 3 grid at −40, 0 and +40 mm across and vertically. Traverse the empty test plane with a small probe. The Calypso can screen gross gradients if a probe is unavailable. Check flow direction as well as speed. Repeat with a second fan setting.</li>
+<li>Align both acoustic centres at mid-height, about 200 mm beyond the contraction. Fit separate keyed adapters. Keep the other head out of the air stream and powered off. Set the same physical zero with an alignment bar.</li>
+<li>Record Calypso, W1F, Calypso at each speed. At 5 m/s start with 12 yaw angles at 30° spacing. Repeat the sweep in reverse. Compare the common-frame vectors and keep a count of every missing or rejected second. Verify the wind-from versus flow-to convention first.</li>
+<li>Repeat one point with altered wall spacing or in an open jet. A change can indicate confinement or acoustic reflections. Record fan-on vibration and silent-drive signals. Verify the fixture again after any change.</li></ol>
+<p>Limit the first build to 2–5 m/s. A wider passage needs a larger inlet and potentially longer contraction. The sketch does not resize these lengths. At larger sizes reassess flow quality, support clearance and fan matching.</p>
+<small>Envelope inputs from the <a href="../../../projects/vessel/sensors/wind/cad/basis/W1E/Masthead.md">29 mm masthead study</a> and <a href="https://www.calypsoinstruments.com/web/content/68779">Portable Mini data sheet</a>. The layout follows the <a href="https://www.grc.nasa.gov/www/k-12/WindTunnel/wandering_windtunnel.html">NASA educational tunnel</a> approach. This worksheet estimates geometry and throughput only.</small></section>
+<script>
+const el=id=>document.getElementById(id)
+function draw(){
+const w=+el('side').value,v=+el('speed').value,d=+el('stem').value,q=w*w*v/1e6
+el('widthLabel').textContent=w+' mm'
+el('speedLabel').textContent=v+' m/s'
+el('stemLabel').textContent=d+' mm'
+const fraction=h=>100*(43*h+d*(w-h)/2)/(w*w)
+el('stats').innerHTML=[['Inlet side',2*w+' mm'],['Throughput',Math.round(q*3600)+' m³/h'],['Airflow',Math.round(q*2118.88)+' CFM'],['Dynamic pressure',(.6*v*v).toFixed(1)+' Pa'],['W1F envelope',fraction(52.1).toFixed(1)+'%'],['Calypso envelope',fraction(47).toFixed(1)+'%']].map(([k,x])=>'<div>'+k+'<strong>'+x+'</strong></div>').join('')
+el('note').textContent='At this setting the air moves '+q.toFixed(3)+' m³/s. The percentages treat each head as a solid rectangle plus a stem to the floor. Real heads have open gaps. These are screening estimates, not corrections for flow acceleration.'
+}
+document.querySelectorAll('input').forEach(x=>x.oninput=draw);draw()
+</script></html>

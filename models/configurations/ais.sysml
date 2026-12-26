@@ -26,10 +26,10 @@ package BlueDogAisConfiguration {
         attribute radioCount : Integer = SequenceFunctions::size(channelMHz);
     }
     part primaryStudy {
-        doc /* IC-01 continuous receive screen with its original 90 percent conversion estimate, 2026-12-13. USD single-unit
+        doc /* Bench comparison for continuous receive with a 90 percent conversion estimate, 2026-12-13. USD single-unit
          * listings excluding shipping, tax and shared antenna. Component values
          * are partial. No measured installation or approved cost or power limit.
-         * Source links and test conditions in docs/reference/sensing-configurations.md. */
+         * See the N1 receiver bench study for test conditions. */
         ref part selected = n1;
         ref part benchmark = dualReceiver;
         attribute referenceProduct : String = "Quark QK-A024";

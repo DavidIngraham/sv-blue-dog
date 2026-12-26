@@ -172,13 +172,102 @@ package BlueDogCommandBoundary {
         flow impose from instruments.conditions to plant.conditions;
         flow inspect from plant.truth to instruments.truth;
     }
-    part def VirtualEndpoint :> Endpoint { port model : ~Experiment; }
+    item def DatalinkFrame {
+        doc /* Opaque transport bytes. Preserve enrollment, signatures, task identity
+         * and frame encoding. Arrival is transport evidence only. */
+        attribute octets : Integer [1..*];
+    }
+    port def RadioEndpoint {
+        out item tx : DatalinkFrame;
+        in item rx : DatalinkFrame;
+    }
+    interface def SimulatedHop {
+        end endpoint : RadioEndpoint;
+        end transport : ~RadioEndpoint;
+        flow transmit from endpoint.tx to transport.tx;
+        flow receive from transport.rx to endpoint.rx;
+    }
+    item def DeviceInputs {
+        doc /* Local monotonic time, physical device captures and interlock signals
+         * in the documented MCU interface units. No recording limit or plant truth. */
+        attribute captureUs : Integer;
+        attribute samples : Integer [0..*];
+    }
+    item def DeviceOutputs {
+        doc /* Timestamped requests to modeled hardware. Actual response returns
+         * through observations, independently of the requested output. */
+        attribute issuedUs : Integer;
+        attribute values : Integer [0..*];
+    }
+    port def DeviceHal {
+        in item inputs : DeviceInputs;
+        out item outputs : DeviceOutputs;
+    }
+    interface def SimulatedDeviceIo {
+        end firmware : DeviceHal;
+        end plant : ~DeviceHal;
+        flow observe from plant.inputs to firmware.inputs;
+        flow actuate from firmware.outputs to plant.outputs;
+    }
+    item def HeadRequest {
+        doc /* UART command 7, normal receiver assignment. Send A5, command and
+         * its complement. Only one acquisition may own a pending reply. */
+        attribute command : Integer;
+    }
+    item def HeadReply {
+        doc /* Little-endian W1F1 header with sequence, wrapping acquisition
+         * microseconds, command echo, status and CRC. Rejection ends after
+         * 32 bytes. Valid command 7 adds AC, DB, AD, CB in head axes (m/s),
+         * spread and peak (microseconds) and an independent payload CRC.
+         * Require current boot and request, both checksums and a timely
+         * reply. A missing or invalid reply cannot refresh the wind estimate. */
+        attribute octets : Integer [32..60];
+    }
+    port def WindClient {
+        out item request : HeadRequest;
+        in item reply : HeadReply;
+    }
+    interface def WindSerial {
+        end controller : WindClient;
+        end head : ~WindClient;
+        flow trigger from controller.request to head.request;
+        flow report from head.reply to controller.reply;
+    }
+    part def SimulationStation :> Station { port radio : RadioEndpoint; }
+    part def VirtualEndpoint :> Endpoint {
+        port radio : RadioEndpoint;
+        port vesselHal : DeviceHal;
+        port windBus : WindClient;
+    }
     part def SimulatedPath :> ControlPath {
-        doc /* Fresh local status and the onboard preview govern the simulated
-         * endpoint. Scenario selection has no route to the station signer. */
+        doc /* Target architecture. The inherited application exchanges are
+         * realized over these independent endpoints. The transport models
+         * Cat-M and LoRa delivery without issuing commands or accepting them
+         * on behalf of a participant. The plugin controls the experiment. */
+        part redefines station : SimulationStation;
         part redefines craft : VirtualEndpoint;
-        part simulator { port controls : Experiment; }
-        interface experiment : VirtualEnvironment connect simulator.controls to craft.model;
+        part plugin { port experiment : Experiment; }
+        part simulator {
+            port controls : ~Experiment;
+            port shoreRadio : ~RadioEndpoint;
+            port vesselRadio : ~RadioEndpoint;
+            port vesselIo : ~DeviceHal;
+            port windIo : ~DeviceHal;
+        }
+        part windHead {
+            doc /* Select the behavioral model, host firmware, emulated MCU
+             * or an inhibited hardware fixture per peripheral instance.
+             * Firmware and target timing credit are separate. The board
+             * owns its HAL and UART reply. W1G is the first such substitution. */
+            port hal : DeviceHal;
+            port uart : ~WindClient;
+        }
+        interface experiment : VirtualEnvironment connect plugin.experiment to simulator.controls;
+        interface shoreHop : SimulatedHop connect station.radio to simulator.shoreRadio;
+        interface vesselHop : SimulatedHop connect craft.radio to simulator.vesselRadio;
+        interface flightDevices : SimulatedDeviceIo connect craft.vesselHal to simulator.vesselIo;
+        interface windDevices : SimulatedDeviceIo connect windHead.hal to simulator.windIo;
+        interface windSerial : WindSerial connect craft.windBus to windHead.uart;
     }
 
     item def ChartRevision {
@@ -246,8 +335,6 @@ package BlueDogCommandBoundary {
          * motion behind a pending stop and replay stale work after reconnection.
          * Verify Abort wins over Hold and other hulls keep their eligible work.
          * Tie report times with matching and conflicting identities, then omit one. */
-        attribute implementation : String = "projects/shore/station/src/application.rs";
-        attribute exercise : String = "projects/shore/server/tests/fleet.py";
     }
 
     requirement localAcceptance : ShoreAccess :> shoreAccess {
@@ -270,8 +357,6 @@ package BlueDogCommandBoundary {
          * Verify stop acceptance without fresh position or wind, at low energy
          * and during return. Retry stale steering and Hold after Abort. Verify
          * retained inhibition and no spontaneous restart or passage completion. */
-        attribute implementation : String = "projects/shore/edge/src/lib.rs";
-        attribute exercise : String = "projects/shore/edge/tests/edge.rs";
     }
 
     requirement operatorFeedback : ShoreAccess :> shoreAccess {
@@ -291,8 +376,6 @@ package BlueDogCommandBoundary {
          * rejection and loss while switching focus and replay. Interrupt a
          * passage, withhold the receipt through expiry and reconnect. Confirm
          * the correct target and no false application, task renewal or restart. */
-        attribute implementation : String = "projects/shore/web/ops/fleet.js";
-        attribute exercise : String = "projects/shore/web/tests/pages.mjs";
     }
 
     requirement virtualReadiness : ShoreAccess :> shoreAccess {
@@ -304,11 +387,13 @@ package BlueDogCommandBoundary {
          * telemetry confer authority. Reject attempts to supply a permit. The browser
          * visitor acts as an operator within this session alone. Isolate
          * virtual identity, keys, journal, time and truth from the field station.
-         * Free sailing shall use the same command and sensor interfaces without
-         * a trial deadline. The trial clock and run controls stay in the simulator.
-         * Only an explicitly timed exercise provisions a mission deadline and
-         * automatic return after dwell. A free-sailing loiter remains active until
-         * superseded, stopped or withdrawn by onboard protection. */
+         * A recording cutoff shall stop the harness alone. The vessel receives
+         * monotonic time from its device clock and obtains a mission deadline only
+         * through an admitted objective or loiter command. On a timed loiter the
+         * deadline reserves time for return after dwell. A loiter without a deadline
+         * stays active until superseded, stopped or withdrawn by onboard protection.
+         * Inject faults through simulated device inputs. The fixture shall not write
+         * controller latches, retained records, route intent or operational status. */
     }
     satisfy virtualReadiness by SimulatedPath::craft;
     verification isolateDemo : VerifyShoreAccess {
@@ -316,11 +401,16 @@ package BlueDogCommandBoundary {
         doc /* Exercise successful nominal motion and missing, stale, wrong-epoch and
          * inhibited state. Try client permission injection in both demonstration
          * adapters. Refuse simulator entry and synthetic credentials in production.
-         * Compare free sailing and a timed exercise on the same vessel and chart.
+         * Replay the same configuration, clock, sensor and command sequence with
+         * two recording cutoffs. Through the shared interval require identical
+         * decisions, estimates, actuator output and reported vessel state.
+         * Vary a signed mission deadline independently and exercise rejection.
          * Verify command delivery, containment, interruption and renewed objective.
-         * Challenge an expired chart and an insufficient return energy budget. */
-        attribute implementation : String = "projects/shore/station/src/demo.rs";
-        attribute exercise : String = "projects/shore/server/tests/fleet.py";
+         * Drop a Hold receipt, retry without another application, interrupt
+         * delivery and reconnect. Challenge an expired chart and an insufficient
+         * return energy budget. Replay the same acoustic delays through modeled
+         * and firmware heads. Record pre-correction rejection separately from
+         * downstream motion compensation. No timing credit from host clocks. */
     }
 
     requirement retainInhibit : GeographicRecovery :> geographicRecovery {
@@ -335,8 +425,6 @@ package BlueDogCommandBoundary {
         doc /* Remove required navigation data, then reconnect and restart. Check
          * retained retrieval and no output. An individual task refusal need not
          * cancel a different maneuver that remains reviewed and safe. */
-        attribute implementation : String = "projects/hull/firmware/src/bridge.rs";
-        attribute exercise : String = "projects/hull/firmware/tests/signed.rs";
     }
 
     requirement activationSeparation : FirmwareService :> firmwareService {
@@ -351,8 +439,6 @@ package BlueDogCommandBoundary {
         objective activation { verify BlueDogCommandBoundary::activationSeparation; }
         doc /* Try activation while moving, after a restart and with a stale Hold.
          * Challenge the grant and local supply, then fail trial confirmation. */
-        attribute implementation : String = "projects/shore/edge/src/journal.rs";
-        attribute exercise : String = "projects/shore/web/tests/station.mjs";
     }
 
     requirement chartSeparation : ChartProvision :> chartProvision {
@@ -366,8 +452,6 @@ package BlueDogCommandBoundary {
         objective chart { verify BlueDogCommandBoundary::chartSeparation; }
         doc /* Substitute a revision, interrupt staging and compare active, installed
          * and retained copies before any new course is authorized. */
-        attribute implementation : String = "projects/shore/edge/src/journal.rs";
-        attribute exercise : String = "projects/shore/web/tests/station.mjs";
     }
 
     requirement projectionOnly : SciencePublication :> sciencePublication {
@@ -382,8 +466,6 @@ package BlueDogCommandBoundary {
         objective projection { verify BlueDogCommandBoundary::projectionOnly; }
         doc /* Compare public and private data on reconnect, withdrawal and replay.
          * Try telemetry-only credentials for command delivery and anonymous dispatch. */
-        attribute implementation : String = "projects/shore/station/src/public.rs";
-        attribute exercise : String = "projects/shore/server/tests/smoke.py";
     }
 
     // A per-task decision on the vessel. Proof of actor and signature, clock conversion
@@ -586,8 +668,6 @@ package BlueDogCommandBoundary {
     }
     calc def Procedures :> Query {
         Project(source = WhereType(source = OwnedElements(source = Named(qualifiedName = "BlueDogCommandBoundary")), type = "VerificationCaseUsage", exact = true), columns = (
-            Column(name = "Implementation", path = "implementation"),
-            Column(name = "Exercise", path = "exercise"),
             Column(name = "Planned check", path = "documentation")))
     }
     calc def Channels :> Query {

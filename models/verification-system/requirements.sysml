@@ -1,7 +1,7 @@
 package BlueDogSimulationRequirements {
     doc /* Owner-requested simulation capability for firmware, avoidance and full-
      * mission Monte Carlo validation. These are requirements on the verification
-     * system, not new vessel/challenge obligations or implemented capabilities.
+     * system, not new vessel obligations or implemented capabilities.
      * Numerical fidelity, throughput and statistical allocations must be declared
      * for each intended claim; no arbitrary reliability target is adopted here. */
     requirement def <'SIM-001'> ConfigurationAuthority {
@@ -73,7 +73,7 @@ package BlueDogSimulationRequirements {
     requirement def <'SIM-012'> RecoveryAndTeam {
         metadata workStatus : ModelingMetadata::StatusInfo { status = ModelingMetadata::StatusKind::open; }
         doc /* The simulator shall apply the selected configuration's onboard and team recovery responsibilities throughout the safety response. */
-        comment conditions /* For NR-01 model drift, alert delivery, team availability, mobilization, search, kayak interception and retrieval with justified access/weather/night limits. Do not grant it motor or station-keeping capability. For IC configurations model the selected onboard path, shore pickup and failed-recovery contingency. Human response models and bounds require evidence; simulated arrival alone does not demonstrate physical capture. */
+        comment conditions /* Model loss of authority, protected return, alert delivery, drift, shore response, access, retrieval and failed capture under the admitted reach plan. Include motor assistance only when installed and authorized. Human response models and bounds require evidence; simulated arrival alone does not demonstrate physical capture. */
     }
     requirement recoveryAndTeam : RecoveryAndTeam;
     requirement def <'SIM-013'> FaultCampaigns {
@@ -178,10 +178,9 @@ package BlueDogSimulationRequirements {
         comment conditions /* Retain generated C and model/runtime/source hashes, compiler/options, vector/record order, units and explicit InputChecks across Rust FFI, native C++ or a proposed WebAssembly build. Compare fresh and interleaved calls, missing/nonfinite inputs, boundaries and failure propagation using native OpenSysML as semantic authority. Separate pure numerical portability from service, tool, filesystem and Python/SciPy dependencies; no second SysML implementation is permitted. No WebAssembly support is credited until the intended exported subset is built and checked. */
     }
     requirement numericalPortability : NumericalPortability;
-    dependency missionPurpose from completeMission to BlueDogRequirements::roundTrip;
-    dependency recoveryPurpose from recoveryAndTeam to BlueDogRequirementsOperations::abortThroughRetrieval;
-    dependency envelopePurpose from sensorAndServiceModels to BlueDogRequirementsOperations::operatingEnvelope;
-    dependency reliabilityPurpose from statisticalClaims to BlueDogRequirementsPerformance::reliabilityEvidence;
-    dependency safetyPurpose from faultCampaigns to BlueDogRequirementsPerformance::criticalFailureDisposition;
-    dependency existingOutcomeSemantics from nativeAssessment to BlueDogAnalysisMissionSimulation::MissionOutcome;
+    dependency missionPurpose from completeMission to BlueDogScience::pilot;
+    dependency recoveryPurpose from recoveryAndTeam to BlueDogScienceRequirements::retrieval;
+    dependency envelopePurpose from sensorAndServiceModels to BlueDogScienceRequirements::reachAdmission;
+    dependency sciencePurpose from nativeAssessment to BlueDogScienceRequirements::scientificYield;
+    dependency riskPurpose from faultCampaigns to BlueDogScienceRequirements::protectedReturn;
 }

@@ -14,8 +14,8 @@ from pathlib import Path
 
 import numpy as np
 
-from projects.hull.analysis import rig_view, sea_trials
-from reviews.fleet_gcs.pose import encode
+from projects.vessel.assembly.analysis import rig_view, sea_trials
+from studies.fleet.pose import encode
 
 PROXY = Path(__file__).with_name("blank-mesh.json")
 NAME = "K1 blank"
@@ -29,7 +29,7 @@ def source():
     ).hexdigest()
     fit = json.loads(sea_trials.EVIDENCE.read_bytes())
     if (
-        sha != fit["inputs"]["projects/hull/cad/K1/K1-Blank.sc"]
+        sha != fit["inputs"]["projects/vessel/assembly/cad/K1/K1-Blank.sc"]
         or fit["component"]["name"] != NAME
     ):
         raise ValueError("Regenerate blank-fit.json from the installed CAD")

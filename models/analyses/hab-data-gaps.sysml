@@ -87,7 +87,7 @@ package BlueDogHABGaps {
         attribute priority : String;
         attribute rationale : String;
         attribute nextEvidence : String;
-        attribute status : String default "Proposed research direction; not a mandatory challenge rule or payload selection.";
+        attribute status : String default "Proposed research direction; not an approved campaign rule or payload selection.";
     }
     part commonSamplingTask : Recommendation {
         attribute :>> proposal = "Make a paired water-sample and calibrated in-situ record the first scientific demonstration product; share specimen IDs, UTC position/depth, protocol, QA and assay results.";
@@ -134,14 +134,14 @@ package BlueDogHABGaps {
     dependency utilityOwner from scientificUtility to BlueDogHABScience::reconcileAndPublish;
     dependency auditOwner from localAudit to BlueDogHABScience::defineStudy;
     dependency goalContribution from commonSamplingTask to BlueDogGoals::environmentalSampling;
-    part challengeBoundary {
+    part campaignBoundary {
         attribute disposition : String = "Lead SC-01 with repeat observations compared to a defined reference. The science user owns product acceptance.";
         attribute scheduling : String = "Review site, watch, access, environmental effects and retrieval before any operation. Do not assume station-holding or bottom-contact permission.";
         attribute allocationGap : String = "SC-01 reserves a payload interface. Product, mass, drag, power, retention, service and recovery effects require measured integration.";
-        attribute qualification : String = "Scientific usability and affordable operation need independent reference trials; a qualifying sailing passage does not close these objectives.";
+        attribute qualification : String = "Scientific usability and affordable operation need independent reference trials.";
         attribute ecologicalBoundary : String = "Occurrence and exposure observations can support ecology; causal biological effects require a separate endpoint-driven study beyond this first sampling task.";
     }
-    dependency challengeContext from challengeBoundary to BlueDogScience::mission;
-    dependency scienceArchitecture from challengeBoundary to BlueDogHABScience::observingSystem;
-    dependency studyScope from challengeBoundary to BlueDogHABStudy::review20261210;
+    dependency campaignContext from campaignBoundary to BlueDogScience::mission;
+    dependency scienceArchitecture from campaignBoundary to BlueDogHABScience::observingSystem;
+    dependency studyScope from campaignBoundary to BlueDogHABStudy::review20261210;
 }

@@ -85,7 +85,7 @@ export function trialConditions(data, active, change = {}) {
   if (!Object.hasOwn(presets, preset)) throw Error("Unknown weather preset");
   const edits = change.preset ? {} : { ...active.edits };
   for (const k of Object.keys(presets[preset])) {
-    if (k === "site" || k === "source" || k === "duration") continue;
+    if (k === "site" || k === "source" || k === "duration" || k === "timed") continue;
     if (change[k] !== undefined) edits[k] = change[k];
   }
   return {
@@ -94,6 +94,7 @@ export function trialConditions(data, active, change = {}) {
     edits,
     ...edits,
     duration: change.duration ?? active.duration ?? installed.duration,
+    windHead: change.windHead ?? active.windHead ?? "Compensated",
     timed: change.timed ?? active.timed ?? false,
   };
 }
@@ -124,9 +125,99 @@ export async function stressTrial(binary, batch, activeJob, reference) {
   };
 }
 
+// Study choices never change the enrolled job or its observation channels.
+export function stabilityTrial(profile, mode) {
+  if (!mode || mode === "Standard") return undefined;
+  const options = {
+    "Reference": ["Reference", false, false, false],
+    "Reference + launch": ["Reference", true, false, false],
+    "Reference + control": ["Reference", true, true, false],
+    "Reference + balance": ["Reference", true, true, true],
+    "W1G + control": ["Head", true, true, false],
+    "W1G + backup": ["Diverse", false, false, false],
+    "Combined": ["Diverse", true, true, true],
+  };
+  if (!profile || !Object.hasOwn(options, mode)) throw Error("Missing stability profile");
+  const [source, staged, predictive, balance] = options[mode];
+  return { profile, source, staged, predictive, balance };
+}
+
+// Compare an eastbound departure with Hold at the same site. The isolated
+// solver starts with a preplanned route and stops at the first withdrawal.
+export async function trimTrial(binary, batch, activeJob, settings) {
+  const job = structuredClone(activeJob);
+  Object.assign(job.scenario, structuredClone(settings.source), {
+    wake_passage: false, end: 80,
+  });
+  job.sea.rain = settings.rain;
+  if (settings.stability) job.sea.stability = settings.stability;
+  job.reach.policy.flow = job.scenario.current.slice(0, 2);
+  job.reach.region.target = [80, 0];
+  const input = { ...batch, jobs: [job] };
+  const sim = await engine(binary);
+  const gate = sim.preview(input);
+  if (!gate.permitted) throw Error("BD02 inhibits trim trial · " + gate.reason);
+  const { world } = sim.start(input);
+  let elapsed = 0, last, lastTarget;
+  return {
+    job, world,
+    advance(ms) {
+      // A slow display must not skip the first 100 ms control stop.
+      while (!last || (!last.terminal && elapsed < ms)) {
+        if (last) elapsed = Math.min(ms, (Math.floor(elapsed / 100) + 1) * 100);
+        const { frame, metrics } = sim.advance(elapsed);
+        const s = frame.supervisor;
+        const terminal = metrics?.terminal || (s.abort !== "None" ? s.abort :
+          s.lost ? "Lost" : s.finished ? "Finished" : null);
+        if (s.enabled) lastTarget = frame.command.sail;
+        last = { frame, terminal, lastTarget };
+      }
+      return last;
+    },
+  };
+}
+
+// Local simulation display only. Never feed truth back to a task or packet.
+export function trimReadout(f, lastTarget) {
+  const deg = x => Math.round(x * 180 / Math.PI) + "°";
+  const age = f.wind_solution ? ((f.ns / 1e6 - f.wind_solution.ms) / 1000).toFixed(1) + " s" : "missing";
+  const target = f.supervisor.enabled ? "target " + deg(f.command.sail)
+    : Number.isFinite(lastTarget) ? "drive off · last target " + deg(lastTarget) : "drive off";
+  const load = f.wind_load;
+  const roll = f.roll_observer;
+  const moment = roll?.wave_limited ? " · Roll moment uncertain (wave motion)" : roll ? " · Roll moment " + (roll.moment_nm > 0 ? "+" : "") +
+    roll.moment_nm.toFixed(1) + " N·m" + (roll.resolved ? "" : " (uncertain)") : " · Roll estimate unavailable";
+  const study = f.stability, forecast = study?.forecast;
+  const origin = study?.alternate_ms != null && study.alternate_ms === f.wind_solution?.ms
+    ? (study.source === "Reference" ? "Ideal reference" : "Backup") : "W1G";
+  const source = load?.coasting ? "Coasting · awaiting " + (study ? "wind" : "W1G") :
+    !f.wind_fresh ? "No fresh wind" : load?.high ? origin + " · High load · heel supported" : origin;
+  const trial = study?.restrained ? " · Launch restrained" : !forecast ? "" :
+    forecast.applied ? " · Predicted peak " + deg(forecast.peak_rad) +
+      " · Rudder submerged in 0.3 s " + Math.round(100 * forecast.blade_fraction) + "%" +
+      " · Wind spread " + forecast.uncertainty_mps.toFixed(1) + " m/s" +
+      (forecast.load_nm == null ? "" : " · Mast " + forecast.load_nm.toFixed(1) + " N·m")
+    : " · Stabilization proposal only · drive off";
+  const projected = load && (f.wind_fresh || load.coasting)
+    ? " · Rig estimate " + load.rig_speed_mps.toFixed(1) + " m/s at " + deg(load.rig_from_rad)
+      + " · Head elevation " + deg(load.head_elevation_rad) : "";
+  return "Wing " + deg(f.encoder) + " · " + target + " · " + f.command.mode +
+    " · Heel " + deg(f.roll) + " · Wind age " + age + " · " + source + projected + moment + trial;
+}
+
 function admitted(data, sim, settings, slot) {
   const job = structuredClone(data.jobs[settings.site]);
   if (!job) throw Error("Unknown starting location");
+  if (!["Compensated", "Behavioral", "Firmware", "Disconnected"].includes(settings.windHead ?? "Compensated"))
+    throw Error("Unknown W1G backend");
+  // Keep the installed mast and its acquisition cost. Withhold every reply
+  // through the same fault used by the integrated equipment trials.
+  if (settings.windHead === "Disconnected") {
+    delete job.sea.windHead;
+    job.integrated.events.push({ fault: "Wind", start: 0, end: 4294967200 });
+  } else if (settings.windHead && settings.windHead !== "Compensated")
+    job.sea.windHead = settings.windHead;
+  else delete job.sea.windHead;
   const s = job.scenario;
   if (settings.source) Object.assign(s, structuredClone(settings.source));
   if (s.jonswap.stress_spread_deg != null)
@@ -152,18 +243,14 @@ function admitted(data, sim, settings, slot) {
   } else if (settings.swell > 0) {
     throw Error("No incoming train · Choose a sea with swell");
   }
-  s.seconds = settings.duration;
   const batch = { ...data.batch, jobs: [job] };
   let cause;
   for (const distance of [120, 80, 50]) {
     s.end = distance;
     job.reach.region.target = [distance, 0];
-    const verdict = settings.timed ? sim.preview(batch) : sim.previewInteractive(batch);
+    const verdict = sim.previewInteractive(batch);
     if (verdict.permitted) {
-      if (settings.timed) {
-        job.reach.policy.duration = Math.min(job.reach.policy.duration, settings.duration);
-      }
-      const { world } = settings.timed ? sim.start(batch) : sim.startInteractive(batch);
+      const { world } = sim.startInteractive(batch);
       return { job, world };
     }
     cause = verdict.regional?.rejection || verdict.decision?.reason || verdict.reason;
@@ -192,7 +279,7 @@ function pose(b, ms, lights, valid) {
 }
 
 export class Vessel {
-  static async create(data, binary, id, slot, settings, now, restarting = false) {
+  static async create(data, binary, id, slot, settings, now) {
     const solver = await engine(binary);
     if (!solver.supportsLoiter)
       throw Error("Fleet requires a current river.wasm");
@@ -206,7 +293,7 @@ export class Vessel {
     v.edge = { boot_epoch: 1 };
     // Keep startup sensing and drift active. A new controller in an
     // existing exercise must wait for an order before any movement grant.
-    v.hold = restarting || !settings.timed;
+    v.hold = true;
     const { job, world } = admitted(data, solver, settings, slot);
     v.job = job;
     v.world = world;
@@ -216,19 +303,25 @@ export class Vessel {
     v.advance(7000, now);
     return v;
   }
+  steeringOverload() {
+    this.helmLine = true;
+    this.solver.interlock(true);
+  }
   interrupt(phase) {
     // Cancel at the current solver boundary, even between control grants or
     // when the trial clock is paused. This is not a new sensor acquisition.
     this.hold = true;
     this.phase = phase;
     this.goal = this.leg = this.dwell = this.manualUntil = this.grant = undefined;
-    this.frame = this.solver.advance(this.ms, true).frame;
+    this.solver.hold();
+    this.frame = this.solver.advance(this.ms).frame;
   }
-  advance(ms, now) {
+  advance(ms, now, observePackets) {
     if (this.terminal) return;
     if (this.manualUntil && now >= this.manualUntil) this.interrupt("expired");
     if (ms <= 0 && this.frame) return;
-    const response = this.solver.advance(this.ms + ms, this.hold);
+    const response = this.solver.advance(this.ms + ms);
+    observePackets?.(response.received);
     this.frame = response.frame;
     this.ms = Math.round(this.frame.ns / 1e6);
     this.captured = now;
@@ -238,14 +331,12 @@ export class Vessel {
     if (this.task && !this.hold) {
       if (this.ms < this.grant) this.phase = "accepted";
       else if (response.arrived && !response.goal) this.phase = "complete";
-      else if (this.terminal) {
+      else if (this.frame.supervisor.finished) {
         // A protected home leg may finish after an interrupted dwell. The
         // solver owns the loiter outcome, even when it reaches the dock.
         this.phase = response.goal
           ? response.goal.state
-          : this.frame.command.mode === "Finish"
-            ? "complete"
-            : "interrupted";
+          : "complete";
       } else if (
         this.frame.command.fault !== "None" ||
         this.frame.geography.reason
@@ -259,6 +350,7 @@ export class Vessel {
     return {
       id: this.id,
       trial_s: this.ms / 1000,
+      wing: trimReadout(this.frame),
       heading_deg: angle(b.yaw),
       speed_mps: round(Math.hypot(b.vx, b.vy)),
       heel_deg: round((b.roll * 180) / Math.PI),
@@ -267,6 +359,7 @@ export class Vessel {
       solar_model_w: this.frame.integrated.solar_w,
       task_id: this.task,
       goal_state: this.phase,
+      fault: this.helmLine ? "Helm" : undefined,
       // Physical coordinates are private to the simulation host. No truth
       // position is copied into a status, science record or task decision.
       simXY: this.frame.p
@@ -304,21 +397,19 @@ export class Vessel {
       b = f.estimate,
       e = this.edge;
     const valid = b.nav_valid === true && this.ms - b.nav_at_ms <= 300;
+    const helmFault = this.helmLine && f.command.fault === "Safety";
     const recovery = !!(
-      e.helm_fault ||
-      this.terminal === "await_team" ||
+      helmFault ||
       f.command.mode === "Retrieve" ||
-      f.integrated.motion_latched ||
       f.supervisor.lost
     );
     const emergency = !!e.aborted;
     const faults = [
+      ...(helmFault ? ["Helm"] : []),
       ...(f.command.fault === "None" ? [] : [f.command.fault]),
       ...(f.geography.reason ? ["BD02 " + f.geography.reason] : []),
-      ...(e.helm_fault ? ["Helm"] : []),
       ...(e.trial ? ["Firmware trial"] : []),
       ...(this.goalError ? ["Command failed"] : []),
-      ...(f.integrated.motion_latched ? ["Inhibit"] : []),
       ...(emergency ? ["Abort"] : []),
     ];
     // Keep the 1.5 s duplex poll, but leave whole thin-link windows for
@@ -338,12 +429,11 @@ export class Vessel {
         e.boot_epoch,
         e.map?.sha256,
         e.level?.id,
-        this.terminal,
         b.wh <= f.supervisor.reserve_wh,
       ]);
       const slow = path.active === "LoRa" || path.active === "Offline";
       const last = this.prior;
-      const held = last?.ms === this.ms || !!this.terminal;
+      const held = last?.ms === this.ms;
       // An ended or paused plant only has fresh link/latch information.
       // Use acquisition UTC for every sensor, pose, guard and public fix.
       // Heartbeat UTC indicates contact by the simulated device alone.
@@ -362,17 +452,16 @@ export class Vessel {
     const s = f.wind_solution,
       speed = round(Math.hypot(b.vx, b.vy));
     const wind =
-      s && Number.isFinite(s.speed) && s.ms <= this.ms && s.confidence > 0;
+      f.wind_fresh && s && Number.isFinite(s.speed) && s.ms <= this.ms && s.confidence > 0;
     const event = this.make("status", {
       boot_epoch: e.boot_epoch,
       heartbeat_utc: heartbeat,
       position_valid: valid,
       recovery,
       emergency,
+      ...(helmFault ? { helm_fault: true } : {}),
       low_energy: b.wh <= f.supervisor.reserve_wh,
-      // Report that the simulation has stopped, never its physics score.
-      // Receipt and arrival come from the controller independently.
-      trial_ended: !!this.terminal,
+      trial_ended: !!f.supervisor.finished,
       mode: this.hold ? "Hold" : f.command.mode,
       faults,
       service: this.service,
@@ -404,6 +493,7 @@ export class Vessel {
       control: this.hold ? "Hold" : f.operator.mode,
       trial_s: this.ms / 1000,
       loiter_v1: true,
+      mission_deadline_v1: true,
       heading_v1: true,
       ...(this.leg
         ? {
@@ -487,20 +577,24 @@ export class Vessel {
       commission_id: "virtual-bench",
       calibration_id: "illustrative-only",
       measurements: [m],
-      sample_valid: !!this.frame.estimate.nav_valid && (m.valid ?? true),
+      sample_valid: !!this.frame.estimate.nav_valid && (synthetic || !!this.frame.wind_fresh) && (m.valid ?? true),
     });
   }
   screen(m, commit = false) {
+    if (this.terminal) throw Error("Trial ended · " + this.terminal);
     const f = this.frame;
     if (this.edge.aborted) throw Error("Abort latched");
-    if (this.edge.helm_fault) throw Error("Steering overload latched");
+    if (this.helmLine) throw Error("Steering overload latched");
     if (this.edge.trial) throw Error("Firmware trial in progress");
     if (f.geography.reason) throw Error("BD02 veto " + f.geography.reason);
     if (f.command.fault !== "None") throw Error("Controller fault · " + f.command.fault);
-    if (this.terminal) throw Error(f.command.mode === "Finish" ? "Finish reported" : "Trial ended");
-    if (f.integrated.motion_latched) throw Error("Motion inhibit latched");
+    if (f.supervisor.finished) throw Error("Finish reported");
     if (!f.estimate.nav_valid) throw Error("Position unavailable");
     const args = m.args;
+    const deadlineMs = args.mission_deadline_utc === undefined
+      ? null : this.ms + 1000 * (args.mission_deadline_utc - this.captured);
+    if (deadlineMs !== null && (!Number.isSafeInteger(deadlineMs) || deadlineMs <= this.ms))
+      throw Error("Mission deadline passed");
     const survey = args.mode === "survey";
     if (
       m.command === "loiter" ||
@@ -521,8 +615,8 @@ export class Vessel {
           : survey ? region.target : legEN([args.lat_deg, args.lon_deg], region.origin);
       const result =
         m.command === "loiter"
-          ? this.solver.loiter(end, args.radius_m, args.dwell_s, commit)
-          : this.solver.objective(end, commit);
+          ? this.solver.loiter(end, args.radius_m, args.dwell_s, commit, deadlineMs)
+          : this.solver.objective(end, commit, deadlineMs, args.mode === "return");
       if (!result.permitted) throw Error("BD02 veto " + result.reason);
       return result.change;
     }
@@ -565,13 +659,15 @@ export class Vessel {
     const reboot = this.edge.boot_epoch !== edge.boot_epoch;
     if (!reboot && this.edge.aborted && !edge.aborted) return;
     this.edge = edge;
+    if ((initial || reboot) && edge.helm_fault) this.steeringOverload();
+    this.solver.interlock(!!(this.helmLine || edge.trial));
     const m = edge.last_command;
     if (reboot) {
       this.task = this.stopSeq = this.goalError = undefined;
       // This includes reopening a journal and swapping in a new solver.
       this.interrupt();
     }
-    if (edge.helm_fault || edge.aborted || edge.trial) {
+    if (edge.aborted) {
       this.goalError = undefined;
       if (m?.authority_epoch === edge.boot_epoch) {
         this.task = m.task_id;
@@ -580,6 +676,7 @@ export class Vessel {
       if (!this.hold || this.phase !== "interrupted") this.interrupt("interrupted");
       return;
     }
+    if ((edge.helm_fault || edge.trial) && m?.args?.mode !== "hold") return;
     if (this.manualUntil && now >= this.manualUntil) this.interrupt("expired");
     if (!m || m.authority_epoch !== edge.boot_epoch || m.task_id === this.task)
       return;
