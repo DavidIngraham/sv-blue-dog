@@ -55,10 +55,10 @@ async function isolation(page) {
       targets: ["sc01"],
       args: {},
     });
-    const before = (await ask({ op: "snapshot" })).studies.length;
+    const before = (await ask({ op: "snapshot" })).reviews.length;
     const replay = (await ask({ op: "snapshot", at: here.now })).replay;
     worker.terminate();
-    const after = (await load()).studies.length;
+    const after = (await load()).reviews.length;
     worker.terminate();
     return [before, replay, after];
   });

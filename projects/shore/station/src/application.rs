@@ -473,7 +473,7 @@ impl Station {
                             || matches!(q.command.as_str(), "loiter" | "objective")),
                     "unexpected destinations",
                 )?;
-                if let Some(prev) = self.studies.get(&q.id) {
+                if let Some(prev) = self.reviews.get(&q.id) {
                     require(
                         prev.session == ctx.session
                             && prev.authority == ctx.binding()
@@ -533,7 +533,7 @@ impl Station {
                     invalidated: false,
                 };
                 let value = review.view();
-                self.studies.insert(review.intent.id.clone(), review);
+                self.reviews.insert(review.intent.id.clone(), review);
                 Ok((value, vec![]))
             }
             "confirm" => {
@@ -542,7 +542,7 @@ impl Station {
                     "confirm binds the exact reviewed request",
                 )?;
                 let id = req["id"].as_str().ok_or("missing review identity")?;
-                let previous = self.studies.get(id).ok_or("review required")?;
+                let previous = self.reviews.get(id).ok_or("review required")?;
                 require(
                     previous.session == ctx.session
                         && previous.authority == ctx.binding()
@@ -606,7 +606,7 @@ impl Station {
                 }
                 review.completed = Some(ctx.now);
                 let view = review.view();
-                self.studies.insert(id.into(), review);
+                self.reviews.insert(id.into(), review);
                 for task in &tasks {
                     self.interrupt(task);
                 }

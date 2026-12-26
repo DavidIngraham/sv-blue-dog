@@ -54,7 +54,7 @@ impl Station {
                 }
             }
         }
-        for r in self.studies.values() {
+        for r in self.reviews.values() {
             if r.completed.is_none() || !ctx.owns(&r.intent.targets) {
                 continue;
             }

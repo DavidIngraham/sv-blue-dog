@@ -279,7 +279,7 @@ function timeline() {
   $("#speed").textContent = state.rate + "×";
 }
 // Store only presentation settings. The restored arrangement is independent
-// of operational mode, granted devices, selected targets and pending studies.
+// of operational mode, granted devices, selected targets and pending reviews.
 const panels = {
   fleet: ["Left", "Right"],
   simulator: ["Left", "Right"],
