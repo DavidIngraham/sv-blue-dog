@@ -12,6 +12,12 @@ def test_repository_markdown_links_resolve():
     """Resolve local authoring links against the files they actually reference."""
     pages = [
         ROOT / "README.md",
+        ROOT / "AGENTS.md",
+        *ROOT.joinpath(".agents", "skills").glob("*/SKILL.md"),
+        ROOT / "projects/vessel/README.md",
+        ROOT / "studies/README.md",
+        ROOT / "tests/README.md",
+        ROOT / "tools/README.md",
         ROOT / "TESTING.md",
         ROOT / "evidence/README.md",
         ROOT / "evidence/course/hood-lyle/README.md",

@@ -1,0 +1,4 @@
+interface:
+  display_name: "Blue Dog Studies"
+  short_description: "Organize trials, comparisons and retained evidence"
+  default_prompt: "Use $blue-dog-study to plan a reproducible comparison and preserve the evidence for each configuration."

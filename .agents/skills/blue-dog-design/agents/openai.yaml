@@ -1,0 +1,4 @@
+interface:
+  display_name: "Blue Dog Design"
+  short_description: "Place designs, firmware and candidate changes"
+  default_prompt: "Use $blue-dog-design to locate the owning component and keep current alternatives distinct from revisions."

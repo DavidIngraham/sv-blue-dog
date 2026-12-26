@@ -1,0 +1,4 @@
+interface:
+  display_name: "Blue Dog System Model"
+  short_description: "Scope SC-01 model changes and verify their consumers"
+  default_prompt: "Use $blue-dog-model to decide what belongs in SysML and check affected consumers."

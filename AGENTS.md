@@ -1,5 +1,20 @@
 # Working on Blue Dog
 
+Start in the active Git checkout. Check `git rev-parse --show-toplevel` and
+`git status --short --branch` before writing. Leave the OneDrive recovery copy
+untouched. Preserve in-progress work, including untracked design inputs. Use
+repository-relative paths in maintained files.
+
+Use the relevant project instructions for the work at hand. They also apply
+when a general engineering guide suggests a different layout.
+
+- [Design and implementation](.agents/skills/blue-dog-design/SKILL.md) covers
+  CAD, electronics, firmware, software, candidate selection and path changes.
+- [Studies and evidence](.agents/skills/blue-dog-study/SKILL.md) covers trials,
+  trade decisions, source records and reproducibility.
+- [System model](.agents/skills/blue-dog-model/SKILL.md) covers SC-01 contracts,
+  configuration assumptions, verification and affected consumers.
+
 Use the pinned upstream OpenSysML tools for parsing, semantic queries, model edits,
 verification, execution, and model view/report rendering. Prefer the `opensysml`
 MCP server when available; use the matching native CLI or Python client otherwise.
@@ -22,6 +37,13 @@ defines engineering facts and policy. Do not create a separate public website
 or framework repository as part of routine Blue Dog work.
 
 ## Engineering workflow
+
+Start from the [SC-01 mission](models/science/mission.sysml). Treat access to
+the sampling reach as one part of the campaign. Historical course results
+retain their original scope. Put shared obligations, safety boundaries,
+interfaces, resource limits and acceptance criteria in SysML. Keep candidate
+assumptions scoped to configurations and local implementation detail with the
+owner. A trial setting or a promising result cannot create a requirement.
 
 Choose work that resolves an engineering decision, reduces a material uncertainty
 or demonstrates a useful capability. State the question, configuration, evidence
@@ -129,17 +151,47 @@ Python owns SciPy search, numerical quadrature, geometry, tool integration and
 pytest orchestration. The compiled batch adapter serves repeated numerical
 evaluations; prefer native OpenSysML APIs for ordinary model operations.
 
-## Source and generated outputs
+## Ownership and configuration
 
-Keep maintained scripts in `tools/`, tests in `tests/` or their package, and
-reproducible study-specific checks in `studies/<topic>/`. Do not author scripts
-under ignored `build/` or `.tools/` directories. Generated browser assets may
-appear in build output when their maintained sources live elsewhere.
-Keep hardware-specific analysis, CAD, firmware and tests with their owning project.
-Use stable candidate directories for genuine alternatives. Preserve pre-build iterations in Git and identify manufactured hardware by a release tag and its exact configuration.
-Keep temporary analysis outputs in `build/analysis`; preserve accepted evidence
-with its provenance under `evidence/runs/`. Before cleanup, distinguish regenerated
-outputs from authored files and retained evidence; remove only inspected targets.
+Follow the [project map](projects/README.md) and [vessel map](projects/vessel/README.md).
+Choose the owner before adding files. Organize new projects by product. Add
+discipline folders only where needed. Update the nearest map when an entry
+point, candidate or responsibility changes.
+
+| Work | Home |
+| --- | --- |
+| Vessel component | `projects/vessel/<subsystem>/<component>/` with local `cad/`, `analysis/`, `firmware/` and `tests/` |
+| Whole vessel and installation | `projects/vessel/assembly/` for shared inputs and integration, `candidates/<name>/` there for alternative installations |
+| Host and browser simulation | [Simulation](projects/simulation/README.md) for the plant and replay, [shared autonomy](libraries/autonomy/README.md) for portable control |
+| Shore services and operator interface | [Shore](projects/shore/README.md) separates `gateway/`, `station/`, `backend/`, `web/` and `deploy/` |
+| Independent applications and fixtures | `projects/ethernet_ais/` and `projects/test_equipment/<fixture>/` stay separate from onboard equipment |
+| Reusable code, examples and artwork | [Libraries](libraries/README.md) for shared dependencies, examples beside their library, shared PCB assets in [KiCad](libraries/kicad/README.md), site artwork in `brand/` |
+| Repository automation and checks | [Tools](tools/README.md) and [cross-project tests](tests/README.md) |
+| Repeatable comparisons | [Studies](studies/README.md) under `studies/<topic>/` for the question, procedure, checks, findings and decision |
+| Working and retained results | `build/analysis/` for scratch, [evidence](evidence/README.md) for original sources and `evidence/runs/` for deliberately retained runs |
+
+Edit a pre-manufacture design in place. Git preserves iterations. Keep sibling
+candidates only for distinct alternatives under active comparison, with a stable
+name and an explicit comparison question. Keep interchangeable kits and tuning
+parameters on the common design. Identify built articles by a release tag and
+actual configuration. Keep retired designs in Git and preserve the original
+evidence and provenance for every retained run.
+
+Keep review findings with the affected design, study or current assessment.
+Do not recreate top-level `examples/`, `experiments/` or `reviews/` trees.
+Do not author scripts under ignored `build/` or `.tools/`. Before cleanup,
+distinguish generated output from authored inputs, work in progress and retained evidence.
+
+When moving a file, update its actual consumers, including manifests, test
+selectors, build scripts and generated displays. Preserve API names, JSON keys
+and historical run paths. Review the diff for unrelated substitutions. Run
+the affected [focused checks](TESTING.md). For layout changes also run the
+following from the root. The first test checks the Git index, so review
+untracked files separately before staging.
+
+```sh
+uv run python -m pytest -q tests/tooling/runtime/test_ci.py::test_retired_repository_paths_stay_out_of_the_index tests/tooling/publishing/test_documentation.py::test_repository_markdown_links_resolve
+```
 
 ## Python readability
 

@@ -10,6 +10,30 @@ import yaml
 from tools import ci, testing
 
 
+def test_retired_repository_paths_stay_out_of_the_index():
+    """Catch reintroduced roots without rejecting local recovery files or nested examples."""
+    retired = (
+        "examples/",
+        "experiments/",
+        "reviews/",
+        "projects/ais/",
+        "projects/boat_assembly/",
+        "projects/flow_stand/",
+        "projects/hull/",
+        "projects/power_distribution/",
+        "projects/power_supervisor/",
+        "projects/sailing/",
+        "projects/servo/",
+        "projects/swd/",
+        "projects/wind/",
+    )
+    tracked = subprocess.check_output(
+        ["git", "ls-files", "-z", "--", *retired], cwd=ci.ROOT
+    )
+    paths = [os.fsdecode(name) for name in tracked.split(b"\0") if name]
+    assert not paths, f"Use the owners in AGENTS.md for these retired paths: {paths[:10]}"
+
+
 @pytest.mark.parametrize(
     "path", ["docs/architecture.md", "projects/simulation/replay/live.jsx"]
 )
